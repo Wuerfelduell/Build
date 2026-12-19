@@ -45,6 +45,7 @@ export class App {
   private hud=document.getElementById("hud")!;
   private toastBox=document.getElementById("toast")!;
   private stats=h("div","hud-stats");
+  private coin=art("ui:coin","log");
   private mobileFog=h("div","hud-mobile-fog");
   private body=h("div","body");
   private nav=h("nav","book-tabs");
@@ -134,8 +135,14 @@ export class App {
     const fog=()=>meter(s.fog,BALANCE.fogLossLevel,s.fog>=7?"high-fog":"fog-meter","Nebelstufe");
     const stat=(label:string,value:string|number)=>h("span","hud-stat",h("span","hud-label",label),h("strong","",value));
     const coins=stat("Münzen",s.coins);
-    coins.prepend(art("ui:coin","log"));
-    this.stats.replaceChildren(stat("Tag",day(s)),stat(clockText(s.time),PHASE_LABEL[phase(s)]),stat("Wetter",WEATHER_LABEL[s.weather]),stat("Mond",MOON_LABEL[moonOf(day(s))]),h("span","hud-stat fog-stat",h("span","hud-label","Nebel "+s.fog+"/"+BALANCE.fogLossLevel),fog()),stat("Ring",s.ring),coins,stat("Ort",location));
+    coins.prepend(this.coin);
+    this.stats.replaceChildren(
+      h("div","hud-group hud-clock",stat("Tag",day(s)),stat(clockText(s.time),PHASE_LABEL[phase(s)])),
+      h("div","hud-group",stat("Wetter",WEATHER_LABEL[s.weather]),stat("Mond",MOON_LABEL[moonOf(day(s))])),
+      h("span","hud-stat fog-stat",h("span","hud-label","Nebel "+s.fog+"/"+BALANCE.fogLossLevel),fog()),
+      h("div","hud-group",stat("Ring",s.ring),coins),
+      h("div","hud-group",stat("Ort",location))
+    );
     this.mobileFog.replaceChildren(h("span","hud-label","Nebel "+s.fog+"/"+BALANCE.fogLossLevel),fog());
     this.pauseButton.textContent=this.g.paused?"Fortsetzen":"Pause";
     this.pauseButton.setAttribute("aria-pressed",String(this.g.paused));

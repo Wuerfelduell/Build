@@ -75,13 +75,14 @@ kbd {font:11px/1.25 Georgia,serif;color:var(--dim);border:1px solid var(--line);
 #spiel {position:fixed;inset:var(--hud-h) 0 0 0}
 #hud {position:fixed;inset:0 0 auto;height:var(--hud-h);display:flex;align-items:center;gap:8px;padding:5px 12px;background:var(--hud);border-bottom:1px solid var(--line);z-index:10;box-shadow:0 5px 18px var(--shadow)}
 .hud-stats {display:flex;flex:1;align-items:center;gap:clamp(12px,1.8vw,26px);overflow-x:auto;min-width:0;white-space:nowrap;scrollbar-width:thin;align-self:stretch}
-.hud-stats:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+.hud-stats:focus-visible {outline:2px solid var(--accent-strong);outline-offset:-2px}
+.hud-group {display:contents}
 .hud-stat {display:flex;align-items:center;gap:5px;flex-shrink:0;font-size:.88rem}
 .hud-label {color:var(--dim);font-size:.77rem}
 .hud-stat strong {font-weight:normal}
-.hud-stat:nth-child(1) strong,.hud-stat:nth-child(2) strong {color:var(--ink);font-weight:bold}
-.hud-stat:first-child {padding-right:14px;border-right:1px solid var(--line)}
-.hud-stat:nth-child(2) .hud-label {font-size:.88rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.hud-clock strong {font-weight:bold}
+.hud-clock .hud-stat:first-child {padding-right:14px;border-right:1px solid var(--line)}
+.hud-clock .hud-stat:last-child .hud-label {font-size:.88rem;color:var(--ink);font-variant-numeric:tabular-nums}
 .hud-mobile-fog {display:none}
 .fog-stat {display:grid;align-content:center;gap:2px;min-width:94px}
 .meter {height:9px;border:1px solid var(--line);background:var(--bg);border-radius:5px;overflow:hidden}
@@ -97,7 +98,7 @@ kbd {font:11px/1.25 Georgia,serif;color:var(--dim);border:1px solid var(--line);
 .book-header {flex-shrink:0;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 12% 0%,var(--haze),var(--clear) 80%),var(--paper)}
 .binding {display:flex;align-items:center;padding:7px 12px;gap:10px;font-size:.98rem;letter-spacing:.08em;font-variant:small-caps}
 .binding::after,.section-head h2::after {content:"";flex:1;height:1px;background:var(--line)}
-.close-button {order:1;min-height:32px;font-size:.82rem;padding:5px 8px;letter-spacing:0}
+.close-button {order:1;min-height:32px;font-size:.82rem;padding:5px 8px;letter-spacing:0;font-variant:normal}
 .book-tabs {display:flex;flex-wrap:wrap;gap:4px;padding:3px 9px 10px}
 .book-tabs button {
   --size:24px;
@@ -292,7 +293,7 @@ summary {cursor:pointer;color:var(--accent);min-height:30px}
 .status-list .chip {font-size:.7rem;padding:2px 5px}
 .fight-stage {padding:10px 0 14px;min-height:210px}
 .fight-stage h3 {margin-top:5px}
-.fight-stage .row>button {flex:1;min-height:48px;flex-wrap:wrap;min-width:0}
+.fight-stage .row>button {flex:1;min-height:48px;flex-wrap:wrap;min-width:0;align-self:stretch}
 .fight-potions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .potion-action {display:grid;grid-template-columns:auto minmax(0,1fr);text-align:left;padding:9px;overflow-wrap:anywhere}
 .potion-action .potion-icons {grid-row:1/3;display:flex;align-items:center;gap:3px}
@@ -345,6 +346,19 @@ summary {cursor:pointer;color:var(--accent);min-height:30px}
   .ring-wrap {height:144px}
   .log-day h3 {top:-13px}
 }
+/* Auf dem Handy rasten zusammengehörige Angaben beim Wischen gemeinsam ein. */
+@media (max-width:560px) {
+  .hud-stats {scroll-snap-type:x mandatory;scrollbar-width:none}
+  .hud-group {display:grid;align-content:center;flex:0 0 100%;scroll-snap-align:start}
+  .hud-clock {display:flex;align-items:center;gap:10px}
+  .hud-clock .hud-stat:first-child {padding-right:10px}
+  .hud-clock .hud-stat:last-child {display:grid;gap:0}
+  .hud-clock::after {content:"›";margin-left:auto;padding-right:3px;color:var(--dim)}
+}
+@container (max-width:460px) {
+  .requests .form-grid {grid-template-columns:1fr;gap:2px}
+  .requests .field {margin-top:0}
+}
 @media(max-width:400px) {
   .ingredient {gap:2px 5px;padding:6px}
   .item-grid .card {padding:8px}
@@ -353,6 +367,13 @@ summary {cursor:pointer;color:var(--accent);min-height:30px}
   .fight-potions {grid-template-columns:1fr}
   .concentration {gap:3px}
   .concentration span {width:14px;height:14px}
+}
+@media(max-width:370px) {
+  .hud-clock::after,.binding .icon {display:none}
+  .hud-clock {gap:4px}
+  .hud-clock .hud-stat:first-child {padding-right:4px;display:grid;gap:0;text-align:center}
+  .hud-clock strong {font-weight:normal}
+  .pause-button,.books-button {padding-inline:4px;font-size:.8rem}
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation:none!important;transition:none!important}
