@@ -153,7 +153,8 @@ describe("spoils and the Nebelgrenze", () => {
     expect(spoils(world, b, "k").reduce((s, [, n]) => s + n, 0)).toBeGreaterThan(1);
   });
   it("border creatures carry the fog axis, veiled until the compass, and stay winnable", () => {
-    let cw = generateCheckedWorld("LOESBAR-1");
+    // LOESBAR-0 solves rings 1-3 in a few rolls (LOESBAR-1 needs ~60 for ring 3 under generator v4).
+    let cw = generateCheckedWorld("LOESBAR-0");
     for (const r of [1, 2, 3]) cw = solveRing(cw.world, r);
     const w4 = cw.world;
     const veiled = spawnCreature(w4, 4, "rand");
