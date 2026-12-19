@@ -1,4 +1,4 @@
-import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, HEAT_LABEL, PHASE_LABEL, PROCESS_LABEL, TAG_LABEL, describeLaw, describeObservation, vesselById, type Channel, type Phase, type Reading } from "../magic/index.ts";
+import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, HEAT_LABEL, MOON_LABEL, PHASE_LABEL, PROCESS_LABEL, TAG_LABEL, WEATHER_LABEL, describeLaw, describeObservation, vesselById, type Channel, type Phase, type Reading } from "../magic/index.ts";
 import { LAW_TAGS } from "../magic/grammar/tags.ts";
 import { describeTheory, type Fact, type Theory } from "../game/knowledge.ts";
 import { addTheory, matName, theoryStatus, writeCodex, type RunState, type TheoryInput } from "../game/run.ts";
@@ -34,7 +34,8 @@ export class Notebook {
       b.setAttribute("aria-pressed", String(id===this.page)); tabs.append(b);
     }
     const pages = h("div","notebook-pages", ...sections.map(([id,,node])=>h("section","notebook-page "+(id===this.page?"current":""),node)));
-    return h("section","notebook", heading("Notizbuch", "Versuche, Vermutungen und Gesetze dieser Welt."), tabs, pages);
+    const comparison=this.compare(s);
+    return h("section","notebook",heading("Notizbuch"),tabs,comparison?h("section","notebook-comparison "+(this.page==="befunde"?"current":""),comparison):null,pages);
   }
   private facts(v: View) {
     const s = v.g.s;
@@ -63,7 +64,7 @@ export class Notebook {
       list.append(b);
     }
     return h("div","page-inner", h("h3","","Befunde ("+s.facts.length+")"), s.facts.length ? filters : null, s.facts.length ? h("p","small dim",`Zwei Befunde markieren · ${this.selected.length}/2`) : null,
-      this.compare(s), filtered.length ? list : empty(s.facts.length ? "Kein Befund passt zu diesen Filtern." : "Noch keine Befunde. Brau etwas."));
+      filtered.length ? list : empty(s.facts.length ? "Kein Befund passt zu diesen Filtern." : "Noch keine Befunde. Brau etwas."));
   }
   compare(s: RunState) {
     const [a,b] = this.selected.map(id => s.facts.find(f=>f.id===id));
@@ -72,7 +73,7 @@ export class Notebook {
       ["Zutaten",stepText(s,a),stepText(s,b)],["Gefäß",vesselById(a.exp.vessel).name,vesselById(b.exp.vessel).name],
       ["Tageszeit",PHASE_LABEL[a.exp.cond.phase],PHASE_LABEL[b.exp.cond.phase]],["Flamme",HEAT_LABEL[a.exp.heat],HEAT_LABEL[b.exp.heat]],
       ["Probe",a.exp.probe?"Ja":"Nein",b.exp.probe?"Ja":"Nein"],
-      ["Form",a.obs.form,b.obs.form],["Zeichen",a.obs.effectSign??"–",b.obs.effectSign??"–"]
+      ["Form",a.obs.form,b.obs.form],["Zeichen",a.obs.effectSign??"–",b.obs.effectSign??"–"],["Wetter",WEATHER_LABEL[a.exp.cond.weather],WEATHER_LABEL[b.exp.cond.weather]],["Mond",MOON_LABEL[a.exp.cond.moon],MOON_LABEL[b.exp.cond.moon]]
     ];
     const chs = new Set([...a.obs.readings,...b.obs.readings].map(r=>r.channel));
     for (const ch of chs) entries.push([CHANNEL_LABEL[ch], readingText(a.obs.readings.find(r=>r.channel===ch)),readingText(b.obs.readings.find(r=>r.channel===ch))]);

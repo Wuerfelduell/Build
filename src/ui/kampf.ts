@@ -90,7 +90,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
     const qte=h("div","qte",good,perfect,mark);
     qte.setAttribute("aria-label","Timing-Balken: Gold perfekt, Ocker gut");
     const hit=button("Jetzt!",()=>stop(),{cls:"primary timing-button"});
-    const t0=performance.now();
+    let t0=0;
     let stopped=false;
     function stop(){
       if(stopped||closed)return;
@@ -98,11 +98,11 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
       const pos=(performance.now()-t0)/QTE.dur;
       const grade=judgeTiming(pos<=1?pos:null,zone);
       display(h("p","timing-result "+grade,gradeText[grade]));
-      then(grade);
+      delay=window.setTimeout(()=>then(grade),180);
     }
     display(h("h3","","Ziele auf die goldene Mitte"),qte,h("p","small dim","Drück die Leertaste oder tipp auf den Balken, wenn die Marke das helle Feld erreicht."),hit);
     qte.addEventListener("pointerdown",e=>{e.preventDefault();stop();});
-    focus(hit);
+    focus(hit);t0=performance.now();
     keys=e=>{if(e.key===" "){stopKey(e);stop();}};
     const frame=()=>{
       if(stopped||closed)return;
@@ -124,7 +124,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
     let resolved=false;
     const parry=button("Parieren",()=>press("parry"),{cls:"defense-button"});parry.append(h("kbd","","Leertaste"));
     const dodge=button("Ausweichen",()=>press("dodge"),{cls:"defense-button"});dodge.append(h("kbd","","Umschalt"));
-    const t0=performance.now();
+    let t0=0;
     function press(kind:"parry"|"dodge"){
       if(pressed||resolved||closed)return;
       pressed={kind,offset:performance.now()-t0-attack.lead};
@@ -135,7 +135,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
     parry.addEventListener("pointerdown",e=>{e.preventDefault();press("parry");});
     dodge.addEventListener("pointerdown",e=>{e.preventDefault();press("dodge");});
     display(h("h3","",`Abwehr · ${i+1}/${attacks.length}`),ringWrap,h("p","dim small",`Wenn der Ring den Kern berührt: parieren (±${WINDOW.parry} ms), ausweichen (±${WINDOW.dodge} ms).`),row(parry,dodge));
-    focus(root);
+    focus(root);t0=performance.now();
     keys=e=>{if(e.key===" "){stopKey(e);press("parry");}else if(e.key==="Shift"){stopKey(e);press("dodge");}};
     const frame=()=>{
       if(resolved||closed)return;

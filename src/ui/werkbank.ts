@@ -50,10 +50,14 @@ export class Bench {
       const proc = select("Vorgang für Schritt " + (i + 1), "proc-" + i, procs.map(p => [p, PROCESS_LABEL[p]]), st.process, value => {
         this.steps[i] = {...st, process: value as Process}; v.refresh();
       });
-      const li = h("li", "step", h("strong", "", matName(s, st.material)), row(dose, s.ring >= 1 ? proc : null,
+      const grab=h("span","drag-handle","⠿");
+      grab.title="Schritt "+(i+1)+" ziehen";
+      grab.setAttribute("aria-hidden","true");grab.draggable=enabled;
+      const li = h("li", "step", h("div","step-head",grab,h("strong", "", matName(s, st.material))), row(dose, s.ring >= 1 ? proc : null,
         button("↑", () => move(i,i-1), { disabled: i === 0, title: "Schritt nach oben", key: "up-" + i }),
         button("↓", () => move(i,i+1), { disabled: i === this.steps.length-1, title: "Schritt nach unten", key: "down-" + i }),
         button("Entfernen", () => { this.steps.splice(i,1); v.refresh(); }, {key:"rm-"+i})));
+      li.querySelectorAll<HTMLButtonElement>("button").forEach(b=>b.setAttribute("aria-label",b.title?b.title+" "+(i+1):"Schritt "+(i+1)+" entfernen"));
       li.draggable = enabled;
       li.addEventListener("dragstart", e => e.dataTransfer?.setData("text/step", String(i)));
       li.addEventListener("dragover", e => { if (enabled && e.dataTransfer?.types.includes("text/step")) e.preventDefault(); });
@@ -88,10 +92,10 @@ export class Bench {
         const tone = colour?.sign ? (colour.sign > 0 ? "warm" : "cold") : heat?.sign ? (heat.sign > 0 ? "warm" : "cold") : "neutral";
         const mark = h("div", `brew-mark ${tone} ${this.animate ? "steam" : ""}`, icon("flask"));
         this.animate = false;
-        root.append(h("article", `result ${obs.backfire ? "bad" : ""}`, mark, h("h3","","Versuch #" + r.fact.id), h("p","observation",describeObservation(obs)),
-          obs.warning ? h("p","danger", "Vorsicht: " + obs.warning) : null,
-          obs.backfire ? h("p","danger","Rückschlag: " + obs.backfire) : null,
-          obs.signs.length ? h("p","dim", "Zeichen: " + obs.signs.join(" · ")) : null,
+        root.append(h("article", `result ${obs.backfire ? "bad" : ""}`, mark, h("h3","","Versuch #" + r.fact.id + (obs.backfire ? " · Rückschlag" : "")),
+          h("p", "observation" + (obs.backfire || obs.warning ? " danger" : ""),describeObservation(obs)),
+          obs.backfire && obs.warning ? h("p","danger", "Vorsicht: " + obs.warning) : null,
+          obs.backfire && obs.signs.length ? h("p","dim", "Zeichen: " + obs.signs.join(" · ")) : null,
           r.potion ? h("p","success", `Abgefüllt: ${r.potion.name} · ${FORM_NAME[r.potion.form] ?? r.potion.form}`) : !obs.backfire ? h("p","dim","Nur eine Probe. Nichts abgefüllt.") : null));
       }
     }

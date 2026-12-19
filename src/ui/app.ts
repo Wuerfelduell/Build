@@ -8,6 +8,7 @@ import { icon, type IconName } from "./icons.ts";
 import { Bench } from "./werkbank.ts";
 import { Notebook } from "./notizbuch.ts";
 import { Books } from "./buecher.ts";
+import { WorldControls } from "./weltbedienung.ts";
 import type { View } from "./views.ts";
 
 export type Tab = "werkbank" | "notizbuch" | "anliegen" | "vorrat" | "laternen" | "lehrbuch" | "protokoll";
@@ -37,21 +38,25 @@ export class App {
   private hud=document.getElementById("hud")!;
   private toastBox=document.getElementById("toast")!;
   private stats=h("div","hud-stats");
+  private mobileFog=h("div","hud-mobile-fog");
   private body=h("div","body");
   private nav=h("nav","book-tabs");
   private booksButton:HTMLButtonElement;
   private pauseButton:HTMLButtonElement;
   private lastContext="";
   private archiveOpen=new Set<string>();
+  private worldControls:WorldControls;
 
   constructor(private g:Game){
     this.run=g.s;
+    this.worldControls=new WorldControls();
     this.booksButton=button("Bücher",()=>this.isOpen()?this.close():this.open(this.tab),{cls:"books-button",key:"books"});
     this.booksButton.prepend(icon("book"));
     this.booksButton.setAttribute("aria-controls","panel");
     this.booksButton.setAttribute("aria-expanded","false");
     this.pauseButton=button("Pause",()=>this.pause(),{cls:"pause-button",title:"Umschalt+Leertaste",key:"pause"});
-    this.hud.append(this.stats,this.pauseButton,this.booksButton);
+    this.stats.tabIndex=0;this.stats.setAttribute("aria-label","Tagesdaten und Nebelstufe");
+    this.hud.append(this.stats,this.mobileFog,this.pauseButton,this.booksButton);
     this.nav.setAttribute("aria-label","Bücher");
     for(const [tab,label,key,symbol] of TABS){
       const b=button("",()=>this.open(tab),{key:"tab-"+tab,title:label+" ("+key+")"});
@@ -107,7 +112,7 @@ export class App {
     if(this.s.lost||document.querySelector(".kampf,.lost"))return;
     this.syncRun();
     const switched=this.tab!==tab||!this.isOpen();
-    this.tab=tab;this.panel.hidden=false;this.panel.dataset.tab=tab;
+    this.worldControls.releaseAll();this.tab=tab;this.panel.hidden=false;this.panel.dataset.tab=tab;
     this.booksButton.setAttribute("aria-expanded","true");
     this.render();
     if(switched){this.body.scrollTop=0;this.nav.querySelector<HTMLButtonElement>('[data-tab="'+tab+'"]')?.focus({preventScroll:true});}
@@ -126,10 +131,12 @@ export class App {
   }
   renderHud(){
     this.syncRun();
+    this.worldControls.showExpedition(!!this.s.journey);
     const s=this.s,location={werkstatt:"Werkstatt",garten:"Garten",dorf:"Letzthof"}[this.g.where];
-    const fog=meter(s.fog,BALANCE.fogLossLevel,s.fog>=7?"high-fog":"fog-meter","Nebelstufe");
+    const fog=()=>meter(s.fog,BALANCE.fogLossLevel,s.fog>=7?"high-fog":"fog-meter","Nebelstufe");
     const stat=(label:string,value:string|number)=>h("span","hud-stat",h("span","hud-label",label),h("strong","",value));
-    this.stats.replaceChildren(stat("Tag",day(s)),stat(clockText(s.time),PHASE_LABEL[phase(s)]),stat("Wetter",WEATHER_LABEL[s.weather]),stat("Mond",MOON_LABEL[moonOf(day(s))]),h("span","hud-stat fog-stat",h("span","hud-label","Nebel "+s.fog+"/"+BALANCE.fogLossLevel),fog),stat("Ring",s.ring),stat("Münzen",s.coins),stat("Ort",location));
+    this.stats.replaceChildren(stat("Tag",day(s)),stat(clockText(s.time),PHASE_LABEL[phase(s)]),stat("Wetter",WEATHER_LABEL[s.weather]),stat("Mond",MOON_LABEL[moonOf(day(s))]),h("span","hud-stat fog-stat",h("span","hud-label","Nebel "+s.fog+"/"+BALANCE.fogLossLevel),fog()),stat("Ring",s.ring),stat("Münzen",s.coins),stat("Ort",location));
+    this.mobileFog.replaceChildren(h("span","hud-label","Nebel "+s.fog+"/"+BALANCE.fogLossLevel),fog());
     this.pauseButton.textContent=this.g.paused?"Fortsetzen":"Pause";
     this.pauseButton.setAttribute("aria-pressed",String(this.g.paused));
     if(this.isOpen() && this.lastContext!==this.context())this.render();
