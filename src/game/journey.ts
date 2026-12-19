@@ -70,12 +70,27 @@ export function endJourney(s: RunState): void {
   s.journey = null;
 }
 
+/**
+ * The ring's boss guards the destination of the first journey into that ring (docs/KAMPF.md): returns the ring whose
+ * boss stands at this journey's destination, or null. Beaten bosses stay beaten for the run.
+ */
+export function bossAt(s: RunState): number | null {
+  const j = s.journey;
+  if (!j) return null;
+  const ring = Math.min(j.ring, s.ring);
+  return (s.bossesBeaten ?? []).includes(ring) ? null : ring;
+}
+
 /** After a fight: spent potions are gone; a loss sends you home and the fog rises. */
 export function afterFight(s: RunState, f: Fight): void {
   s.potions = s.potions.filter((p) => !f.spent.includes(p.id));
   zaehle(s, "potionsUsed", f.spent.length);
   zaehle(s, f.outcome === "won" ? "fightsWon" : f.outcome === "fled" ? "fightsFled" : "fightsLost");
-  if (f.outcome === "won") { s.achievements.push("fight"); log(s, `Du hast ${f.creature.name} im Nebel vertrieben.`, "win"); }
+  if (f.outcome === "won" && f.creature.boss) {
+    s.bossesBeaten = [...(s.bossesBeaten ?? []), f.creature.ring];
+    s.achievements.push("boss");
+    log(s, `${f.creature.name.charAt(0).toUpperCase() + f.creature.name.slice(1)} ist fort. Der Weg hinter ihr liegt offen, und in Letzthof erzählt man es sich bis in die Nacht.`, "win");
+  } else if (f.outcome === "won") { s.achievements.push("fight"); log(s, `Du hast ${f.creature.name} im Nebel vertrieben.`, "win"); }
   if (f.outcome === "lost") {
     s.fog = Math.min(10, s.fog + KAMPF.fogOnDefeat);
     s.journey = null;

@@ -105,6 +105,8 @@ export type RunState = {
   /** Things the UI should celebrate (General Knowledge hooks): quest, lamp, codex, ring. */
   achievements: string[];
   usedLines: string[];
+  /** Rings whose boss (src/combat/wesen.ts) the keeper has beaten in this run. Optional for older saves. */
+  bossesBeaten?: number[];
 };
 
 /** Potion forms as the run stores them (and the request format uses them). The magic and combat use the German names. */

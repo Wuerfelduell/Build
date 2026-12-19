@@ -1,6 +1,6 @@
 import { EFFECTS } from "../magic/index.ts";
 import { KAMPF, QTE, WINDOW, type Grade } from "../combat/werte.ts";
-import { canAct, endRound, enemyPlan, enemyResolve, judgeDefense, judgeTiming, makeZone, playerAct, potionAction, tells, type Action, type Fight, type PotionLike } from "../combat/fight.ts";
+import { canAct, endRound, enemyPlan, enemyResolve, fightTells, intentOf, judgeDefense, judgeTiming, makeZone, playerAct, potionAction, statusList, type Action, type Fight, type PotionLike } from "../combat/fight.ts";
 import { button, empty, h, meter, row } from "./dom.ts";
 import { icon } from "./icons.ts";
 
@@ -34,9 +34,11 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
     const k=f.keeper,c=f.creature;
     const concentration=h("div","concentration",...Array.from({length:KAMPF.apMax},(_,i)=>h("span",i<k.ap?"filled":"")));
     concentration.setAttribute("aria-label",`Sammlung ${k.ap} von ${KAMPF.apMax}`);
-    const status=[f.salve?`Gesalbter Stock · ${f.salve.strikes} Schläge`:"",f.smoke?`Rauch · ${f.smoke.turns} Runden`:"",f.ward?`Bann · ${f.ward.turns} Runden`:"",k.kTurns?`Trankwirkung · ${k.kTurns} Runden`:""].filter(Boolean);
+    const st=statusList(f),intent=intentOf(f);
+    const status=[f.salve?`Gesalbter Stock · ${f.salve.strikes} Schläge`:"",f.smoke?`Rauch · ${f.smoke.turns} Runden`:"",f.ward?`Bann · ${f.ward.turns} Runden`:"",k.kTurns?`Trankwirkung · ${k.kTurns} Runden`:"",...st.keeper].filter(Boolean);
+    const plan=h("p","intent"+(intent?.behaviour==="schwer"?" danger":""),intent?`Als Nächstes: ${intent.short}`:"Du weißt nicht, was es vorhat.");
     head.replaceChildren(h("div","fight-round",h("span","dim small","Abseits des Pfads"),h("strong","","Runde "+f.round)),
-      h("div","kopf",h("section","combatant foe",h("h2","",cap(c.name)),h("div","creature-sign",icon("eye")),meter(c.hp,c.hpMax,"foe","Leben der Kreatur"),h("p","small dim",`${c.hp}/${c.hpMax} Leben`),h("ul","tells",...tells(f.world,f.ring,c.C).map(t=>h("li","",cap(t))))),
+      h("div","kopf",h("section","combatant foe"+(c.boss?" boss":""),h("h2","",cap(c.name)),h("div","creature-sign",icon("eye")),meter(c.hp,c.hpMax,"foe","Leben der Kreatur"),h("p","small dim",`${c.hp}/${c.hpMax} Leben`),plan,h("div","status-list",...st.creature.map(t=>h("span","chip",t))),h("ul","tells",...fightTells(f).map(t=>h("li","",cap(t))))),
       h("section","combatant you",h("h2","","Du"),h("div","keeper-sign",icon("shield")),meter(k.hp,k.hpMax,"you","Dein Leben"),h("p","small dim",`${k.hp}/${k.hpMax} Leben`),h("span","small dim","Sammlung"),concentration,h("div","status-list",...status.map(t=>h("span","chip",t))))));
     logs.replaceChildren(...f.log.slice(-7).map(l=>h("li",l.kind,l.text)));
   };
@@ -114,7 +116,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
     if(closed)return;
     if(f.outcome||i>=attacks.length){endRound(f);choose();return;}
     const attack=attacks[i]!;
-    const typ=attack.axis<0?"Wucht":f.world.axes[attack.axis]!.poles[attack.sign>0?1:0];
+    const typ=(attack.kind==="echo"?"Echo · ":attack.kind==="heavy"?"Schwer · ":"")+(attack.axis<0?"Wucht":f.world.axes[attack.axis]!.poles[attack.sign>0?1:0]);
     const ring=h("div","ring"),core=h("div","ring-core");
     const ringWrap=h("div","ring-wrap",h("div","ring-label",""+typ),ring,core);
     ringWrap.setAttribute("aria-label","Angriff: "+typ);

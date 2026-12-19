@@ -1,11 +1,11 @@
 // Starts the Phaser world and connects it to the game: spots open panel tabs, the gate leads to expeditions, fog off the
 // path starts a fight.
 import Phaser from "phaser";
-import { spawnCreature, startFight } from "../combat/fight.ts";
+import { spawnBoss, spawnCreature, startFight, type Creature, type Fight } from "../combat/fight.ts";
 import { KAMPF } from "../combat/werte.ts";
-import { GRENZE_ID, afterFight, arrive, endJourney, find, startGrenze, startJourney } from "../game/journey.ts";
+import { GRENZE_ID, afterFight, arrive, bossAt, endJourney, find, startGrenze, startJourney } from "../game/journey.ts";
 import { merkmalSehen, nebelOf } from "../game/nebel.ts";
-import { speak, toCombatPotion, villagerOf } from "../game/run.ts";
+import { conditions, speak, toCombatPotion, villagerOf } from "../game/run.ts";
 import { station, usable } from "../game/stationen.ts";
 import type { App, Game } from "../ui/app.ts";
 import { runFightUi } from "../ui/kampf.ts";
@@ -79,6 +79,16 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
         app.open("anliegen");
         break;
       case "ziel": {
+        // The ring's boss guards the first destination of that ring (docs/KAMPF.md)
+        const bossRing = s.journey && !s.requests.find((r) => r.id === s.journey!.requestId)?.journeyDone ? bossAt(s) : null;
+        const boss = bossRing !== null && !fighting ? spawnBoss(s.world, bossRing, conditions(s)) : null;
+        if (boss) {
+          fight(boss, (done) => {
+            if (done.outcome === "won") { const text = arrive(s, g.c); if (text) g.toast(text, "voice"); }
+            else if (done.outcome === "fled") { g.toast(`Du weichst zurück. ${cap(boss.name)} wartet am Ziel.`, "fog"); scene!.pushBack(1); }
+          });
+          break;
+        }
         const text = arrive(s, g.c);
         if (text) g.toast(text, "voice");
         app.render();
@@ -112,28 +122,36 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
     app.renderHud();
   };
 
-  const onFogStep = (tile: { x: number; y: number }, n: 1 | 2) => {
-    const s = g.s, j = s.journey;
-    if (fighting || !j) return;
+  /** Runs a fight against c; after() sees the result before the HUD redraws and the game saves. */
+  const fight = (c: Creature, after: (done: Fight) => void) => {
+    const s = g.s;
     fighting = true;
-    // Creatures are as strong as what you can brew: never above the ring you have opened
-    const ring = Math.min(j.ring, s.ring);
-    const c = spawnCreature(s.world, ring, `${j.requestId}:${tile.x},${tile.y}`);
-    const f = startFight(s.world, ring, c, keeperHp, `${s.seed}:${s.time}`);
+    const f = startFight(s.world, c.ring, c, keeperHp, `${s.seed}:${s.time}`);
     const potions = s.potions.map((p) => toCombatPotion(s, p));
     runFightUi(f, potions, (done) => {
       fighting = false;
       keeperHp = Math.max(1, done.keeper.hp);
       afterFight(s, done);
-      if (done.outcome === "won") scene!.clearFog(tile);
-      if (done.outcome === "fled") scene!.pushBack(n);
+      after(done);
       if (done.outcome === "lost") { keeperHp = KAMPF.keeperHp; scene!.showDorf(); const tor = scene!.karte.spots.find((x) => x.kind === "tor"); if (tor) scene!.showDorf({ x: tor.x, y: tor.y - 1 }); }
-      else scene!.pushBack(n);
       app.renderHud();
       app.render();
       g.save();
     });
   };
+
+  const onFogStep = (tile: { x: number; y: number }, n: 1 | 2) => {
+    const s = g.s, j = s.journey;
+    if (fighting || !j) return;
+    // Creatures are as strong as what you can brew: never above the ring you have opened. Tonight shapes them.
+    const ring = Math.min(j.ring, s.ring);
+    const c = spawnCreature(s.world, ring, `${j.requestId}:${tile.x},${tile.y}`, conditions(s));
+    fight(c, (done) => {
+      if (done.outcome === "won") scene!.clearFog(tile);
+      if (done.outcome !== "lost") scene!.pushBack(n);
+    });
+  };
+  const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
   const game = new Phaser.Game({
     type: Phaser.AUTO,
