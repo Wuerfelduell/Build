@@ -299,3 +299,6 @@ body:has(#panel:not([hidden])) .world-controls,body:has(.kampf,.lost,#laden:not(
 .item-head .icon.pix {width:32px;height:32px}
 .chip .icon.pix {width:16px;height:16px;margin-right:.25rem}
 .book-tabs .icon.pix,.books-button .icon.pix {width:24px;height:24px}
+
+/* At a station only its own screen shows: no book tabs. */
+#panel.at-station .book-tabs { display: none; }

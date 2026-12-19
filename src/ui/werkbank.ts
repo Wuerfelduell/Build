@@ -10,6 +10,11 @@ export class Bench {
   steps: Step[] = [];
   vessel = "clay";
   heat: Heat = "none";
+  /** The fire station: only the flame for the next brew. */
+  fire(v: View) {
+    return h("section", "stores", h("h2", "", "Feuerstelle"), h("p", "dim", "Die Flamme gilt für das nächste Gebräu an der Werkbank."),
+      field("Flamme", select("Flamme", "heat", (["none","low","high"] as const).map(x => [x, HEAT_LABEL[x]]), this.heat, value => { this.heat = value as Heat; v.changed("Flamme: " + HEAT_LABEL[this.heat] + "."); })));
+  }
   probe = false;
   last: BrewResult | null = null;
   private animate = false;
@@ -77,7 +82,7 @@ export class Bench {
     }, {disabled: !enabled || !this.steps.length || lack, cls:"primary", key:"brew"});
     brew.prepend(icon("flask"));
     vessel.append(h("div", "form-grid", field("Gefäß", select("Gefäß", "vessel", s.vessels.map(id => [id, vesselById(id).name + (unlocked(g.known, "cap:"+id) ? ` · trägt ${vesselById(id).capacity}` : "")]), this.vessel, value => {this.vessel=value;})),
-      s.ring >= 1 ? field("Flamme", select("Flamme", "heat", (["none","low","high"] as const).map(x => [x, HEAT_LABEL[x]]), this.heat, value=>{this.heat=value as Heat;})) : null),
+      s.ring >= 1 ? h("p", "small dim", "Flamme: " + HEAT_LABEL[this.heat] + " (an der Feuerstelle einstellen)") : null),
       h("label", "check", probe, "nur eine Probe"),
       lack ? h("p","danger","Dafür reicht dein Vorrat nicht.") : document.createTextNode(""),
       row(brew, button("Leeren", () => { this.steps=[]; v.refresh(); }, {disabled: !this.steps.length, key:"clear"}), h("span","dim small",PHASE_LABEL[phase(s)])));

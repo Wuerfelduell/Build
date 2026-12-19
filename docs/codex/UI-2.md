@@ -52,9 +52,10 @@ Schneide die Ausschnitte beim Laden in eigene Texturen (Phaser: `textures.addSpr
 
 Gebraut, gepflanzt und gekauft wird an **Stationen in der Welt**, zu denen man hinläuft. Die Liste und welche Station welchen Bildschirm öffnet, steht in `docs/STATIONEN.md`. Für dich heißt das:
 
-- Es gibt keine große „Bücher“-Leiste mit allen Reitern mehr als Hauptweg. Die Werkbank öffnet sich an der Werkbank, die Beete am Beet, der Krämer am Krämerstand, die Laternen am Laternenpfahl, das Lehrbuch am Pult in der Kapelle.
-- Bildschirme an Stationen sind **schmal und neben der Station**: ein Rahmen, der einen Teil des Bilds bedeckt (rechts oder unten, je nach Platz), die Welt bleibt sichtbar und die Figur steht davor. Weggehen (mehr als 2 Felder) schließt den Bildschirm.
-- Was man **mit sich trägt**, bleibt als Buch erreichbar, auch unterwegs: **Notizbuch** (Befunde, Vergleich, Theorien), **Anliegen** (Liste mit Nachfragen und Übergeben, wenn man vor dem Bewohner steht), **Vorrat** (nur ansehen) und **Protokoll**. Öffnen mit N/V/Q/P und über einen kleinen Buch-Knopf im HUD.
+- **Stationsbildschirme sind an ihren Ort gebunden** (Seb: „die UI von der Werkbank soll vom Beet aus natürlich nicht erreichbar sein“). Am Beet gibt es nur dieses eine Beet, ohne Reiter und ohne Weg zur Werkbank oder zu einem anderen Bildschirm. Die Engine macht das schon so: `App.openStation(id, ort)` öffnet den Bildschirm der Station, `App.open(tab)` öffnet nur Bücher und weigert sich bei Stationsbildschirmen, `App.leftStation(feld)` schließt den Bildschirm, sobald die Figur mehr als 2,5 Felder weg ist. Behalte genau dieses Verhalten bei.
+- Welche Station welchen Bildschirm hat, steht in `STATION_SCREEN` in `src/ui/app.ts` (Werkbank: brauen; Feuerstelle: Flamme; Regal: Inventar; Messtisch: Instrumente; Beet: nur dieses Beet; Brunnen: sammeln; Krämerstand: kaufen; Laternenpfahl: Laternen; Pult in der Kapelle: Lehrbuch; Haus: Anliegen).
+- Stationsbildschirme sind **schmal und neben der Station**: ein Rahmen, der einen Teil des Bilds bedeckt (rechts oder unten, je nach Platz), die Welt bleibt sichtbar und die Figur steht davor.
+- Was man **mit sich trägt**, sind die vier Bücher, überall zu öffnen, auch unterwegs: **Notizbuch** (N: Befunde, Vergleich, Theorien), **Anliegen** (Q: Liste mit Nachfragen und Übergeben), **Inventar** (I oder V: Zutaten, Fläschchen, Saatgut, Gefäße, Instrumente, Münzen; nur ansehen) und **Protokoll** (P). Öffnen mit den Tasten und über einen kleinen Buch-Knopf im HUD. Die alten Tasten B, L und K für Werkbank, Laternen und Lehrbuch gibt es nicht mehr.
 - Im Kampf gibt es keine Bücher.
 
 ## Palette
@@ -110,8 +111,9 @@ Dann ein Rundgang mit Playwright (`npx vite`, `/?seed=PROBE-1&neu`, gesteuert ü
 2. Im DOM gibt es außer dem Canvas (und auf Touch-Geräten dem kurz genutzten Eingabefeld) keine sichtbaren Elemente: `document.querySelectorAll('body *:not(canvas):not(script)')` sichtbar = 0, abgesehen von den Phaser-Containern.
 3. Alle Rahmen sind scharf: Positionen und Größen sind Vielfache von `k`, kein Rahmen ist gestaucht oder unscharf (Pixelvergleich eines Rahmenausschnitts mit der Vorlage).
 4. Text ist Pixelify Sans (Prüfung: `document.fonts.check('16px "Pixelify Sans"')` ist wahr, bevor der erste Text gezeichnet wird) und hat überall mindestens 4.5:1 Kontrast zum Untergrund.
-5. Der ganze Ablauf aus `UI.md` funktioniert unverändert, jetzt über Stationen: zur Werkbank gehen und brauen, im Notizbuch vergleichen und eine Theorie anpinnen (mit eigenem Notiztext über das Phaser-Textfeld), Anliegen beim Bewohner nachfragen und übergeben, am Beet pflanzen und mit `debugAdvance(1200)` ernten, Laterne anzünden, Expedition mit Kampf, Fläschchen im Kampf werfen.
+5. Der ganze Ablauf aus `UI.md` funktioniert unverändert, jetzt über Stationen: in die Werkstatt gehen und an der Werkbank brauen (Flamme ab Ring 1 an der Feuerstelle), im Notizbuch vergleichen und eine Theorie anpinnen (mit eigenem Notiztext über das Phaser-Textfeld), Anliegen beim Bewohner nachfragen und übergeben, am Beet pflanzen und mit `debugAdvance(1200)` ernten, Laterne anzünden, Expedition mit Kampf, Fläschchen im Kampf werfen.
 6. Alles ist mit Tastatur allein und mit Touch allein bedienbar (Rundgang je einmal nur mit Tasten, einmal nur mit Klicks bzw. Tippen).
 7. Die HTML-UI-Dateien sind gelöscht, nichts importiert sie mehr.
+8. An jeder Station ist nur ihr eigener Bildschirm erreichbar (am Beet keine Werkbank, kein Laden, keine Reiter), und Weggehen schließt ihn. Das Inventar geht überall auf.
 
 Zweig `codex/ui-2` vom PR-1-Zweig `claude/project-thread-hf0vqz`. Commit nach jedem grünen Stapel, kurze deutsche Nachricht. Am Ende: Screenshots in `docs/codex/ui-2/` und eine Abschlussnotiz (was fehlt, welche Engine-Wünsche du hast) in `docs/codex/UI-2-wuensche.md`.

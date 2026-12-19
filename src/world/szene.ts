@@ -344,6 +344,7 @@ export class WeltSzene extends Phaser.Scene {
 
   private updatePrompt() {
     const p = this.players[0];
+    if (p) this.app.leftStation(this.feet(p));
     if (!p || this.hooks.blocking()) { this.prompt.hidden = true; return; }
     const sp = this.nearSpot(p);
     if (!sp) { this.prompt.hidden = true; return; }

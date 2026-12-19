@@ -24,8 +24,8 @@ Gebraut, gepflanzt, gesammelt und gekauft wird an **Stationen**, zu denen man hi
 ## Schnittstelle
 
 - Die Welt legt für jede Station einen `Spot` an (`src/world/karte.ts`). E oder `Game.use()` vor dem Spot ruft `onSpot`, das ruft `app.openStation(id)`.
-- Die UI zeigt für jede Station ihren eigenen schmalen Bildschirm neben der Station. Weggehen schließt ihn.
-- Die heutige HTML-UI bildet `openStation` noch auf ihre Reiter ab. UI-2 (`docs/codex/UI-2.md`) baut die eigenen Bildschirme in Phaser.
+- Die UI zeigt für jede Station nur ihren eigenen Bildschirm, ohne Reiter zu anderen (`App.openStation`, `STATION_SCREEN`). `App.open` öffnet nur die vier Bücher (Notizbuch, Anliegen, Inventar, Protokoll). Mehr als 2,5 Felder weg schließt den Bildschirm (`App.leftStation`).
+- Die heutige HTML-UI macht das schon so. UI-2 (`docs/codex/UI-2.md`) baut die eigenen Bildschirme in Phaser.
 
 ## Stufen
 

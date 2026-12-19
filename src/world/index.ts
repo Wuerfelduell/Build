@@ -45,7 +45,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
       case "station": {
         const id = sp.station!;
         if (!usable(id, s.ring)) { g.toast(id === "feuer" ? "Die Feuerstelle ist kalt. Mit dem ersten Ring lernst du, eine Flamme zu halten." : "Das geht hier noch nicht.", "fog"); break; }
-        app.openStation(id);
+        app.openStation(id, sp);
         break;
       }
       case "ausgang": {
@@ -56,11 +56,11 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
         app.renderHud();
         break;
       }
-      case "beet": g.where = "garten"; app.renderHud(); app.openStation("beet"); break;
-      case "brunnen": g.where = "dorf"; app.openStation("brunnen"); break;
-      case "kraemer": g.where = "dorf"; app.openStation("kraemer"); break;
-      case "laterne": app.openStation("laterne"); break;
-      case "kapelle": g.toast("In der Kapelle ist es kalt. Auf dem Pult liegt das Lehrbuch, das keiner geschrieben hat.", "fog"); app.openStation("lehrbuch"); break;
+      case "beet": g.where = "garten"; app.renderHud(); app.openStation("beet", sp); break;
+      case "brunnen": g.where = "dorf"; app.openStation("brunnen", sp); break;
+      case "kraemer": g.where = "dorf"; app.openStation("kraemer", sp); break;
+      case "laterne": app.openStation("laterne", sp); break;
+      case "kapelle": g.toast("In der Kapelle ist es kalt. Auf dem Pult liegt das Lehrbuch, das keiner geschrieben hat.", "fog"); app.openStation("lehrbuch", sp); break;
       case "haus": {
         const v = s.villagers.find((x) => x.house === sp.index);
         const def = v && villagerOf(g.c, v.id);

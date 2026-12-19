@@ -36,26 +36,54 @@ export class Books {
     }
     return root;
   }
-  stores(v:View) {
-    const {g}=v,s=g.s, outside=g.where!=="werkstatt";
-    const stock=h("div","stock-list",...Object.entries(s.stock).filter(([,n])=>n>0).map(([m,n])=>h("span","chip",art("mat:"+m,"flask"),matName(s,m)+" ×"+n)));
-    const sources=Object.entries(s.sources).map(([m,n])=>card(h("div","item-head",art("mat:"+m,"flask"),h("strong","",matName(s,m)),h("span","dim small",n+" bereit")),button("Sammeln",()=>{if(g.where==="werkstatt")return;const count=gather(s,m);v.changed(count?`${count}× ${matName(s,m)} gesammelt.`:"Hier ist nichts mehr.");},{disabled:!outside||!n,key:"gather-"+m})));
+  /** Inventory: what the keeper carries (ingredients, potions, vessels, instruments, coins). A book: open anywhere. */
+  inventory(v:View) {
+    const {g}=v,s=g.s;
+    const stock=Object.entries(s.stock).filter(([,n])=>n>0);
+    const seeds=s.world.materials.filter(m=>m.plant&&(s.stock[m.id]??0)>0);
+    return h("section","stores",heading("Inventar"),
+      h("p","dim",s.coins+" Münzen"),
+      h("h3","","Zutaten"),stock.length?h("div","stock-list",...stock.map(([m,n])=>h("span","chip",art("mat:"+m,"flask"),matName(s,m)+" ×"+n))):empty("Keine Zutaten dabei."),
+      h("h3","","Fläschchen ("+s.potions.length+")"),s.potions.length?h("div","stock-list",...s.potions.map(p=>h("span","chip",icon("flask"),p.name))):empty("Kein Fläschchen abgefüllt."),
+      h("h3","","Saatgut"),seeds.length?h("div","stock-list",...seeds.map(m=>h("span","chip",art("mat:"+m.id,"sprout"),m.name))):empty("Kein Saatgut."),
+      h("h3","","Gefäße"),h("div","stock-list",...s.vessels.map(id=>h("span","chip",art("ves:"+id,"flask"),VESSELS.find(x=>x.id===id)?.name??id))),
+      h("h3","","Instrumente"),s.instruments.length?h("div","stock-list",...s.instruments.map(ch=>h("span","chip",art("ins:"+ch,"eye"),INSTRUMENT_FOR[ch].name))):empty("Noch keine Instrumente."));
+  }
+  /** One garden bed, only at that bed. */
+  bed(v:View, i:number) {
+    const s=v.g.s, b=s.beds[i];
+    if(!b)return h("section","stores",heading("Beet"),empty("Hier ist kein Beet."));
     const plants=s.world.materials.filter(m=>m.plant&&(s.stock[m.id]??0)>0).map(m=>[m.id,m.name] as const);
-    const beds=s.beds.map((b,i)=>{
-      const node=card(h("div","item-head",icon("sprout"),h("strong","","Beet "+(i+1))));
-      if(b.material){
-        const left=Math.max(0,BALANCE.growDays-(day(s)-b.planted));
-        node.append(h("p","",matName(s,b.material)),left?h("p","dim",`Wächst · noch ${left} ${left===1?"Tag":"Tage"}`):h("p","success","Reif"),
-          button("Ernten",()=>{const n=harvest(s,i);v.changed(n?`${n} geerntet.`:"Noch nicht reif.");},{disabled:!!left,key:"harvest-"+i}));
-      }else{
-        const sel=this.selection("bed-"+i,"Saatgut für Beet "+(i+1),plants);
-        node.append(h("p","dim","Das Beet liegt leer."),field("Saatgut",sel),button("Pflanzen",()=>{const ok=plant(s,i,sel.value);v.changed(ok?"Gesät.":"Das lässt sich nicht säen.",ok?"info":"danger");},{disabled:!plants.length,key:"plant-"+i}));
-      }return node;
-    });
+    const node=card(h("div","item-head",b.material?art("mat:"+b.material,"sprout"):icon("sprout"),h("strong","","Beet "+(i+1))));
+    if(b.material){
+      const left=Math.max(0,BALANCE.growDays-(day(s)-b.planted));
+      node.append(h("p","",matName(s,b.material)),left?h("p","dim",`Wächst · noch ${left} ${left===1?"Tag":"Tage"}`):h("p","success","Reif"),
+        button("Ernten",()=>{const n=harvest(s,i);v.changed(n?`${n} geerntet.`:"Noch nicht reif.");},{disabled:!!left,key:"harvest-"+i}));
+    }else{
+      const sel=this.selection("bed-"+i,"Saatgut für Beet "+(i+1),plants);
+      node.append(h("p","dim","Das Beet liegt leer."),field("Saatgut",sel),button("Pflanzen",()=>{const ok=plant(s,i,sel.value);v.changed(ok?"Gesät.":"Das lässt sich nicht säen.",ok?"info":"danger");},{disabled:!plants.length,key:"plant-"+i}));
+    }
+    return h("section","stores",heading("Beet "+(i+1)),node);
+  }
+  /** Well and wayside: gathering, only there. */
+  gather(v:View) {
+    const s=v.g.s;
+    const sources=Object.entries(s.sources).map(([m,n])=>card(h("div","item-head",art("mat:"+m,"flask"),h("strong","",matName(s,m)),h("span","dim small",n+" bereit")),button("Sammeln",()=>{const count=gather(s,m);v.changed(count?`${count}× ${matName(s,m)} gesammelt.`:"Hier ist nichts mehr.");},{disabled:!n,key:"gather-"+m})));
+    return h("section","stores",heading("Brunnen und Wegrand"),sources.length?h("div","item-grid",...sources):empty("Hier wächst gerade nichts."));
+  }
+  /** The shopkeeper's stall: buying, only there. */
+  shop(v:View) {
+    const s=v.g.s;
     const buy=(name:string,description:string,price:number,owned:boolean,action:()=>void,key:string,pic?:Element)=>card(h("div","item-head",pic??null,h("strong","",name),h("span","dim",owned?"✓ Gekauft":price+" Münzen")),h("p","small dim",description),!owned?button("Kaufen",action,{disabled:s.coins<price,key}):null);
-    const instruments=channels(s).map(ch=>buy(INSTRUMENT_FOR[ch].name,"Zeigt "+CHANNEL_LABEL[ch]+" genau.",INSTRUMENT_FOR[ch].price,s.instruments.includes(ch),()=>{if(buyInstrument(s,ch))v.changed("Neues Instrument: "+INSTRUMENT_FOR[ch].name+".","win");},"instrument-"+ch,art("ins:"+ch,"eye")));
+    const instruments=channels(s).map(ch=>buy(INSTRUMENT_FOR[ch].name,"Zeigt "+CHANNEL_LABEL[ch]+" genau.",INSTRUMENT_FOR[ch].price,s.instruments.includes(ch),()=>{if(buyInstrument(s,ch))v.changed("Neues Instrument: "+INSTRUMENT_FOR[ch].name+". Es steht jetzt auf dem Messtisch.","win");},"instrument-"+ch,art("ins:"+ch,"eye")));
     const vessels=VESSELS.filter(x=>x.ring<=s.ring&&s.world.vessels.includes(x.id)).map(x=>buy(x.name,"Gefäß für die Werkbank",x.price,s.vessels.includes(x.id),()=>{if(buyVessel(s,x.id))v.changed("Neues Gefäß: "+x.name+".","win");},"buy-"+x.id,art("ves:"+x.id,"flask")));
-    return h("section","stores",heading("Vorrat & Garten"),h("h3","","Vorrat"),stock.childNodes.length?stock:empty("Der Vorrat ist leer."),h("h3","","Wegrand und Brunnen"),outside?null:h("p","notice","Sammeln geht nur draußen im Dorf."),h("div","item-grid",...sources),h("h3","","Beete"),h("div","item-grid",...beds),h("h3","","Krämer · "+s.coins+" Münzen"),h("h4","","Instrumente"),h("div","item-grid",...instruments),h("h4","","Gefäße"),h("div","item-grid",...vessels));
+    return h("section","stores",heading("Krämerstand · "+s.coins+" Münzen"),h("h3","","Instrumente"),h("div","item-grid",...instruments),h("h3","","Gefäße"),h("div","item-grid",...vessels));
+  }
+  /** Measuring table: the instruments you own and what they show. */
+  measure(v:View) {
+    const s=v.g.s;
+    const list=s.instruments.map(ch=>card(h("div","item-head",art("ins:"+ch,"eye"),h("strong","",INSTRUMENT_FOR[ch].name)),h("p","small dim","Zeigt "+CHANNEL_LABEL[ch]+" als genaue Zahl. Wirkt bei jedem Gebräu an der Werkbank.")));
+    return h("section","stores",heading("Messtisch"),list.length?h("div","item-grid",...list):empty("Der Tisch ist leer. Instrumente gibt es beim Krämer."));
   }
   lamps(v:View) {
     const s=v.g.s;

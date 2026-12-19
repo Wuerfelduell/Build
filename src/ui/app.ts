@@ -12,11 +12,18 @@ import { Books } from "./buecher.ts";
 import { WorldControls } from "./weltbedienung.ts";
 import type { View } from "./views.ts";
 
-export type Tab = "werkbank" | "notizbuch" | "anliegen" | "vorrat" | "laternen" | "lehrbuch" | "protokoll";
-const TABS: readonly [Tab,string,string,IconName][] = [
-  ["werkbank","Werkbank","B","flask"],["notizbuch","Notizbuch","N","book"],["anliegen","Anliegen","Q","hand"],
-  ["vorrat","Vorrat & Garten","V","sprout"],["laternen","Laternen","L","lantern"],["lehrbuch","Lehrbuch","K","eye"],["protokoll","Protokoll","P","log"]
+/** Books are carried and open anywhere; every other screen belongs to one station and opens only there. */
+export type Book = "notizbuch" | "anliegen" | "inventar" | "protokoll";
+export type StationScreen = "werkbank" | "flamme" | "messen" | "beet" | "sammeln" | "laden" | "laternen" | "lehrbuch";
+export type Tab = Book | StationScreen;
+const TABS: readonly [Book,string,string,IconName][] = [
+  ["notizbuch","Notizbuch","N","book"],["anliegen","Anliegen","Q","hand"],["inventar","Inventar","I","flask"],["protokoll","Protokoll","P","log"]
 ];
+const STATION_SCREEN: Record<StationId, Tab> = {
+  werkbank: "werkbank", feuer: "flamme", regal: "inventar", instrumente: "messen", beet: "beet", brunnen: "sammeln",
+  kraemer: "laden", laterne: "laternen", lehrbuch: "lehrbuch", haus: "anliegen",
+};
+const isBook = (t: Tab): t is Book => TABS.some(([b]) => b === t);
 export type Game = {
   s: RunState;
   readonly c: GameContent;
@@ -37,7 +44,9 @@ export type Game = {
 };
 
 export class App {
-  tab:Tab="werkbank";
+  tab:Tab="notizbuch";
+  /** The station whose screen is open (null: a book is open). Its place, to close the screen when the keeper walks away. */
+  station: { id: StationId; index?: number; x: number; y: number } | null = null;
   private bench = new Bench();
   private notebook = new Notebook();
   private books = new Books();
@@ -58,7 +67,7 @@ export class App {
   constructor(private g:Game){
     this.run=g.s;
     this.worldControls=new WorldControls({move:(dx,dy)=>g.move(dx,dy),use:()=>g.use()});
-    this.booksButton=button("Bücher",()=>this.isOpen()?this.close():this.open(this.tab),{cls:"books-button",key:"books"});
+    this.booksButton=button("Bücher",()=>this.isOpen()?this.close():this.open(isBook(this.tab)?this.tab:"notizbuch"),{cls:"books-button",key:"books"});
     this.booksButton.prepend(icon("book"));
     this.booksButton.setAttribute("aria-controls","panel");
     this.booksButton.setAttribute("aria-expanded","false");
@@ -88,7 +97,7 @@ export class App {
       if(e.key==="Escape"&&this.isOpen()){e.preventDefault();this.close();return;}
       if(e.key===" "&&e.shiftKey&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();this.pause();return;}
       if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||(e.target instanceof HTMLElement && (e.target.closest("input,textarea,select,[contenteditable=true]"))))return;
-      const t=TABS.find(([, ,key])=>key.toLowerCase()===e.key.toLowerCase());
+      const t=TABS.find(([, ,key])=>key.toLowerCase()===e.key.toLowerCase())??(e.key.toLowerCase()==="v"?TABS[2]:undefined);
       if(t){e.preventDefault();this.open(t[0]);}
     });
     // Bei Texteingaben erhalten native Felder die Zeichen, nicht die Welt.
@@ -106,11 +115,18 @@ export class App {
   private syncRun(){
     if(this.run===this.s)return;
     this.run=this.s;this.bench=new Bench();this.notebook=new Notebook();this.books=new Books();this.archiveOpen.clear();this.lastContext="";
-    this.close();this.tab="werkbank";
+    this.close();this.tab="notizbuch";
   }
+  /** Opens a book. Station screens cannot be opened this way: only by standing at the station (openStation). */
   open(tab:Tab){
+    if(!isBook(tab))return;
+    this.station=null;
+    this.show(tab);
+  }
+  private show(tab:Tab){
     if(this.s.lost||document.querySelector(".kampf,.lost"))return;
     this.syncRun();
+    this.panel.classList.toggle("at-station",!!this.station);
     const switched=this.tab!==tab||!this.isOpen();
     this.worldControls.releaseAll();this.tab=tab;this.panel.hidden=false;this.panel.dataset.tab=tab;
     this.booksButton.setAttribute("aria-expanded","true");
@@ -118,11 +134,16 @@ export class App {
     if(switched){this.body.scrollTop=0;this.nav.querySelector<HTMLButtonElement>('[data-tab="'+tab+'"]')?.focus({preventScroll:true});}
   }
   /** A station in the world was used (docs/STATIONEN.md). The HTML UI still maps it to a tab; UI-2 gives each its own screen. */
-  openStation(id:StationId){
-    const tab:Record<StationId,Tab>={werkbank:"werkbank",feuer:"werkbank",regal:"vorrat",instrumente:"vorrat",beet:"vorrat",brunnen:"vorrat",kraemer:"vorrat",laterne:"laternen",lehrbuch:"lehrbuch",haus:"anliegen"};
-    this.open(tab[id]);
+  openStation(id:StationId, at:{x:number;y:number;index?:number}){
+    this.station={id,index:at.index,x:at.x,y:at.y};
+    this.show(STATION_SCREEN[id]);
+  }
+  /** Called every frame with the keeper's tile: walking away from the station closes its screen. */
+  leftStation(tile:{x:number;y:number}){
+    if(this.station&&this.isOpen()&&Math.hypot(tile.x-this.station.x,tile.y-this.station.y)>2.5)this.close();
   }
   close(){
+    this.station=null;
     const wasOpen=this.isOpen();this.panel.hidden=true;this.booksButton.setAttribute("aria-expanded","false");
     if(wasOpen)this.booksButton.focus({preventScroll:true});
   }
@@ -157,7 +178,9 @@ export class App {
       g:this.g,refresh:()=>this.render(),notify:(text,kind)=>this.notify(text,kind),close:()=>this.close(),
       changed:(text,kind)=>{this.g.save();if(text)this.notify(text,kind);this.render();this.renderHud();}
     };
-    const screen={werkbank:()=>this.bench.render(view),notizbuch:()=>this.notebook.render(view),anliegen:()=>this.books.requests(view),vorrat:()=>this.books.stores(view),laternen:()=>this.books.lamps(view),lehrbuch:()=>this.books.textbook(view),protokoll:()=>this.books.log(view)}[this.tab]();
+    const screen=({werkbank:()=>this.bench.render(view),flamme:()=>this.bench.fire(view),notizbuch:()=>this.notebook.render(view),anliegen:()=>this.books.requests(view),inventar:()=>this.books.inventory(view),
+      beet:()=>this.books.bed(view,this.station?.index??0),sammeln:()=>this.books.gather(view),laden:()=>this.books.shop(view),messen:()=>this.books.measure(view),
+      laternen:()=>this.books.lamps(view),lehrbuch:()=>this.books.textbook(view),protokoll:()=>this.books.log(view)} as Record<Tab,()=>HTMLElement>)[this.tab]();
     this.body.replaceChildren(screen);
     for(const el of this.body.querySelectorAll<HTMLDetailsElement>("details[data-control]"))el.open=this.archiveOpen.has(el.dataset.control!);
     this.body.scrollTop=top;
