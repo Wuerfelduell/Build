@@ -113,6 +113,8 @@ export type Request = {
   after?: string[];
   /** Secrets the keeper learns when this request is solved: { villager, secret } (a story beat). */
   reveals?: { villager: string; secret: string }[];
+  /** Story text for an effect outside `outcomes` (a story request bent to fit a world, see adaptRequest). Required with `reveals`. */
+  outcomeOther?: string;
 };
 
 export type Block = {
@@ -299,7 +301,7 @@ function parseJourney(c: Ctx, x: unknown): Journey {
 
 export function parseRequest(x: unknown, issues: Issue[], path: string): Request | null {
   const c: Ctx = { issues, path };
-  const o = obj(c, x, ["id", "domain", "ring", "symptoms", "details", "needs", "constraints", "deadlineDays", "ifIgnored", "outcomes", "reward", "askers"], ["journey", "after", "reveals"]);
+  const o = obj(c, x, ["id", "domain", "ring", "symptoms", "details", "needs", "constraints", "deadlineDays", "ifIgnored", "outcomes", "reward", "askers"], ["journey", "after", "reveals", "outcomeOther"]);
   if (o === null) return null;
   const before = issues.length;
   const needs = obj(at(c, "needs"), o.needs, ["anyOf", "minPotency"], ["form"]) ?? {};
@@ -331,6 +333,7 @@ export function parseRequest(x: unknown, issues: Issue[], path: string): Request
       ...(ask.minAge !== undefined ? { minAge: int(at(c, "askers.minAge"), ask.minAge, 0, 120) } : {}),
       ...(ask.maxAge !== undefined ? { maxAge: int(at(c, "askers.maxAge"), ask.maxAge, 0, 120) } : {}),
     },
+    ...(o.outcomeOther !== undefined ? { outcomeOther: text(at(c, "outcomeOther"), o.outcomeOther) } : {}),
     ...(o.after !== undefined ? { after: arr(at(c, "after"), o.after, slug, 1) } : {}),
     ...(o.reveals !== undefined ? { reveals: arr(at(c, "reveals"), o.reveals, (c2, y) => {
       const rv = obj(c2, y, ["villager", "secret"]) ?? {};

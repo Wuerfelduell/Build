@@ -195,7 +195,8 @@
         "villager": "bewohner:ambros-zehnder",
         "secret": "die-glocke"
       }
-    ]
+    ],
+    "outcomeOther": "Die Glocke schlägt ein letztes Mal, dumpf, und dann nie wieder. Ambros sitzt am Morgen zum ersten Mal am Brunnenrand. Er sagt: Ich hab sie selbst hinuntergelassen. Er sagt es zu dir, und zu niemandem sonst."
   },
   {
     "id": "das-kaestchen-unter-der-schwelle",
@@ -273,7 +274,8 @@
       "villagers": [
         "bewohner:agnes-ruoff"
       ]
-    }
+    },
+    "outcomeOther": "Das Kästchen hört auf zu zählen. Agnes legt die Hand darauf und sagt, ohne den Puls zu fühlen, ohne Befund: Ich war die Letzte. Ich bin nicht gegangen, als er kam. Ich bin gegangen, als er ging."
   },
   {
     "id": "die-hintere-bank",
@@ -353,6 +355,7 @@
       "villagers": [
         "bewohner:wendelin-faehr"
       ]
-    }
+    },
+    "outcomeOther": "Auf der Brücke ist niemand mehr. In der Nacht ist Wendelins Kahn hinten trocken. Er klopft zweimal auf Holz und erzählt dir von dem Fahrgast, der nicht bezahlt hat, und von den Krügen unter den Brettern."
   }
 ]

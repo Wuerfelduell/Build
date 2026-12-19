@@ -114,7 +114,8 @@
         "villager": "bewohner:kunigunde-pfister",
         "secret": "das-kleine-brot"
       }
-    ]
+    ],
+    "outcomeOther": "Das Kratzen hört auf. Am Morgen liegt im kalten Ofen das kleine Brot, angebissen, mit Abdrücken von sehr kleinen Zähnen. Kunigunde lächelt und backt weiter, ohne Salz."
   },
   {
     "id": "das-siegel-des-gerichts",
@@ -193,6 +194,7 @@
         "villager": "bewohner:hieronymus-strobl",
         "secret": "das-urteil"
       }
-    ]
+    ],
+    "outcomeOther": "Hieronymus nimmt das Siegel, ohne es anzusehen, und legt es oben auf seine Akten. Er vermerkt: Beweismittel gesichert. Dann liest er dir das Urteil vor, Wort für Wort, und am Ende steht da: Vergessen."
   }
 ]

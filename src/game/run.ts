@@ -42,6 +42,8 @@ export type ActiveRequest = {
   readonly deadline: number | null;
   status: "open" | "done" | "failed" | "expired";
   journeyDone?: boolean;
+  /** Story requests adapt to the world when its laws make them unsolvable (see adaptRequest); fixed when offered. */
+  adapt?: Adaptation;
   /** Lines spoken so far (shown in the request card). */
   lines: string[];
   /** Nachfragen: how many details were told, and how often asked on which day. */
@@ -357,7 +359,7 @@ export function offerRequest(s: RunState, c: GameContent): ActiveRequest | null 
     if (a.maxAge !== undefined && v.age > a.maxAge) return false;
     return a.trades?.length ? a.trades.includes(v.trade) : v.domains.includes(r.domain);
   };
-  const candidates = rng.shuffle(c.requests.filter((r) => r.ring <= s.ring && !taken.has(r.id) && chainOpen(s, c, r) && solvable(s, r)));
+  const candidates = rng.shuffle(c.requests.filter((r) => r.ring <= s.ring && !taken.has(r.id) && chainOpen(s, c, r) && (solvable(s, r) || !!r.reveals?.length)));
   for (const r of candidates) {
     const askers = alive.filter((v) => fits(r, v));
     const v = askers.length ? rng.pick(askers) : alive.find((x) => x.domains.includes(r.domain)) ?? (alive.length ? rng.pick(alive) : null);
@@ -365,12 +367,68 @@ export function offerRequest(s: RunState, c: GameContent): ActiveRequest | null 
     const symptom = rng.pick(r.symptoms);
     const stance = v.problemHonesty === "often" ? "lying" : v.problemHonesty === "sometimes" && rng.chance(0.5) ? "hiding" : "honest";
     const line = speak(s, c, v, "bring_problem", { Symptom: symptom }, stance) ?? symptom;
-    const ar: ActiveRequest = { id: s.nextId++, request: r.id, villager: v.id, symptom, day: day(s), deadline: r.deadlineDays === null ? null : day(s) + r.deadlineDays, status: "open", lines: [line] };
+    const adapt = adaptRequest(s, r);
+    const ar: ActiveRequest = { id: s.nextId++, request: r.id, villager: v.id, symptom, day: day(s), deadline: r.deadlineDays === null ? null : day(s) + r.deadlineDays, status: "open", lines: [line], ...(adapt ? { adapt } : {}) };
     s.requests.push(ar);
     log(s, `${v.name} kommt zur Werkstatt: „${line}“`, "voice");
     return ar;
   }
   return null;
+}
+
+/** How a story request was bent to fit this world: constraints dropped (by index), form freed, potency lowered, an effect added. */
+export type Adaptation = { readonly drop?: readonly number[]; readonly anyForm?: boolean; readonly minPotency?: number; readonly add?: string };
+
+/** The request as it holds for this active one (content plus the adaptation fixed when it was offered). */
+export function requestOf(c: GameContent, ar: ActiveRequest): Request | undefined {
+  const r = c.requests.find((x) => x.id === ar.request);
+  return r && ar.adapt ? applyAdaptation(r, ar.adapt) : r;
+}
+
+function applyAdaptation(r: Request, a: Adaptation): Request {
+  return {
+    ...r,
+    constraints: r.constraints.filter((_, i) => !(a.drop ?? []).includes(i)),
+    needs: {
+      anyOf: a.add ? [...r.needs.anyOf, a.add as Request["needs"]["anyOf"][number]] : r.needs.anyOf,
+      minPotency: a.minPotency ?? r.needs.minPotency,
+      ...(r.needs.form && !a.anyForm ? { form: r.needs.form } : {}),
+    },
+  };
+}
+
+/**
+ * Seb: everything must be solvable. A story step (a request with `reveals`) must not be lost to the seed: if this
+ * world's laws make it unsolvable, it bends, step by step and as little as possible: first the time of day goes, then
+ * a forbidden side effect, then tag rules, then the form, then the potency drops to what is brewable, and last an
+ * effect that is brewable in this ring is added (ward always is: the lamps need it). Returns null if no change is needed.
+ */
+export function adaptRequest(s: RunState, r: Request): Adaptation | null {
+  if (!r.reveals?.length || solvable(s, r)) return null;
+  const order = [
+    ...r.constraints.map((k, i) => [k, i] as const).filter(([k]) => k.kind === "useAt"),
+    ...r.constraints.map((k, i) => [k, i] as const).filter(([k]) => k.kind === "forbidSideEffect"),
+    ...r.constraints.map((k, i) => [k, i] as const).filter(([k]) => k.kind === "forbidTag" || k.kind === "requireTag"),
+  ].map(([, i]) => i);
+  const drop: number[] = [];
+  let a: Adaptation = {};
+  const ok = (x: Adaptation) => solvable(s, applyAdaptation(r, x));
+  for (const i of order) {
+    drop.push(i);
+    a = { drop: [...drop] };
+    if (ok(a)) return a;
+  }
+  if (r.needs.form) { a = { ...a, anyForm: true }; if (ok(a)) return a; }
+  const free = applyAdaptation(r, a);
+  const reach = ringOutcomes(s).filter((o) => o.effect).map((o) => potionLike(s, o, o._exp));
+  const best = Math.max(0, ...reach.filter((p) => free.needs.anyOf.includes(p.effect as never)).map((p) => p.potency));
+  if (best > 0) { a = { ...a, minPotency: Math.min(r.needs.minPotency, best) }; if (ok(a)) return a; }
+  // Add the brewable effect with the strongest result (stable order for the same world), ward first
+  const pot = new Map<string, number>();
+  for (const p of reach) pot.set(p.effect!, Math.max(pot.get(p.effect!) ?? 0, p.potency));
+  const pick = pot.has("ward") ? "ward" : [...pot].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0]?.[0];
+  if (!pick) return a;
+  return { ...a, add: pick, minPotency: Math.min(a.minPotency ?? r.needs.minPotency, pot.get(pick)!) };
 }
 
 /**
@@ -382,7 +440,7 @@ export function chainOpen(s: RunState, c: GameContent, r: Request): boolean {
     const ar = s.requests.find((x) => x.request === id);
     if (ar) return ar.status !== "open";
     const p = c.requests.find((x) => x.id === id);
-    return !p || (p.ring < s.ring && !solvable(s, p));
+    return !p || (p.ring < s.ring && !solvable(s, p) && !p.reveals?.length);
   });
 }
 
@@ -408,7 +466,7 @@ export type AskState = "new" | "tired" | "refused" | "empty" | "gone";
 
 /** Can the keeper ask again? "tired" = enough for today, "empty" = all told (one no_more line left), "gone" = option disappears. */
 export function askState(s: RunState, c: GameContent, ar: ActiveRequest): AskState {
-  const r = c.requests.find((x) => x.id === ar.request);
+  const r = requestOf(c, ar);
   if (ar.saidNoMore) return "gone";
   if (!r || (ar.told ?? 0) >= askPool(r).length) return "empty";
   if (ar.askDay === day(s) && (ar.askedToday ?? 0) >= BALANCE.askPerDay) return ar.refusedDay === day(s) ? "refused" : "tired";
@@ -416,7 +474,7 @@ export function askState(s: RunState, c: GameContent, ar: ActiveRequest): AskSta
 }
 
 export function askMore(s: RunState, c: GameContent, ar: ActiveRequest): { ok: boolean; text: string } {
-  const r = c.requests.find((x) => x.id === ar.request)!;
+  const r = requestOf(c, ar)!;
   const v = villagerOf(c, ar.villager)!;
   const st = askState(s, c, ar);
   if (st === "gone") return { ok: false, text: `${v.name} weiß nichts Neues mehr.` };
@@ -450,7 +508,7 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
   const ar = s.requests.find((x) => x.id === requestId && x.status === "open");
   const p = s.potions.find((x) => x.id === potionId);
   if (!ar || !p) return { ok: false, text: "Das geht nicht." };
-  const r = c.requests.find((x) => x.id === ar.request)!;
+  const r = requestOf(c, ar)!;
   const v = villagerOf(c, ar.villager)!;
   const vs = s.villagers.find((x) => x.id === v.id)!;
   if (r.journey && !ar.journeyDone && (r.journey.task === "place_item" || r.journey.task === "find_person" || r.journey.task === "retrieve_object" || r.journey.task === "witness")) {
@@ -474,7 +532,7 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
       const side = p.sides.map((a) => ARCHETYPES[a.toUpperCase() as keyof typeof ARCHETYPES]?.side[1] ?? a).join("; ");
       lines.push(speak(s, c, v, "side_effect", { Nebenwirkung: `${cap(side)}.` }) ?? `Es hat gewirkt, aber ${side}.`);
     } else lines.push(speak(s, c, v, "thanks", {}) ?? "Es hat gewirkt.");
-    const story = r.outcomes[p.effect as keyof typeof r.outcomes];
+    const story = r.outcomes[p.effect as keyof typeof r.outcomes] ?? r.outcomeOther;
     if (story) lines.push(story);
     const pay = r.reward.kind === "coin" ? `${r.reward.amount} Münzen` : r.reward.kind === "goods" ? "einen Korb mit Zutaten" : r.reward.kind === "clarity" ? "ein Versprechen" : "einen Gefallen";
     applyReward(s, r);

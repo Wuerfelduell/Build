@@ -129,7 +129,8 @@
         "villager": "bewohner:leonhard-eisele",
         "secret": "die-schwelle"
       }
-    ]
+    ],
+    "outcomeOther": "Das Klopfen am Hasenhof hört auf. Leonhard zählt am Morgen die Nägel in seiner Schwelle und es sind wieder alle da. Er schlägt trotzdem einen neuen dazu, wie jede Nacht, und sagt dir, warum."
   },
   {
     "id": "die-offene-tuer",
@@ -203,6 +204,7 @@
       "villagers": [
         "bewohner:leonhard-eisele"
       ]
-    }
+    },
+    "outcomeOther": "Im Flur des Hofs ist niemand mehr, nur Rostspuren an der Wand, in Kniehöhe. Leonhard hört sich an, was du gesehen hast, und sagt dann, laut, was er im Winter getan hat. Es ist das erste Mal, dass er nicht brüllt."
   }
 ]

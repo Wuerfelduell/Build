@@ -162,6 +162,8 @@ export function checkContent(c: Content, opts: { target?: number } = {}) {
       return (byId.get(id)?.after ?? []).some(walk);
     };
     if ((r.after ?? []).some((a) => { seen.clear(); seen.add(r.id); return walk(a); })) add("error", "CHAIN_LOOP", w, "after bildet einen Kreis.");
+    if (r.reveals?.length && !r.outcomeOther) add("error", "STORY_NO_FALLBACK", w, "reveals braucht outcomeOther: den Ausgang, falls die Welt eine andere Wirkung verlangt.");
+    if (r.outcomeOther) forbidden(w, r.outcomeOther);
     for (const rv of r.reveals ?? []) {
       if (!ids.has(rv.villager)) add("error", "UNKNOWN_PERSON", w, `reveals: ${rv.villager} gibt es nicht.`);
       else if (!(secretsOf.get(rv.villager)?.has(rv.secret) ?? false)) add("error", "UNKNOWN_SECRET", w, `reveals: ${rv.villager} hat kein Geheimnis „${rv.secret}“.`);

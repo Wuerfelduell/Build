@@ -60,7 +60,8 @@
         "villager": "bewohner:kaspar-imhof",
         "secret": "der-schatten"
       }
-    ]
+    ],
+    "outcomeOther": "Der Schatten kommt zurück, aber anders: Er fällt jetzt immer zum Nebel hin, egal wo die Sonne steht. Kaspar findet das praktisch. Er sagt, so verläuft er sich nie."
   },
   {
     "id": "der-zwoelfte-knoten",
@@ -134,6 +135,7 @@
       "villagers": [
         "bewohner:agnes-ruoff"
       ]
-    }
+    },
+    "outcomeOther": "Das Kind auf dem Grab hört auf zu zählen. Agnes' zwölfter Knoten löst sich von allein. Sie zeigt dir die Schnur und erzählt dir jeden einzelnen Knoten, einen nach dem anderen."
   }
 ]

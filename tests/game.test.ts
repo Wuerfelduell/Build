@@ -175,3 +175,16 @@ describe("Geschichtsketten", () => {
     expect(s.secretsKnown ?? []).toContain("bewohner:gerlinde-haas#das-wasser");
   });
 });
+
+describe("Geschichte immer lösbar", () => {
+  it("every story step is solvable at its ring in this world, bent if needed", async () => {
+    const { adaptRequest, requestOf, solvable } = await import("../src/game/run.ts");
+    const s = newRun("TEST-1", content, { world });
+    for (const r of content.requests.filter((x) => x.reveals?.length && x.ring === 0)) {
+      const adapt = adaptRequest(s, r);
+      const eff = requestOf(content, { request: r.id, ...(adapt ? { adapt } : {}) } as never)!;
+      expect(solvable(s, eff), r.id).toBe(true);
+      if (adapt?.add) expect(r.outcomeOther).toBeTruthy();
+    }
+  });
+});

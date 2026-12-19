@@ -63,7 +63,8 @@
         "villager": "bewohner:gerlinde-haas",
         "secret": "das-wasser"
       }
-    ]
+    ],
+    "outcomeOther": "Das Wasser schmeckt am nächsten Morgen nach nichts, nicht nach Eisen, nicht nach Wasser. Gerlinde schöpft als Erste, trinkt, und sagt beim Absetzen leise, mehr zu sich: Dann war's wohl doch nicht der Frost."
   },
   {
     "id": "das-fass-singt",
@@ -181,7 +182,8 @@
       "villagers": [
         "bewohner:gerlinde-haas"
       ]
-    }
+    },
+    "outcomeOther": "Der Wagen hört auf zu tropfen. Als du das Hauptbuch auf Ottilies Waage legst, wiegt es nichts. Sie liest den Namen darin und sagt: Lorenz. Er hat immer Handschuhe getragen. Ich hab sie ihm gestrickt."
   },
   {
     "id": "das-ruder-in-der-muehle",

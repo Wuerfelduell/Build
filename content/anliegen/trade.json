@@ -112,7 +112,8 @@
         "villager": "bewohner:ottilie-brandauer",
         "secret": "die-ware"
       }
-    ]
+    ],
+    "outcomeOther": "Die Dinge auf dem obersten Regal stehen still. Ottilie nimmt eines herunter, wiegt es, schreibt einen Namen dazu und stellt es zurück. Sie sagt: Die kommen alle von draußen. Ich hol sie, morgens. Jetzt weißt du's."
   },
   {
     "id": "die-liste-am-moorweg",
@@ -186,6 +187,7 @@
       "villagers": [
         "bewohner:ottilie-brandauer"
       ]
-    }
+    },
+    "outcomeOther": "Die Liste verblasst nicht mehr. Ottilie liest sie, liest die letzte Zeile zweimal und geht ohne ein Wort zur Kapelle. Am Abend liegt auf dem Pult neben dem Lehrbuch ein Stapel Seiten, mit Wachs zusammengeklebt."
   }
 ]

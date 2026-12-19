@@ -125,7 +125,8 @@
         "villager": "bewohner:jost-imhof",
         "secret": "die-karten"
       }
-    ]
+    ],
+    "outcomeOther": "Der andere am Holzschlag hört auf zu hacken. Jost findet in der Nacht seinen Weg nicht mehr zum Tor. Morgens ist der Lehmboden in der Küche voll mit Wegen, und Walburga zeichnet sie ab."
   },
   {
     "id": "die-vierzehnte-lampe",
@@ -199,7 +200,8 @@
         "villager": "bewohner:mechthild-raitz",
         "secret": "ihr-dorf"
       }
-    ]
+    ],
+    "outcomeOther": "Am Laternenhaus brennen jetzt vierzehn Lampen, und keine davon hat Öl. Mechthild sieht es vom Glockenstuhl und zählt bis vierzehn, zum ersten Mal ohne zu stocken. Dann erzählt sie, welche Lampe ihre war."
   },
   {
     "id": "die-kate-aus-dem-lehm",
@@ -284,7 +286,8 @@
       "villagers": [
         "bewohner:walburga-imhof"
       ]
-    }
+    },
+    "outcomeOther": "Die Wege im Lehm hören auf. Jost wacht morgens auf und nennt Walburga beim Namen, ohne dass sie ihn vorstellt. Sie fragt ihn, wer in der Kate gewohnt hat. Er antwortet. Sie geht danach lange spazieren."
   },
   {
     "id": "der-knochen-in-der-laterne",
@@ -359,6 +362,7 @@
       "villagers": [
         "bewohner:mechthild-raitz"
       ]
-    }
+    },
+    "outcomeOther": "Der Knochen liegt im Grab, und das Grab schließt sich von selbst. Mechthilds Laterne ist leer und leicht. Sie erzählt dir, was darin war, und lässt dich die Laterne halten."
   }
 ]
