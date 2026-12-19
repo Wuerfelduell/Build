@@ -1,0 +1,64 @@
+// Run statistics (Seb: "stats auch am Ende"). Counters live in RunState.stats (created on first use, old saves keep
+// working); everything else is read from the state. The epilogue and the lost screen show statistik(s).
+import { dayOf } from "./clock.ts";
+import { evaluateTheory } from "./knowledge.ts";
+import type { RunState } from "./run.ts";
+
+export type Zaehler = {
+  brews: number; probes: number; backfires: number;
+  theoriesStruck: number;
+  failedDeliveries: number;
+  fightsWon: number; fightsFled: number; fightsLost: number;
+  potionsUsed: number; lampsLit: number;
+  tonguesDriven: number; wardsSet: number; journeys: number;
+};
+export type ZaehlerKey = keyof Zaehler;
+
+export function zaehlerOf(s: RunState): Zaehler {
+  const x = s as RunState & { stats?: Partial<Zaehler> };
+  x.stats ??= {};
+  return x.stats as Zaehler;
+}
+export function zaehle(s: RunState, key: ZaehlerKey, n = 1): void {
+  const z = zaehlerOf(s);
+  z[key] = (z[key] ?? 0) + n;
+}
+
+export type StatZeile = { readonly label: string; readonly wert: string };
+
+/** Every line of the end stats, in reading order. `lehrbuch` = General Knowledge pages (kept by the UI, not the run). */
+export function statistik(s: RunState, lehrbuch?: number): StatZeile[] {
+  const z = zaehlerOf(s);
+  const n = (k: ZaehlerKey) => z[k] ?? 0;
+  const proven = s.theories.filter((t) => evaluateTheory(t, s.world, s.facts, s.ring).status === "bewiesen").length;
+  const req = (st: string) => s.requests.filter((r) => r.status === st).length;
+  const ringe = ["Die Lichtung", "Der Moorrand", "Die versunkenen Höfe", "Das stille Dorf"];
+  const grenze = (s as RunState & { nebel?: { grenze?: string } }).nebel?.grenze;
+  const tiefe = grenze === "kompass" ? "Die Nebelgrenze" : ringe[s.ring] ?? `Ring ${s.ring}`;
+  const rows: [string, string | number][] = [
+    ["Tage", dayOf(s.time)],
+    ["Gebräue", n("brews")],
+    ["Proben", n("probes")],
+    ["Fehlschläge", n("backfires")],
+    ["Experimente im Notizbuch", s.facts.length],
+    ["Theorien bewiesen", proven],
+    ["Gesetze im Kodex", s.codex.length],
+    ["Theorien gestrichen", n("theoriesStruck")],
+    ["Anliegen gelöst", req("done")],
+    ["Falsch geliefert", n("failedDeliveries")],
+    ["Anliegen verstrichen", req("expired")],
+    ["Wege in den Nebel", n("journeys")],
+    ["Kämpfe gewonnen", n("fightsWon")],
+    ["Geflohen", n("fightsFled")],
+    ["Kämpfe verloren", n("fightsLost")],
+    ["Fläschchen verbraucht", n("potionsUsed")],
+    ["Laternen angezündet", n("lampsLit")],
+    ["Nebelzungen vertrieben", n("tonguesDriven")],
+    ["Bannzeichen gesetzt", n("wardsSet")],
+    ["Tiefster Ring", tiefe],
+    ["Leute an den Nebel verloren", s.villagers.filter((v) => v.lost).length],
+  ];
+  if (lehrbuch !== undefined) rows.push(["Seiten im Lehrbuch", lehrbuch]);
+  rows.push(["Seed", s.seed]);
+  return rows.map(([label, wert]) => ({ label, wert: String(wert) }));
+}

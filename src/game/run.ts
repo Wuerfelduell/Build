@@ -14,6 +14,7 @@ import { SECONDS_PER_MINUTE, dayOf, moonOf, phaseOf } from "./clock.ts";
 import type { GameContent, Request, Villager } from "./content.ts";
 import type { Recipe } from "./rezepte.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
+import { zaehle } from "./statistik.ts";
 import { blockiert, grenzeNacht, grenzeRuft, lampHoldsTonight, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
 
 export const SAVE_VERSION = 5;
@@ -204,6 +205,8 @@ export function doBrew(s: RunState, input: { steps: Step[]; vessel: string; heat
   const obs = observe(s.world, exp, outcome, { ring: s.ring, instruments: opts.instruments, knownEffects: new Set(opts.known) });
   const fact: Fact = { id: s.nextId++, day: day(s), exp, obs, key: obsKey(obs), opts };
   s.facts.push(fact);
+  zaehle(s, input.probe ? "probes" : "brews");
+  if (outcome.backfire) zaehle(s, "backfires");
   advance(s, (input.probe ? BALANCE.probeMinutes : BALANCE.brewMinutes) * SECONDS_PER_MINUTE, null);
   let potion: Potion | null = null;
   if (outcome.backfire) {
@@ -244,6 +247,7 @@ export function addTheory(s: RunState, t: TheoryInput): Theory {
 export function removeTheory(s: RunState, theoryId: number): boolean {
   const before = s.theories.length;
   s.theories = s.theories.filter((t) => t.id !== theoryId);
+  if (s.theories.length < before) zaehle(s, "theoriesStruck");
   return s.theories.length < before;
 }
 
@@ -423,6 +427,7 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
     return { ok: false, text: `Erst ${r.journey.nameTo}: ${r.journey.goal}` };
   }
   s.potions = s.potions.filter((x) => x !== p);
+  zaehle(s, "potionsUsed");
   const res = checkNeeds(s, r, p, phase(s));
   const ding = p.form === "powder" ? "das Pulver" : p.form === "salve" ? "die Salbe" : p.form === "smoke" ? "den Rauch" : p.form === "ward_object" ? "das Bannding" : "die Tinktur";
   const lines: string[] = [];
@@ -449,6 +454,7 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
   } else {
     vs.trust = Math.max(-100, vs.trust + BALANCE.trustFail);
     vs.patience--;
+    zaehle(s, "failedDeliveries");
     lines.push(speak(s, c, v, "failed", {}) ?? `Es hat nicht gewirkt (${res.why}).`);
     lines.push(`(${cap(res.why)}.)`);
     log(s, `${v.name}: ${lines.join(" ")}`, "danger");
@@ -539,6 +545,8 @@ export function lightLamp(s: RunState, potionId: number, frame: string): { ok: b
   if (!p) return { ok: false, text: "Kein Brennstoff." };
   if (!s.vessels.includes(frame)) return { ok: false, text: "Dieses Gestell hast du nicht." };
   s.potions = s.potions.filter((x) => x !== p);
+  zaehle(s, "potionsUsed");
+  zaehle(s, "lampsLit");
   const lamp: Lamp = { id: s.nextId++, ring: lampenRing(s), frame, fuel: p, nightsLeft: BALANCE.lampNightsBase + p.potency * BALANCE.lampNightsPerPotency, lastNight: null };
   s.lamps.push(lamp);
   const ok = lampTest(s, p, frame);

@@ -18,6 +18,7 @@ import { experimentSpace } from "../magic/engine/space.ts";
 import TEXTE from "../../content/nebel/nebel.json" with { type: "json" };
 import { NEBEL } from "./nebel-werte.ts";
 import { BALANCE } from "./balance.ts";
+import { zaehle } from "./statistik.ts";
 import { SECONDS_PER_MINUTE } from "./clock.ts";
 import { advance, log, type Potion, type RunState } from "./run.ts";
 
@@ -177,6 +178,8 @@ export function vertreiben(s: RunState, zungeId: number, potionId: number): { ok
   s.fog = Math.max(0, s.fog - NEBEL.zungeVertriebenRelief);
   if (!s.knownEffects.includes(z.effect)) s.knownEffects.push(z.effect);
   s.achievements.push("zunge");
+  zaehle(s, "tonguesDriven");
+  zaehle(s, "potionsUsed");
   const text = fill(T.zungen.vertrieben, { Ort });
   log(s, text, "win");
   return { ok: true, text };
@@ -191,6 +194,8 @@ export function bannen(s: RunState, ort: OrtId, potionId: number): { ok: boolean
   if (!p.effect || !NEBEL.bannWirkungen.includes(p.effect)) return { ok: false, text: "Das hält keinen Nebel ab." };
   s.potions = s.potions.filter((x) => x !== p);
   advance(s, NEBEL.zungeMinuten * SECONDS_PER_MINUTE, null);
+  zaehle(s, "wardsSet");
+  zaehle(s, "potionsUsed");
   const naechte = NEBEL.bannNaechteBasis + p.potency * NEBEL.bannNaechteProStaerke;
   const old = n.banne.find((b) => b.ort === ort);
   if (old) old.naechte = Math.max(old.naechte, naechte);

@@ -173,3 +173,27 @@ describe("Merkmale auf Nebelpfaden", () => {
     expect(nebelOf(s).fragmente).toEqual([1]);
   });
 });
+
+describe("Statistik", () => {
+  it("counts brews, struck theories and lamps and lists everything at the end", async () => {
+    const { doBrew, removeTheory, addTheory, lightLamp } = await import("../src/game/run.ts");
+    const { statistik, zaehlerOf } = await import("../src/game/statistik.ts");
+    const s = newRun("TEST-1", content, { world });
+    const m = world.materials.find((x) => x.ring === 0)!.id;
+    doBrew(s, { steps: [{ material: m, dose: 1, process: "none" }], vessel: "clay" });
+    doBrew(s, { steps: [{ material: m, dose: 1, process: "none" }], vessel: "clay", probe: true });
+    const t = addTheory(s, { kind: "sign", material: m, axis: 0, sign: 1 } as never);
+    removeTheory(s, t.id);
+    const p = s.potions[0];
+    if (p) lightLamp(s, p.id, "clay");
+    const z = zaehlerOf(s);
+    expect(z.brews).toBe(1);
+    expect(z.probes).toBe(1);
+    expect(z.theoriesStruck).toBe(1);
+    const rows = statistik(s, 3);
+    expect(rows.find((r) => r.label === "Seed")!.wert).toBe("TEST-1");
+    expect(rows.find((r) => r.label === "Gebräue")!.wert).toBe("1");
+    expect(rows.find((r) => r.label === "Seiten im Lehrbuch")!.wert).toBe("3");
+    if (p) expect(z.lampsLit).toBe(1);
+  });
+});
