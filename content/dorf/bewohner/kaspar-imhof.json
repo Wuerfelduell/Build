@@ -1,0 +1,70 @@
+{
+  "tier": "core",
+  "ring": 0,
+  "name": "Kaspar Imhof",
+  "sex": "m",
+  "age": 12,
+  "trade": "Ziegenhirte",
+  "home": "Strohlager im Ziegenstall der Imhofs",
+  "temperament": "soft",
+  "fog": "drawn",
+  "secrets": [
+    {
+      "id": "der-pfiff",
+      "text": "Lässt die Ziegen morgens am Nebelrand grasen, weil das Gras dort süßer ist. Eine Ziege kommt seit Wochen jeden Abend mit trockenem Fell zurück, obwohl es regnet. Er hat ihr einen Namen gegeben, den er niemandem sagt.",
+      "severity": 3,
+      "knownBy": []
+    },
+    {
+      "id": "der-schatten",
+      "text": "Sein Schatten bleibt manchmal stehen, wenn er geht. Er hat das niemandem erzählt, weil seine Mutter sonst den Meister holt, und der Meister macht Sachen in Töpfen.",
+      "severity": 2,
+      "knownBy": ["bewohner:wendelin-faehr"]
+    }
+  ],
+  "standingLie": { "claim": "Die Ziegen sind immer hinterm Stall. Immer. Kannst sie zählen.", "protects": "der-pfiff" },
+  "quirks": [
+    {
+      "text": "Zählt Ziegen, wenn er lügt, halblaut, und verzählt sich immer an derselben Stelle.",
+      "behaviour": "Wer genau zuhört, merkt, bei welcher Frage er zu zählen anfängt."
+    }
+  ],
+  "voice": {
+    "syntax": "Fängt Sätze mit „Also“ an und hört mitten drin auf, wenn ihm was Besseres einfällt.",
+    "favouriteWord": "eigentlich",
+    "tic": "Kaut auf einem Grashalm, auch im Winter, wo er die herhat, weiß keiner.",
+    "sampleLines": [
+      "Also, eigentlich darf ich das nicht sagen. Aber.",
+      "Die Graue hat heut wieder nicht gebockt. Das macht sie nur, wenn wer zuguckt.",
+      "Riecht's hier immer so? Nach nassem Hund und Kupfer?"
+    ]
+  },
+  "voiceRules": {
+    "address": "Meister",
+    "nameStyle": "firstname",
+    "prefixes": ["Also."],
+    "suffixes": [],
+    "affixChance": 0.08,
+    "forbiddenTags": ["drink", "flirt", "crude", "violence", "old"],
+    "replace": []
+  },
+  "price": {
+    "takes": ["labour", "gossip"],
+    "insultedBy": ["coin"],
+    "favourite": "ein Messer mit echtem Horngriff",
+    "favourAsk": "Kannst du schauen, ob die Graue einen Schatten hat? Ich trau mich nicht mehr hinzugucken."
+  },
+  "bonds": [
+    { "to": "bewohner:wendelin-faehr", "kind": "loyalty", "strength": 3, "note": "Der Alte hat seinen Schatten gesehen und nichts gesagt. Das zählt." },
+    { "to": "bewohner:agnes-ruoff", "kind": "owes", "strength": 2, "note": "Sie hat ihm den Arm gerichtet und nichts dafür genommen. Er weiß nicht, was er ihr jetzt schuldet, und das macht ihm Angst." }
+  ],
+  "trust": 30,
+  "patience": 6,
+  "domains": ["livestock", "child", "fog"],
+  "problemHonesty": "sometimes",
+  "lore": {
+    "topics": ["tag:living", "time"],
+    "distortions": ["partial", "superstition"],
+    "source": "Sieht, was die Ziegen fressen und was sie stehen lassen. Ziegen wissen mehr als Leute."
+  }
+}

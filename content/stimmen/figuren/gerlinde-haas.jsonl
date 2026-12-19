@@ -1,0 +1,2 @@
+{"id":"fig.gerlinde-haas.001","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Schätzchen, ganz unter uns, und das bleibt unter uns: {Symptom} Ist bestimmt der Frost.","villager":"bewohner:gerlinde-haas","secret":"das-wasser"}
+{"id":"fig.gerlinde-haas.002","occasion":"gossip","feeling":"*","stance":"*","text":"Ich erzähl ja nichts. Aber {Person}, also. {Geruecht} Steht so in meinem Buch. In keinem Buch, mein ich.","villager":"bewohner:gerlinde-haas","secret":"das-schankbuch"}

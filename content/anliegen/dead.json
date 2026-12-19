@@ -1,0 +1,46 @@
+[
+  {
+    "id": "grab-der-hebamme",
+    "domain": "dead",
+    "ring": 1,
+    "symptoms": [
+      "Meine Mutter liegt draußen begraben, am alten Kreuzweg. Seit der Nebel drüber ist, träume ich jede Nacht, dass sie friert.",
+      "Am Grab meiner Mutter, draußen am Kreuzweg, ist die Erde aufgebrochen. Von innen. Das hat der Fährmann gesehen.",
+      "Meine Mutter will nach Hause. Sie liegt seit sieben Jahren am Kreuzweg und sagt es mir jede Nacht."
+    ],
+    "details": [
+      "Sie war die Hebamme hier, bevor Agnes kam. Sie hat jeden im Dorf geholt. Jeden.",
+      "Man muss was aufs Grab legen, damit sie liegen bleibt. Oder damit sie ruhig wird. Ich weiß nicht, was davon.",
+      "Bring nichts Flüssiges hin. Was flüssig ist, nimmt der Nebel mit."
+    ],
+    "needs": { "anyOf": ["preserve", "calm", "seal"], "minPotency": 2, "form": ["powder", "ward_object", "salve"] },
+    "constraints": [
+      { "kind": "forbidTag", "tag": "liquid", "clues": ["Nichts Nasses. Was flüssig ist, nimmt der Nebel mit."] },
+      { "kind": "forbidSideEffect", "sideEffect": "memory", "clues": ["Und lass ihr ihre Erinnerung. Sie soll noch wissen, wer ich bin."] }
+    ],
+    "journey": {
+      "destination": "grave",
+      "name": "das Grab der alten Hebamme am Kreuzweg",
+      "nameTo": "zum Grab der alten Hebamme am Kreuzweg",
+      "nameAt": "am Grab der alten Hebamme am Kreuzweg",
+      "ring": 1,
+      "task": "place_item",
+      "goal": "Das gefertigte Mittel auf das Grab der alten Hebamme legen oder einstreuen, bevor die Erde ganz offen ist.",
+      "directions": [
+        "Vom Brunnen aus nach Osten, bis die Zaunpfähle aufhören. Dann den Pfählen nach, die jemand umgekehrt eingeschlagen hat.",
+        "Wo der Weg sich teilt, steht ein Kreuz ohne Querbalken. Dahinter, links, unter der krummen Erle.",
+        "Bleib auf dem Weg. Was neben dem Weg ruft, kennt deinen Namen nicht wirklich."
+      ],
+      "atDestination": "Das Grab ist offen wie eine Hand. Im Sarg liegt die Hebamme, sauber und trocken nach sieben Jahren, und hält ein Wickeltuch im Arm, das sich hebt und senkt."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": { "consequence": "fog_gain", "text": "In der fünften Nacht kommt die alte Hebamme nach Hause. Sie bleibt am Nebelrand stehen und wartet, und der Nebel wartet mit ihr, einen ganzen Hof näher als vorher." },
+    "outcomes": {
+      "preserve": "Die Erde schließt sich. Die Tochter träumt weiter von ihrer Mutter, aber im Traum friert sie nicht mehr. Sie sitzt nur da und zählt.",
+      "calm": "Das Grab bleibt offen, aber still. Wer vorbeigeht, hört ein Wiegenlied, und keiner geht mehr gern vorbei.",
+      "seal": "Das Grab ist zu, fest wie Stein. In der Nacht weint die Tochter, weil sie im Traum vor einer Tür steht, die nicht mehr aufgeht."
+    },
+    "reward": { "kind": "clarity", "amount": 2 },
+    "askers": { "minAge": 25, "maxAge": 60 }
+  }
+]
