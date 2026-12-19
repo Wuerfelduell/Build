@@ -1,17 +1,21 @@
 // Maps as plain data (no Phaser): Letzthof around the workshop, and the narrow fog path of an expedition.
 // New layout code; the idea of a seeded grid with interactables follows Forge's src/welt/dorf/karte.js.
 import { stream } from "../magic/index.ts";
+import type { StationId } from "../game/stationen.ts";
 
 export const TILE = 16;
 
 export const T = {
   gras: 0, weg: 1, mauer: 2, dach: 3, tuer: 4, beet: 5, brunnen: 6, zaun: 7, baum: 8, kapelle: 9, nebel: 10, pfad: 11, ziel: 12, stein: 13, werkbank: 14, wasser: 15,
+  dielen: 16, feuer: 17, regal: 18, messtisch: 19,
 } as const;
 export type TileId = (typeof T)[keyof typeof T];
-export const SOLID = new Set<number>([T.mauer, T.dach, T.brunnen, T.zaun, T.baum, T.kapelle, T.stein, T.werkbank, T.wasser]);
+export const SOLID = new Set<number>([T.mauer, T.dach, T.brunnen, T.zaun, T.baum, T.kapelle, T.stein, T.werkbank, T.wasser, T.feuer, T.regal, T.messtisch]);
 
 export type Spot = {
-  readonly kind: "werkstatt" | "beet" | "brunnen" | "kraemer" | "haus" | "laterne" | "kapelle" | "tor" | "ziel" | "fund";
+  readonly kind: "werkstatt" | "beet" | "brunnen" | "kraemer" | "haus" | "laterne" | "kapelle" | "tor" | "ziel" | "fund" | "station" | "ausgang";
+  /** For kind "station": which station (src/game/stationen.ts). */
+  readonly station?: StationId;
   readonly x: number; readonly y: number; // tile coordinates
   readonly index?: number;
   readonly label: string;
@@ -109,6 +113,27 @@ export function makeLetzthof(seed: string, houses: number, beds: number, lampSlo
 }
 
 /** Fog radius for a fog level (0 = clear to the edge, 10 = at the workshop door), in tiles of fogDist. */
+/** The workshop inside: one room, every station a place of its own (docs/STATIONEN.md, stage 2). */
+export function makeWerkstatt(): Karte {
+  const w = 13, h = 10;
+  const k = { w, h, tiles: new Array<number>(w * h).fill(T.dielen), spots: [] as Spot[] };
+  rect(k, 0, 0, w, 2, T.mauer);
+  rect(k, 0, 0, 1, h, T.mauer); rect(k, w - 1, 0, 1, h, T.mauer); rect(k, 0, h - 1, w, 1, T.mauer);
+  const door = { x: 6, y: h - 1 };
+  k.tiles[idx(k, door.x, door.y)] = T.tuer;
+  k.spots.push({ kind: "ausgang", x: door.x, y: door.y - 1, label: "Hinaus nach Letzthof" });
+  // Bench against the back wall, fire in the left corner, shelf on the right wall, measuring table on the left
+  rect(k, 5, 2, 3, 1, T.werkbank);
+  k.spots.push({ kind: "station", station: "werkbank", x: 6, y: 3, label: "Werkbank" });
+  rect(k, 1, 2, 2, 1, T.feuer);
+  k.spots.push({ kind: "station", station: "feuer", x: 2, y: 3, label: "Feuerstelle" });
+  rect(k, w - 2, 3, 1, 3, T.regal);
+  k.spots.push({ kind: "station", station: "regal", x: w - 3, y: 4, label: "Regal" });
+  rect(k, 1, 6, 1, 2, T.messtisch);
+  k.spots.push({ kind: "station", station: "instrumente", x: 2, y: 6, label: "Messtisch" });
+  return { ...k, start: { x: door.x, y: door.y - 1 }, center: { x: 6, y: 5 } };
+}
+
 export function fogRadius(level: number): number {
   return Math.max(3, 20 - level * 1.7);
 }

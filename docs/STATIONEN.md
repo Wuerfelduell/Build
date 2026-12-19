@@ -29,8 +29,8 @@ Gebraut, gepflanzt, gesammelt und gekauft wird an **Stationen**, zu denen man hi
 
 ## Stufen
 
-1. **Jetzt:** Stationen als Daten, Krämerstand als eigener Ort im Dorf, `openStation` an allen Orten. Die Werkstatt-Stationen liegen noch zusammen an der Werkstatttür.
-2. **Danach (Engine):** die Werkstatt bekommt einen eigenen Innenraum (eigene Karte wie der Nebelpfad, Tür hinein und hinaus) mit Werkbank, Feuerstelle, Regal und Messtisch als einzelnen Orten. Beim Brauen trägt man die gewählten Zutaten von Station zu Station nicht herum: die Werkbank merkt sich den Ansatz, die Feuerstelle stellt die Flamme dafür ein.
+1. **Erledigt:** Stationen als Daten, Krämerstand als eigener Ort im Dorf, `openStation` an allen Orten.
+2. **Erledigt (Innenraum):** die Werkstatt hat einen eigenen Innenraum (eigene Karte wie der Nebelpfad, Tür hinein und hinaus) mit Werkbank, Feuerstelle, Regal und Messtisch als einzelnen Orten. Beim Brauen trägt man die gewählten Zutaten von Station zu Station nicht herum: die Werkbank merkt sich den Ansatz, die Feuerstelle stellt die Flamme dafür ein.
 3. **Später:** mehr Stationen, die mit den Ringen kommen (z. B. Destille, Mörser, Trockengestell als eigene Orte für die Verarbeitungsschritte), jede mit eigenem Platz in der Werkstatt. Im Koop arbeitet ein Spieler an den Stationen, der andere draußen.
 
 Jede neue Station braucht, wie alles, eine Lösbarkeitsprüfung: was nur an ihr geht, muss im Ring, in dem es gebraucht wird, erreichbar und bezahlbar sein.

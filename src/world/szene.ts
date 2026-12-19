@@ -7,7 +7,8 @@ import type { Game } from "../ui/app.ts";
 import type { App } from "../ui/app.ts";
 import { phase } from "../game/run.ts";
 import { DEPTH, Lighting, lichtLage, type Light } from "./licht.ts";
-import { SOLID, T, TILE, findPath, fogDist, fogRadius, makeLetzthof, makePfad, tileAt, type Karte, type Spot } from "./karte.ts";
+import { usable } from "../game/stationen.ts";
+import { SOLID, T, TILE, findPath, fogDist, fogRadius, makeLetzthof, makePfad, makeWerkstatt, tileAt, type Karte, type Spot } from "./karte.ts";
 import { LEUTE_FARBEN, SCALE, makeTextures } from "./platzhalter.ts";
 
 const SPEED = 64; // world units per second
@@ -32,7 +33,7 @@ export class WeltSzene extends Phaser.Scene {
   app!: App;
   hooks!: SceneHooks;
   karte!: Karte;
-  mode: "dorf" | "pfad" = "dorf";
+  mode: "dorf" | "pfad" | "werkstatt" = "dorf";
   players: Player[] = [];
   npcs: Npc[] = [];
   lighting!: Lighting;
@@ -128,6 +129,23 @@ export class WeltSzene extends Phaser.Scene {
     this.lastFog = -1;
   }
 
+  /** Inside the workshop: bench, fire, shelf and measuring table are places of their own. */
+  showWerkstatt() {
+    this.mode = "werkstatt";
+    const k = makeWerkstatt();
+    this.build(k);
+    this.fogGfx?.destroy(); this.fogGfx = undefined;
+    for (const p of this.fogPuffs) p.destroy();
+    this.fogPuffs = [];
+    for (const sp of k.spots) {
+      if (sp.station === "feuer") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 0.5) * TILE, radius: 54, intensity: 0.9, color: 0xff9a4a, glowAlpha: 0.3, flicker: 0.35, active: () => usable("feuer", this.g.s.ring) });
+      if (sp.station === "werkbank") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 0.6) * TILE, radius: 36, intensity: 0.7, color: 0x9fe0a8, glowAlpha: 0.25, flicker: 0.1 });
+    }
+    this.makePlayers(k.start);
+    this.g.where = "werkstatt";
+    this.app.renderHud();
+  }
+
   showPfad(seed: string, ring: number, task: string) {
     this.mode = "pfad";
     const k = makePfad(seed, ring, task);
@@ -207,7 +225,7 @@ export class WeltSzene extends Phaser.Scene {
     } else {
       for (const img of this.fogPuffs) img.x = img.getData("ox") + Math.sin(time * 0.0006 + img.getData("ph")) * 6;
     }
-    this.lighting.lage = lichtLage(s.time, s.weather, this.mode === "pfad" ? 8 : s.fog);
+    this.lighting.lage = lichtLage(s.time, s.weather, this.mode === "pfad" ? 8 : s.fog, this.mode === "werkstatt");
     if (this.mode === "pfad") this.lighting.lage = { ...this.lighting.lage, alpha: Math.max(0.55, this.lighting.lage.alpha) };
     this.lighting.update(time);
     this.updatePrompt();

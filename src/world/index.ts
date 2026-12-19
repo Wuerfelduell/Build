@@ -5,9 +5,10 @@ import { spawnCreature, startFight } from "../combat/fight.ts";
 import { KAMPF } from "../combat/werte.ts";
 import { afterFight, arrive, endJourney, find, startJourney } from "../game/journey.ts";
 import { speak, toCombatPotion, villagerOf } from "../game/run.ts";
+import { usable } from "../game/stationen.ts";
 import type { App, Game } from "../ui/app.ts";
 import { runFightUi } from "../ui/kampf.ts";
-import type { Spot } from "./karte.ts";
+import { makeLetzthof, type Spot } from "./karte.ts";
 import { WeltSzene } from "./szene.ts";
 
 export type WorldView = {
@@ -40,7 +41,21 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   const onSpot = (sp: Spot) => {
     const s = g.s;
     switch (sp.kind) {
-      case "werkstatt": g.where = "werkstatt"; app.renderHud(); app.openStation("werkbank"); break;
+      case "werkstatt": g.toast("Du trittst in die Werkstatt. Es riecht nach Rauch und nassem Glas.", "info"); scene!.showWerkstatt(); break;
+      case "station": {
+        const id = sp.station!;
+        if (!usable(id, s.ring)) { g.toast(id === "feuer" ? "Die Feuerstelle ist kalt. Mit dem ersten Ring lernst du, eine Flamme zu halten." : "Das geht hier noch nicht.", "fog"); break; }
+        app.openStation(id);
+        break;
+      }
+      case "ausgang": {
+        app.close();
+        const door = makeLetzthof(s.seed, s.villagers.length, s.beds.length).spots.find((x) => x.kind === "werkstatt");
+        scene!.showDorf(door ? { x: door.x, y: door.y } : undefined);
+        g.where = "dorf";
+        app.renderHud();
+        break;
+      }
       case "beet": g.where = "garten"; app.renderHud(); app.openStation("beet"); break;
       case "brunnen": g.where = "dorf"; app.openStation("brunnen"); break;
       case "kraemer": g.where = "dorf"; app.openStation("kraemer"); break;

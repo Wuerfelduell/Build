@@ -54,7 +54,7 @@ async function boot() {
     s,
     c: content,
     known: loadKnown(),
-    where: "werkstatt",
+    where: "dorf",
     paused: false,
     save: () => saveRun(g.s),
     toast,
