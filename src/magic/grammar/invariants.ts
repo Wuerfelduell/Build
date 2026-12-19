@@ -1,5 +1,5 @@
 // Fixed grammar and tuning numbers (MAGIC.md 20.3, 23). Seb balances: all knobs live here.
-export const GENERATOR_VERSION = 4; // 4: Dorfzutaten (PR 6) und drei Gefäße (PR 9) im Grammatikpool
+export const GENERATOR_VERSION = 5; // 5: Gesetzessätze ohne Laterne/Wirkung werden übersprungen, Nebelfront aus einem haltenden Brennstoff gebaut
 
 export const STAGES = ["prepare", "mix", "interact", "environment", "catalyse", "stability", "resolve", "manifest"] as const;
 export type Stage = (typeof STAGES)[number];
