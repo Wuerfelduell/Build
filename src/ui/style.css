@@ -201,6 +201,9 @@ summary {cursor:pointer;color:var(--gold);min-height:30px}
 .concentration span.filled {background:var(--gold)}
 .status-list {display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
 .status-list .chip {font-size:.7rem;padding:2px 5px}
+.kampf .intent {margin:6px 0 0;font-weight:bold;color:#c9b79a}
+.kampf .intent.danger {color:#e0705f}
+.kampf .combatant.boss h2 {color:#d9c56a}
 .fight-stage {padding:10px 0 14px;min-height:210px}
 .fight-stage h3 {margin-top:5px}
 .fight-stage .row>button {flex:1;min-height:48px}

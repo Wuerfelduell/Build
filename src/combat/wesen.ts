@@ -1,0 +1,231 @@
+// Bestiary (Seb balances these): the fog things, their phases, behaviours and tells. Pure data.
+// Every creature is a vector on the world's axes (rolled per seed, see fight.ts); this file only says how it behaves.
+//
+// How a creature works:
+// - phases: it starts in phase 0. Each later phase begins when its life falls to `at` × max life. Damage never
+//   carries past a phase line in one hit, so one strong potion can't end a fight with phases (Seb: no one-shots).
+// - On entering a phase the creature changes (`shift`): flip = its strongest axis turns around, wake = it grows a new
+//   axis, grow = everything it is gets stronger, mimic = it takes on what you drank (falls back to grow).
+// - behaviours: what it may do each round, with weights. The next one is announced at the end of every round
+//   (telegraph), so you always know what's coming.
+
+/** What a creature can announce for its next round. */
+export type Behaviour =
+  /** Ordinary blows. */
+  | "schlag"
+  /** Gathers itself: no blow this round, next round one heavy blow (forced "schwer"). */
+  | "sammeln"
+  /** The heavy blow after "sammeln". Only reachable through "sammeln". */
+  | "schwer"
+  /** A crust: your hits this round do less (KAMPF.hautMult). Öffnen-potions break it. */
+  | "haut"
+  /** Calls an echo out of the fog: one more weak blow every round from now on (max KAMPF.echoMax). */
+  | "ruf"
+  /** Its blows this round heal it by the damage they do. */
+  | "saugen"
+  /** It thins out: your strikes and thrown potions pass through it this round, only smoke still clings. One blow. */
+  | "schwinden"
+  /** One blow that leaves a curse on you (the creature's `curse`). */
+  | "fluch";
+
+export type Shift = "none" | "flip" | "wake" | "grow" | "mimic";
+
+/** Curses on the keeper. */
+export type Curse = "faeule" | "klamm" | "taub";
+
+export type PhaseDef = {
+  /** Share of max life at which this phase begins (phase 0: 1). */
+  readonly at: number;
+  readonly shift: Shift;
+  readonly behaviours: Partial<Record<Behaviour, number>>;
+  /** Extra blows in this phase. */
+  readonly attacks?: number;
+  /** Shown when the phase begins. "{name}" is replaced with the creature's name. */
+  readonly text: string;
+};
+
+export type KindDef = {
+  readonly id: string;
+  readonly name: string;
+  /** Rings it appears in (inclusive). */
+  readonly rings: readonly [number, number];
+  readonly boss?: boolean;
+  /** Multipliers on the ring's base numbers (KAMPF.creature). */
+  readonly hp: number;
+  readonly dmg: number;
+  /** Extra non-zero axes on top of the ring's default. */
+  readonly axes?: number;
+  /** Extra blows per round on top of the ring's default. */
+  readonly attacks?: number;
+  readonly curse?: Curse;
+  /** First line when it steps out of the fog. */
+  readonly intro: string;
+  readonly phases: readonly PhaseDef[];
+};
+
+export const CURSE_TEXT: Record<Curse, { name: string; onHit: string; desc: string }> = {
+  faeule: { name: "Fäule", onHit: "Etwas Weiches bleibt in der Wunde.", desc: "verliert jede Runde Leben" },
+  klamm: { name: "Klamm", onHit: "Deine Finger werden steif und kalt.", desc: "Schläge bringen keine Sammlung" },
+  taub: { name: "Taub", onHit: "Du hörst deinen eigenen Namen nicht mehr.", desc: "du kannst es nicht mehr lesen" },
+};
+
+/** The telegraph line for each behaviour. "{name}" = creature name. */
+export const INTENT_TEXT: Record<Behaviour, string> = {
+  schlag: "{Name} lauert.",
+  sammeln: "{Name} zieht sich zusammen. Es holt aus.",
+  schwer: "{Name} ist gespannt bis zum Zerreißen. Gleich kommt es mit aller Kraft.",
+  haut: "Eine graue Kruste legt sich über {name}.",
+  ruf: "{Name} ruft in den Nebel. Etwas antwortet.",
+  saugen: "{Name} öffnet sich. Es will von dir trinken.",
+  schwinden: "{Name} wird dünn. Du siehst durch es hindurch.",
+  fluch: "{Name} flüstert etwas, das wie dein Name klingt.",
+};
+
+/** Short form of the telegraph for the UI chip. */
+export const INTENT_SHORT: Record<Behaviour, string> = {
+  schlag: "Angriff", sammeln: "Holt aus", schwer: "Schwerer Schlag", haut: "Kruste", ruf: "Ruft",
+  saugen: "Saugt", schwinden: "Schwindet", fluch: "Fluch",
+};
+
+export const BESTIARY: readonly KindDef[] = [
+  // ---------- Ring 0: read the tell, pick the opposing pole, don't feed it ----------
+  {
+    id: "ertrunkene", name: "die Ertrunkene", rings: [0, 1], hp: 1, dmg: 1,
+    intro: "Wasser tropft aus ihren Haaren, obwohl es nicht regnet.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { schlag: 3, saugen: 1 }, text: "" },
+      { at: 0.45, shift: "grow", behaviours: { schlag: 2, saugen: 2 }, text: "Wasser läuft aus dem Mund von {name}, und sie wird schwerer." },
+    ],
+  },
+  {
+    id: "hohle", name: "der Hohle", rings: [0, 1], hp: 1.1, dmg: 0.9,
+    intro: "Wo sein Bauch sein sollte, pfeift der Wind hindurch.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { schlag: 3, haut: 1 }, text: "" },
+      { at: 0.4, shift: "flip", behaviours: { schlag: 2, sammeln: 1 }, text: "Etwas in {name} dreht sich um. Es riecht jetzt anders." },
+    ],
+  },
+  {
+    id: "wollkind", name: "das Wollkind", rings: [0, 2], hp: 0.8, dmg: 0.9, curse: "klamm",
+    intro: "Es ist klein und aus nasser grauer Wolle, und es kichert.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { schlag: 3, schwinden: 1, fluch: 1 }, text: "" },
+      { at: 0.5, shift: "wake", behaviours: { schlag: 2, fluch: 2 }, text: "Die Wolle von {name} reißt auf. Darunter ist etwas anderes." },
+    ],
+  },
+  // ---------- Ring 1: packs, forms and areas ----------
+  {
+    id: "nachhallding", name: "das Nachhallding", rings: [1, 3], hp: 0.9, dmg: 0.8, curse: "taub",
+    intro: "Jedes Geräusch, das du machst, kommt einen Atemzug später von ihm zurück.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { schlag: 2, ruf: 2 }, text: "" },
+      { at: 0.5, shift: "wake", behaviours: { schlag: 2, ruf: 1, fluch: 1 }, text: "{Name} spricht jetzt mit deiner Stimme." },
+    ],
+  },
+  {
+    id: "lichtfresserin", name: "die Lichtfresserin", rings: [1, 2], hp: 0.7, dmg: 1.2,
+    intro: "Wo sie steht, wird es dunkel. Nur ihr Saum leuchtet, mit dem Licht, das sie gefressen hat.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { schlag: 2, schwinden: 2 }, text: "" },
+      { at: 0.5, shift: "flip", behaviours: { schlag: 2, schwinden: 1, sammeln: 1 }, text: "{Name} spuckt das Licht wieder aus. Es hat jetzt eine andere Farbe." },
+    ],
+  },
+  {
+    id: "hunger", name: "der Hunger", rings: [1, 3], hp: 1.2, dmg: 1,
+    intro: "Er hat keinen Mund. Du hörst ihn trotzdem kauen.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { schlag: 2, saugen: 2 }, text: "" },
+      { at: 0.6, shift: "grow", behaviours: { saugen: 2, sammeln: 1 }, text: "{Name} wird größer, je mehr er frisst." },
+      { at: 0.25, shift: "none", behaviours: { schlag: 3, saugen: 1 }, attacks: 1, text: "{Name} ist verzweifelt. Er schlägt wild um sich." },
+    ],
+  },
+  // ---------- Ring 2: weather and moon change them, prepare per night ----------
+  {
+    id: "vergessene", name: "eine Vergessene", rings: [2, 3], hp: 1.1, dmg: 1, curse: "faeule",
+    intro: "Sie trägt ein Kleid aus Letzthof. Niemand weiß mehr ihren Namen.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { schlag: 2, haut: 1, fluch: 1 }, text: "" },
+      { at: 0.55, shift: "flip", behaviours: { schlag: 2, fluch: 2 }, text: "{Name} erinnert sich an etwas. Es macht sie wütend." },
+      { at: 0.25, shift: "wake", behaviours: { sammeln: 1, schlag: 2 }, text: "{Name} vergisst sich selbst. Was übrig bleibt, ist fremd." },
+    ],
+  },
+  {
+    id: "gesichtslos", name: "der Gesichtslose", rings: [2, 3], hp: 1, dmg: 1.1, curse: "taub",
+    intro: "Er dreht sich zu dir. Es dauert lange, bis du merkst, dass er kein Gesicht hat.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { schlag: 2, schwinden: 1, fluch: 1 }, text: "" },
+      { at: 0.5, shift: "mimic", behaviours: { schlag: 2, sammeln: 1, haut: 1 }, text: "{Name} hat jetzt ein Gesicht. Es ist deins." },
+    ],
+  },
+  {
+    id: "zaehlende", name: "der Zählende", rings: [2, 3], hp: 1, dmg: 1.1, curse: "klamm",
+    intro: "Ein dürrer Mann mit zu vielen Fingern. Er zählt sie ab, immer wieder, und bei jeder Zahl kerbt er sich in den Arm.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { sammeln: 2, schlag: 1, fluch: 1 }, text: "" },
+      { at: 0.5, shift: "grow", behaviours: { sammeln: 2, haut: 1, schlag: 1 }, text: "{Name} hat sich verzählt. Er fängt von vorn an, schneller." },
+    ],
+  },
+  // ---------- Ring 3: exceptions, mimics, doubt your assumptions ----------
+  {
+    id: "gliederbuendel", name: "das Gliederbündel", rings: [3, 3], hp: 1.2, dmg: 1,
+    intro: "Knochen und Äste, mit nassem Strick zusammengeschnürt. Es kriecht, und es klappert.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { ruf: 2, schlag: 1, haut: 1 }, text: "" },
+      { at: 0.6, shift: "grow", behaviours: { schlag: 2, sammeln: 1, ruf: 1 }, text: "Der Strick um {name} reißt. Was herausfällt, kriecht weiter." },
+      { at: 0.3, shift: "flip", behaviours: { schlag: 2, saugen: 1 }, text: "{Name} bricht sich selbst die Glieder und setzt sie falsch herum wieder ein." },
+    ],
+  },
+
+  // ---------- Bosses: one per ring, three phases each ----------
+  {
+    id: "flutmutter", name: "die Flutmutter", rings: [0, 0], boss: true, hp: 2.2, dmg: 1.1,
+    intro: "Der alte Brunnen am Weg ist übergelaufen. Was herausgestiegen ist, ist aus Schlamm und Wasser und schwappt bei jedem Schritt.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { schlag: 2, saugen: 1 }, text: "" },
+      { at: 0.66, shift: "grow", behaviours: { sammeln: 2, schlag: 1 }, text: "{Name} zieht den Brunnen hinter sich her. Das Wasser steigt dir bis an die Knöchel." },
+      { at: 0.33, shift: "flip", behaviours: { saugen: 2, schlag: 1, sammeln: 1 }, text: "Das Gesicht von {name} kehrt sich nach innen. Sie riecht jetzt nach etwas anderem." },
+    ],
+  },
+  {
+    id: "stimmlose", name: "die Stimmlose", rings: [1, 1], boss: true, hp: 2.3, dmg: 1.05, curse: "taub",
+    intro: "Ihr Mund steht weit offen, aber es kommt nichts heraus. Die Geräusche ringsum laufen in ihn hinein.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { ruf: 2, schlag: 2 }, text: "" },
+      { at: 0.66, shift: "wake", behaviours: { fluch: 2, schlag: 1, ruf: 1 }, text: "{Name} hat deine Schritte geschluckt. Du hörst dich selbst nicht mehr gehen." },
+      { at: 0.33, shift: "grow", behaviours: { sammeln: 2, schlag: 1 }, text: "{Name} schreit. Es ist der Schrei von allen, die sie geschluckt hat." },
+    ],
+  },
+  {
+    id: "kraehenmutter", name: "die Krähenmutter", rings: [2, 2], boss: true, hp: 2.4, dmg: 1.05, curse: "faeule",
+    intro: "Erst die Krähen, hunderte, still. Dann sie, und alle drehen den Kopf zu dir.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { ruf: 2, schlag: 1, schwinden: 1 }, text: "" },
+      { at: 0.66, shift: "flip", behaviours: { haut: 1, schlag: 2, fluch: 1 }, text: "{Name} hüllt sich in ihre Federn. Darunter ist sie anders." },
+      { at: 0.33, shift: "wake", behaviours: { sammeln: 1, saugen: 2, schlag: 1 }, text: "Die Krähen fallen tot vom Himmel. {Name} hat sie gefressen." },
+    ],
+  },
+  {
+    id: "spiegelmann", name: "der Spiegelmann", rings: [3, 3], boss: true, hp: 2.5, dmg: 1.05, curse: "taub",
+    intro: "Eine Gestalt aus Spiegelscherben. In jeder Scherbe stehst du, nur ein bisschen falsch.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { fluch: 2, schwinden: 1, schlag: 1 }, text: "" },
+      { at: 0.66, shift: "mimic", behaviours: { schlag: 2, haut: 1, sammeln: 1 }, text: "Die Scherben von {name} drehen sich zu dir. Jetzt ist er wie du." },
+      { at: 0.33, shift: "flip", behaviours: { saugen: 1, sammeln: 1, schlag: 2 }, text: "{Name} zerspringt und setzt sich verkehrt herum wieder zusammen." },
+    ],
+  },
+  // Ring 4: the end of the fog (hidden axis revealed). Uses Ring 3 numbers until Ring 4 exists.
+  {
+    id: "nebelkern", name: "der Nebelkern", rings: [4, 4], boss: true, hp: 2.8, dmg: 0.9, curse: "taub", axes: 1,
+    intro: "Eine Kugel aus Nebel mit einem dunklen Kern. Aus ihr tauchen Gesichter auf, und du kennst einige davon.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { ruf: 2, schlag: 1, fluch: 1 }, text: "" },
+      { at: 0.75, shift: "wake", behaviours: { schwinden: 1, haut: 1, schlag: 2 }, text: "Ein Gesicht aus Letzthof löst sich aus {name}. Es ruft deinen Namen." },
+      { at: 0.5, shift: "mimic", behaviours: { sammeln: 2, saugen: 1, schlag: 1 }, text: "{Name} hat sich gemerkt, was du getrunken hast." },
+      { at: 0.25, shift: "flip", behaviours: { schlag: 2, saugen: 1, sammeln: 1 }, attacks: 1, text: "Der Kern bricht auf. Darin ist nichts. Es kämpft trotzdem weiter." },
+    ],
+  },
+];
+
+export const kindsForRing = (ring: number) => BESTIARY.filter((k) => !k.boss && ring >= k.rings[0] && ring <= k.rings[1]);
+export const bossOfRing = (ring: number) => BESTIARY.find((k) => k.boss && ring >= k.rings[0] && ring <= k.rings[1]) ?? null;
+export const kindById = (id: string) => BESTIARY.find((k) => k.id === id);

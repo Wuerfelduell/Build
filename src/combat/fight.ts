@@ -1,15 +1,34 @@
-// Turn-based fight against fog things (MAGIC.md 18), pure TS with no Phaser and no DOM.
+// Turn-based fight against fog things (MAGIC.md 18, docs/KAMPF.md), pure TS with no Phaser and no DOM.
 // The turn shape follows Nebelakten's Combat.js: you pick an action, attacks are timed on a bar (judgeTiming), then the
 // creature attacks and every blow can be dodged (wide window) or parried (narrow window, gives concentration and a
 // counter). Damage is physics: every pole of every awake axis is a damage type, resolved through the world's laws.
-import { CHANNEL_WORDS, brew, makeRng, stream, type Experiment, type Rng, type World } from "../magic/index.ts";
+//
+// Depth on top of the physics (numbers in werte.ts, creatures in wesen.ts):
+// - Creatures have phases. Damage never carries past a phase line in one hit, and entering a phase changes the creature
+//   (it flips, grows, wakes a new axis or copies you), so you have to read it again.
+// - Every round the creature announces what it does next (telegraph): gather for a heavy blow, crust over, call echoes,
+//   drink from you, thin out, curse you.
+// - A potion's effect is a status: Besänftigen makes it skip a round, Enthüllen exposes it, Verstummen stops its calls...
+// - The night (hour, weather, moon) shifts creatures through the world's own environment laws: what you learned on
+//   the bench about rain and the full moon is also true out there.
+import { CHANNEL_WORDS, activeLaws, brew, makeRng, stream, templateOf, type Conditions, type EffectId, type Experiment, type Rng, type World } from "../magic/index.ts";
+import type { BrewState } from "../magic/templates/index.ts";
 import { experimentSpace } from "../magic/engine/space.ts";
-import { GRADE_MULT, KAMPF, QTE, WINDOW, type Grade } from "./werte.ts";
+import { BOT, GRADE_MULT, KAMPF, QTE, WINDOW, type Grade } from "./werte.ts";
+import { BESTIARY, CURSE_TEXT, INTENT_SHORT, INTENT_TEXT, bossOfRing, kindById, kindsForRing, type Behaviour, type Curse, type KindDef, type PhaseDef } from "./wesen.ts";
+
+/** Statuses a creature can carry (rounds left). Most come from a thrown potion's effect. */
+export type CStatus = "calm" | "bind" | "repel" | "silence" | "seal" | "reveal" | "open" | "anchor" | "lure" | "quick";
+export const STATUS_NAME: Record<CStatus, string> = {
+  calm: "Besänftigt", bind: "Gebunden", repel: "Zurückgedrängt", silence: "Verstummt", seal: "Versiegelt",
+  reveal: "Enthüllt", open: "Aufgebrochen", anchor: "Verankert", lure: "Gelockt", quick: "Belebt",
+};
 
 export type Creature = {
   readonly id: string;
   readonly name: string;
   readonly ring: number;
+  readonly boss: boolean;
   /** Essence vector on the world's axes (MAGIC.md 18.2). Changes during the fight as substance is stripped. */
   C: number[];
   hp: number;
@@ -17,18 +36,42 @@ export type Creature = {
   readonly capacity: number;
   readonly attacks: number;
   readonly dmg: number;
+  readonly phases: readonly PhaseDef[];
+  readonly curse: Curse | null;
+  /** Current phase index. */
+  phase: number;
+  /** What it does next round (telegraphed). */
+  intent: Behaviour;
+  /** Gathered last round: the next intent is the heavy blow. */
+  charged: boolean;
+  /** Echoes it has called (one weak blow each per round). */
+  echoes: number;
+  status: Partial<Record<CStatus, number>>;
+  /** The night changed it (environment laws). */
+  readonly envChanged: boolean;
 };
 
 export type PotionLike = { readonly id: number; readonly name: string; readonly form: string; readonly exp: Parameters<typeof brew>[1] };
 
 export type FightLog = { readonly text: string; readonly kind: "you" | "foe" | "info" | "win" | "danger" };
 
+export type Keeper = {
+  hp: number;
+  readonly hpMax: number;
+  K: number[];
+  kTurns: number;
+  ap: number;
+  curses: Partial<Record<Curse, number>>;
+  /** Bewahren drunk: curses can't take hold for N rounds. */
+  guard: number;
+};
+
 export type Fight = {
   readonly world: World;
   readonly ring: number;
   readonly creature: Creature;
-  keeper: { hp: number; readonly hpMax: number; K: number[]; kTurns: number; ap: number };
-  salve: { D: number[]; strikes: number } | null;
+  keeper: Keeper;
+  salve: { D: number[]; strikes: number; effect: Eff | null } | null;
   smoke: { D: number[]; turns: number } | null;
   ward: { D: number[]; turns: number } | null;
   round: number;
@@ -43,8 +86,10 @@ export type Fight = {
   rng: Rng;
 };
 
-export type Attack = { readonly axis: number; readonly sign: 1 | -1; readonly dmg: number; readonly lead: number };
+export type AttackKind = "normal" | "heavy" | "echo" | "curse";
+export type Attack = { readonly axis: number; readonly sign: 1 | -1; readonly dmg: number; readonly lead: number; readonly kind: AttackKind; readonly drain: boolean };
 export type Defense = "parry" | "dodge" | "miss";
+type Eff = { readonly id: EffectId; readonly potency: number };
 
 // ---------- Timing (copied from Nebelakten kampfWerte.js) ----------
 
@@ -109,50 +154,92 @@ function strip(C: number[], r: HitResult) {
   for (const p of r.perAxis) if (p.kind === "feed") { const v = C[p.axis] ?? 0; C[p.axis] = Math.sign(v) * Math.min(9, Math.abs(v) + 1); }
 }
 
-// ---------- Bestiary (MAGIC.md 18.2) ----------
+// ---------- The night shifts creatures (environment laws, MAGIC.md 18.3 step 1) ----------
 
-const BESTIARY = [
-  { id: "ertrunkene", name: "die Ertrunkene" },
-  { id: "hohle", name: "der Hohle" },
-  { id: "nachhallding", name: "das Nachhallding" },
-  { id: "hunger", name: "der Hunger" },
-  { id: "gesichtslos", name: "der Gesichtslose" },
-  { id: "wollkind", name: "das Wollkind" },
-  { id: "krähenmutter", name: "die Krähenmutter" },
-  { id: "vergessene", name: "eine Vergessene" },
-] as const;
+/** Environment laws that also act on creatures: the hour, the weather, the moon. Vessel and heat laws don't. */
+const ENV_TEMPLATES = new Set(["timeShift", "weatherLaw", "moonLaw"]);
+export const NIGHT: Conditions = { phase: "night", weather: "clear", moon: "new", fog: "thin" };
 
-function rollCreature(w: World, ring: number, key: string): Creature {
-  const rng = stream(w.seed, `kreatur-${ring}-${key}`);
-  const kind = rng.pick(BESTIARY);
+export function applyEnvironment(w: World, ring: number, C: readonly number[], cond: Conditions): number[] {
+  const exp: Experiment = { steps: [], vessel: "", heat: "none", probe: false, cond };
+  const st: BrewState = { parts: [], essence: [...C], exp, world: w, aspect: null, aspectRules: false, volatility: 0, signs: [], forcedBackfire: null, fogCall: false };
+  for (const law of activeLaws(w, exp, ring)) if (ENV_TEMPLATES.has(law.template)) templateOf(law).apply(st, law.params);
+  const awake = new Set(awakeAxes(w, ring));
+  return st.essence.map((v, i) => (awake.has(i) ? Math.max(-9, Math.min(9, Math.trunc(v))) : 0));
+}
+
+// ---------- Creatures ----------
+
+const phaseCeil = (c: Creature) => Math.round((c.phases[c.phase]?.at ?? 1) * c.hpMax);
+const phaseFloor = (c: Creature) => (c.phase + 1 < c.phases.length ? Math.round(c.phases[c.phase + 1]!.at * c.hpMax) : 0);
+
+function makeCreature(w: World, ring: number, kind: KindDef, rng: Rng, cond: Conditions): Creature {
   const stats = KAMPF.creature[Math.min(ring, KAMPF.creature.length - 1)]!;
-  const C = w.axes.map(() => 0);
-  const ax = rng.shuffle(awakeAxes(w, ring)).slice(0, Math.min(2 + Math.floor(ring / 2), 4));
-  for (const a of ax) C[a] = rng.pick([1, -1]) * rng.int(2, 3 + ring);
-  return { id: kind.id, name: kind.name, ring, C, hp: stats.hp, hpMax: stats.hp, capacity: stats.capacity, attacks: stats.attacks, dmg: stats.dmg };
+  const awake = awakeAxes(w, ring);
+  const C0: number[] = w.axes.map(() => 0);
+  const ax = rng.shuffle(awake).slice(0, Math.min(2 + Math.floor(ring / 2) + (kind.axes ?? 0), 4, awake.length));
+  for (const a of ax) C0[a] = rng.pick([1, -1]) * rng.int(2, 3 + Math.min(ring, 3));
+  const C = applyEnvironment(w, ring, C0, cond);
+  if (!C.some((v) => v !== 0)) C[ax[0]!] = C0[ax[0]!]!;
+  const hp = Math.max(4, Math.round(stats.hp * kind.hp));
+  return {
+    id: kind.id, name: kind.name, ring, boss: !!kind.boss, C, hp, hpMax: hp,
+    capacity: Math.round(stats.capacity * (kind.boss ? 1.5 : 1)),
+    attacks: stats.attacks + (kind.attacks ?? 0), dmg: Math.max(1, Math.round(stats.dmg * kind.dmg)),
+    phases: kind.phases, curse: kind.curse ?? null, phase: 0, intent: "schlag", charged: false, echoes: 0, status: {},
+    envChanged: C.some((v, i) => v !== C0[i]),
+  };
+}
+
+const cloneCreature = (c: Creature): Creature => ({ ...c, C: [...c.C], status: { ...c.status } });
+
+export function rollCreature(w: World, ring: number, key: string, cond: Conditions): Creature {
+  const rng = stream(w.seed, `kreatur-${ring}-${key}`);
+  const kinds = kindsForRing(ring);
+  return makeCreature(w, ring, rng.pick(kinds.length ? kinds : BESTIARY.filter((k) => !k.boss)), rng, cond);
+}
+
+/** Weakens a creature one step (fallback when no roll is winnable): halves its vector and cuts its life. */
+function weaken(c: Creature): Creature {
+  const hp = Math.max(4, Math.round(c.hpMax * 0.75));
+  return { ...c, C: c.C.map((v) => Math.trunc(v / 2) || Math.sign(v)), hp, hpMax: hp, dmg: Math.max(1, Math.round(c.dmg * 0.85)) };
 }
 
 /**
- * A creature for a ring, seeded by world, ring and a key (e.g. the tile where you stepped off the path).
- * Only creatures the fight bot can beat with potions brewable in that ring are allowed (MAGIC.md 18, Seb: everything
- * must be solvable). If no roll passes, the last one is weakened until it does.
+ * A creature for a ring, seeded by world, ring and a key (e.g. the tile where you stepped off the path), shaped by
+ * tonight's conditions. Only creatures the fight bot can beat with potions brewable in that ring are allowed (MAGIC.md
+ * 18, Seb: everything must be solvable). If no roll passes, the last one is weakened until it does.
  */
-export function spawnCreature(w: World, ring: number, key: string): Creature {
-  let c = rollCreature(w, ring, key);
+export function spawnCreature(w: World, ring: number, key: string, cond: Conditions = NIGHT): Creature {
+  let c = rollCreature(w, ring, key, cond);
   for (let k = 0; k < 12; k++) {
-    c = rollCreature(w, ring, k ? `${key}#${k}` : key);
+    if (k) c = rollCreature(w, ring, `${key}#${k}`, cond);
     if (fightBot(w, ring, c).won) return c;
   }
-  for (let n = 0; n < 6 && !fightBot(w, ring, c).won; n++) c = { ...c, C: c.C.map((v) => Math.trunc(v / 2) || Math.sign(v)), hp: Math.max(4, Math.round(c.hp * 0.7)), hpMax: Math.max(4, Math.round(c.hpMax * 0.7)) };
+  for (let n = 0; n < 8 && !fightBot(w, ring, c).won; n++) c = weaken(c);
+  return c;
+}
+
+/** The ring's boss as rolled, before any weakening. */
+export function rollBoss(w: World, ring: number, cond: Conditions = NIGHT): Creature | null {
+  const kind = bossOfRing(ring);
+  return kind ? makeCreature(w, ring, kind, stream(w.seed, `boss-${ring}`), cond) : null;
+}
+
+/** The ring's boss (wesen.ts), shaped by tonight's conditions; weakened until the fight bot can beat it. */
+export function spawnBoss(w: World, ring: number, cond: Conditions = NIGHT): Creature | null {
+  let c = rollBoss(w, ring, cond);
+  if (!c) return null;
+  for (let n = 0; n < 8 && !fightBot(w, ring, c).won; n++) c = weaken(c);
   return c;
 }
 
 // ---------- Fight bot: proves a creature can be beaten ----------
 
-export type Weapon = { readonly exp: Experiment; readonly form: string; readonly D: readonly number[] };
+export type Weapon = { readonly exp: Experiment; readonly form: string; readonly D: readonly number[]; readonly effect: Eff | null };
 const weaponCache = new Map<string, Weapon[]>();
 
-/** Throwable potions (Pulver, Rauch) brewable in a ring, one per distinct essence. */
+/** Throwable potions (Pulver, Rauch) brewable in a ring, one per distinct essence and effect. */
 export function reachableWeapons(w: World, ring: number): Weapon[] {
   const key = `${w.seed}:${w.version}:${JSON.stringify(w.meta.salts ?? [])}:${ring}`;
   const hit = weaponCache.get(key);
@@ -163,97 +250,248 @@ export function reachableWeapons(w: World, ring: number): Weapon[] {
     if (e.probe) continue;
     const o = brew(w, e, { ring });
     if (o.backfire || (o.form !== "Pulver" && o.form !== "Rauch")) continue;
-    const k = `${o.form}:${o.essence.join(",")}`;
+    const k = `${o.form}:${o.essence.join(",")}:${o.effect?.id ?? ""}`;
     if (seen.has(k) || o.essence.every((v) => v === 0)) continue;
     seen.add(k);
-    out.push({ exp: e, form: o.form, D: o.essence });
+    out.push({ exp: e, form: o.form, D: o.essence, effect: o.effect });
   }
   weaponCache.set(key, out);
   return out;
 }
 
+/** Statuses that stop the creature's next blows: worth a throw when a heavy blow is coming. */
+const STOPPERS: readonly EffectId[] = ["calm", "repel", "ward", "forget"];
+
 /**
- * A fair player: good (not perfect) timing, parries every other blow, strikes to gather concentration and throws the
- * potion that hurts the creature most right now. At most `maxPotions` potions. Deterministic.
+ * A fair player: good (not perfect) timing, reads the telegraph (dodges the heavy blow, doesn't waste potions on a
+ * crust or a thinned-out creature), parries every other ordinary blow, strikes to gather concentration and throws the
+ * potion that hurts the creature most right now. At most BOT.maxPotions potions. Deterministic.
  */
-export function fightBot(w: World, ring: number, creature: Creature, maxPotions = 6): { won: boolean; rounds: number; potions: number } {
+export function fightBot(w: World, ring: number, creature: Creature, maxPotions = (BOT.maxPotions[Math.min(ring, BOT.maxPotions.length - 1)] ?? 6) + (creature.boss ? BOT.bossExtra : 0)): { won: boolean; rounds: number; potions: number; log: FightLog[] } {
   const weapons = reachableWeapons(w, ring);
   const f = startFight(w, ring, creature, KAMPF.keeperHp, `bot:${creature.id}:${creature.C.join(",")}`);
   let used = 0, blow = 0;
-  for (let round = 0; round < 40 && !f.outcome; round++) {
-    let best: Weapon | null = null, bestNet = 0;
-    if (used < maxPotions && f.keeper.ap >= KAMPF.throwCost) {
+  for (let round = 0; round < BOT.maxRounds && !f.outcome; round++) {
+    const c = f.creature;
+    let best: Weapon | null = null, bestVal = 0;
+    if (used < maxPotions) {
+      const strikeVal = previewStrike(f);
       for (const wp of weapons) {
-        const D = wp.D.map((v) => v * (wp.form === "Rauch" ? KAMPF.formMult.Rauch ?? 0.5 : 1));
-        const r = resolveHit(w, ring, D, f.creature.C);
-        const total = D.reduce((s, v) => s + Math.abs(v), 0);
-        const net = total > f.creature.capacity ? f.creature.hp : r.damage - r.heal;
-        if (net > bestNet) { bestNet = net; best = wp; }
+        if (f.keeper.ap < (wp.form === "Rauch" ? KAMPF.smokeCost : KAMPF.throwCost)) continue;
+        let val = previewThrow(f, wp.D, wp.form, wp.effect);
+        if (wp.effect && c.intent === "schwer" && STOPPERS.includes(wp.effect.id)) val += c.dmg * KAMPF.heavyMult;
+        if (val > bestVal && val > strikeVal) { bestVal = val; best = wp; }
       }
     }
     if (best) { used++; playerAct(f, { kind: "throw", potion: { id: -used, name: "Trank", form: best.form, exp: best.exp }, grade: "good" }); }
     else playerAct(f, { kind: "strike", grade: "good" });
-    for (const a of enemyPlan(f)) enemyResolve(f, a, blow++ % 2 ? "parry" : "miss");
+    for (const a of enemyPlan(f)) enemyResolve(f, a, a.kind === "heavy" ? "dodge" : blow++ % 2 ? "parry" : "miss");
     endRound(f);
   }
-  return { won: f.outcome === "won", rounds: f.round, potions: used };
+  return { won: f.outcome === "won", rounds: f.round, potions: used, log: f.log };
 }
 
+/** What a hit of D would take off the creature right now (phase lines, crust, reveal, bursting included). */
+function previewNet(f: Fight, D: readonly number[], wucht: number, smoke: boolean, effect: Eff | null): number {
+  const c = f.creature;
+  if (isVanished(c) && !smoke) return 0;
+  const r = resolveHit(f.world, f.ring, D, c.C, wucht);
+  const total = D.reduce((s, v) => s + Math.abs(v), 0);
+  if (total > c.capacity) return c.hp - phaseFloor(c);
+  let net = r.damage - r.heal;
+  if (net > 0) net = Math.round(net * dmgMult(c));
+  if (effect?.id === "mend") net -= effect.potency * KAMPF.mendPerPotency;
+  return net > 0 ? Math.min(net, c.hp - phaseFloor(c)) : net;
+}
+function previewStrike(f: Fight) {
+  return f.salve ? previewNet(f, f.salve.D, KAMPF.strikeBase, false, null) : previewNet(f, [], KAMPF.strikeBase, false, null);
+}
+function previewThrow(f: Fight, D: readonly number[], form: string, effect: Eff | null) {
+  const s = form === "Rauch" ? (KAMPF.formMult.Rauch ?? 0.5) : (KAMPF.formMult[form] ?? 1);
+  const sD = D.map((v) => Math.trunc(v * s));
+  const once = previewNet(f, sD, 0, form === "Rauch", effect);
+  return form === "Rauch" ? once * Math.min(2, KAMPF.smokeTurns) : once;
+}
+
+// ---------- Reading a creature ----------
+
 /** What the creature looks, sounds and smells like: its vector read through the senses (same bins as the bench). */
-export function tells(w: World, ring: number, C: readonly number[]): string[] {
+export function tells(w: World, ring: number, C: readonly number[], exact = false): string[] {
   const out: string[] = [];
   for (const a of awakeAxes(w, ring)) {
     const v = C[a] ?? 0, ch = w.axes[a]!.channel;
     if (!v || !ch) continue;
     const words = v > 0 ? CHANNEL_WORDS[ch].pos : CHANNEL_WORDS[ch].neg;
-    out.push(words[Math.abs(v) <= 2 ? 0 : 1].replace("das Gefäß", "die Luft um es"));
+    const t = words[Math.abs(v) <= 2 ? 0 : 1].replace("das Gefäß", "die Luft um es");
+    out.push(exact ? `${t} (${w.axes[a]!.poles[v > 0 ? 1 : 0]} ${Math.abs(v)})` : t);
   }
   return out.length ? out : ["Es ist kaum da. Ein Loch in der Luft."];
+}
+
+/** The tells as the keeper reads them in this fight: exact under Enthüllt, nothing while Taub. */
+export function fightTells(f: Fight): string[] {
+  if (f.keeper.curses.taub) return ["Du kannst es nicht lesen. Alles an ihm verschwimmt."];
+  return tells(f.world, f.ring, f.creature.C, !!f.creature.status.reveal);
+}
+
+const fill = (t: string, c: Creature) => t.replaceAll("{Name}", cap(c.name)).replaceAll("{name}", c.name);
+
+/** The telegraph for the next round, or null while Taub hides it. */
+export function intentOf(f: Fight): { behaviour: Behaviour; short: string; text: string } | null {
+  if (f.keeper.curses.taub || f.outcome) return null;
+  const b = f.creature.intent;
+  return { behaviour: b, short: INTENT_SHORT[b], text: fill(INTENT_TEXT[b], f.creature) };
+}
+
+/** Status chips for the UI: creature and keeper. */
+export function statusList(f: Fight): { creature: string[]; keeper: string[] } {
+  const c = f.creature, k = f.keeper;
+  const creature = (Object.entries(c.status) as [CStatus, number][]).filter(([, n]) => n > 0).map(([s, n]) => `${STATUS_NAME[s]} · ${n}`);
+  if (c.echoes) creature.push(`Echos · ${c.echoes}`);
+  if (c.phases.length > 1) creature.push(`Gestalt ${c.phase + 1}/${c.phases.length}`);
+  const keeper = (Object.entries(k.curses) as [Curse, number][]).filter(([, n]) => n > 0).map(([s, n]) => `${CURSE_TEXT[s].name} · ${n}`);
+  if (k.guard) keeper.push(`Bewahrt · ${k.guard}`);
+  return { creature, keeper };
 }
 
 // ---------- Fight ----------
 
 export function startFight(w: World, ring: number, creature: Creature, keeperHp = KAMPF.keeperHp, seed = `${w.seed}:${creature.id}`): Fight {
   const f: Fight = {
-    world: w, ring, creature: { ...creature, C: [...creature.C] },
-    keeper: { hp: keeperHp, hpMax: KAMPF.keeperHp, K: w.axes.map(() => 0), kTurns: 0, ap: KAMPF.apStart },
+    world: w, ring, creature: cloneCreature(creature),
+    keeper: { hp: keeperHp, hpMax: KAMPF.keeperHp, K: w.axes.map(() => 0), kTurns: 0, ap: KAMPF.apStart, curses: {}, guard: 0 },
     salve: null, smoke: null, ward: null, round: 1, log: [], outcome: null, fleeTries: 0, spent: [], facts: [],
     rng: makeRng(stream(seed, "kampf").next),
   };
-  say(f, `Aus dem Nebel löst sich ${creature.name}. ${cap(tells(w, ring, creature.C).join(", "))}.`, "danger");
+  const intro = kindById(creature.id)?.intro;
+  say(f, `Aus dem Nebel löst sich ${creature.name}.${intro ? " " + intro : ""}`, "danger");
+  say(f, `${cap(tells(w, ring, creature.C).join(", "))}.`, "info");
+  if (creature.envChanged) say(f, "Die Nacht färbt es. Heute ist es nicht ganz, was es sonst wäre.", "info");
+  nextIntent(f);
   return f;
 }
 
 const say = (f: Fight, text: string, kind: FightLog["kind"] = "info") => { f.log.push({ text, kind }); };
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-function essenceOf(f: Fight, p: PotionLike): number[] {
+function essenceOf(f: Fight, p: PotionLike): { D: number[]; effect: Eff | null } {
   const o = brew(f.world, p.exp, { ring: f.ring });
-  return [...o.essence];
+  return { D: [...o.essence], effect: o.effect };
 }
 
-function hitCreature(f: Fight, D: readonly number[], wucht: number, mult: number, what: string) {
+const isVanished = (c: Creature) => c.intent === "schwinden" && !c.status.reveal && !c.status.seal && !c.status.bind;
+const isHardened = (c: Creature) => c.intent === "haut" && !c.status.open;
+const dmgMult = (c: Creature) => (isHardened(c) ? KAMPF.hautMult : 1) * (c.status.reveal ? KAMPF.revealMult : 1);
+
+/** Takes life off the creature, never past the next phase line; crossing it starts the next phase. */
+function damageCreature(f: Fight, net: number): number {
   const c = f.creature;
+  const floor = phaseFloor(c);
+  const before = c.hp;
+  c.hp = Math.max(floor, c.hp - net);
+  if (c.hp <= 0) { c.hp = 0; f.outcome = "won"; say(f, `${cap(c.name)} ist fort. Nur Nebel, wo es stand.`, "win"); }
+  else if (c.hp <= floor && floor > 0) enterPhase(f, c.phase + 1);
+  return before - c.hp;
+}
+
+function healCreature(f: Fight, n: number): number {
+  const c = f.creature;
+  if (c.status.seal || n <= 0) return 0;
+  const before = c.hp;
+  c.hp = Math.min(phaseCeil(c), c.hp + n);
+  return c.hp - before;
+}
+
+function strongestAxis(C: readonly number[]): number {
+  let a = -1;
+  for (let i = 0; i < C.length; i++) if (C[i] && (a < 0 || Math.abs(C[i]!) > Math.abs(C[a]!))) a = i;
+  return a;
+}
+
+function enterPhase(f: Fight, i: number) {
+  const c = f.creature, def = c.phases[i];
+  if (!def) return;
+  c.phase = i;
+  say(f, fill(def.text || "{Name} verändert sich.", c), "danger");
+  let shift = def.shift;
+  if (shift === "none") return;
+  if (c.status.anchor) { say(f, `${cap(c.name)} zerrt an sich selbst, aber es bleibt, was es war.`, "you"); return; }
+  if (shift === "mimic") {
+    if (f.keeper.K.some((v) => v !== 0)) { c.C = c.C.map((v, a) => Math.max(-9, Math.min(9, v + (f.keeper.K[a] ?? 0)))); }
+    else shift = "grow";
+  }
+  if (shift === "wake") {
+    const free = awakeAxes(f.world, f.ring).filter((a) => !c.C[a]);
+    if (free.length) { const a = f.rng.pick(free); c.C[a] = f.rng.pick([1, -1]) * (KAMPF.wakeBase + f.ring); }
+    else shift = "grow";
+  }
+  if (shift === "flip") { const a = strongestAxis(c.C); if (a >= 0) c.C[a] = -c.C[a]!; }
+  if (shift === "grow") c.C = c.C.map((v) => (v ? Math.sign(v) * Math.min(9, Math.abs(v) + 1) : 0));
+  say(f, `${cap(tells(f.world, f.ring, c.C).join(", "))}.`, "info");
+}
+
+/** A potion's effect on the creature it hits (docs/KAMPF.md). */
+function applyEffect(f: Fight, e: Eff) {
+  const c = f.creature;
+  const turns = Math.max(1, KAMPF.statusBase + Math.floor(e.potency * KAMPF.statusPerPotency) - (c.boss ? 1 : 0));
+  const put = (s: CStatus, text: string) => { c.status[s] = Math.max(c.status[s] ?? 0, turns); say(f, `${text} (${STATUS_NAME[s]}, ${turns} ${turns === 1 ? "Runde" : "Runden"}).`, "you"); };
+  switch (e.id) {
+    case "calm": put("calm", `${cap(c.name)} wird still`); break;
+    case "bind": put("bind", `Fäden legen sich um ${c.name}`); break;
+    case "repel": case "ward": put("repel", `${cap(c.name)} weicht vor dir zurück`); break;
+    case "silence": put("silence", `${cap(c.name)} verstummt, und seine Echos mit ihm`); break;
+    case "seal": put("seal", `Eine Kruste schließt ${c.name}, es kann nichts mehr in sich aufnehmen`); break;
+    case "reveal": put("reveal", `Du siehst ${c.name} plötzlich ganz deutlich`); break;
+    case "open": put("open", `${cap(c.name)} bricht auf`); break;
+    case "anchor": case "preserve": put("anchor", `${cap(c.name)} wird schwer und fest`); break;
+    case "lure": put("lure", `${cap(c.name)} sieht nur noch das Fläschchen, nicht dich`); break;
+    case "quicken": put("quick", `${cap(c.name)} zuckt und wird schneller. Das war ein Fehler`); break;
+    case "mend": { const n = healCreature(f, e.potency * KAMPF.mendPerPotency); say(f, `Das Heilmittel schließt die Wunden von ${c.name} (${n}).`, "danger"); break; }
+    case "purify": c.C = c.C.map((v) => (v ? Math.sign(v) * (Math.abs(v) - 1) : 0)); say(f, `${cap(c.name)} wird blasser.`, "you"); break;
+    case "purge": {
+      const a = strongestAxis(c.C);
+      if (a >= 0) { c.C[a] = c.boss ? Math.trunc(c.C[a]! / 2) : 0; say(f, `Etwas Dunkles wird aus ${c.name} getrieben: ${f.world.axes[a]!.poles[0]}/${f.world.axes[a]!.poles[1]} ${c.boss ? "wird schwächer" : "ist fort"}.`, "you"); }
+      break;
+    }
+    case "forget":
+      if (c.charged || c.intent === "schwer" || c.intent === "haut" || c.intent === "sammeln") { c.charged = false; c.intent = "schlag"; say(f, `${cap(c.name)} vergisst, was es vorhatte.`, "you"); }
+      else say(f, `${cap(c.name)} blinzelt verwirrt.`, "you");
+      break;
+    case "sever": if (c.echoes) say(f, `Die Fäden zu den Echos reißen. Sie sind fort.`, "you"); c.echoes = 0; put("seal", `${cap(c.name)} ist von allem abgeschnitten`); break;
+  }
+}
+
+function hitCreature(f: Fight, D: readonly number[], wucht: number, mult: number, what: string, opts: { smoke?: boolean; thrown?: boolean; effect?: Eff | null } = {}) {
+  const c = f.creature;
+  if (isVanished(c) && !opts.smoke) { say(f, `${cap(what)} geht durch ${c.name} hindurch, als wäre es nicht da.`, "info"); return; }
   const scaled = D.map((v) => Math.trunc(v * mult));
   const r = resolveHit(f.world, f.ring, scaled, c.C, wucht * mult);
   f.facts.push({ D: scaled, C: [...c.C], result: r });
-  const net = Math.round(r.damage - r.heal);
+  let net = Math.round(r.damage - r.heal);
+  if (net > 0) net = Math.round(net * dmgMult(c));
   const total = scaled.reduce((s, v) => s + Math.abs(v), 0);
+  const last = c.phase + 1 >= c.phases.length;
   if (total > c.capacity) {
-    c.hp = 0;
     const splash = c.C.map((v) => Math.trunc(v * KAMPF.burstSplash));
     const back = resolveHit(f.world, f.ring, splash, f.keeper.K);
     f.keeper.hp = Math.max(0, f.keeper.hp - Math.max(0, back.damage - back.heal));
-    say(f, `${cap(what)} ist zu viel für ${c.name}. Es zerfällt, und ein Teil davon spritzt auf dich (${back.damage}).`, "win");
+    if (last) { say(f, `${cap(what)} ist zu viel für ${c.name}. Es zerfällt, und ein Teil davon spritzt auf dich (${back.damage}).`, "win"); damageCreature(f, c.hp); }
+    else { say(f, `${cap(what)} ist zu viel für ${c.name}. Es reißt auf, ein Teil spritzt auf dich (${back.damage}), aber es fügt sich neu zusammen.`, "you"); damageCreature(f, c.hp); }
+    if (f.keeper.hp <= 0 && f.outcome !== "won") { f.outcome = "lost"; say(f, "Der Nebel schließt sich über dir.", "danger"); }
   } else {
-    c.hp = Math.max(0, Math.min(c.hpMax, c.hp - net));
-    strip(c.C, r);
     const fed = r.perAxis.filter((p) => p.kind === "feed");
-    if (net > 0) say(f, `${cap(what)} trifft: ${net} Schaden${r.cross ? `, ${r.cross} davon über einen Gegensatz` : ""}.`, "you");
-    else if (fed.length) say(f, `${cap(what)} nährt ${c.name}. Es wächst (${-net}).`, "danger");
+    strip(c.C, r);
+    if (net > 0) {
+      const crust = isHardened(c) ? " Die Kruste fängt viel ab." : "";
+      const done = damageCreature(f, net);
+      const lost = net - done;
+      say(f, `${cap(what)} trifft: ${done} Schaden${r.cross ? `, ${r.cross} davon über einen Gegensatz` : ""}.${crust}${lost > 0 && !f.outcome ? " Der Rest verpufft, während es sich wandelt." : ""}`, "you");
+    } else if (fed.length || net < 0) { const n = healCreature(f, -net); say(f, `${cap(what)} nährt ${c.name}. Es wächst (${n}).`, "danger"); }
     else say(f, `${cap(what)} prallt ab.`, "info");
   }
-  if (c.hp <= 0) { f.outcome = "won"; say(f, `${cap(c.name)} ist fort. Nur Nebel, wo es stand.`, "win"); }
+  if (f.outcome) return;
+  if (opts.effect) applyEffect(f, opts.effect);
+  if (opts.thrown && c.echoes) { c.echoes = opts.smoke ? 0 : c.echoes - 1; say(f, opts.smoke ? "Der Rauch verschluckt die Echos." : "Ein Echo zerfällt im Staub.", "you"); }
 }
 
 export type Action =
@@ -272,52 +510,95 @@ export function canAct(f: Fight, a: Action): string | null {
   return null;
 }
 
+/** What drinking a tincture's effect does to you, on top of shifting your essence. */
+function drinkEffect(f: Fight, e: Eff | null) {
+  if (!e) return;
+  const k = f.keeper;
+  if (e.id === "mend") { const before = k.hp; k.hp = Math.min(k.hpMax, k.hp + e.potency * KAMPF.mendPerPotency); say(f, `Wärme läuft durch dich (+${k.hp - before} Leben).`, "you"); }
+  else if (e.id === "quicken") { k.ap = Math.min(KAMPF.apMax, k.ap + KAMPF.quickenAp); say(f, `Dein Herz schlägt schneller (+${KAMPF.quickenAp} Sammlung).`, "you"); }
+  else if (e.id === "purify") { if (Object.values(k.curses).some((n) => n)) say(f, "Was an dir klebte, wäscht sich ab.", "you"); k.curses = {}; }
+  else if (e.id === "preserve") { k.guard = KAMPF.curseTurns; say(f, "Du fühlst dich fest und unverrückbar. Kein Fluch hält an dir.", "you"); }
+  else if (e.id === "reveal") applyEffect(f, e);
+}
+
 /** The player's turn. Afterwards, if the fight goes on, call enemyPlan and resolve each attack with enemyResolve, then endRound. */
 export function playerAct(f: Fight, a: Action): void {
   const why = canAct(f, a);
   if (why) { say(f, why); return; }
   const k = f.keeper;
   if (a.kind === "strike") {
-    k.ap = Math.min(KAMPF.apMax, k.ap + KAMPF.apPerStrike);
+    if (!k.curses.klamm) k.ap = Math.min(KAMPF.apMax, k.ap + KAMPF.apPerStrike);
     const mult = GRADE_MULT[a.grade];
-    if (f.salve) { hitCreature(f, f.salve.D, KAMPF.strikeBase, mult, "der gesalbte Stock"); if (--f.salve.strikes <= 0) f.salve = null; }
-    else hitCreature(f, [], KAMPF.strikeBase, mult, a.grade === "miss" ? "dein Stock streift es nur" : "dein Stock");
+    if (f.salve) {
+      const eff = f.salve.effect;
+      f.salve.effect = null;
+      hitCreature(f, f.salve.D, KAMPF.strikeBase, mult, "der gesalbte Stock", { effect: eff });
+      if (f.salve && --f.salve.strikes <= 0) f.salve = null;
+    } else hitCreature(f, [], KAMPF.strikeBase, mult, a.grade === "miss" ? "der Streifschlag" : "dein Stock");
   } else if (a.kind === "throw") {
-    const D = essenceOf(f, a.potion);
+    const { D, effect } = essenceOf(f, a.potion);
     f.spent.push(a.potion.id);
     if (a.potion.form === "Rauch") {
       k.ap -= KAMPF.smokeCost;
       f.smoke = { D: D.map((v) => v * (KAMPF.formMult.Rauch ?? 0.5)), turns: KAMPF.smokeTurns };
       say(f, `Du zerschlägst ${a.potion.name}. Rauch legt sich um ${f.creature.name}.`, "you");
-      hitCreature(f, f.smoke.D, 0, GRADE_MULT[a.grade], "der Rauch");
+      hitCreature(f, f.smoke.D, 0, GRADE_MULT[a.grade], "der Rauch", { smoke: true, thrown: true, effect });
     } else {
       k.ap -= KAMPF.throwCost;
-      hitCreature(f, D.map((v) => v * (KAMPF.formMult[a.potion.form] ?? 1)), 0, GRADE_MULT[a.grade], a.potion.name);
+      hitCreature(f, D.map((v) => v * (KAMPF.formMult[a.potion.form] ?? 1)), 0, GRADE_MULT[a.grade], a.potion.name, { thrown: true, effect: a.grade === "miss" ? null : effect });
     }
   } else if (a.kind === "use") {
-    const D = essenceOf(f, a.potion);
+    const { D, effect } = essenceOf(f, a.potion);
     f.spent.push(a.potion.id);
     k.ap -= KAMPF.drinkCost;
-    if (a.potion.form === "Salbe") { f.salve = { D, strikes: KAMPF.salveStrikes }; say(f, `Du reibst ${a.potion.name} auf den Stock.`, "you"); }
+    if (a.potion.form === "Salbe") { f.salve = { D, strikes: KAMPF.salveStrikes, effect }; say(f, `Du reibst ${a.potion.name} auf den Stock.`, "you"); }
     else if (a.potion.form === "Bannding") { f.ward = { D, turns: KAMPF.wardTurns }; say(f, `Du legst ${a.potion.name} vor dich in den Matsch.`, "you"); }
-    else { k.K = D; k.kTurns = KAMPF.tinctureTurns; say(f, `Du trinkst ${a.potion.name}. Etwas in dir verschiebt sich.`, "you"); }
+    else { k.K = D; k.kTurns = KAMPF.tinctureTurns; say(f, `Du trinkst ${a.potion.name}. Etwas in dir verschiebt sich.`, "you"); drinkEffect(f, effect); }
   } else {
     if (f.fleeTries++ > 0 || f.rng.chance(KAMPF.fleeChance)) { f.outcome = "fled"; say(f, "Du rennst zurück auf den Pfad. Es folgt dir nicht über die Steine.", "info"); }
     else say(f, "Der Nebel hält dich fest. Du kommst nicht weg.", "danger");
   }
 }
 
-/** The creature's blows this round: each carries its own essence on one axis (it attacks with what it is). */
+function blow(f: Fight, dmg: number, kind: AttackKind, drain: boolean): Attack {
+  const c = f.creature;
+  const axes = c.C.map((v, i) => [v, i] as const).filter(([v]) => v !== 0);
+  const lead = KAMPF.impactLead + (c.status.lure ? KAMPF.lureLead : 0) + Math.round((f.rng.next() * 2 - 1) * KAMPF.jitter);
+  if (!axes.length) return { axis: -1, sign: 1, dmg, lead, kind, drain };
+  const [v, axis] = kind === "heavy" ? [c.C[strongestAxis(c.C)]!, strongestAxis(c.C)] as const : f.rng.pick(axes);
+  return { axis, sign: v > 0 ? 1 : -1, dmg: Math.max(1, Math.round(dmg * Math.min(1.5, Math.abs(v) / 3))), lead, kind, drain };
+}
+
+/**
+ * The creature's blows this round, from its announced intent: each carries its own essence on one axis (it attacks
+ * with what it is). Gathering and calling happen here, so call this exactly once per round.
+ */
 export function enemyPlan(f: Fight): Attack[] {
   if (f.outcome) return [];
   const c = f.creature;
-  const axes = c.C.map((v, i) => [v, i] as const).filter(([v]) => v !== 0);
-  if (!axes.length) return [{ axis: -1, sign: 1, dmg: c.dmg, lead: KAMPF.impactLead }];
-  const out: Attack[] = [];
-  for (let i = 0; i < c.attacks; i++) {
-    const [v, axis] = f.rng.pick(axes);
-    out.push({ axis, sign: v > 0 ? 1 : -1, dmg: Math.max(1, Math.round(c.dmg * Math.min(1.5, Math.abs(v) / 3))), lead: KAMPF.impactLead + Math.round((f.rng.next() * 2 - 1) * KAMPF.jitter) });
+  const stopped = c.status.calm ? "ist besänftigt und rührt sich nicht" : c.status.repel ? "kommt nicht an dich heran" : null;
+  if (stopped) {
+    if (c.intent === "schwer" || c.charged) { c.charged = false; say(f, `${cap(c.name)} ${stopped}. Die gesammelte Kraft verläuft im Nebel.`, "you"); }
+    else say(f, `${cap(c.name)} ${stopped}.`, "you");
+    return [];
   }
+  const phaseAttacks = c.phases[c.phase]?.attacks ?? 0;
+  const n = Math.max(1, c.attacks + phaseAttacks + (c.status.quick ? 1 : 0) - (c.status.bind ? 1 : 0));
+  const out: Attack[] = [];
+  switch (c.intent) {
+    case "sammeln": c.charged = true; say(f, `${cap(c.name)} sammelt sich und schlägt nicht zu.`, "danger"); break;
+    case "schwer": c.charged = false; out.push(blow(f, c.dmg * KAMPF.heavyMult, "heavy", false)); break;
+    case "schwinden": out.push(blow(f, c.dmg, "normal", false)); break;
+    case "fluch": out.push(blow(f, c.dmg, c.curse && !c.status.silence ? "curse" : "normal", false)); break;
+    case "ruf":
+      if (c.status.silence) say(f, `${cap(c.name)} ruft, aber kein Laut kommt heraus.`, "you");
+      else if (c.echoes < KAMPF.echoMax) { c.echoes++; say(f, `Aus dem Nebel antwortet etwas. Ein Echo steht neben ${c.name}.`, "danger"); }
+      for (let i = 0; i < n - 1; i++) out.push(blow(f, c.dmg, "normal", false));
+      break;
+    case "saugen": for (let i = 0; i < n; i++) out.push(blow(f, c.dmg, "normal", !c.status.seal)); break;
+    default: for (let i = 0; i < n; i++) out.push(blow(f, c.dmg, "normal", false));
+  }
+  if (!c.status.silence) for (let i = 0; i < c.echoes; i++) out.push(blow(f, Math.max(1, Math.round(c.dmg * KAMPF.echoMult)), "echo", false));
   return out;
 }
 
@@ -331,14 +612,15 @@ export function wardHolds(f: Fight): boolean {
 export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
   if (f.outcome) return;
   const w = f.world, c = f.creature, k = f.keeper;
+  const who = a.kind === "echo" ? "Ein Echo" : cap(c.name);
   const typ = a.axis < 0 ? "Wucht" : w.axes[a.axis]!.poles[a.sign > 0 ? 1 : 0];
-  if (wardHolds(f)) { say(f, `${cap(c.name)} stößt gegen den Bann und weicht zurück.`, "info"); return; }
+  if (wardHolds(f)) { say(f, `${who} stößt gegen den Bann und weicht zurück.`, "info"); return; }
   if (d === "parry") {
     k.ap = Math.min(KAMPF.apMax, k.ap + KAMPF.apPerParry);
+    if (a.kind === "echo") { say(f, `Pariert (${typ}).`, "you"); return; }
     const counter = Math.max(1, Math.round(KAMPF.strikeBase * KAMPF.counterMult * 2));
-    c.hp = Math.max(0, c.hp - counter);
-    say(f, `Pariert (${typ}). Konter: ${counter}.`, "you");
-    if (c.hp <= 0) { f.outcome = "won"; say(f, `${cap(c.name)} ist fort.`, "win"); }
+    const done = isVanished(c) ? 0 : damageCreature(f, counter);
+    say(f, `Pariert (${typ}).${done ? ` Konter: ${done}.` : ""}`, "you");
     return;
   }
   if (d === "dodge") { say(f, `Ausgewichen (${typ}).`, "you"); return; }
@@ -349,16 +631,45 @@ export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
   // Keeper defence (18.5): neutral K takes the hit ×1; shared sign absorbs; opposed sign doubles.
   const taken = a.axis < 0 ? a.dmg : Math.max(0, net);
   k.hp = Math.max(0, Math.min(k.hpMax, k.hp - taken));
-  if (net < 0) say(f, `${cap(c.name)} trifft mit ${typ}, aber es fließt in dich hinein, ohne zu schaden.`, "info");
-  else say(f, `${cap(c.name)} trifft mit ${typ}: ${taken}.`, "foe");
+  const heavy = a.kind === "heavy" ? " mit aller Kraft" : "";
+  if (net < 0) say(f, `${who} trifft${heavy} mit ${typ}, aber es fließt in dich hinein, ohne zu schaden.`, "info");
+  else say(f, `${who} trifft${heavy} mit ${typ}: ${taken}.`, "foe");
+  if (a.drain && taken > 0) { const n = healCreature(f, taken); if (n) say(f, `${cap(c.name)} trinkt davon (+${n}).`, "danger"); }
+  if (a.kind === "curse" && c.curse) {
+    if (k.guard) say(f, "Der Fluch findet keinen Halt an dir.", "you");
+    else { k.curses[c.curse] = KAMPF.curseTurns; say(f, `${CURSE_TEXT[c.curse].onHit} (${CURSE_TEXT[c.curse].name}: ${CURSE_TEXT[c.curse].desc})`, "danger"); }
+  }
   if (k.hp <= 0) { f.outcome = "lost"; say(f, "Der Nebel schließt sich über dir.", "danger"); }
+}
+
+/** Picks and announces the creature's next move (telegraph). */
+function nextIntent(f: Fight) {
+  const c = f.creature;
+  if (c.charged) { c.intent = "schwer"; }
+  else {
+    const ph = c.phases[c.phase] ?? c.phases[0]!;
+    const opts = (Object.entries(ph.behaviours) as [Behaviour, number][])
+      .filter(([b, wgt]) => wgt > 0 && b !== "schwer" && !(b === "ruf" && c.echoes >= KAMPF.echoMax) && !(b === "fluch" && !c.curse));
+    const sum = opts.reduce((s, [, wgt]) => s + wgt, 0);
+    let roll = f.rng.next() * sum;
+    c.intent = "schlag";
+    for (const [b, wgt] of opts) { roll -= wgt; if (roll < 0) { c.intent = b; break; } }
+  }
+  if (!f.keeper.curses.taub) say(f, fill(INTENT_TEXT[c.intent], c), c.intent === "schwer" ? "danger" : "info");
 }
 
 export function endRound(f: Fight): void {
   if (f.outcome) return;
-  if (f.smoke) { hitCreature(f, f.smoke.D, 0, 1, "der Rauch"); if (--f.smoke.turns <= 0) f.smoke = null; }
-  if (f.keeper.kTurns > 0 && --f.keeper.kTurns === 0) { f.keeper.K = f.world.axes.map(() => 0); say(f, "Die Wirkung des Tranks lässt nach."); }
+  const k = f.keeper, c = f.creature;
+  if (f.smoke) { hitCreature(f, f.smoke.D, 0, 1, "der Rauch", { smoke: true }); if (f.smoke && --f.smoke.turns <= 0) f.smoke = null; }
+  if (f.outcome) return;
+  if (k.curses.faeule) { k.hp = Math.max(0, k.hp - KAMPF.faeuleDmg); say(f, `Die Fäule frisst an dir (${KAMPF.faeuleDmg}).`, "foe"); if (k.hp <= 0) { f.outcome = "lost"; say(f, "Der Nebel schließt sich über dir.", "danger"); return; } }
+  for (const key of Object.keys(k.curses) as Curse[]) if (k.curses[key] && --k.curses[key]! <= 0) { delete k.curses[key]; say(f, `${CURSE_TEXT[key].name} lässt nach.`); }
+  if (k.guard) k.guard--;
+  for (const key of Object.keys(c.status) as CStatus[]) if (c.status[key] && --c.status[key]! <= 0) { delete c.status[key]; say(f, `${cap(c.name)}: ${STATUS_NAME[key]} lässt nach.`); }
+  if (k.kTurns > 0 && --k.kTurns === 0) { k.K = f.world.axes.map(() => 0); say(f, "Die Wirkung des Tranks lässt nach."); }
   if (f.ward && --f.ward.turns <= 0) { f.ward = null; say(f, "Der Bann ist verbraucht."); }
   f.round++;
-  if (!f.outcome) say(f, cap(tells(f.world, f.ring, f.creature.C).join(", ")) + ".", "info");
+  if (!k.curses.taub) say(f, cap(tells(f.world, f.ring, c.C, !!c.status.reveal).join(", ")) + ".", "info");
+  nextIntent(f);
 }

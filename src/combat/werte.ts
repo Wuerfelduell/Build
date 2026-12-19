@@ -45,11 +45,42 @@ export const KAMPF = {
   /** Enemy attack: lead time before impact (ms), jitter. */
   impactLead: 1100,
   jitter: 160,
+  /** Haut (crust): your hits do this share of damage while it holds. */
+  hautMult: 0.5,
+  /** Enthüllt (reveal): the creature takes this much more damage. */
+  revealMult: 1.25,
+  /** The heavy blow after "sammeln": damage × this. */
+  heavyMult: 2.5,
+  /** Echoes called by "ruf": at most this many, each a blow of dmg × echoMult every round. */
+  echoMax: 2,
+  echoMult: 0.5,
+  /** Curses on the keeper: rounds, and Fäule damage per round. */
+  curseTurns: 3,
+  faeuleDmg: 1,
+  /** Status rounds from a thrown potion's effect: base + potency × perPotency (rounded down), bosses one less (min 1). */
+  statusBase: 1,
+  statusPerPotency: 0.5,
+  /** Drunk effects on yourself: Heilen heals potency × this; Beleben gives this much Sammlung. */
+  mendPerPotency: 3,
+  quickenAp: 2,
+  /** Locken: the creature's blows come this much slower (ms), easier to read. */
+  lureLead: 300,
+  /** Wake shift: the new axis gets base + ring (random sign). */
+  wakeBase: 2,
   /** Creatures per ring: hp, capacity, how many attacks, damage per attack. */
   creature: [
     { hp: 14, capacity: 9, attacks: 1, dmg: 3 },
     { hp: 20, capacity: 11, attacks: 2, dmg: 4 },
-    { hp: 28, capacity: 13, attacks: 2, dmg: 5 },
-    { hp: 36, capacity: 15, attacks: 3, dmg: 6 },
+    { hp: 28, capacity: 13, attacks: 2, dmg: 4 },
+    { hp: 36, capacity: 15, attacks: 2, dmg: 5 },
   ],
+};
+
+/** The fight bot that proves every fight can be won (Seb: everything must be solvable). */
+export const BOT = {
+  /** Potions the bot may throw per fight, by ring; bosses get bossExtra more. */
+  maxPotions: [5, 6, 7, 8],
+  bossExtra: 4,
+  /** Round limit before the bot counts as lost. */
+  maxRounds: 60,
 };
