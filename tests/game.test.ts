@@ -138,3 +138,20 @@ describe("Tagesablauf", () => {
     }
   });
 });
+
+describe("Siedler", () => {
+  it("settlers of a ring move in when the ring opens", async () => {
+    const { settle } = await import("../src/game/run.ts");
+    const s = newRun("TEST-1", content, { world });
+    const before = s.villagers.length;
+    settle(s, content);
+    expect(s.villagers.length).toBe(before); // ring 0: nobody new
+    s.ring = 1;
+    settle(s, content);
+    const settlers = content.villagers.filter((v) => v.ring === 1);
+    expect(s.villagers.length).toBe(before + settlers.length);
+    for (const v of settlers) expect(s.villagers.find((x) => x.id === v.id)?.house).toBeGreaterThanOrEqual(before);
+    settle(s, content);
+    expect(s.villagers.length).toBe(before + settlers.length); // only once
+  });
+});
