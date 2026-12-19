@@ -243,7 +243,9 @@ export function solveRing(world: World, ring: number, maxAttempts = TUNING.rerol
   const salts = [...(world.meta.salts ?? [])].slice(0, ring);
   const removedBefore = removedOf(world);
   let last: CheckedWorld | null = null;
-  for (let k = 0; k < maxAttempts; k++) {
+  // Everything must be solvable: when the normal rerolls are used up, keep rolling (a reserve of twice as many). Outer
+  // rings pass rarely enough that 40 tries can miss (LOESBAR-2 ring 3: about 1 in 12 passes).
+  for (let k = 0; k < maxAttempts * 3; k++) {
     let raw: World;
     try { raw = generateWorld(world.seed, { ...opts, salts: [...salts, k] }); } catch { continue; }
     raw = { ...raw, laws: raw.laws.filter((l) => !(l.ring < ring && removedBefore.includes(l.id))) };
@@ -255,7 +257,8 @@ export function solveRing(world: World, ring: number, maxAttempts = TUNING.rerol
     if (report.ok && inRange) return last;
   }
   if (!last) throw new Error(`Keine Welt für ${world.seed}, Ring ${ring} (Generator v${GENERATOR_VERSION})`);
-  return last;
+  // No passing variant at all: never mark this ring as checked, so the game never opens an unsolvable ring
+  return { ...last, world: { ...last.world, meta: { ...last.world.meta, checked: ring - 1 } } };
 }
 
 /** Ring 0 only (fast enough for the start of a run). Rings 1-3 follow with solveRing, e.g. in a worker. */
