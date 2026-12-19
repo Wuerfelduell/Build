@@ -1,0 +1,30 @@
+[
+  {
+    "id": "brunnen-eisen",
+    "domain": "water",
+    "ring": 0,
+    "symptoms": [
+      "Der Brunnen schmeckt nach Eisen. Nach altem Eisen, wie ein Nagel, den man zu lang im Mund hatte.",
+      "Wer aus dem Brunnen trinkt, hat morgens Rost am Zahnfleisch. Ich hab's gestern an meinem Mann gesehen.",
+      "Die Eimer kommen aus dem Brunnen rauf und sind innen braun. Jeden Morgen. Ich schrubb sie jeden Abend."
+    ],
+    "details": [
+      "Die Kinder trinken das auch. Was du da reinkippst, muss man runterschlucken können, ohne dass einem was wächst.",
+      "Angefangen hat es nach dem ersten Frost. Oder nach dem Händler mit dem grünen Wagen. Eins von beiden.",
+      "Nachts, wenn man den Eimer runterlässt, zieht unten was dagegen. Nicht stark. Wie ein Kind."
+    ],
+    "needs": { "anyOf": ["purify", "purge"], "minPotency": 2 },
+    "constraints": [
+      { "kind": "forbidSideEffect", "sideEffect": "hunger", "clues": ["Und nichts, wovon man Hunger kriegt. Wir haben eh zu wenig."] },
+      { "kind": "forbidTag", "tag": "bone", "clues": ["Keine Knochen in meinen Brunnen. Da sind schon genug unten."] }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": { "consequence": "villager_hurt", "text": "Am vierten Morgen kann der alte Bäcker nicht mehr schlucken. Er sitzt am Brunnenrand und spuckt rostrotes Wasser in den Schnee." },
+    "outcomes": {
+      "purify": "Das Wasser ist klar. Ganz unten im Brunnen liegt jetzt etwas Grünes, das vorher nicht da war, und es bewegt sich nicht mehr.",
+      "purge": "Der Brunnen spuckt drei Tage lang braunen Schlamm aus, dann ist das Wasser sauber. Im Schlamm liegt eine Flasche mit einem Etikett, das keiner lesen kann."
+    },
+    "reward": { "kind": "coin", "amount": 4 },
+    "askers": { "trades": ["Wirtin der Schänke „Zum letzten Licht“", "Bäckerin", "Hebamme und Knochenrichterin"] }
+  }
+]

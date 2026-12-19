@@ -1,0 +1,70 @@
+{
+  "tier": "anchor",
+  "ring": 0,
+  "name": "Wendelin Fähr",
+  "sex": "m",
+  "age": 74,
+  "trade": "Fährmann ohne Fluss",
+  "home": "Umgedrehter Kahn am Nordrand, mit Lehm abgedichtet",
+  "temperament": "cold",
+  "fog": "knows",
+  "secrets": [
+    {
+      "id": "der-letzte-fahrgast",
+      "text": "Hat in der Nacht, als der Fluss im Nebel verschwand, einen Fahrgast übergesetzt, der nicht bezahlt hat. Der Fahrgast sitzt seitdem jede Nacht im Kahn, auf der hinteren Bank. Wendelin schläft vorne und redet nicht über die hintere Bank.",
+      "severity": 5,
+      "knownBy": []
+    },
+    {
+      "id": "die-muenzen",
+      "text": "Sammelt die Münzen, die man Toten auf die Augen legt. Er gräbt nicht, er wartet, bis der Nebel sie freigibt. Zwei Krüge voll unter den Bodenbrettern.",
+      "severity": 3,
+      "knownBy": ["bewohner:gerlinde-haas"]
+    }
+  ],
+  "standingLie": { "claim": "Den Fluss gibt's noch. Er liegt nur grad woanders.", "protects": "der-letzte-fahrgast" },
+  "quirks": [
+    {
+      "text": "Rudert jeden Abend eine Stunde lang auf trockenem Gras, im umgedrehten Kahn sitzend, mit einem einzelnen Ruder.",
+      "behaviour": "Wer ihn dabei stört, bekommt drei Tage lang keine Auskunft. Wer mitrudert, bekommt eine."
+    }
+  ],
+  "voice": {
+    "syntax": "Kurze Sätze, nie mehr als acht Wörter. Antwortet oft mit einer Frage nach dem Fährgeld.",
+    "favouriteWord": "Ufer",
+    "tic": "Klopft zweimal auf Holz, bevor er etwas Wahres sagt.",
+    "sampleLines": [
+      "Eisen. Eisen macht alles leise. Auch dich.",
+      "Wer zahlt, kommt an. Wer nicht zahlt, sitzt hinten.",
+      "Das Ufer ist näher als gestern. Merkst du's nicht?"
+    ]
+  },
+  "voiceRules": {
+    "address": "Junge",
+    "nameStyle": "surname",
+    "prefixes": ["Klopf, klopf."],
+    "suffixes": ["Das kostet."],
+    "affixChance": 0.1,
+    "forbiddenTags": ["flirt", "laugh", "sitting"],
+    "replace": [{ "from": "Gott", "to": "das andere Ufer" }]
+  },
+  "price": {
+    "takes": ["coin"],
+    "insultedBy": ["gossip"],
+    "favourite": "eine Münze, die noch niemand auf ein Auge gelegt hat",
+    "favourAsk": "Bring mir das Ruder zurück, das in der alten Mühle an der Wand hängt. Rühr die Bank daneben nicht an."
+  },
+  "bonds": [
+    { "to": "bewohner:gerlinde-haas", "kind": "owes", "strength": 3, "note": "Sie schweigt über die Krüge, er schuldet ihr dafür jeden Winter ein Fass Lampenöl." },
+    { "to": "bewohner:kaspar-imhof", "kind": "loyalty", "strength": 2, "note": "Der Junge bringt ihm Ziegenmilch und fragt nie nach der hinteren Bank." }
+  ],
+  "trust": -10,
+  "patience": 3,
+  "domains": ["fog", "dead", "water"],
+  "problemHonesty": "sometimes",
+  "lore": {
+    "topics": ["vessel", "tag:metal", "fog"],
+    "distortions": ["partial", "superstition"],
+    "source": "Hat vierzig Jahre lang Leute über einen Fluss gebracht, der Dinge mitnimmt. Weiß, was schwimmt und was sinkt, aber nicht warum."
+  }
+}

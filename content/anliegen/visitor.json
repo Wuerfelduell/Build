@@ -1,0 +1,30 @@
+[
+  {
+    "id": "klopfen-an-der-scheune",
+    "domain": "visitor",
+    "ring": 0,
+    "symptoms": [
+      "Seit drei Nächten klopft was an die Scheune. Immer dreimal. Immer an der Seite zum Nebel.",
+      "Irgendwas klopft nachts an mein Scheunentor, und die Kühe stehen danach alle mit dem Kopf zur Wand.",
+      "Heut Nacht hat's an die Scheune geklopft, und dann hat es meinen Namen gesagt. Falsch betont."
+    ],
+    "details": [
+      "Ich hab einmal aufgemacht. Da war niemand. Aber im Schnee waren Abdrücke wie von Händen, nicht von Füßen.",
+      "Es kommt immer kurz vor Mitternacht. Wenn ich die Lampe auslass, klopft es leiser.",
+      "Meine Frau sagt, ich soll's reinlassen. Meine Frau ist seit zwei Wintern tot."
+    ],
+    "needs": { "anyOf": ["repel", "reveal", "ward"], "minPotency": 2 },
+    "constraints": [
+      { "kind": "useAt", "time": "night", "clues": ["Tagsüber ist da nichts. Da kannst du lang rumstreuen."] }
+    ],
+    "deadlineDays": 2,
+    "ifIgnored": { "consequence": "visitor", "text": "In der zweiten Nacht klopft es nicht mehr. Die Scheunentür steht am Morgen offen, und eine Kuh fehlt. Die anderen stehen mit dem Kopf zum Nebel." },
+    "outcomes": {
+      "repel": "Das Klopfen hört auf. Zwei Nächte später klopft es an der Scheune nebenan.",
+      "reveal": "In der Nacht sieht der Bauer, was klopft. Er sagt nicht, was es ist. Er hat seitdem eine zweite Schale auf dem Tisch stehen.",
+      "ward": "Das Klopfen bleibt draußen. Es klopft jetzt jede Nacht, geduldig, und der Bauer schläft nicht mehr, aber er lebt."
+    },
+    "reward": { "kind": "goods", "amount": 3 },
+    "askers": { "trades": ["Bauer", "Ziegenhirte"], "minAge": 16 }
+  }
+]
