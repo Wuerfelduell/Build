@@ -169,5 +169,28 @@
     "weiter": "Du bleibst. Der Nebel ruht. Die Werkbank wartet.",
     "neu": "Neue Welt",
     "bleiben": "In dieser Welt bleiben"
+  },
+  "kompass": {
+    "ruhig": "Die Nadel des Nebelkompasses liegt still.",
+    "hin": "Die Nadel zeigt {Staerke} zum Nebel hin",
+    "weg": "Die Nadel zeigt {Staerke} vom Nebel weg",
+    "stark": "hart",
+    "schwach": "zögernd",
+    "passtNicht": "Das passt zu nichts.",
+    "erklaert": "Früher passte das zu nichts. {Lesung}. Jetzt passt es.",
+    "zeichen": [
+      [
+        "Ein kalter Schimmer läuft über die Oberfläche.",
+        "Ein dunkler Fleck wandert über den Rand und verschwindet."
+      ],
+      [
+        "Für einen Herzschlag riecht es nach einem Zimmer, das du nicht kennst.",
+        "Für einen Herzschlag vergisst du, was du gerade tust."
+      ],
+      [
+        "Im Gefäß spiegelt sich ein Gesicht, das nicht deins ist.",
+        "Im Gefäß spiegelt sich nichts, nicht einmal die Decke."
+      ]
+    ]
   }
 }

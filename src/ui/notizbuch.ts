@@ -1,3 +1,4 @@
+import { anomalie, kompassText, kompassWert } from "../game/nebel.ts";
 import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, HEAT_LABEL, MOON_LABEL, PHASE_LABEL, PROCESS_LABEL, TAG_LABEL, WEATHER_LABEL, describeLaw, describeObservation, vesselById, type Channel, type Phase, type Reading } from "../magic/index.ts";
 import { LAW_TAGS } from "../magic/grammar/tags.ts";
 import { describeTheory, type Fact, type Theory } from "../game/knowledge.ts";
@@ -61,6 +62,9 @@ export class Notebook {
       const b = button("",()=>{this.selected=selected?this.selected.filter(id=>id!==f.id):[...this.selected,f.id].slice(-2);v.refresh();},{cls:"fact "+(selected?"sel":""),key:"fact-"+f.id});
       b.setAttribute("aria-pressed",String(selected));
       b.append(h("span","fact-top",h("strong","","#"+f.id),h("span","small dim", selected ? "✓ Markiert" : "Vergleichen")),h("span","small dim",`Tag ${f.day} · ${PHASE_LABEL[f.exp.cond.phase]} · ${vesselById(f.exp.vessel).name}${f.exp.probe?" · Probe":""} · ${HEAT_LABEL[f.exp.heat]}`),h("span","recipe",stepText(s,f)),h("span","observation",describeObservation(f.obs)));
+      const an = anomalie(s,f), kw = kompassWert(s,f.exp);
+      if (an) b.append(h("span",an.wert===null?"small danger":"small success",an.text));
+      else if (kw !== null) b.append(h("span","small dim",kompassText(kw)));
       list.append(b);
     }
     return h("div","page-inner", h("h3","","Befunde ("+s.facts.length+")"), s.facts.length ? filters : null, s.facts.length ? h("p","small dim",`Zwei Befunde markieren · ${this.selected.length}/2`) : null,
