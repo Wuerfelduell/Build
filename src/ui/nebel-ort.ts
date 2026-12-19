@@ -2,6 +2,7 @@
 // its hint and lets the keeper try a potion on it, or set a ward potion at a free place.
 import { T, bannen, epilog, ortName, ortStatus, vertreiben, weiterspielen, type OrtId } from "../game/nebel.ts";
 import type { Game } from "./app.ts";
+import { statistik } from "../game/statistik.ts";
 import { NEBEL } from "../game/nebel-werte.ts";
 import { button, card, field, h, row, select } from "./dom.ts";
 import { potionLabel, type View } from "./views.ts";
@@ -41,7 +42,7 @@ export function nebelOrt(v: View, ort: OrtId): HTMLElement | null {
 export function epilogScreen(g: Game): void {
   if (document.querySelector(".lost")) return;
   const e = epilog(g.s);
-  const page = h("section", "lost-page", h("h2", "", e.titel), h("p", "", e.text), ...e.rueckblick.map((x) => h("p", "dim small", x)));
+  const page = h("section", "lost-page", h("h2", "", e.titel), h("p", "", e.text), h("p", "dim small", e.rueckblick[2]!), statsListe(g));
   const root = h("div", "lost", page);
   root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", e.titel);
   const background = ["hud", "panel", "spiel"].map((id) => document.getElementById(id)!).filter(Boolean);
@@ -52,4 +53,11 @@ export function epilogScreen(g: Game): void {
   page.append(row(stay, fresh));
   document.body.append(root);
   stay.focus();
+}
+
+/** The end stats as a two-column list (epilogue and lost screen). */
+export function statsListe(g: Game): HTMLElement {
+  const list = h("dl", "stats");
+  for (const z of statistik(g.s, g.known.length)) list.append(h("dt", "dim small", z.label), h("dd", "", z.wert));
+  return list;
 }

@@ -5,6 +5,7 @@ import type { Fight } from "../combat/fight.ts";
 import { KAMPF } from "../combat/werte.ts";
 import type { GameContent } from "./content.ts";
 import { log, matName, type RunState } from "./run.ts";
+import { zaehle } from "./statistik.ts";
 import { T as NEBEL_TEXT, kompassFinden, nebelOf } from "./nebel.ts";
 
 /** The border journey has no request: it uses this id. */
@@ -45,6 +46,7 @@ export function arrive(s: RunState, c: GameContent): string {
   if (!ar || !r?.journey) return "";
   if (ar.journeyDone) return "Hier warst du schon.";
   ar.journeyDone = true;
+  zaehle(s, "journeys");
   let extra = "";
   if (r.journey.task === "fetch_material") {
     const m = stream(s.seed, `fund-ziel-${ar.id}`).pick(ringMaterials(s, j.ring, r.journey.materialTag));
@@ -71,6 +73,8 @@ export function endJourney(s: RunState): void {
 /** After a fight: spent potions are gone; a loss sends you home and the fog rises. */
 export function afterFight(s: RunState, f: Fight): void {
   s.potions = s.potions.filter((p) => !f.spent.includes(p.id));
+  zaehle(s, "potionsUsed", f.spent.length);
+  zaehle(s, f.outcome === "won" ? "fightsWon" : f.outcome === "fled" ? "fightsFled" : "fightsLost");
   if (f.outcome === "won") { s.achievements.push("fight"); log(s, `Du hast ${f.creature.name} im Nebel vertrieben.`, "win"); }
   if (f.outcome === "lost") {
     s.fog = Math.min(10, s.fog + KAMPF.fogOnDefeat);
