@@ -155,6 +155,18 @@ describe("Nebelgrenze", () => {
     arrive(s, content);
     expect(nebelOf(s).grenze).toBe("kompass");
     expect(nebelOf(s).grenzFront).not.toBeNull();
+    // Back at the border: the fog wall gives fogtouched things once a day
+    const before = { ...s.stock };
+    const t1 = arrive(s, content);
+    const gained = Object.keys(s.stock).filter((k) => (s.stock[k] ?? 0) > (before[k] ?? 0));
+    if (s.world.materials.some((m) => m.ring <= s.ring && m.vec[s.world.fog.axis] !== 0)) {
+      expect(gained.length).toBeGreaterThan(0);
+      for (const k of gained) expect(s.world.materials.find((m) => m.id === k)!.vec[s.world.fog.axis]).not.toBe(0);
+    }
+    expect(t1).toBeTruthy();
+    const again = { ...s.stock };
+    arrive(s, content);
+    expect(s.stock).toEqual(again);
     for (let i = 0; i < NEBEL.grenzeNaechte; i++) grenzeNacht(s, 3);
     expect(nebelOf(s).erinnert).toBe(true);
     expect(nebelOf(s).epilog).toBe("offen");
@@ -203,10 +215,11 @@ describe("Merkmale auf Nebelpfaden", () => {
   it("every path has a landmark on the path, reachable from the gate", () => {
     for (let ring = 0; ring <= 4; ring++) for (let i = 0; i < 20; i++) {
       const k = makePfad(`P${i}`, ring, "witness");
-      const m = k.spots.find((sp) => sp.kind === "merkmal");
-      expect(m).toBeTruthy();
-      expect(k.tiles[m!.y * k.w + m!.x]).not.toBe(10); // not fog
-      expect(m!.label).toBe(merkmalFuer(`P${i}`, ring).name);
+      const ms = k.spots.filter((sp) => sp.kind === "merkmal");
+      expect(ms.length).toBe(ring >= 4 ? 2 : 1);
+      for (const m of ms) expect(k.tiles[m.y * k.w + m.x]).not.toBe(10); // not fog
+      expect(ms[0]!.label).toBe(merkmalFuer(`P${i}`, ring).name);
+      if (ms[1]) expect(ms[1].index).not.toBe(ms[0]!.index);
     }
   });
   it("the first landmark of a ring gives the old keeper's page once", () => {

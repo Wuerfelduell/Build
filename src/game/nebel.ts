@@ -42,6 +42,8 @@ export type NebelState = {
   grenzStaerke?: number;
   /** Nights in a row the border lamps held. */
   grenzeNaechte: number;
+  /** Day of the last visit to the fog wall (it gives once a day). */
+  wandTag?: number;
   /** The run is won: the fog gave back what it took. */
   erinnert: boolean;
   /** After the win (Seb 2026-12-19: epilogue, then choose): "offen" = epilogue showing, "weiter" = staying in this world. */
@@ -288,7 +290,7 @@ export function grenzeRuft(s: RunState): void {
 /** At the end of the border path: the Nebelkompass. Lamps now face the fog's own front. */
 export function kompassFinden(s: RunState): string {
   const n = nebelOf(s);
-  if (n.grenze === "kompass") return T.ringe[4]!.merkmale[0]!.text;
+  if (n.grenze === "kompass") return nebelwand(s);
   n.grenze = "kompass";
   const gf = grenzFront(s.world);
   n.grenzFront = gf?.front ?? null;
@@ -298,6 +300,26 @@ export function kompassFinden(s: RunState): string {
   log(s, T.grenze.ziel, "voice");
   log(s, `${T.grenze.kompass} ${T.grenze.laterneNoetig}`, "win");
   return `${T.grenze.ziel} ${T.grenze.kompass}`;
+}
+
+/**
+ * Back at the border after the compass: the fog wall gives up things it touched (MAGIC.md 16.4, the fog as a
+ * material). Fogtouched materials of the open rings, strongest first, once a day. They make border fuel easier.
+ */
+export function nebelwand(s: RunState): string {
+  const n = nebelOf(s);
+  const heute = Math.floor(s.time / BALANCE.daySeconds);
+  if (n.wandTag === heute) return T.grenze.wandLeer;
+  const fa = s.world.fog.axis;
+  const touched = s.world.materials.filter((m) => m.ring <= s.ring && m.vec[fa] !== 0).sort((a, b) => Math.abs(b.vec[fa]!) - Math.abs(a.vec[fa]!) || a.id.localeCompare(b.id));
+  if (!touched.length) return T.grenze.wandLeer;
+  n.wandTag = heute;
+  const rng = stream(s.seed, `nebelwand-${heute}`);
+  const pick = rng.shuffle(touched.slice(0, 4)).slice(0, NEBEL.wandSorten);
+  for (const m of pick) s.stock[m.id] = (s.stock[m.id] ?? 0) + NEBEL.wandMenge;
+  const text = fill(T.grenze.wand, { Dinge: pick.map((m) => `${m.name} (${NEBEL.wandMenge})`).join(", ") });
+  log(s, text, "voice");
+  return text;
 }
 
 /** The border lamps' night: count nights in a row they held; enough of them wins the run. */
@@ -403,6 +425,15 @@ export function merkmalFuer(seed: string, ring: number): { index: number; name: 
   const list = T.ringe[Math.min(ring, T.ringe.length - 1)]!.merkmale;
   const index = stream(seed, `merkmal-${ring}`).int(0, list.length - 1);
   return { index, ...list[index]! };
+}
+
+/** The landmarks a path shows: one, or two different ones on the border path. */
+export function merkmaleFuer(seed: string, ring: number): { index: number; name: string; text: string }[] {
+  const first = merkmalFuer(seed, ring);
+  if (ring < 4) return [first];
+  const list = T.ringe[Math.min(ring, T.ringe.length - 1)]!.merkmale;
+  const i2 = (first.index + 1 + stream(seed, `merkmal2-${ring}`).int(0, list.length - 2)) % list.length;
+  return [first, { index: i2, ...list[i2]! }];
 }
 
 /** Stepping up to a landmark on a path: its text, and the first time in a ring the previous keeper's page. */
