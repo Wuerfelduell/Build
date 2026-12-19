@@ -27,7 +27,7 @@ Lies vor jedem Auftrag `docs/codex/regeln.md` und `docs/codex/format.md`.
 
 ```
 node src/dorf/check-cli.ts           # alles, oder: bewohner | anliegen | stimmen
-node src/dorf/check-cli.ts stimmen --target 150
+node src/dorf/check-cli.ts stimmen --target 100
 ```
 
 Exit-Code 1, solange es FEHLER gibt. Nichts installieren, Node 22 reicht. Arbeite in Stapeln: schreiben, prüfen, Fehler beheben, committen.

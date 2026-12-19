@@ -12,6 +12,50 @@ export type CoverageCell = { occasion: Occasion; feeling: string; stance: string
 /** Blocks per cell before text starts to repeat across runs. */
 export const COVERAGE_TARGET = 40;
 export const NEAR_DUPLICATE_LIMIT = 3;
+/** Share of content words two lines of one occasion may have in common before they count as the same line. */
+export const SIMILAR_LIMIT = 0.6;
+
+/** Words that carry nothing; ignored when comparing lines. */
+const STOPWORDS = new Set(
+  "der die das den dem des ein eine einer einen einem eines und oder aber doch nur noch schon auch so ja nein nicht nichts kein keine ich du er sie es wir ihr mir mich dir dich ihm ihn uns euch mein dein sein ist bin bist sind war hat hab habe hast haben wird kann muss soll will mal da hier dann wenn wie was wer wo zu im in an am auf aus bei mit von vom zum zur für um x".split(" "),
+);
+const contentWords = (t: string): Set<string> => new Set(norm(t).split(" ").filter((w) => w.length > 2 && !STOPWORDS.has(w)));
+
+/** Pairs of lines in the same occasion that say the same with swapped words (Jaccard over content words). */
+export function similarPairs(blocks: readonly Block[], limit = SIMILAR_LIMIT): [Block, Block, number][] {
+  const out: [Block, Block, number][] = [];
+  const byOcc = new Map<string, Block[]>();
+  for (const b of blocks) {
+    if (b.villager !== undefined) continue;
+    const l = byOcc.get(b.occasion);
+    if (l === undefined) byOcc.set(b.occasion, [b]);
+    else l.push(b);
+  }
+  for (const list of byOcc.values()) {
+    const all = list.map((b) => contentWords(b.text));
+    // Words in many lines of this occasion (Nebel, Brunnen) say little about sameness and make the index slow.
+    const df = new Map<string, number>();
+    for (const ws of all) for (const w of ws) df.set(w, (df.get(w) ?? 0) + 1);
+    const common = Math.max(40, list.length * 0.02);
+    const words = all.map((ws) => new Set([...ws].filter((w) => df.get(w)! <= common)));
+    const index = new Map<string, number[]>();
+    words.forEach((ws, i) => {
+      const shared = new Map<number, number>();
+      for (const w of ws) for (const j of index.get(w) ?? []) shared.set(j, (shared.get(j) ?? 0) + 1);
+      for (const [j, n] of shared) {
+        if (n < 3) continue;
+        const jac = n / (ws.size + words[j]!.size - n);
+        if (jac >= limit) out.push([list[j]!, list[i]!, jac]);
+      }
+      for (const w of ws) {
+        const l = index.get(w);
+        if (l === undefined) index.set(w, [i]);
+        else l.push(i);
+      }
+    });
+  }
+  return out;
+}
 export const VILLAGE_TARGET = { people: 60, anchors: 4, settlers: 20, maxPerTrade: 3 } as const;
 export const REQUESTS_PER_DOMAIN = 12;
 
@@ -141,6 +185,20 @@ export function checkContent(c: Content, opts: { target?: number } = {}) {
   }
   for (const [key, list] of openings)
     if (list.length > NEAR_DUPLICATE_LIMIT) add("warning", "NEAR_DUPLICATE", key.split("|").slice(0, 3).join(" · "), `${list.length} Bausteine beginnen gleich („${key.split("|")[3]} …“): ${list.slice(0, 5).map((b) => b.id).join(", ")}`);
+
+  for (const [a, b, j] of similarPairs(c.blocks))
+    add("warning", "SIMILAR_TEXT", `stimme:${b.id}`, `Sagt fast dasselbe wie ${a.id} (${Math.round(j * 100)} % gleiche Wörter): „${a.text}“ / „${b.text}“`);
+
+  // Anliegen: jede Nachfrage soll etwas Neues bringen. Details, die sich gleichen, sind eine Nachfrage zu viel.
+  for (const r of c.requests) {
+    const pool = [...r.details, ...r.constraints.flatMap((k) => k.clues)];
+    const ws = pool.map(contentWords);
+    for (let i = 0; i < pool.length; i++)
+      for (let j = 0; j < i; j++) {
+        const n = [...ws[i]!].filter((w) => ws[j]!.has(w)).length;
+        if (n >= 3 && n / (ws[i]!.size + ws[j]!.size - n) >= SIMILAR_LIMIT) add("warning", "SIMILAR_DETAIL", `anliegen:${r.id}`, `Zwei Details sagen fast dasselbe: „${pool[j]}“ / „${pool[i]}“`);
+      }
+  }
 
   const shared = c.blocks.filter((b) => b.villager === undefined);
   const target = opts.target ?? COVERAGE_TARGET;

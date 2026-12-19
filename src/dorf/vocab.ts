@@ -108,7 +108,8 @@ export const OCCASIONS = [
   "greeting", // Morgenbesuch an der Werkstatttür
   "arrival", // Neuankömmling, gerade aus dem Nebel gekommen (nur settler)
   "bring_problem", // trägt ein Anliegen vor, rahmt {Symptom}
-  "describe_symptom", // auf Nachfrage mehr erzählen, rahmt {Detail}
+  "describe_symptom", // auf Nachfrage mehr erzählen, rahmt {Detail}; einmal pro Detail, nie öfter
+  "no_more", // Nachfrage, aber alle Details sind erzählt: kurz abwinken, danach verschwindet die Nachfrage
   "urge", // die Frist läuft ab, {Frist}
   "try_item", // nimmt das Ding entgegen, beäugt, riecht, probiert ({Ding})
   "thanks", // es hat gewirkt

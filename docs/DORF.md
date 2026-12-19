@@ -18,7 +18,7 @@ Data format for the people of the settlement, the problems they bring to the wor
 ## How the pieces fit
 
 1. **Request generator** (game side) picks a `Request` whose `ring` is open and a villager whose `domains`/`askers` fit.
-2. The villager tells it: occasion `bring_problem`, stance from her `problemHonesty`, `{Symptom}` = one of `request.symptoms`. Asking again gives `describe_symptom` with a `{Detail}`; constraint `clues` are mixed into details.
+2. The villager tells it: occasion `bring_problem`, stance from her `problemHonesty`, `{Symptom}` = one of `request.symptoms`. Asking again gives `describe_symptom` with a `{Detail}`; constraint `clues` are mixed into details. **Follow-ups are limited** (Seb, playtest): each detail and clue is told once, then one `no_more` line, then the follow-up option disappears. No block is used twice in one conversation (`pickBlock`'s `used` set; keep it per run, not per talk).
 3. If the request has a `journey`, the villager gives `directions` (`{Ziel}`, `{ZumZiel}`, `{AmZiel}` from the journey). The game opens one narrow path from the settlement to the destination in `journey.ring`; leaving the path starts a fight. On return: `journey_back`.
 4. The keeper delivers a brew. The magic engine (`src/magic`, docs/MAGIC.md) reports effect, potency, form, tags used, side-effect archetypes. The request checks `needs` and `constraints`. Then `thanks` / `side_effect` / `failed`, `outcomes[effect]` as the story text, `pay` or `refuse_pay`.
 5. Deadline missed: `ifIgnored.consequence` + text.
