@@ -68,7 +68,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
         if (!v || !def || v.lost) { g.toast("Die Tür ist zu. Dahinter ist es still.", "fog"); break; }
         const line = speak(s, g.c, def, "greeting", {});
         if (line) g.toast(`${def.name}: ${line}`, "voice");
-        app.open("anliegen");
+        app.talkTo(v.id);
         break;
       }
       case "tor":

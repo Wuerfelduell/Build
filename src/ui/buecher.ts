@@ -3,12 +3,12 @@ import { station, type StationId } from "../game/stationen.ts";
 import { processMaterial, unkey } from "../game/verarbeiten.ts";
 import { BALANCE } from "../game/balance.ts";
 import { GK_POOL } from "../game/knowledge-general.ts";
-import { INSTRUMENT_FOR, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, villagerOf, type ActiveRequest } from "../game/run.ts";
+import { INSTRUMENT_FOR, conditions, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, villagerOf, type ActiveRequest } from "../game/run.ts";
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
 import { icon, art } from "./icons.ts";
 import { forRecipes } from "./rezeptbuch.ts";
 import { nebelOrt } from "./nebel-ort.ts";
-import { frontFor, kompassText, lampenNoetig, lampenRing, nebelOf, ringName } from "../game/nebel.ts";
+import { frontFor, kompassText, lampGrund, lampenNoetig, lampenRing, nebelOf, ringName } from "../game/nebel.ts";
 import { NEBEL } from "../game/nebel-werte.ts";
 import { channels, potionOptions, potionReading, vesselOptions, type View } from "./views.ts";
 
@@ -19,7 +19,7 @@ export class Books {
     this.choices.set(key,sel.value);
     return sel;
   }
-  requests(v: View) {
+  requests(v: View, focus: string|null = null) {
     const {g}=v,s=g.s,c=g.c;
     const requestCard=(ar:ActiveRequest,active:boolean)=>{
       const person=villagerOf(c,ar.villager),req=c.requests.find(r=>r.id===ar.request);
@@ -31,10 +31,11 @@ export class Books {
         node.append(row((()=>{const st=askState(s,c,ar);return st==="gone"?null:button(st==="refused"?"Morgen wieder fragen":"Nachfragen",()=>{const r=askMore(s,c,ar);v.changed(r.ok?undefined:r.text,r.ok?undefined:"voice");},{disabled:st==="refused",key:"ask-"+ar.id});})(),req?.journey?button(ar.journeyDone?"Weg gegangen":"Aufbrechen "+req.journey.nameTo,()=>{v.close();g.onJourney(ar.id);g.save();},{disabled:!!ar.journeyDone,key:"journey-"+ar.id}):null),
           h("div","form-grid",field("Fläschchen",choice),button("Übergeben",()=>{const r=deliver(s,c,ar.id,Number(choice.value));v.changed(r.text,r.ok?"win":"danger");},{disabled:!s.potions.length,cls:"primary",key:"deliver-"+ar.id})));
       }
+      if(active&&focus===ar.villager)node.classList.add("focus");
       return node;
     };
-    const open=s.requests.filter(r=>r.status==="open");
-    const root=h("section","requests",heading("Anliegen"),...open.map(ar=>requestCard(ar,true)),open.length?null:empty("Gerade bittet dich niemand um etwas. Morgen früh kommt wer."));
+    const open=s.requests.filter(r=>r.status==="open").sort((a,b)=>Number(b.villager===focus)-Number(a.villager===focus));
+    const root=h("section","requests",heading("Anliegen"),focus&&!open.some(r=>r.villager===focus)?h("p","notice",(villagerOf(c,focus)?.name??"Diese Person")+" hat gerade kein Anliegen an dich."):null,...open.map(ar=>requestCard(ar,true)),open.length?null:empty("Gerade bittet dich niemand um etwas. Morgen früh kommt wer."));
     for(const [status,label] of [["done","Erledigt"],["failed","Gescheitert"],["expired","Verfallen"]] as const){
       const list=s.requests.filter(r=>r.status===status).reverse();
       const archive=details(`${label} (${list.length})`,list.length?list.map(ar=>requestCard(ar,false)):[empty("Noch nichts.")]); archive.dataset.control="archive-"+status;
@@ -136,7 +137,7 @@ export class Books {
       h("h3","","Brennende Laternen"),...s.lamps.map(l=>card(h("div","item-head",icon("lantern"),h("strong","","Laterne im "+VESSELS.find(x=>x.id===l.frame)?.name+"-Gestell")),h("p","",l.fuel.name+" · "+potionReading(s,l.fuel)),h("p","dim",`Ring ${l.ring} · noch ${l.nightsLeft} ${l.nightsLeft===1?"Nacht":"Nächte"}`),h("p",l.lastNight===true?"success":l.lastNight===false?"danger":"dim","Letzte Nacht: "+(l.lastNight===null?"noch nicht erprobt":l.lastNight?"hielt":"flackerte")))),
       s.lamps.length?null:empty("Keine Laterne brennt."),
       ...(()=>{const out=s.lampNights.filter(n=>n.burnedOut).slice(-5).reverse();return out.length?[h("h3","","Heruntergebrannt"),...out.map(n=>card(h("div","item-head",icon("lantern"),h("strong","",`${n.fuelName} im ${VESSELS.find(x=>x.id===n.frame)?.name??n.frame}-Gestell`)),h("p",n.held?"success":"danger",`Letzte Nacht (Tag ${n.day}): ${n.held?"hielt":"flackerte"}, dann erloschen.`)))]:[];})(),card(h("h3","","Laterne anzünden"),field("Fläschchen",fuel),field("Rahmen",frame),
-      potion&&frame.value?h("p","notice",lampTest(s,potion,frame.value)?"Es könnte halten.":"Es wird nicht halten."):empty("Du brauchst Brennstoff."),button("Anzünden",()=>{const r=lightLamp(s,Number(fuel.value),frame.value);v.changed(r.text,r.ok?"win":"fog");},{disabled:!potion||!frame.value,cls:"primary",key:"light"})));
+      potion&&frame.value?(()=>{const why=lampTest(s,potion,frame.value)?null:lampGrund(s,target,potion,frame.value,conditions(s));return h("p","notice",why===null?"Es wird heute Nacht halten.":"Es wird nicht halten. "+why);})():empty("Du brauchst Brennstoff: ein Fläschchen von der Werkbank."),button("Anzünden",()=>{const r=lightLamp(s,Number(fuel.value),frame.value);v.changed(r.text,r.ok?"win":"fog");},{disabled:!potion||!frame.value,cls:"primary",key:"light"})));
   }
   textbook(v:View) {
     const {g}=v;

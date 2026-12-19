@@ -101,10 +101,11 @@ export class Bench {
         const tone = colour?.sign ? (colour.sign > 0 ? "warm" : "cold") : heat?.sign ? (heat.sign > 0 ? "warm" : "cold") : "neutral";
         const mark = h("div", `brew-mark ${tone} ${this.animate ? "steam" : ""}`, icon("flask"));
         this.animate = false;
-        root.append(h("article", `result ${obs.backfire ? "bad" : ""}`, mark, h("h3","","Versuch #" + r.fact.id + (obs.backfire ? " · Rückschlag" : "")),
+        root.append(h("article", `result ${obs.backfire ? "bad" : ""}`, mark, h("h3","","Versuch " + (Math.max(0, s.facts.findIndex(f => f.id === r.fact.id)) + 1) + (obs.backfire ? " · Rückschlag" : "")),
           h("p", "observation" + (obs.backfire || obs.warning ? " danger" : ""),describeObservation(obs)),
           obs.backfire && obs.warning ? h("p","danger", "Vorsicht: " + obs.warning) : null,
           obs.backfire && obs.signs.length ? h("p","dim", "Zeichen: " + obs.signs.join(" · ")) : null,
+          r.potion ? (r.potion.sign ? h("p","sign-yes", `✦ Es trägt ein Zeichen: ${r.potion.sign}. Dieses Fläschchen wirkt auf etwas.`) : h("p","dim","Kein Zeichen. Dieses Fläschchen wirkt auf nichts, aber der Befund hilft beim Verstehen.")) : null,
           r.potion ? h("p","success", `Abgefüllt: ${r.potion.name} · ${FORM_NAME[r.potion.form] ?? r.potion.form}`) : !obs.backfire ? h("p","dim","Nur eine Probe. Nichts abgefüllt.") : null,
           r.potion && s.potions.some(p => p.id === r.potion!.id) ? row(button("Ins Rezeptbuch", () => { const n = noteRecipe(s, r.potion!.id); v.changed(n.text, n.ok ? "win" : "info"); }, { key: "note-recipe" })) : null));
       }

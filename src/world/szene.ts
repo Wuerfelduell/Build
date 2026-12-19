@@ -5,12 +5,12 @@
 import Phaser from "phaser";
 import type { Game } from "../ui/app.ts";
 import type { App } from "../ui/app.ts";
-import { phase } from "../game/run.ts";
+import { day, phase } from "../game/run.ts";
 import { DEPTH, Lighting, lichtLage, type Light } from "./licht.ts";
-import { usable } from "../game/stationen.ts";
+import { station, usable } from "../game/stationen.ts";
 import { whereAt } from "../dorf/routine.ts";
 import type { Place } from "../dorf/vocab.ts";
-import { SOLID, T, TILE, findPath, fogDist, fogRadius, makeLetzthof, makePfad, makeWerkstatt, tileAt, type Karte, type Spot } from "./karte.ts";
+import { SOLID, T, TILE, findPath, fogDist, freieWege, fogRadius, makeLetzthof, makePfad, makeWerkstatt, tileAt, type Karte, type Spot } from "./karte.ts";
 import { LEUTE_FARBEN, SCALE, makeTextures } from "./platzhalter.ts";
 
 const SPEED = 64; // world units per second
@@ -49,6 +49,12 @@ export class WeltSzene extends Phaser.Scene {
   private prompt = document.getElementById("prompt")!;
   private blockedToast = 0;
   private nearNpc: Npc | null = null;
+  /** Place names floating over the map (fade with distance in the village, always on in the workshop). */
+  private labels: { text: Phaser.GameObjects.Text; x: number; y: number; always: boolean; reach: number }[] = [];
+  /** "!" over villagers (or their door) with an open request; red when it is due tonight. */
+  private marks = new Map<string, Phaser.GameObjects.Text>();
+  /** Village tiles the fog never takes (lanes to the lamp posts and the gate, see freieWege). */
+  private kept = new Set<number>();
   /** How many villagers the village map was built for (a settler moving in rebuilds it). */
   private builtFor = 0;
   /** On-screen pad for player 1 (Game.move), added to the keys. */
@@ -76,6 +82,10 @@ export class WeltSzene extends Phaser.Scene {
     this.spotSprites = [];
     for (const n of this.npcs) n.sprite.destroy();
     this.npcs = [];
+    for (const l of this.labels) l.text.destroy();
+    this.labels = [];
+    for (const m of this.marks.values()) m.destroy();
+    this.marks.clear();
     this.lighting.clear();
     this.lampLights = [];
     this.lastLamps = "";
@@ -91,6 +101,46 @@ export class WeltSzene extends Phaser.Scene {
     this.textures.addCanvas(key, c);
     this.ground = this.add.image(0, 0, key).setOrigin(0).setScale(SCALE).setDepth(0);
     this.cameras.main.setBounds(-TILE * 4, -TILE * 4, (k.w + 8) * TILE, (k.h + 8) * TILE);
+  }
+
+  private label(text: string, x: number, y: number, always = false, dim = false, reach = 9, size = 7) {
+    const t = this.add.text((x + 0.5) * TILE, y * TILE, text, {
+      fontFamily: "Georgia, serif", fontSize: `${size}px`, color: dim ? "#8ea595" : "#d6e3d4", stroke: "#060907", strokeThickness: 2, resolution: 4,
+    }).setOrigin(0.5, 1).setDepth(DEPTH.ui).setAlpha(always ? 0.9 : 0);
+    this.labels.push({ text: t, x: (x + 0.5) * TILE, y: y * TILE, always, reach });
+  }
+
+  private updateLabels() {
+    const p = this.players[0];
+    if (!p) return;
+    for (const l of this.labels) {
+      if (l.always) continue;
+      const d = Math.hypot(l.x - p.sprite.x, l.y - p.sprite.y) / TILE;
+      l.text.setAlpha(Math.max(0, Math.min(0.95, (l.reach - d) / Math.min(4, l.reach / 2))));
+    }
+  }
+
+  /** Request markers: over the villager when they are out, over their door when they are inside. */
+  private updateMarks() {
+    const s = this.g.s, today = day(s);
+    const want = new Map<string, boolean>();
+    for (const r of s.requests) if (r.status === "open") want.set(r.villager, (want.get(r.villager) ?? false) || (r.deadline !== null && r.deadline <= today));
+    for (const [id, m] of this.marks) if (!want.has(id)) { m.destroy(); this.marks.delete(id); }
+    for (const n of this.npcs) {
+      const urgent = want.get(n.id);
+      if (urgent === undefined) continue;
+      const v = s.villagers.find((x) => x.id === n.id);
+      if (!v || v.lost) { this.marks.get(n.id)?.setVisible(false); continue; }
+      let m = this.marks.get(n.id);
+      if (!m) {
+        m = this.add.text(0, 0, "!", { fontFamily: "Georgia, serif", fontStyle: "bold", fontSize: "10px", color: "#d9c56a", stroke: "#060907", strokeThickness: 3, resolution: 4 }).setOrigin(0.5, 1).setDepth(DEPTH.ui);
+        this.marks.set(n.id, m);
+      }
+      m.setColor(urgent ? "#e0705f" : "#d9c56a").setVisible(true);
+      const bob = Math.sin(this.time.now / 300) * 1.2;
+      if (n.sprite.visible) m.setPosition(n.sprite.x, n.sprite.y - n.sprite.displayHeight - 1 + bob);
+      else m.setPosition((n.home.x + 0.5) * TILE, (n.home.y - 1) * TILE + bob);
+    }
   }
 
   private makePlayers(at: { x: number; y: number }) {
@@ -115,6 +165,7 @@ export class WeltSzene extends Phaser.Scene {
     const k = makeLetzthof(s.seed, s.villagers.length, s.beds.length);
     this.builtFor = s.villagers.length;
     this.build(k);
+    this.kept = freieWege(k);
     for (const sp of k.spots) {
       if (sp.kind === "laterne") {
         const img = this.add.image((sp.x + 0.5) * TILE, (sp.y + 1) * TILE, "laterne").setOrigin(0.5, 1).setScale(SCALE).setDepth((sp.y + 1) * TILE);
@@ -130,6 +181,20 @@ export class WeltSzene extends Phaser.Scene {
       const sprite = this.add.image((home.x + 0.5) * TILE, (home.y + 0.9) * TILE, `leute-${i % LEUTE_FARBEN.length}`).setOrigin(0.5, 1).setScale(SCALE);
       this.npcs.push({ id: v.id, house: v.house, sprite, path: [], wait: 2 + i, home });
     });
+    for (const sp of k.spots) {
+      if (sp.kind === "werkstatt") this.label("Werkstatt", sp.x, sp.y - 2.2);
+      if (sp.kind === "brunnen") this.label("Brunnen", sp.x - 1, sp.y - 0.4);
+      if (sp.kind === "kraemer") this.label("Krämer", sp.x + 1, sp.y - 0.4);
+      if (sp.kind === "kapelle") this.label("Kapelle", sp.x, sp.y - 4.6);
+      if (sp.kind === "tor") this.label("Tor zum Nebel", sp.x, sp.y);
+      if (sp.kind === "beet" && sp.index === 1) this.label("Garten", sp.x + 0.5, sp.y + 0.2);
+      if (sp.kind === "laterne") this.label("Laterne", sp.x, sp.y - 0.9, false, true);
+      if (sp.kind === "haus") {
+        const v = s.villagers.find((x) => x.house === sp.index);
+        const name = v && this.g.c.villagers.find((x) => x.id === v.id)?.name.split(" ")[0];
+        if (name) this.label(name, sp.x, sp.y - 3.1, false, true);
+      }
+    }
     this.makeFog();
     this.makePlayers(at ?? k.start);
     this.lastFog = -1;
@@ -147,6 +212,14 @@ export class WeltSzene extends Phaser.Scene {
       if (sp.station === "feuer") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 0.5) * TILE, radius: 54, intensity: 0.9, color: 0xff9a4a, glowAlpha: 0.3, flicker: 0.35, active: () => usable("feuer", this.g.s.ring) });
       if (sp.station === "braukessel") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 0.6) * TILE, radius: 30, intensity: 0.6, color: 0x7fd08a, glowAlpha: 0.22, flicker: 0.2, active: () => usable("braukessel", this.g.s.ring) });
       if (sp.station === "werkbank") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 0.6) * TILE, radius: 36, intensity: 0.7, color: 0x9fe0a8, glowAlpha: 0.25, flicker: 0.1 });
+    }
+    for (const sp of k.spots) {
+      if (sp.kind !== "station" || !sp.station) continue;
+      // Usable stations are always named; covered ones only when the keeper comes close
+      const open = usable(sp.station, this.g.s.ring);
+      const back = sp.y <= 3;
+      const name = sp.station === "bottich" ? "Bottich" : sp.label;
+      this.label(open ? name : `${name} (ab Ring ${station(sp.station).fromRing})`, sp.x, back ? sp.y - 1.15 : sp.y - 0.2, open, !open, 3, 6);
     }
     this.makePlayers(k.start);
     this.g.where = "werkstatt";
@@ -204,13 +277,18 @@ export class WeltSzene extends Phaser.Scene {
     for (let y = -4; y < k.h + 4; y++) for (let x = -4; x < k.w + 4; x++) {
       const d = fogDist(k, x + 0.5, y + 0.5) - r;
       if (d < -1) continue;
+      if (x >= 0 && y >= 0 && x < k.w && y < k.h && this.kept.has(y * k.w + x)) {
+        if (d > 0) { g.fillStyle(0x9aaaa2, 0.18); g.fillRect(x * TILE, y * TILE, TILE, TILE); }
+        continue;
+      }
       g.fillStyle(0x9aaaa2, Math.min(0.85, 0.25 + Math.max(0, d) * 0.12));
       g.fillRect(x * TILE, y * TILE, TILE, TILE);
     }
   }
 
   private inVillageFog(x: number, y: number) {
-    return this.mode === "dorf" && fogDist(this.karte, x + 0.5, y + 0.5) > fogRadius(this.g.s.fog);
+    if (this.mode !== "dorf" || fogDist(this.karte, x + 0.5, y + 0.5) <= fogRadius(this.g.s.fog)) return false;
+    return !(x >= 0 && y >= 0 && x < this.karte.w && y < this.karte.h && this.kept.has(y * this.karte.w + x));
   }
 
   // ---------- Per frame ----------
@@ -240,6 +318,8 @@ export class WeltSzene extends Phaser.Scene {
     this.lighting.lage = lichtLage(s.time, s.weather, this.mode === "pfad" ? 8 : s.fog, this.mode === "werkstatt");
     if (this.mode === "pfad") this.lighting.lage = { ...this.lighting.lage, alpha: Math.max(0.55, this.lighting.lage.alpha) };
     this.lighting.update(time);
+    this.updateLabels();
+    if (this.mode === "dorf") this.updateMarks();
     this.updatePrompt();
   }
 

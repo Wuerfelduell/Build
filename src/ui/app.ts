@@ -43,6 +43,8 @@ export type Game = {
   /** Testing only: let time pass with all phase events (nights resolve, beds grow). */
   debugAdvance(seconds: number): void;
   paused: boolean;
+  /** Time speed (1, 2 or 4), T in the world. Real seconds times speed = game seconds. */
+  speed: number;
   newRun(): void;
 };
 
@@ -64,6 +66,7 @@ export class App {
   private nav=h("nav","book-tabs");
   private booksButton:HTMLButtonElement;
   private pauseButton:HTMLButtonElement;
+  private speedButton:HTMLButtonElement;
   private lastContext="";
   private archiveOpen=new Set<string>();
   private worldControls:WorldControls;
@@ -76,8 +79,9 @@ export class App {
     this.booksButton.setAttribute("aria-controls","panel");
     this.booksButton.setAttribute("aria-expanded","false");
     this.pauseButton=button("Pause",()=>this.pause(),{cls:"pause-button",title:"Umschalt+Leertaste",key:"pause"});
+    this.speedButton=button("1×",()=>this.faster(),{cls:"pause-button speed-button",title:"Zeit schneller (T)",key:"speed"});
     this.stats.tabIndex=0;this.stats.setAttribute("aria-label","Tagesdaten und Nebelstufe");
-    this.hud.append(this.stats,this.mobileFog,this.pauseButton,this.booksButton);
+    this.hud.append(this.stats,this.mobileFog,this.speedButton,this.pauseButton,this.booksButton);
     this.nav.setAttribute("aria-label","Bücher");
     for(const [tab,label,key,symbol] of TABS){
       const b=button("",()=>this.open(tab),{key:"tab-"+tab,title:label+" ("+key+")"});
@@ -103,6 +107,7 @@ export class App {
       if(e.key==="Escape"&&this.isOpen()){e.preventDefault();this.close();return;}
       if(e.key===" "&&e.shiftKey&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();this.pause();return;}
       if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||(e.target instanceof HTMLElement && (e.target.closest("input,textarea,select,[contenteditable=true]"))))return;
+      if(e.key.toLowerCase()==="t"){e.preventDefault();this.faster();return;}
       const t=TABS.find(([, ,key])=>key.toLowerCase()===e.key.toLowerCase())??(e.key.toLowerCase()==="v"?TABS[2]:undefined);
       if(t){e.preventDefault();this.open(t[0]);}
     });
@@ -118,10 +123,19 @@ export class App {
   get s(){return this.g.s;}
   isOpen(){return !this.panel.hidden;}
   private pause(){this.g.paused=!this.g.paused;this.g.save();this.renderHud();}
+  private faster(){const steps=[1,2,4];this.g.speed=steps[(steps.indexOf(this.g.speed)+1)%steps.length]!;this.renderHud();if(this.g.speed>1)this.notify(`Die Zeit läuft ${this.g.speed}× so schnell.`);}
   private syncRun(){
     if(this.run===this.s)return;
     this.run=this.s;this.bench=new Bench();this.notebook=new Notebook();this.books=new Books();this.archiveOpen.clear();this.lastContext="";
     this.close();this.tab="notizbuch";
+  }
+  /** Talking to someone: their requests on top, marked. */
+  private focus:string|null=null;
+  talkTo(villagerId:string){
+    this.focus=villagerId;
+    this.open("anliegen");
+    const card=this.body.querySelector<HTMLElement>(".card.focus");
+    if(card)card.scrollIntoView({block:"start"});
   }
   /** Opens a book. Station screens cannot be opened this way: only by standing at the station (openStation). */
   open(tab:Tab){
@@ -149,7 +163,7 @@ export class App {
     if(this.station&&this.isOpen()&&Math.hypot(tile.x-this.station.x,tile.y-this.station.y)>2.5)this.close();
   }
   close(){
-    this.station=null;
+    this.station=null;this.focus=null;
     const wasOpen=this.isOpen();this.panel.hidden=true;this.booksButton.setAttribute("aria-expanded","false");
     if(wasOpen)this.booksButton.focus({preventScroll:true});
   }
@@ -175,6 +189,7 @@ export class App {
     );
     this.mobileFog.replaceChildren(h("span","hud-label","Nebel "+s.fog+"/"+BALANCE.fogLossLevel),fog());
     this.pauseButton.textContent=this.g.paused?"Fortsetzen":"Pause";
+    this.speedButton.textContent=this.g.speed+"×";this.speedButton.classList.toggle("on",this.g.speed>1);
     this.pauseButton.setAttribute("aria-pressed",String(this.g.paused));
     if(this.isOpen() && this.lastContext!==this.context())this.render();
   }
@@ -192,7 +207,7 @@ export class App {
       g:this.g,refresh:()=>this.render(),notify:(text,kind)=>this.notify(text,kind),close:()=>this.close(),
       changed:(text,kind)=>{this.g.save();if(text)this.notify(text,kind);this.render();this.renderHud();}
     };
-    const screen=({werkbank:()=>this.bench.render(view),kessel:()=>kettleScreen(view),flamme:()=>this.bench.fire(view),notizbuch:()=>this.notebook.render(view),anliegen:()=>this.books.requests(view),inventar:()=>this.books.inventory(view),
+    const screen=({werkbank:()=>this.bench.render(view),kessel:()=>kettleScreen(view),flamme:()=>this.bench.fire(view),notizbuch:()=>this.notebook.render(view),anliegen:()=>this.books.requests(view,this.focus),inventar:()=>this.books.inventory(view),
       beet:()=>this.books.bed(view,this.station?.index??0),verarbeiten:()=>this.books.processing(view,this.station?.id??"moerser"),sammeln:()=>this.books.gather(view),laden:()=>this.books.shop(view),messen:()=>this.books.measure(view),
       laternen:()=>this.books.lamps(view),lehrbuch:()=>this.books.textbook(view),protokoll:()=>this.books.log(view)} as Record<Tab,()=>HTMLElement>)[this.tab]();
     this.body.replaceChildren(screen);

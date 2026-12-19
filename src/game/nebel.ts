@@ -244,6 +244,19 @@ export function lampHoldsTonight(s: RunState, ring: number, fuel: Potion, frame:
   return lampOK(o, frontFor(s, ring), ring >= 4 ? (nebelOf(s).grenzStaerke ?? NEBEL.grenzeMinStaerke) - 1 : r, vesselById(frame).capacity);
 }
 
+/** Why a lamp will not hold tonight, in the keeper's words (null: it holds). Same checks as lampOK, in its order. */
+export function lampGrund(s: RunState, ring: number, fuel: Potion, frame: string, cond: Experiment["cond"]): string | null {
+  if (lampHoldsTonight(s, ring, fuel, frame, cond)) return null;
+  const exp: Experiment = { ...fuel.exp, vessel: frame, cond: { ...cond, phase: "night" } };
+  const o = brew(s.world, exp, { ring: s.ring });
+  const need = ring >= 4 ? (nebelOf(s).grenzStaerke ?? NEBEL.grenzeMinStaerke) - 1 : Math.min(ring, 3);
+  if (o.backfire) return "In diesem Gestell schlägt das Gebräu zurück.";
+  if (!o.effect || o.effect.id !== "ward") return "Das ist kein Bann. Nur ein Fläschchen, vor dem der Nebel zurückweicht, kann eine Laterne speisen.";
+  if (o.effect.potency < need + 1) return "Ein Bann, aber zu schwach für diesen Ring.";
+  if (o.magnitude > vesselById(frame).capacity) return "Zu stark für dieses Gestell. Ein Rahmen, der mehr trägt, könnte gehen.";
+  return "Ein Bann, aber er stemmt sich nicht gegen diese Front. Vergleich ihn mit der Beschreibung des Nebels oben.";
+}
+
 /** Lamps needed to push on from a ring (4 = to win at the border, counted over grenzeNaechte nights). */
 export const lampenNoetig = (ring: number) => NEBEL.lampenFuerRing[Math.min(ring, NEBEL.lampenFuerRing.length - 1)] ?? 3;
 

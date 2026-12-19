@@ -414,3 +414,28 @@ body:has(#panel:not([hidden])) .world-controls,body:has(.kampf,.lost,#laden:not(
 .recipe-name {flex:1;min-width:0;background:#232925;border:1px solid #596052;border-radius:4px;padding:.35rem .5rem;color:var(--ink)}
 .needs {margin:.2rem 0 .8rem 1.1rem;padding:0}
 .needs li.danger {color:#e08a6a}
+
+/* Leitfaden (src/ui/leitfaden.ts): goal, next step and tonight's fog, top left under the HUD */
+.leitfaden {position:fixed;top:calc(var(--hud-h) + 10px);left:10px;z-index:12;width:min(340px,calc(100vw - 20px));background:color-mix(in srgb,var(--paper) 92%,var(--clear));border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:8px 10px;box-shadow:0 4px 18px var(--shadow);font-size:.88rem;line-height:1.4}
+.leitfaden p {margin:5px 0 0}
+.lf-head {display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+.lf-ziel {color:var(--accent-strong);font-weight:bold}
+.lf-fold {min-height:26px;padding:1px 8px;font-size:.8rem;flex:none}
+.lf-nacht.rise strong {color:var(--fog)}
+.lf-nacht.danger strong {color:var(--danger)}
+.lf-nacht.fall strong {color:var(--success)}
+.lf-nacht {cursor:help}
+.leitfaden .lf-head .lf-nacht {margin:0}
+body:has(#panel:not([hidden])) .leitfaden {opacity:.92}
+body:has(.kampf,.lost,#laden:not([hidden])) .leitfaden {display:none}
+@media (max-width:799px) {body:has(#panel:not([hidden])) .leitfaden {display:none} .lf-keys {display:none}}
+.speed-button.on {border-color:var(--accent);color:var(--accent-strong)}
+/* Welcome and help pages */
+.seite {position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:color-mix(in srgb,var(--black) 70%,var(--clear));padding:20px}
+.seite-page {max-width:560px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:20px 24px;box-shadow:0 10px 40px var(--shadow)}
+.seite-page h2 {margin:0 0 8px;color:var(--accent-strong)}
+.seite-page p {margin:8px 0}
+.seite-page button {margin-top:12px}
+/* Talking to someone marks their request */
+.card.focus {border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.sign-yes {color:var(--proven)}
