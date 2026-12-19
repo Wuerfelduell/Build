@@ -8,6 +8,8 @@ import type { App } from "../ui/app.ts";
 import { phase } from "../game/run.ts";
 import { DEPTH, Lighting, lichtLage, type Light } from "./licht.ts";
 import { usable } from "../game/stationen.ts";
+import { whereAt } from "../dorf/routine.ts";
+import type { Place } from "../dorf/vocab.ts";
 import { SOLID, T, TILE, findPath, fogDist, fogRadius, makeLetzthof, makePfad, makeWerkstatt, tileAt, type Karte, type Spot } from "./karte.ts";
 import { LEUTE_FARBEN, SCALE, makeTextures } from "./platzhalter.ts";
 
@@ -20,7 +22,7 @@ const P1_KOOP: Controls = { up: ["W"], down: ["S"], left: ["A"], right: ["D"], u
 const P2_KEYS: Controls = { up: ["UP"], down: ["DOWN"], left: ["LEFT"], right: ["RIGHT"], use: ["ENTER"] };
 
 type Player = { n: 1 | 2; sprite: Phaser.GameObjects.Image; keys: Record<keyof Controls, Phaser.Input.Keyboard.Key[]>; path: { x: number; y: number }[]; lastSafe: { x: number; y: number } };
-type Npc = { id: string; house: number; sprite: Phaser.GameObjects.Image; path: { x: number; y: number }[]; wait: number; home: Spot };
+type Npc = { id: string; house: number; sprite: Phaser.GameObjects.Image; path: { x: number; y: number }[]; wait: number; home: Spot; does?: string };
 
 export type SceneHooks = {
   onSpot(spot: Spot, player: 1 | 2): void;
@@ -46,6 +48,9 @@ export class WeltSzene extends Phaser.Scene {
   private lastLamps = "";
   private prompt = document.getElementById("prompt")!;
   private blockedToast = 0;
+  private nearNpc: Npc | null = null;
+  /** How many villagers the village map was built for (a settler moving in rebuilds it). */
+  private builtFor = 0;
   /** On-screen pad for player 1 (Game.move), added to the keys. */
   virtual: { dx: number; dy: number } = { dx: 0, dy: 0 };
 
@@ -108,6 +113,7 @@ export class WeltSzene extends Phaser.Scene {
     this.mode = "dorf";
     const s = this.g.s;
     const k = makeLetzthof(s.seed, s.villagers.length, s.beds.length);
+    this.builtFor = s.villagers.length;
     this.build(k);
     for (const sp of k.spots) {
       if (sp.kind === "laterne") {
@@ -153,6 +159,7 @@ export class WeltSzene extends Phaser.Scene {
     this.build(k);
     for (const sp of k.spots) {
       if (sp.kind === "fund") { const img = this.add.image((sp.x + 0.5) * TILE, (sp.y + 0.5) * TILE, "fund").setScale(SCALE).setDepth(1); img.setData("fund", sp.index); this.spotSprites.push(img); }
+      if (sp.kind === "merkmal") { this.add.image((sp.x + 0.5) * TILE, (sp.y + 0.5) * TILE, "fund").setScale(SCALE).setDepth(1).setTint(0x9fc8b0); this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y + 0.5) * TILE, radius: 22, intensity: 0.45, color: 0xb8d8c8, glowAlpha: 0.2, flicker: 0.4 }); }
       if (sp.kind === "ziel") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 0.5) * TILE, radius: 30, intensity: 0.5, color: 0x9fc8b0, glowAlpha: 0.3, flicker: 0.3 });
     }
     // The path's stones glow faintly, so the way is visible in the dark (and the fog beside it is not)
@@ -214,6 +221,10 @@ export class WeltSzene extends Phaser.Scene {
     const blocked = this.hooks.blocking() || this.g.s.lost;
     if (!blocked) for (const p of this.players) this.movePlayer(p, dt);
     for (const p of this.players) p.sprite.setDepth(p.sprite.y);
+    if (this.mode === "dorf" && this.builtFor !== s.villagers.length && this.players[0]) {
+      // Someone moved in (settler on ring open): rebuild the village with one more house, keep the keeper where they stand
+      this.showDorf(this.feet(this.players[0]));
+    }
     if (this.mode === "dorf") {
       this.drawFog();
       this.updateNpcs(dt);
@@ -308,11 +319,13 @@ export class WeltSzene extends Phaser.Scene {
       if (d < bd && this.spotActive(sp)) { bd = d; best = sp; }
     }
     // Villagers walking around count as spots of their house
+    this.nearNpc = null;
     for (const n of this.npcs) {
       if (!n.sprite.visible) continue;
       const d = Math.hypot(n.sprite.x - p.sprite.x, n.sprite.y - p.sprite.y);
-      if (d < bd) { bd = d; best = n.home; }
+      if (d < bd) { bd = d; best = n.home; this.nearNpc = n; }
     }
+    if (this.nearNpc && best !== this.nearNpc.home) this.nearNpc = null;
     return best;
   }
 
@@ -353,6 +366,8 @@ export class WeltSzene extends Phaser.Scene {
     if (sp.kind === "haus") {
       const v = this.g.s.villagers.find((x) => x.house === sp.index);
       label = this.g.c.villagers.find((x) => x.id === v?.id)?.name ?? label;
+      // What the person is doing right now (routine), when you stand next to them
+      if (this.nearNpc?.does) label += ` · ${this.nearNpc.does}`;
     }
     this.prompt.textContent = `E: ${label}`;
     this.prompt.hidden = false;
@@ -378,23 +393,42 @@ export class WeltSzene extends Phaser.Scene {
     if (goal) { (p as Player & { goal?: Spot | null }).goal = null; this.hooks.onSpot(goal, p.n); }
   }
 
+  /** Where a routine place is on the Letzthof map (src/dorf/routine.ts). Places without a building of their own yet
+   * (Schänke, Schmiede, Backstube, Friedhof) are a corner of the square for now. */
+  private placeTile(n: Npc, place: Place): { x: number; y: number } | null {
+    const k = this.karte, c = k.center;
+    const spot = (kind: Spot["kind"]) => k.spots.find((sp) => sp.kind === kind);
+    const jitter = (p: { x: number; y: number }) => ({ x: p.x + ((n.house * 3) % 3) - 1, y: p.y + 1 + (n.house % 2) });
+    switch (place) {
+      case "haus": return { x: n.home.x, y: n.home.y };
+      case "unterwegs": return null;
+      case "werkstatt": case "brunnen": case "kapelle": case "kraemer": case "tor": { const sp = spot(place); return sp ? jitter(sp) : null; }
+      case "beet": { const beds = k.spots.filter((sp) => sp.kind === "beet"); const b = beds[n.house % Math.max(1, beds.length)]; return b ? { x: b.x, y: b.y } : null; }
+      case "rand": { const posts = k.spots.filter((sp) => sp.kind === "laterne"); const lp = posts[n.house % Math.max(1, posts.length)]; return lp ? { x: lp.x, y: lp.y } : null; }
+      case "schaenke": return { x: c.x - 5, y: c.y + 3 };
+      case "schmiede": return { x: c.x + 5, y: c.y + 3 };
+      case "backstube": return { x: c.x - 5, y: c.y - 3 };
+      case "friedhof": { const sp = spot("kapelle"); return sp ? { x: sp.x + 3, y: sp.y } : { x: c.x, y: c.y - 5 }; }
+    }
+  }
+
+  /** Villagers follow their routine (content field `routine`): at each time of day they walk to their place. */
   private updateNpcs(dt: number) {
     const s = this.g.s, ph = phase(s), k = this.karte;
     const passable = (t: number, x: number, y: number) => !SOLID.has(t) && !this.inVillageFog(x, y);
     for (const n of this.npcs) {
       const v = s.villagers.find((x) => x.id === n.id);
-      const out = ph === "day" && v && !v.lost;
       if (!v || v.lost) { n.sprite.setVisible(false); continue; }
-      const home = { x: n.home.x, y: n.home.y };
+      const def = this.g.c.villagers.find((x) => x.id === n.id);
+      const step = def ? whereAt(def, ph) : { at: "haus" as Place, does: "" };
+      const target = this.placeTile(n, step.at);
+      const goal = target ?? { x: n.home.x, y: n.home.y };
       if (!n.path.length) {
         n.wait -= dt;
         if (n.wait <= 0) {
-          n.wait = 3 + Math.random() * 6;
+          n.wait = 2 + Math.random() * 3;
           const at = { x: Math.floor(n.sprite.x / TILE), y: Math.floor((n.sprite.y - 3) / TILE) };
-          if (out) {
-            const tx = k.center.x - 5 + Math.floor(Math.random() * 11), ty = k.center.y + 2 + Math.floor(Math.random() * 3);
-            n.path = findPath(k, at, { x: tx, y: ty }, passable);
-          } else if (at.x !== home.x || at.y !== home.y) n.path = findPath(k, at, home, passable);
+          if (Math.hypot(at.x - goal.x, at.y - goal.y) > 1) n.path = findPath(k, at, goal, passable);
         }
       } else {
         const wp = n.path[0]!;
@@ -403,8 +437,10 @@ export class WeltSzene extends Phaser.Scene {
         if (d < 1.5) n.path.shift();
         else { n.sprite.x += (ddx / d) * SPEED * 0.6 * dt; n.sprite.y += (ddy / d) * SPEED * 0.6 * dt; n.sprite.setFlipX(ddx < 0); }
       }
-      const atHome = Math.hypot(n.sprite.x - (home.x + 0.5) * TILE, n.sprite.y - (home.y + 0.8) * TILE) < 3;
-      n.sprite.setVisible(out || !atHome || ph === "dawn" || ph === "dusk");
+      n.does = step.does;
+      const atHome = Math.hypot(n.sprite.x - (n.home.x + 0.5) * TILE, n.sprite.y - (n.home.y + 0.8) * TILE) < 3;
+      // At home or out of sight ("unterwegs"): indoors, not on the map
+      n.sprite.setVisible(!(atHome && (step.at === "haus" || step.at === "unterwegs")));
       n.sprite.setDepth(n.sprite.y);
     }
   }

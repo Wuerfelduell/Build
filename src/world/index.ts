@@ -3,7 +3,8 @@
 import Phaser from "phaser";
 import { spawnCreature, startFight } from "../combat/fight.ts";
 import { KAMPF } from "../combat/werte.ts";
-import { afterFight, arrive, endJourney, find, startJourney } from "../game/journey.ts";
+import { GRENZE_ID, afterFight, arrive, endJourney, find, startGrenze, startJourney } from "../game/journey.ts";
+import { merkmalSehen, nebelOf } from "../game/nebel.ts";
 import { speak, toCombatPotion, villagerOf } from "../game/run.ts";
 import { station, usable } from "../game/stationen.ts";
 import type { App, Game } from "../ui/app.ts";
@@ -73,6 +74,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
       case "tor":
         if (scene!.mode === "pfad") { g.toast("Du gehst zurück nach Letzthof.", "info"); goHome(); break; }
         if (s.journey) { resume(); break; }
+        if (nebelOf(s).grenze !== "zu") { const r = startGrenze(s); g.toast(r.text, "fog"); keeperHp = KAMPF.keeperHp; resume(); g.save(); break; }
         g.toast("Ohne Auftrag führt kein Pfad hinaus. Frag die Leute, was sie brauchen.", "fog");
         app.open("anliegen");
         break;
@@ -81,6 +83,13 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
         if (text) g.toast(text, "voice");
         app.render();
         g.save();
+        break;
+      }
+      case "merkmal": {
+        const j = s.journey;
+        const text = j ? merkmalSehen(s, j.ring, sp.index ?? 0) : "";
+        if (text) g.toast(text, "voice");
+        app.render();
         break;
       }
       case "fund": {
@@ -94,6 +103,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   const resume = () => {
     const j = g.s.journey;
     if (!j) return;
+    if (j.requestId === GRENZE_ID) { scene!.showPfad(`${g.s.seed}:grenze`, 4, "grenze"); g.where = "dorf"; app.renderHud(); return; }
     const ar = g.s.requests.find((r) => r.id === j.requestId);
     const r = ar && g.c.requests.find((x) => x.id === ar.request);
     if (!ar || !r?.journey) { endJourney(g.s); return; }

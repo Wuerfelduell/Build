@@ -6,6 +6,8 @@ import { advance, newRun, type LogEntry, type RunState } from "./game/run.ts";
 import { clearRun, loadRun, saveRun } from "./game/save.ts";
 import { award, loadKnown, saveKnown } from "./game/knowledge-general.ts";
 import { App, lostScreen, type Game } from "./ui/app.ts";
+import { epilogScreen } from "./ui/nebel-ort.ts";
+import { nebelOf } from "./game/nebel.ts";
 import { startWorld, type WorldView } from "./world/index.ts";
 
 const loader = document.getElementById("laden")!;
@@ -132,6 +134,7 @@ async function boot() {
     saveTimer += dt;
     if (saveTimer > 10) { saveTimer = 0; g.save(); }
     if (g.s.lost && !lostShown) { lostShown = true; g.save(); lostScreen(g); }
+    if (nebelOf(g.s).epilog === "offen" && !document.querySelector(".lost")) { g.save(); epilogScreen(g); }
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
