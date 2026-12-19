@@ -1,8 +1,8 @@
-import { EFFECTS } from "../magic/index.ts";
+import { EFFECTS, vesselById } from "../magic/index.ts";
 import { KAMPF, QTE, WINDOW, type Grade } from "../combat/werte.ts";
 import { canAct, endRound, enemyPlan, enemyResolve, fightTells, intentOf, judgeDefense, judgeTiming, makeZone, playerAct, potionAction, statusList, type Action, type Fight, type PotionLike } from "../combat/fight.ts";
 import { button, empty, h, meter, row } from "./dom.ts";
-import { icon } from "./icons.ts";
+import { art, icon } from "./icons.ts";
 
 type PotionView = PotionLike & {readonly effect:string|null;readonly known:boolean};
 const cap=(s:string)=>s.charAt(0).toUpperCase()+s.slice(1);
@@ -72,7 +72,10 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
       const a:Action=potionAction(potion.form)==="throw"?{kind:"throw",potion,grade:"good"}:{kind:"use",potion};
       const why=canAct(f,a), cost=a.kind==="throw"?(potion.form==="Rauch"?KAMPF.smokeCost:KAMPF.throwCost):KAMPF.drinkCost;
       const b=button("",()=>act(a),{disabled:!!why,title:why??"",cls:"potion-action"});
-      b.append(icon("flask"),h("strong","",p.name+" "+verb),h("span","small dim",`${cost} Sammlung${p.known&&p.effect?" · "+(EFFECTS[p.effect as keyof typeof EFFECTS]?.name??""):""}${why?" · "+why:""}`));
+      const vessel = potion.exp.vessel;
+      const pair = h("span","potion-icons",icon("flask"),art("ves:"+vessel,"flask"));
+      pair.title = "Gebraut in: "+vesselById(vessel).name;
+      b.append(pair,h("strong","",p.name+" "+verb),h("span","sr-only",pair.title),h("span","small dim",`${cost} Sammlung${p.known&&p.effect?" · "+(EFFECTS[p.effect as keyof typeof EFFECTS]?.name??""):""}${why?" · "+why:""}`));
       choices.append(b);
     }
     display(h("h3","","Dein Zug"),row(strike,flee),h("h4","","Fläschchen"),usable.length?choices:empty("Keine Fläschchen dabei."));
@@ -88,7 +91,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
     good.style.left=(zone.center-zone.good)*100+"%";good.style.width=zone.good*200+"%";
     perfect.style.left=(zone.center-zone.perfect)*100+"%";perfect.style.width=zone.perfect*200+"%";
     const qte=h("div","qte",good,perfect,mark);
-    qte.setAttribute("aria-label","Timing-Balken: Gold perfekt, Ocker gut");
+    qte.setAttribute("aria-label","Timing-Balken: Hellgrün perfekt, Dunkelgrün gut");
     const hit=button("Jetzt!",()=>stop(),{cls:"primary timing-button"});
     let t0=0;
     let stopped=false;
@@ -100,7 +103,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
       display(h("p","timing-result "+grade,gradeText[grade]));
       delay=window.setTimeout(()=>then(grade),180);
     }
-    display(h("h3","","Ziele auf die goldene Mitte"),qte,h("p","small dim","Drück die Leertaste oder tipp auf den Balken, wenn die Marke das helle Feld erreicht."),hit);
+    display(h("h3","","Triff die helle Mitte"),qte,h("p","small dim","Drück die Leertaste oder tipp auf den Balken, wenn die Marke das helle Feld erreicht."),hit);
     qte.addEventListener("pointerdown",e=>{e.preventDefault();stop();});
     focus(hit);t0=performance.now();
     keys=e=>{if(e.key===" "){stopKey(e);stop();}};
