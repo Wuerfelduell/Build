@@ -1,0 +1,43 @@
+[
+  {
+    "id": "korn-keimt-nach-innen",
+    "domain": "field",
+    "ring": 0,
+    "symptoms": [
+      "Das Saatkorn keimt im Sack. Aber nach innen. Die Keime wachsen in das Korn rein, nicht raus.",
+      "Unser Saatgut ist im Speicher aufgegangen, und die Triebe zeigen alle zum Nebel. Alle, durch den Sack durch.",
+      "Wenn wir das Korn nicht bis zur Aussaat halten, hungern wir im Sommer. Es fängt schon an zu treiben."
+    ],
+    "details": [
+      "Im alten Speicher am Feldrand, draußen, da gab's mal Salz in Fässern. Damit hat man früher das Korn gehalten.",
+      "Es riecht süß im Speicher. Zu süß. Wie Honig, der schlecht wird."
+    ],
+    "needs": { "anyOf": ["preserve", "silence"], "minPotency": 1, "form": ["powder", "smoke"] },
+    "constraints": [
+      { "kind": "requireTag", "tag": "salt", "clues": ["Salz. Mein Großvater hat Salz genommen. Ohne Salz hält da nichts."] }
+    ],
+    "journey": {
+      "destination": "farm",
+      "name": "der verlassene Speicher am Feldrand",
+      "nameTo": "zum verlassenen Speicher am Feldrand",
+      "nameAt": "im verlassenen Speicher am Feldrand",
+      "ring": 0,
+      "task": "fetch_material",
+      "materialTag": "salt",
+      "goal": "Aus dem verlassenen Speicher eins der alten Salzfässer holen. Das Salz in der Siedlung reicht nicht.",
+      "directions": [
+        "Die Ackerfurche runter, die noch gerade ist. Wenn sie krumm wird, bist du falsch.",
+        "Der Speicher hat ein Dach aus Grassoden. Die Tür ist nicht abgeschlossen, aber sie klemmt von innen."
+      ],
+      "atDestination": "Die Salzfässer stehen noch da. Auf einem sitzt jemand, der aussieht wie der Großvater, und rührt sich nicht. Das Salz unter ihm ist rot."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": { "consequence": "fog_gain", "text": "Das Saatkorn treibt durch den Speicherboden in die Erde, Richtung Nebel. Im Frühjahr wächst draußen ein Kornfeld, das keiner gesät hat, und der Nebel liegt darüber wie ein Bauer, der zufrieden ist." },
+    "outcomes": {
+      "preserve": "Das Korn hält. Es schmeckt nach Salz, das ganze Jahr, auch das Brot, auch das Bier.",
+      "silence": "Die Keime hören auf zu wachsen. Das Korn keimt im Frühjahr auch auf dem Feld nicht schnell, aber es keimt. Nachts ist es im Speicher so still, dass man das eigene Blut hört."
+    },
+    "reward": { "kind": "goods", "amount": 5 },
+    "askers": { "trades": ["Bauer", "Bäuerin"] }
+  }
+]

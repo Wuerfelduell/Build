@@ -1,0 +1,3 @@
+{"id":"fig.wendelin-faehr.001","occasion":"greeting","feeling":"*","stance":"*","text":"Klopf, klopf. Du lebst noch. Das kostet bald extra.","villager":"bewohner:wendelin-faehr"}
+{"id":"fig.wendelin-faehr.002","occasion":"hint","feeling":"*","stance":"sure","text":"Was schwimmt, kommt zurück. Was sinkt, nicht. {Hinweis}","villager":"bewohner:wendelin-faehr"}
+{"id":"fig.wendelin-faehr.003","occasion":"directions","feeling":"*","stance":"*","text":"{ZumZiel}. Zahl vorher. Wer nachher zahlen will, kommt nicht nachher.","villager":"bewohner:wendelin-faehr"}

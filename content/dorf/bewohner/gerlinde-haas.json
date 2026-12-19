@@ -1,0 +1,74 @@
+{
+  "tier": "anchor",
+  "ring": 0,
+  "name": "Gerlinde Haas",
+  "sex": "f",
+  "age": 41,
+  "trade": "Wirtin der Schänke „Zum letzten Licht“",
+  "home": "Kammer über dem Schankraum, Fenster zum Brunnen",
+  "temperament": "sly",
+  "fog": "denies",
+  "secrets": [
+    {
+      "id": "das-wasser",
+      "text": "Hat vor dem Winter etwas in den Brunnen gekippt, damit die Leute Bier statt Wasser trinken. Seitdem schmeckt das Wasser nach Eisen. Was sie gekippt hat, hatte sie von einem Händler aus dem Nebel, der seither nicht wiederkam.",
+      "severity": 4,
+      "knownBy": []
+    },
+    {
+      "id": "das-schankbuch",
+      "text": "Führt ein Schankbuch, in dem nicht steht, wer was getrunken hat, sondern wer was im Suff erzählt hat. Mit Datum.",
+      "severity": 3,
+      "knownBy": ["bewohner:wendelin-faehr"]
+    }
+  ],
+  "standingLie": { "claim": "Der Brunnen? Das ist der Frost in den Steinen. Jeden Winter dasselbe.", "protects": "das-wasser" },
+  "quirks": [
+    {
+      "text": "Zählt jeden Abend die Lichter im Dorf vom Schankfenster aus und schreibt die Zahl an die Tür. Wenn eine fehlt, schenkt sie keinem mehr ein, bis sie weiß, warum.",
+      "behaviour": "Ihre Zahl an der Tür verrät, ob in der Nacht jemand verschwunden ist, noch bevor es jemand sagt."
+    },
+    {
+      "text": "Nennt den Nebel nie beim Namen. Sagt „das Wetter“.",
+      "behaviour": "Wer in ihrer Schänke „Nebel“ sagt, zahlt doppelt."
+    }
+  ],
+  "voice": {
+    "syntax": "Redet schnell, wechselt mitten im Satz zum Geschäft. Stellt Fragen, auf die sie keine Antwort will.",
+    "favouriteWord": "Schätzchen",
+    "tic": "Wischt mit dem Schankfetzen über alles, was in Reichweite ist, auch über Leute.",
+    "sampleLines": [
+      "Schätzchen, wer zahlt, hat recht. Wer nicht zahlt, hat Durst.",
+      "Das Wetter ist heut dick. Trink was, dann sieht man's nicht.",
+      "Ich schreib nichts auf. Ich merk mir nur gut."
+    ]
+  },
+  "voiceRules": {
+    "address": "Schätzchen",
+    "nameStyle": "firstname",
+    "prefixes": ["Na."],
+    "suffixes": ["Geht aufs Haus. Diesmal."],
+    "affixChance": 0.12,
+    "forbiddenTags": ["religious"],
+    "replace": [{ "from": "Nebel", "to": "Wetter" }]
+  },
+  "price": {
+    "takes": ["coin", "gossip"],
+    "insultedBy": ["labour"],
+    "favourite": "eine Flasche, die von draußen kommt, mit einem Etikett, das keiner lesen kann",
+    "favourAsk": "Find raus, was der Händler mit dem grünen Wagen hier wollte. Er war im Herbst da. Er war bei mir."
+  },
+  "bonds": [
+    { "to": "bewohner:wendelin-faehr", "kind": "owed", "strength": 3, "note": "Er schuldet ihr Lampenöl und ihr Schweigen über seine Krüge." },
+    { "to": "bewohner:agnes-ruoff", "kind": "feud", "strength": 4, "note": "Die Hebamme hat am ersten Abend aus dem Brunnen getrunken und gesagt: „Das hat jemand gemacht.“" }
+  ],
+  "trust": 15,
+  "patience": 4,
+  "domains": ["water", "trade", "house"],
+  "problemHonesty": "often",
+  "lore": {
+    "topics": ["time", "tag:liquid"],
+    "distortions": ["true", "shifted"],
+    "source": "Braut seit zwanzig Jahren. Weiß, dass manches nur nachts gärt und manches nur im Holzfass."
+  }
+}

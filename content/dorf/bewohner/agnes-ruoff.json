@@ -1,0 +1,74 @@
+{
+  "tier": "settler",
+  "ring": 1,
+  "name": "Agnes Ruoff",
+  "sex": "f",
+  "age": 33,
+  "trade": "Hebamme und Knochenrichterin",
+  "home": "Anfangs im Heuschober, später das leere Haus am Brunnen",
+  "temperament": "cold",
+  "fog": "touched",
+  "secrets": [
+    {
+      "id": "woher",
+      "text": "Kommt aus einem Dorf im zweiten Ring, das es nicht mehr gibt. Sie war die Letzte dort. Sie ist nicht gegangen, als der Nebel kam. Sie ist gegangen, als er wieder ging.",
+      "severity": 5,
+      "knownBy": []
+    },
+    {
+      "id": "die-kinder",
+      "text": "Trägt eine Schnur mit elf Knoten um den Hals. Für jedes Kind, das sie geholt hat und das nicht geblieben ist. Der letzte Knoten ist frisch.",
+      "severity": 3,
+      "knownBy": ["bewohner:kaspar-imhof"]
+    }
+  ],
+  "standingLie": { "claim": "Ich bin aus dem Süden. Bin dem Weg gefolgt, bis er aufgehört hat.", "protects": "woher" },
+  "quirks": [
+    {
+      "text": "Ihr Atem dampft nicht, auch nicht im Frost.",
+      "behaviour": "Nachts halten die Dinge aus dem Nebel vor ihrer Tür Abstand. Niemand weiß, ob aus Angst oder aus Höflichkeit."
+    },
+    {
+      "text": "Wäscht sich die Hände in Asche, nie in Wasser.",
+      "behaviour": "Verweigert alles, was flüssig gegeben wird. Ein Mittel für sie muss trocken sein."
+    }
+  ],
+  "voice": {
+    "syntax": "Sachlich wie ein Befund. Nennt Körperteile beim Namen. Keine Fragen, nur Feststellungen.",
+    "favouriteWord": "sauber",
+    "tic": "Prüft bei jedem, mit dem sie redet, kurz den Puls am Handgelenk, ohne zu fragen.",
+    "sampleLines": [
+      "Dein Puls ist zu schnell. Du lügst oder du hast Fieber.",
+      "Das Wasser hier hat jemand gemacht. Das wächst nicht so.",
+      "Ich hab elf geholt. Zählen kann ich."
+    ]
+  },
+  "voiceRules": {
+    "address": "",
+    "nameStyle": "full",
+    "prefixes": [],
+    "suffixes": ["Sauber."],
+    "affixChance": 0.1,
+    "forbiddenTags": ["laugh", "flirt", "religious"],
+    "replace": []
+  },
+  "price": {
+    "takes": ["goods", "favour"],
+    "insultedBy": ["gossip"],
+    "favourite": "ein Säckchen Asche aus einem Herd, in dem nie Fleisch gebraten wurde",
+    "favourAsk": "Geh in die Kate am Moor, wo ich hergekommen bin, und bring mir das Kästchen unter der Schwelle. Mach es nicht auf."
+  },
+  "bonds": [
+    { "to": "bewohner:gerlinde-haas", "kind": "feud", "strength": 4, "note": "Weiß, dass jemand das Wasser verdorben hat, und sieht die Wirtin dabei zu lange an." },
+    { "to": "bewohner:kaspar-imhof", "kind": "owed", "strength": 2, "note": "Hat dem Jungen den Arm gerichtet. Will nichts dafür, sagt sie." }
+  ],
+  "trust": -25,
+  "patience": 2,
+  "domains": ["body", "child", "dead"],
+  "problemHonesty": "never",
+  "lore": {
+    "topics": ["tag:ash", "tag:fogtouched", "process", "dose"],
+    "distortions": ["true"],
+    "source": "Hat draußen überlebt. Weiß, was im Nebel hält und was zerfällt, und sagt es nur, wenn man genau fragt."
+  }
+}

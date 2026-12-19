@@ -1,0 +1,30 @@
+[
+  {
+    "id": "schatten-bleibt-stehen",
+    "domain": "child",
+    "ring": 0,
+    "symptoms": [
+      "Der Schatten von meinem Jungen bleibt stehen, wenn er weggeht. Nicht immer. Aber gestern ist er ohne ihn zum Stall.",
+      "Mein Sohn wirft abends keinen Schatten mehr. Er steht vor der Lampe und hinter ihm ist nichts.",
+      "Der Schatten von Kaspar war heut früh schon am Nebelrand, als Kaspar noch geschlafen hat."
+    ],
+    "details": [
+      "Es passiert nur in der Dämmerung. Mittags ist alles, wie es sein soll.",
+      "Er selbst merkt nichts. Er sagt, es kitzelt am Fuß, mehr nicht.",
+      "Gestern hat der Schatten gewinkt. Kaspar hat nicht gewinkt."
+    ],
+    "needs": { "anyOf": ["bind", "anchor"], "minPotency": 1 },
+    "constraints": [
+      { "kind": "useAt", "time": "dusk", "clues": ["Mittags ist er ja dran. Du musst es machen, wenn's dunkel wird."] },
+      { "kind": "forbidTag", "tag": "metal", "clues": ["Kein Eisen an mein Kind. Sein Vater hatte Eisen, und jetzt hat er nichts mehr."] }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": { "consequence": "villager_lost", "text": "Am dritten Abend geht der Schatten in den Nebel. Am Morgen ist das Strohlager leer, und am Nebelrand stehen zwei Paar Fußspuren, die gleich groß sind." },
+    "outcomes": {
+      "bind": "Der Schatten folgt wieder. Aber er ist jetzt einen halben Schritt zu spät, immer, und manchmal dreht er den Kopf, wenn Kaspar es nicht tut.",
+      "anchor": "Der Schatten bleibt, wo er hingehört. Kaspar auch: Er kann nicht mehr weiter als bis zum Brunnen gehen, ohne dass ihm schlecht wird."
+    },
+    "reward": { "kind": "favour", "amount": 1 },
+    "askers": { "trades": ["Ziegenhirte", "Bäuerin"] }
+  }
+]
