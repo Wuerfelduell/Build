@@ -45,6 +45,8 @@ export type ActiveRequest = {
   told?: number;
   askDay?: number;
   askedToday?: number;
+  /** The villager waved off once (no_more): the follow-up option is gone. */
+  saidNoMore?: boolean;
 };
 
 export type Lamp = { readonly id: number; readonly ring: number; readonly frame: string; readonly fuel: Potion; nightsLeft: number; lastNight: boolean | null };
@@ -263,7 +265,7 @@ export function speak(s: RunState, c: GameContent, v: Villager, occasion: Occasi
   const f = { Siedlung: settlement, ...facts };
   const b = pickBlock(c.blocks, { occasion, feeling: feelingFor(v, occasion), stance }, v, f, used, () => rng.next());
   if (!b || (fresh && before.has(b.id))) return null;
-  s.usedLines = [...used].slice(-400);
+  s.usedLines = [...used].slice(-5000); // per run: a block should not repeat within a run
   return render(b, v, f, () => rng.next());
 }
 
@@ -349,11 +351,12 @@ function askPool(r: Request): string[] {
   return [...new Set([...r.constraints.flatMap((k) => k.clues), ...r.details])];
 }
 
-export type AskState = "new" | "tired" | "empty";
+export type AskState = "new" | "tired" | "empty" | "gone";
 
-/** Can the keeper ask again? "tired" = enough for today, "empty" = nothing new left. */
+/** Can the keeper ask again? "tired" = enough for today, "empty" = all told (one no_more line left), "gone" = option disappears. */
 export function askState(s: RunState, c: GameContent, ar: ActiveRequest): AskState {
   const r = c.requests.find((x) => x.id === ar.request);
+  if (ar.saidNoMore) return "gone";
   if (!r || (ar.told ?? 0) >= askPool(r).length) return "empty";
   if (ar.askDay === day(s) && (ar.askedToday ?? 0) >= BALANCE.askPerDay) return "tired";
   return "new";
@@ -363,7 +366,13 @@ export function askMore(s: RunState, c: GameContent, ar: ActiveRequest): { ok: b
   const r = c.requests.find((x) => x.id === ar.request)!;
   const v = villagerOf(c, ar.villager)!;
   const st = askState(s, c, ar);
-  if (st === "empty") return { ok: false, text: `${v.name} weiß nichts Neues mehr.` };
+  if (st === "gone") return { ok: false, text: `${v.name} weiß nichts Neues mehr.` };
+  if (st === "empty") {
+    ar.saidNoMore = true;
+    const line = speak(s, c, v, "no_more", {}, "*", true) ?? "Mehr weiß ich nicht. Wirklich nicht.";
+    ar.lines.push(line);
+    return { ok: true, text: line };
+  }
   if (st === "tired") return { ok: false, text: `${v.name} will heute nicht mehr darüber reden. Frag morgen wieder.` };
   const detail = askPool(r)[ar.told ?? 0]!;
   ar.told = (ar.told ?? 0) + 1;

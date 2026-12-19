@@ -94,6 +94,8 @@ describe("Nachfragen", () => {
     }
     expect(ar.told).toBe(pool.size);
     expect(new Set(heard).size).toBe(heard.length);
+    expect(askMore(s, c, ar).ok).toBe(true); // one no_more line
+    expect(askState(s, c, ar)).toBe("gone");
     expect(askMore(s, c, ar).ok).toBe(false);
   });
 });
