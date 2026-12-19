@@ -35,7 +35,7 @@ describe("generator", () => {
       expect(new Set(subjects).size).toBe(subjects.length);
       for (const l of w.laws) expect(describeLaw(l, w)).toMatch(/\S/);
     }
-  }, 20_000); // 25 worlds take ~4 s alone, more when the suites run in parallel
+  }, 120_000); // 25 worlds take ~12 s alone (v5 checks each ring's law set for a lamp), more when the suites run in parallel
 });
 
 describe("brew engine", () => {

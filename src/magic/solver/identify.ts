@@ -12,6 +12,7 @@ import { lampHolds, lampNights, lampOK } from "../engine/lamp.ts";
 export { experimentSpace, lampOK };
 import { observe, obsKey } from "../engine/observe.ts";
 import { generateWorld, type GenOptions } from "../generate/world.ts";
+import { ringFeasible } from "../generate/fog.ts";
 import { TUNING, GENERATOR_VERSION } from "../grammar/invariants.ts";
 import { stream, type Rng } from "../rng.ts";
 import { TEMPLATES, templateOf } from "../templates/index.ts";
@@ -102,6 +103,11 @@ export function identifyRing(input: World, ring = 0, opts: { bots?: boolean } = 
     const o = brew(w, e, { ring });
     return { obs: obsKey(observe(w, e, o, { ring, knownEffects: "all" })), rel: relevantKey(o) };
   };
+  // Fail fast: lamp and effects are cheap to check and decide most failed rolls (dead laws never change an outcome)
+  if (opts.bots !== false && !ringFeasible(world, ring)) {
+    const reasons = ["keine Nebellaterne baubar oder eine Wirkung unerreichbar"];
+    return { world, report: { ok: false, reasons, apprentice: 0, scholar: 0, fool: 0, laws: [], removedLaws: [], mutants: 0, lamp: false } };
+  }
   // Dead laws are removed until none is left (13.4)
   for (let pass = 0; pass < 6; pass++) {
     const truth: World = { ...world, laws: world.laws.filter((l) => l.ring <= ring) };

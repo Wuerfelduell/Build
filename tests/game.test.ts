@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { loadContent } from "../src/dorf/load.ts";
-import { newRun, doBrew, advance, deliver, addTheory, theoryStatus, lightLamp, resolveNight, phase, day, conditions } from "../src/game/run.ts";
+import { newRun, doBrew, advance, deliver, addTheory, theoryStatus, lightLamp, lampTest, resolveNight, phase, day, conditions } from "../src/game/run.ts";
 import { brew, observe } from "../src/magic/index.ts";
 import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
 import { BALANCE } from "../src/game/balance.ts";
@@ -61,9 +61,13 @@ describe("run", () => {
     let lit = false;
     outer: for (const a of world.materials.filter((x) => x.ring === 0)) for (const b of world.materials.filter((x) => x.ring === 0)) {
       const r = doBrew(s, { steps: [{ material: a.id, dose: 1, process: "none" }, { material: b.id, dose: 1, process: "none" }], vessel: "iron" });
-      if (r.ok && r.potion && r.potion.effect === "ward") { const l = lightLamp(s, r.potion.id, "iron"); if (l.ok) { lit = true; break outer; } }
+      if (r.ok && r.potion && r.potion.effect === "ward" && lampTest(s, r.potion, "iron", { ...conditions(s), phase: "night" })) { const l = lightLamp(s, r.potion.id, "iron"); if (l.ok) { lit = true; break outer; } }
     }
-    if (lit) { const before = s.fog; resolveNight(s, content); expect(s.fog).toBeLessThanOrEqual(before); }
+    expect(lit).toBe(true);
+    // Fog tongues may still creep in, so compare with the same night without the lamp
+    const dark = structuredClone(s); dark.lamps = [];
+    resolveNight(s, content); resolveNight(dark, content);
+    expect(s.fog).toBeLessThan(dark.fog);
   });
   it("delivering a wrong potion fails", () => {
     const s = newRun("TEST-1", content, { world });

@@ -9,7 +9,7 @@ import { VESSELS } from "../grammar/vessels.ts";
 import { stream, weighted, type Rng } from "../rng.ts";
 import { TEMPLATES } from "../templates/index.ts";
 import type { Axis, Cond, EffectSignature, Law, Material, School, World } from "../types.ts";
-import { genFront } from "./fog.ts";
+import { genFront, ringFeasible } from "./fog.ts";
 
 export type GenOptions = { readonly axes?: number; readonly rings?: number; readonly salts?: readonly number[] };
 
@@ -133,6 +133,8 @@ function genMaterialsRing(rng: Rng, axes: readonly Axis[], ring: number, st: Mat
 }
 
 /** One ring's laws, on top of the laws of earlier rings. Ids continue after the highest earlier id. */
+const MAX_FEASIBILITY_CHECKS = 12;
+
 function genLawsRing(rng: Rng, base: World, ring: number, laws: readonly Law[]): Law[] {
   const n = laws.reduce((m, l) => Math.max(m, Number(l.id.slice(1)) || 0), 0);
   {
@@ -141,6 +143,7 @@ function genLawsRing(rng: Rng, base: World, ring: number, laws: readonly Law[]):
     const eligible = Object.values(TEMPLATES).filter((t) => (ring === 0 ? RING0_TEMPLATES.includes(t.id) : t.minRing <= ring));
     let best: Law[] | null = null;
     let closest: { laws: Law[]; miss: number } | null = null;
+    let checks = 0;
     for (let attempt = 0; attempt < 200 && !best; attempt++) {
       const count = rng.int(lo, hi);
       const pick: Law[] = [];
@@ -160,7 +163,11 @@ function genLawsRing(rng: Rng, base: World, ring: number, laws: readonly Law[]):
         budget += t.difficulty;
         pick.push({ id: `L${n + pick.length + 1}`, template: t.id, stage: t.stage, priority: 0, params, ring, school: "" });
       }
-      if (pick.length >= lo && budget >= blo && budget <= bhi) best = pick;
+      // A law set that leaves the ring without a lamp or an effect is skipped (a few checks, then any set in budget)
+      if (pick.length >= lo && budget >= blo && budget <= bhi) {
+        if (checks >= MAX_FEASIBILITY_CHECKS) best = pick;
+        else { checks++; if (ringFeasible({ ...base, laws: [...laws, ...pick] }, ring)) best = pick; }
+      }
       const miss = budget < blo ? blo - budget : Math.max(0, budget - bhi);
       if (pick.length >= lo && (!closest || miss < closest.miss)) closest = { laws: pick, miss };
     }
