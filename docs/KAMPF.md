@@ -78,6 +78,18 @@ Ids entsprechen den Sprite-Namen aus dem Codex-Auftrag 09 (`kre_<id>_…`).
 | 1 | + Nachhallding, Lichtfresserin, Hunger | **Stimmlose** (3) |
 | 2 | Wollkind, Nachhallding, Lichtfresserin, Hunger, Vergessene, Gesichtsloser, Zählender | **Krähenmutter** (3) |
 | 3 | Nachhallding, Hunger, Vergessene, Gesichtsloser, Zählender, Gliederbündel | **Spiegelmann** (3) |
-| 4 | | **Nebelkern** (4), Ende des Nebels |
+| 4 | Nachhallding, Vergessene, Gesichtsloser, Gliederbündel (mit Nebelachse) | **Nebelkern** (4), bewacht den Nebelkompass |
 
 **Wo die Bosse stehen** (Vorschlag, im Spiel umgesetzt): Der Boss eines Rings bewacht das Ziel des ersten Auftrags in diesen Ring. Erst nach dem Sieg kommst du ans Ziel. Fliehen geht (zweiter Versuch klappt immer), der Boss wartet dann dort. Besiegte Bosse bleiben für den Lauf besiegt (`RunState.bossesBeaten`), ein Sieg zählt als Errungenschaft `boss` (Allgemeinwissen: Phasen, Nacht, Zerfall).
+
+## Beute
+
+Ein besiegtes Wesen hinterlässt Zutaten, aus denen es gemacht war (`spoils`, Zahlen in `BEUTE`): eine Zutat bis zu seinem Ring, die seine Anteile mit gleichem Vorzeichen teilt, gemessen an seiner Gestalt beim Erscheinen. Die Beute ist also ein Hinweis darauf, was es war. Bosse hinterlassen mehr, darunter eine Zutat ihres eigenen Rings.
+
+## Ring 4: die Nebelgrenze
+
+Auf dem Pfad zur Nebelgrenze (`docs/NEBEL.md`) tragen die Wesen die verborgene **Nebelachse** (`fogAxisMin`–`fogAxisMax`). Ohne Nebelkompass sind sie **verschleiert**: diesen Anteil kannst du weder lesen noch treffen, alles andere wirkt nur × `veilMult`. Schläge auf der Nebelachse treffen immer voll, dein K hält sie nicht. Mit dem Kompass zeigt der Kampf den Wert („Der Kompass zittert: …“) und die Nebelachse ist eine Schadensart wie jede andere.
+
+Am Ende des Pfads bewacht der **Nebelkern** den Kompass (vier Gestalten). Hook: `spawnCreature(world, 4, key, cond, { kompass })` und `spawnBoss(world, 4, cond, { kompass })`. Der Lösbarkeits-Check prüft zehn Grenzkämpfe und den Nebelkern ohne Kompass. Gewinnen muss der Bot dabei mit Tränken aus den Zutaten bis Ring 3.
+
+Grenzwesen: Nachhallding, Vergessene, Gesichtsloser, Gliederbündel.

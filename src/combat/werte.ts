@@ -65,6 +65,10 @@ export const KAMPF = {
   quickenAp: 2,
   /** Locken: the creature's blows come this much slower (ms), easier to read. */
   lureLead: 300,
+  /** Ring 4 (Nebelgrenze): creatures carry the fog axis at this strength; without the compass your hits do × veilMult. */
+  fogAxisMin: 3,
+  fogAxisMax: 5,
+  veilMult: 0.6,
   /** Wake shift: the new axis gets base + ring (random sign). */
   wakeBase: 2,
   /** Creatures per ring: hp, capacity, how many attacks, damage per attack. */
@@ -74,6 +78,20 @@ export const KAMPF = {
     { hp: 28, capacity: 13, attacks: 2, dmg: 4 },
     { hp: 36, capacity: 15, attacks: 2, dmg: 5 },
   ],
+};
+
+/**
+ * Spoils (Beute): what a beaten creature leaves behind. Materials of its ring that share its essence (it was made of
+ * them), so a drop is also a hint about what it was. Bosses leave more, including one of their ring's own materials.
+ */
+export const BEUTE = {
+  /** How many of the best-matching materials the pick is made from. */
+  choices: 3,
+  /** Units per drop: ordinary creature, boss. */
+  amount: 1,
+  bossAmount: 2,
+  /** Distinct materials a boss leaves (the first is always one of its own ring's new materials, if there is one). */
+  bossKinds: 2,
 };
 
 /** The fight bot that proves every fight can be won (Seb: everything must be solvable). */
