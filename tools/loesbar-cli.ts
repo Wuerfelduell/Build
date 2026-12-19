@@ -10,6 +10,7 @@ import { vesselById } from "../src/magic/grammar/vessels.ts";
 import { fightBot, spawnCreature } from "../src/combat/fight.ts";
 import { newRun, solvable } from "../src/game/run.ts";
 import { BALANCE } from "../src/game/balance.ts";
+import { badWeathers, missingStations } from "../src/game/handwerk-pruefung.ts";
 
 const n = Number(process.argv[2] ?? 5), off = Number(process.argv[3] ?? 0);
 const content = loadContent();
@@ -31,10 +32,14 @@ for (let i = off; i < off + n; i++) {
     const s = newRun(seed, content, { world: w });
     s.ring = r;
     const reqs = content.requests.filter((q) => q.ring <= r);
-    const ok = reqs.filter((q) => solvable(s, q)).length;
-    const ringOk = cw.report.ok && fuels.length > 0 && cheapest <= budget && wins === 20;
+    const solv = reqs.filter((q) => solvable(s, q));
+    const ok = solv.length;
+    // Crafting (handwerk-pruefung.ts): every station in its ring, every solvable request also solvable in every weather
+    const stationsMissing = missingStations(r);
+    const weatherBad = solv.map((q) => [q.id, badWeathers(s, q)] as const).filter(([, b]) => b.length);
+    const ringOk = cw.report.ok && fuels.length > 0 && cheapest <= budget && wins === 20 && !stationsMissing.length && !weatherBad.length;
     allOk &&= ringOk;
-    rows.push(`  Ring ${r}: ${ringOk ? "ok" : "FEHLER"} · Gesetze ${cw.report.ok ? "eindeutig" : cw.report.reasons.join("; ")} (Lehrling ${cw.report.apprentice}, ${cw.attempts}. Wurf) · Laterne: ${fuels.length} Rezepte, Gefäß ab ${cheapest} von ${budget} Münzen · Kämpfe ${wins}/20 · Anliegen lösbar ${ok}/${reqs.length}`);
+    rows.push(`  Ring ${r}: ${ringOk ? "ok" : "FEHLER"} · Gesetze ${cw.report.ok ? "eindeutig" : cw.report.reasons.join("; ")} (Lehrling ${cw.report.apprentice}, ${cw.attempts}. Wurf) · Laterne: ${fuels.length} Rezepte, Gefäß ab ${cheapest} von ${budget} Münzen · Kämpfe ${wins}/20 · Anliegen lösbar ${ok}/${reqs.length} · Wetter ${weatherBad.length ? "FEHLER " + weatherBad.map(([id, b]) => `${id} (${b.join(",")})`).join(" ") : "fest"} · Stationen ${stationsMissing.length ? "fehlen: " + stationsMissing.join(",") : "da"}`);
   }
   console.log(`${seed} (${((Date.now() - t0) / 1000).toFixed(1)} s)\n${rows.join("\n")}`);
 }

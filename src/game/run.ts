@@ -1,8 +1,8 @@
 // One run of the game: the whole state as plain JSON plus the actions that change it. No DOM, no Phaser.
 // The browser (src/ui, src/world) calls these and renders the state; tests call them directly.
 import {
-  ARCHETYPES, EFFECTS, brew, describeLaw, observe, obsKey, stream, vesselById,
-  type Channel, type EffectId, type Experiment, type Outcome, type Phase, type Step, type World,
+  ARCHETYPES, EFFECTS, PROCESS_LABEL, brew, describeLaw, observe, obsKey, stream, vesselById,
+  type Channel, type EffectId, type Experiment, type Outcome, type Phase, type Process, type Step, type World,
 } from "../magic/index.ts";
 import { lampOK } from "../magic/engine/lamp.ts";
 import { experimentSpace } from "../magic/engine/space.ts";
@@ -10,11 +10,13 @@ import { generateCheckedWorld } from "../magic/solver/identify.ts";
 import { pickBlock, render, type Facts } from "../dorf/voice.ts";
 import type { Feeling, Occasion } from "../dorf/vocab.ts";
 import { BALANCE } from "./balance.ts";
+import { digUp, have, take } from "./verarbeiten.ts";
 import { SECONDS_PER_MINUTE, dayOf, moonOf, phaseOf } from "./clock.ts";
 import type { GameContent, Request, Villager } from "./content.ts";
+import type { Recipe } from "./rezepte.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
 
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 5;
 
 export type Potion = {
   readonly id: number;
@@ -67,9 +69,15 @@ export type RunState = {
   time: number;
   coins: number;
   stock: Record<string, number>;
+  /** Processed ingredients ("material|process" -> amount), made at the processing stations (verarbeiten.ts). */
+  processed: Record<string, number>;
+  /** Buried things, ready at a later dawn. */
+  pending: { readonly material: string; readonly process: Exclude<Experiment["steps"][number]["process"], "none">; readonly n: number; readonly readyDay: number }[];
   /** Ring-0 village sources: material -> amount waiting to be gathered. */
   sources: Record<string, number>;
   potions: Potion[];
+  /** Recipe book (rezepte.ts): brews written down to lay out again or brew in the kettle. */
+  recipes: Recipe[];
   facts: Fact[];
   theories: Theory[];
   codex: string[];
@@ -137,8 +145,11 @@ export function newRun(seed: string, content: GameContent, opts: { world?: World
     time: BALANCE.daySeconds * BALANCE.phaseShares[0]! * 0.5,
     coins: BALANCE.startCoins,
     stock: Object.fromEntries(start.map((m) => [m.id, BALANCE.startStock])),
+    processed: {},
+    pending: [],
     sources: Object.fromEntries(start.filter((m) => !m.plant).map((m) => [m.id, 2])),
     potions: [],
+    recipes: [],
     facts: [],
     theories: [],
     codex: [],
@@ -179,10 +190,14 @@ export function doBrew(s: RunState, input: { steps: Step[]; vessel: string; heat
   if (s.lost) return { ok: false, error: "Die Werkstatt ist verloren." };
   if (!input.steps.length) return { ok: false, error: "Leg erst etwas in das Gefäß." };
   if (!s.vessels.includes(input.vessel)) return { ok: false, error: "Dieses Gefäß hast du nicht." };
-  const need: Record<string, number> = {};
-  for (const st of input.steps) need[st.material] = (need[st.material] ?? 0) + (input.probe ? 1 : st.dose);
-  for (const [m, n] of Object.entries(need)) if ((s.stock[m] ?? 0) < n) return { ok: false, error: `Zu wenig ${matName(s, m)}.` };
-  for (const [m, n] of Object.entries(need)) s.stock[m] = (s.stock[m] ?? 0) - n;
+  // Raw steps use the stock, processed steps the processed ingredients from the stations (verarbeiten.ts)
+  const need: Record<string, { material: string; process: Process; n: number }> = {};
+  for (const st of input.steps) {
+    const k = `${st.material}|${st.process}`;
+    need[k] = { material: st.material, process: st.process, n: (need[k]?.n ?? 0) + (input.probe ? 1 : st.dose) };
+  }
+  for (const x of Object.values(need)) if (have(s, x.material, x.process) < x.n) return { ok: false, error: `Zu wenig ${matName(s, x.material)}${x.process === "none" ? "" : ` (${PROCESS_LABEL[x.process]})`}.` };
+  for (const x of Object.values(need)) take(s, x.material, x.process, x.n);
   const exp: Experiment = { steps: input.steps, vessel: input.vessel, heat: input.heat ?? "none", probe: !!input.probe, cond: conditions(s) };
   const outcome = brew(s.world, exp, { ring: s.ring });
   const opts = { instruments: [...s.instruments], known: [...s.knownEffects] };
@@ -293,10 +308,12 @@ export function solvable(s: RunState, r: Request): boolean {
   // Every clue must be hearable in time: clues come first when asking, askPerDay of them per day.
   const clues = new Set(r.constraints.flatMap((k) => k.clues)).size;
   if (r.deadlineDays !== null && Math.ceil(clues / BALANCE.askPerDay) > r.deadlineDays + 1) return false;
-  return ringOutcomes(s).some((o) => checkNeeds(s, r, potionLike(s, o, o._exp), "any").ok);
+  // Buried ingredients are ready only at the next dawn: a request due today needs a recipe without them
+  const inTime = (e: Experiment) => r.deadlineDays !== 0 || !e.steps.some((st) => st.process === "bury");
+  return ringOutcomes(s).some((o) => inTime(o._exp) && checkNeeds(s, r, potionLike(s, o, o._exp), "any").ok);
 }
 
-function potionLike(s: RunState, o: Outcome, exp: Experiment): Potion {
+export function potionLike(s: RunState, o: Outcome, exp: Experiment): Potion {
   return {
     id: 0, name: "", exp, effect: o.effect?.id ?? null, potency: o.effect?.potency ?? 0, form: FORM_ID[o.form] ?? "tincture",
     sides: o.sideEffects.map(([a]) => s.world.axes[a]!.archetype.toLowerCase()),
@@ -549,6 +566,7 @@ function onPhase(s: RunState, ph: Phase, newDay: boolean, c: GameContent | null)
 
 export function resolveNight(s: RunState, c: GameContent | null): void {
   const d = day(s);
+  digUp(s);
   const rng = stream(s.seed, `night-${d}`);
   const overdue = s.requests.filter((r) => r.status === "open" && r.deadline !== null && r.deadline < d);
   for (const r of overdue) {

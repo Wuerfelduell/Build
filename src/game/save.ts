@@ -12,7 +12,11 @@ export function loadRun(storage: Pick<Storage, "getItem"> = localStorage): RunSt
   try {
     const raw = storage.getItem(KEY);
     if (!raw) return null;
-    const s = JSON.parse(raw) as RunState;
+    const s = JSON.parse(raw) as RunState & { saveVersion: number };
+    // Version 3 -> 4: processing stations (processed ingredients, buried things)
+    if (s.saveVersion === 3) Object.assign(s, { saveVersion: 4, processed: {}, pending: [] });
+    // Version 4 -> 5: recipe book
+    if (s.saveVersion === 4) Object.assign(s, { saveVersion: 5, recipes: [] });
     return s.saveVersion === SAVE_VERSION ? s : null;
   } catch {
     return null;

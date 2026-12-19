@@ -7,10 +7,10 @@ export const TILE = 16;
 
 export const T = {
   gras: 0, weg: 1, mauer: 2, dach: 3, tuer: 4, beet: 5, brunnen: 6, zaun: 7, baum: 8, kapelle: 9, nebel: 10, pfad: 11, ziel: 12, stein: 13, werkbank: 14, wasser: 15,
-  dielen: 16, feuer: 17, regal: 18, messtisch: 19,
+  dielen: 16, feuer: 17, regal: 18, messtisch: 19, geraet: 20, kessel: 21,
 } as const;
 export type TileId = (typeof T)[keyof typeof T];
-export const SOLID = new Set<number>([T.mauer, T.dach, T.brunnen, T.zaun, T.baum, T.kapelle, T.stein, T.werkbank, T.wasser, T.feuer, T.regal, T.messtisch]);
+export const SOLID = new Set<number>([T.mauer, T.dach, T.brunnen, T.zaun, T.baum, T.kapelle, T.stein, T.werkbank, T.wasser, T.feuer, T.regal, T.messtisch, T.geraet, T.kessel]);
 
 export type Spot = {
   readonly kind: "werkstatt" | "beet" | "brunnen" | "kraemer" | "haus" | "laterne" | "kapelle" | "tor" | "ziel" | "fund" | "station" | "ausgang";
@@ -113,25 +113,36 @@ export function makeLetzthof(seed: string, houses: number, beds: number, lampSlo
 }
 
 /** Fog radius for a fog level (0 = clear to the edge, 10 = at the workshop door), in tiles of fogDist. */
-/** The workshop inside: one room, every station a place of its own (docs/STATIONEN.md, stage 2). */
+/** The workshop inside: one room, every station a place of its own (docs/STATIONEN.md). Processing stations stand
+ * from the start, covered with cloth until their ring (verarbeiten.ts). */
 export function makeWerkstatt(): Karte {
-  const w = 13, h = 10;
+  const w = 17, h = 12;
   const k = { w, h, tiles: new Array<number>(w * h).fill(T.dielen), spots: [] as Spot[] };
   rect(k, 0, 0, w, 2, T.mauer);
   rect(k, 0, 0, 1, h, T.mauer); rect(k, w - 1, 0, 1, h, T.mauer); rect(k, 0, h - 1, w, 1, T.mauer);
-  const door = { x: 6, y: h - 1 };
+  const door = { x: 8, y: h - 1 };
   k.tiles[idx(k, door.x, door.y)] = T.tuer;
   k.spots.push({ kind: "ausgang", x: door.x, y: door.y - 1, label: "Hinaus nach Letzthof" });
-  // Bench against the back wall, fire in the left corner, shelf on the right wall, measuring table on the left
-  rect(k, 5, 2, 3, 1, T.werkbank);
-  k.spots.push({ kind: "station", station: "werkbank", x: 6, y: 3, label: "Werkbank" });
-  rect(k, 1, 2, 2, 1, T.feuer);
-  k.spots.push({ kind: "station", station: "feuer", x: 2, y: 3, label: "Feuerstelle" });
-  rect(k, w - 2, 3, 1, 3, T.regal);
-  k.spots.push({ kind: "station", station: "regal", x: w - 3, y: 4, label: "Regal" });
-  rect(k, 1, 6, 1, 2, T.messtisch);
-  k.spots.push({ kind: "station", station: "instrumente", x: 2, y: 6, label: "Messtisch" });
-  return { ...k, start: { x: door.x, y: door.y - 1 }, center: { x: 6, y: 5 } };
+  const put = (station: StationId, label: string, tile: number, tx: number, ty: number, sx: number, sy: number, tw = 1, th = 1) => {
+    rect(k, tx, ty, tw, th, tile);
+    k.spots.push({ kind: "station", station, x: sx, y: sy, label });
+  };
+  // Back wall: fire, bench, mortar; right wall: shelf, still, ice chest; left wall: measuring table, fire bowl, soaking tub;
+  // front corners: grave box and moon window
+  put("feuer", "Feuerstelle", T.feuer, 1, 2, 2, 3, 2, 1);
+  put("werkbank", "Werkbank", T.werkbank, 7, 2, 8, 3, 3, 1);
+  put("moerser", "Mörser", T.geraet, 12, 2, 12, 3);
+  put("regal", "Regal", T.regal, w - 2, 2, w - 3, 3, 1, 2);
+  put("destille", "Destille", T.geraet, w - 2, 5, w - 3, 5);
+  put("eiskiste", "Eiskiste", T.geraet, w - 2, 7, w - 3, 7);
+  put("instrumente", "Messtisch", T.messtisch, 1, 5, 2, 5);
+  put("feuerschale", "Feuerschale", T.geraet, 1, 7, 2, 7);
+  put("bottich", "Einweichbottich", T.geraet, 4, 2, 4, 3);
+  // The brewing kettle stands free in the middle of the room (rezepte.ts)
+  put("braukessel", "Braukessel", T.kessel, 8, 6, 8, 7);
+  put("grabkiste", "Grabkiste", T.geraet, 1, 9, 2, 9);
+  put("mondfenster", "Mondfenster", T.geraet, w - 2, 9, w - 3, 9);
+  return { ...k, start: { x: door.x, y: door.y - 1 }, center: { x: 8, y: 6 } };
 }
 
 export function fogRadius(level: number): number {
