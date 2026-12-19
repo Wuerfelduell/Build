@@ -1,0 +1,178 @@
+// Maps as plain data (no Phaser): Letzthof around the workshop, and the narrow fog path of an expedition.
+// New layout code; the idea of a seeded grid with interactables follows Forge's src/welt/dorf/karte.js.
+import { stream } from "../magic/index.ts";
+
+export const TILE = 16;
+
+export const T = {
+  gras: 0, weg: 1, mauer: 2, dach: 3, tuer: 4, beet: 5, brunnen: 6, zaun: 7, baum: 8, kapelle: 9, nebel: 10, pfad: 11, ziel: 12, stein: 13, werkbank: 14, wasser: 15,
+} as const;
+export type TileId = (typeof T)[keyof typeof T];
+export const SOLID = new Set<number>([T.mauer, T.dach, T.brunnen, T.zaun, T.baum, T.kapelle, T.stein, T.werkbank, T.wasser]);
+
+export type Spot = {
+  readonly kind: "werkstatt" | "beet" | "brunnen" | "haus" | "laterne" | "kapelle" | "tor" | "ziel" | "fund";
+  readonly x: number; readonly y: number; // tile coordinates
+  readonly index?: number;
+  readonly label: string;
+};
+
+export type Karte = {
+  readonly w: number; readonly h: number;
+  readonly tiles: number[];
+  readonly spots: Spot[];
+  readonly start: { x: number; y: number };
+  readonly center: { x: number; y: number };
+};
+
+const idx = (k: { w: number }, x: number, y: number) => y * k.w + x;
+export const tileAt = (k: Karte, x: number, y: number) => (x < 0 || y < 0 || x >= k.w || y >= k.h ? T.nebel : k.tiles[idx(k, x, y)]!);
+
+function rect(k: { w: number; tiles: number[] }, x0: number, y0: number, w: number, h: number, t: number) {
+  for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) k.tiles[y * k.w + x] = t;
+}
+function line(k: { w: number; tiles: number[] }, x0: number, y0: number, x1: number, y1: number, t: number, keep: Set<number>) {
+  let x = x0, y = y0;
+  const put = () => { if (!keep.has(k.tiles[y * k.w + x]!)) k.tiles[y * k.w + x] = t; };
+  put();
+  while (x !== x1) { x += Math.sign(x1 - x); put(); }
+  while (y !== y1) { y += Math.sign(y1 - y); put(); }
+}
+
+/** Letzthof: workshop in the middle, garden south of it, well west, chapel north, one house per villager on a ring, lamp posts at the edge, gate south. */
+export function makeLetzthof(seed: string, houses: number, beds: number, lampSlots = 8): Karte {
+  const rng = stream(seed, "letzthof-karte");
+  const w = 46, h = 38;
+  const k = { w, h, tiles: new Array<number>(w * h).fill(T.gras), spots: [] as Spot[] };
+  const cx = Math.floor(w / 2), cy = Math.floor(h / 2);
+  // Outer trees, denser toward the edge
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const d = Math.hypot((x - cx) / (w / 2), (y - cy) / (h / 2));
+    if (d > 0.82 && rng.chance(Math.min(0.7, (d - 0.82) * 3))) k.tiles[idx(k, x, y)] = T.baum;
+  }
+  // Square
+  rect(k, cx - 6, cy - 5, 13, 11, T.weg);
+  // Workshop (7x4: roof, wall, door at the bottom middle), the bench inside is the door spot
+  rect(k, cx - 3, cy - 3, 7, 2, T.dach);
+  rect(k, cx - 3, cy - 1, 7, 2, T.mauer);
+  k.tiles[idx(k, cx, cy)] = T.tuer;
+  k.spots.push({ kind: "werkstatt", x: cx, y: cy + 1, label: "Werkstatt" });
+  // Garden beds south of the square, with a fence
+  const gy = cy + 7;
+  rect(k, cx - 5, gy - 1, 11, 1, T.zaun);
+  k.tiles[idx(k, cx, gy - 1)] = T.weg;
+  for (let i = 0; i < beds; i++) {
+    const bx = cx - 4 + i * 3;
+    rect(k, bx, gy + 1, 2, 2, T.beet);
+    k.spots.push({ kind: "beet", x: bx, y: gy, index: i, label: `Beet ${i + 1}` });
+  }
+  // Well west of the square
+  k.tiles[idx(k, cx - 9, cy)] = T.brunnen;
+  line(k, cx - 6, cy, cx - 8, cy, T.weg, SOLID);
+  k.spots.push({ kind: "brunnen", x: cx - 8, y: cy, label: "Brunnen und Wegrand" });
+  // Chapel north
+  rect(k, cx - 2, cy - 12, 5, 4, T.kapelle);
+  k.tiles[idx(k, cx, cy - 8)] = T.tuer;
+  line(k, cx, cy - 7, cx, cy - 5, T.weg, SOLID);
+  k.spots.push({ kind: "kapelle", x: cx, y: cy - 7, label: "Kapelle" });
+  // Houses on a ring (skip the south gate and the chapel's angle)
+  const angles = [200, 160, 330, 20, 240, 120, 300, 60, 270, 90, 350, 190].slice(0, houses);
+  angles.forEach((deg, i) => {
+    const a = (deg * Math.PI) / 180;
+    const hx = Math.round(cx + Math.cos(a) * 15) - 2, hy = Math.round(cy - Math.sin(a) * 11) - 1;
+    const x0 = Math.max(2, Math.min(w - 7, hx)), y0 = Math.max(2, Math.min(h - 6, hy));
+    rect(k, x0, y0, 4, 2, T.dach);
+    rect(k, x0, y0 + 2, 4, 1, T.mauer);
+    const door = { x: x0 + 1 + (i % 2), y: y0 + 2 };
+    k.tiles[idx(k, door.x, door.y)] = T.tuer;
+    line(k, door.x, door.y + 1, cx + Math.sign(door.x - cx) * 3, cy + Math.sign(door.y - cy) * 2, T.weg, SOLID);
+    k.spots.push({ kind: "haus", x: door.x, y: door.y + 1, index: i, label: `Haus ${i + 1}` });
+  });
+  // Gate south and the path to it
+  line(k, cx, gy - 1, cx, gy - 1, T.weg, SOLID);
+  for (let y = gy + 3; y < h; y++) k.tiles[idx(k, cx + 6, y)] = T.weg;
+  line(k, cx + 1, gy - 2, cx + 6, gy + 3, T.weg, SOLID);
+  k.spots.push({ kind: "tor", x: cx + 6, y: h - 3, label: "Tor zum Nebel" });
+  // Lamp posts on a ring at the fog edge
+  for (let i = 0; i < lampSlots; i++) {
+    const a = (i / lampSlots) * Math.PI * 2 + 0.2;
+    let lx = Math.round(cx + Math.cos(a) * 19), ly = Math.round(cy + Math.sin(a) * 14);
+    lx = Math.max(1, Math.min(w - 2, lx)); ly = Math.max(1, Math.min(h - 2, ly));
+    if (SOLID.has(k.tiles[idx(k, lx, ly)]!)) k.tiles[idx(k, lx, ly)] = T.gras;
+    k.spots.push({ kind: "laterne", x: lx, y: ly, index: i, label: `Laternenpfahl ${i + 1}` });
+  }
+  return { ...k, start: { x: cx, y: cy + 2 }, center: { x: cx, y: cy } };
+}
+
+/** Fog radius for a fog level (0 = clear to the edge, 10 = at the workshop door), in tiles of fogDist. */
+export function fogRadius(level: number): number {
+  return Math.max(3, 20 - level * 1.7);
+}
+/** Distance from the centre on Letzthof's ellipse (wider than high), so houses at 15x11 and lamps at 19x14 sit on rings. */
+export function fogDist(k: Karte, x: number, y: number): number {
+  return Math.hypot((x - k.center.x) / (19 / 14), y - k.center.y);
+}
+
+/** Breadth-first path on the grid (4 directions), from and to tile coordinates. Returns tiles excluding the start. */
+export function findPath(k: Karte, from: { x: number; y: number }, to: { x: number; y: number }, passable: (t: number, x: number, y: number) => boolean): { x: number; y: number }[] {
+  const start = from.y * k.w + from.x, goal = to.y * k.w + to.x;
+  const prev = new Int32Array(k.w * k.h).fill(-1);
+  prev[start] = start;
+  const q = [start];
+  for (let i = 0; i < q.length; i++) {
+    const c = q[i]!;
+    if (c === goal) break;
+    const cx = c % k.w, cy = (c - cx) / k.w;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+      const nx = cx + dx, ny = cy + dy;
+      if (nx < 0 || ny < 0 || nx >= k.w || ny >= k.h) continue;
+      const j = ny * k.w + nx;
+      if (prev[j] !== -1) continue;
+      if (j !== goal && !passable(k.tiles[j]!, nx, ny)) continue;
+      prev[j] = c;
+      q.push(j);
+    }
+  }
+  if (prev[goal] === -1) return [];
+  const out: { x: number; y: number }[] = [];
+  for (let i = goal; i !== start; i = prev[i]!) out.push({ x: i % k.w, y: Math.floor(i / k.w) });
+  return out.reverse();
+}
+
+/**
+ * An expedition: a narrow path through fog from the bottom to a destination at the top. Path length grows with the ring.
+ * Everything off the path is fog: stepping into it starts a fight.
+ */
+export function makePfad(seed: string, ring: number, task: string): Karte {
+  const rng = stream(seed, `pfad-${ring}-${task}`);
+  const w = 30, h = 28 + ring * 10;
+  const k = { w, h, tiles: new Array<number>(w * h).fill(T.nebel), spots: [] as Spot[] };
+  let x = Math.floor(w / 2), y = h - 2;
+  const start = { x, y };
+  k.tiles[idx(k, x, y)] = T.pfad;
+  let dir = 0;
+  while (y > 3) {
+    // Mostly up, with bends; never leave the margin
+    const r = rng.next();
+    if (r < 0.2 && x > 3) dir = -1; else if (r < 0.4 && x < w - 4) dir = 1; else if (r < 0.75) dir = 0;
+    if (dir && rng.chance(0.65)) x += dir; else y--;
+    x = Math.max(3, Math.min(w - 4, x));
+    k.tiles[idx(k, x, y)] = T.pfad;
+    if (rng.chance(0.06)) {
+      const side = rng.pick([-1, 1]);
+      if (k.tiles[idx(k, x + side, y)] === T.nebel) { k.tiles[idx(k, x + side, y)] = T.stein; }
+    }
+  }
+  // Destination clearing
+  rect(k, x - 2, 1, 5, 3, T.pfad);
+  k.tiles[idx(k, x, 1)] = T.ziel;
+  k.spots.push({ kind: "ziel", x, y: 2, label: "Ziel" });
+  // A few finds along the path (materials of the ring)
+  const pathTiles = k.tiles.map((t, i) => (t === T.pfad ? i : -1)).filter((i) => i >= 0 && Math.floor(i / w) > 5 && Math.floor(i / w) < h - 4);
+  for (let n = 0; n < 2 + ring; n++) {
+    const i = rng.pick(pathTiles);
+    k.spots.push({ kind: "fund", x: i % w, y: Math.floor(i / w), index: n, label: "etwas am Wegrand" });
+  }
+  k.spots.push({ kind: "tor", x: start.x, y: start.y, label: "Zurück nach Letzthof" });
+  return { ...k, start, center: { x, y: 2 } };
+}

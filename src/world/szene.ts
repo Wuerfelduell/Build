@@ -1,0 +1,397 @@
+// The walkable world: Letzthof by day and night, and the narrow fog path of an expedition.
+// Built after the pattern of Forge's WeltSzene (itself after Nebelakten's WorldScene), new and slim; lighting from
+// Nebelakten (licht.ts). Movement is tile collision without physics. Two players are supported (local co-op later:
+// player 2 walks with the arrow keys and interacts with Enter when the URL has ?koop).
+import Phaser from "phaser";
+import type { Game } from "../ui/app.ts";
+import type { App } from "../ui/app.ts";
+import { phase } from "../game/run.ts";
+import { DEPTH, Lighting, lichtLage, type Light } from "./licht.ts";
+import { SOLID, T, TILE, findPath, fogDist, fogRadius, makeLetzthof, makePfad, tileAt, type Karte, type Spot } from "./karte.ts";
+import { LEUTE_FARBEN, SCALE, makeTextures } from "./platzhalter.ts";
+
+const SPEED = 64; // world units per second
+const REACH = 1.6 * TILE;
+
+type Controls = { up: string[]; down: string[]; left: string[]; right: string[]; use: string[] };
+const P1_KEYS: Controls = { up: ["W", "UP"], down: ["S", "DOWN"], left: ["A", "LEFT"], right: ["D", "RIGHT"], use: ["E"] };
+const P1_KOOP: Controls = { up: ["W"], down: ["S"], left: ["A"], right: ["D"], use: ["E"] };
+const P2_KEYS: Controls = { up: ["UP"], down: ["DOWN"], left: ["LEFT"], right: ["RIGHT"], use: ["ENTER"] };
+
+type Player = { n: 1 | 2; sprite: Phaser.GameObjects.Image; keys: Record<keyof Controls, Phaser.Input.Keyboard.Key[]>; path: { x: number; y: number }[]; lastSafe: { x: number; y: number } };
+type Npc = { id: string; house: number; sprite: Phaser.GameObjects.Image; path: { x: number; y: number }[]; wait: number; home: Spot };
+
+export type SceneHooks = {
+  onSpot(spot: Spot, player: 1 | 2): void;
+  onFogStep(tile: { x: number; y: number }, player: 1 | 2): void;
+  blocking(): boolean;
+};
+
+export class WeltSzene extends Phaser.Scene {
+  g!: Game;
+  app!: App;
+  hooks!: SceneHooks;
+  karte!: Karte;
+  mode: "dorf" | "pfad" = "dorf";
+  players: Player[] = [];
+  npcs: Npc[] = [];
+  lighting!: Lighting;
+  private ground?: Phaser.GameObjects.Image;
+  private fogGfx?: Phaser.GameObjects.Graphics;
+  private fogPuffs: Phaser.GameObjects.Image[] = [];
+  private spotSprites: Phaser.GameObjects.GameObject[] = [];
+  private lampLights: Light[] = [];
+  private lastFog = -1;
+  private lastLamps = "";
+  private prompt = document.getElementById("prompt")!;
+  private blockedToast = 0;
+
+  constructor() { super("welt"); }
+
+  init(data: { g: Game; app: App; hooks: SceneHooks }) { this.g = data.g; this.app = data.app; this.hooks = data.hooks; }
+
+  create() {
+    makeTextures(this);
+    this.lighting = new Lighting(this, { width: this.scale.width, height: this.scale.height });
+    this.scale.on("resize", (s: Phaser.Structs.Size) => { this.lighting.resize(s.width, s.height); this.cameras.main.setSize(s.width, s.height); });
+    this.cameras.main.setZoom(2.5).setBackgroundColor("#121614");
+    this.input.on("pointerdown", (p: Phaser.Input.Pointer) => this.tap(p));
+    this.showDorf();
+  }
+
+  // ---------- Building a map ----------
+
+  private build(k: Karte) {
+    this.karte = k;
+    this.ground?.destroy();
+    for (const o of this.spotSprites) o.destroy();
+    this.spotSprites = [];
+    for (const n of this.npcs) n.sprite.destroy();
+    this.npcs = [];
+    this.lighting.clear();
+    this.lampLights = [];
+    this.lastLamps = "";
+    const key = `boden-${this.mode}-${Date.now()}`;
+    const S = TILE / SCALE;
+    const c = document.createElement("canvas");
+    c.width = k.w * S; c.height = k.h * S;
+    const ctx = c.getContext("2d")!;
+    for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
+      const src = this.textures.get(`kachel-${tileAt(k, x, y)}`).getSourceImage() as HTMLCanvasElement;
+      ctx.drawImage(src, x * S, y * S);
+    }
+    this.textures.addCanvas(key, c);
+    this.ground = this.add.image(0, 0, key).setOrigin(0).setScale(SCALE).setDepth(0);
+    this.cameras.main.setBounds(-TILE * 4, -TILE * 4, (k.w + 8) * TILE, (k.h + 8) * TILE);
+  }
+
+  private makePlayers(at: { x: number; y: number }) {
+    for (const p of this.players) p.sprite.destroy();
+    this.players = [];
+    const koop = new URLSearchParams(location.search).has("koop");
+    const kb = this.input.keyboard!;
+    const keysOf = (c: Controls) => Object.fromEntries(Object.entries(c).map(([k, v]) => [k, v.map((name: string) => kb.addKey(name, false))])) as Player["keys"];
+    const mk = (n: 1 | 2, tex: string, c: Controls, dx: number) => {
+      const x = (at.x + 0.5 + dx) * TILE, y = (at.y + 0.9) * TILE;
+      this.players.push({ n, sprite: this.add.image(x, y, tex).setOrigin(0.5, 1).setScale(SCALE), keys: keysOf(c), path: [], lastSafe: { x: at.x, y: at.y } });
+    };
+    mk(1, "hüter", koop ? P1_KOOP : P1_KEYS, 0);
+    if (koop) mk(2, "hüter2", P2_KEYS, 1);
+    this.cameras.main.startFollow(this.players[0]!.sprite, true, 0.15, 0.15);
+    for (const p of this.players) this.lighting.add({ x: 0, y: 0, follow: p.sprite, offsetY: -10, radius: 46, intensity: 0.9, color: p.n === 1 ? 0xffc070 : 0xa8c8ff, glowAlpha: 0.18, flicker: 0.12, nacht: 1 });
+  }
+
+  showDorf(at?: { x: number; y: number }) {
+    this.mode = "dorf";
+    const s = this.g.s;
+    const k = makeLetzthof(s.seed, s.villagers.length, s.beds.length);
+    this.build(k);
+    for (const sp of k.spots) {
+      if (sp.kind === "laterne") {
+        const img = this.add.image((sp.x + 0.5) * TILE, (sp.y + 1) * TILE, "laterne").setOrigin(0.5, 1).setScale(SCALE).setDepth((sp.y + 1) * TILE);
+        img.setData("slot", sp.index);
+        this.spotSprites.push(img);
+      }
+      if (sp.kind === "haus") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 1) * TILE, radius: 26, intensity: 0.6, color: 0xffa860, glowAlpha: 0.2, flicker: 0.05, nacht: 1, active: () => !this.g.s.villagers.find((v) => v.house === sp.index)?.lost });
+      if (sp.kind === "werkstatt") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 1) * TILE, radius: 40, intensity: 0.85, color: 0xffb860, glowAlpha: 0.28, flicker: 0.15, nacht: 0.7 });
+    }
+    s.villagers.forEach((v, i) => {
+      const home = k.spots.find((sp) => sp.kind === "haus" && sp.index === v.house);
+      if (!home) return;
+      const sprite = this.add.image((home.x + 0.5) * TILE, (home.y + 0.9) * TILE, `leute-${i % LEUTE_FARBEN.length}`).setOrigin(0.5, 1).setScale(SCALE);
+      this.npcs.push({ id: v.id, house: v.house, sprite, path: [], wait: 2 + i, home });
+    });
+    this.makeFog();
+    this.makePlayers(at ?? k.start);
+    this.lastFog = -1;
+  }
+
+  showPfad(seed: string, ring: number, task: string) {
+    this.mode = "pfad";
+    const k = makePfad(seed, ring, task);
+    this.build(k);
+    for (const sp of k.spots) {
+      if (sp.kind === "fund") { const img = this.add.image((sp.x + 0.5) * TILE, (sp.y + 0.5) * TILE, "fund").setScale(SCALE).setDepth(1); img.setData("fund", sp.index); this.spotSprites.push(img); }
+      if (sp.kind === "ziel") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 0.5) * TILE, radius: 30, intensity: 0.5, color: 0x9fc8b0, glowAlpha: 0.3, flicker: 0.3 });
+    }
+    // The path's stones glow faintly, so the way is visible in the dark (and the fog beside it is not)
+    for (let y = 0; y < k.h; y += 1) for (let x = 0; x < k.w; x++) {
+      if (tileAt(k, x, y) === T.pfad && (x * 7 + y * 13) % 5 === 0) this.lighting.add({ x: (x + 0.5) * TILE, y: (y + 0.5) * TILE, radius: 18, intensity: 0.55, color: 0x9fb8a8, glowAlpha: 0.12, flicker: 0.2 });
+    }
+    // Fog over every fog tile, thick
+    this.fogGfx?.destroy();
+    for (const p of this.fogPuffs) p.destroy();
+    this.fogPuffs = [];
+    const rnd = new Phaser.Math.RandomDataGenerator([seed]);
+    for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
+      if (tileAt(k, x, y) !== T.nebel || !rnd.frac() || rnd.frac() > 0.35) continue;
+      const img = this.add.image((x + 0.5) * TILE, (y + 0.5) * TILE, rnd.frac() < 0.5 ? "nebel-a" : "nebel-b").setScale(0.5 + rnd.frac() * 0.4).setAlpha(0.5).setDepth(DEPTH.fog);
+      img.setData("ox", img.x).setData("ph", rnd.frac() * 6);
+      this.fogPuffs.push(img);
+    }
+    this.makePlayers(k.start);
+  }
+
+  /** Village fog: everything beyond fogRadius(level) on the ellipse is veiled; houses inside it are gone. */
+  private makeFog() {
+    this.fogGfx?.destroy();
+    for (const p of this.fogPuffs) p.destroy();
+    this.fogPuffs = [];
+    this.fogGfx = this.add.graphics().setDepth(DEPTH.fog - 1);
+    const k = this.karte;
+    for (let i = 0; i < 70; i++) {
+      const img = this.add.image(0, 0, i % 2 ? "nebel-a" : "nebel-b").setDepth(DEPTH.fog).setAlpha(0.6);
+      img.setData("a", (i / 70) * Math.PI * 2).setData("ph", Math.random() * 6).setData("r", Math.random());
+      this.fogPuffs.push(img);
+    }
+    void k;
+  }
+
+  private drawFog() {
+    const lvl = this.g.s.fog;
+    if (lvl === this.lastFog || this.mode !== "dorf") return;
+    this.lastFog = lvl;
+    const k = this.karte, r = fogRadius(lvl), g = this.fogGfx!;
+    g.clear();
+    for (let y = -4; y < k.h + 4; y++) for (let x = -4; x < k.w + 4; x++) {
+      const d = fogDist(k, x + 0.5, y + 0.5) - r;
+      if (d < -1) continue;
+      g.fillStyle(0x9aaaa2, Math.min(0.85, 0.25 + Math.max(0, d) * 0.12));
+      g.fillRect(x * TILE, y * TILE, TILE, TILE);
+    }
+  }
+
+  private inVillageFog(x: number, y: number) {
+    return this.mode === "dorf" && fogDist(this.karte, x + 0.5, y + 0.5) > fogRadius(this.g.s.fog);
+  }
+
+  // ---------- Per frame ----------
+
+  update(time: number, delta: number) {
+    const dt = Math.min(0.05, delta / 1000);
+    const s = this.g.s;
+    const blocked = this.hooks.blocking() || this.g.s.lost;
+    if (!blocked) for (const p of this.players) this.movePlayer(p, dt);
+    for (const p of this.players) p.sprite.setDepth(p.sprite.y);
+    if (this.mode === "dorf") {
+      this.drawFog();
+      this.updateNpcs(dt);
+      this.updateLamps();
+      const k = this.karte, r = fogRadius(s.fog);
+      for (const img of this.fogPuffs) {
+        const a = img.getData("a") + time * 0.00002, rr = (r + 1 + img.getData("r") * 4) * TILE;
+        img.setPosition((k.center.x + 0.5) * TILE + Math.cos(a) * rr * (19 / 14), (k.center.y + 0.5) * TILE + Math.sin(a) * rr).setScale(1.2 + Math.sin(time * 0.0005 + img.getData("ph")) * 0.3);
+      }
+    } else {
+      for (const img of this.fogPuffs) img.x = img.getData("ox") + Math.sin(time * 0.0006 + img.getData("ph")) * 6;
+    }
+    this.lighting.lage = lichtLage(s.time, s.weather, this.mode === "pfad" ? 8 : s.fog);
+    if (this.mode === "pfad") this.lighting.lage = { ...this.lighting.lage, alpha: Math.max(0.55, this.lighting.lage.alpha) };
+    this.lighting.update(time);
+    this.updatePrompt();
+  }
+
+  private movePlayer(p: Player, dt: number) {
+    const down = (ks: Phaser.Input.Keyboard.Key[]) => ks.some((k) => k.isDown);
+    let dx = (down(p.keys.right) ? 1 : 0) - (down(p.keys.left) ? 1 : 0);
+    let dy = (down(p.keys.down) ? 1 : 0) - (down(p.keys.up) ? 1 : 0);
+    if (dx || dy) p.path = [];
+    else if (p.path.length) {
+      const wp = p.path[0]!;
+      const tx = (wp.x + 0.5) * TILE, ty = (wp.y + 0.8) * TILE;
+      const ddx = tx - p.sprite.x, ddy = ty - p.sprite.y;
+      if (Math.hypot(ddx, ddy) < 2) { p.path.shift(); if (!p.path.length) this.arrive(p); return; }
+      dx = ddx; dy = ddy;
+    }
+    if (p.keys.use.some((k) => Phaser.Input.Keyboard.JustDown(k))) { const sp = this.nearSpot(p); if (sp) this.hooks.onSpot(sp, p.n); }
+    if (!dx && !dy) return;
+    const len = Math.hypot(dx, dy);
+    const vx = (dx / len) * SPEED * dt, vy = (dy / len) * SPEED * dt;
+    this.tryMove(p, vx, 0);
+    this.tryMove(p, 0, vy);
+    if (vx) p.sprite.setFlipX(vx < 0);
+  }
+
+  private tryMove(p: Player, vx: number, vy: number) {
+    const nx = p.sprite.x + vx, ny = p.sprite.y + vy - 3; // feet
+    const k = this.karte;
+    for (const [ox, oy] of [[-4, -2], [4, -2], [-4, 2], [4, 2]] as const) {
+      const tx = Math.floor((nx + ox) / TILE), ty = Math.floor((ny + oy) / TILE);
+      const t = tileAt(k, tx, ty);
+      if (SOLID.has(t)) return;
+      if (this.mode === "dorf" && this.inVillageFog(tx, ty)) {
+        if (this.time.now - this.blockedToast > 2500) { this.blockedToast = this.time.now; this.g.toast("Der Nebel steht wie eine Wand. Ohne Auftrag führt kein Weg hinaus."); }
+        p.path = [];
+        return;
+      }
+      if (this.mode === "pfad" && t === T.nebel) {
+        p.path = [];
+        this.hooks.onFogStep({ x: tx, y: ty }, p.n);
+        return;
+      }
+    }
+    p.sprite.x = nx; p.sprite.y = ny + 3;
+    const tx = Math.floor(p.sprite.x / TILE), ty = Math.floor((p.sprite.y - 3) / TILE);
+    if (tileAt(k, tx, ty) !== T.nebel) p.lastSafe = { x: tx, y: ty };
+    this.updateWhere(p);
+  }
+
+  /** Where the keeper stands decides what can be done (bench only in the workshop, gathering only outside). */
+  private updateWhere(p: Player) {
+    if (p.n !== 1 || this.mode !== "dorf") return;
+    const ws = this.karte.spots.find((s) => s.kind === "werkstatt")!;
+    const tx = p.sprite.x / TILE, ty = p.sprite.y / TILE;
+    const before = this.g.where;
+    if (this.g.where === "werkstatt" && Math.hypot(tx - ws.x - 0.5, ty - ws.y - 0.5) < 2.2) return;
+    const garden = this.karte.spots.filter((s) => s.kind === "beet");
+    const inGarden = garden.some((b) => tx >= b.x - 1 && tx <= b.x + 3 && ty >= b.y && ty <= b.y + 3.5);
+    this.g.where = inGarden ? "garten" : "dorf";
+    if (before !== this.g.where) this.app.renderHud();
+  }
+
+  feet(p: Player) { return { x: Math.floor(p.sprite.x / TILE), y: Math.floor((p.sprite.y - 3) / TILE) }; }
+
+  nearSpot(p: Player): Spot | null {
+    let best: Spot | null = null, bd = REACH;
+    for (const sp of this.karte.spots) {
+      const d = Math.hypot((sp.x + 0.5) * TILE - p.sprite.x, (sp.y + 0.6) * TILE - p.sprite.y);
+      if (d < bd && this.spotActive(sp)) { bd = d; best = sp; }
+    }
+    // Villagers walking around count as spots of their house
+    for (const n of this.npcs) {
+      if (!n.sprite.visible) continue;
+      const d = Math.hypot(n.sprite.x - p.sprite.x, n.sprite.y - p.sprite.y);
+      if (d < bd) { bd = d; best = n.home; }
+    }
+    return best;
+  }
+
+  private spotActive(sp: Spot) {
+    if (sp.kind === "fund") return this.spotSprites.some((o) => (o as Phaser.GameObjects.Image).getData?.("fund") === sp.index && (o as Phaser.GameObjects.Image).visible);
+    if (sp.kind === "haus") return !this.g.s.villagers.find((v) => v.house === sp.index)?.lost;
+    return true;
+  }
+
+  takeFund(index: number) {
+    for (const o of this.spotSprites) { const img = o as Phaser.GameObjects.Image; if (img.getData?.("fund") === index) img.setVisible(false); }
+  }
+
+  clearFog(tile: { x: number; y: number }) {
+    const k = this.karte;
+    k.tiles[tile.y * k.w + tile.x] = T.pfad;
+    const S = TILE / SCALE;
+    const tex = this.ground!.texture.getSourceImage() as HTMLCanvasElement;
+    tex.getContext("2d")!.drawImage(this.textures.get(`kachel-${T.pfad}`).getSourceImage() as HTMLCanvasElement, tile.x * S, tile.y * S);
+    (this.ground!.texture as Phaser.Textures.CanvasTexture).refresh?.();
+    for (const img of this.fogPuffs) if (Math.abs(img.getData("ox") - (tile.x + 0.5) * TILE) < TILE && Math.abs(img.y - (tile.y + 0.5) * TILE) < TILE) img.setVisible(false);
+  }
+
+  pushBack(n: 1 | 2) {
+    const p = this.players.find((q) => q.n === n);
+    if (!p) return;
+    p.sprite.setPosition((p.lastSafe.x + 0.5) * TILE, (p.lastSafe.y + 0.9) * TILE);
+    p.path = [];
+  }
+
+  private updatePrompt() {
+    const p = this.players[0];
+    if (!p || this.hooks.blocking()) { this.prompt.hidden = true; return; }
+    const sp = this.nearSpot(p);
+    if (!sp) { this.prompt.hidden = true; return; }
+    let label = sp.label;
+    if (sp.kind === "haus") {
+      const v = this.g.s.villagers.find((x) => x.house === sp.index);
+      label = this.g.c.villagers.find((x) => x.id === v?.id)?.name ?? label;
+    }
+    this.prompt.textContent = `E: ${label}`;
+    this.prompt.hidden = false;
+  }
+
+  /** Tap or click: walk there; on a spot, walk there and use it. */
+  private tap(ptr: Phaser.Input.Pointer) {
+    if (this.hooks.blocking()) return;
+    const p = this.players[0]!;
+    const tx = Math.floor(ptr.worldX / TILE), ty = Math.floor(ptr.worldY / TILE);
+    const from = this.feet(p);
+    const passable = (t: number, x: number, y: number) => !SOLID.has(t) && t !== T.nebel && !this.inVillageFog(x, y);
+    let target = { x: tx, y: ty };
+    const spot = this.karte.spots.find((s) => Math.abs(s.x - tx) <= 0 && Math.abs(s.y - ty) <= 1) ?? null;
+    if (spot) target = { x: spot.x, y: spot.y };
+    if (!passable(tileAt(this.karte, target.x, target.y), target.x, target.y) && !spot) return;
+    p.path = findPath(this.karte, from, target, passable);
+    (p as Player & { goal?: Spot | null }).goal = spot;
+  }
+
+  private arrive(p: Player) {
+    const goal = (p as Player & { goal?: Spot | null }).goal;
+    if (goal) { (p as Player & { goal?: Spot | null }).goal = null; this.hooks.onSpot(goal, p.n); }
+  }
+
+  private updateNpcs(dt: number) {
+    const s = this.g.s, ph = phase(s), k = this.karte;
+    const passable = (t: number, x: number, y: number) => !SOLID.has(t) && !this.inVillageFog(x, y);
+    for (const n of this.npcs) {
+      const v = s.villagers.find((x) => x.id === n.id);
+      const out = ph === "day" && v && !v.lost;
+      if (!v || v.lost) { n.sprite.setVisible(false); continue; }
+      const home = { x: n.home.x, y: n.home.y };
+      if (!n.path.length) {
+        n.wait -= dt;
+        if (n.wait <= 0) {
+          n.wait = 3 + Math.random() * 6;
+          const at = { x: Math.floor(n.sprite.x / TILE), y: Math.floor((n.sprite.y - 3) / TILE) };
+          if (out) {
+            const tx = k.center.x - 5 + Math.floor(Math.random() * 11), ty = k.center.y + 2 + Math.floor(Math.random() * 3);
+            n.path = findPath(k, at, { x: tx, y: ty }, passable);
+          } else if (at.x !== home.x || at.y !== home.y) n.path = findPath(k, at, home, passable);
+        }
+      } else {
+        const wp = n.path[0]!;
+        const tx = (wp.x + 0.5) * TILE, ty = (wp.y + 0.8) * TILE;
+        const ddx = tx - n.sprite.x, ddy = ty - n.sprite.y, d = Math.hypot(ddx, ddy);
+        if (d < 1.5) n.path.shift();
+        else { n.sprite.x += (ddx / d) * SPEED * 0.6 * dt; n.sprite.y += (ddy / d) * SPEED * 0.6 * dt; n.sprite.setFlipX(ddx < 0); }
+      }
+      const atHome = Math.hypot(n.sprite.x - (home.x + 0.5) * TILE, n.sprite.y - (home.y + 0.8) * TILE) < 3;
+      n.sprite.setVisible(out || !atHome || ph === "dawn" || ph === "dusk");
+      n.sprite.setDepth(n.sprite.y);
+    }
+  }
+
+  /** Lamp posts: one per lit lamp, in slot order; burning ones light the fog edge. */
+  private updateLamps() {
+    const s = this.g.s;
+    const state = s.lamps.map((l) => `${l.id}:${l.nightsLeft}:${l.lastNight}`).join(",");
+    if (state === this.lastLamps) return;
+    this.lastLamps = state;
+    for (const l of this.lampLights) this.lighting.remove(l);
+    this.lampLights = [];
+    const posts = this.spotSprites.filter((o) => (o as Phaser.GameObjects.Image).getData?.("slot") !== undefined) as Phaser.GameObjects.Image[];
+    posts.forEach((img, i) => {
+      const lamp = s.lamps[i];
+      const burning = !!lamp && lamp.nightsLeft > 0 && lamp.lastNight !== false;
+      img.setTexture(burning ? "laterne-an" : "laterne");
+      if (burning) this.lampLights.push(this.lighting.add({ x: img.x, y: img.y - 26, radius: 70, intensity: 0.95, color: 0xffd890, glowAlpha: 0.35, flicker: 0.08, nacht: 0.8 }));
+    });
+  }
+}

@@ -196,7 +196,9 @@ export function doBrew(s: RunState, input: { steps: Step[]; vessel: string; heat
 
 // ---------- Notebook ----------
 
-export function addTheory(s: RunState, t: Omit<Theory, "id">): Theory {
+export type TheoryInput = Theory extends infer T ? (T extends Theory ? Omit<T, "id"> : never) : never;
+
+export function addTheory(s: RunState, t: TheoryInput): Theory {
   const th = { ...t, id: s.nextId++ } as Theory;
   s.theories.push(th);
   return th;

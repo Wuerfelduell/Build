@@ -1,0 +1,130 @@
+// Starts the Phaser world and connects it to the game: spots open panel tabs, the gate leads to expeditions, fog off the
+// path starts a fight.
+import Phaser from "phaser";
+import { spawnCreature, startFight } from "../combat/fight.ts";
+import { KAMPF } from "../combat/werte.ts";
+import { afterFight, arrive, endJourney, find, startJourney } from "../game/journey.ts";
+import { speak, villagerOf } from "../game/run.ts";
+import type { App, Game } from "../ui/app.ts";
+import { runFightUi } from "../ui/kampf.ts";
+import type { Spot } from "./karte.ts";
+import { WeltSzene } from "./szene.ts";
+
+export type WorldView = { startJourney(requestId: number): void; reset(): void; blocking(): boolean };
+
+export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
+  let fighting = false;
+  let keeperHp = KAMPF.keeperHp;
+  let scene: WeltSzene | null = null;
+  const prompt = document.createElement("div");
+  prompt.id = "prompt";
+  prompt.hidden = true;
+  document.body.appendChild(prompt);
+
+  const goHome = () => {
+    endJourney(g.s);
+    keeperHp = KAMPF.keeperHp;
+    scene!.showDorf();
+    const tor = scene!.karte.spots.find((s) => s.kind === "tor");
+    if (tor) scene!.showDorf({ x: tor.x, y: tor.y - 1 });
+    g.where = "dorf";
+    app.renderHud();
+    g.save();
+  };
+
+  const onSpot = (sp: Spot) => {
+    const s = g.s;
+    switch (sp.kind) {
+      case "werkstatt": g.where = "werkstatt"; app.renderHud(); app.open("werkbank"); break;
+      case "beet": g.where = "garten"; app.renderHud(); app.open("vorrat"); break;
+      case "brunnen": g.where = "dorf"; app.open("vorrat"); break;
+      case "laterne": app.open("laternen"); break;
+      case "kapelle": g.toast("In der Kapelle ist es kalt. Auf dem Pult liegt das Lehrbuch, das keiner geschrieben hat."); app.open("lehrbuch"); break;
+      case "haus": {
+        const v = s.villagers.find((x) => x.house === sp.index);
+        const def = v && villagerOf(g.c, v.id);
+        if (!v || !def || v.lost) { g.toast("Die Tür ist zu. Dahinter ist es still."); break; }
+        const line = speak(s, g.c, def, "greeting", {});
+        if (line) g.toast(`${def.name}: ${line}`);
+        app.open("anliegen");
+        break;
+      }
+      case "tor":
+        if (scene!.mode === "pfad") { g.toast("Du gehst zurück nach Letzthof."); goHome(); break; }
+        if (s.journey) { resume(); break; }
+        g.toast("Ohne Auftrag führt kein Pfad hinaus. Frag die Leute, was sie brauchen.");
+        app.open("anliegen");
+        break;
+      case "ziel": {
+        const text = arrive(s, g.c);
+        if (text) g.toast(text);
+        app.render();
+        g.save();
+        break;
+      }
+      case "fund": {
+        const text = find(s, sp.index ?? 0);
+        if (text) { g.toast(text); scene!.takeFund(sp.index ?? 0); }
+        break;
+      }
+    }
+  };
+
+  const resume = () => {
+    const j = g.s.journey;
+    if (!j) return;
+    const ar = g.s.requests.find((r) => r.id === j.requestId);
+    const r = ar && g.c.requests.find((x) => x.id === ar.request);
+    if (!ar || !r?.journey) { endJourney(g.s); return; }
+    scene!.showPfad(`${g.s.seed}:${ar.id}`, j.ring, r.journey.task);
+    g.where = "dorf";
+    app.renderHud();
+  };
+
+  const onFogStep = (tile: { x: number; y: number }, n: 1 | 2) => {
+    const s = g.s, j = s.journey;
+    if (fighting || !j) return;
+    fighting = true;
+    const c = spawnCreature(s.world, j.ring, `${j.requestId}:${tile.x},${tile.y}`);
+    const f = startFight(s.world, j.ring, c, keeperHp, `${s.seed}:${s.time}`);
+    const potions = s.potions.map((p) => ({ id: p.id, name: p.name, form: p.form, exp: p.exp, effect: p.effect, known: !!p.effect && s.knownEffects.includes(p.effect) }));
+    runFightUi(f, potions, (done) => {
+      fighting = false;
+      keeperHp = Math.max(1, done.keeper.hp);
+      afterFight(s, done);
+      if (done.outcome === "won") scene!.clearFog(tile);
+      if (done.outcome === "fled") scene!.pushBack(n);
+      if (done.outcome === "lost") { keeperHp = KAMPF.keeperHp; scene!.showDorf(); const tor = scene!.karte.spots.find((x) => x.kind === "tor"); if (tor) scene!.showDorf({ x: tor.x, y: tor.y - 1 }); }
+      else scene!.pushBack(n);
+      app.renderHud();
+      app.render();
+      g.save();
+    });
+  };
+
+  const game = new Phaser.Game({
+    type: Phaser.AUTO,
+    parent: el,
+    backgroundColor: "#121614",
+    pixelArt: true,
+    scale: { mode: Phaser.Scale.RESIZE, width: el.clientWidth || 800, height: el.clientHeight || 600 },
+    scene: [],
+  });
+  game.scene.add("welt", WeltSzene, true, {
+    g, app,
+    hooks: { onSpot, onFogStep, blocking: () => fighting },
+  });
+  game.events.once("ready", () => { scene = game.scene.getScene("welt") as WeltSzene; });
+  const sceneNow = () => (scene ??= game.scene.getScene("welt") as WeltSzene);
+
+  return {
+    startJourney(id) {
+      sceneNow();
+      const r = startJourney(g.s, g.c, id);
+      g.toast(r.text);
+      if (r.ok) { keeperHp = KAMPF.keeperHp; resume(); g.save(); }
+    },
+    reset() { sceneNow(); keeperHp = KAMPF.keeperHp; scene!.showDorf(); },
+    blocking: () => fighting,
+  };
+}

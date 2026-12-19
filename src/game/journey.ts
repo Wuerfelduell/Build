@@ -1,0 +1,66 @@
+// Expeditions (Seb 2026-12-19): outside Letzthof you only walk a narrow path to a destination after a villager's
+// assignment. Stepping into the fog off the path starts a fight. Pure rules; src/world draws the path.
+import { stream } from "../magic/index.ts";
+import type { Fight } from "../combat/fight.ts";
+import { KAMPF } from "../combat/werte.ts";
+import type { GameContent } from "./content.ts";
+import { log, matName, type RunState } from "./run.ts";
+
+export function startJourney(s: RunState, c: GameContent, requestId: number): { ok: boolean; text: string } {
+  const ar = s.requests.find((r) => r.id === requestId && r.status === "open");
+  const r = ar && c.requests.find((x) => x.id === ar.request);
+  if (!ar || !r?.journey) return { ok: false, text: "Für dieses Anliegen gibt es keinen Weg hinaus." };
+  if (ar.journeyDone) return { ok: false, text: "Den Weg bist du schon gegangen." };
+  s.journey = { requestId, ring: r.journey.ring, destination: r.journey.destination };
+  log(s, `Du gehst ${r.journey.nameTo}. ${r.journey.directions[r.journey.directions.length - 1] ?? ""}`, "fog");
+  return { ok: true, text: r.journey.directions[0] ?? r.journey.goal };
+}
+
+/** Materials of the journey's ring that carry a tag (fetch_material), or any of that ring. */
+function ringMaterials(s: RunState, ring: number, tag?: string) {
+  const all = s.world.materials.filter((m) => m.ring <= Math.max(ring, s.ring));
+  const tagged = tag ? all.filter((m) => m.tags.includes(tag as never)) : [];
+  return tagged.length ? tagged : all.filter((m) => m.ring === Math.min(ring, 3)).length ? all.filter((m) => m.ring === Math.min(ring, 3)) : all;
+}
+
+export function arrive(s: RunState, c: GameContent): string {
+  const j = s.journey;
+  if (!j) return "";
+  const ar = s.requests.find((r) => r.id === j.requestId);
+  const r = ar && c.requests.find((x) => x.id === ar.request);
+  if (!ar || !r?.journey) return "";
+  if (ar.journeyDone) return "Hier warst du schon.";
+  ar.journeyDone = true;
+  let extra = "";
+  if (r.journey.task === "fetch_material") {
+    const m = stream(s.seed, `fund-ziel-${ar.id}`).pick(ringMaterials(s, j.ring, r.journey.materialTag));
+    s.stock[m.id] = (s.stock[m.id] ?? 0) + 3;
+    extra = ` Du nimmst ${matName(s, m.id)} mit (3).`;
+  }
+  log(s, `${r.journey.atDestination}${extra}`, "voice");
+  s.achievements.push("journey");
+  return `${r.journey.atDestination}${extra}`;
+}
+
+export function find(s: RunState, index: number): string {
+  const j = s.journey;
+  if (!j) return "";
+  const m = stream(s.seed, `fund-${j.requestId}-${index}`).pick(ringMaterials(s, j.ring));
+  s.stock[m.id] = (s.stock[m.id] ?? 0) + 1;
+  return `Am Wegrand: ${matName(s, m.id)}.`;
+}
+
+export function endJourney(s: RunState): void {
+  s.journey = null;
+}
+
+/** After a fight: spent potions are gone; a loss sends you home and the fog rises. */
+export function afterFight(s: RunState, f: Fight): void {
+  s.potions = s.potions.filter((p) => !f.spent.includes(p.id));
+  if (f.outcome === "won") { s.achievements.push("fight"); log(s, `Du hast ${f.creature.name} im Nebel vertrieben.`, "win"); }
+  if (f.outcome === "lost") {
+    s.fog = Math.min(10, s.fog + KAMPF.fogOnDefeat);
+    s.journey = null;
+    log(s, "Jemand findet dich am Tor, nass bis auf die Knochen. Du weißt nicht, wie du zurückgekommen bist. Der Nebel ist näher.", "danger");
+  }
+}
