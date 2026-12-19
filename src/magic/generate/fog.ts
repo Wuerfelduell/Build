@@ -56,11 +56,19 @@ export function genFront(rng: Rng, world: World, ring: number, rings = 4): numbe
       if (lampHolds(world, r, e, f, nights)) return f;
     }
   }
+  // Last resort: every fuel that holds is a pure ward. Then the fog presses on the ward's own axis (a stronger ward)
+  if (ward >= 0) for (const e of rng.shuffle(fuels).slice(0, 60)) {
+    const seen = nights.map((cond) => brew(truth, { ...e, cond }, { ring: r }).essence[ward]!);
+    if (seen.some((v) => v === 0 || Math.sign(v) !== Math.sign(seen[0]!))) continue;
+    const f = new Array<number>(axes.length).fill(0);
+    f[ward] = -Math.sign(seen[0]!) * Math.max(1, Math.min(cap, ...seen.map(Math.abs)));
+    if (lampHolds(world, r, e, f, nights)) return f;
+  }
   // No lamp can hold any front here: the empty front makes the ring check fail, and the ring is rerolled
   return new Array<number>(axes.length).fill(0);
 }
 
-/** Can this ring work at all? A lamp fuel that holds every night and has an awake non-ward axis to build a front on,
+/** Can this ring work at all? A lamp fuel that holds every night (genFront builds a front from it),
  * and every effect of the ring brewable. Cheap (one sweep of the experiment space); used while picking laws. */
 export function ringFeasible(world: World, ring: number): boolean {
   const truth: World = { ...world, laws: world.laws.filter((l) => l.ring <= ring) };
@@ -68,10 +76,8 @@ export function ringFeasible(world: World, ring: number): boolean {
   const need = new Set(world.effects.filter((s) => s.ring === ring).map((s) => s.effect));
   for (const e of space) { if (!need.size) break; const id = brew(truth, e, { ring }).effect?.id; if (id) need.delete(id); }
   if (need.size) return false;
-  const ward = world.effects.find((e) => e.effect === "ward")?.conds[0]!.axis ?? -1;
-  const awake = world.axes.filter((a) => !a.hidden && a.wakesAtRing <= ring && a.index !== ward).map((a) => a.index);
+  // A fuel that holds every night always carries the ward's axis, so genFront can at least build a front there
   const nights = lampNights(world, ring);
   const zero = new Array<number>(world.axes.length).fill(0);
-  return lampCandidates(world, ring).some((e) => lampHolds(world, ring, e, zero, nights) &&
-    awake.some((a) => nights.every((cond) => { const v = brew(truth, { ...e, cond }, { ring }).essence[a]!; return v !== 0; })));
+  return lampCandidates(world, ring).some((e) => lampHolds(world, ring, e, zero, nights));
 }

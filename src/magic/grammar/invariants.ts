@@ -1,5 +1,5 @@
 // Fixed grammar and tuning numbers (MAGIC.md 20.3, 23). Seb balances: all knobs live here.
-export const GENERATOR_VERSION = 5; // 5: Gesetzessätze ohne Laterne/Wirkung werden übersprungen, Nebelfront aus einem haltenden Brennstoff gebaut
+export const GENERATOR_VERSION = 6; // 5: Gesetzessätze ohne Laterne/Wirkung übersprungen, Front aus haltendem Brennstoff; 6: Front zur Not auf der Bannachse
 
 export const STAGES = ["prepare", "mix", "interact", "environment", "catalyse", "stability", "resolve", "manifest"] as const;
 export type Stage = (typeof STAGES)[number];
