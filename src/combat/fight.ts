@@ -14,7 +14,7 @@
 import { CHANNEL_WORDS, activeLaws, brew, makeRng, stream, templateOf, type Conditions, type EffectId, type Experiment, type Rng, type World } from "../magic/index.ts";
 import type { BrewState } from "../magic/templates/index.ts";
 import { experimentSpace } from "../magic/engine/space.ts";
-import { BOT, GRADE_MULT, KAMPF, QTE, WINDOW, type Grade } from "./werte.ts";
+import { BEUTE, BOT, GRADE_MULT, KAMPF, QTE, WINDOW, type Grade } from "./werte.ts";
 import { BESTIARY, CURSE_TEXT, INTENT_SHORT, INTENT_TEXT, bossOfRing, kindById, kindsForRing, type Behaviour, type Curse, type KindDef, type PhaseDef } from "./wesen.ts";
 
 /** Statuses a creature can carry (rounds left). Most come from a thrown potion's effect. */
@@ -83,6 +83,8 @@ export type Fight = {
   readonly spent: number[];
   /** Combat facts for the notebook: what each hit did. */
   readonly facts: { readonly D: readonly number[]; readonly C: readonly number[]; readonly result: HitResult }[];
+  /** The creature's essence when it stepped out of the fog (spoils follow it, not what is left of it). */
+  readonly startC: readonly number[];
   rng: Rng;
 };
 
@@ -360,7 +362,7 @@ export function startFight(w: World, ring: number, creature: Creature, keeperHp 
   const f: Fight = {
     world: w, ring, creature: cloneCreature(creature),
     keeper: { hp: keeperHp, hpMax: KAMPF.keeperHp, K: w.axes.map(() => 0), kTurns: 0, ap: KAMPF.apStart, curses: {}, guard: 0 },
-    salve: null, smoke: null, ward: null, round: 1, log: [], outcome: null, fleeTries: 0, spent: [], facts: [],
+    salve: null, smoke: null, ward: null, round: 1, log: [], outcome: null, fleeTries: 0, spent: [], facts: [], startC: [...creature.C],
     rng: makeRng(stream(seed, "kampf").next),
   };
   const intro = kindById(creature.id)?.intro;
@@ -672,4 +674,31 @@ export function endRound(f: Fight): void {
   f.round++;
   if (!k.curses.taub) say(f, cap(tells(f.world, f.ring, c.C, !!c.status.reveal).join(", ")) + ".", "info");
   nextIntent(f);
+}
+
+// ---------- Spoils ----------
+
+/** How much a material shares a creature's essence: per axis, the overlap of same-signed components. */
+function kinship(m: readonly number[], C: readonly number[]): number {
+  let s = 0;
+  for (let i = 0; i < C.length; i++) if (C[i] && m[i] && Math.sign(C[i]!) === Math.sign(m[i]!)) s += Math.min(Math.abs(C[i]!), Math.abs(m[i]!));
+  return s;
+}
+
+/**
+ * What a beaten creature leaves behind (BEUTE): materials up to its ring that share its (original) essence, so the drop
+ * tells you what it was made of. Deterministic per key. Returns [materialId, amount] pairs.
+ */
+export function spoils(w: World, c: Creature, key: string, startC: readonly number[] = c.C): [string, number][] {
+  const rng = stream(w.seed, `beute-${key}`);
+  const mats = w.materials.filter((m) => m.ring <= Math.min(c.ring, 3));
+  const ranked = mats.map((m) => [m, kinship(m.vec, startC)] as const).filter(([, k]) => k > 0).sort((a, b) => b[1] - a[1] || a[0].id.localeCompare(b[0].id));
+  const pool = (ranked.length ? ranked.map(([m]) => m) : mats).slice(0, BEUTE.choices);
+  if (!pool.length) return [];
+  if (!c.boss) return [[rng.pick(pool).id, BEUTE.amount]];
+  const out: [string, number][] = [];
+  const own = mats.filter((m) => m.ring === Math.min(c.ring, 3) && m.rarity !== "common");
+  if (own.length) out.push([rng.pick(own).id, BEUTE.bossAmount]);
+  for (const m of rng.shuffle(pool)) if (out.length < BEUTE.bossKinds && !out.some(([id]) => id === m.id)) out.push([m.id, BEUTE.bossAmount]);
+  return out;
 }
