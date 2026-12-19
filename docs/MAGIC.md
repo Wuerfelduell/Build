@@ -420,6 +420,7 @@ Bannen    := LIGHT ≥ +3 ∧ THRESHOLD ≤ −2 ∧ HUNGER ≤ 0
 Rules for generation:
 - **Primary condition** always on a thematically matching axis (from the table above, mapped through this world's archetypes), so requests feel right ("purify water needs the *flowing* property").
 - **Secondary conditions** may be on any axis, generated.
+- **Ward first:** *ward* always has the highest precedence, so a lamp fuel is never overridden by another effect. Each effect gets its own primary pole (no two effects share a primary pole).
 - **Disjoint or prioritised:** if a brew matches two signatures, the one with the higher **precedence** wins (precedence generated, constant per world, discoverable). The other may appear as a side-effect "Nachklang" at half potency.
 - **Reachability:** every effect needed for a ring must be reachable with that ring's materials and laws (validated, section 13).
 - **No effect** if nothing matches: the brew is "inert" (*träge*), still informative.
@@ -620,7 +621,8 @@ Delivered items run against the villager's situation with the same engine: the e
 6. Laws          per ring: spend a difficulty budget on templates eligible for the ring (6.x minRing),
                  call generate(), group into schools, assign priorities
 7. Danger        taboos, volatile pairs, fog-call laws (within the law budget)
-8. Fog           the fog's hidden axis and laws (section 16), generated now, invisible until Ring 4
+8. Fog           the fog's hidden axis and laws (section 16), generated now, invisible until Ring 4.
+                 Each ring's fog front (17.2) is generated after the laws and accepted only if some lamp fuel from that ring beats it at night.
 9. Validate      section 13.4 (structural) then section 14 (bot). Reroll the failing stream with a bumped sub-seed (max k times), else reroll the world.
 ```
 
@@ -686,6 +688,8 @@ until (all request-relevant predictions agree across V) or (budget exhausted):
 pass  ⇔  agreement reached within budget
 ```
 To check agreement without enumerating V, the bot runs an **adversarial search**: starting from the true world, mutate one or two blocks (material component ±1, law parameter neighbour from paramSpace, add/remove a law within budget) and test whether the mutant (a) is consistent with the whole log and (b) predicts a different outcome for some request-relevant brew. If such a mutant exists, the log isn't enough yet. For Ring 0 worlds the space is small enough to check exhaustively; the adversarial search is the general fallback and is validated against exhaustive checks in tests.
+
+*As built (M1):* mutants are single-block (material component ±1; a law removed, re-parameterised or added; a signature threshold or secondary changed). CSP propagation (14.1) is the planned upgrade if single-block mutants miss ambiguities that tests expose.
 
 ### 14.3 Choosing experiments
 Three bot personalities, all useful:
@@ -1082,7 +1086,7 @@ type Process = 'none'|'grind'|'burn'|'steep'|'distil'|'freeze'|'bury'|'moonlight
 interface Axis { id: AxisId; archetype: Archetype; poles: [neg: string, pos: string];
                  channel: Channel | null; wakesAtRing: number; hidden?: boolean }
 
-type Vec = Record<AxisId, number>;   // sparse; missing = 0
+type Vec = number[];   // dense, indexed by axis index; the hidden fog axis is the last index
 
 interface Material { id: string; name: string; vec: Vec; tags: Tag[]; ring: number;
                      rarity: 'common'|'uncommon'|'rare'; source: string;
@@ -1102,7 +1106,8 @@ interface Step { material: string; dose: 1|2|3; process: Process; wait?: 'short'
 interface Conditions { phase: Phase; weather: Weather; moon: Moon; fog: FogDensity;
                        location: Place; present: string[] }
 interface Experiment { steps: Step[]; vessel: VesselId; heat: 'none'|'low'|'high';
-                       stir: 'none'|'sun'|'widdershins'; probe: boolean; cond: Conditions }
+                       probe: boolean; cond: Conditions;
+                       stir?: 'none'|'sun'|'widdershins' }   // stir and step waits arrive with Ring 2 templates
 
 interface Outcome { essence: Vec; aspect: AxisId|null; magnitude: number; volatility: number;
                     effect: { id: EffectId; potency: number; duration: number } | null;
