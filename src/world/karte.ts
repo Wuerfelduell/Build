@@ -11,7 +11,7 @@ export type TileId = (typeof T)[keyof typeof T];
 export const SOLID = new Set<number>([T.mauer, T.dach, T.brunnen, T.zaun, T.baum, T.kapelle, T.stein, T.werkbank, T.wasser]);
 
 export type Spot = {
-  readonly kind: "werkstatt" | "beet" | "brunnen" | "haus" | "laterne" | "kapelle" | "tor" | "ziel" | "fund";
+  readonly kind: "werkstatt" | "beet" | "brunnen" | "kraemer" | "haus" | "laterne" | "kapelle" | "tor" | "ziel" | "fund";
   readonly x: number; readonly y: number; // tile coordinates
   readonly index?: number;
   readonly label: string;
@@ -70,6 +70,10 @@ export function makeLetzthof(seed: string, houses: number, beds: number, lampSlo
   k.tiles[idx(k, cx - 9, cy)] = T.brunnen;
   line(k, cx - 6, cy, cx - 8, cy, T.weg, SOLID);
   k.spots.push({ kind: "brunnen", x: cx - 8, y: cy, label: "Brunnen und Wegrand" });
+  // Krämerstand east of the square (a stall: one solid counter tile, the spot in front of it)
+  k.tiles[idx(k, cx + 9, cy)] = T.werkbank;
+  line(k, cx + 6, cy, cx + 8, cy, T.weg, SOLID);
+  k.spots.push({ kind: "kraemer", x: cx + 8, y: cy, label: "Krämerstand" });
   // Chapel north
   rect(k, cx - 2, cy - 12, 5, 4, T.kapelle);
   k.tiles[idx(k, cx, cy - 8)] = T.tuer;

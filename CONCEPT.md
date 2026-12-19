@@ -110,6 +110,10 @@ Every world is checked before you can reach it, ring by ring (`npm run loesbar` 
 - **Effects and requests:** every effect of a ring is reachable; a request is only offered if a potion that meets all its conditions can be brewed now.
 - **Paths and fights:** every fog path leads from the gate to the destination without touching fog, and every place in Letzthof is reachable (tests over hundreds of maps). A creature only appears if a fair player (good timing, half the blows parried, at most six potions) can beat it with potions brewable in that ring, and the second escape always works. Fights still need potions: the stick alone is too weak.
 
+## Stations: work happens at places in the world
+
+Seb (2026-12-19): crafting is not a menu inside the notebook. The keeper walks to real places: the bench, the fire, the shelf, the measuring table inside the workshop, the garden beds, the well, the shopkeeper's stall, the lamp posts, the lectern in the chapel. Each station opens its own small screen next to it, and walking away closes it. Only books are carried (notebook, requests, stock, log). Data in `src/game/stationen.ts`, plan and stages in `docs/STATIONEN.md`. Next engine step: the workshop gets its own interior map with each station as a separate place.
+
 ## Villager requests
 
 Villagers are the reason to experiment. Each request is a **symptom** that maps to one or more effects, plus constraints.

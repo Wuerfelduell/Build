@@ -1,3 +1,4 @@
+import type { StationId } from "../game/stationen.ts";
 import { MOON_LABEL, PHASE_LABEL, WEATHER_LABEL } from "../magic/index.ts";
 import { BALANCE } from "../game/balance.ts";
 import { clockText, moonOf } from "../game/clock.ts";
@@ -115,6 +116,11 @@ export class App {
     this.booksButton.setAttribute("aria-expanded","true");
     this.render();
     if(switched){this.body.scrollTop=0;this.nav.querySelector<HTMLButtonElement>('[data-tab="'+tab+'"]')?.focus({preventScroll:true});}
+  }
+  /** A station in the world was used (docs/STATIONEN.md). The HTML UI still maps it to a tab; UI-2 gives each its own screen. */
+  openStation(id:StationId){
+    const tab:Record<StationId,Tab>={werkbank:"werkbank",feuer:"werkbank",regal:"vorrat",instrumente:"vorrat",beet:"vorrat",brunnen:"vorrat",kraemer:"vorrat",laterne:"laternen",lehrbuch:"lehrbuch",haus:"anliegen"};
+    this.open(tab[id]);
   }
   close(){
     const wasOpen=this.isOpen();this.panel.hidden=true;this.booksButton.setAttribute("aria-expanded","false");

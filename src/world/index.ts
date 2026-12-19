@@ -40,11 +40,12 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   const onSpot = (sp: Spot) => {
     const s = g.s;
     switch (sp.kind) {
-      case "werkstatt": g.where = "werkstatt"; app.renderHud(); app.open("werkbank"); break;
-      case "beet": g.where = "garten"; app.renderHud(); app.open("vorrat"); break;
-      case "brunnen": g.where = "dorf"; app.open("vorrat"); break;
-      case "laterne": app.open("laternen"); break;
-      case "kapelle": g.toast("In der Kapelle ist es kalt. Auf dem Pult liegt das Lehrbuch, das keiner geschrieben hat.", "fog"); app.open("lehrbuch"); break;
+      case "werkstatt": g.where = "werkstatt"; app.renderHud(); app.openStation("werkbank"); break;
+      case "beet": g.where = "garten"; app.renderHud(); app.openStation("beet"); break;
+      case "brunnen": g.where = "dorf"; app.openStation("brunnen"); break;
+      case "kraemer": g.where = "dorf"; app.openStation("kraemer"); break;
+      case "laterne": app.openStation("laterne"); break;
+      case "kapelle": g.toast("In der Kapelle ist es kalt. Auf dem Pult liegt das Lehrbuch, das keiner geschrieben hat.", "fog"); app.openStation("lehrbuch"); break;
       case "haus": {
         const v = s.villagers.find((x) => x.house === sp.index);
         const def = v && villagerOf(g.c, v.id);

@@ -1,62 +1,100 @@
-# Auftrag UI-2: grün-schwarz und die Nebelakten-Icons
+# Auftrag UI-2: die ganze Oberfläche in Phaser, im Nebelakten-Stil, grün-schwarz
 
 **Zum Einfügen in Codex:**
 
-> Lies `AGENTS.md`, `docs/codex/UI.md` (den ersten UI-Auftrag), `docs/ICONS.md` und dann `docs/codex/UI-2.md` und arbeite den Auftrag ab. Du arbeitest nur unter `src/ui/` und `index.html`. Arbeite in Schleifen, bis alle Abnahmepunkte grün sind, und frag nicht zwischendurch nach.
+> Lies `AGENTS.md`, `docs/codex/UI.md` (den ersten UI-Auftrag, dort stehen Abläufe und Schnittstelle), `docs/ICONS.md`, `docs/STATIONEN.md` und dann `docs/codex/UI-2.md` und arbeite den Auftrag ab. Du arbeitest unter `src/ui/`, `src/world/` (nur die Teile, die hier genannt sind), `index.html` und `public/ui/`. Spielregeln unter `src/game/`, `src/magic/`, `src/combat/` fasst du nicht an. Arbeite in Schleifen, bis alle Abnahmepunkte grün sind, und frag nicht zwischendurch nach.
 
 ---
 
 ## Worum es geht
 
-Die Oberfläche aus dem ersten Auftrag steht und funktioniert. Jetzt bekommt sie ihr endgültiges Gesicht: **grün und schwarz** (Seb: „grün schwarz passt ganz gut“) statt Papierbraun und Gold, und sie zeigt überall die Pixel-Icons aus Nebelakten, wo es welche gibt. Spielregeln, Abläufe und die Schnittstelle zu `src/main.ts` und `src/world/` bleiben genau gleich (siehe „Schnittstelle, die bleiben muss“ in `UI.md`, inklusive `toast(text, kind)`, `move`, `use`, `debugAdvance`).
+Die Oberfläche aus dem ersten Auftrag ist HTML über der Phaser-Welt. Seb hat entschieden: **alles wird Phaser**. Jedes Menü, jede Leiste, der Kampf, das Notizbuch und das Lehrbuch werden in Phaser gezeichnet, im Stil von Nebelakten (Pixelrahmen, Pixelschrift), aber **grün-schwarz** statt Messing und Papier. Am Ende gibt es kein HTML mehr außer dem Phaser-Canvas (eine Ausnahme: Texteingabe, siehe unten).
 
-Stimmung: nachts in der Werkstatt, nur eine grüne Glasflamme brennt. Moos, Nebel, Flaschenglas, Phosphor. Dunkel, aber gut lesbar. Kein Neon, kein Hacker-Terminal, keine Matrix-Ästhetik.
+Spielregeln und Abläufe bleiben genau, wie sie sind. Alles, was der Spieler heute in der HTML-UI tun kann, muss er danach in der Phaser-UI genauso tun können (Liste in `UI.md`).
+
+Stimmung: nachts in der Werkstatt, nur eine grüne Glasflamme brennt. Moos, Nebel, Flaschenglas, Phosphor. Dunkel, aber gut lesbar. Kein Neon, kein Hacker-Terminal.
+
+## Was schon da ist (nicht neu machen)
+
+- **Pixelschrift**: `public/fonts/pixelify-sans/` (Pixelify Sans, SIL Open Font License 1.1, Lizenz in `OFL.txt`, die Datei bleibt dabei liegen). Aus Nebelakten übernommen. Lade sie über `pixelify-sans.css` in `index.html` und warte vor dem ersten Text auf `document.fonts.load('16px "Pixelify Sans"')`, sonst zeichnet Phaser mit der Ersatzschrift.
+- **Rahmen und UI-Bögen aus Nebelakten**: Originale in `public/ui/nebelakten/`, schon grün-schwarz umgefärbt in `public/ui/letzthof/` (gleiche Namen). Benutze nur `public/ui/letzthof/`. Umgefärbt wurde mit `tools/art/umfaerben.py`. Wenn dir eine Farbe nicht passt, ändere dort die Rampe und lass das Skript neu laufen, statt Bilder von Hand zu bearbeiten.
+- **Icons**: `art(key, …)` und `icon(name)` in `src/ui/icons.ts` liefern heute DOM-Elemente. Baue daneben eine Phaser-Fassung (z. B. `pixelKey(key): string | null` für die Textur und ein Ersatz-Icon als Phaser-Grafik), mit derselben Liste `src/ui/icon-map.ts`. Pixel-Icons nie umfärben (die liegen in `public/icons/nebelakten/` und bleiben farbig).
+- **Vorbild-CSS**: `docs/codex/nebelakten-style.css` ist Nebelaktens `src/style.css`. Dort siehst du, welcher Rahmen wofür gedacht ist und wie groß die Ränder sind (in Nebelakten ist 1em = 8 Spielpixel). Übertrage die Maße, nicht das CSS.
+
+### Rahmen (9-Slice mit `this.add.nineslice`)
+
+| Bild in `public/ui/letzthof/` | Ausschnitt (x, y, b, h) | Rand | Wofür |
+|---|---|---|---|
+| `07_01_dialogue_frame.png` | 0, 0, 48, 48 | 9 | Gespräche, Meldungen, Toasts |
+| `14_05_quest_log_frame.png` | 0, 0, 48, 48 | 12 | gewähltes Anliegen, gewählte Karte |
+| `battle_menu.png` | 0, 0, 48, 48 | 16 | Kampfmenü, Auswahlmenüs; Zeiger bei 80, 0, 8, 8 |
+| `A_10_shop.png` | 0, 0, 48, 48 | 16 | Krämer; Fächer 0,64 / gewählt 24,64 / gesperrt 96,64 (je 20×20) |
+| `G_03_loot_ui.png` | 96, 0, 48, 48 | 16 | Ergebnis-Fenster (Gebräu fertig, Kampf gewonnen) |
+| `AE_zeitung.png` | 0, 0, 48, 48 | 16 | Buchseite: Notizbuch, Lehrbuch, Protokoll |
+| `spielstand_rahmen.png` | 0, 0, 48, 48 | 8 | HUD-Kästen, Pausemenü, Seitenleisten |
+| `AE_regler.png` | Schiene 0,0,48,16 / Füllung 48,0,48,16 / Knopf 96,0,16,16 | 8 | Nebelleiste, Lebensleisten, Fortschritt |
+| `laden_rahmen.png` | 0, 0, 48, 48 | 8 | Ladebildschirm und Verloren-Bildschirm |
+| `BP_korruption_rahmen.png` | 0, 0, 48, 48 | 16 | widerlegte oder gefährliche Dinge |
+| `battle_hud.png`, `battle_result.png`, `damage_font.png` | wie in Nebelakten (`src/world/assets.js`, `UI_SHEETS`) | | Kampfleiste, Kampfergebnis, Schadenszahlen |
+
+Schneide die Ausschnitte beim Laden in eigene Texturen (Phaser: `textures.addSpriteSheet` oder einen Frame per `texture.add`) und benutze sie für `nineslice`. Skaliere immer ganzzahlig.
+
+## Aufbau
+
+- **Eine UI-Szene** `UiSzene` liegt über `WeltSzene` (eigene Phaser-Szene, `scene.launch`, nimmt die Kamera nicht mit). Die Welt bleibt, wie sie ist.
+- **Pixelmaßstab**: Die UI rechnet in Spielpixeln mit einem ganzzahligen Faktor `k` (2 auf dem Laptop, 1 bis 3 je nach Fenstergröße; kleinster Wert, bei dem 480×270 Spielpixel ins Fenster passen, mindestens 1). Alle Positionen und Größen sind Vielfache von `k`, damit die Rahmen scharf bleiben. Text: Pixelify Sans in 8, 12 oder 16 Spielpixeln mal `k`, `resolution` passend, kein Weichzeichnen.
+- **Kleine Bausteine** in `src/ui/phaser/` statt einer großen Datei: `Rahmen` (nineslice + Inhalt), `Knopf` (Rahmen, Text, Icon, Fokus, gesperrt), `Liste` (scrollbar mit Mausrad, Ziehen und Steuerkreuz, mit Maske), `Karte`, `Leiste` (Regler-Bilder), `Reiter`, `Textfeld`, `Toast`. Jeder Baustein kann Maus, Touch, Tastatur und Gamepad (Fokus wandert mit Pfeiltasten oder Steuerkreuz, E/Enter wählt, Esc/Q zurück, so wie `MenuFocus.js` in Nebelakten).
+- **Texteingabe**: Phaser hat kein Eingabefeld. Baue ein eigenes `Textfeld`, das Tastendrücke liest (Buchstaben, Umlaute, Leertaste, Rücktaste, Pfeile, Enter). Nur auf Touch-Geräten darfst du für die Bildschirmtastatur ein unsichtbares `<input>` kurz fokussieren und seinen Wert ins Phaser-Feld spiegeln. Das ist die einzige erlaubte HTML-Ausnahme.
+- **Schnittstelle**: `src/main.ts` und `src/world/index.ts` sprechen heute mit `App` (`open(tab)`, `close()`, `isOpen()`, `render()`, `renderHud()`, `toast` über `Game.toast`, `lostScreen`). Die neue UI erfüllt dieselbe Schnittstelle, plus `openStation(station)` aus `docs/STATIONEN.md`. `Game.toast(text, kind)`, `move`, `use`, `debugAdvance` bleiben, wie sie sind (Playwright-Tests nutzen sie). Passe `src/world/index.ts` nur so weit an, dass `onSpot` die neuen Aufrufe benutzt.
+- **Zum Schluss** löschst du die HTML-UI (`app.ts` DOM-Teile, `buecher.ts`, `dom.ts`, `kampf.ts`, `notizbuch.ts`, `views.ts`, `weltbedienung.ts`, `werkbank.ts`, `style.css` bis auf das, was Canvas und Schrift brauchen). Was an reiner Logik darin steckt (z. B. Filter im Notizbuch, Auswahl der Fläschchen), ziehst du vorher in kleine Funktionen ohne DOM um, damit die Phaser-Fassung sie nutzt.
+
+## Orte statt Menüs (wichtig, Seb: „nicht alles im Notebook, sondern tatsächliche Orte in der Welt“)
+
+Gebraut, gepflanzt und gekauft wird an **Stationen in der Welt**, zu denen man hinläuft. Die Liste und welche Station welchen Bildschirm öffnet, steht in `docs/STATIONEN.md`. Für dich heißt das:
+
+- Es gibt keine große „Bücher“-Leiste mit allen Reitern mehr als Hauptweg. Die Werkbank öffnet sich an der Werkbank, die Beete am Beet, der Krämer am Krämerstand, die Laternen am Laternenpfahl, das Lehrbuch am Pult in der Kapelle.
+- Bildschirme an Stationen sind **schmal und neben der Station**: ein Rahmen, der einen Teil des Bilds bedeckt (rechts oder unten, je nach Platz), die Welt bleibt sichtbar und die Figur steht davor. Weggehen (mehr als 2 Felder) schließt den Bildschirm.
+- Was man **mit sich trägt**, bleibt als Buch erreichbar, auch unterwegs: **Notizbuch** (Befunde, Vergleich, Theorien), **Anliegen** (Liste mit Nachfragen und Übergeben, wenn man vor dem Bewohner steht), **Vorrat** (nur ansehen) und **Protokoll**. Öffnen mit N/V/Q/P und über einen kleinen Buch-Knopf im HUD.
+- Im Kampf gibt es keine Bücher.
 
 ## Palette
 
-Lege alle Farben als Variablen in `:root` an und benutze nur sie (keine Hex-Werte verstreut im CSS):
+Dieselben Farben wie bisher, jetzt als Konstanten in `src/ui/phaser/farben.ts` (Zahlen für Phaser und Strings für Text). Keine Farbwerte verstreut im Code.
 
-| Variable | Wert (Vorschlag) | Wofür |
+| Name | Wert | Wofür |
 |---|---|---|
-| `--bg` | `#060907` | Hintergrund hinter allem |
-| `--paper` | `#0c120e` | Buch-Panel, Kampfkasten |
-| `--surface` | `#121b15` | Karten, Felder |
-| `--surface-2` | `#18241c` | Hover, gewählte Karte |
-| `--line` | `#24352a` | Linien, Rahmen |
-| `--ink` | `#d6e3d4` | Text |
-| `--dim` | `#8ea595` | Nebentext (Kontrast auf `--surface` mindestens 4.5:1 prüfen) |
-| `--accent` | `#79c785` | Hauptakzent: aktive Reiter, Hauptknöpfe, Überschriften |
-| `--accent-strong` | `#a7e3a0` | Fokusrahmen, Hover auf Akzent |
-| `--fog` | `#8aa89b` | Nebel, Nebelleiste, Nebelmeldungen |
-| `--danger` | `#e0705f` | Gefahr, Rückschlag, widerlegt, Frist läuft ab |
-| `--proven` | `#d9c56a` | nur für **bewiesen**, Kodex und Lehrbuch-Seiten (das einzige Gold, damit Bewiesenes heraussticht) |
-| `--success` | `#a9d68f` | gestützt, gelungen |
+| `bg` | `#060907` | Hintergrund hinter allem |
+| `paper` | `#0c120e` | Buchseite, Kampfkasten |
+| `surface` | `#121b15` | Karten, Felder |
+| `surface2` | `#18241c` | Hover, gewählte Karte |
+| `line` | `#24352a` | Linien |
+| `ink` | `#d6e3d4` | Text |
+| `dim` | `#8ea595` | Nebentext |
+| `accent` | `#79c785` | aktive Reiter, Hauptknöpfe, Überschriften |
+| `accentStrong` | `#a7e3a0` | Fokus, Hover auf Akzent |
+| `fog` | `#8aa89b` | Nebel, Nebelleiste, Nebelmeldungen |
+| `danger` | `#e0705f` | Gefahr, widerlegt, Frist läuft ab |
+| `proven` | `#d9c56a` | nur **bewiesen**, Kodex, Lehrbuch (das einzige Gold) |
+| `success` | `#a9d68f` | gestützt, gelungen |
 
-Die Lebensleiste im Kampf: Kreatur `--danger`, du `--accent`. Die Nebelleiste geht von `--fog` nach `--danger` (ab Stufe 7, pulsierend wie bisher, `prefers-reduced-motion` beachten).
-
-Hauptknöpfe (`button.primary`): Hintergrund `--accent`, Text `--bg`. Normale Knöpfe: `--surface` mit `--line`-Rahmen, Hover `--surface-2` und `--accent`-Rahmen. Linierte Notizbuchseiten: Linien in `--line` auf `--paper`, Randlinie links in `--accent` mit geringer Deckkraft.
+Lebensleiste im Kampf: Kreatur `danger`, du `accent`. Nebelleiste von `fog` nach `danger` (ab Stufe 7 pulsierend; wenn das System weniger Bewegung wünscht, nicht pulsieren). Toasts nach `kind`: info `ink`, danger `danger`, win `proven`, fog `fog`, voice kursiv `ink` (Pixelify hat keine Kursive: stattdessen `dim`-Anführungszeichen und eingerückt).
 
 ## Icons
 
-- Benutze **immer** `art(key, fallback, label?)` oder `icon(name)` aus `src/ui/icons.ts`, nie ein eigenes `<img>`. Welche Schlüssel es gibt, steht in `src/ui/icon-map.ts`; was fehlt, steht in `docs/ICONS.md`.
-- Pixel-Icons (`.icon.pix`) werden nie umgefärbt, nie weichgezeichnet (`image-rendering: pixelated`) und nur in ganzzahligen Größen gezeigt: 16, 24 (nur Reiter), 32, 48 oder 64 px.
-- Hinter jedem Pixel-Icon in Karten liegt ein kleines dunkles Feld (`--bg`, 1 px `--line`, 2 px Innenabstand), damit die Bilder auf allen Flächen gleich wirken.
-- SVG-Ersatzzeichen sind einfarbig in `--accent` (in Nebel-Zusammenhängen `--fog`) und gleich groß wie das Pixel-Icon, das sie vertreten.
-- **Wo Icons hinkommen** (Schlüssel in Klammern):
-  - Werkbank: jede Zutatenkarte (`mat:<id>`, 32 px), jeder Schritt im Gefäß (16 px), Gefäßwahl als Kartenreihe statt Auswahlliste mit `ves:<id>` (32 px), Fläschchen-Leiste (`ui:flask`).
-  - Vorrat & Garten: Vorrat-Chips (`mat:`, 16 px), Wegrand und Brunnen (`mat:`, 32 px), Beete mit der gepflanzten Zutat (`mat:`, 48 px, bei leerem Beet `ui:sprout`), Krämer (`ins:<Kanal>`, `ves:<id>`, 32 px).
-  - Anliegen: offene Anliegen `ui:hand`, im Archiv erledigt `req:done`, gescheitert und verfallen `req:failed`.
-  - Laternen: Füllung mit `ui:flask`, Rahmen mit `ves:<frame>`, Fortschritt mit `ui:lantern` (48 px; nicht brennend: Bild mit 35 % Deckkraft, nicht umfärben).
-  - Notizbuch: in jedem Befund die Zutaten als 16-px-Icons vor dem Namen.
-  - Kampf: Fläschchen-Knöpfe mit dem Fläschchen-Icon; das Gefäß, in dem es gebraut wurde (`ves:` aus `potion.exp.vessel`), klein daneben.
-- Erfinde keine neuen Pixel-Icons und zeichne keine nach. Wo eins fehlt, bleibt das SVG.
+- Pixel-Icons (`public/icons/nebelakten/`) nie umfärben, nur ganzzahlig skalieren (16, 24, 32, 48, 64 Bildschirmpixel bei `k` = 2 heißt 8, 12, 16, 24, 32 Spielpixel).
+- Hinter jedem Pixel-Icon in Karten liegt ein dunkles Feld (`bg`, 1 Spielpixel `line`).
+- Wo kein Pixel-Icon in `icon-map.ts` steht, zeichnest du ein einfaches Ersatzzeichen in `accent` (in Nebel-Zusammenhängen `fog`), gleich groß.
+- Wo Icons hinkommen: wie im ersten UI-2-Entwurf (Werkbank: jede Zutatenkarte `mat:<id>`, jeder Schritt, Gefäßwahl als Kartenreihe `ves:<id>`; Vorrat-Chips; Beete mit der gepflanzten Zutat, leer `ui:sprout`; Krämer `ins:<Kanal>`, `ves:<id>`; Anliegen `ui:hand`, `req:done`, `req:failed`; Laterne `ui:lantern`, nicht brennend mit 35 % Deckkraft; Notizbuch: Zutaten als kleine Icons vor dem Namen; Kampf: Fläschchen-Knöpfe mit Fläschchen und Gefäß).
+- Erfinde keine Pixel-Icons und zeichne keine nach.
 
 ## Was sonst
 
-- Lesbarkeit zuerst: Text nie direkt auf Grün, Fließtext nie in `--accent`.
-- Die Weltkarte (Phaser) fasst du nicht an. Das HUD liegt darüber: `--bg` mit 85 % Deckkraft, untere Linie `--line`.
-- Der Verloren-Bildschirm: Schwarz, langsam einblendend, Titel in `--fog`, nicht rot.
-- Die Toasts färben sich nach `data-kind` (info `--ink`, danger `--danger`, win `--proven`, fog `--fog`, voice kursiv `--ink`).
+- Lesbarkeit zuerst: Text nie direkt auf `accent`-Flächen außer bei Hauptknöpfen (dort Text in `bg`), Fließtext nie in `accent`.
+- HUD: oben eine schmale Leiste im `spielstand_rahmen` (Tag, Uhrzeit, Wetter, Mond, Nebel, Ring, Münzen, Ort), unten das Steuerkreuz auf Touch-Geräten (heute `weltbedienung.ts`, jetzt in Phaser, ruft weiter `Game.move` und `Game.use`).
+- Hinweis an Stationen: Steht die Figur vor einer Station, erscheint über ihr ein kleiner Rahmen mit dem Namen und der Taste (heute `#prompt` in HTML).
+- Kampf: Nebelaktens Kampfaufbau (Menü links unten im `battle_menu`-Rahmen, Leisten aus `battle_hud`, Schadenszahlen aus `damage_font`, Ergebnis im `battle_result`-Fenster), Abläufe wie heute in `src/ui/kampf.ts` (Zeitfenster, Parieren, Fläschchen werfen, fliehen). `runFightUi(f, potions, done)` behält seine Signatur.
+- Verloren-Bildschirm: schwarz, langsam eingeblendet, `laden_rahmen`, Titel in `fog`, nicht rot.
+- Pause: Esc öffnet ein Pausemenü (Weiter, Neue Welt, Steuerung), wie in Nebelakten.
 
 ## Abnahme (Schleife, bis alles grün ist)
 
@@ -66,12 +104,14 @@ npx vitest run
 npx vite build
 ```
 
-Dann ein Rundgang mit Playwright (`npx vite`, `/?seed=PROBE-1&neu`), Screenshots bei 1280×800 und 390×844 von jedem Reiter und vom Kampf:
+Dann ein Rundgang mit Playwright (`npx vite`, `/?seed=PROBE-1&neu`, gesteuert über `window.spiel.move/use/debugAdvance` und Tastatur), Screenshots bei 1280×800 und 390×844 von jeder Station, jedem Buch, dem Kampf und dem Verloren-Bildschirm:
 
-1. Keine Konsolenfehler, keine 404 für Icons.
-2. Automatischer Kontrasttest aller Texte gegen ihren Hintergrund: mindestens 4.5:1 (große Überschriften 3:1).
-3. Jede Zutat im Vorrat und auf der Werkbank zeigt ihr Pixel-Icon oder, wenn keins in `icon-map.ts` steht, das SVG. Kein Icon ist verzerrt oder unscharf.
-4. Der ganze Ablauf aus `UI.md` (brauen, vergleichen, Theorie, Anliegen, Garten mit `window.spiel.debugAdvance(1200)`, Laterne, Expedition mit Kampf) funktioniert unverändert.
-5. Im CSS kommen außerhalb von `:root` keine Hex-Farben mehr vor (`grep -n "#[0-9a-fA-F]\{3,6\}" src/ui/style.css` zeigt nur `:root`).
+1. Keine Konsolenfehler, keine 404.
+2. Im DOM gibt es außer dem Canvas (und auf Touch-Geräten dem kurz genutzten Eingabefeld) keine sichtbaren Elemente: `document.querySelectorAll('body *:not(canvas):not(script)')` sichtbar = 0, abgesehen von den Phaser-Containern.
+3. Alle Rahmen sind scharf: Positionen und Größen sind Vielfache von `k`, kein Rahmen ist gestaucht oder unscharf (Pixelvergleich eines Rahmenausschnitts mit der Vorlage).
+4. Text ist Pixelify Sans (Prüfung: `document.fonts.check('16px "Pixelify Sans"')` ist wahr, bevor der erste Text gezeichnet wird) und hat überall mindestens 4.5:1 Kontrast zum Untergrund.
+5. Der ganze Ablauf aus `UI.md` funktioniert unverändert, jetzt über Stationen: zur Werkbank gehen und brauen, im Notizbuch vergleichen und eine Theorie anpinnen (mit eigenem Notiztext über das Phaser-Textfeld), Anliegen beim Bewohner nachfragen und übergeben, am Beet pflanzen und mit `debugAdvance(1200)` ernten, Laterne anzünden, Expedition mit Kampf, Fläschchen im Kampf werfen.
+6. Alles ist mit Tastatur allein und mit Touch allein bedienbar (Rundgang je einmal nur mit Tasten, einmal nur mit Klicks bzw. Tippen).
+7. Die HTML-UI-Dateien sind gelöscht, nichts importiert sie mehr.
 
-Zweig `codex/ui-2` von `origin/main` (oder vom PR-1-Zweig, solange PR 1 nicht gemergt ist). Commit nach jedem grünen Stapel, kurze deutsche Nachricht. Am Ende: Screenshots in `docs/codex/ui-2/` und eine Abschlussnotiz, was fehlt.
+Zweig `codex/ui-2` vom PR-1-Zweig `claude/project-thread-hf0vqz`. Commit nach jedem grünen Stapel, kurze deutsche Nachricht. Am Ende: Screenshots in `docs/codex/ui-2/` und eine Abschlussnotiz (was fehlt, welche Engine-Wünsche du hast) in `docs/codex/UI-2-wuensche.md`.
