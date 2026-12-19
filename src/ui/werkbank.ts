@@ -2,9 +2,12 @@ import { describeObservation, HEAT_LABEL, PHASE_LABEL, PROCESS_LABEL, PROCESSES_
 import { HIDDEN_TAGS } from "../magic/grammar/tags.ts";
 import { unlocked } from "../game/knowledge-general.ts";
 import { doBrew, phase, matName, FORM_NAME, type BrewResult } from "../game/run.ts";
+import { have, unkey } from "../game/verarbeiten.ts";
 import { button, card, empty, field, h, heading, row, select } from "./dom.ts";
 import { icon, art } from "./icons.ts";
 import { potionReading, type View } from "./views.ts";
+import { recipeBook } from "./rezeptbuch.ts";
+import { noteRecipe } from "../game/rezepte.ts";
 
 export class Bench {
   steps: Step[] = [];
@@ -22,43 +25,44 @@ export class Bench {
   render(v: View) {
     const { g } = v, s = g.s, here = g.where === "werkstatt";
     const max = TUNING.maxSteps[s.ring] ?? 3;
-    const procs = PROCESSES_BY_RING[Math.min(3, s.ring)]!;
-    const mats = s.world.materials.filter(m => s.stock[m.id] !== undefined);
+    // Raw ingredients and the processed ones from the stations: each is its own card, the step keeps its process
+    const items: { id: string; process: Process; name: string; tags: string[] }[] = [
+      ...s.world.materials.filter(m => s.stock[m.id] !== undefined).map(m => ({ id: m.id, process: "none" as Process, name: m.name, tags: m.tags.filter(t => !HIDDEN_TAGS.includes(t)).map(t => TAG_LABEL[t]) })),
+      ...Object.entries(s.processed).filter(([, n]) => n > 0).map(([k]) => { const u = unkey(k), m = s.world.materials.find(x => x.id === u.material)!; return { id: u.material, process: u.process as Process, name: `${m.name}, ${PROCESS_LABEL[u.process as Process]}`, tags: [PROCESS_LABEL[u.process as Process]] }; }),
+    ];
     const enabled = here && !s.lost;
     if (!s.vessels.includes(this.vessel)) this.vessel = s.vessels[0] ?? "clay";
-    const amount = (id: string) => (s.stock[id] ?? 0) - this.steps.filter(st => st.material === id).reduce((n, st) => n + (this.probe ? 1 : st.dose), 0);
-    const add = (id: string) => {
-      if (!enabled || this.steps.length >= max || amount(id) < 1 || !mats.some(m => m.id === id)) return;
-      this.steps.push({ material: id, dose: 1, process: "none" });
+    const amount = (id: string, process: Process) => have(s, id, process) - this.steps.filter(st => st.material === id && st.process === process).reduce((n, st) => n + (this.probe ? 1 : st.dose), 0);
+    const add = (id: string, process: Process = "none") => {
+      if (!enabled || this.steps.length >= max || amount(id, process) < 1 || !items.some(m => m.id === id && m.process === process)) return;
+      this.steps.push({ material: id, dose: 1, process });
       v.refresh();
     };
     const move = (from: number, to: number) => {
       if (!enabled || from === to || from < 0 || from >= this.steps.length || to < 0 || to >= this.steps.length) return;
       const [st] = this.steps.splice(from, 1); this.steps.splice(to, 0, st!); v.refresh();
     };
-    const ingredients = h("div", "ingredient-grid", ...mats.map(m => {
-      const b = button("", () => add(m.id), { cls: "ingredient", disabled: !enabled || amount(m.id) < 1 || this.steps.length >= max, key: "mat-" + m.id });
-      b.append(art("mat:"+m.id, "flask", m.name), h("strong", "", m.name), h("span", "quantity", String(s.stock[m.id] ?? 0)), h("span", "small dim tags", m.tags.filter(t => !HIDDEN_TAGS.includes(t)).map(t => TAG_LABEL[t]).join(" · ")));
+    const ingredients = h("div", "ingredient-grid", ...items.map(m => {
+      const key = m.process === "none" ? m.id : m.id + "|" + m.process;
+      const b = button("", () => add(m.id, m.process), { cls: "ingredient", disabled: !enabled || amount(m.id, m.process) < 1 || this.steps.length >= max, key: "mat-" + key });
+      b.append(art("mat:"+m.id, "flask", m.name), h("strong", "", m.name), h("span", "quantity", String(have(s, m.id, m.process))), h("span", "small dim tags", m.tags.join(" · ")));
       b.draggable = !b.disabled;
-      b.addEventListener("dragstart", e => e.dataTransfer?.setData("text/material", m.id));
+      b.addEventListener("dragstart", e => e.dataTransfer?.setData("text/material", key));
       return b;
     }));
     const vessel = h("div", "mixing", h("h3", "", "Im Gefäß"), h("p", "small dim", `Reihenfolge zählt · ${this.steps.length} / ${max} Schritte`));
     vessel.addEventListener("dragover", e => { if (enabled && e.dataTransfer?.types.includes("text/material")) e.preventDefault(); });
-    vessel.addEventListener("drop", e => { e.preventDefault(); const id = e.dataTransfer?.getData("text/material"); if (id) add(id); });
+    vessel.addEventListener("drop", e => { e.preventDefault(); const id = e.dataTransfer?.getData("text/material"); if (id) { const [m, p] = id.split("|"); add(m!, (p ?? "none") as Process); } });
     if (!this.steps.length) vessel.append(empty("Wähl eine Zutat oder zieh sie hierher."));
     const steps = h("ol", "steps");
     this.steps.forEach((st, i) => {
       const dose = select("Löffel für Schritt " + (i + 1), "dose-" + i, [1,2,3].map(d => [String(d), `${d} Löffel`]), String(st.dose), value => {
         this.steps[i] = { ...st, dose: Number(value) as Step["dose"] }; v.refresh();
       });
-      const proc = select("Vorgang für Schritt " + (i + 1), "proc-" + i, procs.map(p => [p, PROCESS_LABEL[p]]), st.process, value => {
-        this.steps[i] = {...st, process: value as Process}; v.refresh();
-      });
       const grab=h("span","drag-handle","⠿");
       grab.title="Schritt "+(i+1)+" ziehen";
       grab.setAttribute("aria-hidden","true");grab.draggable=enabled;
-      const li = h("li", "step", h("div","step-head",grab,h("strong", "", matName(s, st.material))), row(dose, s.ring >= 1 ? proc : null,
+      const li = h("li", "step", h("div","step-head",grab,h("strong", "", matName(s, st.material) + (st.process === "none" ? "" : ", " + PROCESS_LABEL[st.process]))), row(dose,
         button("↑", () => move(i,i-1), { disabled: i === 0, title: "Schritt nach oben", key: "up-" + i }),
         button("↓", () => move(i,i+1), { disabled: i === this.steps.length-1, title: "Schritt nach unten", key: "down-" + i }),
         button("Entfernen", () => { this.steps.splice(i,1); v.refresh(); }, {key:"rm-"+i})));
@@ -72,7 +76,7 @@ export class Bench {
     vessel.append(steps);
     const probe = h("input"); probe.type = "checkbox"; probe.checked = this.probe; probe.dataset.control = "probe";
     probe.addEventListener("change", () => { this.probe = probe.checked; v.refresh(); });
-    const lack = this.steps.some(st => amount(st.material) < 0);
+    const lack = this.steps.some(st => amount(st.material, st.process) < 0);
     const brew = button("Brauen", () => {
       if (g.where !== "werkstatt" || s.lost) return;
       // Engine speichert die übergebenen Schritte; spätere UI-Änderungen dürfen den Befund nicht ändern.
@@ -101,9 +105,14 @@ export class Bench {
           h("p", "observation" + (obs.backfire || obs.warning ? " danger" : ""),describeObservation(obs)),
           obs.backfire && obs.warning ? h("p","danger", "Vorsicht: " + obs.warning) : null,
           obs.backfire && obs.signs.length ? h("p","dim", "Zeichen: " + obs.signs.join(" · ")) : null,
-          r.potion ? h("p","success", `Abgefüllt: ${r.potion.name} · ${FORM_NAME[r.potion.form] ?? r.potion.form}`) : !obs.backfire ? h("p","dim","Nur eine Probe. Nichts abgefüllt.") : null));
+          r.potion ? h("p","success", `Abgefüllt: ${r.potion.name} · ${FORM_NAME[r.potion.form] ?? r.potion.form}`) : !obs.backfire ? h("p","dim","Nur eine Probe. Nichts abgefüllt.") : null,
+          r.potion && s.potions.some(p => p.id === r.potion!.id) ? row(button("Ins Rezeptbuch", () => { const n = noteRecipe(s, r.potion!.id); v.changed(n.text, n.ok ? "win" : "info"); }, { key: "note-recipe" })) : null));
       }
     }
+    if (enabled) root.append(recipeBook(v, r => {
+      this.steps = r.steps.map(st => ({ ...st })); this.vessel = r.vessel; this.heat = r.heat; this.probe = false;
+      v.changed(`${r.name} liegt auf der Werkbank.`);
+    }));
     root.append(h("h3","","Fläschchen ("+s.potions.length+")"), s.potions.length ? h("div","bottle-strip", ...s.potions.map(p=>card(icon("flask"), h("strong","",p.name), h("span","dim small", FORM_NAME[p.form] ?? p.form), h("p","",potionReading(s,p))))) : empty("Noch kein Fläschchen abgefüllt."));
     return root;
   }

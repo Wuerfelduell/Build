@@ -1,20 +1,22 @@
 // One run of the game: the whole state as plain JSON plus the actions that change it. No DOM, no Phaser.
 // The browser (src/ui, src/world) calls these and renders the state; tests call them directly.
 import {
-  ARCHETYPES, EFFECTS, brew, describeLaw, observe, obsKey, stream, vesselById,
-  type Channel, type EffectId, type Experiment, type Outcome, type Phase, type Step, type World,
+  ARCHETYPES, EFFECTS, PROCESS_LABEL, brew, describeLaw, observe, obsKey, stream, vesselById,
+  type Channel, type EffectId, type Experiment, type Outcome, type Phase, type Process, type Step, type World,
 } from "../magic/index.ts";
-import { lampOK } from "../magic/engine/lamp.ts";
 import { experimentSpace } from "../magic/engine/space.ts";
 import { generateCheckedWorld } from "../magic/solver/identify.ts";
 import { pickBlock, render, type Facts } from "../dorf/voice.ts";
 import type { Feeling, Occasion } from "../dorf/vocab.ts";
 import { BALANCE } from "./balance.ts";
+import { digUp, have, take } from "./verarbeiten.ts";
 import { SECONDS_PER_MINUTE, dayOf, moonOf, phaseOf } from "./clock.ts";
 import type { GameContent, Request, Villager } from "./content.ts";
+import type { Recipe } from "./rezepte.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
+import { blockiert, grenzeNacht, grenzeRuft, lampHoldsTonight, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
 
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 5;
 
 export type Potion = {
   readonly id: number;
@@ -67,9 +69,15 @@ export type RunState = {
   time: number;
   coins: number;
   stock: Record<string, number>;
+  /** Processed ingredients ("material|process" -> amount), made at the processing stations (verarbeiten.ts). */
+  processed: Record<string, number>;
+  /** Buried things, ready at a later dawn. */
+  pending: { readonly material: string; readonly process: Exclude<Experiment["steps"][number]["process"], "none">; readonly n: number; readonly readyDay: number }[];
   /** Ring-0 village sources: material -> amount waiting to be gathered. */
   sources: Record<string, number>;
   potions: Potion[];
+  /** Recipe book (rezepte.ts): brews written down to lay out again or brew in the kettle. */
+  recipes: Recipe[];
   facts: Fact[];
   theories: Theory[];
   codex: string[];
@@ -139,8 +147,11 @@ export function newRun(seed: string, content: GameContent, opts: { world?: World
     time: BALANCE.daySeconds * BALANCE.phaseShares[0]! * 0.5,
     coins: BALANCE.startCoins,
     stock: Object.fromEntries(start.map((m) => [m.id, BALANCE.startStock])),
+    processed: {},
+    pending: [],
     sources: Object.fromEntries(start.filter((m) => !m.plant).map((m) => [m.id, 2])),
     potions: [],
+    recipes: [],
     facts: [],
     theories: [],
     codex: [],
@@ -181,10 +192,14 @@ export function doBrew(s: RunState, input: { steps: Step[]; vessel: string; heat
   if (s.lost) return { ok: false, error: "Die Werkstatt ist verloren." };
   if (!input.steps.length) return { ok: false, error: "Leg erst etwas in das Gefäß." };
   if (!s.vessels.includes(input.vessel)) return { ok: false, error: "Dieses Gefäß hast du nicht." };
-  const need: Record<string, number> = {};
-  for (const st of input.steps) need[st.material] = (need[st.material] ?? 0) + (input.probe ? 1 : st.dose);
-  for (const [m, n] of Object.entries(need)) if ((s.stock[m] ?? 0) < n) return { ok: false, error: `Zu wenig ${matName(s, m)}.` };
-  for (const [m, n] of Object.entries(need)) s.stock[m] = (s.stock[m] ?? 0) - n;
+  // Raw steps use the stock, processed steps the processed ingredients from the stations (verarbeiten.ts)
+  const need: Record<string, { material: string; process: Process; n: number }> = {};
+  for (const st of input.steps) {
+    const k = `${st.material}|${st.process}`;
+    need[k] = { material: st.material, process: st.process, n: (need[k]?.n ?? 0) + (input.probe ? 1 : st.dose) };
+  }
+  for (const x of Object.values(need)) if (have(s, x.material, x.process) < x.n) return { ok: false, error: `Zu wenig ${matName(s, x.material)}${x.process === "none" ? "" : ` (${PROCESS_LABEL[x.process]})`}.` };
+  for (const x of Object.values(need)) take(s, x.material, x.process, x.n);
   const exp: Experiment = { steps: input.steps, vessel: input.vessel, heat: input.heat ?? "none", probe: !!input.probe, cond: conditions(s) };
   const outcome = brew(s.world, exp, { ring: s.ring });
   const opts = { instruments: [...s.instruments], known: [...s.knownEffects] };
@@ -295,10 +310,12 @@ export function solvable(s: RunState, r: Request): boolean {
   // Every clue must be hearable in time: clues come first when asking, askPerDay of them per day.
   const clues = new Set(r.constraints.flatMap((k) => k.clues)).size;
   if (r.deadlineDays !== null && Math.ceil(clues / BALANCE.askPerDay) > r.deadlineDays + 1) return false;
-  return ringOutcomes(s).some((o) => checkNeeds(s, r, potionLike(s, o, o._exp), "any").ok);
+  // Buried ingredients are ready only at the next dawn: a request due today needs a recipe without them
+  const inTime = (e: Experiment) => r.deadlineDays !== 0 || !e.steps.some((st) => st.process === "bury");
+  return ringOutcomes(s).some((o) => inTime(o._exp) && checkNeeds(s, r, potionLike(s, o, o._exp), "any").ok);
 }
 
-function potionLike(s: RunState, o: Outcome, exp: Experiment): Potion {
+export function potionLike(s: RunState, o: Outcome, exp: Experiment): Potion {
   return {
     id: 0, name: "", exp, effect: o.effect?.id ?? null, potency: o.effect?.potency ?? 0, form: FORM_ID[o.form] ?? "tincture",
     sides: o.sideEffects.map(([a]) => s.world.axes[a]!.archetype.toLowerCase()),
@@ -458,6 +475,7 @@ const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 // ---------- Gathering, garden, shop ----------
 
 export function gather(s: RunState, material: string): number {
+  if (blockiert(s, "brunnen")) return 0;
   const n = s.sources[material] ?? 0;
   if (n <= 0) return 0;
   s.sources[material] = 0;
@@ -467,6 +485,7 @@ export function gather(s: RunState, material: string): number {
 }
 
 export function plant(s: RunState, bed: number, material: string): boolean {
+  if (blockiert(s, `beet:${bed}`)) return false;
   const b = s.beds[bed];
   const m = s.world.materials.find((x) => x.id === material);
   if (!b || b.material || !m?.plant || (s.stock[material] ?? 0) < 1) return false;
@@ -477,6 +496,7 @@ export function plant(s: RunState, bed: number, material: string): boolean {
 }
 
 export function harvest(s: RunState, bed: number): number {
+  if (blockiert(s, `beet:${bed}`)) return 0;
   const b = s.beds[bed];
   if (!b?.material || day(s) - b.planted < BALANCE.growDays) return 0;
   s.stock[b.material] = (s.stock[b.material] ?? 0) + BALANCE.harvest;
@@ -490,6 +510,7 @@ export const INSTRUMENT_FOR: Record<Channel, { name: string; price: number }> = 
 };
 
 export function buyInstrument(s: RunState, ch: Channel): boolean {
+  if (blockiert(s, "kraemer")) return false;
   const it = INSTRUMENT_FOR[ch];
   if (s.instruments.includes(ch) || s.coins < it.price) return false;
   s.coins -= it.price;
@@ -499,6 +520,7 @@ export function buyInstrument(s: RunState, ch: Channel): boolean {
 }
 
 export function buyVessel(s: RunState, id: string): boolean {
+  if (blockiert(s, "kraemer")) return false;
   const v = vesselById(id);
   if (s.vessels.includes(id) || v.ring > s.ring || s.coins < v.price) return false;
   s.coins -= v.price;
@@ -509,10 +531,9 @@ export function buyVessel(s: RunState, id: string): boolean {
 
 // ---------- Lamps ----------
 
-export function lampTest(s: RunState, fuel: Potion, frame: string, cond = conditions(s)) {
-  const exp: Experiment = { ...fuel.exp, vessel: frame, cond: { ...cond, phase: "night" } };
-  const o = brew(s.world, exp, { ring: s.ring });
-  return lampOK(o, s.world.fog.fronts[s.ring] ?? [], s.ring, vesselById(frame).capacity);
+/** Does this fuel in this frame hold a front tonight? By default the front lamps face now (the ring's, or the border's). */
+export function lampTest(s: RunState, fuel: Potion, frame: string, cond = conditions(s), ring = lampenRing(s)) {
+  return lampHoldsTonight(s, ring, fuel, frame, cond);
 }
 
 export function lightLamp(s: RunState, potionId: number, frame: string): { ok: boolean; text: string } {
@@ -520,7 +541,7 @@ export function lightLamp(s: RunState, potionId: number, frame: string): { ok: b
   if (!p) return { ok: false, text: "Kein Brennstoff." };
   if (!s.vessels.includes(frame)) return { ok: false, text: "Dieses Gestell hast du nicht." };
   s.potions = s.potions.filter((x) => x !== p);
-  const lamp: Lamp = { id: s.nextId++, ring: s.ring, frame, fuel: p, nightsLeft: BALANCE.lampNightsBase + p.potency * BALANCE.lampNightsPerPotency, lastNight: null };
+  const lamp: Lamp = { id: s.nextId++, ring: lampenRing(s), frame, fuel: p, nightsLeft: BALANCE.lampNightsBase + p.potency * BALANCE.lampNightsPerPotency, lastNight: null };
   s.lamps.push(lamp);
   const ok = lampTest(s, p, frame);
   log(s, ok ? "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht." : "Die Laterne flackert. Ob sie die Nacht übersteht?", ok ? "win" : "fog");
@@ -549,8 +570,18 @@ function onPhase(s: RunState, ph: Phase, newDay: boolean, c: GameContent | null)
   if (ph === "dawn" && newDay) resolveNight(s, c);
 }
 
+/** Settlers of the current ring come out of the fog and take a house at the edge (content tier "settler"). */
+export function settle(s: RunState, c: GameContent): void {
+  for (const v of c.villagers.filter((x) => x.ring > 0 && x.ring <= s.ring && !s.villagers.some((y) => y.id === x.id))) {
+    s.villagers.push({ id: v.id, trust: v.trust, patience: v.patience, lost: false, house: s.villagers.length });
+    const line = speak(s, c, v, "arrival", {});
+    log(s, `Jemand kommt aus dem Nebel: ${v.name}, ${v.trade}.${line ? ` „${line}“` : ""}`, "voice");
+  }
+}
+
 export function resolveNight(s: RunState, c: GameContent | null): void {
   const d = day(s);
+  digUp(s);
   const rng = stream(s.seed, `night-${d}`);
   const overdue = s.requests.filter((r) => r.status === "open" && r.deadline !== null && r.deadline < d);
   for (const r of overdue) {
@@ -560,10 +591,13 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     const req = c?.requests.find((x) => x.id === r.request);
     if (req) log(s, req.ifIgnored.text, "danger");
   }
-  let working = 0;
+  // Every lamp is tested against the front of the ring it was lit for; all working ones push the fog back,
+  // but only those on the current front count toward opening the next ring (or holding the border)
+  let working = 0, front = 0;
+  const target = lampenRing(s);
   for (const l of s.lamps) {
-    l.lastNight = lampTest(s, l.fuel, l.frame, { ...conditions(s), phase: "night" });
-    if (l.lastNight) working++;
+    l.lastNight = lampTest(s, l.fuel, l.frame, { ...conditions(s), phase: "night" }, l.ring);
+    if (l.lastNight) { working++; if (l.ring === target) front++; }
     l.nightsLeft--;
     s.lampNights.push({ lampId: l.id, ring: l.ring, frame: l.frame, fuelName: l.fuel.name, held: l.lastNight, burnedOut: l.nightsLeft <= 0, day: d - 1 });
   }
@@ -571,7 +605,10 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   const out = s.lamps.filter((l) => l.nightsLeft <= 0);
   if (out.length) log(s, `${out.length === 1 ? "Eine Laterne ist" : `${out.length} Laternen sind`} heruntergebrannt.`, "fog");
   s.lamps = s.lamps.filter((l) => l.nightsLeft > 0);
-  const delta = BALANCE.fogBase + overdue.length * BALANCE.fogPerOverdue + s.fogCalls * BALANCE.fogPerCall + s.backfires * BALANCE.fogPerBackfire + working * BALANCE.fogPerLamp;
+  const tongues = nebelNacht(s, d);
+  const creep = tongues + BALANCE.fogBase + overdue.length * BALANCE.fogPerOverdue + s.fogCalls * BALANCE.fogPerCall + s.backfires * BALANCE.fogPerBackfire + working * BALANCE.fogPerLamp;
+  // After the win the fog stays quiet (Seb: epilogue, then play on if you like)
+  const delta = nebelRuhig(s) ? Math.min(0, creep) : creep;
   s.fog = Math.max(0, Math.min(BALANCE.fogLossLevel, s.fog + delta));
   s.fogCalls = 0;
   s.backfires = 0;
@@ -594,22 +631,25 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   }
   // Ring opens when enough lamps hold its front (17.2)
   // The next ring opens only once the world has been checked that far (rings 1-3 are checked in the background)
-  if (working >= BALANCE.lampsToOpenRing && s.ring < 3 && (s.world.meta.checked ?? 0) <= s.ring) {
+  const enough = front >= lampenNoetig(target);
+  if (enough && s.ring < 3 && (s.world.meta.checked ?? 0) <= s.ring) {
     log(s, "Die Laternen halten. Hinter dem Nebel ist noch nichts zu erkennen. Morgen vielleicht.", "fog");
-  } else if (working >= BALANCE.lampsToOpenRing && s.ring < 3) {
+  } else if (enough && s.ring < 3) {
     s.ring++;
     s.fog = Math.max(0, s.fog - BALANCE.ringOpenRelief);
     const woke = s.world.axes.filter((a) => !a.hidden && a.wakesAtRing === s.ring);
-    log(s, `Die Laternen halten. Der Nebel weicht bis zum nächsten Ring zurück.${woke.length ? " In der Werkstatt riecht etwas anders als gestern: Die Dinge haben eine Eigenschaft mehr." : ""}`, "win");
+    log(s, `Die Laternen halten. Der Nebel weicht bis zum nächsten Ring zurück. ${ringOeffnet(s.ring)}${woke.length ? " In der Werkstatt riecht etwas anders als gestern: Die Dinge haben eine Eigenschaft mehr." : ""}`, "win");
     // Every material of the new ring is renewable: non-plants get a source at the fog edge, plants come as seeds for the garden
     for (const m of s.world.materials.filter((x) => x.ring === s.ring)) {
       if (m.plant) s.stock[m.id] = (s.stock[m.id] ?? 0) + BALANCE.ringPlantSeeds;
       else s.sources[m.id] = BALANCE.ringSourceStart;
     }
+    if (c) settle(s, c);
     const gift = BALANCE.ringGiftCoins[s.ring] ?? 0;
     if (gift) { s.coins += gift; log(s, `Die Leute legen zusammen, damit du dir neues Werkzeug kaufen kannst (${gift} Münzen).`, "win"); }
     s.achievements.push("ring");
-  }
+  } else if (enough && s.ring === 3 && target === 3) grenzeRuft(s);
+  grenzeNacht(s, target === 4 ? front : 0);
   // Morning: sources refill, new request, garden
   for (const k of Object.keys(s.sources)) s.sources[k] = Math.min(BALANCE.sourceMax, (s.sources[k] ?? 0) + BALANCE.sourceRefill);
   // No plant is ever lost for good: one with no seed left and nothing growing sprouts again by the fence

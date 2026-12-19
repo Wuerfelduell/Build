@@ -1,0 +1,56 @@
+[
+  {
+    "id": "haende-gehen-auf",
+    "domain": "body",
+    "ring": 0,
+    "symptoms": [
+      "Meine Hände gehen auf wie Teig. Morgens sind sie doppelt so dick und warm wie frisches Brot.",
+      "Wenn ich knete, bleibt der Teig an meinen Händen und die Hände bleiben am Teig. Ich krieg sie kaum los.",
+      "Ich riech nichts mehr außer Hefe. Alles riecht nach Hefe, auch die Leute, auch der Meister."
+    ],
+    "details": [
+      "Es kommt, seit das kleine Brot nicht mehr abgeholt wird. Ich back es trotzdem, jede Nacht.",
+      "Wenn ich die Hände in kaltes Wasser halte, gehen sie zurück, aber nur bis zum Abend.",
+      "Agnes hat meinen Puls gefühlt und gesagt, ich hab zwei. Einen an jeder Hand, und sie schlagen nicht gleich."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "mend",
+        "purge"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "rot",
+        "clues": [
+          "Bloß nichts, was schimmeln lässt. Wenn mein Brot schimmelt, stirbt das Dorf. Das ist keine Redensart, das ist Rechnen."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Am vierten Morgen kommen Kunigundes Hände nicht mehr vom Teig los. Sie backt sie mit. Das Brot an dem Tag ist das beste, das je in Letzthof gebacken wurde, und keiner isst es."
+    },
+    "outcomes": {
+      "calm": "Die Hände werden ruhig und schmal. Kunigunde knetet wieder, langsamer als früher. Manchmal hört sie mitten im Teig auf und lauscht auf den Ofen.",
+      "mend": "Die Hände heilen, aber die Haut ist jetzt glatt wie Kruste und riecht nach Brot. Kinder laufen ihr nach. Sie hat keine Kinder.",
+      "purge": "Aus ihren Fingerspitzen tritt in der Nacht ein Faden grauer Teig und kriecht zum Ofen. Am Morgen sind die Hände dünn wie früher. Das kleine Brot im Ofen ist weg, zum ersten Mal seit Wochen."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ],
+      "trades": [
+        "Bäckerin"
+      ]
+    }
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "id": "glockenschlaege-im-schlaf",
+    "domain": "mind",
+    "ring": 0,
+    "symptoms": [
+      "Ich höre nachts eine Glocke. Wir haben keine Glocke. Ich zähle die Schläge, und morgens fehlt mir die Zeit dazwischen.",
+      "Ich kann nicht mehr schlafen, weil irgendwo unten etwas schlägt, dumpf, wie durch Wasser.",
+      "Meine Stunden stimmen nicht mehr. Ich rufe drei, und alle sehen mich an, weil die Sonne schon untergeht."
+    ],
+    "details": [
+      "Es schlägt nur, wenn ich in der Kapelle liege. Im Freien höre ich nichts, aber da schlafe ich nicht, da friert man.",
+      "Ich hab die Schläge mitgeschrieben, mit Strichen an der Wand. Es werden jede Nacht mehr.",
+      "Ich geh nicht zum Brunnen. Das hat damit nichts zu tun. Gar nichts."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "calm",
+        "forget"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Aber nichts Nasses, hörst du? Nichts aus Wasser, nichts zum Trinken. Was nass ist, hört mit."
+        ]
+      }
+    ],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Ambros ruft die Stunden jetzt die ganze Nacht. Niemand im Dorf schläft mehr richtig. Nach einer Woche ruft er Namen statt Stunden."
+    },
+    "outcomes": {
+      "silence": "Ambros schläft zum ersten Mal seit Monaten durch. Morgens steht er am Brunnen, ohne es zu merken, die Hand auf dem Rand, und weiß nicht, wie er dahin kam.",
+      "calm": "Er hört die Glocke noch, aber sie stört ihn nicht mehr. Er zählt mit wie mit einem Freund. Die Striche an der Wand werden weiter mehr.",
+      "forget": "Er weiß nicht mehr, dass es je eine Glocke gab. Er weiß auch nicht mehr, warum er den Brunnen meidet, und holt am nächsten Tag zum ersten Mal Wasser."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  }
+]

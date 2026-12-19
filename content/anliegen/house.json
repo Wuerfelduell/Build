@@ -1,0 +1,125 @@
+[
+  {
+    "id": "klopfen-hinter-der-kammertuer",
+    "domain": "house",
+    "ring": 0,
+    "symptoms": [
+      "Es klopft nachts von innen an meine Kammertür. Ich schlaf in der Kammer. Die Tür geht nach außen.",
+      "Jede Nacht um dieselbe Zeit klopft es dreimal an der Schmiedetür, und zwar von der falschen Seite.",
+      "In meiner Schmiede liegen morgens Nägel auf dem Boden, die ich nicht geschlagen hab. Krumm, wie von Fingern gebogen."
+    ],
+    "details": [
+      "Es fing an in der Nacht, in der ich einen Nagel vergessen hab. Frag nicht, welchen Nagel.",
+      "Wenn ich laut rufe, hört es auf. Ich höre schlecht, also weiß ich nicht, ob es antwortet.",
+      "Der Junge von den Imhofs sagt, er hat letzte Woche jemanden in der Esse sitzen sehen. Die Esse war heiß."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "ward",
+        "silence"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Am Tag ist da nichts. Wenn du was machst, dann nachts, wenn es klopft. Ich bleib wach und hol dich."
+        ]
+      },
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "echo",
+        "clues": [
+          "Und mach nichts, was nachhallt. Wenn das Klopfen hängen bleibt in der Schmiede, werd ich verrückt."
+        ]
+      }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "In der dritten Nacht macht Leonhard die Kammertür auf, um nachzusehen. Am Morgen sitzt er auf der Schwelle und schlägt Nägel hinein, mit der bloßen Hand. Er hört jetzt gar nichts mehr."
+    },
+    "outcomes": {
+      "seal": "Die Tür bleibt zu, und das Klopfen auch, bis auf einmal, ganz am Morgen, leise wie ein Abschied. Leonhard schlägt trotzdem jede Nacht weiter seinen Nagel.",
+      "ward": "Das Klopfen wandert. Es ist nicht mehr an der Schmiedetür. Am Nachmittag fragt Ottilie, warum es neuerdings an ihrem Laden klopft.",
+      "silence": "Es klopft weiter. Man hört es nur nicht mehr. Leonhard sieht nachts die Tür im Rahmen zittern und schläft trotzdem, weil es still ist."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    }
+  },
+  {
+    "id": "die-zugenagelte-tuer",
+    "domain": "house",
+    "ring": 1,
+    "symptoms": [
+      "Draußen am ersten Ring steht ein Hof mit einer Tür, die ich zugenagelt hab. Seit gestern höre ich sie bis hierher klopfen.",
+      "Ich hab vor dem Winter eine Tür zugenagelt, damit der Nebel draußen bleibt. Jetzt fehlen in meiner Schwelle drei Nägel, und ich weiß, wo sie sind.",
+      "Jede Nacht klopft es aus der Richtung vom Hasenhof. Nur ich hör's. Ich hör sonst nichts."
+    ],
+    "details": [
+      "Als ich die Tür zugenagelt hab, hab ich drinnen was gehört. Ich hab gedacht, es ist eine Katze.",
+      "Auf dem Hof haben die Hasenbauers gewohnt. Ottilie hat ihre Namen im Buch, ich hab sie nicht mehr im Kopf.",
+      "Die Nägel, die mir fehlen, waren aus der Nacht, in der ich die Tür zugemacht hab. Ich hab sie gezählt."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "seal",
+        "forget"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "echo",
+        "clues": [
+          "Und nichts, was nachklingt. Ich will das Klopfen nicht noch lauter in meinem Kopf haben, als es schon ist."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "farm",
+      "name": "der zugenagelte Hasenhof",
+      "nameTo": "zum zugenagelten Hasenhof",
+      "nameAt": "am zugenagelten Hasenhof",
+      "ring": 1,
+      "task": "place_item",
+      "goal": "Das Gefertigte an die zugenagelte Tür des Hasenhofs bringen und dort anbringen. Die Tür nicht von Hand aufmachen.",
+      "directions": [
+        "Raus am Westweg, an der Schmiede vorbei, dann immer den Zaunpfählen nach, auch wenn kein Zaun mehr dran ist.",
+        "Wo die Pfähle aufhören, riechst du verbranntes Haar. Da links. Der Hof hat ein Dach ohne Schindeln, du kannst ihn nicht verfehlen."
+      ],
+      "atDestination": "Die Tür ist mit Nägeln übersät, so dicht, dass kein Holz mehr zu sehen ist. Von innen klopft es, dreimal, und dann sagt eine Stimme deinen Namen, falsch betont, wie jemand, der ihn nur geschrieben gesehen hat."
+    },
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "In der vierten Nacht geht die Tür des Hasenhofs auf. Leonhard hört es. Am Morgen steht der Nebel bis an die Schmiede, und in der Schwelle steckt kein einziger Nagel mehr."
+    },
+    "outcomes": {
+      "open": "Die Tür springt auf und aus dem Haus kommt nichts. Nur Luft, abgestanden wie aus einem Sarg. Drinnen am Tisch sitzen zwei Gestalten aus Staub, die zerfallen, als Licht hereinfällt. Leonhard schlägt in dieser Nacht keinen Nagel.",
+      "seal": "Das Klopfen hört auf. Die Tür wird hart und kalt wie Stein. Leonhard schläft zum ersten Mal ohne Hammer neben dem Bett. Er fragt nie, ob jemand drin war.",
+      "forget": "Leonhard weiß nicht mehr, dass er die Tür zugenagelt hat. Er hört das Klopfen noch, aber er weiß nicht mehr, woher. Er schlägt jetzt zwei Nägel pro Nacht."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    }
+  }
+]

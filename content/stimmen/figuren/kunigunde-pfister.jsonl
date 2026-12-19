@@ -1,0 +1,4 @@
+{"id": "fig.kunigunde-pfister.001", "occasion": "greeting", "feeling": "*", "stance": "*", "text": "Komm her, lass dich riechen. Hm. Heut darfst du rein.", "villager": "bewohner:kunigunde-pfister"}
+{"id": "fig.kunigunde-pfister.002", "occasion": "complain", "feeling": "*", "stance": "*", "text": "Deine Werkstatt stinkt bis in meinen Teig. Gestern hat das Brot nach Schwefel geschmeckt, und gegessen haben's trotzdem alle.", "villager": "bewohner:kunigunde-pfister"}
+{"id": "fig.kunigunde-pfister.003", "occasion": "try_item", "feeling": "*", "stance": "*", "text": "{Ding}. Riecht nach dir und nach Kupfer. Ich trau's mir zu.", "villager": "bewohner:kunigunde-pfister"}
+{"id": "fig.kunigunde-pfister.004", "occasion": "bring_problem", "feeling": "*", "stance": "hiding", "text": "Ich sag's dir, aber nicht weiter. {Symptom} Und frag nicht nach dem Mehl.", "villager": "bewohner:kunigunde-pfister", "secret": "das-mehl"}

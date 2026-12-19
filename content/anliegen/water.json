@@ -13,18 +13,91 @@
       "Angefangen hat es nach dem ersten Frost. Oder nach dem Händler mit dem grünen Wagen. Eins von beiden.",
       "Nachts, wenn man den Eimer runterlässt, zieht unten was dagegen. Nicht stark. Wie ein Kind."
     ],
-    "needs": { "anyOf": ["purify", "purge"], "minPotency": 2 },
+    "needs": {
+      "anyOf": [
+        "purify",
+        "purge"
+      ],
+      "minPotency": 2
+    },
     "constraints": [
-      { "kind": "forbidSideEffect", "sideEffect": "hunger", "clues": ["Und nichts, wovon man Hunger kriegt. Wir haben eh zu wenig."] },
-      { "kind": "forbidTag", "tag": "bone", "clues": ["Keine Knochen in meinen Brunnen. Da sind schon genug unten."] }
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "hunger",
+        "clues": [
+          "Und nichts, wovon man Hunger kriegt. Wir haben eh zu wenig."
+        ]
+      },
+      {
+        "kind": "forbidTag",
+        "tag": "bone",
+        "clues": [
+          "Keine Knochen in meinen Brunnen. Da sind schon genug unten."
+        ]
+      }
     ],
     "deadlineDays": 4,
-    "ifIgnored": { "consequence": "villager_hurt", "text": "Am vierten Morgen kann der alte Bäcker nicht mehr schlucken. Er sitzt am Brunnenrand und spuckt rostrotes Wasser in den Schnee." },
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Am vierten Morgen kann der alte Bäcker nicht mehr schlucken. Er sitzt am Brunnenrand und spuckt rostrotes Wasser in den Schnee."
+    },
     "outcomes": {
       "purify": "Das Wasser ist klar. Ganz unten im Brunnen liegt jetzt etwas Grünes, das vorher nicht da war, und es bewegt sich nicht mehr.",
       "purge": "Der Brunnen spuckt drei Tage lang braunen Schlamm aus, dann ist das Wasser sauber. Im Schlamm liegt eine Flasche mit einem Etikett, das keiner lesen kann."
     },
-    "reward": { "kind": "coin", "amount": 4 },
-    "askers": { "trades": ["Wirtin der Schänke „Zum letzten Licht“", "Bäckerin", "Hebamme und Knochenrichterin"] }
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "trades": [
+        "Wirtin der Schänke „Zum letzten Licht“",
+        "Bäckerin",
+        "Hebamme und Knochenrichterin"
+      ]
+    }
+  },
+  {
+    "id": "das-fass-singt",
+    "domain": "water",
+    "ring": 0,
+    "symptoms": [
+      "Mein Bier gärt nicht mehr. Dafür summt das Fass, wenn keiner im Keller ist.",
+      "Aus meinem Bierfass kommt nachts eine Stimme. Sie singt ein Lied, das ich nicht kenne, auf einem Ton.",
+      "Wer von meinem Bier trinkt, summt danach den ganzen Abend, und keiner merkt's an sich selbst."
+    ],
+    "details": [
+      "Das Wasser fürs Bier kommt aus dem Brunnen. Wie immer. Woher denn sonst.",
+      "Das Summen ist lauter in Nächten, in denen der Mesner Stunden ruft, die nicht stimmen.",
+      "Ich hab ein Fass ausgekippt. Auf dem Boden lag ein grüner Bodensatz, wie Grünspan von altem Erz."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "silence",
+        "quicken"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Die Schänke summt. Das ganze Dorf summt, abends, beim Heimgehen, dasselbe Lied. Gerlinde schreibt jeden Abend auf, wer am lautesten summt."
+    },
+    "outcomes": {
+      "purge": "Das Fass speit grünen Schaum, die ganze Nacht lang, und dann gärt das Bier wieder. Gerlinde kippt den Schaum in den Bach, nicht in den Brunnen. Sie weiß, warum.",
+      "silence": "Das Fass schweigt, das Bier schmeckt wie immer. Nur wer es trinkt, wird still für den Abend, ganz still. Die Schänke ist jetzt der ruhigste Ort im Dorf, und der vollste.",
+      "quicken": "Das Bier gärt so stark, dass das Fass platzt. Im Keller schwimmt etwas Grünes, Kleines, Glockenförmiges. Gerlinde wirft es in den Nebel, bevor jemand fragt."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
   }
 ]

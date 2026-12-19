@@ -1,0 +1,139 @@
+{
+  "tier": "core",
+  "ring": 0,
+  "name": "Leonhard Eisele",
+  "sex": "m",
+  "age": 51,
+  "trade": "Schmied, der nur noch Nägel schlägt",
+  "home": "Die Schmiede am Westweg. Die Schwelle ist so voll Nägel, dass sie aussieht wie ein Igelrücken.",
+  "temperament": "hard",
+  "fog": "knows",
+  "secrets": [
+    {
+      "id": "die-schwelle",
+      "text": "Schlägt jede Nacht einen Nagel in die Schwelle seiner Schmiede. Dreihundertzwölf sind es. In der einen Nacht, in der er es vergessen hat, hat es bis zum Morgen von innen gegen seine Schlafkammertür geklopft.",
+      "severity": 3,
+      "knownBy": [
+        "bewohner:ambros-zehnder"
+      ]
+    },
+    {
+      "id": "die-tueren",
+      "text": "Wenn ein Haus am Rand zu kippen droht, geht er in der Nacht davor hin und nagelt die Tür von außen zu. Er sagt sich, das hält den Nebel draußen. Einmal war noch jemand drin.",
+      "severity": 5,
+      "knownBy": []
+    }
+  ],
+  "standingLie": {
+    "claim": "Nägel braucht man immer. Särge, Dächer, Türen. Mehr steckt nicht dahinter.",
+    "protects": "die-tueren"
+  },
+  "quirks": [
+    {
+      "text": "Ist vom Amboss halb taub und brüllt, aber er hört den Nebel. Sagt, der klingt wie ein Blasebalg, der einatmet und nicht mehr aus.",
+      "behaviour": "Er warnt in der Dämmerung vor Nächten, in denen etwas über den Zaun kommt. Seine Warnung stimmt, aber er weiß nicht, woher."
+    },
+    {
+      "text": "Schmiedet Kaspar seit einem Jahr ein Messer mit Horngriff und darf es ihm nicht geben.",
+      "behaviour": "Das Messer liegt fertig unter dem Amboss. Wer es dem Jungen bringt, gewinnt Kaspar und verliert Walburga."
+    }
+  ],
+  "voice": {
+    "syntax": "Brüllt, kurze Hauptsätze, Werkzeug als Vergleich für alles. Fragt immer zweimal nach, weil er nicht hört.",
+    "favouriteWord": "krumm",
+    "tic": "Wischt sich mit dem Handrücken über die Stirn und hinterlässt einen schwarzen Strich.",
+    "sampleLines": [
+      "WAS? Lauter! Ich hab den Amboss im Ohr!",
+      "Ein Nagel, der krumm geht, hält trotzdem. Wie die Leute hier.",
+      "Heut Nacht bleibst du drin, Meister. Ich hör ihn atmen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Meister",
+    "nameStyle": "surname",
+    "prefixes": [
+      "WAS?"
+    ],
+    "suffixes": [
+      "Hörst du?"
+    ],
+    "affixChance": 0.12,
+    "forbiddenTags": [
+      "flirt",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "coin",
+      "goods",
+      "labour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Stück Eisen von draußen, das noch nicht gerostet ist",
+    "favourAsk": "Am Hof hinter dem ersten Ring ist eine Tür, die ich zugenagelt hab. Geh hin und sieh nach, ob noch Nägel drin sind. Mach sie nicht auf."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:ambros-zehnder",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Macht die Sargnägel für den Mesner, ohne zu fragen, für wen. Der Mesner hat gehört, wie es klopfte, und nichts gesagt."
+    },
+    {
+      "to": "bewohner:walburga-imhof",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Sie hat ihm verboten, Kaspar ein Messer zu geben. Er hält das für Aberglauben, und Aberglaube kostet hier Leben."
+    },
+    {
+      "to": "bewohner:kaspar-imhof",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Der Junge sitzt manchmal stundenlang in der Schmiede und sieht zu. Es ist das Einzige, was den Schmied ruhig macht."
+    }
+  ],
+  "trust": 10,
+  "patience": 5,
+  "domains": [
+    "trade",
+    "house",
+    "visitor"
+  ],
+  "problemHonesty": "sometimes",
+  "lore": {
+    "topics": [
+      "tag:metal",
+      "process",
+      "order"
+    ],
+    "distortions": [
+      "shifted",
+      "true"
+    ],
+    "source": "Feuer, Hammer, Wasser, in der richtigen Reihenfolge. Er sagt, beim Meister ist es nicht anders, nur leiser."
+  },
+  "routine": {
+    "dawn": {
+      "at": "schmiede",
+      "does": "Zählt die Nägel in der Schwelle mit dem Finger, wie ein Kind beim Rechnen.",
+      "reveals": "die-schwelle"
+    },
+    "day": {
+      "at": "schmiede",
+      "does": "Schlägt Nägel, hunderte. Kaspar sitzt oft auf der Kiste daneben."
+    },
+    "dusk": {
+      "at": "rand",
+      "does": "Geht mit Hammer und Nagelbeutel zu einem Haus am Rand und kommt ohne Nägel zurück.",
+      "reveals": "die-tueren"
+    },
+    "night": {
+      "at": "schmiede",
+      "does": "Ein Schlag, ein einziger, kurz vor Mitternacht."
+    }
+  }
+}

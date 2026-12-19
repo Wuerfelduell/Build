@@ -78,6 +78,14 @@ export const HINT_TOPICS = ["vessel", "time", "weather", "moon", "order", "dose"
  */
 export const HINT_DISTORTIONS = ["true", "partial", "shifted", "inverted", "superstition"] as const;
 
+/**
+ * Places in the settlement a villager can be at a time of day (field `routine`). The world maps them to
+ * spots on the Letzthof map (src/world/karte.ts); "haus" is the person's own house, "rand" the fog edge,
+ * "unterwegs" means out of sight (not on the map).
+ */
+export const PLACES = ["haus", "werkstatt", "brunnen", "kapelle", "kraemer", "schaenke", "beet", "tor", "rand", "schmiede", "backstube", "friedhof", "unterwegs"] as const;
+export type Place = (typeof PLACES)[number];
+
 export const NAME_STYLES = ["full", "surname", "firstname"] as const;
 
 /** What happens when a request runs out. */

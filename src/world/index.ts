@@ -3,9 +3,10 @@
 import Phaser from "phaser";
 import { spawnBoss, spawnCreature, startFight, type Creature, type Fight } from "../combat/fight.ts";
 import { KAMPF } from "../combat/werte.ts";
-import { afterFight, arrive, bossAt, endJourney, find, startJourney } from "../game/journey.ts";
+import { GRENZE_ID, afterFight, arrive, bossAt, endJourney, find, startGrenze, startJourney } from "../game/journey.ts";
+import { merkmalSehen, nebelOf } from "../game/nebel.ts";
 import { conditions, speak, toCombatPotion, villagerOf } from "../game/run.ts";
-import { usable } from "../game/stationen.ts";
+import { station, usable } from "../game/stationen.ts";
 import type { App, Game } from "../ui/app.ts";
 import { runFightUi } from "../ui/kampf.ts";
 import { makeLetzthof, type Spot } from "./karte.ts";
@@ -44,7 +45,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
       case "werkstatt": g.toast("Du trittst in die Werkstatt. Es riecht nach Rauch und nassem Glas.", "info"); scene!.showWerkstatt(); break;
       case "station": {
         const id = sp.station!;
-        if (!usable(id, s.ring)) { g.toast(id === "feuer" ? "Die Feuerstelle ist kalt. Mit dem ersten Ring lernst du, eine Flamme zu halten." : "Das geht hier noch nicht.", "fog"); break; }
+        if (!usable(id, s.ring)) { g.toast(id === "feuer" ? "Die Feuerstelle ist kalt. Mit dem ersten Ring lernst du, eine Flamme zu halten." : `${station(id).name}: noch mit einem Tuch verhängt. Ab Ring ${station(id).fromRing}.`, "fog"); break; }
         app.openStation(id, sp);
         break;
       }
@@ -73,6 +74,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
       case "tor":
         if (scene!.mode === "pfad") { g.toast("Du gehst zurück nach Letzthof.", "info"); goHome(); break; }
         if (s.journey) { resume(); break; }
+        if (nebelOf(s).grenze !== "zu") { const r = startGrenze(s); g.toast(r.text, "fog"); keeperHp = KAMPF.keeperHp; resume(); g.save(); break; }
         g.toast("Ohne Auftrag führt kein Pfad hinaus. Frag die Leute, was sie brauchen.", "fog");
         app.open("anliegen");
         break;
@@ -93,6 +95,13 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
         g.save();
         break;
       }
+      case "merkmal": {
+        const j = s.journey;
+        const text = j ? merkmalSehen(s, j.ring, sp.index ?? 0) : "";
+        if (text) g.toast(text, "voice");
+        app.render();
+        break;
+      }
       case "fund": {
         const text = find(s, sp.index ?? 0);
         if (text) { g.toast(text, "win"); scene!.takeFund(sp.index ?? 0); }
@@ -104,6 +113,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   const resume = () => {
     const j = g.s.journey;
     if (!j) return;
+    if (j.requestId === GRENZE_ID) { scene!.showPfad(`${g.s.seed}:grenze`, 4, "grenze"); g.where = "dorf"; app.renderHud(); return; }
     const ar = g.s.requests.find((r) => r.id === j.requestId);
     const r = ar && g.c.requests.find((x) => x.id === ar.request);
     if (!ar || !r?.journey) { endJourney(g.s); return; }
