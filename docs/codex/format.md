@@ -56,7 +56,7 @@ Eine Datei pro Bereich, darin eine Liste. Ein Anliegen ist ein Problem, das ein 
 | `domain` | Der Bereich, gleich dem Dateinamen. |
 | `ring` | Ab welchem Ring es vorkommen kann. Ring 0: einfache Fälle. |
 | `symptoms` | Mindestens 3 Sätze in Ich-Form, wie die Person das Problem erzählt. **Problem, nie Lösung.** Jeder Satz muss allein stehen (er wird in `{Symptom}` eingesetzt). |
-| `details` | 3 bis 4 Sätze, die auf Nachfrage kommen (`{Detail}`). **Jedes Detail bringt etwas Neues:** einen Hinweis auf die Wirkung, die Ursache, eine Bedingung oder ein Geheimnis. Das Spiel lässt nur so oft nachfragen, wie es Details und Hinweise (`clues`) gibt, jedes kommt einmal. Danach ein `no_more`-Satz, und die Nachfrage verschwindet. |
+| `details` | 3 bis 4 Sätze, die auf Nachfrage kommen (`{Detail}`). **Jedes Detail bringt etwas Neues:** einen Hinweis auf die Wirkung, die Ursache, eine Bedingung oder ein Geheimnis. Das Spiel lässt nur so oft nachfragen, wie es Details und Hinweise (`clues`) gibt, jedes kommt einmal, die Hinweise zuerst, und nur zweimal pro Tag. Danach `not_today` (morgen wieder) oder `no_more` (nichts Neues mehr). |
 | `needs` | `{ anyOf, minPotency, form? }`. `anyOf`: welche Wirkungen helfen (mindestens 1, besser 2 bis 3 verschiedene, jede mit eigener Geschichte). `minPotency`: 1 bis 5 (schwach, ordentlich, stark, mächtig, ungeheuer); Ring 0 höchstens 2. `form` (freiwillig): `tincture`, `powder`, `salve`, `smoke`, `ward_object`. |
 | `constraints` | 0 bis 3 Bedingungen, jede mit `clues` (mindestens 1 Satz, mit dem die Person die Bedingung verrät). Arten: `{ "kind": "forbidTag", "tag": … }`, `{ "kind": "requireTag", "tag": … }`, `{ "kind": "useAt", "time": "dawn"/"day"/"dusk"/"night" }`, `{ "kind": "forbidSideEffect", "sideEffect": … }`. Nebenwirkungen heißen nach Achsen-Urbild: `heat`, `weight`, `memory`, `hunger`, `echo`, `light`, `rot`, `tide`, `blood`, `dream`, `bone`, `threshold`. |
 | `journey` | Freiwillig: ein Auftrag in den Nebel, siehe unten. |
@@ -120,7 +120,8 @@ Ein Baustein ist ein Satzmuster, das das Spiel einer Person in den Mund legt. Ei
 | `arrival` | Neuankömmling, gerade aus dem Nebel | | `*` |
 | `bring_problem` | trägt ein Anliegen vor | `{Symptom}` | `honest`, `lying`, `hiding` |
 | `describe_symptom` | erzählt auf Nachfrage mehr | `{Detail}` | `honest`, `lying`, `hiding` |
-| `no_more` | Nachfrage, aber alles ist erzählt: kurz abwinken | | `*` |
+| `no_more` | alles ist erzählt, es gibt nichts Neues mehr: kurz abwinken | | `*` |
+| `not_today` | für heute genug gefragt: morgen wieder | | `*` |
 | `urge` | Frist läuft ab | `{Frist}` | `*` |
 | `try_item` | nimmt das Ding entgegen, beäugt, riecht | (`{Ding}`) | `*` |
 | `thanks` | es hat gewirkt | | `*` |
@@ -137,7 +138,7 @@ Ein Baustein ist ein Satzmuster, das das Spiel einer Person in den Mund legt. Ei
 | `journey_back` | der Meister ist vom Ziel zurück | (`{AmZiel}`) | `*` |
 | `farewell` | geht wieder | | `*` |
 
-**Nachfragen sind begrenzt.** Pro Anliegen kommt jedes Detail und jeder `clue` genau einmal, dann ein `no_more`-Satz, dann gibt es keine Nachfrage mehr. Kein Satz wird in einem Gespräch wiederholt.
+**Nachfragen sind begrenzt.** Pro Anliegen kommt jeder `clue` und jedes Detail genau einmal, die `clues` zuerst, höchstens zweimal pro Tag (`askPerDay` in `src/game/balance.ts`). Ist das Tageslimit erreicht, kommt ein `not_today`-Satz; ist alles erzählt, ein `no_more`-Satz, und die Nachfrage ist zu Ende. Kein Satz wird wiederholt.
 
 **Haltungen bei `bring_problem` und `describe_symptom`:** `honest` (erzählt es, wie es ist), `lying` (das Symptom stimmt, aber die Person lügt drumherum: über die Ursache, die eigene Schuld, wie schlimm es ist), `hiding` (verschweigt etwas, man merkt es am Rahmen). Das Symptom selbst kommt immer aus dem Anliegen; der Rahmen färbt es.
 

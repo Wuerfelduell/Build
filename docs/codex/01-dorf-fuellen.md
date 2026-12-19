@@ -61,10 +61,10 @@ Pro Person `content/stimmen/figuren/<slug>.jsonl`. Die Sätze klingen nur nach d
 
 ## Phase D: die gemeinsame Textbank
 
-**Zuerst die Nachfrage-Rahmen.** Im Playtest hat sich das Nachfragen wiederholt, weil es nur vier Rahmensätze für `describe_symptom` gab. Deshalb beginnt Phase D mit `describe_symptom` und `no_more`, bevor irgendeine andere Zelle drankommt:
+**Zuerst die Nachfrage-Rahmen.** Im Playtest hat sich das Nachfragen wiederholt, weil es nur vier Rahmensätze für `describe_symptom` gab. Deshalb beginnt Phase D mit `describe_symptom`, `no_more` und `not_today`, bevor irgendeine andere Zelle drankommt:
 
 - `describe_symptom`: pro Haltung (`honest`, `lying`, `hiding`) und pro Temperament (`soft`, `hard`, `cold`, `sly`, `mad`) mindestens 20 Rahmen mit `temperament`-Filter, dazu je Gefühl 20 ohne Filter. Das sind rund 500 Rahmen, alle verschieden gebaut: Rahmen vorne, hinten, um das Detail herum, als Frage zurück, mit Zögern, mit Gegenleistung („Erzähl ich dir, wenn du …“), mit Seitenblick auf jemanden.
-- `no_more`: pro Temperament mindestens 15 verschiedene Arten abzuwinken.
+- `no_more` (nichts Neues mehr) und `not_today` (morgen wieder): je Temperament mindestens 15 verschiedene Sätze.
 - Danach `bring_problem` genauso, weil auch dieser Rahmen in jedem Gespräch kommt.
 
 Ein Rahmen trägt Charakter, auch wenn das Detail die Information liefert: ein harter Mensch rahmt anders als ein verschlagener. „Mehr? Na gut. {Detail}“ gibt es schon, schreib ihn nicht in zehn Varianten.

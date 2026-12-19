@@ -109,7 +109,8 @@ export const OCCASIONS = [
   "arrival", // Neuankömmling, gerade aus dem Nebel gekommen (nur settler)
   "bring_problem", // trägt ein Anliegen vor, rahmt {Symptom}
   "describe_symptom", // auf Nachfrage mehr erzählen, rahmt {Detail}; einmal pro Detail, nie öfter
-  "no_more", // Nachfrage, aber alle Details sind erzählt: kurz abwinken, danach verschwindet die Nachfrage
+  "no_more", // alles erzählt (askState "empty", Knopf „Weiß nichts Neues“): kurz abwinken
+  "not_today", // für heute genug gefragt (askState "tired", BALANCE.askPerDay): morgen wieder
   "urge", // die Frist läuft ab, {Frist}
   "try_item", // nimmt das Ding entgegen, beäugt, riecht, probiert ({Ding})
   "thanks", // es hat gewirkt
