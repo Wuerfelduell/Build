@@ -777,8 +777,8 @@ At the fog border, the keeper obtains the *Nebelkompass*, the only instrument fo
 ### 16.4 The fog as a material
 The fog itself has a vector (mostly on the hidden axis, plus world-generated components) and **fog laws** govern how it reacts to wards, lanterns and brews, using the same templates (opposition, threshold, catalysts) at settlement scale. The last puzzle is designing a ward that cancels the fog's vector under the conditions of the worst night. Fog density becomes a condition you can finally reason about.
 
-### 16.5 The creepy reading (proposal)
-The fog is everything this place has **forgotten** (the previous keeper, earlier villagers, earlier versions of the laws). The hidden axis is literally memory that has no sense to perceive it. Villagers who vanish in the fog are *forgotten*, and their names fade from the register. The previous keeper's notebook gets less legible because they were being forgotten while they wrote. This reading ties the hidden-axis mechanic, the ruins, the losing condition and the run structure (a new seed after a loss = the world forgot you) into one idea. It's a proposal for Seb to accept or replace; the mechanics in 16.1–16.4 work with any explanation.
+### 16.5 What the fog is: das Vergessene (decided)
+The fog is everything this place has **forgotten** (the previous keeper, earlier villagers, earlier versions of the laws). The hidden axis is literally memory that has no sense to perceive it. Villagers who vanish in the fog are *forgotten*, and their names fade from the register. The previous keeper's notebook gets less legible because they were being forgotten while they wrote. This reading ties the hidden-axis mechanic, the ruins, the losing condition and the run structure (a new seed after a loss = the world forgot you) into one idea. **Decided (Seb, 2026-12-19):** the fog is *das Vergessene*. It is magic fog, not weather: ordinary light, fire or wind does nothing to it. Only magic that follows the world's laws can push it back (lamps, section 17; wards; combat, section 18).
 
 ---
 
@@ -788,7 +788,7 @@ The first thing the keeper protects is not a village but a **garden**: the works
 
 ### 17.1 What a lamp is
 
-A lamp has three parts, each a crafting problem:
+Plain light does nothing against this fog (16.5): a torch or an ordinary oil lamp shows you the fog but doesn't move it. Only a lamp whose fuel is a brew that beats the fog's vector pushes it back. A lamp has three parts, each a crafting problem:
 
 | Part | German | What it is | Physics role |
 |---|---|---|---|
@@ -1163,7 +1163,7 @@ Initial values; all live in `grammar/invariants.ts` and `generate/*` config, to 
 ## 24. Open questions
 
 1. ~~Exact numbers vs senses~~ **Decided (Seb, 2026-12-19):** senses first; each instrument shows one channel as an exact number.
-2. **What is the fog?** Proposal in 16.5 (*das Vergessene*). Needs Seb's yes or an alternative before Ring 4 content.
+2. ~~What is the fog?~~ **Decided (Seb, 2026-12-19):** *das Vergessene*, a magic fog that ordinary light cannot remove (16.5).
 3. ~~Permanent upgrades~~ **Decided (Seb, 2026-12-19):** General Knowledge only, small, per quest (section 20). Open: the exact entry pool.
 4. **Keeper strain (12.5):** in or out? It adds creepiness but costs clarity.
 5. **How much of the grammar to teach** in the tutorial (invariants 1–9 told vs discovered).
