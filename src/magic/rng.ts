@@ -55,6 +55,14 @@ export function makeRng(next: () => number): Rng {
 }
 
 /** A named sub-stream of a world seed: stream(seed, "laws") never depends on how much "materials" drew. */
-export function stream(seed: number, name: string): Rng {
-  return makeRng(mulberry32(hashString(`${seed >>> 0}:${name}`)));
+export function stream(seed: string | number, name: string, version = 0): Rng {
+  return makeRng(mulberry32(hashString(`${seed}:${name}:${version}`)));
+}
+
+/** Weighted pick: items with weights. */
+export function weighted<T>(rng: Rng, items: readonly (readonly [T, number])[]): T {
+  const total = items.reduce((s, [, w]) => s + w, 0);
+  let r = rng.next() * total;
+  for (const [x, w] of items) { r -= w; if (r < 0) return x; }
+  return items[items.length - 1]![0];
 }

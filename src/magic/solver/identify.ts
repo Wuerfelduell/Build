@@ -1,0 +1,248 @@
+// The bot scientist (MAGIC.md 14). It plays a ring with what the player has and proves the ring is fair:
+// every request-relevant prediction is pinned down by experiments the player can run.
+//
+// Hypothesis space: the true world plus mutants that change one block (a material component +-1, a law removed,
+// a law's parameters swapped for a neighbour from paramSpace, a law added, a signature threshold moved).
+// A mutant no experiment can tell apart from the truth is fine if it also predicts the same request-relevant
+// outcomes (it is "equivalent for play"); otherwise the world is ambiguous and rejected. A law whose removal
+// changes nothing at all is dead and removed from the world.
+import { brew } from "../engine/brew.ts";
+import { experimentSpace } from "../engine/space.ts";
+import { lampOK } from "../engine/lamp.ts";
+export { experimentSpace, lampOK };
+import { observe, obsKey } from "../engine/observe.ts";
+import { generateWorld, type GenOptions } from "../generate/world.ts";
+import { TUNING, GENERATOR_VERSION } from "../grammar/invariants.ts";
+import { stream, type Rng } from "../rng.ts";
+import { TEMPLATES, templateOf } from "../templates/index.ts";
+import type { EffectSignature, Experiment, Law, Outcome, World } from "../types.ts";
+
+export type Mutant = { readonly kind: "material" | "law-absent" | "law-param" | "law-added" | "signature"; readonly target: string; readonly world: World };
+
+export type LawScore = { readonly id: string; readonly effort: number; readonly pinnedAt: number; readonly revealRate: number };
+export type RingReport = {
+  readonly ok: boolean;
+  readonly reasons: readonly string[];
+  readonly apprentice: number;
+  readonly scholar: number;
+  readonly fool: number;
+  readonly laws: readonly LawScore[];
+  readonly removedLaws: readonly string[];
+  readonly mutants: number;
+  readonly lamp: boolean;
+};
+
+
+export function relevantKey(o: Outcome): string {
+  return `${o.effect ? `${o.effect.id}:${o.effect.potency}` : "-"}|${o.sideEffects.map((s) => s.join(":")).join(",")}|${o.backfire ? (o.backfire.severe ? "B!" : "B") : ""}|${o.form}|${o.fogCall ? "F" : ""}`;
+}
+
+function sameParams(a: Readonly<Record<string, unknown>>, b: Readonly<Record<string, unknown>>) {
+  const ka = Object.keys(a);
+  return ka.length === Object.keys(b).length && ka.every((k) => JSON.stringify(a[k]) === JSON.stringify(b[k]));
+}
+
+export function mutants(world: World, ring: number, rng: Rng = stream(world.seed, `mutants-${ring}`)): Mutant[] {
+  const out: Mutant[] = [];
+  const truth: World = { ...world, laws: world.laws.filter((l) => l.ring <= ring) };
+  const awake = world.axes.filter((a) => !a.hidden && a.wakesAtRing <= ring).map((a) => a.index);
+  for (const m of world.materials.filter((x) => x.ring <= ring)) {
+    for (const a of awake) for (const d of [-1, 1]) {
+      const nv = m.vec[a]! + d;
+      if (Math.abs(nv) > TUNING.componentMax) continue;
+      out.push({ kind: "material", target: m.id, world: { ...truth, materials: truth.materials.map((x) => (x === m ? { ...m, vec: m.vec.map((v, i) => (i === a ? nv : v)) } : x)) } });
+    }
+  }
+  const subjectsOf = (laws: readonly Law[]) => new Set(laws.map((l) => templateOf(l).subject(l.params)));
+  for (const law of truth.laws) {
+    const others = truth.laws.filter((l) => l !== law);
+    out.push({ kind: "law-absent", target: law.id, world: { ...truth, laws: others.filter((l) => !(l.template === "timeGate" && l.params.law === law.id)) } });
+    const t = templateOf(law);
+    const taken = subjectsOf(others);
+    for (const params of t.paramSpace(world, ring)) {
+      if (sameParams(params, law.params) || taken.has(t.subject(params))) continue;
+      out.push({ kind: "law-param", target: law.id, world: { ...truth, laws: truth.laws.map((l) => (l === law ? { ...law, params } : l)) } });
+    }
+  }
+  // Added laws: any eligible template the player might suspect (sampled beyond ring 0)
+  const taken = subjectsOf(truth.laws);
+  const adds: Law[] = [];
+  for (const t of Object.values(TEMPLATES)) {
+    if (t.minRing > ring || (ring === 0 && !["threshold", "opposition", "timeGate", "timeShift"].includes(t.id))) continue;
+    for (const params of t.paramSpace(world, ring)) if (!taken.has(t.subject(params))) adds.push({ id: `X-${t.id}`, template: t.id, stage: t.stage, priority: 999, params, ring, school: "" });
+  }
+  for (const law of ring === 0 ? adds : rng.shuffle(adds).slice(0, 300)) out.push({ kind: "law-added", target: law.template, world: { ...truth, laws: [...truth.laws, law] } });
+  for (const sig of truth.effects.filter((s) => s.ring <= ring)) {
+    const swap = (ns: EffectSignature) => ({ ...truth, effects: truth.effects.map((s) => (s === sig ? ns : s)) });
+    const p = sig.conds[0]!;
+    for (const d of [-1, 1]) {
+      const v = p.value + d * Math.sign(p.value);
+      if (Math.abs(v) >= 1 && Math.abs(v) <= 4) out.push({ kind: "signature", target: sig.effect, world: swap({ ...sig, conds: [{ ...p, value: v }, ...sig.conds.slice(1)] }) });
+    }
+    sig.conds.slice(1).forEach((_, i) => out.push({ kind: "signature", target: sig.effect, world: swap({ ...sig, conds: sig.conds.filter((__, j) => j !== i + 1) }) }));
+  }
+  return out;
+}
+
+type Seen = { obs: string; rel: string };
+
+/** Checks one ring of a world. */
+export function identifyRing(input: World, ring = 0, opts: { bots?: boolean } = {}): { world: World; report: RingReport } {
+  let world = input;
+  const removed: string[] = [];
+  const reasons: string[] = [];
+  const rng = stream(world.seed, `bot-${ring}`);
+  const space = experimentSpace(world, ring);
+  const look = (w: World, e: Experiment): Seen => {
+    const o = brew(w, e, { ring });
+    return { obs: obsKey(observe(w, e, o, { ring, knownEffects: "all" })), rel: relevantKey(o) };
+  };
+  // Dead laws are removed until none is left (13.4)
+  for (let pass = 0; pass < 6; pass++) {
+    const truth: World = { ...world, laws: world.laws.filter((l) => l.ring <= ring) };
+    const cache = new Map<Experiment, Seen>();
+    const t = (e: Experiment) => { let s = cache.get(e); if (!s) { s = look(truth, e); cache.set(e, s); } return s; };
+    const dead = truth.laws.find((law) => {
+      const w2 = { ...truth, laws: truth.laws.filter((l) => l !== law) };
+      return space.every((e) => { const a = look(w2, e); const b = t(e); return a.obs === b.obs && a.rel === b.rel; });
+    });
+    if (!dead) break;
+    removed.push(dead.id);
+    world = { ...world, laws: world.laws.filter((l) => l.id !== dead.id && !(l.template === "timeGate" && l.params.law === dead.id)) };
+  }
+  const truth: World = { ...world, laws: world.laws.filter((l) => l.ring <= ring) };
+  const truthSeen = new Map<Experiment, Seen>();
+  const t = (e: Experiment) => { let s = truthSeen.get(e); if (!s) { s = look(truth, e); truthSeen.set(e, s); } return s; };
+  const order = rng.shuffle(space);
+  const ms = mutants(world, ring);
+  const live: Mutant[] = [];
+  for (const m of ms) {
+    let distinguishable = false;
+    let relevantDiff = false;
+    for (const e of order) {
+      const s = look(m.world, e);
+      if (s.obs !== t(e).obs) { distinguishable = true; break; }
+      if (s.rel !== t(e).rel) relevantDiff = true;
+    }
+    if (distinguishable) live.push(m);
+    else if (relevantDiff) reasons.push(`mehrdeutig: ${m.kind} ${m.target} sieht gleich aus, wirkt aber anders`);
+  }
+  // Fog lamp (17.2): a ward fuel that beats the ring's fog front at night must exist
+  const front = world.fog.fronts[ring] ?? [];
+  const lamp = front.some((f) => f !== 0) && space.some((e) => {
+    if (e.cond.phase !== "night") return false;
+    const o = brew(truth, e, { ring });
+    return lampOK(o, front, ring);
+  });
+  if (!lamp) reasons.push("keine Nebellaterne baubar");
+  // Every effect of the ring must be reachable
+  for (const sig of truth.effects.filter((s) => s.ring === ring)) {
+    if (!space.some((e) => brew(truth, e, { ring }).effect?.id === sig.effect)) reasons.push(`Wirkung ${sig.effect} unerreichbar`);
+  }
+  const sample = order.slice(0, 300);
+  const laws: LawScore[] = truth.laws.filter((l) => l.ring === ring).map((law) => {
+    const absent = ms.find((m) => m.kind === "law-absent" && m.target === law.id)!;
+    const revealRate = sample.filter((e) => look(absent.world, e).obs !== t(e).obs).length / sample.length;
+    return { id: law.id, effort: 0, pinnedAt: 0, revealRate };
+  });
+  let apprentice = 0, scholar = 0, fool = 0;
+  if (opts.bots !== false) {
+    const ap = runBot("apprentice", truth, live, space, ring, rng, look, t);
+    apprentice = ap.steps;
+    for (const l of laws) {
+      const s = ap.lawStats.get(l.id);
+      (l as { effort: number }).effort = s?.effort ?? 0;
+      (l as { pinnedAt: number }).pinnedAt = s?.pinnedAt ?? 0;
+    }
+    scholar = runBot("scholar", truth, live, space, ring, rng, look, t).steps;
+    fool = runBot("fool", truth, live, space, ring, rng, look, t).steps;
+    if (apprentice < 0) reasons.push("der Lehrling wird nicht fertig");
+    for (const l of laws) {
+      if (l.effort > TUNING.lawWindow[1]) reasons.push(`${l.id} braucht zu viele Versuche (${l.effort})`);
+    }
+  }
+  return { world, report: { ok: reasons.length === 0, reasons, apprentice, scholar, fool, laws, removedLaws: removed, mutants: ms.length, lamp } };
+}
+
+type Look = (w: World, e: Experiment) => Seen;
+
+/** Apprentice: single materials first, then doses, vessels, pairs, other hours. Scholar: max entropy. Fool: random. */
+function runBot(kind: "apprentice" | "scholar" | "fool", truth: World, live: readonly Mutant[], space: readonly Experiment[], ring: number, rng: Rng, look: Look, t: (e: Experiment) => Seen) {
+  let hyps = live.map((m) => m);
+  const lawStats = new Map<string, { effort: number; pinnedAt: number }>();
+  const cap = 200;
+  const queue = kind === "apprentice" ? apprenticeOrder(space, rng) : [];
+  let qi = 0;
+  for (let step = 1; step <= cap; step++) {
+    if (hyps.length === 0) return { steps: step - 1, lawStats };
+    let e: Experiment;
+    if (kind === "apprentice") {
+      // The apprentice works through its plan in order and skips what it can already predict
+      e = queue[qi % queue.length]!;
+      for (let k = 0; k < queue.length; k++, qi++) {
+        const c = queue[qi % queue.length]!;
+        const seenC = t(c).obs;
+        if (hyps.some((h) => look(h.world, c).obs !== seenC)) { e = c; qi++; break; }
+      }
+    } else if (kind === "fool") {
+      e = space[rng.int(0, space.length - 1)]!;
+    } else {
+      let best = space[0]!, bestScore = -1;
+      for (let i = 0; i < 30; i++) {
+        const c = space[rng.int(0, space.length - 1)]!;
+        const groups = new Map<string, number>();
+        groups.set(t(c).obs, 1);
+        for (const h of hyps) { const k = look(h.world, c).obs; groups.set(k, (groups.get(k) ?? 0) + 1); }
+        let sc = 0;
+        const n = hyps.length + 1;
+        for (const g of groups.values()) sc -= (g / n) * Math.log2(g / n);
+        if (sc > bestScore) { bestScore = sc; best = c; }
+      }
+      e = best;
+    }
+    const seen = t(e).obs;
+    const before = hyps;
+    hyps = hyps.filter((h) => look(h.world, e).obs === seen);
+    if (kind === "apprentice") {
+      const killed = before.filter((h) => !hyps.includes(h));
+      const touched = new Set(killed.filter((h) => h.kind !== "material" && h.kind !== "signature" && h.kind !== "law-added").map((h) => h.target));
+      for (const id of touched) {
+        const s = lawStats.get(id) ?? { effort: 0, pinnedAt: 0 };
+        s.effort++;
+        if (!hyps.some((h) => h.target === id)) s.pinnedAt = step;
+        lawStats.set(id, s);
+      }
+    }
+  }
+  return { steps: hyps.length === 0 ? cap : -cap, lawStats };
+}
+
+function apprenticeOrder(space: readonly Experiment[], rng: Rng): Experiment[] {
+  const score = (e: Experiment) => {
+    let s = e.steps.length * 100 + (e.steps[0]!.dose - 1) * 10;
+    if (e.vessel !== "clay") s += 30;
+    if (e.cond.phase !== "day") s += 60 + e.steps.length * 50;
+    if (e.heat !== "none" || e.steps.some((x) => x.process !== "none")) s += 150;
+    if (e.probe) s += 5;
+    return s + rng.next() * 40;
+  };
+  return [...space].map((e) => [e, score(e)] as const).sort((a, b) => a[1] - b[1]).map(([e]) => e);
+}
+
+export type CheckedWorld = { readonly world: World; readonly report: RingReport; readonly attempts: number };
+
+/** Generates a world for ring 0 and rerolls (deterministically: seed#k) until it passes. */
+export function generateCheckedWorld(seed: string | number, opts: GenOptions = {}, maxAttempts = TUNING.rerolls): CheckedWorld {
+  let last: CheckedWorld | null = null;
+  for (let k = 0; k < maxAttempts; k++) {
+    const sub = k === 0 ? String(seed) : `${seed}#${k}`;
+    let raw: World;
+    try { raw = generateWorld(sub, opts); } catch { continue; }
+    const { world, report } = identifyRing(raw, 0);
+    const accepted = report.ok && report.apprentice >= TUNING.ring0Experiments[0] / 2 && report.apprentice <= TUNING.ring0Experiments[1] * 2;
+    last = { world: { ...world, seed: sub, meta: { scores: { apprentice: report.apprentice, scholar: report.scholar, fool: report.fool }, attempts: k + 1 } }, report, attempts: k + 1 };
+    if (accepted) return last;
+  }
+  if (!last) throw new Error(`Keine Welt für ${seed} (Generator v${GENERATOR_VERSION})`);
+  return last;
+}

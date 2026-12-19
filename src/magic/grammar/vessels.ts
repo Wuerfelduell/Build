@@ -1,0 +1,20 @@
+// Vessels (MAGIC.md 7.5): capacities and form biases are fixed grammar, the same in every world.
+export const FORMS = ["Tinktur", "Pulver", "Salbe", "Rauch", "Bannding"] as const;
+export type Form = (typeof FORMS)[number];
+
+export type VesselDef = { readonly id: string; readonly name: string; readonly capacity: number; readonly form: Form; readonly ring: number; readonly price: number; readonly warning: string };
+
+export const VESSELS: readonly VesselDef[] = [
+  { id: "clay", name: "Tonschale", capacity: 5, form: "Pulver", ring: 0, price: 0, warning: "die Tonschale knackt leise" },
+  { id: "iron", name: "Eisentopf", capacity: 8, form: "Tinktur", ring: 0, price: 0, warning: "der Topf summt bedrohlich" },
+  { id: "glass", name: "Glaskolben", capacity: 6, form: "Tinktur", ring: 1, price: 12, warning: "das Glas knistert" },
+  { id: "bone", name: "Knochenbecher", capacity: 4, form: "Bannding", ring: 1, price: 18, warning: "der Becher wird warm wie Haut" },
+  { id: "copper", name: "Kupferkessel", capacity: 9, form: "Rauch", ring: 2, price: 30, warning: "der Kessel singt" },
+  { id: "silver", name: "Silberschale", capacity: 7, form: "Salbe", ring: 3, price: 40, warning: "die Schale läuft schwarz an" },
+];
+
+export const vesselById = (id: string): VesselDef => {
+  const v = VESSELS.find((x) => x.id === id);
+  if (!v) throw new Error(`Unbekanntes Gefäß ${id}`);
+  return v;
+};

@@ -1,138 +1,125 @@
-// Data model of a generated world. Laws are data ({ template, params }); the code that gives them
-// meaning lives in templates/*.ts. Everything here is plain JSON so worlds can be saved and diffed.
+// Data model of a generated world (MAGIC.md 22.2). Plain JSON: worlds can be saved, shared and diffed.
+// Vectors are arrays indexed by axis index (dormant and hidden axes included), not records.
+import type { Archetype } from "./grammar/archetypes.ts";
+import type { Channel } from "./grammar/channels.ts";
+import type { EffectId } from "./grammar/effects.ts";
+import type { Form } from "./grammar/vessels.ts";
+import type { FogDensity, Heat, Moon, Phase, Process, Stage, Weather } from "./grammar/invariants.ts";
+import type { Tag } from "./grammar/tags.ts";
 
-/** Bump when the same seed would generate a different world. */
-export const GENERATOR_VERSION = 1;
-
-export const STAGES = ["prepare", "mix", "interact", "environment", "stability", "resolve", "manifest"] as const;
-export type Stage = (typeof STAGES)[number];
-
-export const TIMES = ["morgen", "tag", "abend", "nacht"] as const;
-export type TimeOfDay = (typeof TIMES)[number];
-export const TIME_LABEL: Record<TimeOfDay, string> = { morgen: "Morgengrauen", tag: "Tag", abend: "Dämmerung", nacht: "Nacht" };
-
-export const PROCESSES = ["keiner", "mahlen", "kochen", "ziehen"] as const;
-export type Process = (typeof PROCESSES)[number];
-export const PROCESS_LABEL: Record<Process, string> = { keiner: "roh", mahlen: "gemahlen", kochen: "gekocht", ziehen: "ziehen lassen" };
-
-export const CHANNELS = ["farbe", "glanz", "klang", "geruch", "waerme", "gefuehl", "bewegung", "schatten"] as const;
-export type Channel = (typeof CHANNELS)[number];
-
-export const TAGS = ["metall", "salz", "asche", "organisch", "fluessig", "lebend", "nebel", "knochen", "pflanze", "mineral"] as const;
-export type Tag = (typeof TAGS)[number];
-
-export type EffectId = string;
-
-export type Pole = {
-  readonly effect: EffectId;
-  /** What you see/hear/feel when this pole dominates ("färbt sich bernstein"). */
-  readonly sense: string;
-  /** Short word for the notebook ("bernstein"). */
-  readonly word: string;
-  /** Side effect when this pole is present but not dominant ("riecht nach nassem Eisen"). */
-  readonly side: string;
-};
+export type { Archetype, Channel, EffectId, Form, FogDensity, Heat, Moon, Phase, Process, Stage, Weather, Tag };
+export type Vec = number[];
 
 export type Axis = {
   readonly index: number;
-  readonly archetype: string;
-  readonly name: string;
-  readonly channel: Channel;
-  readonly pos: Pole;
-  readonly neg: Pole;
+  readonly archetype: Archetype;
+  /** [negative pole, positive pole]. */
+  readonly poles: readonly [string, string];
+  /** null for the hidden fog axis. */
+  readonly channel: Channel | null;
+  readonly wakesAtRing: number;
+  readonly hidden?: boolean;
 };
 
 export type Material = {
   readonly id: string;
   readonly name: string;
-  /** One integer per axis, -3..+3, mostly zero. */
-  readonly props: readonly number[];
+  readonly vec: readonly number[];
   readonly tags: readonly Tag[];
-  /** Fog ring where it can first be found (0 = the clear ground at the start). */
   readonly ring: number;
-  readonly where: string;
+  readonly rarity: "common" | "uncommon" | "rare";
+  readonly source: string;
+  readonly plant?: boolean;
+  readonly pure?: boolean;
 };
 
-export type Vessel = { readonly id: string; readonly name: string; readonly ring: number; readonly price: number };
+export type ParamValue = number | string | readonly string[];
+export type Params = Readonly<Record<string, ParamValue>>;
 
-export type ParamValue = number | string;
 export type Law = {
   readonly id: string;
   readonly template: string;
   readonly stage: Stage;
-  readonly params: Readonly<Record<string, ParamValue>>;
+  readonly priority: number;
+  readonly params: Params;
   readonly ring: number;
   readonly school: string;
 };
 
+export type Cond = { readonly axis: number; readonly op: ">=" | "<=" | "abs>="; readonly value: number };
+export type EffectSignature = {
+  readonly effect: EffectId;
+  /** conds[0] is the primary (thematic) condition. */
+  readonly conds: readonly Cond[];
+  readonly precedence: number;
+  readonly signText: string;
+  readonly ring: number;
+};
+
 export type School = { readonly id: string; readonly name: string };
 
-export type Effect = { readonly id: EffectId; readonly name: string; readonly verb: string };
-
-export type Instrument = {
-  readonly id: string;
-  readonly name: string;
-  /** Axis it measures exactly. */
+export type FogData = {
   readonly axis: number;
-  readonly ring: number;
-  readonly price: number;
-  readonly text: string;
+  /** Fog front vector per ring (17.2). */
+  readonly fronts: readonly (readonly number[])[];
 };
 
 export type World = {
+  readonly seed: string;
   readonly version: number;
-  readonly seed: number;
   readonly axes: readonly Axis[];
-  readonly effects: readonly Effect[];
   readonly materials: readonly Material[];
-  readonly vessels: readonly Vessel[];
-  readonly instruments: readonly Instrument[];
+  readonly vessels: readonly string[];
   readonly laws: readonly Law[];
+  readonly effects: readonly EffectSignature[];
   readonly schools: readonly School[];
-  /** Total |value| above which a brew backfires. */
-  readonly capacity: number;
+  readonly fog: FogData;
+  readonly meta: { readonly scores: Readonly<Record<string, number>>; readonly attempts?: number };
 };
 
-export type Ingredient = { readonly mat: string; readonly dose: 1 | 2 | 3 };
+export type Step = { readonly material: string; readonly dose: 1 | 2 | 3; readonly process: Process };
+export type Conditions = { readonly phase: Phase; readonly weather: Weather; readonly moon: Moon; readonly fog: FogDensity };
 export type Experiment = {
-  readonly ingredients: readonly Ingredient[];
+  readonly steps: readonly Step[];
   readonly vessel: string;
-  readonly process: Process;
-  readonly time: TimeOfDay;
+  readonly heat: Heat;
+  readonly probe: boolean;
+  readonly cond: Conditions;
 };
 
-/** Coarse strength band shown to the player: 0 nichts, 1 schwach, 2 deutlich, 3 stark, 4 heftig. */
-export type Band = 0 | 1 | 2 | 3 | 4;
-export const BAND_LABEL = ["nichts", "schwach", "deutlich", "stark", "heftig"] as const;
-export function bandOf(potency: number): Band {
-  const p = Math.abs(potency);
-  if (p === 0) return 0;
-  if (p <= 2) return 1;
-  if (p <= 4) return 2;
-  if (p <= 6) return 3;
-  return 4;
-}
-
-/** What the player can observe; the bot sees exactly the same. */
-export type Observation = {
-  /** Dominant pole as [axis, sign], or null (nothing, or a tie: "trüb"). */
-  readonly dominant: readonly [number, 1 | -1] | null;
-  readonly band: Band;
-  /** Secondary poles with |value| >= 2, sorted by axis. */
-  readonly sides: readonly (readonly [number, 1 | -1])[];
-  readonly backfire: boolean;
-  readonly murky: boolean;
-  /** Exact readings of owned instruments: axis -> value. */
-  readonly readings: Readonly<Record<number, number>>;
-};
+export type Backfire = { readonly archetype: Archetype; readonly severe: boolean; readonly text: string; readonly curse?: boolean };
+export type TraceEntry = { readonly law: string; readonly stage: Stage; readonly before: readonly number[]; readonly after: readonly number[] };
 
 export type Outcome = {
-  readonly vector: readonly number[];
-  readonly effect: EffectId | null;
-  readonly potency: number;
-  readonly sideEffects: readonly EffectId[];
-  readonly backfire: boolean;
-  readonly observation: Observation;
-  /** Which laws fired, in order. */
-  readonly trace: readonly string[];
+  readonly essence: readonly number[];
+  readonly aspect: number | null;
+  readonly magnitude: number;
+  readonly capacity: number;
+  readonly effect: { readonly id: EffectId; readonly potency: number } | null;
+  readonly secondary: EffectId | null;
+  readonly form: Form;
+  /** Axes (with sign) strong enough for a side effect. */
+  readonly sideEffects: readonly (readonly [number, 1 | -1])[];
+  readonly warning: boolean;
+  readonly backfire: Backfire | null;
+  /** Threshold signs and similar (laws that show something). */
+  readonly signs: readonly string[];
+  readonly fogCall: boolean;
+  readonly trace: readonly TraceEntry[];
+};
+
+/** One channel reading: bin 0/1/2 (or exact with an instrument), sign, masked. */
+export type Reading = { readonly channel: Channel; readonly bin: 0 | 1 | 2; readonly sign: 0 | 1 | -1; readonly exact?: number; readonly masked?: boolean };
+
+export type Observation = {
+  readonly readings: readonly Reading[];
+  readonly effectSign: string | null;
+  /** Only when the effect is known (10.6). */
+  readonly effectName: string | null;
+  readonly potency: number | null;
+  readonly form: Form;
+  readonly sideHints: readonly string[];
+  readonly warning: string | null;
+  readonly backfire: string | null;
+  readonly signs: readonly string[];
 };
