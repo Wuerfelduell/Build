@@ -1,142 +1,170 @@
-// Placeholder fight screen (DOM overlay). Codex rebuilds it from docs/codex/UI.md against src/combat/fight.ts.
-// Flow per round: choose (strike / potion / flee) → timing bar for strikes and throws (Space or click) →
-// the creature's blows, each a shrinking ring: Space parries (narrow), Shift dodges (wide) → round ends.
 import { EFFECTS } from "../magic/index.ts";
-import { QTE } from "../combat/werte.ts";
-import {
-  canAct, endRound, enemyPlan, enemyResolve, judgeDefense, judgeTiming, makeZone, playerAct, potionAction, tells,
-  type Action, type Fight, type PotionLike,
-} from "../combat/fight.ts";
+import { FORM_NAME } from "../game/run.ts";
+import { KAMPF, QTE, WINDOW, type Grade } from "../combat/werte.ts";
+import { canAct, endRound, enemyPlan, enemyResolve, judgeDefense, judgeTiming, makeZone, playerAct, potionAction, tells, type Action, type Fight, type PotionLike } from "../combat/fight.ts";
+import { button, empty, h, meter, row } from "./dom.ts";
+import { icon } from "./icons.ts";
 
-type PotionView = PotionLike & { readonly effect: string | null; readonly known: boolean };
-const esc = (x: unknown) => String(x).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]!);
+type PotionView = PotionLike & {readonly effect:string|null;readonly known:boolean};
+const cap=(s:string)=>s.charAt(0).toUpperCase()+s.slice(1);
+const gradeText:Record<Grade,string>={perfect:"Genau getroffen",good:"Gut getroffen",miss:"Daneben"};
 
-export function runFightUi(f: Fight, potions: PotionView[], done: (f: Fight) => void) {
-  const root = document.createElement("div");
-  root.className = "kampf";
-  document.body.appendChild(root);
-  let busy = false;
-  let keyHandler: ((e: KeyboardEvent) => void) | null = null;
-  const setKeys = (h: ((e: KeyboardEvent) => void) | null) => {
-    if (keyHandler) window.removeEventListener("keydown", keyHandler, true);
-    keyHandler = h;
-    if (h) window.addEventListener("keydown", h, true);
+export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
+  const root=h("div","kampf");
+  root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","Kampf im Nebel");
+  root.tabIndex=-1;
+  const background=["hud","panel","spiel"].map(id=>document.getElementById(id)!).filter(Boolean);
+  for(const el of background)el.inert=true;
+  const box=h("div","kbox");
+  const head=h("header","fight-head"),logs=h("ol","klog"),stage=h("section","fight-stage");
+  stage.setAttribute("aria-label","Kampfhandlung");
+  logs.setAttribute("aria-label","Letzte sieben Kampfereignisse");
+  logs.setAttribute("aria-live","polite");
+  box.append(head,stage,logs);root.append(box);document.body.append(root);
+  let keys:((e:KeyboardEvent)=>void)|null=null;
+  let closed=false;
+  let busy=false;
+  let raf=0;
+  let delay:number|undefined;
+  const keyHandler=(e:KeyboardEvent)=>{
+    if(e.repeat){if(e.key===" "||e.key==="Shift")e.preventDefault();return;}
+    keys?.(e);
   };
-
-  const bar = (pct: number, cls: string) => `<div class="bar ${cls}"><div style="width:${Math.max(0, Math.min(100, pct))}%"></div></div>`;
-  const header = () => {
-    const c = f.creature, k = f.keeper;
-    return `<div class="kopf"><div><b>${esc(c.name.charAt(0).toUpperCase() + c.name.slice(1))}</b> ${bar((c.hp / c.hpMax) * 100, "foe")}<div class="small dim">${esc(tells(f.world, f.ring, c.C).join(", "))}</div></div>
-      <div><b>Du</b> ${bar((k.hp / k.hpMax) * 100, "you")} <span class="small">${k.hp}/${k.hpMax} · Sammlung ${"●".repeat(k.ap)}${"○".repeat(Math.max(0, 6 - k.ap))}</span>
-      <div class="small dim">${[f.salve ? `Stock gesalbt (${f.salve.strikes})` : "", f.smoke ? `Rauch (${f.smoke.turns})` : "", f.ward ? `Bann (${f.ward.turns})` : "", k.kTurns ? `Trank wirkt (${k.kTurns})` : ""].filter(Boolean).join(" · ")}</div></div></div>`;
+  window.addEventListener("keydown",keyHandler,true);
+  const draw=()=>{
+    const k=f.keeper,c=f.creature;
+    const concentration=h("div","concentration",...Array.from({length:KAMPF.apMax},(_,i)=>h("span",i<k.ap?"filled":"")));
+    concentration.setAttribute("aria-label",`Sammlung ${k.ap} von ${KAMPF.apMax}`);
+    const status=[f.salve?`Gesalbter Stock · ${f.salve.strikes} Schläge`:"",f.smoke?`Rauch · ${f.smoke.turns} Runden`:"",f.ward?`Bann · ${f.ward.turns} Runden`:"",k.kTurns?`Trankwirkung · ${k.kTurns} Runden`:""].filter(Boolean);
+    head.replaceChildren(h("div","fight-round",h("span","dim small","Abseits des Pfads"),h("strong","","Runde "+f.round)),
+      h("div","kopf",h("section","combatant foe",h("h2","",cap(c.name)),h("div","creature-sign",icon("eye")),meter(c.hp,c.hpMax,"foe","Leben der Kreatur"),h("p","small dim",`${c.hp}/${c.hpMax} Leben`),h("ul","tells",...tells(f.world,f.ring,c.C).map(t=>h("li","",cap(t))))),
+      h("section","combatant you",h("h2","","Du"),h("div","keeper-sign",icon("shield")),meter(k.hp,k.hpMax,"you","Dein Leben"),h("p","small dim",`${k.hp}/${k.hpMax} Leben`),h("span","small dim","Sammlung"),concentration,h("div","status-list",...status.map(t=>h("span","chip",t))))));
+    logs.replaceChildren(...f.log.slice(-7).map(l=>h("li",l.kind,l.text)));
   };
-  const logHtml = () => `<div class="klog">${f.log.slice(-7).map((l) => `<div class="${l.kind}">${esc(l.text)}</div>`).join("")}</div>`;
-
-  const choose = () => {
-    if (f.outcome) return finish();
-    setKeys((e) => { if (e.key === " ") { e.preventDefault(); act({ kind: "strike", grade: "miss" }); } });
-    const usable = potions.filter((p) => !f.spent.includes(p.id));
-    const potionBtns = usable.map((p) => {
-      const kind = potionAction(p.form);
-      const verb = kind === "throw" ? "werfen" : p.form === "Salbe" ? "auftragen" : p.form === "Bannding" ? "hinlegen" : "trinken";
-      const a: Action = kind === "throw" ? { kind: "throw", potion: p, grade: "good" } : { kind: "use", potion: p };
-      const why = canAct(f, a);
-      return `<button data-p="${p.id}" ${why ? `disabled title="${esc(why)}"` : ""}>${esc(p.name)} ${verb}${p.known && p.effect ? ` <span class="dim small">${esc(EFFECTS[p.effect as keyof typeof EFFECTS]?.name ?? "")}</span>` : ""}</button>`;
-    }).join("");
-    root.innerHTML = `<div class="kbox">${header()}${logHtml()}
-      <div class="row"><button data-a="strike">Zuschlagen (Leertaste)</button><button data-a="flee">Zurück auf den Pfad</button></div>
-      <div class="row">${potionBtns || '<span class="dim small">Keine Fläschchen dabei.</span>'}</div></div>`;
-    root.querySelector('[data-a="strike"]')!.addEventListener("click", () => act({ kind: "strike", grade: "miss" }));
-    root.querySelector('[data-a="flee"]')!.addEventListener("click", () => act({ kind: "flee" }));
-    root.querySelectorAll<HTMLButtonElement>("[data-p]").forEach((b) => b.addEventListener("click", () => {
-      const p = potions.find((x) => x.id === Number(b.dataset.p))!;
-      act(potionAction(p.form) === "throw" ? { kind: "throw", potion: p, grade: "good" } : { kind: "use", potion: p });
-    }));
+  const display=(...nodes:HTMLElement[])=>{stage.replaceChildren(...nodes);draw();};
+  const focus=(el:HTMLElement)=>el.focus({preventScroll:true});
+  const stopKey=(e:KeyboardEvent)=>{e.preventDefault();e.stopPropagation();};
+  const close=()=>{
+    if(closed)return;
+    closed=true;keys=null;cancelAnimationFrame(raf);if(delay!==undefined)clearTimeout(delay);
+    window.removeEventListener("keydown",keyHandler,true);root.remove();for(const el of background)el.inert=false;
+    done(f);
   };
-
-  /** Timing bar (Nebelakten's QTE): a marker runs across; press inside the gold zone. */
-  const timing = (then: (grade: "perfect" | "good" | "miss") => void) => {
-    const zone = makeZone(Math.random);
-    const t0 = performance.now();
-    let stopped = false;
-    root.innerHTML = `<div class="kbox">${header()}${logHtml()}<div class="qte"><div class="good" style="left:${(zone.center - zone.good) * 100}%;width:${zone.good * 200}%"></div>
-      <div class="perfect" style="left:${(zone.center - zone.perfect) * 100}%;width:${zone.perfect * 200}%"></div><div class="mark"></div></div>
-      <p class="small dim">Leertaste oder Klick, wenn die Marke im hellen Feld ist.</p></div>`;
-    const mark = root.querySelector<HTMLElement>(".mark")!;
-    const stop = () => {
-      if (stopped) return;
-      stopped = true;
-      const pos = (performance.now() - t0) / QTE.dur;
-      setKeys(null);
-      then(judgeTiming(pos <= 1 ? pos : null, zone));
+  function finish(){
+    busy=true;
+    const title=f.outcome==="won"?"Es ist fort.":f.outcome==="fled"?"Du bist zurück auf dem Pfad.":"Der Nebel hat dich.";
+    const next=button("Weiter",close,{cls:"primary"});
+    display(h("div","fight-result",h("h2","",title),next));focus(next);
+    keys=e=>{if(e.key===" "){stopKey(e);close();}};
+  }
+  function choose(){
+    if(closed)return;
+    if(f.outcome){finish();return;}
+    busy=false;
+    const strike=button("Zuschlagen",()=>act({kind:"strike",grade:"miss"}),{cls:"primary"});strike.append(h("kbd","","Leertaste"));
+    const flee=button("Zurück auf den Pfad",()=>act({kind:"flee"}));
+    const usable=potions.filter(p=>!f.spent.includes(p.id));
+    const choices=h("div","fight-potions");
+    for(const p of usable){
+      // Der Spielstand serialisiert Form-IDs; die Kampfregeln verwenden deutsche Formnamen.
+      const potion={...p,form:FORM_NAME[p.form]??p.form};
+      const verb=potionAction(potion.form)==="throw"?"werfen":potion.form==="Salbe"?"auftragen":potion.form==="Bannding"?"hinlegen":"trinken";
+      const a:Action=potionAction(potion.form)==="throw"?{kind:"throw",potion,grade:"good"}:{kind:"use",potion};
+      const why=canAct(f,a), cost=a.kind==="throw"?(potion.form==="Rauch"?KAMPF.smokeCost:KAMPF.throwCost):KAMPF.drinkCost;
+      const b=button("",()=>act(a),{disabled:!!why,title:why??"",cls:"potion-action"});
+      b.append(icon("flask"),h("strong","",p.name+" "+verb),h("span","small dim",`${cost} Sammlung${p.known&&p.effect?" · "+(EFFECTS[p.effect as keyof typeof EFFECTS]?.name??""):""}${why?" · "+why:""}`));
+      choices.append(b);
+    }
+    display(h("h3","","Dein Zug"),row(strike,flee),h("h4","","Fläschchen"),usable.length?choices:empty("Keine Fläschchen dabei."));
+    focus(strike);
+    keys=e=>{
+      // Andere fokussierte Knöpfe behalten die native Leertasten-Aktivierung.
+      if(e.key===" "&&(!(e.target instanceof HTMLButtonElement)||e.target===strike)){stopKey(e);act({kind:"strike",grade:"miss"});}
     };
-    setKeys((e) => { if (e.key === " ") { e.preventDefault(); stop(); } });
-    root.querySelector(".qte")!.addEventListener("click", stop);
-    const frame = () => {
-      if (stopped) return;
-      const pos = (performance.now() - t0) / QTE.dur;
-      if (pos > 1) { stopped = true; setKeys(null); then("miss"); return; }
-      mark.style.left = `${pos * 100}%`;
-      requestAnimationFrame(frame);
+  }
+  function timing(then:(grade:Grade)=>void){
+    const zone=makeZone(Math.random);
+    const good=h("div","good"),perfect=h("div","perfect"),mark=h("div","mark");
+    good.style.left=(zone.center-zone.good)*100+"%";good.style.width=zone.good*200+"%";
+    perfect.style.left=(zone.center-zone.perfect)*100+"%";perfect.style.width=zone.perfect*200+"%";
+    const qte=h("div","qte",good,perfect,mark);
+    qte.setAttribute("aria-label","Timing-Balken: Gold perfekt, Ocker gut");
+    const hit=button("Jetzt!",()=>stop(),{cls:"primary timing-button"});
+    let t0=0;
+    let stopped=false;
+    function stop(){
+      if(stopped||closed)return;
+      stopped=true;keys=null;cancelAnimationFrame(raf);
+      const pos=(performance.now()-t0)/QTE.dur;
+      const grade=judgeTiming(pos<=1?pos:null,zone);
+      display(h("p","timing-result "+grade,gradeText[grade]));
+      delay=window.setTimeout(()=>then(grade),180);
+    }
+    display(h("h3","","Ziele auf die goldene Mitte"),qte,h("p","small dim","Drück die Leertaste oder tipp auf den Balken, wenn die Marke das helle Feld erreicht."),hit);
+    qte.addEventListener("pointerdown",e=>{e.preventDefault();stop();});
+    focus(hit);t0=performance.now();
+    keys=e=>{if(e.key===" "){stopKey(e);stop();}};
+    const frame=()=>{
+      if(stopped||closed)return;
+      const pos=(performance.now()-t0)/QTE.dur;
+      if(pos>=1){stop();return;}
+      mark.style.left=pos*100+"%";raf=requestAnimationFrame(frame);
     };
-    requestAnimationFrame(frame);
-  };
-
-  /** The creature's blows: a ring closes in; Space parries, Shift dodges. */
-  const defend = (attacks: ReturnType<typeof enemyPlan>, i: number) => {
-    if (f.outcome || i >= attacks.length) { endRound(f); busy = false; return choose(); }
-    const a = attacks[i]!;
-    const typ = a.axis < 0 ? "Wucht" : f.world.axes[a.axis]!.poles[a.sign > 0 ? 1 : 0];
-    const t0 = performance.now();
-    let pressed: { kind: "parry" | "dodge"; at: number } | null = null;
-    root.innerHTML = `<div class="kbox">${header()}${logHtml()}<div class="ring-wrap"><div class="ring"></div><div class="ring-core"></div><div class="ring-label">${esc(typ)}</div></div>
-      <p class="small dim">Leertaste: parieren (knapp, gibt Sammlung). Umschalt: ausweichen (großzügig).</p>
-      <div class="row"><button data-d="parry">Parieren</button><button data-d="dodge">Ausweichen</button></div></div>`;
-    const ring = root.querySelector<HTMLElement>(".ring")!;
-    const press = (kind: "parry" | "dodge") => { if (!pressed) pressed = { kind, at: performance.now() }; };
-    setKeys((e) => {
-      if (e.key === " ") { e.preventDefault(); press("parry"); }
-      if (e.key === "Shift") { e.preventDefault(); press("dodge"); }
-    });
-    root.querySelectorAll<HTMLButtonElement>("[data-d]").forEach((b) => b.addEventListener("pointerdown", () => press(b.dataset.d as "parry" | "dodge")));
-    const frame = () => {
-      const t = performance.now() - t0;
-      const k = Math.max(0, 1 - t / a.lead);
-      ring.style.transform = `translate(-50%,-50%) scale(${0.25 + k * 2})`;
-      const resolveAt = a.lead + 200;
-      if (pressed && pressed.at - t0 < a.lead - 300) { /* pressed far too early: counts as a miss */ }
-      if (t >= resolveAt || (pressed && t >= a.lead && pressed.at - t0 >= a.lead - 300)) {
-        setKeys(null);
-        const d = pressed ? judgeDefense(pressed.kind, pressed.at - t0 - a.lead) : "miss";
-        enemyResolve(f, a, d);
-        setTimeout(() => defend(attacks, i + 1), 250);
+    raf=requestAnimationFrame(frame);
+  }
+  function defend(attacks:ReturnType<typeof enemyPlan>,i:number){
+    if(closed)return;
+    if(f.outcome||i>=attacks.length){endRound(f);choose();return;}
+    const attack=attacks[i]!;
+    const typ=attack.axis<0?"Wucht":f.world.axes[attack.axis]!.poles[attack.sign>0?1:0];
+    const ring=h("div","ring"),core=h("div","ring-core");
+    const ringWrap=h("div","ring-wrap",h("div","ring-label",""+typ),ring,core);
+    ringWrap.setAttribute("aria-label","Angriff: "+typ);
+    let pressed:{kind:"parry"|"dodge";offset:number}|null=null;
+    let resolved=false;
+    const parry=button("Parieren",()=>press("parry"),{cls:"defense-button"});parry.append(h("kbd","","Leertaste"));
+    const dodge=button("Ausweichen",()=>press("dodge"),{cls:"defense-button"});dodge.append(h("kbd","","Umschalt"));
+    let t0=0;
+    function press(kind:"parry"|"dodge"){
+      if(pressed||resolved||closed)return;
+      pressed={kind,offset:performance.now()-t0-attack.lead};
+      parry.disabled=true;dodge.disabled=true;
+      ringWrap.classList.add("attempted");
+    }
+    // Pointerdown statt click: die Zeit des Aufsetzens zählt. click bleibt für Tastaturbedienung.
+    parry.addEventListener("pointerdown",e=>{e.preventDefault();press("parry");});
+    dodge.addEventListener("pointerdown",e=>{e.preventDefault();press("dodge");});
+    display(h("h3","",`Abwehr · ${i+1}/${attacks.length}`),ringWrap,h("p","dim small",`Wenn der Ring den Kern berührt: parieren (±${WINDOW.parry} ms), ausweichen (±${WINDOW.dodge} ms).`),row(parry,dodge));
+    focus(root);t0=performance.now();
+    keys=e=>{if(e.key===" "){stopKey(e);press("parry");}else if(e.key==="Shift"){stopKey(e);press("dodge");}};
+    const frame=()=>{
+      if(resolved||closed)return;
+      const elapsed=performance.now()-t0,offset=elapsed-attack.lead;
+      // Ringdurchmesser trifft den Kern exakt am Einschlag.
+      ring.style.transform=`translate(-50%,-50%) scale(${Math.max(.15,1-offset/attack.lead*4)})`;
+      if(offset>=Math.max(WINDOW.dodge,WINDOW.parry)||(pressed&&offset>=0)){
+        resolved=true;keys=null;
+        const d=pressed?judgeDefense(pressed.kind,pressed.offset):judgeDefense(null,offset);
+        enemyResolve(f,attack,d);
+        display(h("p","defense-result "+(d==="miss"?"danger":"success"),d==="parry"?"Pariert":d==="dodge"?"Ausgewichen":"Nicht abgewehrt"));
+        delay=window.setTimeout(()=>defend(attacks,i+1),220);
         return;
       }
-      requestAnimationFrame(frame);
+      raf=requestAnimationFrame(frame);
     };
-    requestAnimationFrame(frame);
-  };
-
-  const act = (a: Action) => {
-    if (busy) return;
-    busy = true;
-    const go = (act2: Action) => {
-      playerAct(f, act2);
-      if (f.outcome) { busy = false; return finish(); }
-      defend(enemyPlan(f), 0);
+    raf=requestAnimationFrame(frame);
+  }
+  function act(a:Action){
+    if(busy||closed||canAct(f,a))return;
+    busy=true;keys=null;
+    const go=(action:Action)=>{
+      if(closed)return;
+      playerAct(f,action);
+      if(f.outcome){finish();return;}
+      defend(enemyPlan(f),0);
     };
-    if (a.kind === "strike") timing((grade) => go({ kind: "strike", grade }));
-    else if (a.kind === "throw") timing((grade) => go({ ...a, grade }));
+    if(a.kind==="strike"||a.kind==="throw")timing(grade=>go({...a,grade}));
     else go(a);
-  };
-
-  const finish = () => {
-    setKeys((e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); close(); } });
-    const title = f.outcome === "won" ? "Es ist fort." : f.outcome === "fled" ? "Du bist zurück auf dem Pfad." : "Der Nebel hat dich.";
-    root.innerHTML = `<div class="kbox">${header()}${logHtml()}<h2>${title}</h2><button data-a="ok">Weiter (Leertaste)</button></div>`;
-    root.querySelector('[data-a="ok"]')!.addEventListener("click", close);
-  };
-  const close = () => { setKeys(null); root.remove(); done(f); };
-
+  }
   choose();
 }
