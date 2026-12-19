@@ -47,6 +47,8 @@ export type ActiveRequest = {
   askedToday?: number;
   /** The villager waved off once (no_more): the follow-up option is gone. */
   saidNoMore?: boolean;
+  /** Day on which the villager already said not_today. */
+  refusedDay?: number;
 };
 
 export type Lamp = { readonly id: number; readonly ring: number; readonly frame: string; readonly fuel: Potion; nightsLeft: number; lastNight: boolean | null };
@@ -351,14 +353,14 @@ function askPool(r: Request): string[] {
   return [...new Set([...r.constraints.flatMap((k) => k.clues), ...r.details])];
 }
 
-export type AskState = "new" | "tired" | "empty" | "gone";
+export type AskState = "new" | "tired" | "refused" | "empty" | "gone";
 
 /** Can the keeper ask again? "tired" = enough for today, "empty" = all told (one no_more line left), "gone" = option disappears. */
 export function askState(s: RunState, c: GameContent, ar: ActiveRequest): AskState {
   const r = c.requests.find((x) => x.id === ar.request);
   if (ar.saidNoMore) return "gone";
   if (!r || (ar.told ?? 0) >= askPool(r).length) return "empty";
-  if (ar.askDay === day(s) && (ar.askedToday ?? 0) >= BALANCE.askPerDay) return "tired";
+  if (ar.askDay === day(s) && (ar.askedToday ?? 0) >= BALANCE.askPerDay) return ar.refusedDay === day(s) ? "refused" : "tired";
   return "new";
 }
 
@@ -373,7 +375,12 @@ export function askMore(s: RunState, c: GameContent, ar: ActiveRequest): { ok: b
     ar.lines.push(line);
     return { ok: true, text: line };
   }
-  if (st === "tired") return { ok: false, text: `${v.name} will heute nicht mehr darüber reden. Frag morgen wieder.` };
+  if (st === "refused") return { ok: false, text: `${v.name} will heute nicht mehr darüber reden. Frag morgen wieder.` };
+  if (st === "tired") {
+    ar.refusedDay = day(s);
+    const line = speak(s, c, v, "not_today", {}, "*") ?? "Für heute reicht's. Komm morgen wieder.";
+    return { ok: false, text: `${v.name}: „${line}“` };
+  }
   const detail = askPool(r)[ar.told ?? 0]!;
   ar.told = (ar.told ?? 0) + 1;
   if (ar.askDay !== day(s)) { ar.askDay = day(s); ar.askedToday = 0; }

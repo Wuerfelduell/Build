@@ -86,7 +86,8 @@ describe("Nachfragen", () => {
     const pool = new Set([...r.constraints.flatMap((k) => k.clues), ...r.details]);
     const heard: string[] = [];
     for (let guard = 0; guard < 40 && askState(s, c, ar) !== "empty"; guard++) {
-      if (askState(s, c, ar) === "tired") { advance(s, 24 * 60 * 60, c); if (ar.status !== "open") return; continue; }
+      if (askState(s, c, ar) === "tired") { expect(askMore(s, c, ar).ok).toBe(false); expect(askState(s, c, ar)).toBe("refused"); }
+      if (askState(s, c, ar) === "refused") { advance(s, 24 * 60 * 60, c); if (ar.status !== "open") return; continue; }
       const res = askMore(s, c, ar);
       expect(res.ok).toBe(true);
       heard.push(res.text);
