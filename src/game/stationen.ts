@@ -3,12 +3,12 @@
 // See docs/STATIONEN.md.
 
 export type StationId =
-  | "werkbank" | "feuer" | "regal" | "instrumente" // in the workshop
+  | "werkbank" | "feuer" | "regal" | "instrumente" | "braukessel" // in the workshop
   | "moerser" | "feuerschale" | "bottich" | "destille" | "eiskiste" | "grabkiste" | "mondfenster" // processing, in the workshop
   | "beet" | "brunnen" | "kraemer" | "laterne" | "lehrbuch" | "haus"; // in Letzthof
 
 /** Screens the UI can show. Books (notizbuch, anliegen, vorrat, protokoll) are carried, stations are not. */
-export type Screen = "verarbeiten" | "brauen" | "flamme" | "vorrat" | "messen" | "garten" | "sammeln" | "laden" | "laternen" | "lehrbuch" | "anliegen";
+export type Screen = "verarbeiten" | "kessel" | "brauen" | "flamme" | "vorrat" | "messen" | "garten" | "sammeln" | "laden" | "laternen" | "lehrbuch" | "anliegen";
 
 export type Station = {
   readonly id: StationId;
@@ -28,6 +28,7 @@ export const STATIONEN: readonly Station[] = [
   { id: "feuer", name: "Feuerstelle", screen: "flamme", where: "werkstatt", fromRing: 1, hint: "Flamme für das nächste Gebräu" },
   { id: "regal", name: "Regal", screen: "vorrat", where: "werkstatt", fromRing: 0, hint: "Vorrat und Fläschchen" },
   { id: "instrumente", name: "Messtisch", screen: "messen", where: "werkstatt", fromRing: 0, hint: "Instrumente, genaue Werte" },
+  { id: "braukessel", name: "Braukessel", screen: "kessel", where: "werkstatt", fromRing: 1, hint: "mehrere Portionen eines Rezepts auf einmal" },
   { id: "moerser", name: "Mörser", screen: "verarbeiten", where: "werkstatt", fromRing: 1, hint: "mahlen", process: "grind" },
   { id: "feuerschale", name: "Feuerschale", screen: "verarbeiten", where: "werkstatt", fromRing: 1, hint: "verbrennen", process: "burn" },
   { id: "bottich", name: "Einweichbottich", screen: "verarbeiten", where: "werkstatt", fromRing: 1, hint: "einweichen", process: "steep" },

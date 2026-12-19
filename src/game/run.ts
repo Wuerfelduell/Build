@@ -13,9 +13,10 @@ import { BALANCE } from "./balance.ts";
 import { digUp, have, take } from "./verarbeiten.ts";
 import { SECONDS_PER_MINUTE, dayOf, moonOf, phaseOf } from "./clock.ts";
 import type { GameContent, Request, Villager } from "./content.ts";
+import type { Recipe } from "./rezepte.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
 
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 
 export type Potion = {
   readonly id: number;
@@ -75,6 +76,8 @@ export type RunState = {
   /** Ring-0 village sources: material -> amount waiting to be gathered. */
   sources: Record<string, number>;
   potions: Potion[];
+  /** Recipe book (rezepte.ts): brews written down to lay out again or brew in the kettle. */
+  recipes: Recipe[];
   facts: Fact[];
   theories: Theory[];
   codex: string[];
@@ -146,6 +149,7 @@ export function newRun(seed: string, content: GameContent, opts: { world?: World
     pending: [],
     sources: Object.fromEntries(start.filter((m) => !m.plant).map((m) => [m.id, 2])),
     potions: [],
+    recipes: [],
     facts: [],
     theories: [],
     codex: [],
@@ -309,7 +313,7 @@ export function solvable(s: RunState, r: Request): boolean {
   return ringOutcomes(s).some((o) => inTime(o._exp) && checkNeeds(s, r, potionLike(s, o, o._exp), "any").ok);
 }
 
-function potionLike(s: RunState, o: Outcome, exp: Experiment): Potion {
+export function potionLike(s: RunState, o: Outcome, exp: Experiment): Potion {
   return {
     id: 0, name: "", exp, effect: o.effect?.id ?? null, potency: o.effect?.potency ?? 0, form: FORM_ID[o.form] ?? "tincture",
     sides: o.sideEffects.map(([a]) => s.world.axes[a]!.archetype.toLowerCase()),

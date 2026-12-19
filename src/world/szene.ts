@@ -139,6 +139,7 @@ export class WeltSzene extends Phaser.Scene {
     this.fogPuffs = [];
     for (const sp of k.spots) {
       if (sp.station === "feuer") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 0.5) * TILE, radius: 54, intensity: 0.9, color: 0xff9a4a, glowAlpha: 0.3, flicker: 0.35, active: () => usable("feuer", this.g.s.ring) });
+      if (sp.station === "braukessel") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 0.6) * TILE, radius: 30, intensity: 0.6, color: 0x7fd08a, glowAlpha: 0.22, flicker: 0.2, active: () => usable("braukessel", this.g.s.ring) });
       if (sp.station === "werkbank") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 0.6) * TILE, radius: 36, intensity: 0.7, color: 0x9fe0a8, glowAlpha: 0.25, flicker: 0.1 });
     }
     this.makePlayers(k.start);
