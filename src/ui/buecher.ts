@@ -6,6 +6,7 @@ import { GK_POOL } from "../game/knowledge-general.ts";
 import { INSTRUMENT_FOR, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, villagerOf, type ActiveRequest } from "../game/run.ts";
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
 import { icon, art } from "./icons.ts";
+import { nebelOrt } from "./nebel-ort.ts";
 import { channels, potionOptions, potionReading, vesselOptions, type View } from "./views.ts";
 
 export class Books {
@@ -66,13 +67,13 @@ export class Books {
       const sel=this.selection("bed-"+i,"Saatgut für Beet "+(i+1),plants);
       node.append(h("p","dim","Das Beet liegt leer."),field("Saatgut",sel),button("Pflanzen",()=>{const ok=plant(s,i,sel.value);v.changed(ok?"Gesät.":"Das lässt sich nicht säen.",ok?"info":"danger");},{disabled:!plants.length,key:"plant-"+i}));
     }
-    return h("section","stores",heading("Beet "+(i+1)),node);
+    return h("section","stores",heading("Beet "+(i+1)),nebelOrt(v,"beet:"+i),node);
   }
   /** Well and wayside: gathering, only there. */
   gather(v:View) {
     const s=v.g.s;
     const sources=Object.entries(s.sources).map(([m,n])=>card(h("div","item-head",art("mat:"+m,"flask"),h("strong","",matName(s,m)),h("span","dim small",n+" bereit")),button("Sammeln",()=>{const count=gather(s,m);v.changed(count?`${count}× ${matName(s,m)} gesammelt.`:"Hier ist nichts mehr.");},{disabled:!n,key:"gather-"+m})));
-    return h("section","stores",heading("Brunnen und Wegrand"),sources.length?h("div","item-grid",...sources):empty("Hier wächst gerade nichts."));
+    return h("section","stores",heading("Brunnen und Wegrand"),nebelOrt(v,"brunnen"),sources.length?h("div","item-grid",...sources):empty("Hier wächst gerade nichts."));
   }
   /** The shopkeeper's stall: buying, only there. */
   shop(v:View) {
@@ -80,7 +81,7 @@ export class Books {
     const buy=(name:string,description:string,price:number,owned:boolean,action:()=>void,key:string,pic?:Element)=>card(h("div","item-head",pic??null,h("strong","",name),h("span","dim",owned?"✓ Gekauft":price+" Münzen")),h("p","small dim",description),!owned?button("Kaufen",action,{disabled:s.coins<price,key}):null);
     const instruments=channels(s).map(ch=>buy(INSTRUMENT_FOR[ch].name,"Zeigt "+CHANNEL_LABEL[ch]+" genau.",INSTRUMENT_FOR[ch].price,s.instruments.includes(ch),()=>{if(buyInstrument(s,ch))v.changed("Neues Instrument: "+INSTRUMENT_FOR[ch].name+". Es steht jetzt auf dem Messtisch.","win");},"instrument-"+ch,art("ins:"+ch,"eye")));
     const vessels=VESSELS.filter(x=>x.ring<=s.ring&&s.world.vessels.includes(x.id)).map(x=>buy(x.name,"Gefäß für die Werkbank",x.price,s.vessels.includes(x.id),()=>{if(buyVessel(s,x.id))v.changed("Neues Gefäß: "+x.name+".","win");},"buy-"+x.id,art("ves:"+x.id,"flask")));
-    return h("section","stores",heading("Krämerstand · "+s.coins+" Münzen"),h("h3","","Instrumente"),h("div","item-grid",...instruments),h("h3","","Gefäße"),h("div","item-grid",...vessels));
+    return h("section","stores",heading("Krämerstand · "+s.coins+" Münzen"),nebelOrt(v,"kraemer"),h("h3","","Instrumente"),h("div","item-grid",...instruments),h("h3","","Gefäße"),h("div","item-grid",...vessels));
   }
   /** A processing station: turn raw ingredients into processed ones (verarbeiten.ts). Only at that station. */
   processing(v:View, id:StationId) {

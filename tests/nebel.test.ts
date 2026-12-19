@@ -1,0 +1,166 @@
+import { describe, expect, it } from "vitest";
+import { loadContent } from "../src/dorf/load.ts";
+import { brew } from "../src/magic/index.ts";
+import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
+import { gather, newRun, resolveNight, type Potion, type RunState } from "../src/game/run.ts";
+import { arrive, startGrenze } from "../src/game/journey.ts";
+import {
+  anomalien, bannen, blockiert, brewableNow, grenzFront, grenzeNacht, grenzeRuft, merkmalFuer, merkmalSehen, nebelNacht, nebelOf, orte, vertreiben,
+} from "../src/game/nebel.ts";
+import { NEBEL } from "../src/game/nebel-werte.ts";
+import { makePfad } from "../src/world/karte.ts";
+
+const content = loadContent();
+const world = generateCheckedWorld("TEST-1").world;
+
+/** A potion as the run would make it, for a recipe from the ring's space. */
+function potionFrom(s: RunState, effect: string, potency: number): Potion {
+  const r = brewableNow(s).find((x) => x.effect === effect && x.potency >= potency)!;
+  const p: Potion = { id: s.nextId++, name: "Probe", exp: r.exp, effect: r.effect, potency: r.potency, form: "tincture", sides: [], tags: [], sign: null, day: 0 };
+  s.potions.push(p);
+  return p;
+}
+
+/** Fog high enough that a tongue comes on some night; returns the run with one tongue. */
+function withTongue(seed = "TEST-1"): RunState {
+  const s = newRun(seed, content, { world });
+  s.fog = 6;
+  for (let d = 2; d < 40 && !nebelOf(s).zungen.length; d++) nebelNacht(s, d);
+  return s;
+}
+
+describe("Nebelzungen", () => {
+  it("come at high fog, block their place, and raise the fog each night they stay", () => {
+    const s = withTongue();
+    const z = nebelOf(s).zungen[0]!;
+    expect(z).toBeTruthy();
+    expect(blockiert(s, z.ort)).toBeTruthy();
+    expect(nebelNacht(s, 99)).toBeGreaterThanOrEqual(NEBEL.zungeNebelProNacht);
+  });
+  it("never come below their fog level", () => {
+    const s = newRun("TEST-1", content, { world });
+    s.fog = NEBEL.zungenAbStufe - 1;
+    for (let d = 2; d < 60; d++) nebelNacht(s, d);
+    expect(nebelOf(s).zungen).toHaveLength(0);
+  });
+  it("are always solvable: their cure is brewable now with an owned vessel", () => {
+    for (const seed of ["TEST-1", "TEST-2", "TEST-3"]) {
+      const s = newRun(seed, content, { world });
+      s.fog = 8;
+      for (let d = 2; d < 80; d++) {
+        nebelNacht(s, d);
+        for (const z of nebelOf(s).zungen) {
+          const truth = { ...s.world, laws: s.world.laws.filter((l) => l.ring <= s.ring) };
+          const cure = brewableNow(s).find((r) => r.effect === z.effect && r.potency >= z.potency);
+          expect(cure, `${seed} Tag ${d}: ${z.effect} ${z.potency}`).toBeTruthy();
+          expect(s.vessels).toContain(cure!.exp.vessel);
+          expect(brew(truth, cure!.exp, { ring: s.ring }).effect?.id).toBe(z.effect);
+        }
+        // drive one off now and then so new ones can come
+        if (d % 5 === 0 && nebelOf(s).zungen.length) { const z = nebelOf(s).zungen[0]!; vertreiben(s, z.id, potionFrom(s, z.effect, z.potency).id); }
+      }
+    }
+  });
+  it("never block the well and every bed at once", () => {
+    const s = newRun("TEST-1", content, { world });
+    s.fog = 9;
+    for (let d = 2; d < 200; d++) {
+      nebelNacht(s, d);
+      const blocked = nebelOf(s).zungen.map((z) => z.ort);
+      const allBeds = s.beds.every((_, i) => blocked.includes(`beet:${i}`));
+      expect(allBeds && blocked.includes("brunnen")).toBe(false);
+      expect(blocked.length).toBeLessThanOrEqual(NEBEL.zungenMax);
+    }
+  });
+  it("a wrong potion stays, the right one drives the tongue off and teaches its effect", () => {
+    const s = withTongue();
+    const z = nebelOf(s).zungen[0]!;
+    const other = brewableNow(s).find((r) => r.effect !== z.effect);
+    if (other) {
+      const wrong = potionFrom(s, other.effect, 1);
+      expect(vertreiben(s, z.id, wrong.id).ok).toBe(false);
+      expect(s.potions).toContain(wrong);
+    }
+    const right = potionFrom(s, z.effect, z.potency);
+    expect(vertreiben(s, z.id, right.id).ok).toBe(true);
+    expect(blockiert(s, z.ort)).toBeNull();
+    expect(s.knownEffects).toContain(z.effect);
+  });
+  it("a blocked well gives nothing", () => {
+    const s = newRun("TEST-1", content, { world });
+    nebelOf(s).zungen.push({ id: 999, ort: "brunnen", effect: "ward", potency: 1, day: 1 });
+    const m = Object.keys(s.sources)[0]!;
+    expect(gather(s, m)).toBe(0);
+  });
+  it("a ward keeps tongues off its place", () => {
+    const s = newRun("TEST-1", content, { world });
+    const ward = brewableNow(s).find((r) => NEBEL.bannWirkungen.includes(r.effect))!;
+    expect(ward, "a ward effect is brewable in ring 0 (lamps need one)").toBeTruthy();
+    for (const o of orte(s)) {
+      s.potions.push({ id: s.nextId++, name: "Bann", exp: ward.exp, effect: ward.effect, potency: 9, form: "tincture", sides: [], tags: [], sign: null, day: 0 });
+      expect(bannen(s, o, s.potions[s.potions.length - 1]!.id).ok).toBe(true);
+    }
+    s.fog = 9;
+    for (let d = 2; d < 8; d++) nebelNacht(s, d);
+    expect(nebelOf(s).zungen).toHaveLength(0);
+  });
+  it("resolveNight adds the tongue's fog", () => {
+    const s = newRun("TEST-1", content, { world });
+    s.fog = 4;
+    nebelOf(s).zungen.push({ id: 999, ort: "kraemer", effect: "ward", potency: 1, day: 1 });
+    const before = s.fog;
+    resolveNight(s, content);
+    expect(s.fog).toBeGreaterThanOrEqual(before + NEBEL.zungeNebelProNacht);
+  });
+});
+
+describe("Nebelgrenze", () => {
+  it("the border front is holdable and always faces the hidden axis", () => {
+    const f = grenzFront(world);
+    expect(f).not.toBeNull();
+    expect(f!.front[world.fog.axis]).not.toBe(0);
+    expect(f!.potency).toBeGreaterThanOrEqual(1);
+  });
+  it("path, compass and the win after enough nights", () => {
+    const s = newRun("TEST-1", content, { world });
+    s.ring = 3;
+    expect(startGrenze(s).ok).toBe(false);
+    grenzeRuft(s);
+    expect(startGrenze(s).ok).toBe(true);
+    arrive(s, content);
+    expect(nebelOf(s).grenze).toBe("kompass");
+    expect(nebelOf(s).grenzFront).not.toBeNull();
+    for (let i = 0; i < NEBEL.grenzeNaechte; i++) grenzeNacht(s, 3);
+    expect(nebelOf(s).erinnert).toBe(true);
+  });
+  it("anomalies show their hidden value only after the compass", () => {
+    const s = newRun("TEST-1", content, { world });
+    const fogMat = s.world.materials.find((m) => m.vec[s.world.fog.axis] !== 0)!;
+    s.facts.push({ id: 1, day: 1, exp: { steps: [{ material: fogMat.id, dose: 2, process: "none" }], vessel: "clay", heat: "none", probe: false, cond: { phase: "night", weather: "clear", moon: "new", fog: "dense" } }, obs: {} as never, key: "", opts: { instruments: [], known: [] } });
+    const before = anomalien(s);
+    if (before.length) {
+      expect(before[0]!.wert).toBeNull();
+      nebelOf(s).grenze = "kompass";
+      expect(anomalien(s)[0]!.wert).not.toBeNull();
+    }
+  });
+});
+
+describe("Merkmale auf Nebelpfaden", () => {
+  it("every path has a landmark on the path, reachable from the gate", () => {
+    for (let ring = 0; ring <= 4; ring++) for (let i = 0; i < 20; i++) {
+      const k = makePfad(`P${i}`, ring, "witness");
+      const m = k.spots.find((sp) => sp.kind === "merkmal");
+      expect(m).toBeTruthy();
+      expect(k.tiles[m!.y * k.w + m!.x]).not.toBe(10); // not fog
+      expect(m!.label).toBe(merkmalFuer(`P${i}`, ring).name);
+    }
+  });
+  it("the first landmark of a ring gives the old keeper's page once", () => {
+    const s = newRun("TEST-1", content, { world });
+    const a = merkmalSehen(s, 1, 0);
+    expect(a).toContain("Notizbuch");
+    expect(merkmalSehen(s, 1, 1)).not.toContain("Notizbuch");
+    expect(nebelOf(s).fragmente).toEqual([1]);
+  });
+});

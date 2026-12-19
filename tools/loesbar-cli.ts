@@ -11,6 +11,8 @@ import { fightBot, spawnCreature } from "../src/combat/fight.ts";
 import { newRun, solvable } from "../src/game/run.ts";
 import { BALANCE } from "../src/game/balance.ts";
 import { badWeathers, missingStations } from "../src/game/handwerk-pruefung.ts";
+import { brewableNow, grenzFront } from "../src/game/nebel.ts";
+import { NEBEL } from "../src/game/nebel-werte.ts";
 
 const n = Number(process.argv[2] ?? 5), off = Number(process.argv[3] ?? 0);
 const content = loadContent();
@@ -37,10 +39,16 @@ for (let i = off; i < off + n; i++) {
     // Crafting (handwerk-pruefung.ts): every station in its ring, every solvable request also solvable in every weather
     const stationsMissing = missingStations(r);
     const weatherBad = solv.map((q) => [q.id, badWeathers(s, q)] as const).filter(([, b]) => b.length);
-    const ringOk = cw.report.ok && fuels.length > 0 && cheapest <= budget && wins === 20 && !stationsMissing.length && !weatherBad.length;
+    // Fog at places: a ward for Bannzeichen is brewable with the vessels every keeper has (tongue cures are chosen from brewableNow, so they are solvable by construction)
+    const bann = brewableNow(s).some((x) => NEBEL.bannWirkungen.includes(x.effect));
+    const ringOk = cw.report.ok && fuels.length > 0 && cheapest <= budget && wins === 20 && !stationsMissing.length && !weatherBad.length && bann;
     allOk &&= ringOk;
-    rows.push(`  Ring ${r}: ${ringOk ? "ok" : "FEHLER"} · Gesetze ${cw.report.ok ? "eindeutig" : cw.report.reasons.join("; ")} (Lehrling ${cw.report.apprentice}, ${cw.attempts}. Wurf) · Laterne: ${fuels.length} Rezepte, Gefäß ab ${cheapest} von ${budget} Münzen · Kämpfe ${wins}/20 · Anliegen lösbar ${ok}/${reqs.length} · Wetter ${weatherBad.length ? "FEHLER " + weatherBad.map(([id, b]) => `${id} (${b.join(",")})`).join(" ") : "fest"} · Stationen ${stationsMissing.length ? "fehlen: " + stationsMissing.join(",") : "da"}`);
+    rows.push(`  Ring ${r}: ${ringOk ? "ok" : "FEHLER"} · Bannzeichen ${bann ? "baubar" : "FEHLT"} · Gesetze ${cw.report.ok ? "eindeutig" : cw.report.reasons.join("; ")} (Lehrling ${cw.report.apprentice}, ${cw.attempts}. Wurf) · Laterne: ${fuels.length} Rezepte, Gefäß ab ${cheapest} von ${budget} Münzen · Kämpfe ${wins}/20 · Anliegen lösbar ${ok}/${reqs.length} · Wetter ${weatherBad.length ? "FEHLER " + weatherBad.map(([id, b]) => `${id} (${b.join(",")})`).join(" ") : "fest"} · Stationen ${stationsMissing.length ? "fehlen: " + stationsMissing.join(",") : "da"}`);
   }
+  // The fog border (late game): its front must be holdable by a fuel from every ring's materials, on every night
+  const gf = grenzFront(cw.world);
+  allOk &&= !!gf;
+  rows.push(`  Nebelgrenze: ${gf ? `ok · Front ${JSON.stringify(gf.front)}, Stärke ${gf.potency} (Nebelachse ${cw.world.fog.axis})` : "FEHLER: keine Laterne hält die Front des Nebels"}`);
   console.log(`${seed} (${((Date.now() - t0) / 1000).toFixed(1)} s)\n${rows.join("\n")}`);
 }
 console.log(allOk ? "\nAlles lösbar." : "\nNicht alles lösbar.");

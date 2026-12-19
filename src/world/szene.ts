@@ -159,6 +159,7 @@ export class WeltSzene extends Phaser.Scene {
     this.build(k);
     for (const sp of k.spots) {
       if (sp.kind === "fund") { const img = this.add.image((sp.x + 0.5) * TILE, (sp.y + 0.5) * TILE, "fund").setScale(SCALE).setDepth(1); img.setData("fund", sp.index); this.spotSprites.push(img); }
+      if (sp.kind === "merkmal") { this.add.image((sp.x + 0.5) * TILE, (sp.y + 0.5) * TILE, "fund").setScale(SCALE).setDepth(1).setTint(0x9fc8b0); this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y + 0.5) * TILE, radius: 22, intensity: 0.45, color: 0xb8d8c8, glowAlpha: 0.2, flicker: 0.4 }); }
       if (sp.kind === "ziel") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 0.5) * TILE, radius: 30, intensity: 0.5, color: 0x9fc8b0, glowAlpha: 0.3, flicker: 0.3 });
     }
     // The path's stones glow faintly, so the way is visible in the dark (and the fog beside it is not)

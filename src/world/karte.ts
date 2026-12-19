@@ -2,6 +2,7 @@
 // New layout code; the idea of a seeded grid with interactables follows Forge's src/welt/dorf/karte.js.
 import { stream } from "../magic/index.ts";
 import type { StationId } from "../game/stationen.ts";
+import { merkmalFuer } from "../game/nebel.ts";
 
 export const TILE = 16;
 
@@ -13,7 +14,7 @@ export type TileId = (typeof T)[keyof typeof T];
 export const SOLID = new Set<number>([T.mauer, T.dach, T.brunnen, T.zaun, T.baum, T.kapelle, T.stein, T.werkbank, T.wasser, T.feuer, T.regal, T.messtisch, T.geraet, T.kessel]);
 
 export type Spot = {
-  readonly kind: "werkstatt" | "beet" | "brunnen" | "kraemer" | "haus" | "laterne" | "kapelle" | "tor" | "ziel" | "fund" | "station" | "ausgang";
+  readonly kind: "werkstatt" | "beet" | "brunnen" | "kraemer" | "haus" | "laterne" | "kapelle" | "tor" | "ziel" | "fund" | "merkmal" | "station" | "ausgang";
   /** For kind "station": which station (src/game/stationen.ts). */
   readonly station?: StationId;
   readonly x: number; readonly y: number; // tile coordinates
@@ -213,6 +214,11 @@ export function makePfad(seed: string, ring: number, task: string): Karte {
     const i = rng.pick(pathTiles);
     k.spots.push({ kind: "fund", x: i % w, y: Math.floor(i / w), index: n, label: "etwas am Wegrand" });
   }
+  // One landmark of the ring beside the path, about halfway (src/game/nebel.ts: text and the old keeper's pages)
+  const mid = pathTiles.filter((i) => Math.abs(Math.floor(i / w) - h / 2) < h / 6);
+  const at = mid.length ? rng.pick(mid) : rng.pick(pathTiles);
+  const m = merkmalFuer(seed, ring);
+  k.spots.push({ kind: "merkmal", x: at % w, y: Math.floor(at / w), index: m.index, label: m.name });
   k.spots.push({ kind: "tor", x: start.x, y: start.y, label: "Zurück nach Letzthof" });
   return { ...k, start, center: { x, y: 2 } };
 }

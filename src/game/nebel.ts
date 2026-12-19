@@ -1,0 +1,346 @@
+// The fog system around Letzthof (CONCEPT "Fog expansion", MAGIC.md 16-17). Pure rules, no DOM, no Phaser.
+//
+// - Nebelzungen: from a fog level on, fog creeps onto a place in Letzthof at night (a bed, the well, the Krämer) and
+//   blocks it. Only a potion with one effect drives it off. The effect (and its strength) is chosen from what can be
+//   brewed right now in this ring with the vessels the keeper owns, so a tongue is always solvable. Each night it
+//   stays, the fog rises.
+// - Bannzeichen: a ward potion (ward, seal, repel) set at a place keeps tongues away for some nights.
+// - The fog border (late game): when three lamps hold the front of the last ring, a path to the Nebelgrenze appears.
+//   At its end lies the Nebelkompass. From then on lamps face the fog's own front, which includes the hidden axis.
+//   When the border lamps hold for some nights, the fog gives back what it took: the run is won.
+// - Merkmale and fragments: landmarks along fog paths per ring, and pages from the previous keeper's notebook.
+//
+// Numbers in nebel-werte.ts, texts in content/nebel/nebel.json. State lives in RunState.nebel (created on first use,
+// so old saves keep working).
+import { EFFECTS, brew, stream, vesselById, type EffectId, type Experiment, type Outcome, type World } from "../magic/index.ts";
+import { lampNights, lampOK } from "../magic/engine/lamp.ts";
+import { experimentSpace } from "../magic/engine/space.ts";
+import TEXTE from "../../content/nebel/nebel.json" with { type: "json" };
+import { NEBEL } from "./nebel-werte.ts";
+import { SECONDS_PER_MINUTE } from "./clock.ts";
+import { advance, log, type Potion, type RunState } from "./run.ts";
+
+export type OrtId = string; // "beet:0", "beet:1", ..., "brunnen", "kraemer"
+export type Zunge = { readonly id: number; readonly ort: OrtId; readonly effect: EffectId; readonly potency: number; readonly day: number };
+export type Bann = { readonly ort: OrtId; naechte: number };
+export type NebelState = {
+  zungen: Zunge[];
+  banne: Bann[];
+  /** Rings whose fragment of the previous keeper's notebook was found. */
+  fragmente: number[];
+  /** Landmarks seen ("ring:index"). */
+  merkmale: string[];
+  /** zu = not yet, offen = path to the border visible, kompass = Nebelkompass found (lamps face the fog's own front). */
+  grenze: "zu" | "offen" | "kompass";
+  /** The fog's own front the border lamps must hold, and the lamp strength it needs (fixed when the compass is found, always holdable). */
+  grenzFront: number[] | null;
+  grenzStaerke?: number;
+  /** Nights in a row the border lamps held. */
+  grenzeNaechte: number;
+  /** The run is won: the fog gave back what it took. */
+  erinnert: boolean;
+};
+
+export const T = TEXTE;
+
+export function nebelOf(s: RunState): NebelState {
+  const x = s as RunState & { nebel?: NebelState };
+  x.nebel ??= { zungen: [], banne: [], fragmente: [], merkmale: [], grenze: "zu", grenzFront: null, grenzeNaechte: 0, erinnert: false };
+  return x.nebel;
+}
+
+const fill = (t: string, f: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k: string) => String(f[k] ?? `{${k}}`));
+
+// ---------- Places ----------
+
+export function orte(s: RunState): OrtId[] {
+  return [...s.beds.map((_, i) => `beet:${i}`), "brunnen", "kraemer"];
+}
+const kind = (ort: OrtId) => ort.split(":")[0] as "beet" | "brunnen" | "kraemer";
+export function ortName(ort: OrtId): string {
+  const [k, n] = ort.split(":");
+  return fill(T.zungen.ortName[k as "beet"], { Nr: Number(n ?? 0) + 1 });
+}
+export const zungeAn = (s: RunState, ort: OrtId): Zunge | undefined => nebelOf(s).zungen.find((z) => z.ort === ort);
+export const gebannt = (s: RunState, ort: OrtId): boolean => nebelOf(s).banne.some((b) => b.ort === ort && b.naechte > 0);
+/** Is this place blocked by fog? Then the action there does not work (run.ts asks before gather, plant, harvest, buy). */
+export function blockiert(s: RunState, ort: OrtId): string | null {
+  return zungeAn(s, ort) ? fill(T.zungen.blockiert, { Ort: ortName(ort) }) : null;
+}
+
+// ---------- What can be brewed now (the solvability of tongues) ----------
+
+type Reach = { effect: EffectId; potency: number; exp: Experiment };
+const reachCache = new Map<string, Reach[]>();
+/** Every effect brewable in the current ring with an owned vessel (best potency per effect and recipe). */
+export function brewableNow(s: RunState): Reach[] {
+  const key = `${s.world.seed}:${s.world.meta.checked ?? 0}:${s.ring}`;
+  let all = reachCache.get(key);
+  if (!all) {
+    const truth: World = { ...s.world, laws: s.world.laws.filter((l) => l.ring <= s.ring) };
+    all = experimentSpace(s.world, s.ring).flatMap((e) => {
+      const o = brew(truth, e, { ring: s.ring });
+      return o.effect && !o.backfire && !e.probe ? [{ effect: o.effect.id, potency: o.effect.potency, exp: e }] : [];
+    });
+    reachCache.set(key, all);
+  }
+  return all.filter((r) => s.vessels.includes(r.exp.vessel));
+}
+
+/** Enough raw stock right now for this recipe (used when the well is blocked: no gathering until it is free). */
+function brewableFromStock(s: RunState, e: Experiment): boolean {
+  const need: Record<string, number> = {};
+  for (const st of e.steps) need[st.material] = (need[st.material] ?? 0) + st.dose;
+  return Object.entries(need).every(([m, n]) => {
+    const plant = s.world.materials.find((x) => x.id === m)?.plant;
+    return plant || (s.stock[m] ?? 0) >= n;
+  });
+}
+
+/** The cure for a new tongue at a place: an effect brewable now, preferring ones the keeper already knows. */
+export function chooseCure(s: RunState, ort: OrtId, rngKey: string): { effect: EffectId; potency: number } | null {
+  const rng = stream(s.seed, rngKey);
+  let reach = brewableNow(s);
+  if (kind(ort) === "brunnen") reach = reach.filter((r) => brewableFromStock(s, r.exp));
+  if (!reach.length) return null;
+  const best = new Map<EffectId, number>();
+  for (const r of reach) best.set(r.effect, Math.max(best.get(r.effect) ?? 0, r.potency));
+  const effects = [...best.keys()].sort();
+  const known = effects.filter((e) => s.knownEffects.includes(e));
+  const effect = rng.pick(known.length ? known : effects);
+  const want = NEBEL.zungeMinStaerke[Math.min(s.ring, NEBEL.zungeMinStaerke.length - 1)] ?? 1;
+  return { effect, potency: Math.max(1, Math.min(want, best.get(effect)!)) };
+}
+
+// ---------- Night ----------
+
+/**
+ * The fog's part of the night (called from resolveNight after the lamps). Ages wards, lets tongues that stayed raise
+ * the fog, and maybe sends a new tongue. Returns the extra fog for tonight.
+ */
+export function nebelNacht(s: RunState, d: number): number {
+  const n = nebelOf(s);
+  let delta = 0;
+  for (const z of n.zungen) {
+    delta += NEBEL.zungeNebelProNacht;
+    log(s, fill(T.zungen.bleibt, { Ort: ortName(z.ort) }), "fog");
+  }
+  for (const b of n.banne) {
+    b.naechte--;
+    if (b.naechte <= 0) log(s, fill(T.zungen.bannAus, { Ort: ortName(b.ort) }), "fog");
+  }
+  n.banne = n.banne.filter((b) => b.naechte > 0);
+  if (s.fog >= NEBEL.zungenAbStufe && n.zungen.length < NEBEL.zungenMax) {
+    const rng = stream(s.seed, `zunge-${d}`);
+    const chance = NEBEL.zungenChance + (s.fog - NEBEL.zungenAbStufe) * NEBEL.zungenChanceProStufe;
+    if (rng.chance(Math.min(1, chance))) {
+      const frei = orte(s).filter((o) => !zungeAn(s, o));
+      // Never block every bed and the well at once: some material must always stay reachable
+      const beds = s.beds.length, bedsBlocked = n.zungen.filter((z) => kind(z.ort) === "beet").length;
+      const ok = frei.filter((o) => !(kind(o) === "brunnen" && bedsBlocked >= beds - 1) && !(kind(o) === "beet" && zungeAn(s, "brunnen") && bedsBlocked + 1 >= beds));
+      const target = ok.length ? rng.pick(ok) : null;
+      if (target && gebannt(s, target)) log(s, fill(T.zungen.gebannt, { Ort: ortName(target) }), "win");
+      else if (target) {
+        const cure = chooseCure(s, target, `zunge-heil-${d}`);
+        if (cure) {
+          n.zungen.push({ id: s.nextId++, ort: target, effect: cure.effect, potency: cure.potency, day: d });
+          log(s, `${fill(T.zungen.kommt[kind(target)], { Ort: ortName(target) })} ${zungenHinweis(cure.effect)}`, "danger");
+        }
+      }
+    }
+  }
+  return delta;
+}
+
+export function zungenHinweis(effect: EffectId): string {
+  return (T.wirkungsHinweis as Record<string, string>)[effect] ?? `Nur was ${EFFECTS[effect].name.toLowerCase()} kann, hilft.`;
+}
+
+// ---------- Acting at a place ----------
+
+/** Drive a tongue off with a potion. A wrong potion is not used up (the keeper learns what does not work). */
+export function vertreiben(s: RunState, zungeId: number, potionId: number): { ok: boolean; text: string } {
+  const n = nebelOf(s);
+  const z = n.zungen.find((x) => x.id === zungeId);
+  const p = s.potions.find((x) => x.id === potionId);
+  if (!z || !p) return { ok: false, text: "Das geht nicht." };
+  advance(s, NEBEL.zungeMinuten * SECONDS_PER_MINUTE, null);
+  const Ort = ortName(z.ort);
+  if (p.effect !== z.effect) return { ok: false, text: fill(T.zungen.falsch, { Ort }) };
+  s.potions = s.potions.filter((x) => x !== p);
+  if (p.potency < z.potency) return { ok: false, text: fill(T.zungen.zuSchwach, { Ort }) };
+  n.zungen = n.zungen.filter((x) => x !== z);
+  s.fog = Math.max(0, s.fog - NEBEL.zungeVertriebenRelief);
+  if (!s.knownEffects.includes(z.effect)) s.knownEffects.push(z.effect);
+  s.achievements.push("zunge");
+  const text = fill(T.zungen.vertrieben, { Ort });
+  log(s, text, "win");
+  return { ok: true, text };
+}
+
+/** Set a ward potion at a free place: no tongue comes there for some nights. */
+export function bannen(s: RunState, ort: OrtId, potionId: number): { ok: boolean; text: string } {
+  const n = nebelOf(s);
+  const p = s.potions.find((x) => x.id === potionId);
+  if (!p || !orte(s).includes(ort)) return { ok: false, text: "Das geht nicht." };
+  if (zungeAn(s, ort)) return { ok: false, text: fill(T.zungen.blockiert, { Ort: ortName(ort) }) };
+  if (!p.effect || !NEBEL.bannWirkungen.includes(p.effect)) return { ok: false, text: "Das hält keinen Nebel ab." };
+  s.potions = s.potions.filter((x) => x !== p);
+  advance(s, NEBEL.zungeMinuten * SECONDS_PER_MINUTE, null);
+  const naechte = NEBEL.bannNaechteBasis + p.potency * NEBEL.bannNaechteProStaerke;
+  const old = n.banne.find((b) => b.ort === ort);
+  if (old) old.naechte = Math.max(old.naechte, naechte);
+  else n.banne.push({ ort, naechte });
+  const text = fill(T.zungen.bannGesetzt, { Ort: ortName(ort), Naechte: naechte });
+  log(s, text, "win");
+  return { ok: true, text };
+}
+
+// ---------- Lamps against a ring's front, and the fog border ----------
+
+/** The front lamps lit now face: the current ring's, or the fog's own after the compass. */
+export function lampenRing(s: RunState): number {
+  return nebelOf(s).grenze === "kompass" ? 4 : s.ring;
+}
+export function frontFor(s: RunState, ring: number): readonly number[] {
+  if (ring >= 4) return nebelOf(s).grenzFront ?? s.world.fog.fronts[4] ?? [];
+  return s.world.fog.fronts[ring] ?? [];
+}
+/** Does this lamp hold its front tonight? Border lamps need potency grenzeMinStaerke and must also oppose the hidden axis. */
+export function lampHoldsTonight(s: RunState, ring: number, fuel: Potion, frame: string, cond: Experiment["cond"]): boolean {
+  const r = Math.min(ring, 3);
+  const exp: Experiment = { ...fuel.exp, vessel: frame, cond: { ...cond, phase: "night" } };
+  const o = brew(s.world, exp, { ring: s.ring });
+  return lampOK(o, frontFor(s, ring), ring >= 4 ? (nebelOf(s).grenzStaerke ?? NEBEL.grenzeMinStaerke) - 1 : r, vesselById(frame).capacity);
+}
+
+/** Lamps needed to push on from a ring (4 = to win at the border, counted over grenzeNaechte nights). */
+export const lampenNoetig = (ring: number) => NEBEL.lampenFuerRing[Math.min(ring, NEBEL.lampenFuerRing.length - 1)] ?? 3;
+
+/**
+ * The fog's own front, made holdable (MAGIC.md 16.4). Candidates from hardest to easiest: the generator's late front,
+ * the last ring's front plus the hidden axis, then the hidden axis alone (3, 2, 1). For each, the highest lamp
+ * strength (grenzeMinStaerke down to 1) at which some fuel brewable with every ring's materials holds it on every
+ * night. The hidden axis is always part of it: that is what the compass is for. Null if no ward can face it at all.
+ */
+export function grenzFront(world: World): { front: number[]; potency: number } | null {
+  const truth: World = { ...world, laws: world.laws.filter((l) => l.ring <= 3) };
+  const nights = lampNights(world, 3);
+  const fogAxis = world.fog.axis;
+  const fuels = experimentSpace(world, 3).flatMap((e) => {
+    if (e.cond.phase !== "night" || e.probe) return [];
+    const o = brew(truth, { ...e, cond: { ...e.cond, weather: "clear", moon: "new" } }, { ring: 3 });
+    return o.effect?.id === "ward" && !o.backfire && o.essence[fogAxis] !== 0 ? [{ e, potency: o.effect.potency }] : [];
+  });
+  const holds = (f: readonly number[], potency: number) => fuels.some((x) => x.potency >= potency && lampHoldsAt(truth, x.e, f, potency, nights));
+  const zero = () => new Array<number>(world.axes.length).fill(0);
+  const candidates: number[][] = [];
+  const late = world.fog.fronts[4];
+  if (late && late[fogAxis] !== 0) candidates.push([...late]);
+  const last = world.fog.fronts[3] ?? zero();
+  for (const mag of [2, 1]) for (const sign of [1, -1]) { const f = [...last]; f[fogAxis] = sign * mag; candidates.push(f); }
+  for (const mag of [3, 2, 1]) for (const sign of [1, -1]) { const f = zero(); f[fogAxis] = sign * mag; candidates.push(f); }
+  for (const f of candidates) for (let p = NEBEL.grenzeMinStaerke; p >= 1; p--) if (holds(f, p)) return { front: f, potency: p };
+  return null;
+}
+/** Does this fuel hold front f with at least this potency on every night (every ring's laws, its own vessel as frame)? */
+function lampHoldsAt(truth: World, e: Experiment, f: readonly number[], potency: number, nights: ReturnType<typeof lampNights>): boolean {
+  const cap = vesselById(e.vessel).capacity;
+  return nights.every((cond) => lampOK(brew(truth, { ...e, cond }, { ring: 3 }) as Outcome, f, potency - 1, cap));
+}
+
+/** Called when enough lamps hold on the last ring: the path to the border appears (once). */
+export function grenzeRuft(s: RunState): void {
+  const n = nebelOf(s);
+  if (n.grenze !== "zu") return;
+  n.grenze = "offen";
+  log(s, T.grenze.ruf, "fog");
+}
+
+/** At the end of the border path: the Nebelkompass. Lamps now face the fog's own front. */
+export function kompassFinden(s: RunState): string {
+  const n = nebelOf(s);
+  if (n.grenze === "kompass") return T.ringe[4]!.merkmale[0]!.text;
+  n.grenze = "kompass";
+  const gf = grenzFront(s.world);
+  n.grenzFront = gf?.front ?? null;
+  n.grenzStaerke = gf?.potency ?? NEBEL.grenzeMinStaerke;
+  s.fog = Math.max(0, s.fog - NEBEL.kompassRelief);
+  s.achievements.push("kompass");
+  log(s, T.grenze.ziel, "voice");
+  log(s, `${T.grenze.kompass} ${T.grenze.laterneNoetig}`, "win");
+  return `${T.grenze.ziel} ${T.grenze.kompass}`;
+}
+
+/** The border lamps' night: count nights in a row they held; enough of them wins the run. */
+export function grenzeNacht(s: RunState, working: number): void {
+  const n = nebelOf(s);
+  if (n.grenze !== "kompass" || n.erinnert) return;
+  if (working >= lampenNoetig(4)) {
+    n.grenzeNaechte++;
+    if (n.grenzeNaechte >= NEBEL.grenzeNaechte) {
+      n.erinnert = true;
+      s.fog = 0;
+      s.achievements.push("erinnert");
+      log(s, T.grenze.sieg, "win");
+    } else log(s, T.grenze.haelt, "win");
+  } else n.grenzeNaechte = 0;
+}
+
+/** What the compass shows: the hidden fog component of a fact's brew (null before the compass). */
+export function kompassWert(s: RunState, exp: Experiment): number | null {
+  if (nebelOf(s).grenze !== "kompass") return null;
+  return brew(s.world, exp, { ring: s.ring }).essence[s.world.fog.axis] ?? 0;
+}
+
+/**
+ * Anomalien (MAGIC.md 16.2): facts whose brew carried a fog component. Before the compass they "fit nothing";
+ * after it each one shows its hidden value.
+ */
+export function anomalien(s: RunState): { factId: number; wert: number | null }[] {
+  const fogAxis = s.world.fog.axis;
+  const compass = nebelOf(s).grenze === "kompass";
+  return s.facts.flatMap((f) => {
+    const v = brew(s.world, f.exp, { ring: s.ring }).essence[fogAxis] ?? 0;
+    return v !== 0 ? [{ factId: f.id, wert: compass ? v : null }] : [];
+  });
+}
+
+// ---------- Fog paths: landmarks and fragments ----------
+
+export const ringName = (ring: number) => T.ringe[Math.min(ring, T.ringe.length - 1)]!.name;
+export const ringOeffnet = (ring: number) => T.ringe[Math.min(ring, T.ringe.length - 1)]!.oeffnet;
+
+/** The landmark a path of this ring shows (seeded per journey). */
+export function merkmalFuer(seed: string, ring: number): { index: number; name: string; text: string } {
+  const list = T.ringe[Math.min(ring, T.ringe.length - 1)]!.merkmale;
+  const index = stream(seed, `merkmal-${ring}`).int(0, list.length - 1);
+  return { index, ...list[index]! };
+}
+
+/** Stepping up to a landmark on a path: its text, and the first time in a ring the previous keeper's page. */
+export function merkmalSehen(s: RunState, ring: number, index: number): string {
+  const n = nebelOf(s);
+  const r = Math.min(ring, T.ringe.length - 1);
+  const m = T.ringe[r]!.merkmale[index];
+  if (!m) return "";
+  const key = `${r}:${index}`;
+  const parts = [m.text];
+  if (!n.merkmale.includes(key)) n.merkmale.push(key);
+  const frag = T.fragmente.find((f) => f.ring === Math.min(r, 3));
+  if (frag && !n.fragmente.includes(frag.ring)) {
+    n.fragmente.push(frag.ring);
+    parts.push(`Unter einem Stein liegt eine Seite aus einem alten Notizbuch: ${frag.text}`);
+    s.achievements.push("fragment");
+  }
+  const text = parts.join(" ");
+  log(s, text, "voice");
+  return text;
+}
+
+/** Fog at night in a tongue's hint. Used by tests and the UI to show what is open at a place. */
+export function ortStatus(s: RunState, ort: OrtId): { zunge: Zunge | null; hinweis: string | null; bann: number } {
+  const z = zungeAn(s, ort) ?? null;
+  return { zunge: z, hinweis: z ? zungenHinweis(z.effect) : null, bann: nebelOf(s).banne.find((b) => b.ort === ort)?.naechte ?? 0 };
+}
+
