@@ -5,7 +5,7 @@ import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
 import { gather, newRun, resolveNight, type Potion, type RunState } from "../src/game/run.ts";
 import { arrive, startGrenze } from "../src/game/journey.ts";
 import {
-  anomalien, bannen, blockiert, brewableNow, grenzFront, grenzeNacht, grenzeRuft, merkmalFuer, merkmalSehen, nebelNacht, nebelOf, orte, vertreiben,
+  anomalien, bannen, epilog, weiterspielen, blockiert, brewableNow, grenzFront, grenzeNacht, grenzeRuft, merkmalFuer, merkmalSehen, nebelNacht, nebelOf, orte, vertreiben,
 } from "../src/game/nebel.ts";
 import { NEBEL } from "../src/game/nebel-werte.ts";
 import { makePfad } from "../src/world/karte.ts";
@@ -132,6 +132,15 @@ describe("Nebelgrenze", () => {
     expect(nebelOf(s).grenzFront).not.toBeNull();
     for (let i = 0; i < NEBEL.grenzeNaechte; i++) grenzeNacht(s, 3);
     expect(nebelOf(s).erinnert).toBe(true);
+    expect(nebelOf(s).epilog).toBe("offen");
+    expect(epilog(s).rueckblick.length).toBeGreaterThan(0);
+    weiterspielen(s);
+    expect(nebelOf(s).epilog).toBe("weiter");
+    // The fog stays quiet afterwards: no creep, no tongues
+    s.fog = 5;
+    resolveNight(s, content);
+    expect(s.fog).toBeLessThanOrEqual(5);
+    expect(nebelOf(s).zungen).toHaveLength(0);
   });
   it("anomalies show their hidden value only after the compass", () => {
     const s = newRun("TEST-1", content, { world });

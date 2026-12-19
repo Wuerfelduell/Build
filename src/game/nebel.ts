@@ -17,6 +17,7 @@ import { lampNights, lampOK } from "../magic/engine/lamp.ts";
 import { experimentSpace } from "../magic/engine/space.ts";
 import TEXTE from "../../content/nebel/nebel.json" with { type: "json" };
 import { NEBEL } from "./nebel-werte.ts";
+import { BALANCE } from "./balance.ts";
 import { SECONDS_PER_MINUTE } from "./clock.ts";
 import { advance, log, type Potion, type RunState } from "./run.ts";
 
@@ -39,6 +40,8 @@ export type NebelState = {
   grenzeNaechte: number;
   /** The run is won: the fog gave back what it took. */
   erinnert: boolean;
+  /** After the win (Seb 2026-12-19: epilogue, then choose): "offen" = epilogue showing, "weiter" = staying in this world. */
+  epilog?: "offen" | "weiter";
 };
 
 export const T = TEXTE;
@@ -120,6 +123,7 @@ export function chooseCure(s: RunState, ort: OrtId, rngKey: string): { effect: E
  */
 export function nebelNacht(s: RunState, d: number): number {
   const n = nebelOf(s);
+  if (n.erinnert) return 0;
   let delta = 0;
   for (const z of n.zungen) {
     delta += NEBEL.zungeNebelProNacht;
@@ -280,11 +284,40 @@ export function grenzeNacht(s: RunState, working: number): void {
     n.grenzeNaechte++;
     if (n.grenzeNaechte >= NEBEL.grenzeNaechte) {
       n.erinnert = true;
+      n.epilog = "offen";
+      n.zungen = [];
       s.fog = 0;
       s.achievements.push("erinnert");
       log(s, T.grenze.sieg, "win");
     } else log(s, T.grenze.haelt, "win");
   } else n.grenzeNaechte = 0;
+}
+
+/** After the win the fog stays quiet: it no longer creeps in (resolveNight keeps only what pushes it back). */
+export const nebelRuhig = (s: RunState): boolean => nebelOf(s).erinnert;
+
+/** The epilogue after the win: the text and a short look back at the run. */
+export function epilog(s: RunState): { titel: string; text: string; rueckblick: string[] } {
+  const n = nebelOf(s);
+  const tage = Math.floor(s.time / BALANCE.daySeconds) + 1;
+  return {
+    titel: T.epilog.titel,
+    text: T.epilog.text,
+    rueckblick: [
+      fill(T.epilog.tage, { Tage: tage }),
+      fill(T.epilog.kodex, { Gesetze: s.codex.length }),
+      fill(T.epilog.seiten, { Seiten: n.fragmente.length, Von: T.fragmente.length }),
+      fill(T.epilog.leute, { Verloren: s.villagers.filter((v) => v.lost).length }),
+    ],
+  };
+}
+
+/** The keeper stays in this world after the epilogue: the fog stays quiet, everything else goes on. */
+export function weiterspielen(s: RunState): void {
+  const n = nebelOf(s);
+  if (!n.erinnert) return;
+  n.epilog = "weiter";
+  log(s, T.epilog.weiter, "win");
 }
 
 /** What the compass shows: the hidden fog component of a fact's brew (null before the compass). */
