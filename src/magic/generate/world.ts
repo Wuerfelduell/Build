@@ -123,7 +123,8 @@ function genMaterialsRing(rng: Rng, axes: readonly Axis[], ring: number, st: Mat
     for (const a of awakeAt(axes, ring)) {
       for (const sg of [1, -1]) {
         if (out.some((m) => m.ring <= ring && m.vec[a]! * sg >= 2)) continue;
-        const fresh = out.filter((m) => m.ring === ring && !pureIds.has(m.id));
+        const keep = out.filter((m) => m.ring === ring && !pureIds.has(m.id) && m.vec[a]! * -sg < 2); // never flip the other sign's extreme
+        const fresh = keep.length ? keep : out.filter((m) => m.ring === ring && !pureIds.has(m.id));
         const from = fresh.filter((m) => m.vec[a] === 0);
         const victim = (from.length ? rng.pick(from) : rng.pick(fresh)) as unknown as { vec: number[] };
         victim.vec[a] = 2 * sg;
