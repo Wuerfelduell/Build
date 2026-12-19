@@ -118,7 +118,8 @@ describe("Nebelgrenze", () => {
   it("the border front is holdable and always faces the hidden axis", () => {
     const f = grenzFront(world);
     expect(f).not.toBeNull();
-    expect(f![world.fog.axis]).not.toBe(0);
+    expect(f!.front[world.fog.axis]).not.toBe(0);
+    expect(f!.potency).toBeGreaterThanOrEqual(1);
   });
   it("path, compass and the win after enough nights", () => {
     const s = newRun("TEST-1", content, { world });

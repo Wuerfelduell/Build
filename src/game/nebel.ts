@@ -13,7 +13,7 @@
 // Numbers in nebel-werte.ts, texts in content/nebel/nebel.json. State lives in RunState.nebel (created on first use,
 // so old saves keep working).
 import { EFFECTS, brew, stream, vesselById, type EffectId, type Experiment, type Outcome, type World } from "../magic/index.ts";
-import { lampHolds, lampNights, lampOK } from "../magic/engine/lamp.ts";
+import { lampNights, lampOK } from "../magic/engine/lamp.ts";
 import { experimentSpace } from "../magic/engine/space.ts";
 import TEXTE from "../../content/nebel/nebel.json" with { type: "json" };
 import { NEBEL } from "./nebel-werte.ts";
@@ -32,8 +32,9 @@ export type NebelState = {
   merkmale: string[];
   /** zu = not yet, offen = path to the border visible, kompass = Nebelkompass found (lamps face the fog's own front). */
   grenze: "zu" | "offen" | "kompass";
-  /** The fog's own front the border lamps must hold (fixed when the compass is found, always holdable). */
+  /** The fog's own front the border lamps must hold, and the lamp strength it needs (fixed when the compass is found, always holdable). */
   grenzFront: number[] | null;
+  grenzStaerke?: number;
   /** Nights in a row the border lamps held. */
   grenzeNaechte: number;
   /** The run is won: the fog gave back what it took. */
@@ -210,42 +211,42 @@ export function lampHoldsTonight(s: RunState, ring: number, fuel: Potion, frame:
   const r = Math.min(ring, 3);
   const exp: Experiment = { ...fuel.exp, vessel: frame, cond: { ...cond, phase: "night" } };
   const o = brew(s.world, exp, { ring: s.ring });
-  return lampOK(o, frontFor(s, ring), ring >= 4 ? NEBEL.grenzeMinStaerke - 1 : r, vesselById(frame).capacity);
+  return lampOK(o, frontFor(s, ring), ring >= 4 ? (nebelOf(s).grenzStaerke ?? NEBEL.grenzeMinStaerke) - 1 : r, vesselById(frame).capacity);
 }
 
 /** Lamps needed to push on from a ring (4 = to win at the border, counted over grenzeNaechte nights). */
 export const lampenNoetig = (ring: number) => NEBEL.lampenFuerRing[Math.min(ring, NEBEL.lampenFuerRing.length - 1)] ?? 3;
 
 /**
- * The fog's own front, made holdable: the generator's late front if some fuel brewable with every ring's materials
- * holds it on every night, otherwise the strongest front on the hidden axis alone that such a fuel holds. The fog
- * axis is always part of it (this is the point of the compass). Null if no fuel can face the hidden axis at all.
+ * The fog's own front, made holdable (MAGIC.md 16.4). Candidates from hardest to easiest: the generator's late front,
+ * the last ring's front plus the hidden axis, then the hidden axis alone (3, 2, 1). For each, the highest lamp
+ * strength (grenzeMinStaerke down to 1) at which some fuel brewable with every ring's materials holds it on every
+ * night. The hidden axis is always part of it: that is what the compass is for. Null if no ward can face it at all.
  */
-export function grenzFront(world: World): number[] | null {
-  const ring = 3;
-  const truth: World = { ...world, laws: world.laws.filter((l) => l.ring <= ring) };
-  const nights = lampNights(world, ring);
+export function grenzFront(world: World): { front: number[]; potency: number } | null {
+  const truth: World = { ...world, laws: world.laws.filter((l) => l.ring <= 3) };
+  const nights = lampNights(world, 3);
   const fogAxis = world.fog.axis;
-  const fuels = experimentSpace(world, ring).filter((e) => {
-    if (e.cond.phase !== "night" || e.probe) return false;
-    const o = brew(truth, { ...e, cond: { ...e.cond, weather: "clear", moon: "new" } }, { ring });
-    return !!o.effect && o.effect.id === "ward" && o.effect.potency >= NEBEL.grenzeMinStaerke && !o.backfire && o.essence[fogAxis] !== 0;
+  const fuels = experimentSpace(world, 3).flatMap((e) => {
+    if (e.cond.phase !== "night" || e.probe) return [];
+    const o = brew(truth, { ...e, cond: { ...e.cond, weather: "clear", moon: "new" } }, { ring: 3 });
+    return o.effect?.id === "ward" && !o.backfire && o.essence[fogAxis] !== 0 ? [{ e, potency: o.effect.potency }] : [];
   });
-  const holds = (f: readonly number[]) => fuels.some((e) => lampHolds(world, NEBEL.grenzeMinStaerke - 1, e, f, nights) && lampHoldsAllRings(world, e, f, nights));
+  const holds = (f: readonly number[], potency: number) => fuels.some((x) => x.potency >= potency && lampHoldsAt(truth, x.e, f, potency, nights));
+  const zero = () => new Array<number>(world.axes.length).fill(0);
+  const candidates: number[][] = [];
   const late = world.fog.fronts[4];
-  if (late && late[fogAxis] !== 0 && holds(late)) return [...late];
-  for (const mag of [3, 2, 1]) for (const sign of [1, -1]) {
-    const f = new Array<number>(world.axes.length).fill(0);
-    f[fogAxis] = sign * mag;
-    if (holds(f)) return f;
-  }
+  if (late && late[fogAxis] !== 0) candidates.push([...late]);
+  const last = world.fog.fronts[3] ?? zero();
+  for (const mag of [2, 1]) for (const sign of [1, -1]) { const f = [...last]; f[fogAxis] = sign * mag; candidates.push(f); }
+  for (const mag of [3, 2, 1]) for (const sign of [1, -1]) { const f = zero(); f[fogAxis] = sign * mag; candidates.push(f); }
+  for (const f of candidates) for (let p = NEBEL.grenzeMinStaerke; p >= 1; p--) if (holds(f, p)) return { front: f, potency: p };
   return null;
 }
-// lampHolds brews with the laws up to the ring it is given; the border uses every ring's laws (ring 3)
-function lampHoldsAllRings(world: World, e: Experiment, f: readonly number[], nights: ReturnType<typeof lampNights>): boolean {
-  const truth: World = { ...world, laws: world.laws.filter((l) => l.ring <= 3) };
+/** Does this fuel hold front f with at least this potency on every night (every ring's laws, its own vessel as frame)? */
+function lampHoldsAt(truth: World, e: Experiment, f: readonly number[], potency: number, nights: ReturnType<typeof lampNights>): boolean {
   const cap = vesselById(e.vessel).capacity;
-  return nights.every((cond) => lampOK(brew(truth, { ...e, cond }, { ring: 3 }) as Outcome, f, NEBEL.grenzeMinStaerke - 1, cap));
+  return nights.every((cond) => lampOK(brew(truth, { ...e, cond }, { ring: 3 }) as Outcome, f, potency - 1, cap));
 }
 
 /** Called when enough lamps hold on the last ring: the path to the border appears (once). */
@@ -261,7 +262,9 @@ export function kompassFinden(s: RunState): string {
   const n = nebelOf(s);
   if (n.grenze === "kompass") return T.ringe[4]!.merkmale[0]!.text;
   n.grenze = "kompass";
-  n.grenzFront = grenzFront(s.world);
+  const gf = grenzFront(s.world);
+  n.grenzFront = gf?.front ?? null;
+  n.grenzStaerke = gf?.potency ?? NEBEL.grenzeMinStaerke;
   s.fog = Math.max(0, s.fog - NEBEL.kompassRelief);
   s.achievements.push("kompass");
   log(s, T.grenze.ziel, "voice");

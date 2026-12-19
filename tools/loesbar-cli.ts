@@ -43,7 +43,7 @@ for (let i = off; i < off + n; i++) {
   // The fog border (late game): its front must be holdable by a fuel from every ring's materials, on every night
   const gf = grenzFront(cw.world);
   allOk &&= !!gf;
-  rows.push(`  Nebelgrenze: ${gf ? `ok · Front ${JSON.stringify(gf)} (Nebelachse ${cw.world.fog.axis})` : "FEHLER: keine Laterne hält die Front des Nebels"}`);
+  rows.push(`  Nebelgrenze: ${gf ? `ok · Front ${JSON.stringify(gf.front)}, Stärke ${gf.potency} (Nebelachse ${cw.world.fog.axis})` : "FEHLER: keine Laterne hält die Front des Nebels"}`);
   console.log(`${seed} (${((Date.now() - t0) / 1000).toFixed(1)} s)\n${rows.join("\n")}`);
 }
 console.log(allOk ? "\nAlles lösbar." : "\nNicht alles lösbar.");

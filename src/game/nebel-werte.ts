@@ -30,7 +30,7 @@ export const NEBEL = {
   lampenFuerRing: [3, 3, 3, 3, 3] as readonly number[],
 
   // ---------- Late game: Nebelgrenze and Nebelkompass ----------
-  /** Potency a lamp needs at the fog border (the fog's own front). */
+  /** Highest potency a lamp at the fog border asks for (lower if no fuel of this world can reach it, see grenzFront). */
   grenzeMinStaerke: 4,
   /** Nights in a row the border lamps must hold until the fog gives up what it took. */
   grenzeNaechte: 3,
