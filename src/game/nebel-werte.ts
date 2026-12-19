@@ -9,8 +9,17 @@ export const NEBEL = {
   zungenChanceProStufe: 0.12,
   /** At most this many tongues at once (never every source of material at once, see nebel.ts). */
   zungenMax: 2,
-  /** Each night a tongue stays, the fog rises by this much. */
+  /** Kinds of tongue, picked evenly: liegt (fog +zungeNebelProNacht a night), zehrt (takes from its place), ruft (fog +zungeRuftNebel). */
+  zungenArten: ["liegt", "liegt", "zehrt", "ruft"] as readonly string[],
+  /** Each night a lying tongue stays, the fog rises by this much. */
   zungeNebelProNacht: 1,
+  /** A calling tongue: fog per night. */
+  zungeRuftNebel: 2,
+  /** A gnawing tongue per night: days a bed's crop falls back, units taken from every source, coins, lamp nights. */
+  zehrtWachstumTage: 1,
+  zehrtQuelle: 2,
+  zehrtMuenzen: 1,
+  zehrtLaterne: 1,
   /** Fog relief when a tongue is driven off. */
   zungeVertriebenRelief: 0,
   /** Minimum potency a tongue asks for, per ring (the potion also needs at least the potency the ring can brew). */
@@ -36,6 +45,9 @@ export const NEBEL = {
   grenzeNaechte: 3,
   /** Anomalien: a brew's fog component from this size on shows its sign even when the fog is thin. */
   anomalieStark: 2,
+  /** The fog wall at the border (after the compass, once a day): kinds of fogtouched material and how many of each. */
+  wandSorten: 2,
+  wandMenge: 2,
   /** Fog relief once the Nebelkompass is found. */
   kompassRelief: 2,
 } as const;

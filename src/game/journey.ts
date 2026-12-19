@@ -1,7 +1,7 @@
 // Expeditions (Seb 2026-12-19): outside Letzthof you only walk a narrow path to a destination after a villager's
 // assignment. Stepping into the fog off the path starts a fight. Pure rules; src/world draws the path.
 import { stream } from "../magic/index.ts";
-import type { Fight } from "../combat/fight.ts";
+import { spoils, type Fight } from "../combat/fight.ts";
 import { KAMPF } from "../combat/werte.ts";
 import type { GameContent } from "./content.ts";
 import { log, matName, type RunState } from "./run.ts";
@@ -77,7 +77,10 @@ export function endJourney(s: RunState): void {
 export function bossAt(s: RunState): number | null {
   const j = s.journey;
   if (!j) return null;
-  const ring = Math.min(j.ring, s.ring);
+  // The Nebelgrenze (ring 4) has its own boss, the Nebelkern, guarding the compass
+  // (only until the compass is found: later visits to the border are for nebelwand's materials)
+  if (j.requestId === GRENZE_ID && nebelOf(s).grenze === "kompass") return null;
+  const ring = j.requestId === GRENZE_ID ? 4 : Math.min(j.ring, s.ring);
   return (s.bossesBeaten ?? []).includes(ring) ? null : ring;
 }
 
@@ -91,6 +94,11 @@ export function afterFight(s: RunState, f: Fight): void {
     s.achievements.push("boss");
     log(s, `${f.creature.name.charAt(0).toUpperCase() + f.creature.name.slice(1)} ist fort. Der Weg hinter ihr liegt offen, und in Letzthof erzählt man es sich bis in die Nacht.`, "win");
   } else if (f.outcome === "won") { s.achievements.push("fight"); log(s, `Du hast ${f.creature.name} im Nebel vertrieben.`, "win"); }
+  if (f.outcome === "won") {
+    const drop = spoils(s.world, f.creature, `${s.seed}:${s.time}:${f.creature.id}`, f.startC);
+    for (const [id, n] of drop) s.stock[id] = (s.stock[id] ?? 0) + n;
+    if (drop.length) log(s, `Wo es stand, liegt etwas im Matsch: ${drop.map(([id, n]) => `${matName(s, id)} (${n})`).join(", ")}. Es war daraus gemacht.`, "win");
+  }
   if (f.outcome === "lost") {
     s.fog = Math.min(10, s.fog + KAMPF.fogOnDefeat);
     s.journey = null;

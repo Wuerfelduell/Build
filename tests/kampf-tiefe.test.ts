@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { generateWorld } from "../src/magic/index.ts";
 import { generateCheckedWorld, solveRing } from "../src/magic/solver/identify.ts";
-import { applyEnvironment, reachableWeapons, endRound, enemyPlan, enemyResolve, fightBot, intentOf, playerAct, rollBoss, rollCreature, spawnBoss, startFight, type Creature, type PotionLike } from "../src/combat/fight.ts";
-import { BESTIARY, bossOfRing, kindsForRing } from "../src/combat/wesen.ts";
+import { applyEnvironment, fightTells, reachableWeapons, spawnCreature, spoils, endRound, enemyPlan, enemyResolve, fightBot, intentOf, playerAct, rollBoss, rollCreature, spawnBoss, startFight, type Creature, type PotionLike } from "../src/combat/fight.ts";
+import { BESTIARY, bossOfRing, kindsForRing, traitName } from "../src/combat/wesen.ts";
 import { KAMPF } from "../src/combat/werte.ts";
 
 const w = generateWorld("KAMPF-1");
@@ -137,5 +137,55 @@ describe("bosses are winnable with what the ring can brew", () => {
       }
       expect(rollBoss(cw.world, r)!.phases.length).toBeGreaterThanOrEqual(3);
     }
+    }, 30_000);
+});
+
+describe("spoils and the Nebelgrenze", () => {
+  it("a beaten creature leaves a material that shares its essence; a boss leaves more", () => {
+    const { world } = generateCheckedWorld("LOESBAR-1");
+    const c = rollCreature(world, 0, "beute", { phase: "night", weather: "clear", moon: "new", fog: "thin" });
+    const drop = spoils(world, c, "k");
+    expect(drop.length).toBe(1);
+    const m = world.materials.find((x) => x.id === drop[0]![0])!;
+    expect(m.vec.some((v, i) => v && c.C[i] && Math.sign(v) === Math.sign(c.C[i]!))).toBe(true);
+    expect(spoils(world, c, "k")).toEqual(drop);
+    const b = rollBoss(world, 0)!;
+    expect(spoils(world, b, "k").reduce((s, [, n]) => s + n, 0)).toBeGreaterThan(1);
   });
+  it("border creatures carry the fog axis, veiled until the compass, and stay winnable", () => {
+    // LOESBAR-0 solves rings 1-3 in a few rolls (LOESBAR-1 needs ~60 for ring 3 under generator v4).
+    let cw = generateCheckedWorld("LOESBAR-0");
+    for (const r of [1, 2, 3]) cw = solveRing(cw.world, r);
+    const w4 = cw.world;
+    const veiled = spawnCreature(w4, 4, "rand");
+    expect(veiled.veiled).toBe(true);
+    expect(veiled.C[w4.fog.axis]).not.toBe(0);
+    expect(fightBot(w4, 4, veiled).won).toBe(true);
+    const f = startFight(w4, 4, veiled, 24, "schleier");
+    expect(fightTells(f).join(" ")).toContain("Nebel");
+    const seen = rollCreature(w4, 4, "rand", { phase: "night", weather: "clear", moon: "new", fog: "thin" }, { kompass: true });
+    expect(seen.veiled).toBe(false);
+    expect(fightTells(startFight(w4, 4, seen, 24, "kompass")).join(" ")).toContain("Kompass");
+    const kern = spawnBoss(w4, 4)!;
+    expect(kern.id).toBe("nebelkern");
+    expect(fightBot(w4, 4, kern).won).toBe(true);
+    }, 90_000);
+});
+
+describe("Spielarten", () => {
+  it("some creatures come with a trait that changes name, numbers and habits; still winnable", () => {
+    expect(traitName("die Ertrunkene", "flinke")).toBe("die flinke Ertrunkene");
+    expect(traitName("eine Vergessene", "uralte")).toBe("eine uralte Vergessene");
+    const { world } = generateCheckedWorld("LOESBAR-0");
+    const cond = { phase: "night", weather: "clear", moon: "new", fog: "thin" } as const;
+    const rolled = Array.from({ length: 40 }, (_, i) => rollCreature(world, 0, `art${i}`, cond));
+    const withTrait = rolled.filter((c) => c.trait);
+    expect(withTrait.length).toBeGreaterThan(3);
+    expect(withTrait.length).toBeLessThan(rolled.length);
+    const flink = withTrait.find((c) => c.trait === "flink");
+    if (flink) expect(flink.attacks).toBeGreaterThan(1);
+    for (const c of withTrait) expect(c.name.split(" ").length).toBe(3);
+    expect(rollCreature(world, 0, "art3", cond)).toEqual(rolled[3]);
+    for (let i = 0; i < 10; i++) expect(fightBot(world, 0, spawnCreature(world, 0, `art${i}`, cond)).won).toBe(true);
+  }, 60_000);
 });

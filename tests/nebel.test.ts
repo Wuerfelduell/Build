@@ -35,7 +35,32 @@ describe("Nebelzungen", () => {
     const z = nebelOf(s).zungen[0]!;
     expect(z).toBeTruthy();
     expect(blockiert(s, z.ort)).toBeTruthy();
-    expect(nebelNacht(s, 99)).toBeGreaterThanOrEqual(NEBEL.zungeNebelProNacht);
+    const want = z.art === "zehrt" ? 0 : z.art === "ruft" ? NEBEL.zungeRuftNebel : NEBEL.zungeNebelProNacht;
+    expect(nebelNacht(s, 99)).toBeGreaterThanOrEqual(want);
+  });
+  it("gnawing tongues take from their place, calling ones raise the fog more", () => {
+    const s = newRun("TEST-1", content, { world });
+    s.coins = 5;
+    s.sources = Object.fromEntries(Object.keys(s.sources).map((k) => [k, 4]));
+    s.lamps.push({ id: 900, ring: 0, frame: "clay", fuel: {} as never, nightsLeft: 4, lastNight: null });
+    const n = nebelOf(s);
+    n.zungen.push({ id: 901, ort: "kraemer", effect: "ward", potency: 1, day: 1, art: "zehrt" }, { id: 902, ort: "brunnen", effect: "ward", potency: 1, day: 1, art: "zehrt" });
+    expect(nebelNacht(s, 50)).toBe(0);
+    expect(s.coins).toBe(5 - NEBEL.zehrtMuenzen);
+    expect(Object.values(s.sources).every((v) => v === 4 - NEBEL.zehrtQuelle)).toBe(true);
+    n.zungen = [{ id: 903, ort: "laterne", effect: "ward", potency: 1, day: 1, art: "ruft" }];
+    expect(nebelNacht(s, 51)).toBe(NEBEL.zungeRuftNebel);
+    n.zungen = [{ id: 904, ort: "laterne", effect: "ward", potency: 1, day: 1, art: "zehrt" }];
+    nebelNacht(s, 52);
+    expect(s.lamps[0]!.nightsLeft).toBe(4 - NEBEL.zehrtLaterne);
+  });
+  it("fog at the lamp posts stops lighting new lamps", async () => {
+    const { lightLamp } = await import("../src/game/run.ts");
+    const s = newRun("TEST-1", content, { world });
+    nebelOf(s).zungen.push({ id: 905, ort: "laterne", effect: "ward", potency: 1, day: 1 });
+    const p = potionFrom(s, brewableNow(s)[0]!.effect, 1);
+    expect(lightLamp(s, p.id, "clay").ok).toBe(false);
+    expect(s.potions).toContain(p);
   });
   it("never come below their fog level", () => {
     const s = newRun("TEST-1", content, { world });
@@ -130,6 +155,18 @@ describe("Nebelgrenze", () => {
     arrive(s, content);
     expect(nebelOf(s).grenze).toBe("kompass");
     expect(nebelOf(s).grenzFront).not.toBeNull();
+    // Back at the border: the fog wall gives fogtouched things once a day
+    const before = { ...s.stock };
+    const t1 = arrive(s, content);
+    const gained = Object.keys(s.stock).filter((k) => (s.stock[k] ?? 0) > (before[k] ?? 0));
+    if (s.world.materials.some((m) => m.ring <= s.ring && m.vec[s.world.fog.axis] !== 0)) {
+      expect(gained.length).toBeGreaterThan(0);
+      for (const k of gained) expect(s.world.materials.find((m) => m.id === k)!.vec[s.world.fog.axis]).not.toBe(0);
+    }
+    expect(t1).toBeTruthy();
+    const again = { ...s.stock };
+    arrive(s, content);
+    expect(s.stock).toEqual(again);
     for (let i = 0; i < NEBEL.grenzeNaechte; i++) grenzeNacht(s, 3);
     expect(nebelOf(s).erinnert).toBe(true);
     expect(nebelOf(s).epilog).toBe("offen");
@@ -178,10 +215,11 @@ describe("Merkmale auf Nebelpfaden", () => {
   it("every path has a landmark on the path, reachable from the gate", () => {
     for (let ring = 0; ring <= 4; ring++) for (let i = 0; i < 20; i++) {
       const k = makePfad(`P${i}`, ring, "witness");
-      const m = k.spots.find((sp) => sp.kind === "merkmal");
-      expect(m).toBeTruthy();
-      expect(k.tiles[m!.y * k.w + m!.x]).not.toBe(10); // not fog
-      expect(m!.label).toBe(merkmalFuer(`P${i}`, ring).name);
+      const ms = k.spots.filter((sp) => sp.kind === "merkmal");
+      expect(ms.length).toBe(ring >= 4 ? 2 : 1);
+      for (const m of ms) expect(k.tiles[m.y * k.w + m.x]).not.toBe(10); // not fog
+      expect(ms[0]!.label).toBe(merkmalFuer(`P${i}`, ring).name);
+      if (ms[1]) expect(ms[1].index).not.toBe(ms[0]!.index);
     }
   });
   it("the first landmark of a ring gives the old keeper's page once", () => {

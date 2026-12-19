@@ -60,6 +60,13 @@ for (let i = off; i < off + n; i++) {
   }
   // The fog border (late game): its front must be holdable by a fuel from every ring's materials, on every night
   const gf = grenzFront(cw.world);
+  // Fights on the border path (veiled, no compass yet) and the Nebelkern guarding the compass
+  let grenzWins = 0;
+  for (let k = 0; k < 10; k++) if (fightBot(cw.world, 4, spawnCreature(cw.world, 4, `grenze${k}`)).won) grenzWins++;
+  const kern = spawnBoss(cw.world, 4);
+  const kernOk = !!kern && fightBot(cw.world, 4, kern).won;
+  allOk &&= grenzWins === 10 && kernOk;
+  rows.push(`  Grenzkämpfe: ${grenzWins}/10 · Nebelkern ${kernOk ? "schlagbar" : "FEHLER"}`);
   allOk &&= !!gf;
   rows.push(`  Nebelgrenze: ${gf ? `ok · Front ${JSON.stringify(gf.front)}, Stärke ${gf.potency} (Nebelachse ${cw.world.fog.axis})` : "FEHLER: keine Laterne hält die Front des Nebels"}`);
   console.log(`${seed} (${((Date.now() - t0) / 1000).toFixed(1)} s)\n${rows.join("\n")}`);

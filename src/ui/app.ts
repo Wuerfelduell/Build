@@ -6,7 +6,7 @@ import { clockText, moonOf } from "../game/clock.ts";
 import type { GameContent } from "../game/content.ts";
 import { day, phase, type LogEntry, type RunState } from "../game/run.ts";
 import { button, h, meter } from "./dom.ts";
-import { icon, type IconName } from "./icons.ts";
+import { art, icon, type IconName } from "./icons.ts";
 import { Bench } from "./werkbank.ts";
 import { kettleScreen } from "./rezeptbuch.ts";
 import { Notebook } from "./notizbuch.ts";
@@ -58,6 +58,7 @@ export class App {
   private hud=document.getElementById("hud")!;
   private toastBox=document.getElementById("toast")!;
   private stats=h("div","hud-stats");
+  private coin=art("ui:coin","log");
   private mobileFog=h("div","hud-mobile-fog");
   private body=h("div","body");
   private nav=h("nav","book-tabs");
@@ -81,12 +82,14 @@ export class App {
     for(const [tab,label,key,symbol] of TABS){
       const b=button("",()=>this.open(tab),{key:"tab-"+tab,title:label+" ("+key+")"});
       b.dataset.tab=tab;
+      b.setAttribute("aria-label",label);
+      b.setAttribute("aria-keyshortcuts",key);
       b.append(icon(symbol),h("span","tab-name",label),h("kbd","",key));
       this.nav.append(b);
     }
     const close=button("Schließen",()=>this.close(),{cls:"close-button",title:"Esc",key:"close"});
     close.append(h("kbd","","Esc"));
-    const header=h("header","book-header",h("div","binding",h("span","","Die letzte Werkstatt"),close),this.nav);
+    const header=h("header","book-header",h("div","binding",art("ui:bench","flask"),h("span","","Die letzte Werkstatt"),close),this.nav);
     this.panel.setAttribute("aria-label","Bücher der Werkstatt");
     this.panel.append(header,this.body);
     this.toastBox.setAttribute("role","status");
@@ -161,7 +164,15 @@ export class App {
     const s=this.s,location={werkstatt:"Werkstatt",garten:"Garten",dorf:"Letzthof"}[this.g.where];
     const fog=()=>meter(s.fog,BALANCE.fogLossLevel,s.fog>=7?"high-fog":"fog-meter","Nebelstufe");
     const stat=(label:string,value:string|number)=>h("span","hud-stat",h("span","hud-label",label),h("strong","",value));
-    this.stats.replaceChildren(stat("Tag",day(s)),stat(clockText(s.time),PHASE_LABEL[phase(s)]),stat("Wetter",WEATHER_LABEL[s.weather]),stat("Mond",MOON_LABEL[moonOf(day(s))]),h("span","hud-stat fog-stat",h("span","hud-label","Nebel "+s.fog+"/"+BALANCE.fogLossLevel),fog()),stat("Ring",s.ring),stat("Münzen",s.coins),stat("Ort",location));
+    const coins=stat("Münzen",s.coins);
+    coins.prepend(this.coin);
+    this.stats.replaceChildren(
+      h("div","hud-group hud-clock",stat("Tag",day(s)),stat(clockText(s.time),PHASE_LABEL[phase(s)])),
+      h("div","hud-group",stat("Wetter",WEATHER_LABEL[s.weather]),stat("Mond",MOON_LABEL[moonOf(day(s))])),
+      h("span","hud-stat fog-stat",h("span","hud-label","Nebel "+s.fog+"/"+BALANCE.fogLossLevel),fog()),
+      h("div","hud-group",stat("Ring",s.ring),coins),
+      h("div","hud-group",stat("Ort",location))
+    );
     this.mobileFog.replaceChildren(h("span","hud-label","Nebel "+s.fog+"/"+BALANCE.fogLossLevel),fog());
     this.pauseButton.textContent=this.g.paused?"Fortsetzen":"Pause";
     this.pauseButton.setAttribute("aria-pressed",String(this.g.paused));

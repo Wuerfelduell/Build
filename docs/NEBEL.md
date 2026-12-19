@@ -30,6 +30,20 @@ braubar ist (`brewableNow`), bevorzugt Wirkungen, die der Hüter schon kennt. Li
 muss das Heilmittel aus dem Vorrat (oder Pflanzen) braubar sein. Es liegen nie mehr als `zungenMax` Zungen, und
 nie gleichzeitig alle Beete und der Brunnen.
 
+**Arten** (`zungenArten`): *liegt* (Nebel +1 pro Nacht), *ruft* (Nebel +2), *zehrt* (kein Extra-Nebel, nimmt aber
+jede Nacht etwas: Beet wächst einen Tag zurück, Quellen verlieren, der Krämer eine Münze, Laternen eine Nacht).
+Orte: Beete, Brunnen, Krämer und die Laternenpfähle (dort lässt sich keine neue Laterne anzünden). Jede Art und
+jeder Ort hat mehrere Texte.
+
+## Anomalien und Nebelkompass
+
+Die Gesetze lesen die verborgene Achse nie, der Nebel schon: Ein Gebräu mit Nebelanteil zeigt in einer Nacht mit
+dichtem Nebel (oder mit Nebelanteil ab `anomalieStark`, bei jedem Wetter) ein Zeichen, das zu keinem Gesetz passt.
+Welches Zeichen zu welcher Richtung gehört, legt jede Welt fest. Das Zeichen gehört nicht zur Beobachtung, mit der
+das Notizbuch rechnet, und widerspricht deshalb nie einer Theorie. Nach dem Kompass zeigt das Notizbuch den Wert
+(`anomalie`, `anomalien`, `kompassWert`, `kompassText`), und die Laternenseite zeigt die Grenzfront in
+Kompassworten.
+
 ## Bannzeichen
 
 Ein Fläschchen mit Bannen, Versiegeln oder Abwehren an einem freien Ort hält Zungen dort
@@ -61,5 +75,5 @@ Fehler, wenn gar keine Laterne der Nebelachse widersprechen kann.
 ## Offen
 
 - Nach dem Sieg (Seb): Epilog mit Rückblick, dann neue Welt oder bleiben (Nebel bleibt ruhig). Erledigt.
-- Kompass und Anomalien im Notizbuch anzeigen (UI).
-- Nebelzungen auf Häusern und an Laternenpfählen.
+- Nebelzungen an Häusern (braucht einen Ort-Bildschirm fürs Haus).
+- Echte Nebelgesetze im Generator (die verborgene Achse in Gesetzen), Sache des Kern-Threads.

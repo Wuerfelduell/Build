@@ -115,7 +115,7 @@ export const BESTIARY: readonly KindDef[] = [
   },
   // ---------- Ring 1: packs, forms and areas ----------
   {
-    id: "nachhallding", name: "das Nachhallding", rings: [1, 3], hp: 0.9, dmg: 0.8, curse: "taub",
+    id: "nachhallding", name: "das Nachhallding", rings: [1, 4], hp: 0.9, dmg: 0.8, curse: "taub",
     intro: "Jedes Geräusch, das du machst, kommt einen Atemzug später von ihm zurück.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 2, ruf: 2 }, text: "" },
@@ -141,7 +141,7 @@ export const BESTIARY: readonly KindDef[] = [
   },
   // ---------- Ring 2: weather and moon change them, prepare per night ----------
   {
-    id: "vergessene", name: "eine Vergessene", rings: [2, 3], hp: 1.1, dmg: 1, curse: "faeule",
+    id: "vergessene", name: "eine Vergessene", rings: [2, 4], hp: 1.1, dmg: 1, curse: "faeule",
     intro: "Sie trägt ein Kleid aus Letzthof. Niemand weiß mehr ihren Namen.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 2, haut: 1, fluch: 1 }, text: "" },
@@ -150,7 +150,7 @@ export const BESTIARY: readonly KindDef[] = [
     ],
   },
   {
-    id: "gesichtslos", name: "der Gesichtslose", rings: [2, 3], hp: 1, dmg: 1.1, curse: "taub",
+    id: "gesichtslos", name: "der Gesichtslose", rings: [2, 4], hp: 1, dmg: 1.1, curse: "taub",
     intro: "Er dreht sich zu dir. Es dauert lange, bis du merkst, dass er kein Gesicht hat.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 2, schwinden: 1, fluch: 1 }, text: "" },
@@ -167,7 +167,7 @@ export const BESTIARY: readonly KindDef[] = [
   },
   // ---------- Ring 3: exceptions, mimics, doubt your assumptions ----------
   {
-    id: "gliederbuendel", name: "das Gliederbündel", rings: [3, 3], hp: 1.2, dmg: 1,
+    id: "gliederbuendel", name: "das Gliederbündel", rings: [3, 4], hp: 1.2, dmg: 1,
     intro: "Knochen und Äste, mit nassem Strick zusammengeschnürt. Es kriecht, und es klappert.",
     phases: [
       { at: 1, shift: "none", behaviours: { ruf: 2, schlag: 1, haut: 1 }, text: "" },
@@ -215,16 +215,54 @@ export const BESTIARY: readonly KindDef[] = [
   },
   // Ring 4: the end of the fog (hidden axis revealed). Uses Ring 3 numbers until Ring 4 exists.
   {
-    id: "nebelkern", name: "der Nebelkern", rings: [4, 4], boss: true, hp: 2.8, dmg: 0.9, curse: "taub", axes: 1,
+    id: "nebelkern", name: "der Nebelkern", rings: [4, 4], boss: true, hp: 2.3, dmg: 0.8, curse: "taub", axes: 1,
     intro: "Eine Kugel aus Nebel mit einem dunklen Kern. Aus ihr tauchen Gesichter auf, und du kennst einige davon.",
     phases: [
       { at: 1, shift: "none", behaviours: { ruf: 2, schlag: 1, fluch: 1 }, text: "" },
       { at: 0.75, shift: "wake", behaviours: { schwinden: 1, haut: 1, schlag: 2 }, text: "Ein Gesicht aus Letzthof löst sich aus {name}. Es ruft deinen Namen." },
       { at: 0.5, shift: "mimic", behaviours: { sammeln: 2, saugen: 1, schlag: 1 }, text: "{Name} hat sich gemerkt, was du getrunken hast." },
-      { at: 0.25, shift: "flip", behaviours: { schlag: 2, saugen: 1, sammeln: 1 }, attacks: 1, text: "Der Kern bricht auf. Darin ist nichts. Es kämpft trotzdem weiter." },
+      { at: 0.25, shift: "flip", behaviours: { schlag: 2, saugen: 1, sammeln: 1 }, text: "Der Kern bricht auf. Darin ist nichts. Es kämpft trotzdem weiter." },
     ],
   },
 ];
+
+/**
+ * Spielarten: a creature may come with a trait that shifts its numbers and habits, so the same kind plays differently.
+ * The adjective goes in front of the noun ("die flinke Ertrunkene"); weak ending -e works after der/die/das/eine.
+ */
+export type Trait = {
+  readonly id: string;
+  /** Adjective stem with ending, as it stands after the article. */
+  readonly adj: string;
+  readonly hp?: number;
+  readonly dmg?: number;
+  readonly attacks?: number;
+  /** Added to every phase's behaviour weights. */
+  readonly behaviours?: Partial<Record<Behaviour, number>>;
+  /** Gives a curse to a kind that has none. */
+  readonly curse?: Curse;
+  /** Shown after the intro. */
+  readonly text: string;
+  /** Lowest ring it appears in. */
+  readonly minRing: number;
+};
+
+export const TRAITS: readonly Trait[] = [
+  { id: "flink", adj: "flinke", hp: 0.8, attacks: 1, minRing: 0, text: "Es bewegt sich ruckartig, zu schnell für etwas so Nasses." },
+  { id: "uralt", adj: "uralte", hp: 1.3, dmg: 0.9, behaviours: { haut: 2 }, minRing: 0, text: "Moos wächst darauf. Es ist schon sehr lange im Nebel." },
+  { id: "hungrig", adj: "hungrige", behaviours: { saugen: 3 }, minRing: 0, text: "Es starrt auf deinen Hals." },
+  { id: "laut", adj: "rufende", behaviours: { ruf: 3 }, minRing: 1, text: "Hinter ihm im Nebel antwortet etwas, jedes Mal, wenn es atmet." },
+  { id: "fluesternd", adj: "flüsternde", behaviours: { fluch: 3 }, curse: "taub", minRing: 1, text: "Es flüstert ununterbrochen. Du verstehst Bruchstücke deines Namens." },
+  { id: "geduldig", adj: "geduldige", dmg: 1.1, behaviours: { sammeln: 3 }, minRing: 1, text: "Es wartet. Es hat Zeit." },
+  { id: "verblassend", adj: "verblassende", hp: 0.9, behaviours: { schwinden: 3 }, minRing: 2, text: "An den Rändern ist es kaum noch da." },
+  { id: "verwest", adj: "verweste", curse: "faeule", behaviours: { fluch: 2 }, minRing: 2, text: "Es riecht süß und falsch." },
+];
+
+/** Chance that a creature of a ring has a trait (bosses never do). */
+export const TRAIT_CHANCE = [0.3, 0.45, 0.6, 0.75, 0.75];
+
+/** "die Ertrunkene" + "flinke" → "die flinke Ertrunkene". */
+export const traitName = (name: string, adj: string) => { const i = name.indexOf(" "); return i < 0 ? `${adj} ${name}` : `${name.slice(0, i)} ${adj} ${name.slice(i + 1)}`; };
 
 export const kindsForRing = (ring: number) => BESTIARY.filter((k) => !k.boss && ring >= k.rings[0] && ring <= k.rings[1]);
 export const bossOfRing = (ring: number) => BESTIARY.find((k) => k.boss && ring >= k.rings[0] && ring <= k.rings[1]) ?? null;

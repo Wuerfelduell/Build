@@ -81,7 +81,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
       case "ziel": {
         // The ring's boss guards the first destination of that ring (docs/KAMPF.md)
         const bossRing = s.journey && !s.requests.find((r) => r.id === s.journey!.requestId)?.journeyDone ? bossAt(s) : null;
-        const boss = bossRing !== null && !fighting ? spawnBoss(s.world, bossRing, conditions(s)) : null;
+        const boss = bossRing !== null && !fighting ? spawnBoss(s.world, bossRing, conditions(s), { kompass: nebelOf(s).grenze === "kompass" }) : null;
         if (boss) {
           fight(boss, (done) => {
             if (done.outcome === "won") { const text = arrive(s, g.c); if (text) g.toast(text, "voice"); }
@@ -144,8 +144,9 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
     const s = g.s, j = s.journey;
     if (fighting || !j) return;
     // Creatures are as strong as what you can brew: never above the ring you have opened. Tonight shapes them.
-    const ring = Math.min(j.ring, s.ring);
-    const c = spawnCreature(s.world, ring, `${j.requestId}:${tile.x},${tile.y}`, conditions(s));
+    // On the path to the Nebelgrenze they carry the fog axis, veiled until the Nebelkompass (docs/KAMPF.md).
+    const ring = j.requestId === GRENZE_ID ? 4 : Math.min(j.ring, s.ring);
+    const c = spawnCreature(s.world, ring, `${j.requestId}:${tile.x},${tile.y}`, conditions(s), { kompass: nebelOf(s).grenze === "kompass" });
     fight(c, (done) => {
       if (done.outcome === "won") scene!.clearFog(tile);
       if (done.outcome !== "lost") scene!.pushBack(n);
