@@ -14,7 +14,7 @@ Seb (2026-12-19): Icons aus Nebelakten übernehmen, wo sie passen; Gebiete, Kach
 | Bereich | Vorhanden | Fehlt (SVG-Ersatz) |
 |---|---|---|
 | Zutaten | 37 von 60 | Aschenmoos, Reifbeere, Grabkreide, Talg, Bilsenkraut, Bienenwachs, Flussschlamm, Brennnessel, Hagebutte, Holunder, Spinnweb, Kreide, Kalk, Weidenrinde, Eichengalle, Tollkirsche, Zinnober, Rost, Lehm, Milchzahn, Taubenei, Glimmer, Bleikugel |
-| Gefäße | Tonschale, Glaskolben, Kupferkessel, Silberschale | Eisentopf, Knochenbecher |
+| Gefäße | Tonschale, Glaskolben, Kupferkessel, Silberschale | Eisentopf, Knochenbecher, Zinnkrug, Steinschale, Bernsteinphiole |
 | Instrumente | Rauchglas, Stimmgabel, Riechsalz, Waage, Senklot, Schattenuhr | Instrument für Licht (GLOW), Quecksilberthermometer (HEAT) |
 | Reiter und Knöpfe | Werkbank (Fläschchen), Notizbuch, Anliegen (Auftrag), Vorrat (Kelle), Laternen, Protokoll | Lehrbuch (Auge), Schloss, Schild |
 | Anliegen | erledigt, gescheitert | offen mit Frist |
