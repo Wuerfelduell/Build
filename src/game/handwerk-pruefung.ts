@@ -32,9 +32,13 @@ export function solvableInWeather(s: RunState, r: Request, weather: Weather): bo
   return outcomesIn(s, weather).some((o) => inTime(o._exp) && checkNeeds(s, r, potionLike(s, o, o._exp), "any").ok);
 }
 
-/** Weathers in which the request cannot be met (empty: weatherproof). */
+/** Weathers that change brews in this ring (only weather laws read the weather). */
+export const weathersInPlay = (s: RunState): Weather[] =>
+  WEATHERS.filter((w) => w !== "clear" && s.world.laws.some((l) => l.ring <= s.ring && l.template === "weatherLaw" && l.params.weather === w));
+
+/** Weathers in which the request cannot be met (empty: weatherproof). Clear weather is run.ts's own check. */
 export function badWeathers(s: RunState, r: Request): Weather[] {
-  return WEATHERS.filter((w) => !solvableInWeather(s, r, w));
+  return weathersInPlay(s).filter((w) => !solvableInWeather(s, r, w));
 }
 
 /** Processes the ring's recipes may use whose station is not usable yet (empty: fine). */
