@@ -18,7 +18,8 @@ export class Books {
     const requestCard=(ar:ActiveRequest,active:boolean)=>{
       const person=villagerOf(c,ar.villager),req=c.requests.find(r=>r.id===ar.request);
       const left=ar.deadline===null?null:ar.deadline-day(s), status={open:"Offen",done:"Erledigt",failed:"Gescheitert",expired:"Verfallen"}[ar.status];
-      const node=card(h("div","person-head",icon("hand"),h("div","",h("h3","",person?.name??"Unbekannt"),h("span","dim",person?.trade??"")),h("span",left!==null&&left<=1&&active?"danger small":"small dim",active ? left===null?"Ohne Frist":left<=0?"Frist: heute Nacht":`Noch ${left} ${left===1?"Tag":"Tage"}`:status)),
+      const sign=active ? icon("hand") : art(ar.status==="done"?"req:done":"req:failed","hand");
+      const node=card(h("div","person-head",sign,h("div","",h("h3","",person?.name??"Unbekannt"),h("span","dim",person?.trade??"")),h("span",left!==null&&left<=1&&active?"danger small":"small dim",active ? left===null?"Ohne Frist":left<=0?"Frist: heute Nacht":`Noch ${left} ${left===1?"Tag":"Tage"}`:status)),
         h("p","symptom",ar.symptom),h("div","speech",...ar.lines.map(line=>h("blockquote","","„"+line+"“"))));
       if(active){
         const choice=this.selection("delivery-"+ar.id,"Fläschchen für "+(person?.name??"Anliegen"),potionOptions(s));
@@ -39,10 +40,11 @@ export class Books {
   stores(v:View) {
     const {g}=v,s=g.s, outside=g.where!=="werkstatt";
     const stock=h("div","stock-list",...Object.entries(s.stock).filter(([,n])=>n>0).map(([m,n])=>h("span","chip",art("mat:"+m,"flask"),matName(s,m)+" ×"+n)));
-    const sources=Object.entries(s.sources).map(([m,n])=>card(h("div","item-head",art("mat:"+m,"flask"),h("strong","",matName(s,m)),h("span","dim small",n+" bereit")),button("Sammeln",()=>{if(g.where==="werkstatt")return;const count=gather(s,m);v.changed(count?`${count}× ${matName(s,m)} gesammelt.`:"Hier ist nichts mehr.");},{disabled:!outside||!n,key:"gather-"+m})));
+    const sources=Object.entries(s.sources).map(([m,n])=>card(h("div","item-head",art("mat:"+m,"flask"),h("div","",h("strong","",matName(s,m)),h("span","dim small",n+" bereit"))),button("Sammeln",()=>{if(g.where==="werkstatt")return;const count=gather(s,m);v.changed(count?`${count}× ${matName(s,m)} gesammelt.`:"Hier ist nichts mehr.");},{disabled:!outside||!n,key:"gather-"+m})));
     const plants=s.world.materials.filter(m=>m.plant&&(s.stock[m.id]??0)>0).map(m=>[m.id,m.name] as const);
     const beds=s.beds.map((b,i)=>{
-      const node=card(h("div","item-head",icon("sprout"),h("strong","","Beet "+(i+1))));
+      const plantIcon=b.material ? art("mat:"+b.material,"sprout") : icon("sprout");
+      const node=card(h("div","item-head",plantIcon,h("strong","","Beet "+(i+1))));
       if(b.material){
         const left=Math.max(0,BALANCE.growDays-(day(s)-b.planted));
         node.append(h("p","",matName(s,b.material)),left?h("p","dim",`Wächst · noch ${left} ${left===1?"Tag":"Tage"}`):h("p","success","Reif"),
@@ -52,10 +54,10 @@ export class Books {
         node.append(h("p","dim","Das Beet liegt leer."),field("Saatgut",sel),button("Pflanzen",()=>{const ok=plant(s,i,sel.value);v.changed(ok?"Gesät.":"Das lässt sich nicht säen.",ok?"info":"danger");},{disabled:!plants.length,key:"plant-"+i}));
       }return node;
     });
-    const buy=(name:string,description:string,price:number,owned:boolean,action:()=>void,key:string,pic?:Element)=>card(h("div","item-head",pic??null,h("strong","",name),h("span","dim",owned?"✓ Gekauft":price+" Münzen")),h("p","small dim",description),!owned?button("Kaufen",action,{disabled:s.coins<price,key}):null);
+    const buy=(name:string,description:string,price:number,owned:boolean,action:()=>void,key:string,pic:Element)=>card(h("div","item-head",pic,h("div","",h("strong","",name),h("span","dim",owned?"✓ Gekauft":price+" Münzen"))),h("p","small dim",description),!owned?button("Kaufen",action,{disabled:s.coins<price,key}):null);
     const instruments=channels(s).map(ch=>buy(INSTRUMENT_FOR[ch].name,"Zeigt "+CHANNEL_LABEL[ch]+" genau.",INSTRUMENT_FOR[ch].price,s.instruments.includes(ch),()=>{if(buyInstrument(s,ch))v.changed("Neues Instrument: "+INSTRUMENT_FOR[ch].name+".","win");},"instrument-"+ch,art("ins:"+ch,"eye")));
     const vessels=VESSELS.filter(x=>x.ring<=s.ring&&s.world.vessels.includes(x.id)).map(x=>buy(x.name,"Gefäß für die Werkbank",x.price,s.vessels.includes(x.id),()=>{if(buyVessel(s,x.id))v.changed("Neues Gefäß: "+x.name+".","win");},"buy-"+x.id,art("ves:"+x.id,"flask")));
-    return h("section","stores",heading("Vorrat & Garten"),h("h3","","Vorrat"),stock.childNodes.length?stock:empty("Der Vorrat ist leer."),h("h3","","Wegrand und Brunnen"),outside?null:h("p","notice","Sammeln geht nur draußen im Dorf."),h("div","item-grid",...sources),h("h3","","Beete"),h("div","item-grid",...beds),h("h3","","Krämer · "+s.coins+" Münzen"),h("h4","","Instrumente"),h("div","item-grid",...instruments),h("h4","","Gefäße"),h("div","item-grid",...vessels));
+    return h("section","stores",heading("Vorrat & Garten"),h("h3","","Vorrat"),stock.childNodes.length?stock:empty("Der Vorrat ist leer."),h("h3","","Wegrand und Brunnen"),outside?null:h("p","notice","Sammeln geht nur draußen im Dorf."),h("div","item-grid",...sources),h("h3","","Beete"),h("div","item-grid beds",...beds),h("h3","","Krämer · "+s.coins+" Münzen"),h("h4","","Instrumente"),h("div","item-grid",...instruments),h("h4","","Gefäße"),h("div","item-grid",...vessels));
   }
   lamps(v:View) {
     const s=v.g.s;
@@ -71,7 +73,8 @@ export class Books {
     const lamps=[...s.lamps].sort((a,b)=>Number(b.lastNight===true)-Number(a.lastNight===true));
     const progress=h("div","lamp-progress",...Array.from({length:count},(_,i)=>{
       const lamp=lamps[i];
-      const slot=h("span",lamp?.lastNight===true?"lit":lamp?"kindled":"unlit",icon("lantern"));
+      const burning=lamp && lamp.nightsLeft>0 && lamp.lastNight!==false;
+      const slot=h("span",burning ? lamp.lastNight===true?"lit":"kindled" : "unlit",icon("lantern"));
       slot.title=!lamp?"Nicht entzündet":lamp.lastNight===true?"Hielt letzte Nacht":lamp.lastNight===false?"Flackerte letzte Nacht":"Noch nicht erprobt";
       return slot;
     }));
@@ -80,11 +83,23 @@ export class Books {
     const fuel=this.selection("lamp-fuel","Brennstoff",potionOptions(s),v.refresh);
     const frame=this.selection("lamp-frame","Rahmen",vesselOptions(s),v.refresh);
     const potion=s.potions.find(p=>String(p.id)===fuel.value);
+    const frameName=(id:string)=>VESSELS.find(x=>x.id===id)?.name??id;
+    const frameLine=(id:string)=>h("div","item-head",art("ves:"+id,"flask"),h("strong","",frameName(id)+" als Rahmen"));
+    const filling=(name:string)=>h("p","lamp-detail",icon("flask"),name);
+    const burned=s.lampNights.filter(n=>n.burnedOut).slice(-5).reverse();
     return h("section","lamps",heading("Nebellaternen"),card(h("h3","","Der Nebel an diesem Ring"),front.length?h("ul","front",...front):empty("Still.")),
       card(progress,h("p","","3 brennende Laternen öffnen den nächsten Ring."),h("p","small dim",`${lamps.length} entzündet · ${working} hielten letzte Nacht. Sie müssen in derselben Nacht halten.`)),
-      h("h3","","Brennende Laternen"),...s.lamps.map(l=>card(h("div","item-head",icon("lantern"),h("strong","","Laterne im "+VESSELS.find(x=>x.id===l.frame)?.name+"-Gestell")),h("p","",l.fuel.name+" · "+potionReading(s,l.fuel)),h("p","dim",`Ring ${l.ring} · noch ${l.nightsLeft} ${l.nightsLeft===1?"Nacht":"Nächte"}`),h("p",l.lastNight===true?"success":l.lastNight===false?"danger":"dim","Letzte Nacht: "+(l.lastNight===null?"noch nicht erprobt":l.lastNight?"hielt":"flackerte")))),
+      h("h3","","Brennende Laternen"),
+      ...s.lamps.map(l=>card(frameLine(l.frame),filling(l.fuel.name+" · "+potionReading(s,l.fuel)),
+        h("p","dim",`Ring ${l.ring} · noch ${l.nightsLeft} ${l.nightsLeft===1?"Nacht":"Nächte"}`),
+        h("p",l.lastNight===true?"success":l.lastNight===false?"danger":"dim","Letzte Nacht: "+(l.lastNight===null?"noch nicht erprobt":l.lastNight?"hielt":"flackerte")))),
       s.lamps.length?null:empty("Keine Laterne brennt."),
-      ...(()=>{const out=s.lampNights.filter(n=>n.burnedOut).slice(-5).reverse();return out.length?[h("h3","","Heruntergebrannt"),...out.map(n=>card(h("div","item-head",icon("lantern"),h("strong","",`${n.fuelName} im ${VESSELS.find(x=>x.id===n.frame)?.name??n.frame}-Gestell`)),h("p",n.held?"success":"danger",`Letzte Nacht (Tag ${n.day}): ${n.held?"hielt":"flackerte"}, dann erloschen.`)))]:[];})(),card(h("h3","","Laterne anzünden"),field("Fläschchen",fuel),field("Rahmen",frame),
+      burned.length?h("h3","","Heruntergebrannt"):null,
+      ...burned.map(n=>card(frameLine(n.frame),filling(n.fuelName),
+        h("p",n.held?"success":"danger",`Letzte Nacht (Tag ${n.day}): ${n.held?"hielt":"flackerte"}, dann erloschen.`))),
+      card(h("h3","","Laterne anzünden"),
+        h("div","lamp-choice",icon("flask"),field("Fläschchen",fuel)),
+        h("div","lamp-choice",art("ves:"+frame.value,"flask"),field("Rahmen",frame)),
       potion&&frame.value?h("p","notice",lampTest(s,potion,frame.value)?"Es könnte halten.":"Es wird nicht halten."):empty("Du brauchst Brennstoff."),button("Anzünden",()=>{const r=lightLamp(s,Number(fuel.value),frame.value);v.changed(r.text,r.ok?"win":"fog");},{disabled:!potion||!frame.value,cls:"primary",key:"light"})));
   }
   textbook(v:View) {

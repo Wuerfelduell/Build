@@ -3,10 +3,18 @@ import { LAW_TAGS } from "../magic/grammar/tags.ts";
 import { describeTheory, type Fact, type Theory } from "../game/knowledge.ts";
 import { addTheory, matName, theoryStatus, writeCodex, type RunState, type TheoryInput, removeTheory } from "../game/run.ts";
 import { button, card, empty, field, h, heading, row, select, type Option } from "./dom.ts";
+import { art } from "./icons.ts";
 import { channelOptions, vesselOptions, type View } from "./views.ts";
 
 const phases: Option[] = Object.entries(PHASE_LABEL);
-const stepText = (s: RunState, f: Fact) => f.exp.steps.map(st => `${st.dose}× ${matName(s,st.material)} (${PROCESS_LABEL[st.process]})`).join(" → ");
+function recipe(s: RunState, f: Fact) {
+  const line = h("span", "recipe");
+  f.exp.steps.forEach((st, i) => {
+    if (i) line.append(" → ");
+    line.append(`${st.dose}× `, art("mat:"+st.material,"flask"), `${matName(s,st.material)} (${PROCESS_LABEL[st.process]})`);
+  });
+  return line;
+}
 const readingText = (r?: Reading) => !r ? "nicht erfasst" : r.masked ? "überdeckt" : r.exact !== undefined ? String(r.exact) : r.bin === 0 ? "still" : `${r.bin === 1 ? "schwach" : "stark"} ${r.sign > 0 ? CHANNEL_WORDS[r.channel].posWord : CHANNEL_WORDS[r.channel].negWord}`;
 const effectText = (s: RunState, f: Fact) => {
   const sign = f.obs.effectSign;
@@ -60,7 +68,7 @@ export class Notebook {
       const selected = this.selected.includes(f.id);
       const b = button("",()=>{this.selected=selected?this.selected.filter(id=>id!==f.id):[...this.selected,f.id].slice(-2);v.refresh();},{cls:"fact "+(selected?"sel":""),key:"fact-"+f.id});
       b.setAttribute("aria-pressed",String(selected));
-      b.append(h("span","fact-top",h("strong","","#"+f.id),h("span","small dim", selected ? "✓ Markiert" : "Vergleichen")),h("span","small dim",`Tag ${f.day} · ${PHASE_LABEL[f.exp.cond.phase]} · ${vesselById(f.exp.vessel).name}${f.exp.probe?" · Probe":""} · ${HEAT_LABEL[f.exp.heat]}`),h("span","recipe",stepText(s,f)),h("span","observation",describeObservation(f.obs)));
+      b.append(h("span","fact-top",h("strong","","#"+f.id),h("span","small dim", selected ? "✓ Markiert" : "Vergleichen")),h("span","small dim",`Tag ${f.day} · ${PHASE_LABEL[f.exp.cond.phase]} · ${vesselById(f.exp.vessel).name}${f.exp.probe?" · Probe":""} · ${HEAT_LABEL[f.exp.heat]}`),recipe(s,f),h("span","observation",describeObservation(f.obs)));
       list.append(b);
     }
     return h("div","page-inner", h("h3","","Befunde ("+s.facts.length+")"), s.facts.length ? filters : null, s.facts.length ? h("p","small dim",`Zwei Befunde markieren · ${this.selected.length}/2`) : null,
@@ -70,7 +78,7 @@ export class Notebook {
     const [a,b] = this.selected.map(id => s.facts.find(f=>f.id===id));
     if (!a || !b) return null;
     const entries: [string,string,string][] = [
-      ["Zutaten",stepText(s,a),stepText(s,b)],["Gefäß",vesselById(a.exp.vessel).name,vesselById(b.exp.vessel).name],
+      ["Gefäß",vesselById(a.exp.vessel).name,vesselById(b.exp.vessel).name],
       ["Tageszeit",PHASE_LABEL[a.exp.cond.phase],PHASE_LABEL[b.exp.cond.phase]],["Flamme",HEAT_LABEL[a.exp.heat],HEAT_LABEL[b.exp.heat]],
       ["Probe",a.exp.probe?"Ja":"Nein",b.exp.probe?"Ja":"Nein"],
       ["Form",a.obs.form,b.obs.form],["Zeichen",a.obs.effectSign??"–",b.obs.effectSign??"–"],["Wetter",WEATHER_LABEL[a.exp.cond.weather],WEATHER_LABEL[b.exp.cond.weather]],["Mond",MOON_LABEL[a.exp.cond.moon],MOON_LABEL[b.exp.cond.moon]]
@@ -79,8 +87,10 @@ export class Notebook {
     for (const ch of chs) entries.push([CHANNEL_LABEL[ch], readingText(a.obs.readings.find(r=>r.channel===ch)),readingText(b.obs.readings.find(r=>r.channel===ch))]);
     entries.push(["Weitere Zeichen",a.obs.signs.join(" · ")||"–",b.obs.signs.join(" · ")||"–"],["Warnung",a.obs.warning??"–",b.obs.warning??"–"],["Rückschlag",a.obs.backfire??"–",b.obs.backfire??"–"]);
     const table=h("table","comparison",h("caption","","Vergleich"),h("thead","",h("tr","",h("th","","Merkmal"),h("th","","#"+a.id),h("th","","#"+b.id))));
-    table.append(h("tbody","",...entries.map(([label,left,right])=>h("tr",left!==right?"different":"",h("th","",label),h("td","",left),h("td","",right)))));
-    return h("div","compare-wrap",table,h("p","small dim","Gold hinterlegt: unterschiedlich."));
+    const leftRecipe = recipe(s,a), rightRecipe = recipe(s,b);
+    const ingredients = h("tr",leftRecipe.textContent!==rightRecipe.textContent?"different":"",h("th","","Zutaten"),h("td","",leftRecipe),h("td","",rightRecipe));
+    table.append(h("tbody","",ingredients,...entries.map(([label,left,right])=>h("tr",left!==right?"different":"",h("th","",label),h("td","",left),h("td","",right)))));
+    return h("div","compare-wrap",table,h("p","small dim","Der grüne Strich markiert Unterschiede."));
   }
   private theories(v: View) {
     const s = v.g.s;

@@ -33,7 +33,7 @@ export class Bench {
     };
     const ingredients = h("div", "ingredient-grid", ...mats.map(m => {
       const b = button("", () => add(m.id), { cls: "ingredient", disabled: !enabled || amount(m.id) < 1 || this.steps.length >= max, key: "mat-" + m.id });
-      b.append(art("mat:"+m.id, "flask", m.name), h("strong", "", m.name), h("span", "quantity", String(s.stock[m.id] ?? 0)), h("span", "small dim tags", m.tags.filter(t => !HIDDEN_TAGS.includes(t)).map(t => TAG_LABEL[t]).join(" · ")));
+      b.append(art("mat:"+m.id, "flask"), h("strong", "", m.name), h("span", "quantity", String(s.stock[m.id] ?? 0)), h("span", "small dim tags", m.tags.filter(t => !HIDDEN_TAGS.includes(t)).map(t => TAG_LABEL[t]).join(" · ")));
       b.draggable = !b.disabled;
       b.addEventListener("dragstart", e => e.dataTransfer?.setData("text/material", m.id));
       return b;
@@ -53,7 +53,7 @@ export class Bench {
       const grab=h("span","drag-handle","⠿");
       grab.title="Schritt "+(i+1)+" ziehen";
       grab.setAttribute("aria-hidden","true");grab.draggable=enabled;
-      const li = h("li", "step", h("div","step-head",grab,h("strong", "", matName(s, st.material))), row(dose, s.ring >= 1 ? proc : null,
+      const li = h("li", "step", h("div","step-head",grab,art("mat:"+st.material,"flask"),h("strong", "", matName(s, st.material))), row(dose, s.ring >= 1 ? proc : null,
         button("↑", () => move(i,i-1), { disabled: i === 0, title: "Schritt nach oben", key: "up-" + i }),
         button("↓", () => move(i,i+1), { disabled: i === this.steps.length-1, title: "Schritt nach unten", key: "down-" + i }),
         button("Entfernen", () => { this.steps.splice(i,1); v.refresh(); }, {key:"rm-"+i})));
@@ -76,8 +76,20 @@ export class Bench {
       if (this.last.ok) { this.steps = []; v.changed(); } else v.refresh();
     }, {disabled: !enabled || !this.steps.length || lack, cls:"primary", key:"brew"});
     brew.prepend(icon("flask"));
-    vessel.append(h("div", "form-grid", field("Gefäß", select("Gefäß", "vessel", s.vessels.map(id => [id, vesselById(id).name + (unlocked(g.known, "cap:"+id) ? ` · trägt ${vesselById(id).capacity}` : "")]), this.vessel, value => {this.vessel=value;})),
-      s.ring >= 1 ? field("Flamme", select("Flamme", "heat", (["none","low","high"] as const).map(x => [x, HEAT_LABEL[x]]), this.heat, value=>{this.heat=value as Heat;})) : null),
+    const vessels = h("fieldset", "vessels", h("legend", "small dim", "Gefäß wählen"));
+    for (const id of s.vessels) {
+      const spec = vesselById(id);
+      const choice = button("", () => { this.vessel = id; v.refresh(); }, {cls:"vessel", key:"vessel-"+id});
+      choice.setAttribute("aria-pressed", String(this.vessel === id));
+      choice.append(art("ves:"+id, "flask"), h("span", "", spec.name,
+        unlocked(g.known, "cap:"+id) ? h("small", "", "trägt "+spec.capacity) : null));
+      vessels.append(choice);
+    }
+    vessel.append(vessels);
+    if (s.ring >= 1) {
+      vessel.append(field("Flamme", select("Flamme", "heat", (["none","low","high"] as const).map(x => [x, HEAT_LABEL[x]]), this.heat, value=>{this.heat=value as Heat;})));
+    }
+    vessel.append(
       h("label", "check", probe, "nur eine Probe"),
       lack ? h("p","danger","Dafür reicht dein Vorrat nicht.") : document.createTextNode(""),
       row(brew, button("Leeren", () => { this.steps=[]; v.refresh(); }, {disabled: !this.steps.length, key:"clear"}), h("span","dim small",PHASE_LABEL[phase(s)])));
