@@ -38,6 +38,11 @@ export const BALANCE = {
   lampsToOpenRing: 3,
   /** Fog drops by this when a ring opens. */
   ringOpenRelief: 3,
+  /** When a ring opens the settlement chips in, enough to buy one new vessel of that ring (so a lamp is always affordable). */
+  ringGiftCoins: [0, 20, 30, 40] as readonly number[],
+  /** When a ring opens: every new non-plant material gets a source at the fog edge, every new plant this many seeds. */
+  ringSourceStart: 2,
+  ringPlantSeeds: 2,
   /** Trust change per delivery. */
   trustSuccess: 15,
   trustFail: -10,

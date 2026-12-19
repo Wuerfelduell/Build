@@ -100,6 +100,16 @@ Forge proves a crime case can be solved from its clues. The same idea here, at w
 
 Bonus: the bot doubles as a playtest tool and as a hint system ("the next most informative experiment is…").
 
+### Everything is solvable (Seb's top priority)
+
+Every world is checked before you can reach it, ring by ring (`npm run loesbar` prints the full report):
+
+- **Laws:** the bot scientist tells every law of the ring apart from every look-alike, with the experiments a player can run there. Rings are generated one at a time; a ring that fails is rerolled alone, earlier rings never change. Ring 0 is checked before the run starts, rings 1–3 in the background (about a minute), and a ring only opens after it passed.
+- **Lamps:** each ring's fog front is only chosen if a brewable fuel holds it on every night it can face (every weather and moon the ring's laws react to). The vessel it needs is always affordable: when a ring opens, the settlement gives enough coins for one new vessel.
+- **Materials:** every material of an open ring is renewable: a source at the fog edge, or seeds for the garden. A plant with no seed left sprouts again by the fence.
+- **Effects and requests:** every effect of a ring is reachable; a request is only offered if a potion that meets all its conditions can be brewed now.
+- **Paths and fights:** every fog path leads from the gate to the destination without touching fog, and every place in Letzthof is reachable (tests over hundreds of maps). A creature only appears if a fair player (good timing, half the blows parried, at most six potions) can beat it with potions brewable in that ring, and the second escape always works. Fights still need potions: the stick alone is too weak.
+
 ## Villager requests
 
 Villagers are the reason to experiment. Each request is a **symptom** that maps to one or more effects, plus constraints.

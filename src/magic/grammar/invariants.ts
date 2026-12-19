@@ -1,5 +1,5 @@
 // Fixed grammar and tuning numbers (MAGIC.md 20.3, 23). Seb balances: all knobs live here.
-export const GENERATOR_VERSION = 2;
+export const GENERATOR_VERSION = 3;
 
 export const STAGES = ["prepare", "mix", "interact", "environment", "catalyse", "stability", "resolve", "manifest"] as const;
 export type Stage = (typeof STAGES)[number];

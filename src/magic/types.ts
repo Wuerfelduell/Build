@@ -74,7 +74,7 @@ export type World = {
   readonly effects: readonly EffectSignature[];
   readonly schools: readonly School[];
   readonly fog: FogData;
-  readonly meta: { readonly scores: Readonly<Record<string, number>>; readonly attempts?: number };
+  readonly meta: { readonly scores: Readonly<Record<string, number>>; readonly attempts?: number; readonly salts?: readonly number[]; readonly checked?: number };
 };
 
 export type Step = { readonly material: string; readonly dose: 1 | 2 | 3; readonly process: Process };

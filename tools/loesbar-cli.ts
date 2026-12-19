@@ -1,0 +1,42 @@
+// Full solvability report (Seb: "Am wichtigsten ist es, dass alles lösbar ist").
+// For each seed: every ring's laws identifiable by the bot, a lamp per ring that holds on every night,
+// every effect reachable, fights winnable with brewable potions, requests solvable per ring.
+//   npm run loesbar -- [seeds=5] [offset=0]
+import { loadContent } from "../src/dorf/load.ts";
+import { generateCheckedWorld, solveRing } from "../src/magic/solver/identify.ts";
+import { lampCandidates } from "../src/magic/generate/fog.ts";
+import { lampHolds } from "../src/magic/engine/lamp.ts";
+import { vesselById } from "../src/magic/grammar/vessels.ts";
+import { fightBot, spawnCreature } from "../src/combat/fight.ts";
+import { newRun, solvable } from "../src/game/run.ts";
+import { BALANCE } from "../src/game/balance.ts";
+
+const n = Number(process.argv[2] ?? 5), off = Number(process.argv[3] ?? 0);
+const content = loadContent();
+let allOk = true;
+for (let i = off; i < off + n; i++) {
+  const seed = `LOESBAR-${i}`;
+  const t0 = Date.now();
+  let cw = generateCheckedWorld(seed);
+  const rows: string[] = [];
+  for (let r = 0; r < 4; r++) {
+    if (r > 0) cw = solveRing(cw.world, r);
+    const w = cw.world;
+    const front = w.fog.fronts[r]!;
+    const fuels = lampCandidates(w, r).filter((e) => lampHolds(w, r, e, front));
+    const cheapest = Math.min(...fuels.map((e) => vesselById(e.vessel).price));
+    const budget = BALANCE.startCoins + BALANCE.ringGiftCoins.slice(0, r + 1).reduce((a, b) => a + b, 0);
+    let wins = 0;
+    for (let k = 0; k < 20; k++) if (fightBot(w, r, spawnCreature(w, r, `probe${k}`)).won) wins++;
+    const s = newRun(seed, content, { world: w });
+    s.ring = r;
+    const reqs = content.requests.filter((q) => q.ring <= r);
+    const ok = reqs.filter((q) => solvable(s, q)).length;
+    const ringOk = cw.report.ok && fuels.length > 0 && cheapest <= budget && wins === 20;
+    allOk &&= ringOk;
+    rows.push(`  Ring ${r}: ${ringOk ? "ok" : "FEHLER"} · Gesetze ${cw.report.ok ? "eindeutig" : cw.report.reasons.join("; ")} (Lehrling ${cw.report.apprentice}, ${cw.attempts}. Wurf) · Laterne: ${fuels.length} Rezepte, Gefäß ab ${cheapest} von ${budget} Münzen · Kämpfe ${wins}/20 · Anliegen lösbar ${ok}/${reqs.length}`);
+  }
+  console.log(`${seed} (${((Date.now() - t0) / 1000).toFixed(1)} s)\n${rows.join("\n")}`);
+}
+console.log(allOk ? "\nAlles lösbar." : "\nNicht alles lösbar.");
+process.exit(allOk ? 0 : 1);

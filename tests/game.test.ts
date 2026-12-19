@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { loadContent } from "../src/dorf/load.ts";
-import { newRun, doBrew, advance, deliver, addTheory, theoryStatus, lightLamp, resolveNight, phase, day } from "../src/game/run.ts";
+import { newRun, doBrew, advance, deliver, addTheory, theoryStatus, lightLamp, resolveNight, phase, day, conditions } from "../src/game/run.ts";
+import { brew, observe } from "../src/magic/index.ts";
 import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
 import { BALANCE } from "../src/game/balance.ts";
 
@@ -27,7 +28,15 @@ describe("run", () => {
   });
   it("theories get statuses from facts", () => {
     const s = newRun("TEST-1", content, { world });
-    const m = world.materials.find((x) => x.ring === 0 && x.pure)!;
+    // A pure ring-0 material whose one property is awake and shows on its own in the iron pot
+    const shows = (x: (typeof world.materials)[number]) => {
+      const a = x.vec.findIndex((v, i) => v !== 0 && !world.axes[i]!.hidden);
+      if (a < 0 || world.axes[a]!.wakesAtRing > 0) return false;
+      const e = { steps: [{ material: x.id, dose: 1 as const, process: "none" as const }], vessel: "iron", heat: "none" as const, probe: false, cond: conditions(newRun("TEST-1", content, { world })) };
+      const r = observe(world, e, brew(world, e, { ring: 0 }), { ring: 0 }).readings.find((q) => q.channel === world.axes[a]!.channel);
+      return !!r && r.sign === Math.sign(x.vec[a]!) && !r.masked;
+    };
+    const m = world.materials.find((x) => x.ring === 0 && x.pure && shows(x))!;
     const ax = m.vec.findIndex((v, i) => v !== 0 && !world.axes[i]!.hidden);
     const ch = world.axes[ax]!.channel!;
     const sign = (Math.sign(m.vec[ax]!) as 1 | -1);

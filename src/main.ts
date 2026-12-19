@@ -1,5 +1,6 @@
 // Boot: loads content, makes or restores a run, ticks real time, wires the panel UI and the world view.
 import { generateCheckedWorld } from "./magic/solver/identify.ts";
+import { GENERATOR_VERSION } from "./magic/index.ts";
 import { loadBrowserContent } from "./game/content-browser.ts";
 import { advance, newRun, type RunState } from "./game/run.ts";
 import { clearRun, loadRun, saveRun } from "./game/save.ts";
@@ -71,6 +72,27 @@ async function boot() {
   view = startWorld(document.getElementById("spiel")!, g, app);
   app.renderHud();
   toast(saved ? `Weiter in Welt ${s.seed}, Tag ${Math.floor(s.time / 600) + 1}.` : `Welt ${s.seed}. Die Leute von Letzthof warten.`);
+
+  // Rings 1-3 are checked in the background; the next ring opens only once it has passed (src/magic/worker.ts)
+  let worker: Worker | null = null;
+  const checkOuterRings = () => {
+    worker?.terminate();
+    worker = null;
+    if ((g.s.world.meta.checked ?? 0) >= 3 || g.s.world.version !== GENERATOR_VERSION) return;
+    worker = new Worker(new URL("./magic/worker.ts", import.meta.url), { type: "module" });
+    const seed = g.s.seed;
+    worker.onmessage = (e: MessageEvent<{ world: RunState["world"]; ring: number; ok: boolean; reasons: string[] }>) => {
+      if (g.s.seed !== seed) return;
+      // Earlier rings are identical, so the run keeps every fact; only the unseen rings are replaced
+      g.s.world = e.data.world;
+      g.save();
+      if (!e.data.ok) console.warn(`Ring ${e.data.ring} ohne bestandene Prüfung`, e.data.reasons);
+    };
+    worker.postMessage({ world: g.s.world });
+  };
+  checkOuterRings();
+  const baseNewRun = g.newRun;
+  g.newRun = async () => { await baseNewRun(); checkOuterRings(); };
 
   // General Knowledge: each achievement may add one page to the Lehrbuch, kept across runs.
   const harvestAchievements = () => {

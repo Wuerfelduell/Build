@@ -8,7 +8,7 @@
 // changes nothing at all is dead and removed from the world.
 import { brew } from "../engine/brew.ts";
 import { experimentSpace } from "../engine/space.ts";
-import { lampOK } from "../engine/lamp.ts";
+import { lampHolds, lampNights, lampOK } from "../engine/lamp.ts";
 export { experimentSpace, lampOK };
 import { observe, obsKey } from "../engine/observe.ts";
 import { generateWorld, type GenOptions } from "../generate/world.ts";
@@ -46,8 +46,12 @@ export function mutants(world: World, ring: number, rng: Rng = stream(world.seed
   const out: Mutant[] = [];
   const truth: World = { ...world, laws: world.laws.filter((l) => l.ring <= ring) };
   const awake = world.axes.filter((a) => !a.hidden && a.wakesAtRing <= ring).map((a) => a.index);
+  // Beyond ring 0 the player already knows the earlier rings: what is new is the ring's materials (on every axis),
+  // the older materials on the axes that just woke, the ring's laws and the ring's effects.
+  const woke = new Set(world.axes.filter((a) => !a.hidden && a.wakesAtRing === ring).map((a) => a.index));
   for (const m of world.materials.filter((x) => x.ring <= ring)) {
     for (const a of awake) for (const d of [-1, 1]) {
+      if (ring > 0 && m.ring < ring && !woke.has(a)) continue;
       const nv = m.vec[a]! + d;
       if (Math.abs(nv) > TUNING.componentMax) continue;
       out.push({ kind: "material", target: m.id, world: { ...truth, materials: truth.materials.map((x) => (x === m ? { ...m, vec: m.vec.map((v, i) => (i === a ? nv : v)) } : x)) } });
@@ -55,6 +59,7 @@ export function mutants(world: World, ring: number, rng: Rng = stream(world.seed
   }
   const subjectsOf = (laws: readonly Law[]) => new Set(laws.map((l) => templateOf(l).subject(l.params)));
   for (const law of truth.laws) {
+    if (ring > 0 && law.ring < ring) continue;
     const others = truth.laws.filter((l) => l !== law);
     out.push({ kind: "law-absent", target: law.id, world: { ...truth, laws: others.filter((l) => !(l.template === "timeGate" && l.params.law === law.id)) } });
     const t = templateOf(law);
@@ -72,7 +77,7 @@ export function mutants(world: World, ring: number, rng: Rng = stream(world.seed
     for (const params of t.paramSpace(world, ring)) if (!taken.has(t.subject(params))) adds.push({ id: `X-${t.id}`, template: t.id, stage: t.stage, priority: 999, params, ring, school: "" });
   }
   for (const law of ring === 0 ? adds : rng.shuffle(adds).slice(0, 300)) out.push({ kind: "law-added", target: law.template, world: { ...truth, laws: [...truth.laws, law] } });
-  for (const sig of truth.effects.filter((s) => s.ring <= ring)) {
+  for (const sig of truth.effects.filter((s) => (ring > 0 ? s.ring === ring : s.ring <= ring))) {
     const swap = (ns: EffectSignature) => ({ ...truth, effects: truth.effects.map((s) => (s === sig ? ns : s)) });
     const p = sig.conds[0]!;
     for (const d of [-1, 1]) {
@@ -102,7 +107,7 @@ export function identifyRing(input: World, ring = 0, opts: { bots?: boolean } = 
     const truth: World = { ...world, laws: world.laws.filter((l) => l.ring <= ring) };
     const cache = new Map<Experiment, Seen>();
     const t = (e: Experiment) => { let s = cache.get(e); if (!s) { s = look(truth, e); cache.set(e, s); } return s; };
-    const dead = truth.laws.find((law) => {
+    const dead = truth.laws.filter((law) => law.ring === ring).find((law) => {
       const w2 = { ...truth, laws: truth.laws.filter((l) => l !== law) };
       return space.every((e) => { const a = look(w2, e); const b = t(e); return a.obs === b.obs && a.rel === b.rel; });
     });
@@ -129,11 +134,8 @@ export function identifyRing(input: World, ring = 0, opts: { bots?: boolean } = 
   }
   // Fog lamp (17.2): a ward fuel that beats the ring's fog front at night must exist
   const front = world.fog.fronts[ring] ?? [];
-  const lamp = front.some((f) => f !== 0) && space.some((e) => {
-    if (e.cond.phase !== "night") return false;
-    const o = brew(truth, e, { ring });
-    return lampOK(o, front, ring);
-  });
+  const nights = lampNights(truth, ring);
+  const lamp = front.some((f) => f !== 0) && space.some((e) => e.cond.phase === "night" && lampOK(brew(truth, { ...e, cond: { ...e.cond, weather: "clear", moon: "new" } }, { ring }), front, ring) && lampHolds(truth, ring, e, front, nights));
   if (!lamp) reasons.push("keine Nebellaterne baubar");
   // Every effect of the ring must be reachable
   for (const sig of truth.effects.filter((s) => s.ring === ring)) {
@@ -158,7 +160,7 @@ export function identifyRing(input: World, ring = 0, opts: { bots?: boolean } = 
     fool = runBot("fool", truth, live, space, ring, rng, look, t).steps;
     if (apprentice < 0) reasons.push("der Lehrling wird nicht fertig");
     for (const l of laws) {
-      if (l.effort > TUNING.lawWindow[1]) reasons.push(`${l.id} braucht zu viele Versuche (${l.effort})`);
+      if (l.effort > TUNING.lawWindow[1] + ring * 5) reasons.push(`${l.id} braucht zu viele Versuche (${l.effort})`);
     }
   }
   return { world, report: { ok: reasons.length === 0, reasons, apprentice, scholar, fool, laws, removedLaws: removed, mutants: ms.length, lamp } };
@@ -231,18 +233,42 @@ function apprenticeOrder(space: readonly Experiment[], rng: Rng): Experiment[] {
 
 export type CheckedWorld = { readonly world: World; readonly report: RingReport; readonly attempts: number };
 
-/** Generates a world for ring 0 and rerolls (deterministically: seed#k) until it passes. */
-export function generateCheckedWorld(seed: string | number, opts: GenOptions = {}, maxAttempts = TUNING.rerolls): CheckedWorld {
+const removedOf = (w: World) => ((w.meta as { removed?: readonly string[] }).removed ?? []);
+
+/**
+ * Checks one ring and rerolls only that ring (salt k) until it passes; earlier rings stay exactly as they are.
+ * `world` must already be checked up to ring-1 (or be any world for ring 0).
+ */
+export function solveRing(world: World, ring: number, maxAttempts = TUNING.rerolls, opts: GenOptions = {}): CheckedWorld {
+  const salts = [...(world.meta.salts ?? [])].slice(0, ring);
+  const removedBefore = removedOf(world);
   let last: CheckedWorld | null = null;
   for (let k = 0; k < maxAttempts; k++) {
-    const sub = k === 0 ? String(seed) : `${seed}#${k}`;
     let raw: World;
-    try { raw = generateWorld(sub, opts); } catch { continue; }
-    const { world, report } = identifyRing(raw, 0);
-    const accepted = report.ok && report.apprentice >= TUNING.ring0Experiments[0] / 2 && report.apprentice <= TUNING.ring0Experiments[1] * 2;
-    last = { world: { ...world, seed: sub, meta: { scores: { apprentice: report.apprentice, scholar: report.scholar, fool: report.fool }, attempts: k + 1 } }, report, attempts: k + 1 };
-    if (accepted) return last;
+    try { raw = generateWorld(world.seed, { ...opts, salts: [...salts, k] }); } catch { continue; }
+    raw = { ...raw, laws: raw.laws.filter((l) => !(l.ring < ring && removedBefore.includes(l.id))) };
+    const { world: w, report } = identifyRing(raw, ring);
+    const inRange = ring > 0 || (report.apprentice >= TUNING.ring0Experiments[0] / 2 && report.apprentice <= TUNING.ring0Experiments[1] * 2);
+    const scores = { ...world.meta.scores, [`apprentice${ring}`]: report.apprentice, [`scholar${ring}`]: report.scholar, ...(ring === 0 ? { apprentice: report.apprentice, scholar: report.scholar, fool: report.fool } : {}) };
+    const meta = { ...w.meta, scores, salts: [...salts, k], checked: ring, removed: [...removedBefore, ...report.removedLaws], attempts: k + 1 };
+    last = { world: { ...w, meta }, report, attempts: k + 1 };
+    if (report.ok && inRange) return last;
   }
-  if (!last) throw new Error(`Keine Welt für ${seed} (Generator v${GENERATOR_VERSION})`);
+  if (!last) throw new Error(`Keine Welt für ${world.seed}, Ring ${ring} (Generator v${GENERATOR_VERSION})`);
   return last;
+}
+
+/** Ring 0 only (fast enough for the start of a run). Rings 1-3 follow with solveRing, e.g. in a worker. */
+export function generateCheckedWorld(seed: string | number, opts: GenOptions = {}, maxAttempts = TUNING.rerolls): CheckedWorld {
+  const shell = generateWorld(String(seed), { ...opts, salts: [] });
+  return solveRing(shell, 0, maxAttempts, opts);
+}
+
+/** All rings, each checked and rerolled on its own. `ok` is false only if a ring found no passing variant. */
+export function generateSolvableWorld(seed: string | number, opts: GenOptions = {}, maxAttempts = TUNING.rerolls): CheckedWorld & { readonly reports: RingReport[]; readonly ok: boolean } {
+  let cw = generateCheckedWorld(seed, opts, maxAttempts);
+  const reports = [cw.report];
+  const rings = opts.rings ?? 4;
+  for (let r = 1; r < rings; r++) { cw = solveRing(cw.world, r, maxAttempts, opts); reports.push(cw.report); }
+  return { ...cw, reports, ok: reports.every((x) => x.ok) };
 }

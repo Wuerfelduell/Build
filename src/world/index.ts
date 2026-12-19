@@ -85,8 +85,10 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
     const s = g.s, j = s.journey;
     if (fighting || !j) return;
     fighting = true;
-    const c = spawnCreature(s.world, j.ring, `${j.requestId}:${tile.x},${tile.y}`);
-    const f = startFight(s.world, j.ring, c, keeperHp, `${s.seed}:${s.time}`);
+    // Creatures are as strong as what you can brew: never above the ring you have opened
+    const ring = Math.min(j.ring, s.ring);
+    const c = spawnCreature(s.world, ring, `${j.requestId}:${tile.x},${tile.y}`);
+    const f = startFight(s.world, ring, c, keeperHp, `${s.seed}:${s.time}`);
     const potions = s.potions.map((p) => ({ id: p.id, name: p.name, form: p.form, exp: p.exp, effect: p.effect, known: !!p.effect && s.knownEffects.includes(p.effect) }));
     runFightUi(f, potions, (done) => {
       fighting = false;

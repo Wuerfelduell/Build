@@ -49,3 +49,46 @@ describe("fight", () => {
     expect(f.keeper.ap).toBeGreaterThan(ap);
   });
 });
+
+import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
+import { fightBot } from "../src/combat/fight.ts";
+import { makePfad, findPath, T, tileAt } from "../src/world/karte.ts";
+
+describe("everything is solvable: fights and paths", () => {
+  it("every spawned creature can be beaten with potions brewable in its ring", () => {
+    const { world } = generateCheckedWorld("LOESBAR-1");
+    for (let i = 0; i < 25; i++) {
+      const c = spawnCreature(world, 0, `t${i}`);
+      expect(fightBot(world, 0, c).won).toBe(true);
+    }
+  });
+  it("the second escape always works", () => {
+    const f = startFight(w, 0, spawnCreature(w, 0, "flee"), 24, "flee-seed");
+    for (let i = 0; i < 2 && !f.outcome; i++) playerAct(f, { kind: "flee" });
+    expect(f.outcome).toBe("fled");
+  });
+  it("every fog path leads from the gate to the destination without touching fog", () => {
+    for (let i = 0; i < 300; i++) {
+      for (const ring of [0, 1, 2, 3]) {
+        const k = makePfad(`PFAD-${i}`, ring, "place_item");
+        const goal = k.spots.find((s) => s.kind === "ziel")!;
+        const way = findPath(k, k.start, goal, (t) => t !== T.nebel && t !== T.stein);
+        expect(way.length, `PFAD-${i} ring ${ring}`).toBeGreaterThan(0);
+        expect(way.every((p) => tileAt(k, p.x, p.y) !== T.nebel)).toBe(true);
+      }
+    }
+  });
+});
+
+import { makeLetzthof, SOLID } from "../src/world/karte.ts";
+describe("Letzthof map", () => {
+  it("every spot is reachable from the start", () => {
+    for (let i = 0; i < 100; i++) {
+      const k = makeLetzthof(`DORF-${i}`, 4 + (i % 8), 3);
+      for (const sp of k.spots) {
+        const way = findPath(k, k.start, sp, (t) => !SOLID.has(t));
+        expect(way.length > 0 || (sp.x === k.start.x && sp.y === k.start.y), `DORF-${i} ${sp.kind} ${sp.index ?? ""}`).toBe(true);
+      }
+    }
+  });
+});

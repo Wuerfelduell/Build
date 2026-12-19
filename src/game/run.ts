@@ -14,7 +14,7 @@ import { SECONDS_PER_MINUTE, dayOf, moonOf, phaseOf } from "./clock.ts";
 import type { GameContent, Request, Villager } from "./content.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
 
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 
 export type Potion = {
   readonly id: number;
@@ -51,7 +51,8 @@ export type LogEntry = { readonly day: number; readonly time: string; readonly t
 export type RunState = {
   readonly saveVersion: number;
   readonly seed: string;
-  readonly world: World;
+  /** Replaced only by the background ring check (earlier rings stay identical). */
+  world: World;
   ring: number;
   time: number;
   coins: number;
@@ -525,16 +526,29 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     return;
   }
   // Ring opens when enough lamps hold its front (17.2)
-  if (working >= BALANCE.lampsToOpenRing && s.ring < 3) {
+  // The next ring opens only once the world has been checked that far (rings 1-3 are checked in the background)
+  if (working >= BALANCE.lampsToOpenRing && s.ring < 3 && (s.world.meta.checked ?? 0) <= s.ring) {
+    log(s, "Die Laternen halten. Hinter dem Nebel ist noch nichts zu erkennen. Morgen vielleicht.", "fog");
+  } else if (working >= BALANCE.lampsToOpenRing && s.ring < 3) {
     s.ring++;
     s.fog = Math.max(0, s.fog - BALANCE.ringOpenRelief);
     const woke = s.world.axes.filter((a) => !a.hidden && a.wakesAtRing === s.ring);
     log(s, `Die Laternen halten. Der Nebel weicht bis zum nächsten Ring zurück.${woke.length ? " In der Werkstatt riecht etwas anders als gestern: Die Dinge haben eine Eigenschaft mehr." : ""}`, "win");
-    for (const m of s.world.materials.filter((x) => x.ring === s.ring && x.plant)) s.stock[m.id] = (s.stock[m.id] ?? 0) + 1;
+    // Every material of the new ring is renewable: non-plants get a source at the fog edge, plants come as seeds for the garden
+    for (const m of s.world.materials.filter((x) => x.ring === s.ring)) {
+      if (m.plant) s.stock[m.id] = (s.stock[m.id] ?? 0) + BALANCE.ringPlantSeeds;
+      else s.sources[m.id] = BALANCE.ringSourceStart;
+    }
+    const gift = BALANCE.ringGiftCoins[s.ring] ?? 0;
+    if (gift) { s.coins += gift; log(s, `Die Leute legen zusammen, damit du dir neues Werkzeug kaufen kannst (${gift} Münzen).`, "win"); }
     s.achievements.push("ring");
   }
   // Morning: sources refill, new request, garden
   for (const k of Object.keys(s.sources)) s.sources[k] = Math.min(BALANCE.sourceMax, (s.sources[k] ?? 0) + BALANCE.sourceRefill);
+  // No plant is ever lost for good: one with no seed left and nothing growing sprouts again by the fence
+  for (const m of s.world.materials.filter((x) => x.plant && x.ring <= s.ring)) {
+    if ((s.stock[m.id] ?? 0) === 0 && !s.beds.some((b) => b.material === m.id)) { s.stock[m.id] = 1; log(s, `Am Zaun wächst ein Schössling: ${m.name}.`, "info"); }
+  }
   s.weather = rng.pick(["clear", "clear", "rain", "mist", "frost", "storm"] as const);
   if (c) for (let i = 0; i < BALANCE.requestsPerDawn; i++) offerRequest(s, c);
   log(s, `Tag ${d}. ${({ clear: "Klarer Himmel.", rain: "Es regnet.", mist: "Dunst liegt über den Feldern.", frost: "Frost auf den Fenstern.", storm: "Sturm." } as const)[s.weather]}`, "info");

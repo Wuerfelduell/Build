@@ -9,9 +9,9 @@ import { VESSELS } from "../grammar/vessels.ts";
 import { stream, weighted, type Rng } from "../rng.ts";
 import { TEMPLATES } from "../templates/index.ts";
 import type { Axis, Cond, EffectSignature, Law, Material, School, World } from "../types.ts";
-import { genFog } from "./fog.ts";
+import { genFront } from "./fog.ts";
 
-export type GenOptions = { readonly axes?: number; readonly rings?: number };
+export type GenOptions = { readonly axes?: number; readonly rings?: number; readonly salts?: readonly number[] };
 
 const SCHOOL_NAMES = ["Die Gesetze des Brunnens", "Die Lehre vom Schatten", "Das Eisenbuch", "Die Mondordnung", "Die Gesetze der Asche", "Die Ordnung der Stunden", "Das Knochenbuch", "Die Lehre vom Sog"];
 const RING0_TEMPLATES = ["threshold", "opposition", "timeGate", "timeShift"];
@@ -49,48 +49,51 @@ function genAxes(rng: Rng, count: number): Axis[] {
 
 const awakeAt = (axes: readonly Axis[], ring: number) => axes.filter((a) => !a.hidden && a.wakesAtRing <= ring).map((a) => a.index);
 
-function genEffects(rng: Rng, axes: readonly Axis[], rings: number): EffectSignature[] {
+type EffectState = { used: Set<EffectId>; takenPoles: Set<string> };
+
+function genEffectsRing(rng: Rng, axes: readonly Axis[], ring: number, st: EffectState): EffectSignature[] {
   const out: EffectSignature[] = [];
-  const used = new Set<EffectId>();
   // Each effect gets its own primary pole, so two effects never fight over the same pole (8.2)
-  const takenPoles = new Set<string>();
-  const thematic = (e: EffectId, ring: number) => EFFECTS[e].themes
+  const thematic = (e: EffectId) => EFFECTS[e].themes
     .flatMap(([arch, sign]) => axes.filter((a) => a.archetype === arch && awakeAt(axes, ring).includes(a.index)).map((a) => [a.index, sign] as const))
-    .filter(([a, s]) => !takenPoles.has(`${a}:${s}`));
-  for (let ring = 0; ring < rings; ring++) {
-    const want = TUNING.effectsPerRing[ring] ?? 3;
-    const picked: EffectId[] = ring === 0 ? ["ward"] : [];
-    for (const e of rng.shuffle(EFFECT_IDS.filter((x) => !used.has(x) && x !== "ward"))) if (picked.length < want && thematic(e, ring).length > 0) picked.push(e);
-    for (const effect of picked) {
-      used.add(effect);
-      const options = thematic(effect, ring);
-      const free = awakeAt(axes, ring).flatMap((a) => [[a, 1], [a, -1]] as const).filter(([a, sg]) => !takenPoles.has(`${a}:${sg}`));
-      const choice = options.length ? rng.pick(options) : free.length ? rng.pick(free) : null;
-      if (!choice) continue;
-      const [axis, sign] = choice;
-      takenPoles.add(`${axis}:${sign}`);
-      const conds: Cond[] = [{ axis, op: sign > 0 ? ">=" : "<=", value: sign * 2 }];
-      const others = rng.shuffle(awakeAt(axes, ring).filter((a) => a !== axis));
-      const secondaries = rng.int(ring === 0 ? 0 : 1, ring === 0 ? 1 : 2);
-      for (const o of others.slice(0, secondaries)) {
-        conds.push(rng.pick([{ axis: o, op: "<=", value: 0 }, { axis: o, op: ">=", value: 0 }, { axis: o, op: "abs>=", value: 1 }] as Cond[]));
-      }
-      out.push({ effect, conds, precedence: 0, signText: rng.pick(EFFECTS[effect].signs), ring });
+    .filter(([a, sg]) => !st.takenPoles.has(`${a}:${sg}`));
+  const want = TUNING.effectsPerRing[ring] ?? 3;
+  const picked: EffectId[] = ring === 0 ? ["ward"] : [];
+  for (const e of rng.shuffle(EFFECT_IDS.filter((x) => !st.used.has(x) && x !== "ward"))) if (picked.length < want && thematic(e).length > 0) picked.push(e);
+  for (const effect of picked) {
+    st.used.add(effect);
+    const options = thematic(effect);
+    const free = awakeAt(axes, ring).flatMap((a) => [[a, 1], [a, -1]] as const).filter(([a, sg]) => !st.takenPoles.has(`${a}:${sg}`));
+    const choice = options.length ? rng.pick(options) : free.length ? rng.pick(free) : null;
+    if (!choice) continue;
+    const [axis, sign] = choice;
+    st.takenPoles.add(`${axis}:${sign}`);
+    const conds: Cond[] = [{ axis, op: sign > 0 ? ">=" : "<=", value: sign * 2 }];
+    const others = rng.shuffle(awakeAt(axes, ring).filter((a) => a !== axis));
+    const secondaries = rng.int(ring === 0 ? 0 : 1, ring === 0 ? 1 : 2);
+    for (const o of others.slice(0, secondaries)) {
+      conds.push(rng.pick([{ axis: o, op: "<=", value: 0 }, { axis: o, op: ">=", value: 0 }, { axis: o, op: "abs>=", value: 1 }] as Cond[]));
     }
+    out.push({ effect, conds, precedence: 0, signText: rng.pick(EFFECTS[effect].signs), ring });
   }
-  // Precedence: the ward always wins (lamps depend on it), the rest is shuffled per world
+  // Precedence: the ward always wins (lamps depend on it); the rest is shuffled within the ring
   const prec = rng.shuffle(out.map((_, i) => i));
-  return out.map((s, i) => ({ ...s, precedence: s.effect === "ward" ? 100 : prec[i]! + 1 }));
+  return out.map((sig, i) => ({ ...sig, precedence: sig.effect === "ward" ? 100 : ring * 10 + prec[i]! + 1 }));
 }
 
-function genMaterials(rng: Rng, axes: readonly Axis[], rings: number): Material[] {
+type MaterialState = { fogPool: (typeof MATERIAL_POOL)[number][]; plain: (typeof MATERIAL_POOL)[number][]; out: Material[] };
+
+function materialState(rng: Rng): MaterialState {
   const pool = rng.shuffle(MATERIAL_POOL);
-  const fogPool = pool.filter((m) => m.tags.includes("fogtouched"));
-  const plain = pool.filter((m) => !m.tags.includes("fogtouched"));
+  return { fogPool: pool.filter((m) => m.tags.includes("fogtouched")), plain: pool.filter((m) => !m.tags.includes("fogtouched")), out: [] };
+}
+
+/** Adds one ring's materials to st.out (earlier rings are left as they are). */
+function genMaterialsRing(rng: Rng, axes: readonly Axis[], ring: number, st: MaterialState): void {
+  const { fogPool, plain, out } = st;
   const visible = axes.filter((a) => !a.hidden);
   const fogAxis = axes.find((a) => a.hidden)!.index;
-  const out: Material[] = [];
-  for (let ring = 0; ring < rings; ring++) {
+  {
     const count = TUNING.materialsPerRing[ring] ?? 6;
     for (let i = 0; i < count; i++) {
       const src = (ring >= 1 && fogPool.length && rng.chance(0.25) ? fogPool.shift() : plain.shift()) ?? plain.shift() ?? fogPool.shift();
@@ -127,14 +130,12 @@ function genMaterials(rng: Rng, axes: readonly Axis[], rings: number): Material[
       }
     }
   }
-  const fogIdx = fogAxis;
-  return out.map((m) => ({ ...m, ...(m.vec.filter((v, i) => v !== 0 && i !== fogIdx).length === 1 ? { pure: true } : {}) }));
 }
 
-function genLaws(rng: Rng, base: World, rings: number): Law[] {
-  const laws: Law[] = [];
-  let n = 0;
-  for (let ring = 0; ring < rings; ring++) {
+/** One ring's laws, on top of the laws of earlier rings. Ids continue after the highest earlier id. */
+function genLawsRing(rng: Rng, base: World, ring: number, laws: readonly Law[]): Law[] {
+  const n = laws.reduce((m, l) => Math.max(m, Number(l.id.slice(1)) || 0), 0);
+  {
     const [lo, hi] = TUNING.lawsPerRing[ring] ?? [3, 4];
     const [blo, bhi] = TUNING.budgetPerRing[ring] ?? [10, 12];
     const eligible = Object.values(TEMPLATES).filter((t) => (ring === 0 ? RING0_TEMPLATES.includes(t.id) : t.minRing <= ring));
@@ -166,32 +167,52 @@ function genLaws(rng: Rng, base: World, rings: number): Law[] {
     // Late rings may not hit the budget exactly; the closest set is fine there (ring 0 must fit)
     if (!best && ring > 0 && closest) best = closest.laws;
     if (!best) throw new Error(`Ring ${ring}: kein Gesetzessatz im Budget`);
-    n += best.length;
-    laws.push(...best);
+    return best.map((l, i) => ({ ...l, priority: laws.length + i }));
   }
-  return laws.map((l, i) => ({ ...l, priority: i }));
 }
 
-function genSchools(rng: Rng, laws: Law[]): { schools: School[]; laws: Law[] } {
+/** Schools group laws by stage; names come from one fixed shuffle, so rerolling a ring never renames another ring's school. */
+function genSchools(rng: Rng, laws: readonly Law[]): { schools: School[]; laws: Law[] } {
   const names = rng.shuffle(SCHOOL_NAMES);
   const group: Record<string, number> = { interact: 0, environment: 1, prepare: 2, mix: 2, catalyse: 2, stability: 3 };
   const used = [...new Set(laws.map((l) => group[l.stage] ?? 0))].sort();
-  const schools = used.map((g, i) => ({ id: `S${g}`, name: names[i]! }));
+  const schools = used.map((g) => ({ id: `S${g}`, name: names[g]! }));
   return { schools, laws: laws.map((l) => ({ ...l, school: `S${group[l.stage] ?? 0}` })) };
 }
 
-/** Generates a world without validation (solver/identify.ts: generateCheckedWorld validates and rerolls). */
+/**
+ * Generates a world without validation (solver/identify.ts: generateSolvableWorld validates and rerolls).
+ * Built ring by ring: each ring draws from its own streams, salted by opts.salts[ring]. Changing the salt of ring r
+ * rerolls only ring r and the rings after it; everything before stays exactly the same (a run in ring r-1 keeps its world).
+ */
 export function generateWorld(seed: string | number, opts: GenOptions = {}): World {
   const s = String(seed);
   const rings = opts.rings ?? 4;
+  const salts = opts.salts ?? [];
+  const tag = (ring: number) => (salts[ring] ? `${ring}#${salts[ring]}` : `${ring}`);
   const count = opts.axes ?? stream(s, "axis-count", GENERATOR_VERSION).int(4, 6);
   const axes = genAxes(stream(s, "axes", GENERATOR_VERSION), count);
-  const effects = genEffects(stream(s, "effects", GENERATOR_VERSION), axes, rings);
-  const materials = genMaterials(stream(s, "materials", GENERATOR_VERSION), axes, rings);
-  const base: World = { seed: s, version: GENERATOR_VERSION, axes, materials, vessels: VESSELS.map((v) => v.id), laws: [], effects, schools: [], fog: { axis: axes.length - 1, fronts: [] }, meta: { scores: {} } };
-  const { schools, laws } = genSchools(stream(s, "schools", GENERATOR_VERSION), genLaws(stream(s, "laws", GENERATOR_VERSION), base, rings));
-  const withLaws = { ...base, laws, schools };
-  return { ...withLaws, fog: genFog(stream(s, "fog", GENERATOR_VERSION), withLaws, rings) };
+  const effState: EffectState = { used: new Set(), takenPoles: new Set() };
+  const matState = materialState(stream(s, "material-pool", GENERATOR_VERSION));
+  const effects: EffectSignature[] = [];
+  let laws: Law[] = [];
+  const fronts: number[][] = [];
+  const fogAxis = axes.find((a) => a.hidden)!.index;
+  const shell = (): World => ({ seed: s, version: GENERATOR_VERSION, axes, materials: finishMaterials(matState.out, fogAxis), vessels: VESSELS.map((v) => v.id), laws, effects: [...effects], schools: [], fog: { axis: fogAxis, fronts: [...fronts] }, meta: { scores: {}, salts: [...salts] } });
+  for (let ring = 0; ring < rings; ring++) {
+    effects.push(...genEffectsRing(stream(s, `effects-${tag(ring)}`, GENERATOR_VERSION), axes, ring, effState));
+    genMaterialsRing(stream(s, `materials-${tag(ring)}`, GENERATOR_VERSION), axes, ring, matState);
+    laws = [...laws, ...genLawsRing(stream(s, `laws-${tag(ring)}`, GENERATOR_VERSION), shell(), ring, laws)];
+    fronts.push(genFront(stream(s, `fog-${tag(ring)}`, GENERATOR_VERSION), shell(), ring));
+  }
+  // The fog's own front beyond the last ring (Ring 4 reveal)
+  fronts.push(genFront(stream(s, "fog-late", GENERATOR_VERSION), shell(), rings));
+  const { schools, laws: schooled } = genSchools(stream(s, "schools", GENERATOR_VERSION), laws);
+  return { ...shell(), laws: schooled, schools };
+}
+
+function finishMaterials(out: readonly Material[], fogAxis: number): Material[] {
+  return out.map((m) => ({ ...m, vec: [...m.vec], ...(m.vec.filter((v, i) => v !== 0 && i !== fogAxis).length === 1 ? { pure: true } : {}) }));
 }
 
 export function slug(name: string): string {

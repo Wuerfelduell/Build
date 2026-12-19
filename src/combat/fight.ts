@@ -2,7 +2,8 @@
 // The turn shape follows Nebelakten's Combat.js: you pick an action, attacks are timed on a bar (judgeTiming), then the
 // creature attacks and every blow can be dodged (wide window) or parried (narrow window, gives concentration and a
 // counter). Damage is physics: every pole of every awake axis is a damage type, resolved through the world's laws.
-import { CHANNEL_WORDS, brew, makeRng, stream, type Rng, type World } from "../magic/index.ts";
+import { CHANNEL_WORDS, brew, makeRng, stream, type Experiment, type Rng, type World } from "../magic/index.ts";
+import { experimentSpace } from "../magic/engine/space.ts";
 import { GRADE_MULT, KAMPF, QTE, WINDOW, type Grade } from "./werte.ts";
 
 export type Creature = {
@@ -33,6 +34,8 @@ export type Fight = {
   round: number;
   log: FightLog[];
   outcome: "won" | "lost" | "fled" | null;
+  /** Failed escapes so far: the second try always works (Seb: everything must be solvable, a fight is never a trap). */
+  fleeTries: number;
   /** Potion ids spent in this fight; the caller removes them from the run. */
   readonly spent: number[];
   /** Combat facts for the notebook: what each hit did. */
@@ -119,8 +122,7 @@ const BESTIARY = [
   { id: "vergessene", name: "eine Vergessene" },
 ] as const;
 
-/** A creature for a ring, seeded by world, ring and a key (e.g. the tile where you stepped off the path). */
-export function spawnCreature(w: World, ring: number, key: string): Creature {
+function rollCreature(w: World, ring: number, key: string): Creature {
   const rng = stream(w.seed, `kreatur-${ring}-${key}`);
   const kind = rng.pick(BESTIARY);
   const stats = KAMPF.creature[Math.min(ring, KAMPF.creature.length - 1)]!;
@@ -128,6 +130,73 @@ export function spawnCreature(w: World, ring: number, key: string): Creature {
   const ax = rng.shuffle(awakeAxes(w, ring)).slice(0, Math.min(2 + Math.floor(ring / 2), 4));
   for (const a of ax) C[a] = rng.pick([1, -1]) * rng.int(2, 3 + ring);
   return { id: kind.id, name: kind.name, ring, C, hp: stats.hp, hpMax: stats.hp, capacity: stats.capacity, attacks: stats.attacks, dmg: stats.dmg };
+}
+
+/**
+ * A creature for a ring, seeded by world, ring and a key (e.g. the tile where you stepped off the path).
+ * Only creatures the fight bot can beat with potions brewable in that ring are allowed (MAGIC.md 18, Seb: everything
+ * must be solvable). If no roll passes, the last one is weakened until it does.
+ */
+export function spawnCreature(w: World, ring: number, key: string): Creature {
+  let c = rollCreature(w, ring, key);
+  for (let k = 0; k < 12; k++) {
+    c = rollCreature(w, ring, k ? `${key}#${k}` : key);
+    if (fightBot(w, ring, c).won) return c;
+  }
+  for (let n = 0; n < 6 && !fightBot(w, ring, c).won; n++) c = { ...c, C: c.C.map((v) => Math.trunc(v / 2) || Math.sign(v)), hp: Math.max(4, Math.round(c.hp * 0.7)), hpMax: Math.max(4, Math.round(c.hpMax * 0.7)) };
+  return c;
+}
+
+// ---------- Fight bot: proves a creature can be beaten ----------
+
+export type Weapon = { readonly exp: Experiment; readonly form: string; readonly D: readonly number[] };
+const weaponCache = new Map<string, Weapon[]>();
+
+/** Throwable potions (Pulver, Rauch) brewable in a ring, one per distinct essence. */
+export function reachableWeapons(w: World, ring: number): Weapon[] {
+  const key = `${w.seed}:${w.version}:${JSON.stringify(w.meta.salts ?? [])}:${ring}`;
+  const hit = weaponCache.get(key);
+  if (hit) return hit;
+  const seen = new Set<string>();
+  const out: Weapon[] = [];
+  for (const e of experimentSpace(w, ring)) {
+    if (e.probe) continue;
+    const o = brew(w, e, { ring });
+    if (o.backfire || (o.form !== "Pulver" && o.form !== "Rauch")) continue;
+    const k = `${o.form}:${o.essence.join(",")}`;
+    if (seen.has(k) || o.essence.every((v) => v === 0)) continue;
+    seen.add(k);
+    out.push({ exp: e, form: o.form, D: o.essence });
+  }
+  weaponCache.set(key, out);
+  return out;
+}
+
+/**
+ * A fair player: good (not perfect) timing, parries every other blow, strikes to gather concentration and throws the
+ * potion that hurts the creature most right now. At most `maxPotions` potions. Deterministic.
+ */
+export function fightBot(w: World, ring: number, creature: Creature, maxPotions = 6): { won: boolean; rounds: number; potions: number } {
+  const weapons = reachableWeapons(w, ring);
+  const f = startFight(w, ring, creature, KAMPF.keeperHp, `bot:${creature.id}:${creature.C.join(",")}`);
+  let used = 0, blow = 0;
+  for (let round = 0; round < 40 && !f.outcome; round++) {
+    let best: Weapon | null = null, bestNet = 0;
+    if (used < maxPotions && f.keeper.ap >= KAMPF.throwCost) {
+      for (const wp of weapons) {
+        const D = wp.D.map((v) => v * (wp.form === "Rauch" ? KAMPF.formMult.Rauch ?? 0.5 : 1));
+        const r = resolveHit(w, ring, D, f.creature.C);
+        const total = D.reduce((s, v) => s + Math.abs(v), 0);
+        const net = total > f.creature.capacity ? f.creature.hp : r.damage - r.heal;
+        if (net > bestNet) { bestNet = net; best = wp; }
+      }
+    }
+    if (best) { used++; playerAct(f, { kind: "throw", potion: { id: -used, name: "Trank", form: best.form, exp: best.exp }, grade: "good" }); }
+    else playerAct(f, { kind: "strike", grade: "good" });
+    for (const a of enemyPlan(f)) enemyResolve(f, a, blow++ % 2 ? "parry" : "miss");
+    endRound(f);
+  }
+  return { won: f.outcome === "won", rounds: f.round, potions: used };
 }
 
 /** What the creature looks, sounds and smells like: its vector read through the senses (same bins as the bench). */
@@ -148,7 +217,7 @@ export function startFight(w: World, ring: number, creature: Creature, keeperHp 
   const f: Fight = {
     world: w, ring, creature: { ...creature, C: [...creature.C] },
     keeper: { hp: keeperHp, hpMax: KAMPF.keeperHp, K: w.axes.map(() => 0), kTurns: 0, ap: KAMPF.apStart },
-    salve: null, smoke: null, ward: null, round: 1, log: [], outcome: null, spent: [], facts: [],
+    salve: null, smoke: null, ward: null, round: 1, log: [], outcome: null, fleeTries: 0, spent: [], facts: [],
     rng: makeRng(stream(seed, "kampf").next),
   };
   say(f, `Aus dem Nebel löst sich ${creature.name}. ${cap(tells(w, ring, creature.C).join(", "))}.`, "danger");
@@ -233,7 +302,7 @@ export function playerAct(f: Fight, a: Action): void {
     else if (a.potion.form === "Bannding") { f.ward = { D, turns: KAMPF.wardTurns }; say(f, `Du legst ${a.potion.name} vor dich in den Matsch.`, "you"); }
     else { k.K = D; k.kTurns = KAMPF.tinctureTurns; say(f, `Du trinkst ${a.potion.name}. Etwas in dir verschiebt sich.`, "you"); }
   } else {
-    if (f.rng.chance(KAMPF.fleeChance)) { f.outcome = "fled"; say(f, "Du rennst zurück auf den Pfad. Es folgt dir nicht über die Steine.", "info"); }
+    if (f.fleeTries++ > 0 || f.rng.chance(KAMPF.fleeChance)) { f.outcome = "fled"; say(f, "Du rennst zurück auf den Pfad. Es folgt dir nicht über die Steine.", "info"); }
     else say(f, "Der Nebel hält dich fest. Du kommst nicht weg.", "danger");
   }
 }
