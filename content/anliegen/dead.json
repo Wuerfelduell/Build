@@ -13,10 +13,34 @@
       "Man muss was aufs Grab legen, damit sie liegen bleibt. Oder damit sie ruhig wird. Ich weiß nicht, was davon.",
       "Bring nichts Flüssiges hin. Was flüssig ist, nimmt der Nebel mit."
     ],
-    "needs": { "anyOf": ["preserve", "calm", "seal"], "minPotency": 2, "form": ["powder", "ward_object", "salve"] },
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "calm",
+        "seal"
+      ],
+      "minPotency": 2,
+      "form": [
+        "powder",
+        "ward_object",
+        "salve"
+      ]
+    },
     "constraints": [
-      { "kind": "forbidTag", "tag": "liquid", "clues": ["Nichts Nasses. Was flüssig ist, nimmt der Nebel mit."] },
-      { "kind": "forbidSideEffect", "sideEffect": "memory", "clues": ["Und lass ihr ihre Erinnerung. Sie soll noch wissen, wer ich bin."] }
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Nichts Nasses. Was flüssig ist, nimmt der Nebel mit."
+        ]
+      },
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "memory",
+        "clues": [
+          "Und lass ihr ihre Erinnerung. Sie soll noch wissen, wer ich bin."
+        ]
+      }
     ],
     "journey": {
       "destination": "grave",
@@ -34,13 +58,132 @@
       "atDestination": "Das Grab ist offen wie eine Hand. Im Sarg liegt die Hebamme, sauber und trocken nach sieben Jahren, und hält ein Wickeltuch im Arm, das sich hebt und senkt."
     },
     "deadlineDays": 5,
-    "ifIgnored": { "consequence": "fog_gain", "text": "In der fünften Nacht kommt die alte Hebamme nach Hause. Sie bleibt am Nebelrand stehen und wartet, und der Nebel wartet mit ihr, einen ganzen Hof näher als vorher." },
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "In der fünften Nacht kommt die alte Hebamme nach Hause. Sie bleibt am Nebelrand stehen und wartet, und der Nebel wartet mit ihr, einen ganzen Hof näher als vorher."
+    },
     "outcomes": {
       "preserve": "Die Erde schließt sich. Die Tochter träumt weiter von ihrer Mutter, aber im Traum friert sie nicht mehr. Sie sitzt nur da und zählt.",
       "calm": "Das Grab bleibt offen, aber still. Wer vorbeigeht, hört ein Wiegenlied, und keiner geht mehr gern vorbei.",
       "seal": "Das Grab ist zu, fest wie Stein. In der Nacht weint die Tochter, weil sie im Traum vor einer Tür steht, die nicht mehr aufgeht."
     },
-    "reward": { "kind": "clarity", "amount": 2 },
-    "askers": { "minAge": 25, "maxAge": 60 }
+    "reward": {
+      "kind": "clarity",
+      "amount": 2
+    },
+    "askers": {
+      "minAge": 25,
+      "maxAge": 60
+    }
+  },
+  {
+    "id": "der-sarg-ist-zu-leicht",
+    "domain": "dead",
+    "ring": 0,
+    "symptoms": [
+      "Wir haben gestern die alte Kathrein begraben. Der Sarg war zu leicht. Vier Männer haben ihn getragen wie ein leeres Brett.",
+      "Das frische Grab auf dem Friedhof ist heute Morgen eingesunken, nur in der Mitte.",
+      "Auf dem frischen Grab wächst schon Moos. Nach einem Tag. Und es wächst nach außen, zum Tor hin."
+    ],
+    "details": [
+      "Ich hab die Nägel für den Sarg selbst gezählt. Im Grab liegen zwei zu wenig.",
+      "Die Kathrein hat im Sterben gesagt, sie geht nicht in die Erde, sie geht heim. Wo sie herkam, weiß keiner mehr.",
+      "Ihr Haus war das am Rand, das als nächstes dran ist. Die Krämerin hat schon die Töpfe gezählt."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "seal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Wenn du was am Grab machen willst, dann in der Dämmerung. Da war das Moos gestern am schnellsten."
+        ]
+      }
+    ],
+    "deadlineDays": 2,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "In der zweiten Nacht steht die Kathrein am Friedhofstor und will hinaus. Sie kann nicht. Sie ruft nach dem Mesner, die ganze Nacht, mit seinem Taufnamen, den sonst keiner kennt."
+    },
+    "outcomes": {
+      "reveal": "Im Grab liegt kein Leib, sondern ein Bündel Kleider, sauber gefaltet, und darauf die zwei fehlenden Nägel. Ambros nimmt die Nägel an sich und spricht drei Tage mit niemandem.",
+      "seal": "Das Grab schließt sich hart wie ein Estrich. Das Moos stirbt. Nachts hört Ambros von unten leises Klopfen, das langsam leiser wird, und trägt es in sein Strichregister ein.",
+      "ward": "Das Moos zieht sich zurück und wächst jetzt am Rand des Friedhofs, eine grüne Linie zum Nebel. Am Morgen fehlen auch die Kleider der Kathrein aus ihrem Haus."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder",
+        "bewohner:leonhard-eisele"
+      ]
+    }
+  },
+  {
+    "id": "die-glocke-im-brunnen",
+    "domain": "dead",
+    "ring": 2,
+    "symptoms": [
+      "Unten im Brunnen schlägt eine Glocke. Jetzt hören es alle, nicht nur ich.",
+      "Jedes Mal, wenn es im Brunnen läutet, ist am Morgen ein Licht weniger am Rand. Gerlinde schreibt die Zahl an die Tür.",
+      "Der Eimer kommt mit grünem Schlamm herauf, und im Schlamm ist ein Stück Glockenseil."
+    ],
+    "details": [
+      "Ich weiß, was da unten liegt. Ich sag's dir, weil du es sowieso rausfindest: Ich hab sie selbst hinuntergelassen.",
+      "Jedes Mal, wenn sie früher geläutet hat, war ein Haus weniger. Unten im Wasser dachte ich, hört sie keiner.",
+      "Sie läutet nicht von allein. Irgendwas zieht am Seil. Das Seil geht nach unten weiter, tiefer als der Brunnen."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "seal",
+        "sever"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "requireTag",
+        "tag": "sacred",
+        "clues": [
+          "Es war eine geweihte Glocke. Was du da hinunterlässt, muss auch geweiht sein, sonst lacht sie dich aus."
+        ]
+      },
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Nachts läutet sie. Am Tag ist sie nur Erz im Schlamm. Du musst es machen, wenn sie läutet, sonst triffst du nichts."
+        ]
+      }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "In der dritten Nacht läutet es im Brunnen siebenmal. Am Morgen fehlt das Haus am Nordrand, samt Leuten, und niemand außer Ambros weiß noch, dass es da war."
+    },
+    "outcomes": {
+      "silence": "Die Glocke schweigt. Ambros ruft die Stunden jetzt richtig, zum ersten Mal seit Jahren, und ist darüber so erschrocken, dass er einen Tag lang gar nichts mehr ruft.",
+      "seal": "Der Brunnen ist zu. Eine Kruste über dem Wasser, hart wie Stein, und das Dorf hat kein Wasser mehr, nur noch den Bach und Gerlindes Bier. Ambros sagt, das sei es wert.",
+      "sever": "Das Seil reißt, unten, tief. Man hört es durch den Boden zurückschnellen. Die Glocke liegt still. Am nächsten Morgen ist am Rand ein Licht mehr, eins, das niemand angezündet hat."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
   }
 ]

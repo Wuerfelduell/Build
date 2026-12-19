@@ -19,10 +19,15 @@
       "id": "das-schankbuch",
       "text": "Führt ein Schankbuch, in dem nicht steht, wer was getrunken hat, sondern wer was im Suff erzählt hat. Mit Datum.",
       "severity": 3,
-      "knownBy": ["bewohner:wendelin-faehr"]
+      "knownBy": [
+        "bewohner:wendelin-faehr"
+      ]
     }
   ],
-  "standingLie": { "claim": "Der Brunnen? Das ist der Frost in den Steinen. Jeden Winter dasselbe.", "protects": "das-wasser" },
+  "standingLie": {
+    "claim": "Der Brunnen? Das ist der Frost in den Steinen. Jeden Winter dasselbe.",
+    "protects": "das-wasser"
+  },
   "quirks": [
     {
       "text": "Zählt jeden Abend die Lichter im Dorf vom Schankfenster aus und schreibt die Zahl an die Tür. Wenn eine fehlt, schenkt sie keinem mehr ein, bis sie weiß, warum.",
@@ -46,29 +51,91 @@
   "voiceRules": {
     "address": "Schätzchen",
     "nameStyle": "firstname",
-    "prefixes": ["Na."],
-    "suffixes": ["Geht aufs Haus. Diesmal."],
+    "prefixes": [
+      "Na."
+    ],
+    "suffixes": [
+      "Geht aufs Haus. Diesmal."
+    ],
     "affixChance": 0.12,
-    "forbiddenTags": ["religious"],
-    "replace": [{ "from": "Nebel", "to": "Wetter" }]
+    "forbiddenTags": [
+      "religious"
+    ],
+    "replace": [
+      {
+        "from": "Nebel",
+        "to": "Wetter"
+      }
+    ]
   },
   "price": {
-    "takes": ["coin", "gossip"],
-    "insultedBy": ["labour"],
+    "takes": [
+      "coin",
+      "gossip"
+    ],
+    "insultedBy": [
+      "labour"
+    ],
     "favourite": "eine Flasche, die von draußen kommt, mit einem Etikett, das keiner lesen kann",
     "favourAsk": "Find raus, was der Händler mit dem grünen Wagen hier wollte. Er war im Herbst da. Er war bei mir."
   },
   "bonds": [
-    { "to": "bewohner:wendelin-faehr", "kind": "owed", "strength": 3, "note": "Er schuldet ihr Lampenöl und ihr Schweigen über seine Krüge." },
-    { "to": "bewohner:agnes-ruoff", "kind": "feud", "strength": 4, "note": "Die Hebamme hat am ersten Abend aus dem Brunnen getrunken und gesagt: „Das hat jemand gemacht.“" }
+    {
+      "to": "bewohner:wendelin-faehr",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Er schuldet ihr Lampenöl und ihr Schweigen über seine Krüge."
+    },
+    {
+      "to": "bewohner:agnes-ruoff",
+      "kind": "feud",
+      "strength": 4,
+      "note": "Die Hebamme hat am ersten Abend aus dem Brunnen getrunken und gesagt: „Das hat jemand gemacht.“"
+    },
+    {
+      "to": "bewohner:ottilie-brandauer",
+      "kind": "complicity",
+      "strength": 2,
+      "note": "Kauft bei der Krämerin Hopfen und Flaschen und hat ihr nie erzählt, wem der grüne Wagen gehörte. Sie hält das für ihr Geheimnis."
+    }
   ],
   "trust": 15,
   "patience": 4,
-  "domains": ["water", "trade", "house"],
+  "domains": [
+    "water",
+    "trade",
+    "house"
+  ],
   "problemHonesty": "often",
   "lore": {
-    "topics": ["time", "tag:liquid"],
-    "distortions": ["true", "shifted"],
+    "topics": [
+      "time",
+      "tag:liquid"
+    ],
+    "distortions": [
+      "true",
+      "shifted"
+    ],
     "source": "Braut seit zwanzig Jahren. Weiß, dass manches nur nachts gärt und manches nur im Holzfass."
+  },
+  "routine": {
+    "dawn": {
+      "at": "brunnen",
+      "does": "Schöpft als Erste Wasser, riecht daran und kippt den ersten Eimer in die Gosse.",
+      "reveals": "das-wasser"
+    },
+    "day": {
+      "at": "schaenke",
+      "does": "Schenkt aus und hört zu."
+    },
+    "dusk": {
+      "at": "schaenke",
+      "does": "Zählt vom Fenster aus die Lichter und schreibt die Zahl mit Kreide an die Tür."
+    },
+    "night": {
+      "at": "schaenke",
+      "does": "Schreibt im Schankbuch, bis die letzte Kerze unten ist.",
+      "reveals": "das-schankbuch"
+    }
   }
 }

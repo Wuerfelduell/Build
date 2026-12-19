@@ -1,0 +1,4 @@
+{"id": "fig.ambros-zehnder.001", "occasion": "greeting", "feeling": "*", "stance": "*", "text": "Halb sieben! Oder neun. Egal. Es ist Morgen, und du stehst vor meiner Tür, also willst du was.", "villager": "bewohner:ambros-zehnder"}
+{"id": "fig.ambros-zehnder.002", "occasion": "fog_fear", "feeling": "*", "stance": "*", "text": "Hörst du's? Nein? Gut. Dann geh heim und schlaf. Ich hör für uns beide.", "villager": "bewohner:ambros-zehnder", "secret": "die-glocke"}
+{"id": "fig.ambros-zehnder.003", "occasion": "hint", "feeling": "*", "stance": "sure", "text": "Der alte Meister hat jedes Mal dasselbe gemacht, in derselben Reihenfolge. {Hinweis} Ich hab's mir gemerkt, nicht verstanden.", "villager": "bewohner:ambros-zehnder"}
+{"id": "fig.ambros-zehnder.004", "occasion": "refuse_pay", "feeling": "*", "stance": "*", "text": "Geld? In der Kapelle? Trag mir die Bänke raus, dann sind wir quitt. Das ist Ordnung.", "villager": "bewohner:ambros-zehnder"}

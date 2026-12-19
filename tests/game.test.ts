@@ -87,7 +87,7 @@ describe("Nachfragen", () => {
     const heard: string[] = [];
     for (let guard = 0; guard < 40 && askState(s, c, ar) !== "empty"; guard++) {
       if (askState(s, c, ar) === "tired") { expect(askMore(s, c, ar).ok).toBe(false); expect(askState(s, c, ar)).toBe("refused"); }
-      if (askState(s, c, ar) === "refused") { advance(s, 24 * 60 * 60, c); if (ar.status !== "open") return; continue; }
+      if (askState(s, c, ar) === "refused") { advance(s, BALANCE.daySeconds, c); if (ar.status !== "open") return; continue; }
       const res = askMore(s, c, ar);
       expect(res.ok).toBe(true);
       heard.push(res.text);
@@ -123,5 +123,35 @@ describe("Verarbeiten", () => {
     const d = day(s);
     while (day(s) === d) advance(s, 60, content);
     expect(have(s, m, "bury")).toBe(1);
+  });
+});
+
+describe("Tagesablauf", () => {
+  it("every villager is somewhere at every time, and a routine reveals only own secrets", async () => {
+    const { whereAt } = await import("../src/dorf/routine.ts");
+    for (const v of content.villagers) {
+      for (const t of ["dawn", "day", "dusk", "night"] as const) {
+        const st = whereAt(v, t);
+        expect(st.at).toBeTruthy();
+        if (st.reveals) expect(v.secrets.map((x) => x.id)).toContain(st.reveals);
+      }
+    }
+  });
+});
+
+describe("Siedler", () => {
+  it("settlers of a ring move in when the ring opens", async () => {
+    const { settle } = await import("../src/game/run.ts");
+    const s = newRun("TEST-1", content, { world });
+    const before = s.villagers.length;
+    settle(s, content);
+    expect(s.villagers.length).toBe(before); // ring 0: nobody new
+    s.ring = 1;
+    settle(s, content);
+    const settlers = content.villagers.filter((v) => v.ring === 1);
+    expect(s.villagers.length).toBe(before + settlers.length);
+    for (const v of settlers) expect(s.villagers.find((x) => x.id === v.id)?.house).toBeGreaterThanOrEqual(before);
+    settle(s, content);
+    expect(s.villagers.length).toBe(before + settlers.length); // only once
   });
 });

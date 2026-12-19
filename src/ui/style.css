@@ -302,3 +302,7 @@ body:has(#panel:not([hidden])) .world-controls,body:has(.kampf,.lost,#laden:not(
 
 /* At a station only its own screen shows: no book tabs. */
 #panel.at-station .book-tabs { display: none; }
+/* Recipe book and kettle (rezeptbuch.ts) */
+.recipe-name {flex:1;min-width:0;background:#232925;border:1px solid #596052;border-radius:4px;padding:.35rem .5rem;color:var(--ink)}
+.needs {margin:.2rem 0 .8rem 1.1rem;padding:0}
+.needs li.danger {color:#e08a6a}

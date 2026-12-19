@@ -6,6 +6,8 @@ import { have, unkey } from "../game/verarbeiten.ts";
 import { button, card, empty, field, h, heading, row, select } from "./dom.ts";
 import { icon, art } from "./icons.ts";
 import { potionReading, type View } from "./views.ts";
+import { recipeBook } from "./rezeptbuch.ts";
+import { noteRecipe } from "../game/rezepte.ts";
 
 export class Bench {
   steps: Step[] = [];
@@ -103,9 +105,14 @@ export class Bench {
           h("p", "observation" + (obs.backfire || obs.warning ? " danger" : ""),describeObservation(obs)),
           obs.backfire && obs.warning ? h("p","danger", "Vorsicht: " + obs.warning) : null,
           obs.backfire && obs.signs.length ? h("p","dim", "Zeichen: " + obs.signs.join(" · ")) : null,
-          r.potion ? h("p","success", `Abgefüllt: ${r.potion.name} · ${FORM_NAME[r.potion.form] ?? r.potion.form}`) : !obs.backfire ? h("p","dim","Nur eine Probe. Nichts abgefüllt.") : null));
+          r.potion ? h("p","success", `Abgefüllt: ${r.potion.name} · ${FORM_NAME[r.potion.form] ?? r.potion.form}`) : !obs.backfire ? h("p","dim","Nur eine Probe. Nichts abgefüllt.") : null,
+          r.potion && s.potions.some(p => p.id === r.potion!.id) ? row(button("Ins Rezeptbuch", () => { const n = noteRecipe(s, r.potion!.id); v.changed(n.text, n.ok ? "win" : "info"); }, { key: "note-recipe" })) : null));
       }
     }
+    if (enabled) root.append(recipeBook(v, r => {
+      this.steps = r.steps.map(st => ({ ...st })); this.vessel = r.vessel; this.heat = r.heat; this.probe = false;
+      v.changed(`${r.name} liegt auf der Werkbank.`);
+    }));
     root.append(h("h3","","Fläschchen ("+s.potions.length+")"), s.potions.length ? h("div","bottle-strip", ...s.potions.map(p=>card(icon("flask"), h("strong","",p.name), h("span","dim small", FORM_NAME[p.form] ?? p.form), h("p","",potionReading(s,p))))) : empty("Noch kein Fläschchen abgefüllt."));
     return root;
   }

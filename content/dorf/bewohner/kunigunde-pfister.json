@@ -1,0 +1,138 @@
+{
+  "tier": "core",
+  "ring": 0,
+  "name": "Kunigunde Pfister",
+  "sex": "f",
+  "age": 29,
+  "trade": "Bäckerin",
+  "home": "Backstube am Brunnenplatz, sie schläft auf dem Ofen, weil es dort warm ist und weil man von dort die Tür sieht",
+  "temperament": "soft",
+  "fog": "afraid",
+  "secrets": [
+    {
+      "id": "das-kleine-brot",
+      "text": "Formt zu jedem Schub ein kleines Brot ohne Salz und lässt es über Nacht im kalten Ofen. Morgens ist es weg und die Ofentür von innen verriegelt. Sie hat aufgehört zu fragen, wer es isst, weil das Dorf, seit sie es tut, keinen Säugling mehr verloren hat.",
+      "severity": 3,
+      "knownBy": [
+        "bewohner:agnes-ruoff"
+      ]
+    },
+    {
+      "id": "das-mehl",
+      "text": "Das Mehl kommt von der Krämerin, und niemand weiß, wo Korn wächst. Kunigunde hat einmal einen Fingernagel darin gefunden, einen ganzen, mit Erde darunter. Sie hat weitergebacken. Sie hat nichts gesagt. Das Dorf muss essen.",
+      "severity": 4,
+      "knownBy": []
+    }
+  ],
+  "standingLie": {
+    "claim": "Gutes Mehl, das. Vom Wagen, gemahlen in einer echten Mühle.",
+    "protects": "das-mehl"
+  },
+  "quirks": [
+    {
+      "text": "Riecht an jedem Kunden, bevor sie ihm Brot gibt, ganz offen, an Hals und Händen.",
+      "behaviour": "Wer an dem Tag im Nebel war, bekommt kein Brot und sie sagt es laut. Ihr Geruchssinn verrät dem Dorf, wer draußen war, auch den Meister."
+    },
+    {
+      "text": "Zählt beim Kneten bis dreihundert, und wenn sie sich verzählt, wirft sie den Teig weg.",
+      "behaviour": "Wer sie beim Kneten anspricht, verdirbt einen Teig und ihre Laune. Wer still wartet, bekommt das Stück vom Rand umsonst."
+    }
+  ],
+  "voice": {
+    "syntax": "Weich, mit Verkleinerungen, mütterlich auch zu Älteren. Wird scharf und genau, wenn es um Gerüche geht.",
+    "favouriteWord": "Krume",
+    "tic": "Klopft sich Mehl von der Schürze, eine Wolke bei jedem Satz.",
+    "sampleLines": [
+      "Komm her, lass dich riechen. Nein, stillhalten.",
+      "Du riechst nach draußen, Meister. Heut kein Brot für dich. Morgen vielleicht.",
+      "Ein Brötchen ohne Salz, für die Kleinen. Frag nicht, welche Kleinen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Meister",
+    "nameStyle": "firstname",
+    "prefixes": [
+      "Ach."
+    ],
+    "suffixes": [
+      "Iss was."
+    ],
+    "affixChance": 0.1,
+    "forbiddenTags": [
+      "crude",
+      "violence"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "coin",
+      "labour",
+      "goods"
+    ],
+    "insultedBy": [],
+    "favourite": "ein Säckchen Mehl, von dem sie weiß, wo das Korn gewachsen ist",
+    "favourAsk": "Hinterm Moor soll eine Mühle stehen, die noch mahlt, obwohl keiner mehr dort ist. Sieh nach, was sie mahlt."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:ottilie-brandauer",
+      "kind": "owes",
+      "strength": 4,
+      "note": "Drei Säcke Mehl im Rückstand. Die Krämerin mahnt nie. Das ist schlimmer."
+    },
+    {
+      "to": "bewohner:walburga-imhof",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Backt ihr das Brot für den Nebelrand und nimmt nichts dafür. Sie hat Walburga einmal weinen sehen, beim Grenzstein."
+    },
+    {
+      "to": "bewohner:agnes-ruoff",
+      "kind": "loyalty",
+      "strength": 2,
+      "note": "Die Hebamme kam ins Dorf, und am selben Abend war das kleine Brot zum ersten Mal weg. Kunigunde hält das für ein gutes Zeichen."
+    }
+  ],
+  "trust": 20,
+  "patience": 6,
+  "domains": [
+    "field",
+    "house",
+    "body"
+  ],
+  "problemHonesty": "never",
+  "lore": {
+    "topics": [
+      "process",
+      "time",
+      "tag:organic",
+      "tag:salt"
+    ],
+    "distortions": [
+      "partial",
+      "true"
+    ],
+    "source": "Teig ist auch nur ein Gebräu, sagt sie. Was im Ofen geht, geht manchmal auch in der Werkstatt."
+  },
+  "routine": {
+    "dawn": {
+      "at": "backstube",
+      "does": "Öffnet den kalten Ofen, schaut hinein, nickt und macht ihn wieder zu.",
+      "reveals": "das-kleine-brot"
+    },
+    "day": {
+      "at": "backstube",
+      "does": "Verkauft Brot und riecht an jedem, der kommt."
+    },
+    "dusk": {
+      "at": "kraemer",
+      "does": "Trägt einen Sack Mehl von der Krämerin heim. Sie siebt ihn noch auf der Straße, Hand für Hand.",
+      "reveals": "das-mehl"
+    },
+    "night": {
+      "at": "backstube",
+      "does": "Schläft auf dem Ofen, das Gesicht zur Tür."
+    }
+  }
+}

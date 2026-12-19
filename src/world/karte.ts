@@ -8,10 +8,10 @@ export const TILE = 16;
 
 export const T = {
   gras: 0, weg: 1, mauer: 2, dach: 3, tuer: 4, beet: 5, brunnen: 6, zaun: 7, baum: 8, kapelle: 9, nebel: 10, pfad: 11, ziel: 12, stein: 13, werkbank: 14, wasser: 15,
-  dielen: 16, feuer: 17, regal: 18, messtisch: 19, geraet: 20,
+  dielen: 16, feuer: 17, regal: 18, messtisch: 19, geraet: 20, kessel: 21,
 } as const;
 export type TileId = (typeof T)[keyof typeof T];
-export const SOLID = new Set<number>([T.mauer, T.dach, T.brunnen, T.zaun, T.baum, T.kapelle, T.stein, T.werkbank, T.wasser, T.feuer, T.regal, T.messtisch, T.geraet]);
+export const SOLID = new Set<number>([T.mauer, T.dach, T.brunnen, T.zaun, T.baum, T.kapelle, T.stein, T.werkbank, T.wasser, T.feuer, T.regal, T.messtisch, T.geraet, T.kessel]);
 
 export type Spot = {
   readonly kind: "werkstatt" | "beet" | "brunnen" | "kraemer" | "haus" | "laterne" | "kapelle" | "tor" | "ziel" | "fund" | "merkmal" | "station" | "ausgang";
@@ -139,6 +139,8 @@ export function makeWerkstatt(): Karte {
   put("instrumente", "Messtisch", T.messtisch, 1, 5, 2, 5);
   put("feuerschale", "Feuerschale", T.geraet, 1, 7, 2, 7);
   put("bottich", "Einweichbottich", T.geraet, 4, 2, 4, 3);
+  // The brewing kettle stands free in the middle of the room (rezepte.ts)
+  put("braukessel", "Braukessel", T.kessel, 8, 6, 8, 7);
   put("grabkiste", "Grabkiste", T.geraet, 1, 9, 2, 9);
   put("mondfenster", "Mondfenster", T.geraet, w - 2, 9, w - 3, 9);
   return { ...k, start: { x: door.x, y: door.y - 1 }, center: { x: 8, y: 6 } };

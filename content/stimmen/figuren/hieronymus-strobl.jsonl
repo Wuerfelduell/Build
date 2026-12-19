@@ -1,0 +1,4 @@
+{"id": "fig.hieronymus-strobl.001", "occasion": "arrival", "feeling": "*", "stance": "*", "text": "Vermerk: Der Schreiber erreicht die Siedlung. Hat Akten bei sich. Ist nicht zu verurteilen. Noch nicht.", "villager": "bewohner:hieronymus-strobl", "secret": "das-urteil"}
+{"id": "fig.hieronymus-strobl.002", "occasion": "gossip", "feeling": "*", "stance": "*", "text": "Zu {Person} liegt etwas vor. {Geruecht} Das ist aktenkundig, Beschuldigter. Ich zitiere nur.", "villager": "bewohner:hieronymus-strobl"}
+{"id": "fig.hieronymus-strobl.003", "occasion": "describe_symptom", "feeling": "*", "stance": "honest", "text": "Zu Protokoll, und ich wiederhole nichts zweimal, außer gegen Gebühr: {Detail}", "villager": "bewohner:hieronymus-strobl"}
+{"id": "fig.hieronymus-strobl.004", "occasion": "farewell", "feeling": "*", "stance": "*", "text": "Die Sitzung ist vertagt. Vergiss nichts. Ich vergesse für dich nichts.", "villager": "bewohner:hieronymus-strobl"}

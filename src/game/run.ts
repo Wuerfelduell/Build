@@ -12,10 +12,11 @@ import { BALANCE } from "./balance.ts";
 import { digUp, have, take } from "./verarbeiten.ts";
 import { SECONDS_PER_MINUTE, dayOf, moonOf, phaseOf } from "./clock.ts";
 import type { GameContent, Request, Villager } from "./content.ts";
+import type { Recipe } from "./rezepte.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
 import { blockiert, grenzeNacht, grenzeRuft, lampHoldsTonight, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
 
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 
 export type Potion = {
   readonly id: number;
@@ -75,6 +76,8 @@ export type RunState = {
   /** Ring-0 village sources: material -> amount waiting to be gathered. */
   sources: Record<string, number>;
   potions: Potion[];
+  /** Recipe book (rezepte.ts): brews written down to lay out again or brew in the kettle. */
+  recipes: Recipe[];
   facts: Fact[];
   theories: Theory[];
   codex: string[];
@@ -146,6 +149,7 @@ export function newRun(seed: string, content: GameContent, opts: { world?: World
     pending: [],
     sources: Object.fromEntries(start.filter((m) => !m.plant).map((m) => [m.id, 2])),
     potions: [],
+    recipes: [],
     facts: [],
     theories: [],
     codex: [],
@@ -309,7 +313,7 @@ export function solvable(s: RunState, r: Request): boolean {
   return ringOutcomes(s).some((o) => inTime(o._exp) && checkNeeds(s, r, potionLike(s, o, o._exp), "any").ok);
 }
 
-function potionLike(s: RunState, o: Outcome, exp: Experiment): Potion {
+export function potionLike(s: RunState, o: Outcome, exp: Experiment): Potion {
   return {
     id: 0, name: "", exp, effect: o.effect?.id ?? null, potency: o.effect?.potency ?? 0, form: FORM_ID[o.form] ?? "tincture",
     sides: o.sideEffects.map(([a]) => s.world.axes[a]!.archetype.toLowerCase()),
@@ -564,6 +568,15 @@ function onPhase(s: RunState, ph: Phase, newDay: boolean, c: GameContent | null)
   if (ph === "dawn" && newDay) resolveNight(s, c);
 }
 
+/** Settlers of the current ring come out of the fog and take a house at the edge (content tier "settler"). */
+export function settle(s: RunState, c: GameContent): void {
+  for (const v of c.villagers.filter((x) => x.ring > 0 && x.ring <= s.ring && !s.villagers.some((y) => y.id === x.id))) {
+    s.villagers.push({ id: v.id, trust: v.trust, patience: v.patience, lost: false, house: s.villagers.length });
+    const line = speak(s, c, v, "arrival", {});
+    log(s, `Jemand kommt aus dem Nebel: ${v.name}, ${v.trade}.${line ? ` „${line}“` : ""}`, "voice");
+  }
+}
+
 export function resolveNight(s: RunState, c: GameContent | null): void {
   const d = day(s);
   digUp(s);
@@ -629,6 +642,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
       if (m.plant) s.stock[m.id] = (s.stock[m.id] ?? 0) + BALANCE.ringPlantSeeds;
       else s.sources[m.id] = BALANCE.ringSourceStart;
     }
+    if (c) settle(s, c);
     const gift = BALANCE.ringGiftCoins[s.ring] ?? 0;
     if (gift) { s.coins += gift; log(s, `Die Leute legen zusammen, damit du dir neues Werkzeug kaufen kannst (${gift} Münzen).`, "win"); }
     s.achievements.push("ring");

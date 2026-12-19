@@ -13,18 +13,174 @@
       "Es kommt immer kurz vor Mitternacht. Wenn ich die Lampe auslass, klopft es leiser.",
       "Meine Frau sagt, ich soll's reinlassen. Meine Frau ist seit zwei Wintern tot."
     ],
-    "needs": { "anyOf": ["repel", "reveal", "ward"], "minPotency": 2 },
+    "needs": {
+      "anyOf": [
+        "repel",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
     "constraints": [
-      { "kind": "useAt", "time": "night", "clues": ["Tagsüber ist da nichts. Da kannst du lang rumstreuen."] }
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Tagsüber ist da nichts. Da kannst du lang rumstreuen."
+        ]
+      }
     ],
     "deadlineDays": 2,
-    "ifIgnored": { "consequence": "visitor", "text": "In der zweiten Nacht klopft es nicht mehr. Die Scheunentür steht am Morgen offen, und eine Kuh fehlt. Die anderen stehen mit dem Kopf zum Nebel." },
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "In der zweiten Nacht klopft es nicht mehr. Die Scheunentür steht am Morgen offen, und eine Kuh fehlt. Die anderen stehen mit dem Kopf zum Nebel."
+    },
     "outcomes": {
       "repel": "Das Klopfen hört auf. Zwei Nächte später klopft es an der Scheune nebenan.",
       "reveal": "In der Nacht sieht der Bauer, was klopft. Er sagt nicht, was es ist. Er hat seitdem eine zweite Schale auf dem Tisch stehen.",
       "ward": "Das Klopfen bleibt draußen. Es klopft jetzt jede Nacht, geduldig, und der Bauer schläft nicht mehr, aber er lebt."
     },
-    "reward": { "kind": "goods", "amount": 3 },
-    "askers": { "trades": ["Bauer", "Ziegenhirte"], "minAge": 16 }
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "trades": [
+        "Bauer",
+        "Ziegenhirte"
+      ],
+      "minAge": 16
+    }
+  },
+  {
+    "id": "es-kratzt-im-ofen",
+    "domain": "visitor",
+    "ring": 0,
+    "symptoms": [
+      "Das kleine Brot, das ich über Nacht in den Ofen leg, ist nicht mehr weg. Dafür kratzt es jetzt von innen an der Ofentür.",
+      "In meinem kalten Ofen kratzt nachts was, und die Ofentür ist morgens warm.",
+      "Jemand hat mein Brot nicht gegessen. Das hat er noch nie gemacht. Jetzt ist er hungrig, und ich hör ihn."
+    ],
+    "details": [
+      "Das Kratzen ist klein, wie von einem Kind. Aber es ist sehr ausdauernd.",
+      "Es fing an an dem Tag, an dem Walburgas Brot am Rand zum ersten Mal liegen blieb.",
+      "Ich hab ein Brot mit Salz hineingelegt, aus Versehen. Seitdem kratzt es. Ich glaub, ich hab ihn beleidigt."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "repel",
+        "lure"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Am Tag ist der Ofen nur ein Ofen. Wenn du was tun willst, dann nachts, wenn es kratzt."
+        ]
+      },
+      {
+        "kind": "forbidTag",
+        "tag": "salt",
+        "clues": [
+          "Kein Salz. Mit Salz hab ich's ja erst angefangen."
+        ]
+      }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "In der dritten Nacht macht Kunigunde den Ofen auf. Am Morgen hat sie Brandblasen an beiden Händen, und der Ofen ist kalt. Sie riecht seitdem nichts mehr."
+    },
+    "outcomes": {
+      "ward": "Das Kratzen hört auf, der Ofen bleibt kalt und leer. Kunigunde legt weiter jede Nacht ein kleines Brot hinein. Es bleibt liegen. Sie weint jedes Mal ein bisschen, wenn sie es morgens wegwirft.",
+      "repel": "Etwas Kleines rennt in der Nacht über den Brunnenplatz zum Rand hin, man hört es weinen. Der Ofen ist frei. Agnes sagt am nächsten Tag kein Wort zu Kunigunde.",
+      "lure": "Es kommt heraus, in der Nacht, zu dem Ding, und Kunigunde sieht es. Sie sagt nicht, was es war. Sie backt ab jetzt jede Nacht zwei kleine Brote, und beide sind morgens weg."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "das-siegel-des-gerichts",
+    "domain": "visitor",
+    "ring": 3,
+    "symptoms": [
+      "Im Gerichtssaal im dritten Ring liegt ein Siegel auf dem Richtertisch. Solange es da liegt, gilt das Urteil.",
+      "Mein Aktenbündel wird nachts schwerer. Morgens liegen Blätter drin, die ich nicht geschrieben hab, in meiner Schrift.",
+      "Jemand klopft nachts an mein Fenster und fragt nach dem Protokoll. Er hat keine Hände, er klopft mit dem Kopf."
+    ],
+    "details": [
+      "Das Urteil war Vergessen. Für eine ganze Gegend. Der Nebel ist kein Wetter, er ist die Vollstreckung.",
+      "In meiner zweiten Abschrift steht Letzthof. Ich hab gedacht, das ist ein Schreibfehler. Ich mach keine Schreibfehler.",
+      "Das Siegel darf nicht nass werden und darf nichts berühren, was schon im Nebel war. Sonst bricht es, und dann ist das Urteil vollstreckt.",
+      "Wer nachts klopft, ist der Gerichtsdiener. Er sucht mich, weil ich die Abschrift habe. Er hat Zeit."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "fogtouched",
+        "clues": [
+          "Nimm nichts, was schon draußen war. Kein Nebel an das Siegel. Das ist eine Vorschrift, keine Bitte."
+        ]
+      },
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Und nichts Nasses. Siegellack und Wasser, das gibt Flecken, und auf einem Urteil ist ein Fleck ein Freispruch für die Falschen."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "ruin",
+      "name": "der Gerichtssaal",
+      "nameTo": "zum Gerichtssaal",
+      "nameAt": "im Gerichtssaal",
+      "ring": 3,
+      "task": "retrieve_object",
+      "goal": "Im Gerichtssaal das Siegel vom Richtertisch holen und zu Hieronymus bringen. Nicht in die Zellen sehen.",
+      "directions": [
+        "Folge den Pfählen mit den Anschlagzetteln. Jeder Zettel ist ein Urteil, und auf jedem steht ein Dorf, das es nicht mehr gibt.",
+        "Das Gericht hat eine Treppe mit dreizehn Stufen. Auf der siebten sitzt jemand. Steig über ihn, nicht um ihn herum."
+      ],
+      "atDestination": "Der Saal ist voll. Auf jeder Bank sitzen Leute aus Nebel, die Hände im Schoß, und alle drehen den Kopf, als du eintrittst. Auf dem Richtertisch liegt das Siegel, rot und ungebrochen, und daneben ein aufgeschlagenes Protokoll, in dem gerade dein Name geschrieben wird."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Am sechsten Morgen ist Hieronymus fort. Sein Hinterzimmer ist leer bis auf eine einzige Seite, gesiegelt: das Urteil über Letzthof. Das Siegel ist gebrochen."
+    },
+    "outcomes": {
+      "seal": "Das Siegel liegt jetzt in der Werkstatt, unter einer Kruste, die nichts aufbricht. Der Nebel weicht vom Werkstattzaun einen Schritt zurück und kommt nie wieder näher als bis dahin. Hieronymus schreibt einen Vermerk und weint dabei.",
+      "ward": "Der Gerichtsdiener kommt nicht mehr ans Fenster. Er steht jetzt am Rand, jede Nacht, und wartet. Hieronymus sagt, das sei ein Aufschub, kein Freispruch.",
+      "reveal": "Auf der zweiten Abschrift erscheint unter Letzthof ein Nachsatz, mit anderer Tinte: der Name dessen, der die Gegend angezeigt hat. Hieronymus liest ihn und zeigt ihn dir nicht. Er zeigt ihn Ottilie."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:hieronymus-strobl"
+      ]
+    }
   }
 ]

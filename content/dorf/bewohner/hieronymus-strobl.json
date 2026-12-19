@@ -1,0 +1,143 @@
+{
+  "tier": "settler",
+  "ring": 3,
+  "name": "Hieronymus Strobl",
+  "sex": "m",
+  "age": 63,
+  "trade": "Gerichtsschreiber eines Gerichts, das es nicht mehr gibt",
+  "home": "Kommt aus dem dritten Ring mit einem Aktenbündel auf dem Rücken. Wohnt in der Schänke, im Hinterzimmer, zwischen Papierstapeln, die jede Nacht höher werden.",
+  "temperament": "mad",
+  "fog": "knows",
+  "secrets": [
+    {
+      "id": "das-urteil",
+      "text": "Hat das Urteil geschrieben, nach dem der Nebel kam. Ein Gericht im dritten Ring hat eine ganze Gegend zum Vergessen verurteilt. Er hat die Abschrift dabei. Das Siegel ist noch ungebrochen, und wo das Siegel liegt, hält der Nebel Abstand.",
+      "severity": 5,
+      "knownBy": []
+    },
+    {
+      "id": "die-zweite-abschrift",
+      "text": "Es gibt eine zweite Abschrift, und auf der steht Letzthof. Er hat sie nicht gelesen, nur die Ortsnamen. Er hält sie für ein Versehen.",
+      "severity": 5,
+      "knownBy": []
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich bin nur Schreiber. Geurteilt haben andere. Ich schreibe auf, was gesagt wird, sonst nichts.",
+    "protects": "das-urteil"
+  },
+  "quirks": [
+    {
+      "text": "Schreibt alles mit, was in seiner Nähe gesagt wird, und kann es Wort für Wort wiederholen, auch nach Tagen.",
+      "behaviour": "Wer etwas überhört oder vergessen hat, was ein Bewohner zu einem Anliegen gesagt hat, kann bei ihm nachlesen lassen. Er verlangt dafür ein neues Geständnis."
+    },
+    {
+      "text": "Spricht jeden mit seinen Vergehen an, die er in den Akten vermutet, und liegt dabei erschreckend oft richtig.",
+      "behaviour": "In seiner Nähe kommen Geheimnisse anderer Leute heraus, ob sie wollen oder nicht. Das kostet Vertrauen bei allen, die mit ihm reden."
+    }
+  ],
+  "voice": {
+    "syntax": "Amtsdeutsch, verschachtelt, mit Aktenzeichen und Daten, die nicht stimmen können. Wechselt mitten im Satz in Protokoll.",
+    "favouriteWord": "aktenkundig",
+    "tic": "Leckt den Daumen an und blättert in Papieren, auch wenn er keine in der Hand hat.",
+    "sampleLines": [
+      "Vermerk: Der Beschuldigte betritt die Werkstatt, äußert sich nicht. Weiter.",
+      "Du hast vorgestern gesagt, die Laterne hält. Ich hab's hier. Wörtlich.",
+      "Das Vergessen ist eine Strafe, keine Krankheit. Das ist aktenkundig."
+    ]
+  },
+  "voiceRules": {
+    "address": "Beschuldigter",
+    "nameStyle": "full",
+    "prefixes": [
+      "Vermerk:"
+    ],
+    "suffixes": [
+      "Zu Protokoll."
+    ],
+    "affixChance": 0.15,
+    "forbiddenTags": [
+      "crude",
+      "flirt"
+    ],
+    "replace": [
+      {
+        "from": "Nebel",
+        "to": "Vollstreckung"
+      }
+    ]
+  },
+  "price": {
+    "takes": [
+      "gossip",
+      "favour"
+    ],
+    "insultedBy": [
+      "labour"
+    ],
+    "favourite": "ein Geständnis, das noch niemand gehört hat",
+    "favourAsk": "Das Gerichtsgebäude im dritten Ring ist offen. Im Saal liegt ein Siegel auf dem Richtertisch. Bring es mir. Sieh nicht in die Zellen."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Wohnt bei ihr und liest ihr Schankbuch, wenn sie schläft. Sie weiß, dass er es tut. Sie weiß nicht, was er herausgeschrieben hat."
+    },
+    {
+      "to": "bewohner:ottilie-brandauer",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Beide führen Bücher über Leute, die keiner mehr kennt. Sie tauschen Namen, nachts, im Laden."
+    },
+    {
+      "to": "bewohner:wendelin-faehr",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Hat in seinen Akten einen Fährmann, der einen Verurteilten übersetzte, ohne Fährgeld. Er hat es ihm noch nicht gesagt."
+    }
+  ],
+  "trust": -30,
+  "patience": 2,
+  "domains": [
+    "mind",
+    "dead",
+    "fog",
+    "visitor"
+  ],
+  "problemHonesty": "often",
+  "lore": {
+    "topics": [
+      "order",
+      "fog",
+      "moon",
+      "tag:twin",
+      "tag:hollow"
+    ],
+    "distortions": [
+      "true",
+      "inverted"
+    ],
+    "source": "Hat Prozesse gegen Hexen, Brunnenvergifter und Meister protokolliert. Weiß, was die Angeklagten unter der Folter gesagt haben, und dass es manchmal stimmte."
+  },
+  "routine": {
+    "dawn": {
+      "at": "schaenke",
+      "does": "Ordnet Papier auf dem Tisch im Hinterzimmer und murmelt Aktenzeichen."
+    },
+    "day": {
+      "at": "brunnen",
+      "does": "Sitzt am Brunnen und protokolliert jedes Gespräch, das dort geführt wird."
+    },
+    "dusk": {
+      "at": "kraemer",
+      "does": "Steht mit der Krämerin über ihrem Hauptbuch. Sie lesen sich gegenseitig Namen vor."
+    },
+    "night": {
+      "at": "schaenke",
+      "does": "Schreibt bei Kerzenlicht. Ein versiegeltes Papier liegt oben auf dem Stapel, nie darunter.",
+      "reveals": "das-urteil"
+    }
+  }
+}

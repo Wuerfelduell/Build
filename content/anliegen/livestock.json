@@ -1,0 +1,54 @@
+[
+  {
+    "id": "ziege-mit-trockenem-fell",
+    "domain": "livestock",
+    "ring": 0,
+    "symptoms": [
+      "Die Graue kommt jeden Abend mit trockenem Fell heim. Es hat den ganzen Tag geregnet.",
+      "Eine von meinen Ziegen gibt schwarze Milch. Nur morgens. Abends ist sie weiß.",
+      "Die anderen Ziegen schlafen nicht mehr neben der Grauen. Sie stehen die ganze Nacht in der anderen Ecke und gucken."
+    ],
+    "details": [
+      "Wenn man sie streichelt, ist sie kalt wie ein Brunnenstein, und sie hat aufgehört zu blöken.",
+      "Sie hat zwei Schatten, wenn die Sonne tief steht. Einer davon hat Hörner, die sie nicht hat.",
+      "Seit sie so ist, frisst sie kein Gras mehr. Nur noch Asche aus dem Herd.",
+      "Die Graue hat einen Namen. Ich hab ihn ihr gegeben. Ich sag ihn nicht, sonst kommt sie, und ich weiß nicht mehr, ob ich das will."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Morgens am Rand ist sie am schlimmsten. Da musst du's ihr geben, wenn sie vom Nebel zurückkommt, nicht später."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Am vierten Morgen ist die Graue im Stall und Kaspar nicht. Man findet ihn am Rand, schlafend, das Gesicht im Gras. Er weiß nicht, wie er hingekommen ist, und er riecht nach nassem Fell."
+    },
+    "outcomes": {
+      "reveal": "Im Licht der ersten Stunde sieht man es: Die Graue ist zwei. Die echte steht mager und nass hinter der anderen, die sich in ihr Fell gelegt hat. Kaspar schreit. Dann nimmt er die nasse mit heim.",
+      "sever": "Die Graue bricht zusammen, schüttelt sich und blökt zum ersten Mal seit Wochen. Etwas Trockenes, Graues bleibt im Gras liegen wie eine leere Haut. Am Abend ist es weg.",
+      "ward": "Die Graue bleibt am Rand stehen und kommt nicht mehr ins Dorf. Sie ruft nach Kaspar, jeden Abend, mit ihrer Stimme. Er geht nicht hin. Es kostet ihn viel."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
+  }
+]

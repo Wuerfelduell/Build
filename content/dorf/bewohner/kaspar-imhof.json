@@ -19,10 +19,15 @@
       "id": "der-schatten",
       "text": "Sein Schatten bleibt manchmal stehen, wenn er geht. Er hat das niemandem erzählt, weil seine Mutter sonst den Meister holt, und der Meister macht Sachen in Töpfen.",
       "severity": 2,
-      "knownBy": ["bewohner:wendelin-faehr"]
+      "knownBy": [
+        "bewohner:wendelin-faehr"
+      ]
     }
   ],
-  "standingLie": { "claim": "Die Ziegen sind immer hinterm Stall. Immer. Kannst sie zählen.", "protects": "der-pfiff" },
+  "standingLie": {
+    "claim": "Die Ziegen sind immer hinterm Stall. Immer. Kannst sie zählen.",
+    "protects": "der-pfiff"
+  },
   "quirks": [
     {
       "text": "Zählt Ziegen, wenn er lügt, halblaut, und verzählt sich immer an derselben Stelle.",
@@ -42,29 +47,94 @@
   "voiceRules": {
     "address": "Meister",
     "nameStyle": "firstname",
-    "prefixes": ["Also."],
+    "prefixes": [
+      "Also."
+    ],
     "suffixes": [],
     "affixChance": 0.08,
-    "forbiddenTags": ["drink", "flirt", "crude", "violence", "old"],
+    "forbiddenTags": [
+      "drink",
+      "flirt",
+      "crude",
+      "violence",
+      "old"
+    ],
     "replace": []
   },
   "price": {
-    "takes": ["labour", "gossip"],
-    "insultedBy": ["coin"],
+    "takes": [
+      "labour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
     "favourite": "ein Messer mit echtem Horngriff",
     "favourAsk": "Kannst du schauen, ob die Graue einen Schatten hat? Ich trau mich nicht mehr hinzugucken."
   },
   "bonds": [
-    { "to": "bewohner:wendelin-faehr", "kind": "loyalty", "strength": 3, "note": "Der Alte hat seinen Schatten gesehen und nichts gesagt. Das zählt." },
-    { "to": "bewohner:agnes-ruoff", "kind": "owes", "strength": 2, "note": "Sie hat ihm den Arm gerichtet und nichts dafür genommen. Er weiß nicht, was er ihr jetzt schuldet, und das macht ihm Angst." }
+    {
+      "to": "bewohner:wendelin-faehr",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Der Alte hat seinen Schatten gesehen und nichts gesagt. Das zählt."
+    },
+    {
+      "to": "bewohner:agnes-ruoff",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Sie hat ihm den Arm gerichtet und nichts dafür genommen. Er weiß nicht, was er ihr jetzt schuldet, und das macht ihm Angst."
+    },
+    {
+      "to": "bewohner:walburga-imhof",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seine Mutter. Sie hat Angst um ihn, und er hat Angst, dass sie es merkt, wenn er wieder am Rand war."
+    },
+    {
+      "to": "bewohner:leonhard-eisele",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Sitzt beim Schmied und sieht zu. Weiß, dass unter dem Amboss etwas für ihn liegt, und fragt nie danach."
+    }
   ],
   "trust": 30,
   "patience": 6,
-  "domains": ["livestock", "child", "fog"],
+  "domains": [
+    "livestock",
+    "child",
+    "fog"
+  ],
   "problemHonesty": "sometimes",
   "lore": {
-    "topics": ["tag:living", "time"],
-    "distortions": ["partial", "superstition"],
+    "topics": [
+      "tag:living",
+      "time"
+    ],
+    "distortions": [
+      "partial",
+      "superstition"
+    ],
     "source": "Sieht, was die Ziegen fressen und was sie stehen lassen. Ziegen wissen mehr als Leute."
+  },
+  "routine": {
+    "dawn": {
+      "at": "rand",
+      "does": "Treibt die Ziegen zum Nebelrand, wo das Gras süßer ist. Pfeift einen Pfiff, auf den nur eine Ziege hört.",
+      "reveals": "der-pfiff"
+    },
+    "day": {
+      "at": "schmiede",
+      "does": "Sitzt beim Schmied auf der Kiste und kaut auf einem Grashalm."
+    },
+    "dusk": {
+      "at": "beet",
+      "does": "Läuft heim, schneller als nötig. Sein Schatten kommt ein Stück später nach.",
+      "reveals": "der-schatten"
+    },
+    "night": {
+      "at": "haus",
+      "does": "Schläft im Ziegenstall, zwischen den Tieren, nicht im Haus."
+    }
   }
 }
