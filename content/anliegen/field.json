@@ -12,9 +12,25 @@
       "Im alten Speicher am Feldrand, draußen, da gab's mal Salz in Fässern. Damit hat man früher das Korn gehalten.",
       "Es riecht süß im Speicher. Zu süß. Wie Honig, der schlecht wird."
     ],
-    "needs": { "anyOf": ["preserve", "silence"], "minPotency": 1, "form": ["powder", "smoke"] },
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "silence"
+      ],
+      "minPotency": 1,
+      "form": [
+        "powder",
+        "smoke"
+      ]
+    },
     "constraints": [
-      { "kind": "requireTag", "tag": "salt", "clues": ["Salz. Mein Großvater hat Salz genommen. Ohne Salz hält da nichts."] }
+      {
+        "kind": "requireTag",
+        "tag": "salt",
+        "clues": [
+          "Salz. Mein Großvater hat Salz genommen. Ohne Salz hält da nichts."
+        ]
+      }
     ],
     "journey": {
       "destination": "farm",
@@ -32,12 +48,78 @@
       "atDestination": "Die Salzfässer stehen noch da. Auf einem sitzt jemand, der aussieht wie der Großvater, und rührt sich nicht. Das Salz unter ihm ist rot."
     },
     "deadlineDays": 6,
-    "ifIgnored": { "consequence": "fog_gain", "text": "Das Saatkorn treibt durch den Speicherboden in die Erde, Richtung Nebel. Im Frühjahr wächst draußen ein Kornfeld, das keiner gesät hat, und der Nebel liegt darüber wie ein Bauer, der zufrieden ist." },
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Das Saatkorn treibt durch den Speicherboden in die Erde, Richtung Nebel. Im Frühjahr wächst draußen ein Kornfeld, das keiner gesät hat, und der Nebel liegt darüber wie ein Bauer, der zufrieden ist."
+    },
     "outcomes": {
       "preserve": "Das Korn hält. Es schmeckt nach Salz, das ganze Jahr, auch das Brot, auch das Bier.",
       "silence": "Die Keime hören auf zu wachsen. Das Korn keimt im Frühjahr auch auf dem Feld nicht schnell, aber es keimt. Nachts ist es im Speicher so still, dass man das eigene Blut hört."
     },
-    "reward": { "kind": "goods", "amount": 5 },
-    "askers": { "trades": ["Bauer", "Bäuerin"] }
+    "reward": {
+      "kind": "goods",
+      "amount": 5
+    },
+    "askers": {
+      "trades": [
+        "Bauer",
+        "Bäuerin"
+      ]
+    }
+  },
+  {
+    "id": "rueben-mit-zaehnen",
+    "domain": "field",
+    "ring": 0,
+    "symptoms": [
+      "Meine Rüben haben Zähne. Kleine, weiße, im Fleisch drin, wenn man sie aufschneidet.",
+      "Die Rüben auf dem Imhof-Acker stehen morgens ein Stück weiter aus der Erde, als wollten sie raus.",
+      "Unter meinem Acker beißt was. Die Hacke kommt mit Kerben hoch."
+    ],
+    "details": [
+      "Es sind nur die Rüben in der letzten Reihe, die zum Nebel hin. Die vorne sind gut.",
+      "Die Zähne sind Milchzähne. Ich hab jeden einzelnen von Kaspar aufgehoben, ich weiß, wie die aussehen.",
+      "Ich nenn jede Rübe nach einem Toten. Die mit den Zähnen heißen alle nach Kindern."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "purify",
+        "sever"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Metall auf meinen Acker. Ich hab die Hacke schon weggeworfen. Mit Eisen fängt's an zu bluten."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "In der fünften Nacht ist die letzte Reihe leer, nur Löcher, und die Löcher führen zum Dorf hin. Am Morgen sind kleine Bissspuren an Walburgas Tür, unten, in Kniehöhe."
+    },
+    "outcomes": {
+      "purge": "Die Rüben werden schwarz und weich, und aus jeder kommt beim Aufschneiden ein Zahn, nur einer. Walburga sammelt sie in einer Schachtel. Ottilie bietet ihr Geld dafür.",
+      "purify": "Die Rüben wachsen sauber nach, weiß und süß. Nur in der letzten Reihe wächst nichts mehr, gar nichts, nicht einmal Unkraut. Ein Streifen tote Erde zum Nebel hin.",
+      "sever": "Was unter dem Acker war, lässt los. Man hört es in der Nacht weggehen, ein Graben unter der Erde zum Rand hin. Die Rüben sind wieder Rüben. Walburga hackt die letzte Reihe trotzdem nicht mehr."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ],
+      "trades": [
+        "Bäuerin",
+        "Bauer"
+      ]
+    }
   }
 ]

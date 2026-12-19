@@ -1,0 +1,138 @@
+{
+  "tier": "anchor",
+  "ring": 0,
+  "name": "Ottilie Brandauer",
+  "sex": "f",
+  "age": 58,
+  "trade": "Krämerin",
+  "home": "Laden mit Kammer dahinter, gegenüber der Werkstatt. Die Regale reichen bis unters Dach, und oben stehen Dinge, die sie nie verkauft.",
+  "temperament": "sly",
+  "fog": "knows",
+  "secrets": [
+    {
+      "id": "die-ware",
+      "text": "Ihre Ware kommt nicht vom Wagen. Sie geht in der Morgendämmerung an den Rand und holt aus den Häusern, die der Nebel genommen hat, was noch brauchbar ist. In ihrem Hauptbuch stehen die Namen der Besitzer. Sie ist die Einzige, die sich an diese Namen erinnert.",
+      "severity": 5,
+      "knownBy": []
+    },
+    {
+      "id": "der-gruene-wagen",
+      "text": "Der Händler mit dem grünen Wagen war ihr Mann, Lorenz. Er hat der Wirtin im Herbst das Zeug für den Brunnen verkauft. Ottilie weiß, was es war, und dass Lorenz es selbst nie angefasst hat, nur mit Handschuhen.",
+      "severity": 4,
+      "knownBy": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  ],
+  "standingLie": {
+    "claim": "Kommt alles vom Wagen. Der Wagen kommt jeden Frühling, war immer so.",
+    "protects": "die-ware"
+  },
+  "quirks": [
+    {
+      "text": "Legt alles, was man ihr reicht, auf die Waage, auch Briefe, auch Hände. Sie sagt, ehrliche Dinge wiegen immer gleich viel.",
+      "behaviour": "Ihre Preise steigen am Morgen, nachdem jemand im Nebel verschwunden ist, noch bevor es jemand weiß. Wer ihre Preistafel liest, liest den Nebel."
+    },
+    {
+      "text": "Verkauft nie das letzte Stück von etwas. Das letzte gehört dem, der es zuletzt besessen hat.",
+      "behaviour": "Ein Gefäß oder eine Ware, die nur einmal da ist, kann man bei ihr nicht kaufen, nur erbitten: mit einem Gefallen für die Toten."
+    }
+  ],
+  "voice": {
+    "syntax": "Rechnet beim Reden. Zahlen, Gewichte, Schulden mitten im Satz. Freundlich, solange die Waage stimmt.",
+    "favouriteWord": "Gewicht",
+    "tic": "Tippt mit dem Fingernagel auf die Waagschale, zweimal, wenn sie nachdenkt.",
+    "sampleLines": [
+      "Drei Lot. Das ist kein Preis, das ist ein Gewicht. Gewicht lügt nicht.",
+      "Von wem das ist? Von jemandem, der es nicht mehr braucht.",
+      "Schreib ich an. Ich schreib alles an. Auch das, was du vergisst."
+    ]
+  },
+  "voiceRules": {
+    "address": "Meister",
+    "nameStyle": "surname",
+    "prefixes": [
+      "So."
+    ],
+    "suffixes": [
+      "Ich schreib's an."
+    ],
+    "affixChance": 0.1,
+    "forbiddenTags": [
+      "religious",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "coin",
+      "goods"
+    ],
+    "insultedBy": [
+      "favour"
+    ],
+    "favourite": "ein Gegenstand aus einem verschluckten Haus, dessen Besitzer noch jemand beim Namen nennen kann",
+    "favourAsk": "Geh in das Haus am Moorweg, das letzten Winter weg ist. In der Küche hängt eine Liste an der Tür. Bring sie mir, bevor ich vergesse, wer sie geschrieben hat."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Weiß, was ihr Mann der Wirtin verkauft hat. Die Wirtin weiß nicht, dass sie es weiß. Noch nicht."
+    },
+    {
+      "to": "bewohner:wendelin-faehr",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Verkauft ihm das Lampenöl, das er der Wirtin schuldet, auf Pump. Er zahlt mit Münzen, von denen sie nicht wissen will, woher sie sind."
+    },
+    {
+      "to": "bewohner:kunigunde-pfister",
+      "kind": "owed",
+      "strength": 4,
+      "note": "Die Bäckerin bekommt ihr Mehl nur von ihr und ist mit drei Säcken im Rückstand."
+    }
+  ],
+  "trust": 5,
+  "patience": 5,
+  "domains": [
+    "trade",
+    "house",
+    "fog"
+  ],
+  "problemHonesty": "sometimes",
+  "lore": {
+    "topics": [
+      "vessel",
+      "dose",
+      "tag:glass",
+      "tag:metal"
+    ],
+    "distortions": [
+      "true",
+      "shifted"
+    ],
+    "source": "Hat dem alten Meister dreißig Jahre lang Gefäße und Gewichte verkauft und zugesehen, was er damit gemacht hat."
+  },
+  "routine": {
+    "dawn": {
+      "at": "rand",
+      "does": "Geht mit einem leeren Korb zum Nebelrand und kommt mit einem vollen zurück. Sie sieht sich dabei nicht um.",
+      "reveals": "die-ware"
+    },
+    "day": {
+      "at": "kraemer",
+      "does": "Steht hinter der Waage und schreibt. Wer kauft, wird gewogen."
+    },
+    "dusk": {
+      "at": "kraemer",
+      "does": "Rechnet das Hauptbuch nach und streicht mit dem Lineal Namen durch, langsam, als täte es ihr leid."
+    },
+    "night": {
+      "at": "haus",
+      "does": "Licht in der Kammer, lange. Man hört die Waage klicken."
+    }
+  }
+}

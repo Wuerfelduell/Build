@@ -1,0 +1,4 @@
+{"id": "fig.mechthild-raitz.001", "occasion": "arrival", "feeling": "*", "stance": "*", "text": "Ich komm von da, wo die Lichter sind. Waren. Ihr habt zu wenig Lampen.", "villager": "bewohner:mechthild-raitz", "secret": "ihr-dorf"}
+{"id": "fig.mechthild-raitz.002", "occasion": "greeting", "feeling": "*", "stance": "*", "text": "Die am Nordweg geht heut Nacht aus. Kurz nach zwei.", "villager": "bewohner:mechthild-raitz"}
+{"id": "fig.mechthild-raitz.003", "occasion": "fog_fear", "feeling": "*", "stance": "*", "text": "Mach kein Licht in meiner Nähe. Ich mein's ernst. Nicht wegen mir.", "villager": "bewohner:mechthild-raitz", "secret": "der-docht"}
+{"id": "fig.mechthild-raitz.004", "occasion": "thanks", "feeling": "*", "stance": "*", "text": "Es hält. Ich hab nachgezählt. Ich zähl immer nach.", "villager": "bewohner:mechthild-raitz"}
