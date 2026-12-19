@@ -6,8 +6,8 @@ import { MOON_LABEL, PHASE_LABEL, PROCESS_LABEL, WEATHER_LABEL, type Conditions,
 import { BALANCE } from "./balance.ts";
 import { SECONDS_PER_MINUTE } from "./clock.ts";
 import { advance, conditions, doBrew, matName, type BrewResult, type PotionForm, type RunState } from "./run.ts";
-import { usable } from "./stationen.ts";
-import { have, take } from "./verarbeiten.ts";
+import { STATIONEN, usable } from "./stationen.ts";
+import { have, processMaterial, take } from "./verarbeiten.ts";
 
 export type Recipe = {
   readonly id: number;
@@ -103,3 +103,28 @@ export function brewBatch(s: RunState, recipeId: number, n: number): BrewResult 
   for (let i = 1; i < n; i++) s.potions.push({ ...res.potion, id: s.nextId++, name: `${res.potion.name.replace(/ Nr\. \d+$/, "")} Nr. ${s.potions.length + 1}` });
   return { ...res, potions: n };
 }
+
+/** What is still missing of one process for n portions of a recipe (material -> missing processed units). */
+export function missingFor(s: RunState, r: Recipe, n: number, process: Process): { material: string; missing: number }[] {
+  return recipeNeeds(s, r, n).filter((x) => x.process === process && x.have < x.need).map((x) => ({ material: x.material, missing: x.need - x.have }));
+}
+
+/** At a processing station: process exactly what n portions of a recipe still lack there (as far as raw stock allows). */
+export function processForRecipe(s: RunState, recipeId: number, n: number, process: Exclude<Process, "none">): { ok: boolean; text: string } {
+  const r = s.recipes.find((x) => x.id === recipeId);
+  if (!r) return { ok: false, text: "Dieses Rezept steht nicht im Buch." };
+  const todo = missingFor(s, r, n, process);
+  if (!todo.length) return { ok: false, text: "Dafür liegt schon alles bereit." };
+  const texts: string[] = [];
+  for (const t of todo) {
+    const k = Math.min(t.missing, s.stock[t.material] ?? 0);
+    if (k < 1) { texts.push(`${matName(s, t.material)} fehlt roh`); continue; }
+    const res = processMaterial(s, t.material, process, k);
+    if (!res.ok) return res;
+    texts.push(res.text.replace(/\.$/, ""));
+  }
+  return { ok: texts.some((t) => !t.endsWith("fehlt roh")), text: texts.join(" · ") + "." };
+}
+
+/** The station that makes a processed ingredient, for "go there" hints. */
+export const stationFor = (process: Process) => STATIONEN.find((st) => st.process === process) ?? null;
