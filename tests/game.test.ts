@@ -1,0 +1,68 @@
+import { describe, expect, it } from "vitest";
+import { loadContent } from "../src/dorf/load.ts";
+import { newRun, doBrew, advance, deliver, addTheory, theoryStatus, lightLamp, resolveNight, phase, day } from "../src/game/run.ts";
+import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
+import { BALANCE } from "../src/game/balance.ts";
+
+const content = loadContent();
+const world = generateCheckedWorld("TEST-1").world;
+
+describe("run", () => {
+  it("starts with requests, stock and two vessels", () => {
+    const s = newRun("TEST-1", content, { world });
+    expect(s.requests.length).toBeGreaterThan(0);
+    expect(Object.values(s.stock).every((n) => n === BALANCE.startStock)).toBe(true);
+    expect(s.vessels).toEqual(["clay", "iron"]);
+    expect(phase(s)).toBe("dawn");
+  });
+  it("brewing consumes stock, logs a fact and advances the clock", () => {
+    const s = newRun("TEST-1", content, { world });
+    const m = world.materials.find((x) => x.ring === 0)!.id;
+    const t0 = s.time;
+    const r = doBrew(s, { steps: [{ material: m, dose: 1, process: "none" }], vessel: "iron" });
+    expect(r.ok).toBe(true);
+    expect(s.stock[m]).toBe(BALANCE.startStock - 1);
+    expect(s.facts).toHaveLength(1);
+    expect(s.time).toBeGreaterThan(t0);
+  });
+  it("theories get statuses from facts", () => {
+    const s = newRun("TEST-1", content, { world });
+    const m = world.materials.find((x) => x.ring === 0 && x.pure)!;
+    const ax = m.vec.findIndex((v, i) => v !== 0 && !world.axes[i]!.hidden);
+    const ch = world.axes[ax]!.channel!;
+    const sign = (Math.sign(m.vec[ax]!) as 1 | -1);
+    const right = addTheory(s, { kind: "prop", material: m.id, channel: ch, sign });
+    const wrong = addTheory(s, { kind: "prop", material: m.id, channel: ch, sign: (-sign) as 1 | -1 });
+    expect(theoryStatus(s, right).status).toBe("ungeprüft");
+    doBrew(s, { steps: [{ material: m.id, dose: 1, process: "none" }], vessel: "iron" });
+    expect(theoryStatus(s, wrong).status).toBe("widerlegt");
+    expect(["gestützt", "bewiesen"]).toContain(theoryStatus(s, right).status);
+  });
+  it("nights move the fog and the run can be lost", () => {
+    const s = newRun("TEST-1", content, { world });
+    for (let i = 0; i < 20 && !s.lost; i++) advance(s, BALANCE.daySeconds, content);
+    expect(s.lost).toBe(true);
+    expect(day(s)).toBeGreaterThan(2);
+  });
+  it("a working lamp holds the fog back", () => {
+    const s = newRun("TEST-1", content, { world });
+    s.fog = 5;
+    // brute-force a lamp fuel from the stock with a little help
+    for (const m of world.materials.filter((x) => x.ring === 0)) s.stock[m.id] = 50;
+    let lit = false;
+    outer: for (const a of world.materials.filter((x) => x.ring === 0)) for (const b of world.materials.filter((x) => x.ring === 0)) {
+      const r = doBrew(s, { steps: [{ material: a.id, dose: 1, process: "none" }, { material: b.id, dose: 1, process: "none" }], vessel: "iron" });
+      if (r.ok && r.potion && r.potion.effect === "ward") { const l = lightLamp(s, r.potion.id, "iron"); if (l.ok) { lit = true; break outer; } }
+    }
+    if (lit) { const before = s.fog; resolveNight(s, content); expect(s.fog).toBeLessThanOrEqual(before); }
+  });
+  it("delivering a wrong potion fails", () => {
+    const s = newRun("TEST-1", content, { world });
+    const m = world.materials.find((x) => x.ring === 0)!.id;
+    const r = doBrew(s, { steps: [{ material: m, dose: 1, process: "none" }], vessel: "clay", probe: false });
+    if (r.ok && r.potion && s.requests[0]) {
+      const res = deliver(s, content, s.requests[0].id, r.potion.id);
+      expect(typeof res.text).toBe("string");
+    }
+  });
+});

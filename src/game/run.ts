@@ -1,0 +1,541 @@
+// One run of the game: the whole state as plain JSON plus the actions that change it. No DOM, no Phaser.
+// The browser (src/ui, src/world) calls these and renders the state; tests call them directly.
+import {
+  ARCHETYPES, EFFECTS, brew, describeLaw, observe, obsKey, stream, vesselById,
+  type Channel, type EffectId, type Experiment, type Outcome, type Phase, type Step, type World,
+} from "../magic/index.ts";
+import { lampOK } from "../magic/engine/lamp.ts";
+import { experimentSpace } from "../magic/engine/space.ts";
+import { generateCheckedWorld } from "../magic/solver/identify.ts";
+import { pickBlock, render, type Facts } from "../dorf/voice.ts";
+import type { Feeling, Occasion } from "../dorf/vocab.ts";
+import { BALANCE } from "./balance.ts";
+import { SECONDS_PER_MINUTE, dayOf, moonOf, phaseOf } from "./clock.ts";
+import type { GameContent, Request, Villager } from "./content.ts";
+import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
+
+export const SAVE_VERSION = 1;
+
+export type Potion = {
+  readonly id: number;
+  readonly name: string;
+  readonly exp: Experiment;
+  readonly effect: EffectId | null;
+  readonly potency: number;
+  readonly form: string;
+  /** Side effects as archetype ids (lowercase, as the request format uses them). */
+  readonly sides: readonly string[];
+  readonly tags: readonly string[];
+  readonly sign: string | null;
+  readonly day: number;
+};
+
+export type ActiveRequest = {
+  readonly id: number;
+  readonly request: string;
+  readonly villager: string;
+  readonly symptom: string;
+  readonly day: number;
+  readonly deadline: number | null;
+  status: "open" | "done" | "failed" | "expired";
+  journeyDone?: boolean;
+  /** Lines spoken so far (shown in the request card). */
+  lines: string[];
+};
+
+export type Lamp = { readonly id: number; readonly ring: number; readonly frame: string; readonly fuel: Potion; nightsLeft: number; lastNight: boolean | null };
+export type Bed = { material: string | null; planted: number };
+export type VillagerState = { readonly id: string; trust: number; patience: number; lost: boolean; readonly house: number };
+export type LogEntry = { readonly day: number; readonly time: string; readonly text: string; readonly kind: "info" | "danger" | "win" | "fog" | "voice" };
+
+export type RunState = {
+  readonly saveVersion: number;
+  readonly seed: string;
+  readonly world: World;
+  ring: number;
+  time: number;
+  coins: number;
+  stock: Record<string, number>;
+  /** Ring-0 village sources: material -> amount waiting to be gathered. */
+  sources: Record<string, number>;
+  potions: Potion[];
+  facts: Fact[];
+  theories: Theory[];
+  codex: string[];
+  knownEffects: EffectId[];
+  instruments: Channel[];
+  vessels: string[];
+  requests: ActiveRequest[];
+  villagers: VillagerState[];
+  lamps: Lamp[];
+  beds: Bed[];
+  fog: number;
+  housesLost: number;
+  /** Per day: fog-calling brews and backfires (count toward tonight's fog). */
+  fogCalls: number;
+  backfires: number;
+  lost: boolean;
+  log: LogEntry[];
+  nextId: number;
+  weather: "clear" | "rain" | "storm" | "frost" | "mist";
+  /** Active assignment into the fog (journeys), see src/world/expedition. */
+  journey: { readonly requestId: number; readonly ring: number; readonly destination: string } | null;
+  /** Things the UI should celebrate (General Knowledge hooks): quest, lamp, codex, ring. */
+  achievements: string[];
+  usedLines: string[];
+};
+
+export const FORM_ID: Record<string, string> = { Tinktur: "tincture", Pulver: "powder", Salbe: "salve", Rauch: "smoke", Bannding: "ward_object" };
+export const FORM_NAME: Record<string, string> = Object.fromEntries(Object.entries(FORM_ID).map(([k, v]) => [v, k]));
+
+const fmtTime = (t: number) => {
+  const f = (t % BALANCE.daySeconds) / BALANCE.daySeconds;
+  const min = Math.floor((5 * 60 + f * 24 * 60) % (24 * 60));
+  return `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
+};
+
+export function log(s: RunState, text: string, kind: LogEntry["kind"] = "info"): void {
+  s.log.push({ day: dayOf(s.time), time: fmtTime(s.time), text, kind });
+  if (s.log.length > 300) s.log.splice(0, s.log.length - 300);
+}
+
+export const phase = (s: RunState): Phase => phaseOf(s.time);
+export const day = (s: RunState): number => dayOf(s.time);
+export const matName = (s: RunState, id: string) => s.world.materials.find((m) => m.id === id)?.name ?? id;
+export const villagerOf = (c: GameContent, id: string) => c.villagers.find((v) => v.id === id);
+
+// ---------- New run ----------
+
+export function newRun(seed: string, content: GameContent, opts: { world?: World } = {}): RunState {
+  const world = opts.world ?? generateCheckedWorld(seed).world;
+  const start = world.materials.filter((m) => m.ring === 0);
+  const s: RunState = {
+    saveVersion: SAVE_VERSION,
+    seed,
+    world,
+    ring: 0,
+    time: BALANCE.daySeconds * BALANCE.phaseShares[0]! * 0.5,
+    coins: BALANCE.startCoins,
+    stock: Object.fromEntries(start.map((m) => [m.id, BALANCE.startStock])),
+    sources: Object.fromEntries(start.filter((m) => !m.plant).map((m) => [m.id, 2])),
+    potions: [],
+    facts: [],
+    theories: [],
+    codex: [],
+    knownEffects: [],
+    instruments: [],
+    vessels: world.vessels.filter((v) => vesselById(v).ring === 0 && vesselById(v).price === 0),
+    requests: [],
+    villagers: content.villagers.filter((v) => v.ring === 0).map((v, i) => ({ id: v.id, trust: v.trust, patience: v.patience, lost: false, house: i })),
+    lamps: [],
+    beds: Array.from({ length: BALANCE.gardenBeds }, () => ({ material: null, planted: 0 })),
+    fog: BALANCE.fogStart,
+    housesLost: 0,
+    fogCalls: 0,
+    backfires: 0,
+    lost: false,
+    log: [],
+    nextId: 1,
+    weather: "clear",
+    journey: null,
+    achievements: [],
+    usedLines: [],
+  };
+  log(s, `${content.settlement?.name ?? "Letzthof"}. Der alte Meister ist fort, die Werkstatt ist jetzt deine. Ringsum Nebel.`, "info");
+  for (let i = 0; i < BALANCE.startRequests; i++) offerRequest(s, content);
+  return s;
+}
+
+// ---------- Brewing ----------
+
+export function conditions(s: RunState) {
+  return { phase: phase(s), weather: s.weather, moon: moonOf(day(s)), fog: s.fog >= 7 ? "crushing" : s.fog >= 4 ? "dense" : "thin" } as const;
+}
+
+export type BrewResult = { ok: true; fact: Fact; potion: Potion | null; outcome: Outcome } | { ok: false; error: string };
+
+export function doBrew(s: RunState, input: { steps: Step[]; vessel: string; heat?: Experiment["heat"]; probe?: boolean }): BrewResult {
+  if (s.lost) return { ok: false, error: "Die Werkstatt ist verloren." };
+  if (!input.steps.length) return { ok: false, error: "Leg erst etwas in das Gefäß." };
+  if (!s.vessels.includes(input.vessel)) return { ok: false, error: "Dieses Gefäß hast du nicht." };
+  const need: Record<string, number> = {};
+  for (const st of input.steps) need[st.material] = (need[st.material] ?? 0) + (input.probe ? 1 : st.dose);
+  for (const [m, n] of Object.entries(need)) if ((s.stock[m] ?? 0) < n) return { ok: false, error: `Zu wenig ${matName(s, m)}.` };
+  for (const [m, n] of Object.entries(need)) s.stock[m] = (s.stock[m] ?? 0) - n;
+  const exp: Experiment = { steps: input.steps, vessel: input.vessel, heat: input.heat ?? "none", probe: !!input.probe, cond: conditions(s) };
+  const outcome = brew(s.world, exp, { ring: s.ring });
+  const opts = { instruments: [...s.instruments], known: [...s.knownEffects] };
+  const obs = observe(s.world, exp, outcome, { ring: s.ring, instruments: opts.instruments, knownEffects: new Set(opts.known) });
+  const fact: Fact = { id: s.nextId++, day: day(s), exp, obs, key: obsKey(obs), opts };
+  s.facts.push(fact);
+  advance(s, (input.probe ? BALANCE.probeMinutes : BALANCE.brewMinutes) * SECONDS_PER_MINUTE, null);
+  let potion: Potion | null = null;
+  if (outcome.backfire) {
+    s.backfires++;
+    log(s, `Fehlschlag: ${outcome.backfire.text}`, "danger");
+    if (outcome.backfire.severe) for (const k of Object.keys(s.stock)) s.stock[k] = Math.floor((s.stock[k] ?? 0) * 0.75);
+  } else if (!input.probe) {
+    const tags = [...new Set(input.steps.flatMap((st) => s.world.materials.find((m) => m.id === st.material)?.tags ?? []))];
+    potion = {
+      id: s.nextId++,
+      name: `${outcome.form} Nr. ${s.potions.length + 1}`,
+      exp,
+      effect: outcome.effect?.id ?? null,
+      potency: outcome.effect?.potency ?? 0,
+      form: FORM_ID[outcome.form] ?? "tincture",
+      sides: outcome.sideEffects.map(([a]) => s.world.axes[a]!.archetype.toLowerCase()),
+      tags,
+      sign: outcome.effect ? s.world.effects.find((e) => e.effect === outcome.effect!.id)?.signText ?? null : null,
+      day: day(s),
+    };
+    s.potions.push(potion);
+  }
+  if (outcome.fogCall) { s.fogCalls++; log(s, "Draußen bewegt sich der Nebel. Er hat etwas gehört.", "fog"); }
+  return { ok: true, fact, potion, outcome };
+}
+
+// ---------- Notebook ----------
+
+export function addTheory(s: RunState, t: Omit<Theory, "id">): Theory {
+  const th = { ...t, id: s.nextId++ } as Theory;
+  s.theories.push(th);
+  return th;
+}
+
+export function theoryStatus(s: RunState, t: Theory): TheoryResult {
+  return evaluateTheory(t, s.world, s.facts, s.ring);
+}
+
+/** Write a proven law into the codex (10.4): clarity pushes the fog a little. */
+export function writeCodex(s: RunState, t: Theory): { ok: boolean; text: string } {
+  const r = theoryStatus(s, t);
+  if (r.status !== "bewiesen" || !r.lawId) return { ok: false, text: r.status === "bewiesen" ? (r.note ?? "Wahr, aber kein Grundgesetz.") : "Noch nicht bewiesen." };
+  if (s.codex.includes(r.lawId)) return { ok: false, text: "Steht schon im Kodex." };
+  s.codex.push(r.lawId);
+  s.fog = Math.max(0, s.fog - BALANCE.codexRelief);
+  const law = s.world.laws.find((l) => l.id === r.lawId)!;
+  log(s, `Kodex: „${describeLaw(law, s.world)}“ Die Tinte wird golden.`, "win");
+  s.achievements.push("codex");
+  return { ok: true, text: describeLaw(law, s.world) };
+}
+
+// ---------- Village ----------
+
+function feelingFor(v: Villager, occasion: Occasion): Feeling {
+  if (occasion === "thanks" || occasion === "pay") return v.temperament === "cold" ? "indifference" : "gratitude";
+  if (occasion === "failed" || occasion === "complain") return v.temperament === "soft" ? "grief" : "anger";
+  if (occasion === "fog_fear" || occasion === "fog_loss") return v.fog === "drawn" ? "madness" : "fear";
+  if (occasion === "bring_problem" || occasion === "describe_symptom") return v.fog === "afraid" ? "fear" : v.temperament === "sly" ? "distrust" : "hope";
+  return v.temperament === "cold" ? "indifference" : "distrust";
+}
+
+export function speak(s: RunState, c: GameContent, v: Villager, occasion: Occasion, facts: Facts, stance = "*"): string | null {
+  const rng = stream(s.seed, `voice-${s.nextId++}`);
+  const used = new Set(s.usedLines);
+  const settlement = c.settlement?.name ?? "Letzthof";
+  const f = { Siedlung: settlement, ...facts };
+  const b = pickBlock(c.blocks, { occasion, feeling: feelingFor(v, occasion), stance }, v, f, used, () => rng.next());
+  if (!b) return null;
+  s.usedLines = [...used].slice(-400);
+  return render(b, v, f, () => rng.next());
+}
+
+const forms = (f: string) => FORM_NAME[f] ?? f;
+
+/** Effects in play this ring and how they can be reached (cached per world+ring). */
+const reachCache = new Map<string, Outcome[]>();
+function ringOutcomes(s: RunState) {
+  const key = `${s.world.seed}:${s.ring}`;
+  let v = reachCache.get(key);
+  if (!v) {
+    const truth = { ...s.world, laws: s.world.laws.filter((l) => l.ring <= s.ring) };
+    v = experimentSpace(s.world, s.ring).map((e) => {
+      const o = brew(truth, e, { ring: s.ring });
+      return Object.assign(o, { _exp: e });
+    });
+    reachCache.set(key, v);
+  }
+  return v as (Outcome & { _exp: Experiment })[];
+}
+
+export function solvable(s: RunState, r: Request): boolean {
+  return ringOutcomes(s).some((o) => checkNeeds(s, r, potionLike(s, o, o._exp), "any").ok);
+}
+
+function potionLike(s: RunState, o: Outcome, exp: Experiment): Potion {
+  return {
+    id: 0, name: "", exp, effect: o.effect?.id ?? null, potency: o.effect?.potency ?? 0, form: FORM_ID[o.form] ?? "tincture",
+    sides: o.sideEffects.map(([a]) => s.world.axes[a]!.archetype.toLowerCase()),
+    tags: [...new Set(exp.steps.flatMap((st) => s.world.materials.find((m) => m.id === st.material)?.tags ?? []))],
+    sign: null, day: 0,
+  };
+}
+
+export function checkNeeds(s: RunState, r: Request, p: Potion, at: Phase | "any"): { ok: boolean; why: string } {
+  if (!p.effect || !r.needs.anyOf.includes(p.effect as never)) return { ok: false, why: "wirkt nicht" };
+  if (p.potency < r.needs.minPotency) return { ok: false, why: "zu schwach" };
+  if (r.needs.form && !r.needs.form.includes(p.form as never)) return { ok: false, why: `falsche Form (${forms(p.form)})` };
+  for (const c of r.constraints) {
+    if (c.kind === "forbidTag" && p.tags.includes(c.tag)) return { ok: false, why: "verbotene Zutat" };
+    if (c.kind === "requireTag" && !p.tags.includes(c.tag)) return { ok: false, why: "es fehlt etwas" };
+    if (c.kind === "forbidSideEffect" && p.sides.includes(c.sideEffect)) return { ok: false, why: "unerwünschte Nebenwirkung" };
+    if (c.kind === "useAt" && at !== "any" && at !== c.time) return { ok: false, why: "falsche Stunde" };
+  }
+  return { ok: true, why: "" };
+}
+
+/** A new request comes to the workshop: a content request that fits this world and ring, brought by a fitting villager. */
+export function offerRequest(s: RunState, c: GameContent): ActiveRequest | null {
+  if (s.requests.filter((r) => r.status === "open").length >= BALANCE.maxOpenRequests) return null;
+  const rng = stream(s.seed, `request-${s.nextId}`);
+  const taken = new Set(s.requests.map((r) => r.request));
+  const alive = c.villagers.filter((v) => s.villagers.some((x) => x.id === v.id && !x.lost && x.patience > 0));
+  const fits = (r: Request, v: Villager) => {
+    const a = r.askers;
+    if (a.villagers?.length) return a.villagers.includes(v.id);
+    if (a.trades?.length && !a.trades.includes(v.trade)) return v.domains.includes(r.domain) && !a.trades.length;
+    if (a.minAge !== undefined && v.age < a.minAge) return false;
+    if (a.maxAge !== undefined && v.age > a.maxAge) return false;
+    return a.trades?.length ? a.trades.includes(v.trade) : v.domains.includes(r.domain);
+  };
+  const candidates = rng.shuffle(c.requests.filter((r) => r.ring <= s.ring && !taken.has(r.id) && solvable(s, r)));
+  for (const r of candidates) {
+    const askers = alive.filter((v) => fits(r, v));
+    const v = askers.length ? rng.pick(askers) : alive.find((x) => x.domains.includes(r.domain)) ?? (alive.length ? rng.pick(alive) : null);
+    if (!v) continue;
+    const symptom = rng.pick(r.symptoms);
+    const stance = v.problemHonesty === "often" ? "lying" : v.problemHonesty === "sometimes" && rng.chance(0.5) ? "hiding" : "honest";
+    const line = speak(s, c, v, "bring_problem", { Symptom: symptom }, stance) ?? symptom;
+    const ar: ActiveRequest = { id: s.nextId++, request: r.id, villager: v.id, symptom, day: day(s), deadline: r.deadlineDays === null ? null : day(s) + r.deadlineDays, status: "open", lines: [line] };
+    s.requests.push(ar);
+    log(s, `${v.name} kommt zur Werkstatt: „${line}“`, "voice");
+    return ar;
+  }
+  return null;
+}
+
+export function askMore(s: RunState, c: GameContent, ar: ActiveRequest): string {
+  const r = c.requests.find((x) => x.id === ar.request)!;
+  const v = villagerOf(c, ar.villager)!;
+  const rng = stream(s.seed, `detail-${ar.id}-${ar.lines.length}`);
+  const pool = [...r.details, ...r.constraints.flatMap((k) => k.clues)];
+  const detail = pool[(ar.lines.length - 1) % pool.length] ?? rng.pick(r.details);
+  const line = speak(s, c, v, "describe_symptom", { Detail: detail }, "honest") ?? detail;
+  ar.lines.push(line);
+  if (r.journey && !ar.lines.some((l) => l.startsWith("Weg:"))) {
+    const d = speak(s, c, v, "directions", { Ziel: r.journey.name, ZumZiel: r.journey.nameTo, AmZiel: r.journey.nameAt }) ?? r.journey.directions.join(" ");
+    ar.lines.push(`Weg: ${d}`);
+  }
+  return line;
+}
+
+export function deliver(s: RunState, c: GameContent, requestId: number, potionId: number): { ok: boolean; text: string } {
+  const ar = s.requests.find((x) => x.id === requestId && x.status === "open");
+  const p = s.potions.find((x) => x.id === potionId);
+  if (!ar || !p) return { ok: false, text: "Das geht nicht." };
+  const r = c.requests.find((x) => x.id === ar.request)!;
+  const v = villagerOf(c, ar.villager)!;
+  const vs = s.villagers.find((x) => x.id === v.id)!;
+  if (r.journey && !ar.journeyDone && (r.journey.task === "place_item" || r.journey.task === "find_person" || r.journey.task === "retrieve_object" || r.journey.task === "witness")) {
+    return { ok: false, text: `Erst ${r.journey.nameTo}: ${r.journey.goal}` };
+  }
+  s.potions = s.potions.filter((x) => x !== p);
+  const res = checkNeeds(s, r, p, phase(s));
+  const ding = p.form === "powder" ? "das Pulver" : p.form === "salve" ? "die Salbe" : p.form === "smoke" ? "den Rauch" : p.form === "ward_object" ? "das Bannding" : "die Tinktur";
+  const lines: string[] = [];
+  const t = speak(s, c, v, "try_item", { Ding: ding });
+  if (t) lines.push(t);
+  if (res.ok) {
+    ar.status = "done";
+    vs.trust = Math.min(100, vs.trust + BALANCE.trustSuccess);
+    if (p.effect && !s.knownEffects.includes(p.effect)) {
+      s.knownEffects.push(p.effect);
+      lines.push(`(Du weißt jetzt, was das Zeichen „${p.sign}“ bedeutet: ${EFFECTS[p.effect].name}.)`);
+    }
+    if (p.sides.length) {
+      const side = p.sides.map((a) => ARCHETYPES[a.toUpperCase() as keyof typeof ARCHETYPES]?.side[1] ?? a).join("; ");
+      lines.push(speak(s, c, v, "side_effect", { Nebenwirkung: `${cap(side)}.` }) ?? `Es hat gewirkt, aber ${side}.`);
+    } else lines.push(speak(s, c, v, "thanks", {}) ?? "Es hat gewirkt.");
+    const story = r.outcomes[p.effect as keyof typeof r.outcomes];
+    if (story) lines.push(story);
+    const pay = r.reward.kind === "coin" ? `${r.reward.amount} Münzen` : r.reward.kind === "goods" ? "einen Korb mit Zutaten" : r.reward.kind === "clarity" ? "ein Versprechen" : "einen Gefallen";
+    applyReward(s, r);
+    lines.push(speak(s, c, v, "pay", { Preis: pay }) ?? `Du bekommst ${pay}.`);
+    s.achievements.push(`quest:${r.domain}`);
+    log(s, `${v.name}: ${lines.join(" ")}`, "win");
+  } else {
+    vs.trust = Math.max(-100, vs.trust + BALANCE.trustFail);
+    vs.patience--;
+    lines.push(speak(s, c, v, "failed", {}) ?? `Es hat nicht gewirkt (${res.why}).`);
+    lines.push(`(${cap(res.why)}.)`);
+    log(s, `${v.name}: ${lines.join(" ")}`, "danger");
+  }
+  ar.lines.push(...lines);
+  return { ok: res.ok, text: lines.join(" ") };
+}
+
+function applyReward(s: RunState, r: Request) {
+  const amt = r.reward.amount;
+  if (r.reward.kind === "coin") s.coins += amt;
+  else if (r.reward.kind === "goods") {
+    const mats = s.world.materials.filter((m) => m.ring <= s.ring);
+    const rng = stream(s.seed, `goods-${s.nextId++}`);
+    for (let i = 0; i < Math.max(2, amt); i++) { const m = rng.pick(mats); s.stock[m.id] = (s.stock[m.id] ?? 0) + 1; }
+  } else if (r.reward.kind === "clarity") s.fog = Math.max(0, s.fog - Math.max(1, Math.round(amt / 2)));
+  else s.coins += Math.max(1, Math.round(amt / 2));
+}
+
+const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+
+// ---------- Gathering, garden, shop ----------
+
+export function gather(s: RunState, material: string): number {
+  const n = s.sources[material] ?? 0;
+  if (n <= 0) return 0;
+  s.sources[material] = 0;
+  s.stock[material] = (s.stock[material] ?? 0) + n;
+  advance(s, 15 * SECONDS_PER_MINUTE, null);
+  return n;
+}
+
+export function plant(s: RunState, bed: number, material: string): boolean {
+  const b = s.beds[bed];
+  const m = s.world.materials.find((x) => x.id === material);
+  if (!b || b.material || !m?.plant || (s.stock[material] ?? 0) < 1) return false;
+  s.stock[material]!--;
+  b.material = material;
+  b.planted = day(s);
+  return true;
+}
+
+export function harvest(s: RunState, bed: number): number {
+  const b = s.beds[bed];
+  if (!b?.material || day(s) - b.planted < BALANCE.growDays) return 0;
+  s.stock[b.material] = (s.stock[b.material] ?? 0) + BALANCE.harvest;
+  b.material = null;
+  return BALANCE.harvest;
+}
+
+export const INSTRUMENT_FOR: Record<Channel, { name: string; price: number }> = {
+  COLOUR: { name: "Rauchglas", price: 10 }, GLOW: { name: "Rauchglas für Licht", price: 10 }, SOUND: { name: "Stimmgabel", price: 8 }, SMELL: { name: "Riechsalz", price: 8 },
+  HEAT: { name: "Quecksilberthermometer", price: 12 }, TEXTURE: { name: "Waage", price: 12 }, MOTION: { name: "Senklot", price: 12 }, SHADOW: { name: "Schattenuhr", price: 14 },
+};
+
+export function buyInstrument(s: RunState, ch: Channel): boolean {
+  const it = INSTRUMENT_FOR[ch];
+  if (s.instruments.includes(ch) || s.coins < it.price) return false;
+  s.coins -= it.price;
+  s.instruments.push(ch);
+  log(s, `Neues Instrument: ${it.name}. Ein neuer Sinn.`, "win");
+  return true;
+}
+
+export function buyVessel(s: RunState, id: string): boolean {
+  const v = vesselById(id);
+  if (s.vessels.includes(id) || v.ring > s.ring || s.coins < v.price) return false;
+  s.coins -= v.price;
+  s.vessels.push(id);
+  log(s, `Neues Gefäß: ${v.name}.`, "win");
+  return true;
+}
+
+// ---------- Lamps ----------
+
+export function lampTest(s: RunState, fuel: Potion, frame: string, cond = conditions(s)) {
+  const exp: Experiment = { ...fuel.exp, vessel: frame, cond: { ...cond, phase: "night" } };
+  const o = brew(s.world, exp, { ring: s.ring });
+  return lampOK(o, s.world.fog.fronts[s.ring] ?? [], s.ring, vesselById(frame).capacity);
+}
+
+export function lightLamp(s: RunState, potionId: number, frame: string): { ok: boolean; text: string } {
+  const p = s.potions.find((x) => x.id === potionId);
+  if (!p) return { ok: false, text: "Kein Brennstoff." };
+  if (!s.vessels.includes(frame)) return { ok: false, text: "Dieses Gestell hast du nicht." };
+  s.potions = s.potions.filter((x) => x !== p);
+  const lamp: Lamp = { id: s.nextId++, ring: s.ring, frame, fuel: p, nightsLeft: BALANCE.lampNightsBase + p.potency * BALANCE.lampNightsPerPotency, lastNight: null };
+  s.lamps.push(lamp);
+  const ok = lampTest(s, p, frame);
+  log(s, ok ? "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht." : "Die Laterne flackert. Ob sie die Nacht übersteht?", ok ? "win" : "fog");
+  return { ok, text: ok ? "Die Laterne hält den Nebel." : "Die Laterne wird den Nebel heute Nacht nicht halten." };
+}
+
+// ---------- Time ----------
+
+/** Advance the clock; phase changes fire their events (dawn: night resolves, new day). */
+export function advance(s: RunState, seconds: number, c: GameContent | null): void {
+  let left = seconds;
+  while (left > 0 && !s.lost) {
+    const before = phase(s);
+    const d0 = day(s);
+    const step = Math.min(left, 5);
+    s.time += step;
+    left -= step;
+    const after = phase(s);
+    if (after !== before) onPhase(s, after, d0 !== day(s), c);
+  }
+}
+
+function onPhase(s: RunState, ph: Phase, newDay: boolean, c: GameContent | null) {
+  if (ph === "dusk") log(s, "Die Dämmerung kommt. Die Leute holen die Wäsche rein und verriegeln die Läden.", "fog");
+  if (ph === "night") log(s, "Nacht. Der Nebel kriecht über den Zaun.", "fog");
+  if (ph === "dawn" && newDay) resolveNight(s, c);
+}
+
+export function resolveNight(s: RunState, c: GameContent | null): void {
+  const d = day(s);
+  const rng = stream(s.seed, `night-${d}`);
+  const overdue = s.requests.filter((r) => r.status === "open" && r.deadline !== null && r.deadline < d);
+  for (const r of overdue) {
+    r.status = "expired";
+    const vs = s.villagers.find((v) => v.id === r.villager);
+    if (vs) { vs.trust += BALANCE.trustOverdue; vs.patience--; }
+    const req = c?.requests.find((x) => x.id === r.request);
+    if (req) log(s, req.ifIgnored.text, "danger");
+  }
+  let working = 0;
+  for (const l of s.lamps) {
+    l.lastNight = lampTest(s, l.fuel, l.frame, { ...conditions(s), phase: "night" });
+    if (l.lastNight) working++;
+    l.nightsLeft--;
+  }
+  const out = s.lamps.filter((l) => l.nightsLeft <= 0);
+  if (out.length) log(s, `${out.length === 1 ? "Eine Laterne ist" : `${out.length} Laternen sind`} heruntergebrannt.`, "fog");
+  s.lamps = s.lamps.filter((l) => l.nightsLeft > 0);
+  const delta = BALANCE.fogBase + overdue.length * BALANCE.fogPerOverdue + s.fogCalls * BALANCE.fogPerCall + s.backfires * BALANCE.fogPerBackfire + working * BALANCE.fogPerLamp;
+  s.fog = Math.max(0, Math.min(BALANCE.fogLossLevel, s.fog + delta));
+  s.fogCalls = 0;
+  s.backfires = 0;
+  log(s, delta > 0 ? `Der Nebel ist über Nacht näher gekommen (${s.fog}/${BALANCE.fogLossLevel}).` : delta < 0 ? `Der Nebel ist zurückgewichen (${s.fog}/${BALANCE.fogLossLevel}).` : `Der Nebel steht still (${s.fog}/${BALANCE.fogLossLevel}).`, delta > 0 ? "fog" : "win");
+  // Houses at the edge are swallowed; their people are forgotten (MAGIC.md 16.5)
+  const shouldBeLost = Math.floor(s.fog / BALANCE.fogLevelsPerHouse) - 1;
+  while (s.housesLost < shouldBeLost) {
+    const house = s.villagers.length - 1 - s.housesLost;
+    for (const v of s.villagers.filter((x) => x.house === house && !x.lost)) {
+      v.lost = true;
+      const name = c?.villagers.find((x) => x.id === v.id)?.name ?? "Jemand";
+      log(s, `Das Haus am Rand ist im Nebel. ${name} ist fort, und schon jetzt fällt dir der Name schwer.`, "danger");
+    }
+    s.housesLost++;
+  }
+  if (s.fog >= BALANCE.fogLossLevel) {
+    s.lost = true;
+    log(s, "Der Nebel steht vor der Werkstatt. Dann ist er drinnen. Letzthof hat dich vergessen.", "danger");
+    return;
+  }
+  // Ring opens when enough lamps hold its front (17.2)
+  if (working >= BALANCE.lampsToOpenRing && s.ring < 3) {
+    s.ring++;
+    s.fog = Math.max(0, s.fog - BALANCE.ringOpenRelief);
+    const woke = s.world.axes.filter((a) => !a.hidden && a.wakesAtRing === s.ring);
+    log(s, `Die Laternen halten. Der Nebel weicht bis zum nächsten Ring zurück.${woke.length ? " In der Werkstatt riecht etwas anders als gestern: Die Dinge haben eine Eigenschaft mehr." : ""}`, "win");
+    for (const m of s.world.materials.filter((x) => x.ring === s.ring && x.plant)) s.stock[m.id] = (s.stock[m.id] ?? 0) + 1;
+    s.achievements.push("ring");
+  }
+  // Morning: sources refill, new request, garden
+  for (const k of Object.keys(s.sources)) s.sources[k] = Math.min(BALANCE.sourceMax, (s.sources[k] ?? 0) + BALANCE.sourceRefill);
+  s.weather = rng.pick(["clear", "clear", "rain", "mist", "frost", "storm"] as const);
+  if (c) for (let i = 0; i < BALANCE.requestsPerDawn; i++) offerRequest(s, c);
+  log(s, `Tag ${d}. ${({ clear: "Klarer Himmel.", rain: "Es regnet.", mist: "Dunst liegt über den Feldern.", frost: "Frost auf den Fenstern.", storm: "Sturm." } as const)[s.weather]}`, "info");
+}
+
+

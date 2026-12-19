@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -11,7 +13,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "world": "node --experimental-transform-types --no-warnings tools/world-cli.ts",
-    "seeds": "node --experimental-transform-types --no-warnings tools/seeds-cli.ts"
+    "seeds": "node --experimental-transform-types --no-warnings tools/seeds-cli.ts",
+    "check:dorf": "node src/dorf/check-cli.ts",
+    "probe:dorf": "node src/dorf/probe-cli.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

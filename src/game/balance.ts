@@ -1,0 +1,47 @@
+// All gameplay numbers in one place (Seb balances). Magic numbers live in src/magic/grammar/invariants.ts.
+export const BALANCE = {
+  /** Real seconds per in-game day (Nebelakten clock: 10 minutes). */
+  daySeconds: 600,
+  /** Share of the day per phase, starting at dawn: dawn, day, dusk, night. */
+  phaseShares: [0.1, 0.45, 0.1, 0.35] as readonly number[],
+  /** In-game minutes a brew takes (advances the clock). */
+  brewMinutes: 20,
+  probeMinutes: 10,
+  /** Starting stock per ring-0 material. */
+  startStock: 4,
+  /** Materials regrow at their source each dawn (ring 0 village sources). */
+  sourceRefill: 2,
+  sourceMax: 6,
+  startCoins: 6,
+  /** Garden: beds at the start, days until harvest, yield per harvest. */
+  gardenBeds: 3,
+  growDays: 2,
+  harvest: 3,
+  /** Requests: how many at the start, new ones per dawn (max open). */
+  startRequests: 3,
+  requestsPerDawn: 1,
+  maxOpenRequests: 4,
+  /** Fog: level 0 (clear) .. lossLevel (workshop swallowed, run lost). */
+  fogStart: 2,
+  fogLossLevel: 10,
+  /** Per night: base creep, per overdue request, per fog-calling brew, per working lamp (negative). */
+  fogBase: 1,
+  fogPerOverdue: 1,
+  fogPerCall: 1,
+  fogPerLamp: -1,
+  fogPerBackfire: 1,
+  /** Every this many fog levels a house at the edge is swallowed (its people are forgotten). */
+  fogLevelsPerHouse: 2,
+  /** Lamps: nights a fuel burns (per potency), working lamps on a ring's front needed to open the next ring. */
+  lampNightsPerPotency: 1,
+  lampNightsBase: 2,
+  lampsToOpenRing: 3,
+  /** Fog drops by this when a ring opens. */
+  ringOpenRelief: 3,
+  /** Trust change per delivery. */
+  trustSuccess: 15,
+  trustFail: -10,
+  trustOverdue: -20,
+  /** Codex: clarity (fog relief) per confirmed law. */
+  codexRelief: 1,
+} as const;
