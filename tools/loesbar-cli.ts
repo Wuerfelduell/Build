@@ -7,7 +7,7 @@ import { generateCheckedWorld, solveRing } from "../src/magic/solver/identify.ts
 import { lampCandidates } from "../src/magic/generate/fog.ts";
 import { lampHolds } from "../src/magic/engine/lamp.ts";
 import { vesselById } from "../src/magic/grammar/vessels.ts";
-import { fightBot, spawnCreature } from "../src/combat/fight.ts";
+import { fightBot, rollBoss, spawnBoss, spawnCreature } from "../src/combat/fight.ts";
 import { newRun, solvable } from "../src/game/run.ts";
 import { BALANCE } from "../src/game/balance.ts";
 import { badWeathers, missingStations } from "../src/game/handwerk-pruefung.ts";
@@ -30,7 +30,20 @@ for (let i = off; i < off + n; i++) {
     const cheapest = Math.min(...fuels.map((e) => vesselById(e.vessel).price));
     const budget = BALANCE.startCoins + BALANCE.ringGiftCoins.slice(0, r + 1).reduce((a, b) => a + b, 0);
     let wins = 0;
-    for (let k = 0; k < 20; k++) if (fightBot(w, r, spawnCreature(w, r, `probe${k}`)).won) wins++;
+    const weathers = ["clear", "rain", "storm", "frost", "mist"] as const;
+    for (let k = 0; k < 20; k++) {
+      const cond = { phase: "night", weather: weathers[k % 5]!, moon: (["new", "waxing", "full", "waning"] as const)[k % 4]!, fog: "thin" } as const;
+      if (fightBot(w, r, spawnCreature(w, r, `probe${k}`, cond)).won) wins++;
+    }
+    // The ring's boss at night in every weather: always winnable (spawnBoss), and how often without weakening
+    let bossOk = 0, bossRaw = 0;
+    for (const weather of weathers) {
+      const cond = { phase: "night", weather, moon: "full", fog: "thin" } as const;
+      const b = spawnBoss(w, r, cond);
+      if (b && fightBot(w, r, b).won) bossOk++;
+      const raw = rollBoss(w, r, cond);
+      if (raw && fightBot(w, r, raw).won) bossRaw++;
+    }
     const s = newRun(seed, content, { world: w });
     s.ring = r;
     const reqs = content.requests.filter((q) => q.ring <= r);
@@ -41,9 +54,9 @@ for (let i = off; i < off + n; i++) {
     const weatherBad = solv.map((q) => [q.id, badWeathers(s, q)] as const).filter(([, b]) => b.length);
     // Fog at places: a ward for Bannzeichen is brewable with the vessels every keeper has (tongue cures are chosen from brewableNow, so they are solvable by construction)
     const bann = brewableNow(s).some((x) => NEBEL.bannWirkungen.includes(x.effect));
-    const ringOk = cw.report.ok && fuels.length > 0 && cheapest <= budget && wins === 20 && !stationsMissing.length && !weatherBad.length && bann;
+    const ringOk = cw.report.ok && fuels.length > 0 && cheapest <= budget && wins === 20 && bossOk === weathers.length && !stationsMissing.length && !weatherBad.length && bann;
     allOk &&= ringOk;
-    rows.push(`  Ring ${r}: ${ringOk ? "ok" : "FEHLER"} · Bannzeichen ${bann ? "baubar" : "FEHLT"} · Gesetze ${cw.report.ok ? "eindeutig" : cw.report.reasons.join("; ")} (Lehrling ${cw.report.apprentice}, ${cw.attempts}. Wurf) · Laterne: ${fuels.length} Rezepte, Gefäß ab ${cheapest} von ${budget} Münzen · Kämpfe ${wins}/20 · Anliegen lösbar ${ok}/${reqs.length} · Wetter ${weatherBad.length ? "FEHLER " + weatherBad.map(([id, b]) => `${id} (${b.join(",")})`).join(" ") : "fest"} · Stationen ${stationsMissing.length ? "fehlen: " + stationsMissing.join(",") : "da"}`);
+    rows.push(`  Ring ${r}: ${ringOk ? "ok" : "FEHLER"} · Bannzeichen ${bann ? "baubar" : "FEHLT"} · Gesetze ${cw.report.ok ? "eindeutig" : cw.report.reasons.join("; ")} (Lehrling ${cw.report.apprentice}, ${cw.attempts}. Wurf) · Laterne: ${fuels.length} Rezepte, Gefäß ab ${cheapest} von ${budget} Münzen · Kämpfe ${wins}/20 · Boss ${bossOk}/5 (ungeschwächt ${bossRaw}/5) · Anliegen lösbar ${ok}/${reqs.length} · Wetter ${weatherBad.length ? "FEHLER " + weatherBad.map(([id, b]) => `${id} (${b.join(",")})`).join(" ") : "fest"} · Stationen ${stationsMissing.length ? "fehlen: " + stationsMissing.join(",") : "da"}`);
   }
   // The fog border (late game): its front must be holdable by a fuel from every ring's materials, on every night
   const gf = grenzFront(cw.world);

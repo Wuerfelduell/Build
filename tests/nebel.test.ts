@@ -5,7 +5,7 @@ import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
 import { gather, newRun, resolveNight, type Potion, type RunState } from "../src/game/run.ts";
 import { arrive, startGrenze } from "../src/game/journey.ts";
 import {
-  anomalien, bannen, epilog, weiterspielen, blockiert, brewableNow, grenzFront, grenzeNacht, grenzeRuft, merkmalFuer, merkmalSehen, nebelNacht, nebelOf, orte, vertreiben,
+  anomalie, anomalien, bannen, epilog, kompassText, weiterspielen, blockiert, brewableNow, grenzFront, grenzeNacht, grenzeRuft, merkmalFuer, merkmalSehen, nebelNacht, nebelOf, orte, vertreiben,
 } from "../src/game/nebel.ts";
 import { NEBEL } from "../src/game/nebel-werte.ts";
 import { makePfad } from "../src/world/karte.ts";
@@ -142,16 +142,35 @@ describe("Nebelgrenze", () => {
     expect(s.fog).toBeLessThanOrEqual(5);
     expect(nebelOf(s).zungen).toHaveLength(0);
   });
-  it("anomalies show their hidden value only after the compass", () => {
-    const s = newRun("TEST-1", content, { world });
-    const fogMat = s.world.materials.find((m) => m.vec[s.world.fog.axis] !== 0)!;
-    s.facts.push({ id: 1, day: 1, exp: { steps: [{ material: fogMat.id, dose: 2, process: "none" }], vessel: "clay", heat: "none", probe: false, cond: { phase: "night", weather: "clear", moon: "new", fog: "dense" } }, obs: {} as never, key: "", opts: { instruments: [], known: [] } });
-    const before = anomalien(s);
-    if (before.length) {
-      expect(before[0]!.wert).toBeNull();
+  it("anomalies: the hidden axis changed what was seen; the compass explains them", async () => {
+    const { experimentSpace } = await import("../src/magic/engine/space.ts");
+    const { observe, obsKey } = await import("../src/magic/index.ts");
+    let found = 0;
+    for (const seed of ["TEST-1", "TEST-2", "TEST-3", "TEST-4"]) {
+      const w = generateCheckedWorld(seed).world;
+      const s = newRun(seed, content, { world: w });
+      s.ring = 1;
+      const space = experimentSpace(w, 1).slice(0, 1500);
+      for (const base of space) {
+        const exp = { ...base, cond: { ...base.cond, fog: "dense" as const } };
+        const o = brew(w, exp, { ring: 1 });
+        const obs = observe(w, exp, o, { ring: 1 });
+        s.facts.push({ id: s.nextId++, day: 1, exp, obs, key: obsKey(obs), opts: { instruments: [], known: [] } });
+      }
+      // A fact without any fog component in its materials is never an anomaly
+      for (const f of s.facts) if (f.exp.steps.every((st) => w.materials.find((m) => m.id === st.material)!.vec[w.fog.axis] === 0)) expect(anomalie(s, f)).toBeNull();
+      const list = anomalien(s);
+      found += list.length;
+      for (const a of list) { expect(a.wert).toBeNull(); expect(a.text).toContain("Das passt zu nichts."); }
       nebelOf(s).grenze = "kompass";
-      expect(anomalien(s)[0]!.wert).not.toBeNull();
+      for (const a of anomalien(s)) { expect(a.wert).not.toBeNull(); expect(a.text).toContain("Jetzt passt es"); }
     }
+    expect(found, "dense-fog brews with fogtouched materials show anomalies").toBeGreaterThan(0);
+  });
+  it("compass words", () => {
+    expect(kompassText(0)).toContain("still");
+    expect(kompassText(2)).toContain("zum Nebel hin");
+    expect(kompassText(-1)).toContain("vom Nebel weg");
   });
 });
 
@@ -171,5 +190,29 @@ describe("Merkmale auf Nebelpfaden", () => {
     expect(a).toContain("Notizbuch");
     expect(merkmalSehen(s, 1, 1)).not.toContain("Notizbuch");
     expect(nebelOf(s).fragmente).toEqual([1]);
+  });
+});
+
+describe("Statistik", () => {
+  it("counts brews, struck theories and lamps and lists everything at the end", async () => {
+    const { doBrew, removeTheory, addTheory, lightLamp } = await import("../src/game/run.ts");
+    const { statistik, zaehlerOf } = await import("../src/game/statistik.ts");
+    const s = newRun("TEST-1", content, { world });
+    const m = world.materials.find((x) => x.ring === 0)!.id;
+    doBrew(s, { steps: [{ material: m, dose: 1, process: "none" }], vessel: "clay" });
+    doBrew(s, { steps: [{ material: m, dose: 1, process: "none" }], vessel: "clay", probe: true });
+    const t = addTheory(s, { kind: "sign", material: m, axis: 0, sign: 1 } as never);
+    removeTheory(s, t.id);
+    const p = s.potions[0];
+    if (p) lightLamp(s, p.id, "clay");
+    const z = zaehlerOf(s);
+    expect(z.brews).toBe(1);
+    expect(z.probes).toBe(1);
+    expect(z.theoriesStruck).toBe(1);
+    const rows = statistik(s, 3);
+    expect(rows.find((r) => r.label === "Seed")!.wert).toBe("TEST-1");
+    expect(rows.find((r) => r.label === "Gebräue")!.wert).toBe("1");
+    expect(rows.find((r) => r.label === "Seiten im Lehrbuch")!.wert).toBe("3");
+    if (p) expect(z.lampsLit).toBe(1);
   });
 });

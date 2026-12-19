@@ -93,7 +93,7 @@ Lebensleiste im Kampf: Kreatur `danger`, du `accent`. Nebelleiste von `fog` nach
 - Lesbarkeit zuerst: Text nie direkt auf `accent`-Flächen außer bei Hauptknöpfen (dort Text in `bg`), Fließtext nie in `accent`.
 - HUD: oben eine schmale Leiste im `spielstand_rahmen` (Tag, Uhrzeit, Wetter, Mond, Nebel, Ring, Münzen, Ort), unten das Steuerkreuz auf Touch-Geräten (heute `weltbedienung.ts`, jetzt in Phaser, ruft weiter `Game.move` und `Game.use`).
 - Hinweis an Stationen: Steht die Figur vor einer Station, erscheint über ihr ein kleiner Rahmen mit dem Namen und der Taste (heute `#prompt` in HTML).
-- Kampf: Nebelaktens Kampfaufbau (Menü links unten im `battle_menu`-Rahmen, Leisten aus `battle_hud`, Schadenszahlen aus `damage_font`, Ergebnis im `battle_result`-Fenster), Abläufe wie heute in `src/ui/kampf.ts` (Zeitfenster, Parieren, Fläschchen werfen, fliehen). `runFightUi(f, potions, done)` behält seine Signatur.
+- Kampf: Nebelaktens Kampfaufbau (Menü links unten im `battle_menu`-Rahmen, Leisten aus `battle_hud`, Schadenszahlen aus `damage_font`, Ergebnis im `battle_result`-Fenster), Abläufe wie heute in `src/ui/kampf.ts` (Zeitfenster, Parieren, Fläschchen werfen, fliehen). `runFightUi(f, potions, done)` behält seine Signatur. Zusätzlich zeigt der Kampf die Ankündigung (`intentOf(f)`, bei `schwer` in `danger`), die Zustände (`statusList(f)`: Wesen und du, inkl. Gestalt x/y und Echos) und die Merkmale über `fightTells(f)` (nicht `tells`), siehe `docs/KAMPF.md`. Bosse (`creature.boss`) bekommen einen Namen in `proven`.
 - Verloren-Bildschirm: schwarz, langsam eingeblendet, `laden_rahmen`, Titel in `fog`, nicht rot.
 - Pause: Esc öffnet ein Pausemenü (Weiter, Neue Welt, Steuerung), wie in Nebelakten.
 

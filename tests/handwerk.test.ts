@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { loadContent } from "../src/dorf/load.ts";
 import { newRun, doBrew } from "../src/game/run.ts";
-import { brewBatch, noteRecipe, recipeNeeds, batchBlocker, conditionChanges } from "../src/game/rezepte.ts";
+import { brewBatch, noteRecipe, recipeNeeds, batchBlocker, conditionChanges, missingFor, processForRecipe, type Recipe } from "../src/game/rezepte.ts";
 import { missingStations } from "../src/game/handwerk-pruefung.ts";
 import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
 import { BALANCE } from "../src/game/balance.ts";
@@ -60,6 +60,19 @@ describe("Rezeptbuch und Braukessel", () => {
     expect(recipeNeeds(s, rec, BALANCE.kettle.maxBatch)[0]!.need).toBe(BALANCE.kettle.maxBatch);
     expect(brewBatch(s, rec.id, 2).ok).toBe(false);
     expect(s.stock[m]).toBe(1);
+  });
+  it("a processing station makes exactly what a recipe still lacks", () => {
+    const s = newRun("TEST-1", content, { world });
+    s.ring = 1;
+    const m = world.materials.find((x) => x.ring === 0)!.id;
+    s.stock[m] = 10;
+    const rec: Recipe = { id: 999, name: "Gemahlen", steps: [{ material: m, dose: 2, process: "grind" }], vessel: "iron", heat: "none", made: { phase: "day", weather: "clear", moon: "new", fog: "thin" }, effect: null, potency: 0, form: "tincture", sign: null, day: 1 };
+    s.recipes.push(rec);
+    expect(missingFor(s, rec, 3, "grind")).toEqual([{ material: m, missing: 6 }]);
+    expect(processForRecipe(s, rec.id, 3, "grind").ok).toBe(true);
+    expect(missingFor(s, rec, 3, "grind")).toEqual([]);
+    expect(s.stock[m]).toBe(4);
+    expect(processForRecipe(s, rec.id, 3, "grind").ok).toBe(false);
   });
   it("every process a ring's recipes may use has its station in that ring", () => {
     for (let ring = 0; ring < 4; ring++) expect(missingStations(ring)).toEqual([]);

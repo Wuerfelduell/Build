@@ -1,8 +1,8 @@
 // Recipe book at the bench and the brewing kettle screen (src/game/rezepte.ts).
-import { EFFECTS, HEAT_LABEL, POTENCY_LABEL, PROCESS_LABEL, vesselById, type Step } from "../magic/index.ts";
+import { EFFECTS, HEAT_LABEL, POTENCY_LABEL, PROCESS_LABEL, vesselById, type Process, type Step } from "../magic/index.ts";
 import { BALANCE } from "../game/balance.ts";
 import { FORM_NAME, matName, type RunState } from "../game/run.ts";
-import { batchBlocker, brewBatch, conditionChanges, forgetRecipe, recipeNeeds, renameRecipe, type Recipe } from "../game/rezepte.ts";
+import { batchBlocker, brewBatch, missingFor, processForRecipe, stationFor, conditionChanges, forgetRecipe, recipeNeeds, renameRecipe, type Recipe } from "../game/rezepte.ts";
 import { button, card, empty, h, heading, row, select } from "./dom.ts";
 import { icon } from "./icons.ts";
 import type { View } from "./views.ts";
@@ -56,8 +56,19 @@ export function kettleScreen(v: View) {
     row(pick, portions),
     recipeCard(v, r),
     h("h3", "", "Dafür brauchst du"),
-    h("ul", "needs", ...needs.map((x) => h("li", x.have < x.need ? "danger" : "", `${x.name}: ${x.need} (da: ${x.have})`))),
+    h("ul", "needs", ...needs.map((x) => h("li", x.have < x.need ? "danger" : "", `${x.name}: ${x.need} (da: ${x.have})${x.have < x.need && x.process !== "none" ? ` · an der Station ${stationFor(x.process)?.name ?? "?"}` : ""}`))),
     changes.length ? h("p", "notice", "Anders als beim ersten Mal: " + changes.join(" · ") + ". Es kann anders ausgehen.") : null,
     why ? h("p", "danger", why) : null,
     row(go));
+}
+
+/** At a processing station: recipes that still lack something made here, with one button each (for the kettle's portion count). */
+export function forRecipes(v: View, process: Exclude<Process, "none">) {
+  const s = v.g.s, n = kettle.n;
+  const rows = s.recipes.map((r) => ({ r, miss: missingFor(s, r, n, process) })).filter((x) => x.miss.length);
+  if (!rows.length) return null;
+  return h("div", "for-recipes", h("h3", "", `Für Rezepte (${n} ${n === 1 ? "Portion" : "Portionen"}, wie am Kessel eingestellt)`),
+    h("div", "item-grid", ...rows.map(({ r, miss }) => card(h("strong", "", r.name),
+      h("p", "small dim", "fehlt: " + miss.map((m) => `${m.missing}× ${matName(s, m.material)}`).join(", ")),
+      row(button("Dafür verarbeiten", () => { const res = processForRecipe(s, r.id, n, process); v.changed(res.text, res.ok ? "info" : "danger"); }, { key: "for-recipe-" + r.id }))))));
 }

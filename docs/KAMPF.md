@@ -1,0 +1,83 @@
+# Kampf: Wesen, Phasen, Ankündigungen
+
+Grundlage ist MAGIC.md Abschnitt 18 (Schaden ist Physik: jeder Pol jeder wachen Achse ist eine Schadensart). Dieses Blatt beschreibt, was darauf aufbaut. Code: `src/combat/fight.ts`. Zahlen: `src/combat/werte.ts`. Wesen: `src/combat/wesen.ts`. Seb balanciert beide Datendateien selbst.
+
+## Prüfen
+
+- `npm run kampf -- [seeds] [offset]`: Balance-Bericht. Für jeden Ring, jedes Wesen und den Boss: wie oft der Kampf-Bot **ungeschwächt** gewinnt, wie viele Runden und Tränke er braucht (nachts, alle fünf Wetter).
+- `npm run loesbar`: der volle Lösbarkeits-Check. Pro Ring jetzt auch `Boss 5/5 (ungeschwächt x/5)`.
+- Ein Wesen, das der Bot mit den in diesem Ring brau­baren Wurftränken nicht schlägt, kommt so nie ins Spiel: `spawnCreature`/`spawnBoss` würfeln neu oder schwächen es, bis er gewinnt (Seb: alles muss lösbar sein).
+
+Der Bot spielt fair, nicht perfekt: gutes Timing, pariert jeden zweiten Schlag, weicht dem angekündigten schweren Schlag aus, verschwendet keine Tränke auf eine Kruste oder ein geschwundenes Wesen, wirft Besänftigen/Abwehren, wenn ein schwerer Schlag kommt. Höchstens `BOT.maxPotions` Tränke (Bosse `+ BOT.bossExtra`).
+
+## Phasen (gegen One-Shots)
+
+Jedes Wesen hat 2 bis 4 Gestalten (`phases`). Eine neue Gestalt beginnt bei `at × Leben`. **Schaden trägt in einem Treffer nie über eine Phasengrenze**; der Rest verpufft. Zu viel auf einmal (über `capacity`) lässt ein Wesen nur in seiner letzten Gestalt zerfallen, vorher reißt es nur bis zur nächsten Gestalt auf. Ein starker Trank beendet also keinen Bosskampf mehr.
+
+Beim Wandel ändert sich das Wesen (`shift`):
+
+| shift | Wirkung |
+|---|---|
+| `flip` | die stärkste Achse kehrt sich um: was eben half, nährt es jetzt |
+| `wake` | eine neue Achse erwacht (`KAMPF.wakeBase + Ring`) |
+| `grow` | alle Anteile +1 |
+| `mimic` | es nimmt an, was du getrunken hast (dein K); ohne Trank wie `grow` |
+
+Verankern (oder Bewahren) als Wurftrank verhindert den nächsten Wandel.
+
+## Ankündigungen
+
+Am Ende jeder Runde sagt das Wesen an, was es als Nächstes tut (`intentOf(f)`, Text in `INTENT_TEXT`):
+
+| Absicht | Was passiert | Antwort |
+|---|---|---|
+| `schlag` | normale Schläge | parieren, ausweichen |
+| `sammeln` | kein Schlag, nächste Runde `schwer` | Besänftigen, Abwehren, Vergessen werfen, oder ausweichen |
+| `schwer` | ein Schlag × `heavyMult` auf seine stärkste Achse | ausweichen |
+| `haut` | deine Treffer diese Runde × `hautMult` | zuschlagen (Sammlung holen), Öffnen werfen |
+| `ruf` | ein Echo mehr (bis `echoMax`), jedes schlägt jede Runde schwach | Rauch (alle weg), Pulver (eins weg), Verstummen, Trennen |
+| `saugen` | seine Schläge heilen es | Versiegeln, gut abwehren |
+| `schwinden` | Schläge und Würfe gehen durch es durch, nur Rauch hält | Sammlung holen, Rauch, Enthüllen/Binden/Versiegeln |
+| `fluch` | ein Schlag, der einen Fluch hinterlässt | Bewahren trinken, Läutern trinken |
+
+Flüche auf dir (`KAMPF.curseTurns` Runden): **Fäule** (Leben pro Runde), **Klamm** (Schläge bringen keine Sammlung), **Taub** (du kannst das Wesen und seine Absicht nicht lesen).
+
+## Trankwirkungen als Zustände
+
+Die Wirkung eines geworfenen Tranks (auch Rauch, auch der erste Schlag mit gesalbtem Stock) wirkt aufs Wesen, egal ob du ihren Namen schon kennst. Dauer: `statusBase + Stärke × statusPerPotency` Runden, Bosse eine weniger (mindestens 1).
+
+| Wirkung | geworfen | getrunken |
+|---|---|---|
+| Besänftigen | setzt seine nächsten Schläge aus, gesammelte Kraft verfällt | |
+| Abwehren, Bannen | wie Besänftigen (zurückgedrängt) | |
+| Binden | ein Schlag weniger, kann nicht schwinden | |
+| Verstummen | keine Rufe, Flüche, Echos | |
+| Versiegeln | heilt nicht, schwindet nicht | |
+| Enthüllen | genaue Werte sichtbar, schwindet nicht, nimmt × `revealMult` | wie geworfen |
+| Öffnen | bricht die Kruste | |
+| Verankern, Bewahren | kein Wandel | Bewahren: Flüche halten nicht |
+| Locken | seine Schläge kommen `lureLead` ms langsamer | |
+| Austreiben | stärkste Achse fort (Boss: halbiert) | |
+| Läutern | jeder Anteil −1 | entfernt deine Flüche |
+| Vergessen | vergisst Sammeln, Kruste | |
+| Trennen | alle Echos fort, dazu versiegelt | |
+| Heilen | **heilt das Wesen** | heilt dich (Stärke × `mendPerPotency`) |
+| Beleben | **macht es schneller** (ein Schlag mehr) | + `quickenAp` Sammlung |
+
+## Die Nacht formt die Wesen
+
+Wesen werden beim Erscheinen durch die Umweltgesetze der Welt geschickt (`applyEnvironment`): Stundenzug, Wetter und Mond. Was du am Werktisch über Regen und Vollmond bewiesen hast, gilt draußen auch für sie. Gefäß- und Hitzegesetze wirken nicht auf Wesen.
+
+## Wesen und Bosse
+
+Ids entsprechen den Sprite-Namen aus dem Codex-Auftrag 09 (`kre_<id>_…`).
+
+| Ring | Wesen | Boss |
+|---|---|---|
+| 0 | Ertrunkene, Hohle, Wollkind | **Flutmutter** (3 Gestalten) |
+| 1 | + Nachhallding, Lichtfresserin, Hunger | **Stimmlose** (3) |
+| 2 | Wollkind, Nachhallding, Lichtfresserin, Hunger, Vergessene, Gesichtsloser, Zählender | **Krähenmutter** (3) |
+| 3 | Nachhallding, Hunger, Vergessene, Gesichtsloser, Zählender, Gliederbündel | **Spiegelmann** (3) |
+| 4 | | **Nebelkern** (4), Ende des Nebels |
+
+**Wo die Bosse stehen** (Vorschlag, im Spiel umgesetzt): Der Boss eines Rings bewacht das Ziel des ersten Auftrags in diesen Ring. Erst nach dem Sieg kommst du ans Ziel. Fliehen geht (zweiter Versuch klappt immer), der Boss wartet dann dort. Besiegte Bosse bleiben für den Lauf besiegt (`RunState.bossesBeaten`), ein Sieg zählt als Errungenschaft `boss` (Allgemeinwissen: Phasen, Nacht, Zerfall).

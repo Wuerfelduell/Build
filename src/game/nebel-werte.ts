@@ -34,6 +34,8 @@ export const NEBEL = {
   grenzeMinStaerke: 4,
   /** Nights in a row the border lamps must hold until the fog gives up what it took. */
   grenzeNaechte: 3,
+  /** Anomalien: a brew's fog component from this size on shows its sign even when the fog is thin. */
+  anomalieStark: 2,
   /** Fog relief once the Nebelkompass is found. */
   kompassRelief: 2,
 } as const;

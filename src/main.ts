@@ -46,7 +46,11 @@ async function boot() {
   const content = loadBrowserContent();
   if (content.issues.length) console.warn("Inhaltsfehler", content.issues);
   const fresh = new URLSearchParams(location.search).has("neu");
-  const saved = fresh ? null : loadRun();
+  let saved = fresh ? null : loadRun();
+  // A run from an older generator whose outer rings are not checked yet cannot be finished: its rings would be rolled
+  // with a different grammar. Start a new world instead (fully checked old worlds keep going).
+  const stale = !!saved && saved.world.version !== GENERATOR_VERSION && (saved.world.meta.checked ?? 0) < 3;
+  if (stale) saved = null;
   const s = saved ?? (await makeRun(content));
   loader.hidden = true;
 
@@ -84,6 +88,7 @@ async function boot() {
   const app = new App(g);
   view = startWorld(document.getElementById("spiel")!, g, app);
   app.renderHud();
+  if (stale) toast("Der Spielstand stammt aus einer älteren Fassung der Welt. Eine neue Welt beginnt.", "fog");
   toast(saved ? `Weiter in Welt ${s.seed}, Tag ${Math.floor(s.time / 600) + 1}.` : `Welt ${s.seed}. Die Leute von Letzthof warten.`);
 
   // Rings 1-3 are checked in the background; the next ring opens only once it has passed (src/magic/worker.ts)

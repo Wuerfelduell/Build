@@ -17,7 +17,9 @@ import { lampNights, lampOK } from "../magic/engine/lamp.ts";
 import { experimentSpace } from "../magic/engine/space.ts";
 import TEXTE from "../../content/nebel/nebel.json" with { type: "json" };
 import { NEBEL } from "./nebel-werte.ts";
+import type { Fact } from "./knowledge.ts";
 import { BALANCE } from "./balance.ts";
+import { zaehle } from "./statistik.ts";
 import { SECONDS_PER_MINUTE } from "./clock.ts";
 import { advance, log, type Potion, type RunState } from "./run.ts";
 
@@ -177,6 +179,8 @@ export function vertreiben(s: RunState, zungeId: number, potionId: number): { ok
   s.fog = Math.max(0, s.fog - NEBEL.zungeVertriebenRelief);
   if (!s.knownEffects.includes(z.effect)) s.knownEffects.push(z.effect);
   s.achievements.push("zunge");
+  zaehle(s, "tonguesDriven");
+  zaehle(s, "potionsUsed");
   const text = fill(T.zungen.vertrieben, { Ort });
   log(s, text, "win");
   return { ok: true, text };
@@ -191,6 +195,8 @@ export function bannen(s: RunState, ort: OrtId, potionId: number): { ok: boolean
   if (!p.effect || !NEBEL.bannWirkungen.includes(p.effect)) return { ok: false, text: "Das hält keinen Nebel ab." };
   s.potions = s.potions.filter((x) => x !== p);
   advance(s, NEBEL.zungeMinuten * SECONDS_PER_MINUTE, null);
+  zaehle(s, "wardsSet");
+  zaehle(s, "potionsUsed");
   const naechte = NEBEL.bannNaechteBasis + p.potency * NEBEL.bannNaechteProStaerke;
   const old = n.banne.find((b) => b.ort === ort);
   if (old) old.naechte = Math.max(old.naechte, naechte);
@@ -320,23 +326,53 @@ export function weiterspielen(s: RunState): void {
   log(s, T.epilog.weiter, "win");
 }
 
-/** What the compass shows: the hidden fog component of a fact's brew (null before the compass). */
+/** What the compass shows: the hidden fog component of a brew (null before the compass). */
 export function kompassWert(s: RunState, exp: Experiment): number | null {
   if (nebelOf(s).grenze !== "kompass") return null;
   return brew(s.world, exp, { ring: s.ring }).essence[s.world.fog.axis] ?? 0;
 }
 
+/** The compass reading in words, like the other instruments (exact number after the words). */
+export function kompassText(wert: number): string {
+  const t = T.kompass;
+  if (wert === 0) return t.ruhig;
+  const stark = Math.abs(wert) >= 2 ? t.stark : t.schwach;
+  return `${fill(wert > 0 ? t.hin : t.weg, { Staerke: stark })} (${wert > 0 ? "+" : ""}${wert})`;
+}
+
 /**
- * Anomalien (MAGIC.md 16.2): facts whose brew carried a fog component. Before the compass they "fit nothing";
- * after it each one shows its hidden value.
+ * Is this fact an Anomalie (MAGIC.md 16.2)? The world's laws never read the hidden axis, but the fog does: on a night
+ * of dense fog (or with a strongly fogtouched brew, |value| >= anomalieStark, in any weather) a brew that carries a fog
+ * component shows a sign that no law explains. So an attentive keeper sees the pattern: it is always when the fog is
+ * thick, or with things from the edge. The sign is not part of the observation the notebook reasons with, so it never
+ * contradicts a theory.
  */
-export function anomalien(s: RunState): { factId: number; wert: number | null }[] {
-  const fogAxis = s.world.fog.axis;
-  const compass = nebelOf(s).grenze === "kompass";
-  return s.facts.flatMap((f) => {
-    const v = brew(s.world, f.exp, { ring: s.ring }).essence[fogAxis] ?? 0;
-    return v !== 0 ? [{ factId: f.id, wert: compass ? v : null }] : [];
-  });
+export function istAnomalie(s: RunState, f: Fact): boolean {
+  const v = brew(s.world, f.exp, { ring: s.ring }).essence[s.world.fog.axis] ?? 0;
+  if (v === 0) return false;
+  return f.exp.cond.fog !== "thin" || Math.abs(v) >= NEBEL.anomalieStark;
+}
+
+/** The sign an anomaly shows, by the direction of the hidden value; which sign goes with which direction is per world. */
+export function anomalieZeichen(s: RunState, wert: number): string {
+  const list = T.kompass.zeichen;
+  const i = stream(s.seed, "anomalie-zeichen").int(0, list.length - 1);
+  const pair = list[i]!;
+  return wert > 0 ? pair[0]! : pair[1]!;
+}
+
+export type AnomalieInfo = { readonly factId: number; readonly wert: number | null; readonly text: string };
+/** The notebook's red margin note for a fact, or null. After the compass it explains itself with the hidden value. */
+export function anomalie(s: RunState, f: Fact): AnomalieInfo | null {
+  if (!istAnomalie(s, f)) return null;
+  const wert = kompassWert(s, f.exp);
+  const zeichen = anomalieZeichen(s, brew(s.world, f.exp, { ring: s.ring }).essence[s.world.fog.axis] ?? 0);
+  return { factId: f.id, wert, text: wert === null ? `${zeichen} ${T.kompass.passtNicht}` : `${zeichen} ${fill(T.kompass.erklaert, { Lesung: kompassText(wert) })}` };
+}
+
+/** Every Anomalie in the notebook (newest last). */
+export function anomalien(s: RunState): AnomalieInfo[] {
+  return s.facts.flatMap((f) => { const a = anomalie(s, f); return a ? [a] : []; });
 }
 
 // ---------- Fog paths: landmarks and fragments ----------
