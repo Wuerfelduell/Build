@@ -122,14 +122,32 @@
   },
   "zungen": {
     "kommt": {
-      "beet": "Über Nacht ist der Nebel über den Gartenzaun gekrochen und liegt auf {Ort}. Was dort wächst, weiß nicht mehr, was es werden sollte.",
-      "brunnen": "Am Morgen liegt Nebel im Brunnenschacht. Der Eimer kommt leer herauf, und der Wegrand sieht aus, als hätte dort nie etwas gewachsen.",
-      "kraemer": "Nebel hängt zwischen den Regalen des Krämers. Er steht davor und weiß nicht mehr, was er verkauft."
+      "beet": [
+        "Über Nacht ist der Nebel über den Gartenzaun gekrochen und liegt auf {Ort}. Was dort wächst, weiß nicht mehr, was es werden sollte.",
+        "Auf {Ort} liegt am Morgen Nebel, flach wie ein Tuch. Darunter bewegt sich die Erde.",
+        "Jemand hat in der Nacht auf {Ort} gestanden. Die Fußspuren sind aus Nebel."
+      ],
+      "brunnen": [
+        "Am Morgen liegt Nebel im Brunnenschacht. Der Eimer kommt leer herauf, und der Wegrand sieht aus, als hätte dort nie etwas gewachsen.",
+        "Aus dem Brunnen steigt Nebel statt Wasser. Wer hineinruft, hört eine fremde Stimme antworten.",
+        "Der Wegrand am Brunnen ist grau geworden. Die Pflanzen dort stehen still, auch wenn der Wind geht."
+      ],
+      "kraemer": [
+        "Nebel hängt zwischen den Regalen des Krämers. Er steht davor und weiß nicht mehr, was er verkauft.",
+        "Der Krämer sitzt vor seinem Stand und zählt Münzen, die nicht da sind. Hinter ihm wabert Nebel.",
+        "Am Krämerstand liegt Nebel auf den Waren wie Staub. Wer ihn wegwischt, hat ihn an den Fingern."
+      ],
+      "laterne": [
+        "Um die Laternenpfähle hat sich Nebel gelegt, dicht wie Wolle. Die Flammen darin werden kleiner.",
+        "Der Nebel klettert an den Laternenpfählen hoch. Oben angekommen, lauscht er.",
+        "Zwischen den Laternen steht am Morgen eine Wand aus Nebel. Niemand will näher als zehn Schritte heran."
+      ]
     },
     "ortName": {
       "beet": "Beet {Nr}",
       "brunnen": "den Brunnen",
-      "kraemer": "den Krämerstand"
+      "kraemer": "den Krämerstand",
+      "laterne": "die Laternenpfähle"
     },
     "bleibt": "Der Nebel auf {Ort} ist geblieben und hat Nachschub gerufen.",
     "vertrieben": "Der Nebel zieht sich von {Ort} zurück wie eine Hand, die sich verbrannt hat.",
@@ -138,7 +156,19 @@
     "blockiert": "Auf {Ort} liegt Nebel. Erst muss er weg.",
     "gebannt": "Am Morgen liegt Nebel überall um {Ort}, aber nicht darauf. Das Bannzeichen hält.",
     "bannGesetzt": "Du setzt das Bannzeichen an {Ort}. Für {Naechte} Nächte sollte der Nebel dort nicht hinkommen.",
-    "bannAus": "Das Bannzeichen an {Ort} ist erloschen."
+    "bannAus": "Das Bannzeichen an {Ort} ist erloschen.",
+    "art": {
+      "liegt": "Er liegt nur da und wartet.",
+      "zehrt": "Er zehrt an dem, was er bedeckt.",
+      "ruft": "Er summt leise, und draußen antwortet etwas."
+    },
+    "bleibtRuft": "Der Nebel auf {Ort} hat die ganze Nacht gerufen. Der Rand ist näher gekommen.",
+    "zehrt": {
+      "beet": "Der Nebel auf {Ort} hat an den Wurzeln gezehrt. Was dort wächst, ist zurückgefallen.",
+      "brunnen": "Der Nebel im Brunnen hat getrunken. Am Wegrand ist weniger zu holen.",
+      "kraemer": "Aus der Kasse des Krämers fehlt eine Münze, und aus deiner auch.",
+      "laterne": "Der Nebel an den Pfählen hat an den Flammen gezehrt. Die Laternen brennen schneller herunter."
+    }
   },
   "wirkungsHinweis": {
     "purify": "Er riecht trüb und abgestanden, als müsste etwas geläutert werden.",

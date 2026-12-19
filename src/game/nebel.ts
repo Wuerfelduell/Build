@@ -24,7 +24,9 @@ import { SECONDS_PER_MINUTE } from "./clock.ts";
 import { advance, log, type Potion, type RunState } from "./run.ts";
 
 export type OrtId = string; // "beet:0", "beet:1", ..., "brunnen", "kraemer"
-export type Zunge = { readonly id: number; readonly ort: OrtId; readonly effect: EffectId; readonly potency: number; readonly day: number };
+/** liegt = lies there (fog +1 a night), zehrt = gnaws (no extra fog, but takes something each night), ruft = calls (fog +2). */
+export type ZungenArt = "liegt" | "zehrt" | "ruft";
+export type Zunge = { readonly id: number; readonly ort: OrtId; readonly effect: EffectId; readonly potency: number; readonly day: number; readonly art?: ZungenArt };
 export type Bann = { readonly ort: OrtId; naechte: number };
 export type NebelState = {
   zungen: Zunge[];
@@ -59,9 +61,10 @@ const fill = (t: string, f: Record<string, string | number>) => t.replace(/\{(\w
 // ---------- Places ----------
 
 export function orte(s: RunState): OrtId[] {
-  return [...s.beds.map((_, i) => `beet:${i}`), "brunnen", "kraemer"];
+  return [...s.beds.map((_, i) => `beet:${i}`), "brunnen", "kraemer", "laterne"];
 }
-const kind = (ort: OrtId) => ort.split(":")[0] as "beet" | "brunnen" | "kraemer";
+type OrtArt = "beet" | "brunnen" | "kraemer" | "laterne";
+const kind = (ort: OrtId) => ort.split(":")[0] as OrtArt;
 export function ortName(ort: OrtId): string {
   const [k, n] = ort.split(":");
   return fill(T.zungen.ortName[k as "beet"], { Nr: Number(n ?? 0) + 1 });
@@ -127,10 +130,7 @@ export function nebelNacht(s: RunState, d: number): number {
   const n = nebelOf(s);
   if (n.erinnert) return 0;
   let delta = 0;
-  for (const z of n.zungen) {
-    delta += NEBEL.zungeNebelProNacht;
-    log(s, fill(T.zungen.bleibt, { Ort: ortName(z.ort) }), "fog");
-  }
+  for (const z of n.zungen) delta += zungeNacht(s, z);
   for (const b of n.banne) {
     b.naechte--;
     if (b.naechte <= 0) log(s, fill(T.zungen.bannAus, { Ort: ortName(b.ort) }), "fog");
@@ -149,13 +149,31 @@ export function nebelNacht(s: RunState, d: number): number {
       else if (target) {
         const cure = chooseCure(s, target, `zunge-heil-${d}`);
         if (cure) {
-          n.zungen.push({ id: s.nextId++, ort: target, effect: cure.effect, potency: cure.potency, day: d });
-          log(s, `${fill(T.zungen.kommt[kind(target)], { Ort: ortName(target) })} ${zungenHinweis(cure.effect)}`, "danger");
+          const art = rng.pick(NEBEL.zungenArten as readonly ZungenArt[]);
+          n.zungen.push({ id: s.nextId++, ort: target, effect: cure.effect, potency: cure.potency, day: d, art });
+          const kommt = rng.pick((T.zungen.kommt as Record<OrtArt, string[]>)[kind(target)]);
+          log(s, `${fill(kommt, { Ort: ortName(target) })} ${T.zungen.art[art]} ${zungenHinweis(cure.effect)}`, "danger");
         }
       }
     }
   }
   return delta;
+}
+
+/** One night of a tongue that stayed: its fog, and what a gnawing one takes. */
+function zungeNacht(s: RunState, z: Zunge): number {
+  const art = z.art ?? "liegt";
+  const Ort = ortName(z.ort);
+  if (art === "ruft") { log(s, fill(T.zungen.bleibtRuft, { Ort }), "fog"); return NEBEL.zungeRuftNebel; }
+  if (art === "liegt") { log(s, fill(T.zungen.bleibt, { Ort }), "fog"); return NEBEL.zungeNebelProNacht; }
+  // zehrt: takes something from its place, no extra fog
+  const k = kind(z.ort);
+  if (k === "beet") { const b = s.beds[Number(z.ort.split(":")[1])]; if (b?.material) b.planted += NEBEL.zehrtWachstumTage; }
+  else if (k === "brunnen") for (const m of Object.keys(s.sources)) s.sources[m] = Math.max(0, (s.sources[m] ?? 0) - NEBEL.zehrtQuelle);
+  else if (k === "kraemer") s.coins = Math.max(0, s.coins - NEBEL.zehrtMuenzen);
+  else if (k === "laterne") for (const l of s.lamps) l.nightsLeft = Math.max(1, l.nightsLeft - NEBEL.zehrtLaterne);
+  log(s, fill(T.zungen.zehrt[k], { Ort }), "fog");
+  return 0;
 }
 
 export function zungenHinweis(effect: EffectId): string {

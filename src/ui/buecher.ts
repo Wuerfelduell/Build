@@ -7,6 +7,8 @@ import { INSTRUMENT_FOR, askMore, askState, buyInstrument, buyVessel, day, deliv
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
 import { icon, art } from "./icons.ts";
 import { nebelOrt } from "./nebel-ort.ts";
+import { frontFor, kompassText, lampenNoetig, lampenRing, nebelOf, ringName } from "../game/nebel.ts";
+import { NEBEL } from "../game/nebel-werte.ts";
 import { channels, potionOptions, potionReading, vesselOptions, type View } from "./views.ts";
 
 export class Books {
@@ -104,16 +106,18 @@ export class Books {
   }
   lamps(v:View) {
     const s=v.g.s;
-    const front=(s.world.fog.fronts[s.ring]??[]).flatMap((n,i)=>{
+    const target=lampenRing(s);
+    const front=frontFor(s,target).flatMap((n,i)=>{
       if(!n)return [];
       const axis=s.world.axes[i],ch=axis?.channel;
+      if(axis?.hidden&&nebelOf(s).grenze==="kompass")return [h("li","",h("strong","","Nebelkompass: "),kompassText(n))];
       if(!ch||axis.hidden)return [h("li","dim","Etwas, das du nicht wahrnehmen kannst.")];
       const words=CHANNEL_WORDS[ch],strong=Math.abs(n)>TUNING.faintMax;
       return [h("li","",h("strong","",CHANNEL_LABEL[ch]+": "),`${strong?"stark":"schwach"} · ${n>0?words.posWord:words.negWord}${s.instruments.includes(ch)?` (${n>0?"+":""}${n})`:""}`)];
     });
-    const count=BALANCE.lampsToOpenRing;
-    const working=s.lamps.filter(l=>l.lastNight===true).length;
-    const lamps=[...s.lamps].sort((a,b)=>Number(b.lastNight===true)-Number(a.lastNight===true));
+    const count=lampenNoetig(target);
+    const working=s.lamps.filter(l=>l.lastNight===true&&l.ring===target).length;
+    const lamps=[...s.lamps].filter(l=>l.ring===target).sort((a,b)=>Number(b.lastNight===true)-Number(a.lastNight===true));
     const progress=h("div","lamp-progress",...Array.from({length:count},(_,i)=>{
       const lamp=lamps[i];
       const slot=h("span",lamp?.lastNight===true?"lit":lamp?"kindled":"unlit",icon("lantern"));
@@ -125,8 +129,8 @@ export class Books {
     const fuel=this.selection("lamp-fuel","Brennstoff",potionOptions(s),v.refresh);
     const frame=this.selection("lamp-frame","Rahmen",vesselOptions(s),v.refresh);
     const potion=s.potions.find(p=>String(p.id)===fuel.value);
-    return h("section","lamps",heading("Nebellaternen"),card(h("h3","","Der Nebel an diesem Ring"),front.length?h("ul","front",...front):empty("Still.")),
-      card(progress,h("p","","3 brennende Laternen öffnen den nächsten Ring."),h("p","small dim",`${lamps.length} entzündet · ${working} hielten letzte Nacht. Sie müssen in derselben Nacht halten.`)),
+    return h("section","lamps",heading("Nebellaternen"),nebelOrt(v,"laterne"),card(h("h3","",`Der Nebel an diesem Ring · ${ringName(target)}`),front.length?h("ul","front",...front):empty("Still.")),
+      card(progress,h("p","",target>=4?`${count} Laternen an der Grenze, ${NEBEL.grenzeNaechte} Nächte in Folge: dann gibt der Nebel zurück, was er genommen hat.`:target===3?`${count} brennende Laternen hier zeigen den Weg zur Nebelgrenze.`:`${count} brennende Laternen öffnen den nächsten Ring.`),h("p","small dim",`${lamps.length} entzündet · ${working} hielten letzte Nacht. Sie müssen in derselben Nacht halten.`)),
       h("h3","","Brennende Laternen"),...s.lamps.map(l=>card(h("div","item-head",icon("lantern"),h("strong","","Laterne im "+VESSELS.find(x=>x.id===l.frame)?.name+"-Gestell")),h("p","",l.fuel.name+" · "+potionReading(s,l.fuel)),h("p","dim",`Ring ${l.ring} · noch ${l.nightsLeft} ${l.nightsLeft===1?"Nacht":"Nächte"}`),h("p",l.lastNight===true?"success":l.lastNight===false?"danger":"dim","Letzte Nacht: "+(l.lastNight===null?"noch nicht erprobt":l.lastNight?"hielt":"flackerte")))),
       s.lamps.length?null:empty("Keine Laterne brennt."),
       ...(()=>{const out=s.lampNights.filter(n=>n.burnedOut).slice(-5).reverse();return out.length?[h("h3","","Heruntergebrannt"),...out.map(n=>card(h("div","item-head",icon("lantern"),h("strong","",`${n.fuelName} im ${VESSELS.find(x=>x.id===n.frame)?.name??n.frame}-Gestell`)),h("p",n.held?"success":"danger",`Letzte Nacht (Tag ${n.day}): ${n.held?"hielt":"flackerte"}, dann erloschen.`)))]:[];})(),card(h("h3","","Laterne anzünden"),field("Fläschchen",fuel),field("Rahmen",frame),
