@@ -543,6 +543,7 @@ export function lampTest(s: RunState, fuel: Potion, frame: string, cond = condit
 }
 
 export function lightLamp(s: RunState, potionId: number, frame: string): { ok: boolean; text: string } {
+  if (blockiert(s, "laterne")) return { ok: false, text: blockiert(s, "laterne")! };
   const p = s.potions.find((x) => x.id === potionId);
   if (!p) return { ok: false, text: "Kein Brennstoff." };
   if (!s.vessels.includes(frame)) return { ok: false, text: "Dieses Gestell hast du nicht." };
