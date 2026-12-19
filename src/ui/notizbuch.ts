@@ -1,0 +1,150 @@
+import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, HEAT_LABEL, PHASE_LABEL, PROCESS_LABEL, TAG_LABEL, describeLaw, describeObservation, vesselById, type Channel, type Phase, type Reading } from "../magic/index.ts";
+import { LAW_TAGS } from "../magic/grammar/tags.ts";
+import { describeTheory, type Fact, type Theory } from "../game/knowledge.ts";
+import { addTheory, matName, theoryStatus, writeCodex, type RunState, type TheoryInput } from "../game/run.ts";
+import { button, card, empty, field, h, heading, row, select, type Option } from "./dom.ts";
+import { channelOptions, vesselOptions, type View } from "./views.ts";
+
+const phases: Option[] = Object.entries(PHASE_LABEL);
+const stepText = (s: RunState, f: Fact) => f.exp.steps.map(st => `${st.dose}× ${matName(s,st.material)} (${PROCESS_LABEL[st.process]})`).join(" → ");
+const readingText = (r?: Reading) => !r ? "nicht erfasst" : r.masked ? "überdeckt" : r.exact !== undefined ? String(r.exact) : r.bin === 0 ? "still" : `${r.bin === 1 ? "schwach" : "stark"} ${r.sign > 0 ? CHANNEL_WORDS[r.channel].posWord : CHANNEL_WORDS[r.channel].negWord}`;
+const effectText = (s: RunState, f: Fact) => {
+  const sign = f.obs.effectSign;
+  if (!sign) return "träge";
+  const known = s.world.effects.find(x => x.signText === sign && s.knownEffects.includes(x.effect));
+  return f.obs.effectName ?? (known ? EFFECTS[known.effect].name : sign);
+};
+
+export class Notebook {
+  private selected: number[] = [];
+  private page = "befunde";
+  private filters = { material: "", vessel: "", phase: "", effect: "" };
+  private draft: Record<string,string> = {kind: "prop", sign: "1", sign2: "1", mode: "stronger", phase: "dawn"};
+  render(v: View) {
+    const s = v.g.s;
+    const sections = [
+      ["befunde","Befunde", this.facts(v)],
+      ["theorien","Theorien",this.theories(v)],
+      ["kodex","Kodex",this.codex(s)]
+    ] as const;
+    const tabs = h("nav","subtabs");
+    tabs.setAttribute("aria-label","Notizbuchseiten");
+    for (const [id,label] of sections) {
+      const b = button(label, () => {this.page=id; v.refresh();}, {cls:id===this.page?"on":"",key:"page-"+id});
+      b.setAttribute("aria-pressed", String(id===this.page)); tabs.append(b);
+    }
+    const pages = h("div","notebook-pages", ...sections.map(([id,,node])=>h("section","notebook-page "+(id===this.page?"current":""),node)));
+    return h("section","notebook", heading("Notizbuch", "Versuche, Vermutungen und Gesetze dieser Welt."), tabs, pages);
+  }
+  private facts(v: View) {
+    const s = v.g.s;
+    const unique = (values: Option[]): Option[] => [...new Map(values.map(x => [x[0],x])).values()];
+    const opts = {
+      material: unique(s.facts.flatMap(f => f.exp.steps.map(st => [st.material, matName(s,st.material)] as const))),
+      vessel: unique(s.facts.map(f => [f.exp.vessel,vesselById(f.exp.vessel).name])),
+      phase: phases,
+      effect: unique(s.facts.map(f => [f.obs.effectSign ?? "none", effectText(s,f)])),
+    };
+    const filtered = [...s.facts].reverse().filter(f=>
+      (!this.filters.material || f.exp.steps.some(st=>st.material === this.filters.material)) &&
+      (!this.filters.vessel || f.exp.vessel === this.filters.vessel) &&
+      (!this.filters.phase || f.exp.cond.phase === this.filters.phase) &&
+      (!this.filters.effect || (f.obs.effectSign ?? "none") === this.filters.effect));
+    const filters = h("div","form-grid filters");
+    for (const [key,label] of [["material","Zutat"],["vessel","Gefäß"],["phase","Tageszeit"],["effect","Wirkung / Zeichen"]] as const) {
+      filters.append(field(label,select(label,"filter-"+key,[["","Alle"],...opts[key]],this.filters[key],value=>{this.filters[key]=value; v.refresh();})));
+    }
+    const list = h("div","fact-list");
+    for (const f of filtered) {
+      const selected = this.selected.includes(f.id);
+      const b = button("",()=>{this.selected=selected?this.selected.filter(id=>id!==f.id):[...this.selected,f.id].slice(-2);v.refresh();},{cls:"fact "+(selected?"sel":""),key:"fact-"+f.id});
+      b.setAttribute("aria-pressed",String(selected));
+      b.append(h("span","fact-top",h("strong","","#"+f.id),h("span","small dim", selected ? "✓ Markiert" : "Vergleichen")),h("span","small dim",`Tag ${f.day} · ${PHASE_LABEL[f.exp.cond.phase]} · ${vesselById(f.exp.vessel).name}${f.exp.probe?" · Probe":""} · ${HEAT_LABEL[f.exp.heat]}`),h("span","recipe",stepText(s,f)),h("span","observation",describeObservation(f.obs)));
+      list.append(b);
+    }
+    return h("div","page-inner", h("h3","","Befunde ("+s.facts.length+")"), s.facts.length ? filters : null, s.facts.length ? h("p","small dim",`Zwei Befunde markieren · ${this.selected.length}/2`) : null,
+      this.compare(s), filtered.length ? list : empty(s.facts.length ? "Kein Befund passt zu diesen Filtern." : "Noch keine Befunde. Brau etwas."));
+  }
+  compare(s: RunState) {
+    const [a,b] = this.selected.map(id => s.facts.find(f=>f.id===id));
+    if (!a || !b) return null;
+    const entries: [string,string,string][] = [
+      ["Zutaten",stepText(s,a),stepText(s,b)],["Gefäß",vesselById(a.exp.vessel).name,vesselById(b.exp.vessel).name],
+      ["Tageszeit",PHASE_LABEL[a.exp.cond.phase],PHASE_LABEL[b.exp.cond.phase]],["Flamme",HEAT_LABEL[a.exp.heat],HEAT_LABEL[b.exp.heat]],
+      ["Probe",a.exp.probe?"Ja":"Nein",b.exp.probe?"Ja":"Nein"],
+      ["Form",a.obs.form,b.obs.form],["Zeichen",a.obs.effectSign??"–",b.obs.effectSign??"–"]
+    ];
+    const chs = new Set([...a.obs.readings,...b.obs.readings].map(r=>r.channel));
+    for (const ch of chs) entries.push([CHANNEL_LABEL[ch], readingText(a.obs.readings.find(r=>r.channel===ch)),readingText(b.obs.readings.find(r=>r.channel===ch))]);
+    entries.push(["Weitere Zeichen",a.obs.signs.join(" · ")||"–",b.obs.signs.join(" · ")||"–"],["Warnung",a.obs.warning??"–",b.obs.warning??"–"],["Rückschlag",a.obs.backfire??"–",b.obs.backfire??"–"]);
+    const table=h("table","comparison",h("caption","","Vergleich"),h("thead","",h("tr","",h("th","","Merkmal"),h("th","","#"+a.id),h("th","","#"+b.id))));
+    table.append(h("tbody","",...entries.map(([label,left,right])=>h("tr",left!==right?"different":"",h("th","",label),h("td","",left),h("td","",right)))));
+    return h("div","compare-wrap",table,h("p","small dim","Gold hinterlegt: unterschiedlich."));
+  }
+  private theories(v: View) {
+    const s = v.g.s;
+    const items = s.theories.map(t=>{
+      const r=theoryStatus(s,t);
+      return card(h("span","stamp status-"+r.status, r.status),h("p","theory-text "+(r.status==="widerlegt"?"struck":""),describeTheory(t,s.world,ch=>CHANNEL_LABEL[ch],id=>matName(s,id))),
+        r.killer !== undefined ? h("p","danger small","Widerlegt durch Befund #"+r.killer) : null,
+        r.note ? h("p","dim small",r.note) : null,
+        r.status==="bewiesen" && r.lawId && !s.codex.includes(r.lawId) ? button("In den Kodex schreiben",()=>{const result=writeCodex(s,t);v.changed(result.text,result.ok?"win":"info");},{key:"codex-"+t.id,cls:"primary"}) : null);
+    });
+    return h("div","page-inner",h("h3","","Theorien ("+s.theories.length+")"), ...items, !items.length?empty("Noch keine Theorien. Schreib eine Vermutung auf."):null,this.builder(v));
+  }
+  private builder(v: View) {
+    const s=v.g.s, d=this.draft;
+    const kinds: Option[] = [
+      ["prop","Eine Zutat hat eine Eigenschaft"],["opposition","Zwei Sinne löschen sich"],["gate","Ein Sinn wirkt nur zu einer Tageszeit"],
+      ["shift","Bei einer Tageszeit kommt etwas hinzu"],["threshold","Viel von einem Sinn verändert einen anderen"],
+      ["vessel","Ein Gefäß verändert einen Sinn"],["catalyst","Ein Merkmal verstärkt einen Sinn"],["note","Freie Notiz"]
+    ];
+    const chs=channelOptions(s), mats=s.world.materials.filter(m=>m.ring<=s.ring).map(m=>[m.id,m.name] as const);
+    // Nur sichtbare Kanäle/Texte, keine Weltgesetze als Vorschlag.
+    const pick=(key:string,label:string,opts:readonly Option[])=>{
+      if(!opts.some(([id])=>id===d[key])) d[key]=opts[0]?.[0]??"";
+      return select(label,"th-"+key,opts,d[key]??"",value=>{d[key]=value;v.refresh();});
+    };
+    const ch=()=>pick("channel","Sinn",chs);
+    const ch2=()=>pick("channel2","Zweiter Sinn",chs);
+    const sign=(key:string,channelKey:string,zero=false)=>{
+      const words=CHANNEL_WORDS[d[channelKey] as Channel];
+      const opts:Option[]=[["1",words?.posWord??"positiv"],["-1",words?.negWord??"negativ"]];
+      if(zero) opts.push(["0","keine Wirkung"]);
+      return pick(key,"Richtung",opts);
+    };
+    const ph=()=>pick("phase","Tageszeit",phases);
+    const sentence=h("div","sentence");
+    switch(d.kind) {
+      case "prop": sentence.append(pick("material","Zutat",mats)," macht ",ch()," ",sign("sign","channel",true),"."); break;
+      case "opposition": sentence.append(ch()," und ",ch2()," löschen einander aus."); break;
+      case "gate": sentence.append("Nur bei ",ph()," wirkt ",ch(),"."); break;
+      case "shift": sentence.append("Bei ",ph()," kommt ",ch()," ",sign("sign","channel")," hinzu.");break;
+      case "threshold": sentence.append("Viel ",ch()," ",sign("sign","channel")," bringt ",ch2()," ",sign("sign2","channel2")," mit sich.");break;
+      case "vessel": sentence.append("Im Gefäß ",pick("vessel","Gefäß",vesselOptions(s))," wird ",ch()," ",pick("mode","Veränderung",[["stronger","stärker"],["silent","still"]]),".");break;
+      case "catalyst": sentence.append("Ein wenig ",pick("tag","Merkmal",LAW_TAGS.map(t=>[t,TAG_LABEL[t]]))," verdoppelt ",ch(),".");break;
+      case "note": {const input=h("textarea");input.value=d.text??"";input.rows=3;input.placeholder="Was ist dir aufgefallen?";input.setAttribute("aria-label","Freie Notiz");input.dataset.control="th-text";input.addEventListener("input",()=>{d.text=input.value;});sentence.append(input);break;}
+    }
+    const pin=()=>{
+      const c=d.channel as Channel,b=d.channel2 as Channel,sign=Number(d.sign) as -1|0|1;
+      let t: TheoryInput | null=null;
+      switch(d.kind){
+        case "prop": if (d.material && c) t={kind:"prop",material:d.material,channel:c,sign};break;
+        case "opposition":if(c&&b&&c!==b)t={kind:"opposition",a:c,b};break;
+        case "gate": if(c)t={kind:"gate",channel:c,phase:d.phase as Phase};break;
+        case "shift": if(c)t={kind:"shift",channel:c,phase:d.phase as Phase,sign:sign===-1?-1:1};break;
+        case "threshold":if(c&&b&&c!==b)t={kind:"threshold",channel:c,target:b,sign:sign===-1?-1:1,tsign:Number(d.sign2)===-1?-1:1};break;
+        case "vessel":if(c&&d.vessel)t={kind:"vessel",channel:c,vessel:d.vessel,mode:d.mode as "stronger"|"silent"};break;
+        case "catalyst":if(c&&d.tag)t={kind:"catalyst",channel:c,tag:d.tag};break;
+        case "note":if(d.text?.trim())t={kind:"note",text:d.text.trim()};break;
+      }
+      if(!t){v.notify("Die Theorie ergibt so keinen Sinn.","danger");return;}
+      addTheory(s,t); d.text="";v.changed();
+    };
+    return h("div","theory-builder",h("h4","","Neue Theorie"),field("Satzbau",pick("kind","Satzbau",kinds)),sentence,button("Anpinnen",pin,{cls:"primary",key:"pin"}));
+  }
+  private codex(s: RunState) {
+    return h("div","page-inner",h("h3","","Kodex ("+s.codex.length+")"), ...s.codex.map(id=>s.world.laws.find(l=>l.id===id)).filter(l=>l!==undefined).map(l=>h("article","law",h("span","stamp status-bewiesen","Bewiesen"),h("p","",describeLaw(l,s.world)))),s.codex.length?null:empty("Noch kein Gesetz bewiesen."));
+  }
+}
+export type { Theory };

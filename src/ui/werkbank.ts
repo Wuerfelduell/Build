@@ -1,0 +1,101 @@
+import { describeObservation, HEAT_LABEL, PHASE_LABEL, PROCESS_LABEL, PROCESSES_BY_RING, TAG_LABEL, TUNING, vesselById, type Heat, type Process, type Step } from "../magic/index.ts";
+import { HIDDEN_TAGS } from "../magic/grammar/tags.ts";
+import { unlocked } from "../game/knowledge-general.ts";
+import { doBrew, phase, matName, FORM_NAME, type BrewResult } from "../game/run.ts";
+import { button, card, empty, field, h, heading, row, select } from "./dom.ts";
+import { icon } from "./icons.ts";
+import { potionReading, type View } from "./views.ts";
+
+export class Bench {
+  steps: Step[] = [];
+  vessel = "clay";
+  heat: Heat = "none";
+  probe = false;
+  last: BrewResult | null = null;
+  private animate = false;
+
+  render(v: View) {
+    const { g } = v, s = g.s, here = g.where === "werkstatt";
+    const max = TUNING.maxSteps[s.ring] ?? 3;
+    const procs = PROCESSES_BY_RING[Math.min(3, s.ring)]!;
+    const mats = s.world.materials.filter(m => s.stock[m.id] !== undefined);
+    const enabled = here && !s.lost;
+    if (!s.vessels.includes(this.vessel)) this.vessel = s.vessels[0] ?? "clay";
+    const amount = (id: string) => (s.stock[id] ?? 0) - this.steps.filter(st => st.material === id).reduce((n, st) => n + (this.probe ? 1 : st.dose), 0);
+    const add = (id: string) => {
+      if (!enabled || this.steps.length >= max || amount(id) < 1 || !mats.some(m => m.id === id)) return;
+      this.steps.push({ material: id, dose: 1, process: "none" });
+      v.refresh();
+    };
+    const move = (from: number, to: number) => {
+      if (!enabled || from === to || from < 0 || from >= this.steps.length || to < 0 || to >= this.steps.length) return;
+      const [st] = this.steps.splice(from, 1); this.steps.splice(to, 0, st!); v.refresh();
+    };
+    const ingredients = h("div", "ingredient-grid", ...mats.map(m => {
+      const b = button("", () => add(m.id), { cls: "ingredient", disabled: !enabled || amount(m.id) < 1 || this.steps.length >= max, key: "mat-" + m.id });
+      b.append(icon("flask"), h("strong", "", m.name), h("span", "quantity", String(s.stock[m.id] ?? 0)), h("span", "small dim tags", m.tags.filter(t => !HIDDEN_TAGS.includes(t)).map(t => TAG_LABEL[t]).join(" · ")));
+      b.draggable = !b.disabled;
+      b.addEventListener("dragstart", e => e.dataTransfer?.setData("text/material", m.id));
+      return b;
+    }));
+    const vessel = h("div", "mixing", h("h3", "", "Im Gefäß"), h("p", "small dim", `Reihenfolge zählt · ${this.steps.length} / ${max} Schritte`));
+    vessel.addEventListener("dragover", e => { if (enabled && e.dataTransfer?.types.includes("text/material")) e.preventDefault(); });
+    vessel.addEventListener("drop", e => { e.preventDefault(); const id = e.dataTransfer?.getData("text/material"); if (id) add(id); });
+    if (!this.steps.length) vessel.append(empty("Wähl eine Zutat oder zieh sie hierher."));
+    const steps = h("ol", "steps");
+    this.steps.forEach((st, i) => {
+      const dose = select("Löffel für Schritt " + (i + 1), "dose-" + i, [1,2,3].map(d => [String(d), `${d} Löffel`]), String(st.dose), value => {
+        this.steps[i] = { ...st, dose: Number(value) as Step["dose"] }; v.refresh();
+      });
+      const proc = select("Vorgang für Schritt " + (i + 1), "proc-" + i, procs.map(p => [p, PROCESS_LABEL[p]]), st.process, value => {
+        this.steps[i] = {...st, process: value as Process}; v.refresh();
+      });
+      const li = h("li", "step", h("strong", "", matName(s, st.material)), row(dose, s.ring >= 1 ? proc : null,
+        button("↑", () => move(i,i-1), { disabled: i === 0, title: "Schritt nach oben", key: "up-" + i }),
+        button("↓", () => move(i,i+1), { disabled: i === this.steps.length-1, title: "Schritt nach unten", key: "down-" + i }),
+        button("Entfernen", () => { this.steps.splice(i,1); v.refresh(); }, {key:"rm-"+i})));
+      li.draggable = enabled;
+      li.addEventListener("dragstart", e => e.dataTransfer?.setData("text/step", String(i)));
+      li.addEventListener("dragover", e => { if (enabled && e.dataTransfer?.types.includes("text/step")) e.preventDefault(); });
+      li.addEventListener("drop", e => { const from = e.dataTransfer?.getData("text/step"); if (from) { e.preventDefault(); e.stopPropagation(); move(Number(from), i); } });
+      steps.append(li);
+    });
+    vessel.append(steps);
+    const probe = h("input"); probe.type = "checkbox"; probe.checked = this.probe; probe.dataset.control = "probe";
+    probe.addEventListener("change", () => { this.probe = probe.checked; v.refresh(); });
+    const lack = this.steps.some(st => amount(st.material) < 0);
+    const brew = button("Brauen", () => {
+      if (g.where !== "werkstatt" || s.lost) return;
+      // Engine speichert die übergebenen Schritte; spätere UI-Änderungen dürfen den Befund nicht ändern.
+      this.last = doBrew(s, { steps: this.steps.map(st => ({...st})), vessel: this.vessel, heat: s.ring >= 1 ? this.heat : "none", probe: this.probe });
+      this.animate = this.last.ok;
+      if (this.last.ok) { this.steps = []; v.changed(); } else v.refresh();
+    }, {disabled: !enabled || !this.steps.length || lack, cls:"primary", key:"brew"});
+    brew.prepend(icon("flask"));
+    vessel.append(h("div", "form-grid", field("Gefäß", select("Gefäß", "vessel", s.vessels.map(id => [id, vesselById(id).name + (unlocked(g.known, "cap:"+id) ? ` · trägt ${vesselById(id).capacity}` : "")]), this.vessel, value => {this.vessel=value;})),
+      s.ring >= 1 ? field("Flamme", select("Flamme", "heat", (["none","low","high"] as const).map(x => [x, HEAT_LABEL[x]]), this.heat, value=>{this.heat=value as Heat;})) : null),
+      h("label", "check", probe, "nur eine Probe"),
+      lack ? h("p","danger","Dafür reicht dein Vorrat nicht.") : document.createTextNode(""),
+      row(brew, button("Leeren", () => { this.steps=[]; v.refresh(); }, {disabled: !this.steps.length, key:"clear"}), h("span","dim small",PHASE_LABEL[phase(s)])));
+    const controls = h("fieldset", "bench-controls", h("legend", "sr-only", "Brauen"), h("h3", "", "Zutaten"), ingredients, vessel);
+    controls.disabled = !enabled;
+    const root = h("section", "bench", heading("Werkbank"), here ? null : h("p","notice","Geh in die Werkstatt, um zu brauen."), controls);
+    if (this.last) {
+      const r = this.last;
+      if (!r.ok) root.append(h("article","result danger",r.error));
+      else {
+        const obs = r.fact.obs, colour = obs.readings.find(x => x.channel === "COLOUR" && !x.masked && x.sign), heat = obs.readings.find(x => x.channel === "HEAT" && !x.masked && x.sign);
+        const tone = colour?.sign ? (colour.sign > 0 ? "warm" : "cold") : heat?.sign ? (heat.sign > 0 ? "warm" : "cold") : "neutral";
+        const mark = h("div", `brew-mark ${tone} ${this.animate ? "steam" : ""}`, icon("flask"));
+        this.animate = false;
+        root.append(h("article", `result ${obs.backfire ? "bad" : ""}`, mark, h("h3","","Versuch #" + r.fact.id), h("p","observation",describeObservation(obs)),
+          obs.warning ? h("p","danger", "Vorsicht: " + obs.warning) : null,
+          obs.backfire ? h("p","danger","Rückschlag: " + obs.backfire) : null,
+          obs.signs.length ? h("p","dim", "Zeichen: " + obs.signs.join(" · ")) : null,
+          r.potion ? h("p","success", `Abgefüllt: ${r.potion.name} · ${FORM_NAME[r.potion.form] ?? r.potion.form}`) : !obs.backfire ? h("p","dim","Nur eine Probe. Nichts abgefüllt.") : null));
+      }
+    }
+    root.append(h("h3","","Fläschchen ("+s.potions.length+")"), s.potions.length ? h("div","bottle-strip", ...s.potions.map(p=>card(icon("flask"), h("strong","",p.name), h("span","dim small", FORM_NAME[p.form] ?? p.form), h("p","",potionReading(s,p))))) : empty("Noch kein Fläschchen abgefüllt."));
+    return root;
+  }
+}
