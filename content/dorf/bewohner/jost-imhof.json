@@ -1,0 +1,136 @@
+{
+  "tier": "core",
+  "ring": 0,
+  "name": "Jost Imhof",
+  "sex": "m",
+  "age": 45,
+  "trade": "Holzfäller ohne Wald",
+  "home": "Im Imhof-Hof, im Bett neben Walburga. Schläft auf dem Rücken, mit offenen Augen.",
+  "temperament": "cold",
+  "fog": "touched",
+  "secrets": [
+    {
+      "id": "die-karten",
+      "text": "Zeichnet nachts im Schlaf mit dem Finger Wege in den Lehmboden der Küche, Wege durch den Nebel, genau. Morgens wischt er sie weg, ohne es zu wissen. Walburga hat einmal eine abgezeichnet und versteckt.",
+      "severity": 3,
+      "knownBy": [
+        "bewohner:walburga-imhof"
+      ]
+    },
+    {
+      "id": "der-andere",
+      "text": "Weiß, dass er nicht ganz derselbe ist, der in den Wald ging. Er weiß nicht, wer der andere war. Er weiß nur, dass der andere noch draußen ist und wartet, dass er Platz macht.",
+      "severity": 5,
+      "knownBy": []
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich war im Holz. Drei Tage. Hab mich verlaufen, sonst nichts.",
+    "protects": "der-andere"
+  },
+  "quirks": [
+    {
+      "text": "Kennt jeden Weg im Nebel, aber keinen Namen im Dorf. Muss jeden Morgen neu vorgestellt werden.",
+      "behaviour": "Seine Wegbeschreibungen in den Nebel sind die genauesten im Dorf. Aber er weiß nicht, wer ihn um was gebeten hat, und bringt Aufträge durcheinander."
+    },
+    {
+      "text": "Bleibt stocksteif stehen, wenn jemand hinter ihm seinen Namen sagt, als horche er auf eine zweite Antwort.",
+      "behaviour": "Wer ihn mit Namen ruft, während er draußen ist, hält ihn auf. Wer es nicht tut, verliert ihn vielleicht."
+    }
+  ],
+  "voice": {
+    "syntax": "Langsam, mit Pausen an falschen Stellen. Wiederholt das letzte Wort des anderen, bevor er antwortet. Über Wege redet er plötzlich flüssig und genau.",
+    "favouriteWord": "links",
+    "tic": "Fährt mit dem Daumen über eine Narbe am Handgelenk, als prüfe er, ob sie noch da ist.",
+    "sampleLines": [
+      "Meister. Meister. Ja. Wir kennen uns, sagt sie.",
+      "Bis zum dritten Stein, dann links, wo es nach Kupfer riecht. Nicht stehen bleiben.",
+      "Ich schlaf gut. Ich träum vom Holz. Im Holz ist es ruhig."
+    ]
+  },
+  "voiceRules": {
+    "address": "",
+    "nameStyle": "full",
+    "prefixes": [],
+    "suffixes": [
+      "Links."
+    ],
+    "affixChance": 0.06,
+    "forbiddenTags": [
+      "laugh",
+      "flirt",
+      "religious"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "labour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Stück Holz von einem Baum, der noch im Dorf steht, damit er weiß, wo er hingehört",
+    "favourAsk": "Am Holzschlag steht einer, der aussieht wie ich. Sieh nach, ob er noch steht. Sag ihm nichts."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:walburga-imhof",
+      "kind": "family",
+      "strength": 3,
+      "note": "Seine Frau, sagt sie jeden Morgen. Er glaubt ihr. Er merkt, dass sie nachts wach ist."
+    },
+    {
+      "to": "bewohner:kaspar-imhof",
+      "kind": "family",
+      "strength": 2,
+      "note": "Der Junge sieht ihn an wie einen Fremden, der gute Wege kennt. Das ist ehrlicher als alles andere hier."
+    },
+    {
+      "to": "bewohner:agnes-ruoff",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Die Hebamme war auch draußen und ist auch wiedergekommen. Sie reden nicht darüber. Sie nicken sich zu."
+    }
+  ],
+  "trust": 10,
+  "patience": 6,
+  "domains": [
+    "fog",
+    "trade",
+    "house"
+  ],
+  "problemHonesty": "often",
+  "lore": {
+    "topics": [
+      "fog",
+      "weather",
+      "tag:fogtouched"
+    ],
+    "distortions": [
+      "true",
+      "inverted"
+    ],
+    "source": "Was er weiß, weiß er von drinnen. Manchmal sagt er es von der anderen Seite her, und dann ist es verkehrt herum."
+  },
+  "routine": {
+    "dawn": {
+      "at": "haus",
+      "does": "Wischt mit dem Ärmel über den Küchenboden, gründlich, ohne hinzusehen.",
+      "reveals": "die-karten"
+    },
+    "day": {
+      "at": "tor",
+      "does": "Spaltet Holz am Tor, das es nicht mehr gibt: Bretter aus verlassenen Häusern. Schaut zwischen den Schlägen in den Nebel."
+    },
+    "dusk": {
+      "at": "tor",
+      "does": "Steht am Tor und sieht in den Nebel, als warte er auf jemanden, der so groß ist wie er.",
+      "reveals": "der-andere"
+    },
+    "night": {
+      "at": "haus",
+      "does": "Schläft auf dem Rücken. Augen offen."
+    }
+  }
+}

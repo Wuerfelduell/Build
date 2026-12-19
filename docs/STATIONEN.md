@@ -18,6 +18,10 @@ Gebraut, gepflanzt, gesammelt und gekauft wird an **Stationen**, zu denen man hi
 | Brunnen und Wegrand | sammeln | Dorf | 0 |
 | Krämerstand | Gefäße und Instrumente kaufen | Dorf, östlich vom Platz | 0 |
 | Laternenpfahl | Laterne anzünden (einer pro Pfahl) | Nebelrand | 0 |
+| Mörser, Feuerschale, Einweichbottich | mahlen, verbrennen, einweichen (verarbeiten.ts) | Werkstatt | 1 |
+| Braukessel | ein Rezept aus dem Rezeptbuch in bis zu 4 Portionen auf einmal (rezepte.ts) | Werkstatt, Raummitte | 1 |
+| Destille, Eiskiste | destillieren, gefrieren | Werkstatt | 2 |
+| Grabkiste, Mondfenster | vergraben (fertig am nächsten Morgen), Mondlicht (nur nachts) | Werkstatt | 3 |
 | Pult in der Kapelle | Lehrbuch | Kapelle | 0 |
 | Haus | Bewohner: Anliegen, Nachfragen, Übergeben | Dorf | 0 |
 
@@ -31,6 +35,10 @@ Gebraut, gepflanzt, gesammelt und gekauft wird an **Stationen**, zu denen man hi
 
 1. **Erledigt:** Stationen als Daten, Krämerstand als eigener Ort im Dorf, `openStation` an allen Orten.
 2. **Erledigt (Innenraum):** die Werkstatt hat einen eigenen Innenraum (eigene Karte wie der Nebelpfad, Tür hinein und hinaus) mit Werkbank, Feuerstelle, Regal und Messtisch als einzelnen Orten. Beim Brauen trägt man die gewählten Zutaten von Station zu Station nicht herum: die Werkbank merkt sich den Ansatz, die Feuerstelle stellt die Flamme dafür ein.
-3. **Später:** mehr Stationen, die mit den Ringen kommen (z. B. Destille, Mörser, Trockengestell als eigene Orte für die Verarbeitungsschritte), jede mit eigenem Platz in der Werkstatt. Im Koop arbeitet ein Spieler an den Stationen, der andere draußen.
+3. **Erledigt (Verarbeitung):** jede Verarbeitung hat ihre Station; verarbeitete Zutaten liegen im Inventar und sind an der Werkbank eigene Schritte. Lösbarkeit: dieselben Ringe wie der Versuchsraum der Magie, Vergrabenes zählt für ein Anliegen nur, wenn die Frist mindestens einen Tag ist.
+4. **Erledigt (Rezepte):** ein gelungenes Fläschchen lässt sich an der Werkbank ins Rezeptbuch schreiben („Ins Rezeptbuch“). Die Werkbank legt ein Rezept mit einem Klick wieder auf (Schritte, Gefäß, Flamme). Der Braukessel braut ein Rezept in mehreren Portionen; ein Rückschlag verdirbt den ganzen Ansatz. Das Buch merkt sich Tageszeit, Wetter und Mond vom ersten Mal und warnt, wenn es heute anders ist, denn dann kann es anders ausgehen. Zahlen: `BALANCE.kettle`.
+5. **Später:** mehr Stationen, die mit den Ringen kommen (z. B. Destille, Mörser, Trockengestell als eigene Orte für die Verarbeitungsschritte), jede mit eigenem Platz in der Werkstatt. Im Koop arbeitet ein Spieler an den Stationen, der andere draußen.
+
+Prüfung (`src/game/handwerk-pruefung.ts`, `npm run loesbar`, `tests/handwerk.test.ts`): jede Verarbeitung, die der Versuchsraum eines Rings kennt, hat in diesem Ring ihre Station; jedes Anliegen ist in jedem Wetter lösbar (das Wetter wird jeden Morgen neu gewürfelt, ein Anliegen darf nicht an einer Regenwoche scheitern).
 
 Jede neue Station braucht, wie alles, eine Lösbarkeitsprüfung: was nur an ihr geht, muss im Ring, in dem es gebraucht wird, erreichbar und bezahlbar sein.

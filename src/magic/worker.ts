@@ -11,5 +11,7 @@ self.onmessage = (e: MessageEvent<{ world: World; rings?: number }>) => {
     const cw = solveRing(world, r);
     world = cw.world;
     (self as unknown as Worker).postMessage({ world, ring: r, ok: cw.report.ok, attempts: cw.attempts, reasons: cw.report.reasons });
+    // No passing variant: the ring stays unchecked (closed), and so do the rings after it
+    if (!cw.report.ok) break;
   }
 };

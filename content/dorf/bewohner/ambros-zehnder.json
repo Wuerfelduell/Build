@@ -1,0 +1,140 @@
+{
+  "tier": "anchor",
+  "ring": 0,
+  "name": "Ambros Zehnder",
+  "sex": "m",
+  "age": 66,
+  "trade": "Mesner einer Kapelle ohne Glocke",
+  "home": "Sakristei der Kapelle, ein Strohsack unter dem leeren Glockenstuhl",
+  "temperament": "hard",
+  "fog": "afraid",
+  "secrets": [
+    {
+      "id": "die-glocke",
+      "text": "Hat die Glocke selbst abgenommen und in den Brunnen gelassen. Jedes Mal, wenn sie geläutet hat, war am Morgen ein Haus weniger. In manchen Nächten läutet sie unten im Schlamm, einmal, ganz dumpf. Er zählt die Schläge.",
+      "severity": 5,
+      "knownBy": []
+    },
+    {
+      "id": "die-seiten",
+      "text": "Hat aus dem Lehrbuch des alten Meisters die letzten Seiten herausgeschnitten, bevor er es auf das Pult gelegt hat. Sie liegen unter dem Altarstein. Was draufsteht, hat er nicht gelesen. Er kann nicht lesen.",
+      "severity": 4,
+      "knownBy": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Glocke haben sie geholt, für Kanonen. Lange vor dem Wetter. Ich war noch jung.",
+    "protects": "die-glocke"
+  },
+  "quirks": [
+    {
+      "text": "Ruft die Stunden aus, weil es keine Glocke mehr gibt. Steht in der Kapellentür und brüllt sie über den Platz.",
+      "behaviour": "Seine Stunden gehen falsch, und je näher der Nebel ist, desto falscher. Wer die Kirchturmuhr im Kopf hat, kann an Ambros ablesen, wie nah der Nebel steht."
+    },
+    {
+      "text": "Betritt nie den Brunnenplatz. Geht immer außen herum, auch im Regen, auch mit vollem Eimer vom Bach.",
+      "behaviour": "Wer ihn beim Brunnen sieht, weiß: Etwas ist mit dem Brunnen geschehen, und es ist ernst."
+    }
+  ],
+  "voice": {
+    "syntax": "Laut, als wäre die Kapelle voll. Spricht in Befehlen und Bibelversen, die er falsch zitiert und dabei selbst glaubt.",
+    "favouriteWord": "Ordnung",
+    "tic": "Zählt halblaut Schläge mit, die niemand sonst hört, und hört mitten im Satz auf.",
+    "sampleLines": [
+      "Drei Uhr! Ich hab's gerufen, also ist es drei.",
+      "In der Kapelle wird nicht geflucht. Draußen meinetwegen. Draußen hört eh keiner zu.",
+      "Das Buch auf dem Pult ist vollständig. Wer was anderes sagt, soll's beweisen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Meister",
+    "nameStyle": "surname",
+    "prefixes": [
+      "Ordnung."
+    ],
+    "suffixes": [
+      "So steht's geschrieben."
+    ],
+    "affixChance": 0.1,
+    "forbiddenTags": [
+      "flirt",
+      "laugh",
+      "drink"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "labour",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Seil, das noch nie an einer Glocke hing und nie an einer hängen wird",
+    "favourAsk": "Im Dorf hinterm zweiten Ring steht eine Kapelle mit Glocke. Geh hin und schneid das Seil ab. Bevor sie jemand läutet."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:wendelin-faehr",
+      "kind": "feud",
+      "strength": 4,
+      "note": "Weiß, dass der Fährmann den Toten die Münzen nimmt. Hat ihm das Grab verwehrt, wenn er stirbt. Der Fährmann hat gelacht."
+    },
+    {
+      "to": "bewohner:ottilie-brandauer",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Sie hat gesehen, wie er unter dem Altarstein kniete. Sie sagt nichts, und er trägt ihr die Säcke."
+    },
+    {
+      "to": "bewohner:leonhard-eisele",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Der Schmied schlägt die Nägel für die Särge, ohne zu fragen, für wen. Das ist Ordnung."
+    }
+  ],
+  "trust": -5,
+  "patience": 3,
+  "domains": [
+    "dead",
+    "mind",
+    "fog"
+  ],
+  "problemHonesty": "sometimes",
+  "lore": {
+    "topics": [
+      "order",
+      "moon",
+      "time",
+      "tag:sacred"
+    ],
+    "distortions": [
+      "superstition",
+      "inverted"
+    ],
+    "source": "Hat dem alten Meister jede Woche die Kerzen gebracht und ihm über die Schulter geguckt, ohne die Schrift zu verstehen. Merkt sich die Reihenfolge der Handgriffe."
+  },
+  "routine": {
+    "dawn": {
+      "at": "kapelle",
+      "does": "Brüllt die erste Stunde über den Platz. Sie ist falsch."
+    },
+    "day": {
+      "at": "friedhof",
+      "does": "Reißt Unkraut zwischen den Gräbern und zählt die Gräber nach, jeden Tag, laut."
+    },
+    "dusk": {
+      "at": "kapelle",
+      "does": "Kniet vor dem Altar. Seine Hand liegt flach auf einem bestimmten Stein, immer demselben.",
+      "reveals": "die-seiten"
+    },
+    "night": {
+      "at": "kapelle",
+      "does": "Sitzt wach unter dem leeren Glockenstuhl und lauscht nach dem Brunnen hin.",
+      "reveals": "die-glocke"
+    }
+  }
+}

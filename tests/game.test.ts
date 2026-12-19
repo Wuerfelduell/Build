@@ -87,7 +87,7 @@ describe("Nachfragen", () => {
     const heard: string[] = [];
     for (let guard = 0; guard < 40 && askState(s, c, ar) !== "empty"; guard++) {
       if (askState(s, c, ar) === "tired") { expect(askMore(s, c, ar).ok).toBe(false); expect(askState(s, c, ar)).toBe("refused"); }
-      if (askState(s, c, ar) === "refused") { advance(s, 24 * 60 * 60, c); if (ar.status !== "open") return; continue; }
+      if (askState(s, c, ar) === "refused") { advance(s, BALANCE.daySeconds, c); if (ar.status !== "open") return; continue; }
       const res = askMore(s, c, ar);
       expect(res.ok).toBe(true);
       heard.push(res.text);
@@ -98,5 +98,60 @@ describe("Nachfragen", () => {
     expect(askMore(s, c, ar).ok).toBe(true); // one no_more line
     expect(askState(s, c, ar)).toBe("gone");
     expect(askMore(s, c, ar).ok).toBe(false);
+  });
+});
+
+describe("Verarbeiten", () => {
+  it("processes at stations, brews with processed steps, buries until dawn", async () => {
+    const { processMaterial, have } = await import("../src/game/verarbeiten.ts");
+    const { doBrew } = await import("../src/game/run.ts");
+    const s = newRun("TEST-1", content, { world });
+    const m = Object.keys(s.stock)[0]!;
+    expect(processMaterial(s, m, "grind", 1).ok).toBe(false); // ring 0: station covered
+    s.ring = 3;
+    const raw = s.stock[m]!;
+    expect(processMaterial(s, m, "grind", 2).ok).toBe(true);
+    expect(s.stock[m]).toBe(raw - 2);
+    expect(have(s, m, "grind")).toBe(2);
+    const r = doBrew(s, { steps: [{ material: m, dose: 2, process: "grind" }], vessel: s.vessels[0]!, probe: false });
+    expect(r.ok).toBe(true);
+    expect(have(s, m, "grind")).toBe(0);
+    expect(doBrew(s, { steps: [{ material: m, dose: 1, process: "grind" }], vessel: s.vessels[0]! }).ok).toBe(false);
+    if (phase(s) !== "night") expect(processMaterial(s, m, "moonlight", 1).ok).toBe(false);
+    expect(processMaterial(s, m, "bury", 1).ok).toBe(true);
+    expect(have(s, m, "bury")).toBe(0);
+    const d = day(s);
+    while (day(s) === d) advance(s, 60, content);
+    expect(have(s, m, "bury")).toBe(1);
+  });
+});
+
+describe("Tagesablauf", () => {
+  it("every villager is somewhere at every time, and a routine reveals only own secrets", async () => {
+    const { whereAt } = await import("../src/dorf/routine.ts");
+    for (const v of content.villagers) {
+      for (const t of ["dawn", "day", "dusk", "night"] as const) {
+        const st = whereAt(v, t);
+        expect(st.at).toBeTruthy();
+        if (st.reveals) expect(v.secrets.map((x) => x.id)).toContain(st.reveals);
+      }
+    }
+  });
+});
+
+describe("Siedler", () => {
+  it("settlers of a ring move in when the ring opens", async () => {
+    const { settle } = await import("../src/game/run.ts");
+    const s = newRun("TEST-1", content, { world });
+    const before = s.villagers.length;
+    settle(s, content);
+    expect(s.villagers.length).toBe(before); // ring 0: nobody new
+    s.ring = 1;
+    settle(s, content);
+    const settlers = content.villagers.filter((v) => v.ring === 1);
+    expect(s.villagers.length).toBe(before + settlers.length);
+    for (const v of settlers) expect(s.villagers.find((x) => x.id === v.id)?.house).toBeGreaterThanOrEqual(before);
+    settle(s, content);
+    expect(s.villagers.length).toBe(before + settlers.length); // only once
   });
 });

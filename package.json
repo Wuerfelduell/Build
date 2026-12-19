@@ -16,6 +16,7 @@
     "seeds": "node --experimental-transform-types --no-warnings tools/seeds-cli.ts",
     "kampf": "node --experimental-transform-types --no-warnings tools/kampf-cli.ts",
     "loesbar": "node --experimental-transform-types --no-warnings tools/loesbar-cli.ts",
+    "anliegen": "node --experimental-transform-types --no-warnings tools/anliegen-cli.ts",
     "check:dorf": "node src/dorf/check-cli.ts",
     "probe:dorf": "node src/dorf/probe-cli.ts"
   },

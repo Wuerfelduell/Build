@@ -19,10 +19,15 @@
       "id": "die-muenzen",
       "text": "Sammelt die Münzen, die man Toten auf die Augen legt. Er gräbt nicht, er wartet, bis der Nebel sie freigibt. Zwei Krüge voll unter den Bodenbrettern.",
       "severity": 3,
-      "knownBy": ["bewohner:gerlinde-haas"]
+      "knownBy": [
+        "bewohner:gerlinde-haas"
+      ]
     }
   ],
-  "standingLie": { "claim": "Den Fluss gibt's noch. Er liegt nur grad woanders.", "protects": "der-letzte-fahrgast" },
+  "standingLie": {
+    "claim": "Den Fluss gibt's noch. Er liegt nur grad woanders.",
+    "protects": "der-letzte-fahrgast"
+  },
   "quirks": [
     {
       "text": "Rudert jeden Abend eine Stunde lang auf trockenem Gras, im umgedrehten Kahn sitzend, mit einem einzelnen Ruder.",
@@ -42,29 +47,93 @@
   "voiceRules": {
     "address": "Junge",
     "nameStyle": "surname",
-    "prefixes": ["Klopf, klopf."],
-    "suffixes": ["Das kostet."],
+    "prefixes": [
+      "Klopf, klopf."
+    ],
+    "suffixes": [
+      "Das kostet."
+    ],
     "affixChance": 0.1,
-    "forbiddenTags": ["flirt", "laugh", "sitting"],
-    "replace": [{ "from": "Gott", "to": "das andere Ufer" }]
+    "forbiddenTags": [
+      "flirt",
+      "laugh",
+      "sitting"
+    ],
+    "replace": [
+      {
+        "from": "Gott",
+        "to": "das andere Ufer"
+      }
+    ]
   },
   "price": {
-    "takes": ["coin"],
-    "insultedBy": ["gossip"],
+    "takes": [
+      "coin"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
     "favourite": "eine Münze, die noch niemand auf ein Auge gelegt hat",
     "favourAsk": "Bring mir das Ruder zurück, das in der alten Mühle an der Wand hängt. Rühr die Bank daneben nicht an."
   },
   "bonds": [
-    { "to": "bewohner:gerlinde-haas", "kind": "owes", "strength": 3, "note": "Sie schweigt über die Krüge, er schuldet ihr dafür jeden Winter ein Fass Lampenöl." },
-    { "to": "bewohner:kaspar-imhof", "kind": "loyalty", "strength": 2, "note": "Der Junge bringt ihm Ziegenmilch und fragt nie nach der hinteren Bank." }
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Sie schweigt über die Krüge, er schuldet ihr dafür jeden Winter ein Fass Lampenöl."
+    },
+    {
+      "to": "bewohner:kaspar-imhof",
+      "kind": "loyalty",
+      "strength": 2,
+      "note": "Der Junge bringt ihm Ziegenmilch und fragt nie nach der hinteren Bank."
+    },
+    {
+      "to": "bewohner:ambros-zehnder",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Der Mesner will ihm das Grab verweigern. Wendelin hat gelacht. Er hat nicht vor, in ein Grab zu gehen, sondern ans andere Ufer."
+    }
   ],
   "trust": -10,
   "patience": 3,
-  "domains": ["fog", "dead", "water"],
+  "domains": [
+    "fog",
+    "dead",
+    "water"
+  ],
   "problemHonesty": "sometimes",
   "lore": {
-    "topics": ["vessel", "tag:metal", "fog"],
-    "distortions": ["partial", "superstition"],
+    "topics": [
+      "vessel",
+      "tag:metal",
+      "fog"
+    ],
+    "distortions": [
+      "partial",
+      "superstition"
+    ],
     "source": "Hat vierzig Jahre lang Leute über einen Fluss gebracht, der Dinge mitnimmt. Weiß, was schwimmt und was sinkt, aber nicht warum."
+  },
+  "routine": {
+    "dawn": {
+      "at": "friedhof",
+      "does": "Geht zwischen den Gräbern umher, den Blick am Boden, als suche er etwas Kleines, Rundes.",
+      "reveals": "die-muenzen"
+    },
+    "day": {
+      "at": "brunnen",
+      "does": "Sitzt auf dem Brunnenrand und fragt jeden, der Wasser holt, nach dem Fährgeld."
+    },
+    "dusk": {
+      "at": "haus",
+      "does": "Rudert im umgedrehten Kahn auf dem Gras, eine Stunde lang, mit einem Ruder."
+    },
+    "night": {
+      "at": "haus",
+      "does": "Schläft vorn im Kahn. Auf der hinteren Bank sitzt jemand, und es ist nicht Wendelin.",
+      "reveals": "der-letzte-fahrgast"
+    }
   }
 }

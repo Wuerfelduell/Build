@@ -5,6 +5,10 @@ import type { Fight } from "../combat/fight.ts";
 import { KAMPF } from "../combat/werte.ts";
 import type { GameContent } from "./content.ts";
 import { log, matName, type RunState } from "./run.ts";
+import { T as NEBEL_TEXT, kompassFinden, nebelOf } from "./nebel.ts";
+
+/** The border journey has no request: it uses this id. */
+export const GRENZE_ID = -1;
 
 export function startJourney(s: RunState, c: GameContent, requestId: number): { ok: boolean; text: string } {
   const ar = s.requests.find((r) => r.id === requestId && r.status === "open");
@@ -23,9 +27,19 @@ function ringMaterials(s: RunState, ring: number, tag?: string) {
   return tagged.length ? tagged : all.filter((m) => m.ring === Math.min(ring, 3)).length ? all.filter((m) => m.ring === Math.min(ring, 3)) : all;
 }
 
+/** The path to the Nebelgrenze, open once the lamps of the last ring hold (src/game/nebel.ts). */
+export function startGrenze(s: RunState): { ok: boolean; text: string } {
+  const n = nebelOf(s);
+  if (n.grenze === "zu") return { ok: false, text: "Ohne Auftrag führt kein Pfad hinaus." };
+  s.journey = { requestId: GRENZE_ID, ring: 4, destination: "grenze" };
+  log(s, `Du gehst ${NEBEL_TEXT.grenze.pfadNameZu}.`, "fog");
+  return { ok: true, text: `Du gehst ${NEBEL_TEXT.grenze.pfadNameZu}.` };
+}
+
 export function arrive(s: RunState, c: GameContent): string {
   const j = s.journey;
   if (!j) return "";
+  if (j.requestId === GRENZE_ID) return kompassFinden(s);
   const ar = s.requests.find((r) => r.id === j.requestId);
   const r = ar && c.requests.find((x) => x.id === ar.request);
   if (!ar || !r?.journey) return "";

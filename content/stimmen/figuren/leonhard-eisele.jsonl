@@ -1,0 +1,4 @@
+{"id": "fig.leonhard-eisele.001", "occasion": "greeting", "feeling": "*", "stance": "*", "text": "WAS? Ah, du. Morgen. Du hast Ruß im Gesicht. Ich auch. Passt.", "villager": "bewohner:leonhard-eisele"}
+{"id": "fig.leonhard-eisele.002", "occasion": "fog_fear", "feeling": "*", "stance": "*", "text": "Bleib heut drin. Ich hör ihn atmen, einatmen, nicht aus. Das ist die schlimme Sorte Nacht.", "villager": "bewohner:leonhard-eisele"}
+{"id": "fig.leonhard-eisele.003", "occasion": "try_item", "feeling": "*", "stance": "*", "text": "{Ding}. Klingt hohl, wenn man drauf klopft. Ist das gut? Sag lauter.", "villager": "bewohner:leonhard-eisele"}
+{"id": "fig.leonhard-eisele.004", "occasion": "fog_loss", "feeling": "*", "stance": "*", "text": "{Person}. Ich hab die Tür noch zugemacht. Ich hab gedacht, es ist leer.", "villager": "bewohner:leonhard-eisele", "secret": "die-tueren"}
