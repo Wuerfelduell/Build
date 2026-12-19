@@ -108,7 +108,13 @@
       "villagers": [
         "bewohner:kunigunde-pfister"
       ]
-    }
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:kunigunde-pfister",
+        "secret": "das-kleine-brot"
+      }
+    ]
   },
   {
     "id": "das-siegel-des-gerichts",
@@ -181,6 +187,12 @@
       "villagers": [
         "bewohner:hieronymus-strobl"
       ]
-    }
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:hieronymus-strobl",
+        "secret": "das-urteil"
+      }
+    ]
   }
 ]

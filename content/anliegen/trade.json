@@ -70,7 +70,8 @@
       "anyOf": [
         "forget",
         "silence",
-        "seal"
+        "seal",
+        "calm"
       ],
       "minPotency": 2
     },
@@ -91,12 +92,96 @@
     "outcomes": {
       "forget": "Die Dinge stehen still, die Stimmen schweigen. Ottilie liest im Hauptbuch Namen, die sie nicht mehr kennt, und streicht sie, einen nach dem anderen. Ihr Laden ist um die Hälfte leichter.",
       "silence": "Die Stimmen hören auf. Die Dinge rücken trotzdem nachts weiter. Ottilie schläft jetzt im Laden, auf einem Stuhl unter dem Regal, damit sie nicht allein sind.",
-      "seal": "Das oberste Regal ist mit einer Kruste überzogen und nichts darauf rührt sich mehr. Ottilie kann nichts mehr herunternehmen, auch nicht, wenn jemand nach einem Erbstück fragt."
+      "seal": "Das oberste Regal ist mit einer Kruste überzogen und nichts darauf rührt sich mehr. Ottilie kann nichts mehr herunternehmen, auch nicht, wenn jemand nach einem Erbstück fragt.",
+      "calm": "Die Stimmen werden leise und freundlich, wie Gäste nach dem Essen. Ottilie lässt sie reden. Abends stellt sie einen Stuhl unter das Regal und liest ihnen aus dem Hauptbuch vor."
     },
     "reward": {
       "kind": "goods",
       "amount": 4
     },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    },
+    "after": [
+      "die-waage-wiegt-leer"
+    ],
+    "reveals": [
+      {
+        "villager": "bewohner:ottilie-brandauer",
+        "secret": "die-ware"
+      }
+    ]
+  },
+  {
+    "id": "die-liste-am-moorweg",
+    "domain": "trade",
+    "ring": 1,
+    "after": [
+      "das-oberste-regal"
+    ],
+    "symptoms": [
+      "Ich vergesse einen Namen. Er steht in meinem Buch, und ich lese ihn und weiß nicht mehr, wer das war. Das ist mir noch nie passiert.",
+      "In meinem Hauptbuch verblasst eine Seite. Die Tinte geht nicht weg, sie wird nur leer, als hätte nie jemand geschrieben.",
+      "Das Haus am Moorweg ist letzten Winter weg. In seiner Küche hängt eine Liste, und solange sie hängt, weiß ich noch, wer sie geschrieben hat."
+    ],
+    "details": [
+      "Die Liste ist in der Schrift vom alten Meister. Ich kenne seine Schrift. Er hat bei mir dreißig Jahre angeschrieben.",
+      "Er war oft im Haus am Moorweg, bevor es weg war. Was er da wollte, hat er nie gesagt. Ambros weiß es vielleicht. Ambros weiß einiges.",
+      "Wenn die Liste ganz verblasst, vergesse ich den Meister. Dann vergisst ihn das ganze Dorf, weil ich die Letzte bin, die ihn aufgeschrieben hat."
+    ],
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "reveal",
+        "bind"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "memory",
+        "clues": [
+          "Nichts, was am Gedächtnis zieht. Davon hab ich gerade genug, Meister."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "ruin",
+      "name": "das verschluckte Haus am Moorweg",
+      "nameTo": "zum verschluckten Haus am Moorweg",
+      "nameAt": "im verschluckten Haus am Moorweg",
+      "ring": 1,
+      "task": "retrieve_object",
+      "goal": "Die Liste von der Küchentür im verschluckten Haus am Moorweg holen, bevor sie verblasst.",
+      "directions": [
+        "Den Moorweg raus, wo die Bohlen anfangen. Auf den Bohlen bleiben, auch wenn eine fehlt. Spring.",
+        "Das Haus hat noch alle Fenster und keine Tür. Die Küche ist hinten. Es riecht nach dem Essen von letztem Winter."
+      ],
+      "atDestination": "Der Tisch ist gedeckt für vier, die Suppe in den Tellern ist grau und kalt. An der Küchentür hängt die Liste, in der Schrift des alten Meisters: Zutaten, Gefäße, Stunden. Unten steht, durchgestrichen: „Die letzten Seiten nicht dem Nächsten geben. Ambros weiß, warum.“"
+    },
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Die Seite in Ottilies Buch ist leer. Sie fragt dich, wer vor dir die Werkstatt hatte, und du weißt es auch nicht mehr."
+    },
+    "outcomes": {
+      "preserve": "Die Liste bleibt, wie sie ist, Wort für Wort, und Ottilie liest sie dir vor, langsam, zweimal. Sie gibt sie dir nicht. Sie sagt, du sollst Ambros nach den Seiten fragen.",
+      "reveal": "Unter der Liste erscheint mehr Schrift, blasser, älter: eine Zeichnung des Altarsteins in der Kapelle und ein Pfeil darunter. Ottilie sagt: Na also. Ich hab's mir gedacht.",
+      "bind": "Die Liste hält, solange Ottilies Buch hält. Seitdem trägt sie das Buch überall mit sich, sogar zum Brunnen, und schreibt jeden Abend den Namen des alten Meisters neu hinein."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:ambros-zehnder",
+        "secret": "die-seiten"
+      }
+    ],
     "askers": {
       "villagers": [
         "bewohner:ottilie-brandauer"

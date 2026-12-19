@@ -17,7 +17,8 @@
       "anyOf": [
         "anchor",
         "bind",
-        "calm"
+        "calm",
+        "ward"
       ],
       "minPotency": 1
     },
@@ -38,7 +39,8 @@
     "outcomes": {
       "anchor": "Jost schläft. Die ganze Nacht, wie ein Stein, und wacht morgens mit wunden Fingern auf, als hätte er sich am Bett festgehalten. Draußen am Tor klopft jemand, bis es hell wird.",
       "bind": "Jost geht nicht mehr allein. Er geht jetzt Walburga hinterher, überall hin, einen halben Schritt hinter ihr. Sie sagt, das sei besser. Ihr Gesicht sagt was anderes.",
-      "calm": "Er geht nachts noch zum Tor, aber langsamer, und kehrt um, bevor er es erreicht. Walburga folgt ihm jede Nacht. Sie schläft jetzt am Tag."
+      "calm": "Er geht nachts noch zum Tor, aber langsamer, und kehrt um, bevor er es erreicht. Walburga folgt ihm jede Nacht. Sie schläft jetzt am Tag.",
+      "ward": "Jost kommt nachts bis an die Haustür, nicht weiter. Er steht dort bis zum Morgen, die Hand auf der Klinke, und draußen steht jemand und hat die Hand auch auf der Klinke."
     },
     "reward": {
       "kind": "favour",
@@ -114,7 +116,16 @@
       "villagers": [
         "bewohner:walburga-imhof"
       ]
-    }
+    },
+    "after": [
+      "jost-geht-im-schlaf"
+    ],
+    "reveals": [
+      {
+        "villager": "bewohner:jost-imhof",
+        "secret": "die-karten"
+      }
+    ]
   },
   {
     "id": "die-vierzehnte-lampe",
@@ -178,6 +189,172 @@
       "kind": "clarity",
       "amount": 4
     },
+    "askers": {
+      "villagers": [
+        "bewohner:mechthild-raitz"
+      ]
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:mechthild-raitz",
+        "secret": "ihr-dorf"
+      }
+    ]
+  },
+  {
+    "id": "die-kate-aus-dem-lehm",
+    "domain": "fog",
+    "ring": 2,
+    "after": [
+      "der-andere-am-holzschlag"
+    ],
+    "symptoms": [
+      "Die Wege, die Jost nachts in den Lehm zeichnet, enden jetzt alle am selben Ort. Eine Kate bei den versunkenen Höfen.",
+      "Jost hat heute Nacht mit dem Finger ein Haus in den Boden gemalt. Mit Fenster. Am Fenster ein Gesicht.",
+      "Ich hab Josts Zeichnung abgemalt und neben eine alte Karte gelegt. Sie passt. Da draußen steht eine Kate, die nicht auf der Karte ist."
+    ],
+    "details": [
+      "In der Kate hat der andere gewohnt, bevor er Jost wurde. Oder Jost, bevor er der andere wurde. Ich weiß nicht mehr, wie man das richtig sagt.",
+      "Jost wird ruhig, wenn man von der Kate redet, und kennt plötzlich alle Namen im Dorf. Dann ist es wieder vorbei.",
+      "Ich will, dass du hineinsiehst. Ich will wissen, wer da gewohnt hat, und ob er Kinder hatte."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "bind",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Wie immer. Kein Eisen. Auch nicht da draußen, gerade nicht da draußen."
+        ]
+      },
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Wenn du's Jost gibst, dann morgens, bevor er den Boden wischt. Danach weiß er nichts mehr."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "farm",
+      "name": "die Kate aus dem Lehm",
+      "nameTo": "zur Kate aus dem Lehm",
+      "nameAt": "an der Kate aus dem Lehm",
+      "ring": 2,
+      "task": "witness",
+      "goal": "Zur Kate gehen, die Jost in den Lehm zeichnet, und hineinsehen. Walburga erzählen, wer dort gewohnt hat.",
+      "directions": [
+        "Josts Weg ist genau, also nimm seinen: vom Tor bis zum dritten Grenzstein, dann links, wo es nach Kupfer riecht, und weiter, als ginge er dort jeden Tag.",
+        "Die Kate steht, wo die anderen Höfe versunken sind, als einzige gerade. Am Fenster ist ein Gesicht. Es ist nur Lehm."
+      ],
+      "atDestination": "In der Kate stehen zwei Betten. In einem liegt eine Axt, sauber zugedeckt. Auf dem Lehmboden sind Wege gezeichnet, frisch, alle zum Dorf hin, und an der Wand stehen mit Kreide die Namen Walburga und Kaspar, oft, durchgestrichen und neu geschrieben."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Am sechsten Morgen sind in der Imhof-Küche keine Wege mehr im Lehm. Jost auch nicht. Walburga stellt den Leuten niemanden mehr vor."
+    },
+    "outcomes": {
+      "anchor": "Jost bleibt, und er bleibt Jost, so wie er jetzt ist. Walburga stellt ihn am nächsten Morgen nicht mehr vor. Sie sagt nur: Das ist meiner. Er nickt, als wüsste er es.",
+      "bind": "Jost und die Kate sind jetzt verbunden: Er schläft ruhig, solange dort draußen niemand die Wege wegwischt. Walburga geht jede Woche hin und zeichnet sie nach.",
+      "reveal": "Walburga erfährt, wer in der Kate gewohnt hat. Sie geht nach Hause, setzt sich zu Jost und hält seine Hand, die falsche, die ganze Nacht. Am Morgen sagt sie, sie wisse jetzt, dass es egal ist."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 3
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:walburga-imhof",
+        "secret": "der-mann"
+      },
+      {
+        "villager": "bewohner:jost-imhof",
+        "secret": "der-andere"
+      }
+    ],
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-knochen-in-der-laterne",
+    "domain": "fog",
+    "ring": 3,
+    "after": [
+      "die-vierzehnte-lampe"
+    ],
+    "symptoms": [
+      "Meine Laterne ist schwer geworden. Sie war leicht. Etwas darin will heim.",
+      "In meiner Laterne klopft es, wie ein Finger gegen Glas.",
+      "Im stillen Dorf ist ein Grab offen. Ich seh's vom Glockenstuhl. Es ist das von dem, dem der Knochen gehört."
+    ],
+    "details": [
+      "In der Laterne ist kein Docht. Da ist ein Fingerknochen. Vom Laternenwärter, der vor mir die Lampen hatte.",
+      "Er ist nicht aus meinem Dorf. Er ist aus dem stillen Dorf, im dritten Ring. Dort hat er angefangen, die Lampen anzuzünden, und es nie zu Ende gebracht.",
+      "Wenn er heimkommt, findet der Nebel mich vielleicht. Wenn nicht, findet er alle anderen. Ich hab nachgerechnet.",
+      "Ich will mit. Ich darf nicht. Wer den Knochen trägt, darf nicht zu dem Grab, sagt er."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "preserve",
+        "ward"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Wenn die Lampen angingen. In der Dämmerung. Wie immer. Er war ein Laternenwärter."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "grave",
+      "name": "das Grab des Laternenwärters",
+      "nameTo": "zum Grab des Laternenwärters",
+      "nameAt": "am Grab des Laternenwärters",
+      "ring": 3,
+      "task": "place_item",
+      "goal": "Den Fingerknochen aus Mechthilds Laterne ins offene Grab des Laternenwärters im stillen Dorf legen und das Gefertigte dazu.",
+      "directions": [
+        "Ins stille Dorf, wo keiner redet. Auch du nicht. Wer redet, wird geantwortet.",
+        "Das Grab liegt hinter dem Laternenhaus, unter einem Pfahl ohne Lampe. Es ist offen und sauber, wie frisch gemacht."
+      ],
+      "atDestination": "Im Grab liegt ein Mann mit einer Laterne auf der Brust, und seiner rechten Hand fehlt ein Finger. Er öffnet die Augen nicht. Er hebt nur die Hand mit dem fehlenden Finger, und wartet."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "In der fünften Dämmerung brennt Mechthilds Laterne. Mechthild ist fort. Im Glockenstuhl liegt nur ihr Mantel, ordentlich gefaltet, wie für jemanden, der ihn holen kommt."
+    },
+    "outcomes": {
+      "seal": "Das Grab schließt sich über dem Mann und seiner Laterne. Mechthild trägt ihre leere Laterne weiter, aber sie stellt sie nachts ab, neben das Bett, und schläft. Sie zählt nicht mehr bis vierzehn.",
+      "preserve": "Der Laternenwärter bleibt, wie er ist, mit dem Finger zurück an der Hand. Im stillen Dorf brennt jetzt eine Lampe mehr. Mechthild sieht sie vom Glockenstuhl aus und sagt: Er macht weiter. Gut.",
+      "ward": "Der Nebel um das Grab weicht, und um Mechthild auch. Sie kann jetzt an den Brunnen gehen. Sie tut es nicht, aber sie könnte, und sie sagt es jedem, der fragt."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 4
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:mechthild-raitz",
+        "secret": "der-docht"
+      }
+    ],
     "askers": {
       "villagers": [
         "bewohner:mechthild-raitz"

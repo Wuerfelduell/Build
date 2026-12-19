@@ -145,6 +145,29 @@ export function checkContent(c: Content, opts: { target?: number } = {}) {
     for (const e of ["reinigen", "binden", "abwehren", "bannen", "rezept", "trank gegen"]) if (words.includes(e)) add("warning", "NAMES_THE_CURE", w, `Symptom nennt die Lösung („${e}“): Symptome beschreiben das Problem, nicht das Mittel.`);
   }
 
+  // Story chains: predecessors exist, lie in the same or an earlier ring, no loops; reveals name real secrets
+  const byId = new Map(c.requests.map((r) => [r.id, r]));
+  for (const r of c.requests) {
+    const w = `anliegen:${r.id}`;
+    for (const a of r.after ?? []) {
+      const p = byId.get(a);
+      if (!p) add("error", "UNKNOWN_REQUEST", w, `after: Anliegen „${a}“ gibt es nicht.`);
+      else if (p.ring > r.ring) add("error", "CHAIN_RING", w, `after: „${a}“ kommt erst in Ring ${p.ring}, dieses schon in Ring ${r.ring}.`);
+    }
+    const seen = new Set<string>();
+    const walk = (id: string): boolean => {
+      if (id === r.id && seen.size) return true;
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return (byId.get(id)?.after ?? []).some(walk);
+    };
+    if ((r.after ?? []).some((a) => { seen.clear(); seen.add(r.id); return walk(a); })) add("error", "CHAIN_LOOP", w, "after bildet einen Kreis.");
+    for (const rv of r.reveals ?? []) {
+      if (!ids.has(rv.villager)) add("error", "UNKNOWN_PERSON", w, `reveals: ${rv.villager} gibt es nicht.`);
+      else if (!(secretsOf.get(rv.villager)?.has(rv.secret) ?? false)) add("error", "UNKNOWN_SECRET", w, `reveals: ${rv.villager} hat kein Geheimnis „${rv.secret}“.`);
+    }
+  }
+
   // ---- Stimmen ----
   const bids = new Set<string>();
   const texts = new Map<string, string>();

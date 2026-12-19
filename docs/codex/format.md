@@ -65,6 +65,8 @@ Eine Datei pro Bereich, darin eine Liste. Ein Anliegen ist ein Problem, das ein 
 | `ifIgnored` | `{ consequence, text }`. Folge: `none`, `trust_loss`, `villager_hurt`, `villager_lost`, `house_lost`, `fog_gain`, `visitor`. `text`: was dann passiert, konkret und böse. Schwere Folgen brauchen eine Frist. |
 | `outcomes` | Pro Wirkung aus `anyOf` ein Text: was nach der Lieferung passiert. Jede Wirkung hilft, aber jede anders, und fast jede hat einen Haken. |
 | `reward` | `{ kind, amount }`: `coin`, `goods`, `favour`, `settler`, `clarity` (drängt den Nebel zurück), `hint`. |
+| `after` | Freiwillig: Geschichtskette. Liste von Anliegen-`id`s, die vorher dran sein müssen (gelöst, vergeigt oder abgelaufen). Das Vorgänger-Anliegen muss im selben oder einem früheren Ring liegen. Kam ein Vorgänger in dieser Welt nie (nicht lösbar) und sein Ring ist vorbei, geht die Kette trotzdem weiter. |
+| `reveals` | Freiwillig: `[{ "villager": "bewohner:…", "secret": "<id>" }]`. Diese Geheimnisse erfährt der Meister, wenn das Anliegen gelöst ist; ihr Text steht dann im Protokoll. So lösen sich die verknüpften Geheimnisse über einen Durchlauf auf. |
 | `askers` | Wer es bringen kann, alles freiwillig: `villagers` (`["bewohner:…"]`), `trades`, `minAge`, `maxAge`. |
 
 Wirkungen (`anyOf`): `purify`, `bind`, `reveal`, `calm`, `mend`, `repel`, `preserve`, `lure`, `anchor`, `open`, `seal`, `purge`, `forget`, `quicken`, `silence`, `ward`, `sever`.

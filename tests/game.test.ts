@@ -155,3 +155,23 @@ describe("Siedler", () => {
     expect(s.villagers.length).toBe(before + settlers.length); // only once
   });
 });
+
+describe("Geschichtsketten", () => {
+  it("a follow-up waits for its predecessor, and solving it reveals the secret", async () => {
+    const { chainOpen } = await import("../src/game/run.ts");
+    const s = newRun("TEST-1", content, { world });
+    const follow = content.requests.find((r) => r.id === "die-glocke-im-brunnen")!;
+    s.ring = 2;
+    // Predecessor still open: the follow-up waits
+    s.requests.push({ id: 900, request: "glockenschlaege-im-schlaf", villager: "bewohner:ambros-zehnder", symptom: "", day: 1, deadline: null, status: "open", lines: [] });
+    expect(chainOpen(s, content, follow)).toBe(false);
+    s.requests.find((x) => x.id === 900)!.status = "done";
+    expect(chainOpen(s, content, follow)).toBe(true);
+    // A delivery that works reveals the secret once
+    const fake = { id: 901, request: "brunnen-eisen", villager: "bewohner:gerlinde-haas", symptom: "", day: 1, deadline: null, status: "open" as const, lines: [] };
+    s.requests.push(fake);
+    s.potions.push({ id: 77, name: "", exp: { steps: [], vessel: "clay" } as never, effect: "purify", potency: 3, form: "tincture", sides: [], tags: [], sign: null, day: 0 } as never);
+    deliver(s, content, 901, 77);
+    expect(s.secretsKnown ?? []).toContain("bewohner:gerlinde-haas#das-wasser");
+  });
+});

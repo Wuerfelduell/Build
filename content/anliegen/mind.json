@@ -49,5 +49,86 @@
         "bewohner:ambros-zehnder"
       ]
     }
+  },
+  {
+    "id": "die-zweite-abschrift",
+    "domain": "mind",
+    "ring": 3,
+    "after": [
+      "das-siegel-des-gerichts"
+    ],
+    "symptoms": [
+      "Die zweite Abschrift liegt nicht mehr in meinen Akten. Sie liegt im Archiv unter dem Gericht. Ich habe sie dort gesehen, im Traum, und ich träume nie.",
+      "Auf meinen Papieren steht jeden Morgen ein Name mehr aus Letzthof. In meiner Schrift. Ich schreibe nachts nicht.",
+      "Ich muss die zweite Abschrift lesen. Ganz. Ich habe nur die Ortsnamen gelesen, und das war ein Verfahrensfehler."
+    ],
+    "details": [
+      "Vermerk: Das Archiv liegt unter dem Saal, die Treppe hinter dem Richtertisch. Wer hinuntergeht, wird aufgerufen.",
+      "Wer die Abschrift liest, liest auch, wer die Gegend angezeigt hat. Ich vermute, dass ich den Namen kenne. Ich vermute es seit Wochen.",
+      "Es ist ein Urteil, keine Krankheit. Ein Urteil kann man aufheben. Dafür braucht es einen, der den Fehler findet."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "sever",
+        "forget"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "fogtouched",
+        "clues": [
+          "Nichts, was schon im Nebel war. Das ist Beweismittel, und Beweismittel werden nicht verunreinigt."
+        ]
+      },
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Nachts tagt das Gericht. Wenn du das Urteil anfassen willst, musst du es tun, während verhandelt wird."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "cave",
+      "name": "das Archiv unter dem Gericht",
+      "nameTo": "zum Archiv unter dem Gericht",
+      "nameAt": "im Archiv unter dem Gericht",
+      "ring": 3,
+      "task": "witness",
+      "goal": "Im Archiv unter dem Gericht die zweite Abschrift finden und lesen, was über Letzthof darin steht.",
+      "directions": [
+        "Wie zum Gerichtssaal: den Anschlagzetteln nach, die dreizehn Stufen hinauf, über den auf der siebten.",
+        "Hinter dem Richtertisch führt eine Treppe hinunter. Unten sind Regale bis an die Decke, und jedes Fach hat einen Ortsnamen."
+      ],
+      "atDestination": "Das Fach „Letzthof“ ist das einzige, in dem noch etwas liegt. Die zweite Abschrift ist ausgefüllt bis auf eine Zeile: das Datum der Vollstreckung. Darunter steht der Name dessen, der angezeigt hat. Es ist der Name, mit dem der Mesner nachts gerufen wird."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Hieronymus schreibt in der sechsten Nacht das Datum in die Zeile. Er weiß nicht, warum. Am Morgen ist der Nebel bis an den Brunnen gekommen."
+    },
+    "outcomes": {
+      "reveal": "Hieronymus liest es, liest es noch einmal und geht zu Ambros in die Kapelle. Sie reden die ganze Nacht. Am Morgen ruft Ambros zum ersten Mal keine Stunde aus, sondern einen Namen: seinen eigenen.",
+      "sever": "Die Abschrift reißt quer durch den Ortsnamen. Hieronymus vermerkt: Verfahren eingestellt mangels Zuständigkeit. Er lacht dabei, zum ersten Mal, und es klingt furchtbar.",
+      "forget": "Hieronymus vergisst, dass es eine zweite Abschrift gab. Er schreibt weiter, jede Nacht, und jeden Morgen steht ein Name weniger aus Letzthof auf seinem Papier."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 5
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:hieronymus-strobl",
+        "secret": "die-zweite-abschrift"
+      }
+    ],
+    "askers": {
+      "villagers": [
+        "bewohner:hieronymus-strobl"
+      ]
+    }
   }
 ]

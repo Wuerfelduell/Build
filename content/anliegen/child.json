@@ -13,18 +13,127 @@
       "Er selbst merkt nichts. Er sagt, es kitzelt am Fuß, mehr nicht.",
       "Gestern hat der Schatten gewinkt. Kaspar hat nicht gewinkt."
     ],
-    "needs": { "anyOf": ["bind", "anchor"], "minPotency": 1 },
+    "needs": {
+      "anyOf": [
+        "bind",
+        "anchor"
+      ],
+      "minPotency": 1
+    },
     "constraints": [
-      { "kind": "useAt", "time": "dusk", "clues": ["Mittags ist er ja dran. Du musst es machen, wenn's dunkel wird."] },
-      { "kind": "forbidTag", "tag": "metal", "clues": ["Kein Eisen an mein Kind. Sein Vater hatte Eisen, und jetzt hat er nichts mehr."] }
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Mittags ist er ja dran. Du musst es machen, wenn's dunkel wird."
+        ]
+      },
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Eisen an mein Kind. Sein Vater hatte Eisen, und jetzt hat er nichts mehr."
+        ]
+      }
     ],
     "deadlineDays": 3,
-    "ifIgnored": { "consequence": "villager_lost", "text": "Am dritten Abend geht der Schatten in den Nebel. Am Morgen ist das Strohlager leer, und am Nebelrand stehen zwei Paar Fußspuren, die gleich groß sind." },
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Am dritten Abend geht der Schatten in den Nebel. Am Morgen ist das Strohlager leer, und am Nebelrand stehen zwei Paar Fußspuren, die gleich groß sind."
+    },
     "outcomes": {
       "bind": "Der Schatten folgt wieder. Aber er ist jetzt einen halben Schritt zu spät, immer, und manchmal dreht er den Kopf, wenn Kaspar es nicht tut.",
       "anchor": "Der Schatten bleibt, wo er hingehört. Kaspar auch: Er kann nicht mehr weiter als bis zum Brunnen gehen, ohne dass ihm schlecht wird."
     },
-    "reward": { "kind": "favour", "amount": 1 },
-    "askers": { "trades": ["Ziegenhirte", "Bäuerin"] }
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "trades": [
+        "Ziegenhirte",
+        "Bäuerin"
+      ]
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:kaspar-imhof",
+        "secret": "der-schatten"
+      }
+    ]
+  },
+  {
+    "id": "der-zwoelfte-knoten",
+    "domain": "child",
+    "ring": 2,
+    "after": [
+      "das-kaestchen-unter-der-schwelle"
+    ],
+    "symptoms": [
+      "Bei den versunkenen Höfen weint ein Kind. Ich höre es bis hier. Ich höre jedes, das ich nicht behalten hab.",
+      "Der zwölfte Knoten an meiner Schnur zieht sich jede Nacht fester. Heute früh hat er geblutet.",
+      "Ein Kind steht nachts an meinem Fenster und zählt meine Knoten. Es kommt bis elf. Dann sieht es mich an."
+    ],
+    "details": [
+      "Das zwölfte ist keins von meinen. Es ist das, das ich in meinem Dorf geholt hab, in der Nacht, als der Nebel ging. Ich hab's dort gelassen.",
+      "Es liegt in einem Grab ohne Namen. Ich hab keinen Namen gewusst. Die Mutter war schon weg.",
+      "Es braucht einen Namen, dann hört es auf. Ich hab mir einen ausgedacht. Ich sag ihn dir, wenn du hingehst, nicht vorher."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "forget",
+        "quicken"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Eisen an ein Kindergrab. Das weiß jede Hebamme, und das ist ausnahmsweise kein Aberglaube."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "grave",
+      "name": "das Kindergrab ohne Namen",
+      "nameTo": "zum Kindergrab ohne Namen",
+      "nameAt": "am Kindergrab ohne Namen",
+      "ring": 2,
+      "task": "place_item",
+      "goal": "Am Kindergrab ohne Namen bei den versunkenen Höfen das Gefertigte niederlegen und den Namen sagen, den Agnes dir gegeben hat.",
+      "directions": [
+        "Bei den versunkenen Höfen, hinter der dritten Scheune, wo nur noch das Dach aus der Erde schaut.",
+        "Das Grab hat einen Stein ohne Schrift, und auf dem Stein liegen elf Kiesel. Leg keinen dazu."
+      ],
+      "atDestination": "Auf dem kleinen Grab sitzt ein Kind im Nachthemd und zählt Kiesel, elf, immer wieder elf. Als du den Namen sagst, hört es auf zu zählen und sieht dich an, als wüsste es nicht, ob der Name stimmt."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Agnes reißt in der fünften Nacht den zwölften Knoten ab. Ihre Hand ist am Morgen schwarz bis zum Gelenk, und sie richtet seitdem keine Knochen mehr."
+    },
+    "outcomes": {
+      "calm": "Das Kind legt sich hin und schläft, mit dem Namen. Agnes macht keinen zwölften Knoten. Sie trägt die Schnur jetzt außen über dem Kleid, damit man sieht, dass es elf sind.",
+      "forget": "Das Kind vergisst, dass es warten sollte, und geht. Agnes vergisst, dass es das zwölfte gab. Nur Kunigunde backt seitdem jede Nacht ein kleines Brot mehr, ohne zu wissen, für wen.",
+      "quicken": "Das Kind steht auf. Es kommt mit dir zurück, an der Hand, mit nassen Füßen, und Agnes nimmt es auf den Arm, ohne ein Wort. Es heißt jetzt so, wie sie es genannt hat. Niemand im Dorf fragt, woher es kam."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 3
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:agnes-ruoff",
+        "secret": "die-kinder"
+      }
+    ],
+    "askers": {
+      "villagers": [
+        "bewohner:agnes-ruoff"
+      ]
+    }
   }
 ]

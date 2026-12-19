@@ -49,6 +49,80 @@
       "villagers": [
         "bewohner:kaspar-imhof"
       ]
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:kaspar-imhof",
+        "secret": "der-pfiff"
+      }
+    ]
+  },
+  {
+    "id": "die-suesse-weide",
+    "domain": "livestock",
+    "ring": 1,
+    "after": [
+      "ziege-mit-trockenem-fell"
+    ],
+    "symptoms": [
+      "Die nasse Graue ist zurück, aber die trockene ist noch draußen, auf der süßen Weide am Moorrand, und ruft mich mit meinem Namen.",
+      "Also. Die andere Graue hat meinen Pfiff gelernt. Wenn ich pfeife, kommen jetzt zwei.",
+      "Am Moorrand steht eine Ziege, die aussieht wie die Graue, und frisst Asche aus einem Herd, der da nicht hingehört."
+    ],
+    "details": [
+      "Die süße Weide ist da, wo das Gras am besten ist. Das ist sie, weil der Nebel dort am dünnsten ist. Hab ich gedacht.",
+      "Die trockene Graue hat keinen Schatten. Meiner bleibt stehen, wenn ich sie anseh. Er will zu ihr.",
+      "Ich hab ihr den Namen gegeben, nicht der echten. Das war der Fehler, glaub ich. Namen gibt man nicht, was aus dem Nebel kommt."
+    ],
+    "needs": {
+      "anyOf": [
+        "lure",
+        "calm",
+        "bind"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Eisen, sagt meine Mutter. Und diesmal hat sie recht, glaub ich, das Ding mag kein Eisen nicht."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "grove",
+      "name": "die süße Weide",
+      "nameTo": "zur süßen Weide",
+      "nameAt": "auf der süßen Weide",
+      "ring": 1,
+      "task": "find_person",
+      "goal": "Auf der süßen Weide am Moorrand die trockene Graue finden und dafür sorgen, dass sie aufhört, Kaspar zu rufen.",
+      "directions": [
+        "Am Rand entlang, wo ich die Ziegen morgens hintreib, und dann weiter, wo das Gras plötzlich süß riecht.",
+        "Pfeif nicht. Wenn du pfeifst, kommt sie, und du willst sie nicht von vorn sehen."
+      ],
+      "atDestination": "Auf der Weide steht die trockene Graue neben einem Herd aus Feldsteinen, in dem kalte Asche liegt. Sie frisst die Asche. Als du kommst, hebt sie den Kopf und blökt mit Kaspars Stimme seinen Namen, und dann deinen."
+    },
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Kaspar pfeift in der vierten Nacht. Zwei Ziegen kommen. Am Morgen hat er keinen Schatten mehr, und er lacht darüber, und das ist das Schlimmste daran."
+    },
+    "outcomes": {
+      "lure": "Die trockene Graue folgt dir bis ans Tor und bleibt dort stehen. Kaspar geht hin und sagt ihr den Namen zurück. Sie dreht um und geht in den Nebel, langsam, und sein Schatten bleibt bei ihm.",
+      "calm": "Die trockene Graue legt sich neben den Herd und rührt sich nicht mehr. Kaspar treibt seine Ziegen jetzt woandershin. Manchmal steht er am Rand und schaut in Richtung Weide. Er pfeift nie wieder.",
+      "bind": "Die trockene Graue und die nasse sind wieder eine, und sie ist sehr müde. Kaspar schläft drei Nächte im Stall neben ihr. Sie hat jetzt einen neuen Namen, und den sagt er jedem."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
     }
   }
 ]

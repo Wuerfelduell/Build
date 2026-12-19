@@ -16,7 +16,8 @@
     "needs": {
       "anyOf": [
         "purify",
-        "purge"
+        "purge",
+        "reveal"
       ],
       "minPotency": 2
     },
@@ -43,7 +44,8 @@
     },
     "outcomes": {
       "purify": "Das Wasser ist klar. Ganz unten im Brunnen liegt jetzt etwas Grünes, das vorher nicht da war, und es bewegt sich nicht mehr.",
-      "purge": "Der Brunnen spuckt drei Tage lang braunen Schlamm aus, dann ist das Wasser sauber. Im Schlamm liegt eine Flasche mit einem Etikett, das keiner lesen kann."
+      "purge": "Der Brunnen spuckt drei Tage lang braunen Schlamm aus, dann ist das Wasser sauber. Im Schlamm liegt eine Flasche mit einem Etikett, das keiner lesen kann.",
+      "reveal": "Im Eimer sieht man es jetzt: Am Grund des Brunnens liegt etwas Rundes, Grünes, groß wie ein Fass, und eine zerbrochene Flasche mit einem Etikett, das keiner lesen kann. Gerlinde schaut nicht hin. Ambros auch nicht."
     },
     "reward": {
       "kind": "coin",
@@ -55,7 +57,13 @@
         "Bäckerin",
         "Hebamme und Knochenrichterin"
       ]
-    }
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:gerlinde-haas",
+        "secret": "das-wasser"
+      }
+    ]
   },
   {
     "id": "das-fass-singt",
@@ -97,6 +105,146 @@
     "askers": {
       "villagers": [
         "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "der-gruene-wagen",
+    "domain": "water",
+    "ring": 3,
+    "after": [
+      "brunnen-eisen",
+      "die-glocke-im-brunnen"
+    ],
+    "symptoms": [
+      "Ich hab den grünen Wagen gesehen. Draußen, im dritten Ring, vom Glockenstuhl aus. Er steht still, und aus ihm tropft es.",
+      "Seit gestern schmeckt das Bier wieder nach Eisen, wie damals. Irgendwo da draußen ist noch mehr von dem Zeug.",
+      "Der Händler mit dem grünen Wagen ist zurück. Nicht er. Sein Wagen. Ohne Pferd."
+    ],
+    "details": [
+      "Er hat das Zeug nie selbst angefasst. Nur mit Handschuhen, und die Handschuhe hat er hinterher verbrannt.",
+      "Unter dem Wagen ist die Erde grün, wie Grünspan, und der Grünspan wandert, jeden Tag ein Stück zum Dorf hin.",
+      "Ottilie wird blass, wenn man den Wagen erwähnt. Frag sie nicht. Oder doch. Aber nicht von mir."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "seal",
+        "purify"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Nichts Flüssiges an den Wagen. Was da drin ist, verträgt sich mit Wasser, und genau das ist das Problem."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "wreck",
+      "name": "der grüne Wagen",
+      "nameTo": "zum grünen Wagen",
+      "nameAt": "am grünen Wagen",
+      "ring": 3,
+      "task": "retrieve_object",
+      "goal": "Am grünen Wagen die Kiste unter dem Kutschbock holen und das Gefertigte dort lassen, wo es tropft.",
+      "directions": [
+        "Den grünen Spuren nach. Wo das Gras grün ist und die Bäume nicht, da lang.",
+        "Der Wagen steht schief, mit einem Rad im Graben. Die Deichsel zeigt auf Letzthof. Das tat sie im Herbst auch."
+      ],
+      "atDestination": "Der Wagen ist voll Flaschen, alle mit demselben Etikett, das keiner lesen kann. Auf dem Kutschbock liegen zwei Handschuhe, gefüllt mit Erde, so gefaltet, als hielten sie noch Zügel. In der Kiste unter dem Bock: ein Hauptbuch, und in der Schrift von Ottilie Brandauer steht darin „für Lorenz, damit er heimkommt“."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Der Grünspan erreicht den Brunnen. Das Wasser schmeckt nicht mehr nach Eisen, sondern nach nichts, und wer davon trinkt, vergisst für einen Tag, wie er heißt."
+    },
+    "outcomes": {
+      "purge": "Der Wagen speit grünen Schaum, die Flaschen springen, einer nach der anderen. Als du heimkommst, sitzt Ottilie vor ihrem Laden und weint, und Gerlinde sitzt daneben. Sie reden zum ersten Mal miteinander.",
+      "seal": "Der Wagen ist zu, eine Kruste über allem, auch über den Handschuhen. Das Bier schmeckt wieder nach Bier. Ottilie stellt das Hauptbuch auf ihr oberstes Regal und sagt nichts dazu.",
+      "purify": "Das Grün wird klar und das Zeug in den Flaschen wird zu Wasser, nur Wasser. Gerlinde kauft Ottilie die letzte Flasche ab, für viel Geld, und kippt sie vor der Kapelle aus. Ambros dankt ihr nicht, aber er grüßt sie."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 4
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:ottilie-brandauer",
+        "secret": "der-gruene-wagen"
+      }
+    ],
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "das-ruder-in-der-muehle",
+    "domain": "water",
+    "ring": 1,
+    "symptoms": [
+      "Mein Ruder hängt in der ersoffenen Mühle an der Wand. Ich hab's da nicht hingehängt.",
+      "Ich rudere jeden Abend mit einem Ruder. Mit einem. Das zweite ist in der Mühle. Ohne zweites komm ich nicht ans andere Ufer.",
+      "Klopf, klopf. In der ersoffenen Mühle rudert einer, nachts. Mit meinem Ruder. Ich hör's am Takt."
+    ],
+    "details": [
+      "Neben dem Ruder steht eine Bank. Eine hintere Bank. Rühr sie nicht an. Wer auf ihr sitzt, sitzt hinten.",
+      "Die Mühle hat gemahlen, solange der Fluss da war. Jetzt dreht sich das Rad trotzdem. Was es treibt, will ich nicht wissen.",
+      "Wenn ich das Ruder hab, kann ich den Fahrgast übersetzen. Dann sitzt er nicht mehr hinten. Dann kann ich schlafen."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "repel",
+        "silence"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Abends, wenn ich rudere. Da hat er keine Zeit für dich. Da rudert er mit."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "mill",
+      "name": "die ersoffene Mühle",
+      "nameTo": "zur ersoffenen Mühle",
+      "nameAt": "in der ersoffenen Mühle",
+      "ring": 1,
+      "task": "retrieve_object",
+      "goal": "In der ersoffenen Mühle Wendelins Ruder von der Wand holen. Die Bank daneben nicht anrühren.",
+      "directions": [
+        "Dem trockenen Flussbett nach, nach Norden. Wo die Steine nass sind, obwohl es nicht regnet, bist du richtig.",
+        "Das Mühlrad dreht sich. Geh nicht unter dem Rad durch, geh drumherum, auf der Seite, wo das Moos wächst."
+      ],
+      "atDestination": "Das Rad dreht sich in einem Fluss, den es nicht gibt, und tropft. Drinnen hängt ein Ruder an der Wand, nass. Davor steht eine Bank, und auf der Bank liegen zwei Münzen, auf denen Augen gemalt sind."
+    },
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Wendelin rudert jetzt die ganze Nacht, mit einem Ruder, im Kreis. Er redet mit niemandem mehr, auch nicht gegen Fährgeld."
+    },
+    "outcomes": {
+      "ward": "Das Ruder ist leicht und trocken, als es Wendelin in die Hand fällt. Er rudert in dieser Nacht mit zwei Rudern, und der Kahn bewegt sich ein Stück, auf dem Gras, nach Norden.",
+      "repel": "Das Ruder kommt mit, die Bank bleibt. Wendelin schläft in dieser Nacht im Freien, neben dem Kahn, nicht darin. Er sagt, hinten ist jetzt Platz für zwei.",
+      "silence": "In der Mühle rudert keiner mehr. Wendelin hängt das Ruder über seinen Kahn und fasst es nie an. Er sagt, er braucht es noch. Für einmal."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 6
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
       ]
     }
   }

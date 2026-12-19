@@ -28,22 +28,27 @@ function world(seed: string): World {
 }
 
 const hits = new Map<string, number>(content.requests.map((r) => [r.id, 0]));
+const storyReqs = content.requests.filter((r) => r.reveals?.length);
 const short: string[] = [];
 for (let i = off; i < off + n; i++) {
   const seed = `ANLIEGEN-${i}`;
   const w = world(seed);
   const row: string[] = [];
+  const solvedSomewhere = new Set<string>();
   for (let r = 0; r < 4; r++) {
     const s = newRun(seed, { ...content, requests: [] }, { world: w });
     s.ring = r;
     const open = content.requests.filter((q) => q.ring <= r);
     const ok = open.filter((q) => solvable(s, q));
     for (const q of ok) if (q.ring === r) hits.set(q.id, hits.get(q.id)! + 1);
+    for (const q of ok) solvedSomewhere.add(q.id);
     const need = r === 0 ? BALANCE.startRequests + 2 : BALANCE.maxOpenRequests + 2;
     if (ok.length < need) short.push(`${seed} Ring ${r}: nur ${ok.length} lösbar (Ziel ${need})`);
     row.push(`R${r} ${ok.length}/${open.length}`);
   }
-  console.log(`${seed}: ${row.join(" · ")}`);
+  // Story beats: a secret can be learned if its request is solvable in some ring from its own on
+  const beats = storyReqs.filter((q) => solvedSomewhere.has(q.id)).length;
+  console.log(`${seed}: ${row.join(" · ")} · Geschichte ${beats}/${storyReqs.length}`);
 }
 console.log("\nPro Anliegen: in wie vielen Welten an seinem eigenen Ring lösbar");
 for (const q of [...content.requests].sort((a, b) => a.ring - b.ring || a.id.localeCompare(b.id))) {

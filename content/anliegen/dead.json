@@ -146,7 +146,8 @@
       "anyOf": [
         "silence",
         "seal",
-        "sever"
+        "sever",
+        "ward"
       ],
       "minPotency": 3
     },
@@ -174,7 +175,8 @@
     "outcomes": {
       "silence": "Die Glocke schweigt. Ambros ruft die Stunden jetzt richtig, zum ersten Mal seit Jahren, und ist darüber so erschrocken, dass er einen Tag lang gar nichts mehr ruft.",
       "seal": "Der Brunnen ist zu. Eine Kruste über dem Wasser, hart wie Stein, und das Dorf hat kein Wasser mehr, nur noch den Bach und Gerlindes Bier. Ambros sagt, das sei es wert.",
-      "sever": "Das Seil reißt, unten, tief. Man hört es durch den Boden zurückschnellen. Die Glocke liegt still. Am nächsten Morgen ist am Rand ein Licht mehr, eins, das niemand angezündet hat."
+      "sever": "Das Seil reißt, unten, tief. Man hört es durch den Boden zurückschnellen. Die Glocke liegt still. Am nächsten Morgen ist am Rand ein Licht mehr, eins, das niemand angezündet hat.",
+      "ward": "Die Glocke läutet weiter, aber was am Seil zieht, kommt nicht mehr herauf. Jeden Morgen liegt am Brunnenrand ein Stück nasses Seil, kürzer als am Vortag. Ambros sammelt die Stücke und zählt sie."
     },
     "reward": {
       "kind": "clarity",
@@ -183,6 +185,173 @@
     "askers": {
       "villagers": [
         "bewohner:ambros-zehnder"
+      ]
+    },
+    "after": [
+      "glockenschlaege-im-schlaf"
+    ],
+    "reveals": [
+      {
+        "villager": "bewohner:ambros-zehnder",
+        "secret": "die-glocke"
+      }
+    ]
+  },
+  {
+    "id": "das-kaestchen-unter-der-schwelle",
+    "domain": "dead",
+    "ring": 1,
+    "symptoms": [
+      "Unter der Schwelle meiner alten Kate am Moor liegt ein Kästchen. Ich höre es. Nachts. Es zählt.",
+      "Ich bin die Letzte aus meinem Dorf. Unter meiner Schwelle liegt etwas, das das weiß und mir nachkommt.",
+      "Meine Schnur hat einen Knoten mehr. Ich hab ihn nicht gemacht. Er ist am Morgen da gewesen."
+    ],
+    "details": [
+      "In dem Kästchen ist, was ich mitgenommen hätte, wenn ich gegangen wäre, als der Nebel kam. Ich bin nicht gegangen.",
+      "Mach es nicht auf. Das sag ich nicht, weil ich weiß, was drin ist. Ich sag's, weil ich's weiß.",
+      "Die Knoten an meiner Schnur sind für Kinder. Der neue ist für eins, das ich noch nicht geholt hab."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "preserve",
+        "silence"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "threshold",
+        "clues": [
+          "Nichts, was Schwellen aufmacht. Schwelle ist Schwelle. Sauber."
+        ]
+      },
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Trocken. Alles trocken. Das weißt du doch von mir."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "bog",
+      "name": "die Kate am Moor",
+      "nameTo": "zur Kate am Moor",
+      "nameAt": "an der Kate am Moor",
+      "ring": 1,
+      "task": "retrieve_object",
+      "goal": "Das Kästchen unter der Schwelle von Agnes' alter Kate am Moor holen, ohne es zu öffnen.",
+      "directions": [
+        "Den Moorweg, bis die Bohlen aufhören. Dann geh dorthin, wo kein Nebel liegt. Da ist ein Kreis, wo er nicht hingeht.",
+        "Die Kate steht mitten im Kreis. Der Kreis ist meiner. Er hält noch."
+      ],
+      "atDestination": "Um die Kate liegt ein klarer Kreis im Nebel, so scharf wie mit dem Zirkel gezogen. Unter der Schwelle liegt ein Kästchen aus Asche, warm. Von innen zählt eine Kinderstimme bis elf und fängt dann wieder an."
+    },
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Am vierten Morgen ist Agnes' Atem zu sehen, zum ersten Mal, eine weiße Wolke im Frost. Sie geht seitdem nicht mehr vor die Tür, und vor ihrer Tür hält der Nebel keinen Abstand mehr."
+    },
+    "outcomes": {
+      "seal": "Das Kästchen ist zu, für immer, und hört auf zu zählen. Agnes legt es unter ihre neue Schwelle in Letzthof. Sie sagt: Jetzt gehöre ich hierher. Ob sie das gut findet, sagt sie nicht.",
+      "preserve": "Das Kästchen zählt weiter, aber langsamer, eine Zahl pro Woche. Agnes hört jeden Sonntag zu. Sie sagt, wenn es bei zwölf ankommt, geht sie heim. Sie sagt nicht, wohin.",
+      "silence": "Das Kästchen schweigt. Agnes macht den frischen Knoten an ihrer Schnur auf. Ihre Hände zittern dabei, das hat noch niemand gesehen."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:agnes-ruoff",
+        "secret": "woher"
+      }
+    ],
+    "askers": {
+      "villagers": [
+        "bewohner:agnes-ruoff"
+      ]
+    }
+  },
+  {
+    "id": "die-hintere-bank",
+    "domain": "dead",
+    "ring": 3,
+    "after": [
+      "das-ruder-in-der-muehle"
+    ],
+    "symptoms": [
+      "Der Fahrgast auf der hinteren Bank hat heute Nacht geredet. Er will übergesetzt werden. Er hat jetzt Fährgeld.",
+      "Im stillen Dorf steht eine Brücke über einen Fluss, den es nicht gibt. Da will er hin. Da wollte er schon damals hin.",
+      "Klopf, klopf. Mein Kahn ist heute Morgen nass gewesen. Innen. Hinten."
+    ],
+    "details": [
+      "Er hat mit zwei Münzen gezahlt, aus meinen Krügen. Er hat sie selbst geholt. Er weiß, wo sie sind.",
+      "Ich kann ihn nicht übersetzen, ich bin zu alt für den Weg. Du kannst. Du bringst ihn nicht, du bringst, was ich ihm mitgebe.",
+      "Wenn er drüben ist, ist mein Kahn leer. Dann bin ich nur noch ein Mann mit einem Boot auf einer Wiese. Ich weiß nicht, ob ich das will."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "open",
+        "calm",
+        "forget"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Metall auf die Brücke. Fährgeld ist bezahlt. Mehr Münze verlangt keiner, und wer mehr gibt, bleibt."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "bridge",
+      "name": "die Brücke über den verschwundenen Fluss",
+      "nameTo": "zur Brücke über den verschwundenen Fluss",
+      "nameAt": "an der Brücke über den verschwundenen Fluss",
+      "ring": 3,
+      "task": "place_item",
+      "goal": "Wendelins Gabe auf die Mitte der Brücke über den verschwundenen Fluss legen, damit der Fahrgast hinüber kann.",
+      "directions": [
+        "Hinter dem stillen Dorf, wo das Flussbett wieder anfängt. Folge den Pfählen, an denen keine Fähre mehr hängt.",
+        "Auf der Brücke steht einer und wartet, mitten drauf. Geh an ihm vorbei. Er ist nicht der, den du suchst."
+      ],
+      "atDestination": "Die Brücke führt über Nebel, der fließt wie Wasser. Mitten auf der Brücke sitzt jemand auf einer Bank aus Kahnholz, den Rücken zu dir. Er dreht sich nicht um. Er streckt nur die Hand nach hinten, offen, wie nach Fährgeld."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Am sechsten Morgen ist der Kahn leer. Ganz leer. Vorne liegt Wendelins Ruder, hinten sitzt niemand, und Wendelin ist nirgends. Im Gras führt eine nasse Spur nach Norden."
+    },
+    "outcomes": {
+      "sever": "Der Fahrgast steht auf, geht über die Brücke und ist weg. In dieser Nacht schläft Wendelin hinten im Kahn, auf der hinteren Bank, zum ersten Mal seit vierzig Jahren. Morgens klopft er nur noch einmal auf Holz.",
+      "open": "Auf der anderen Seite der Brücke ist für einen Augenblick ein Ufer, mit Gras und einem Steg. Der Fahrgast steigt hinüber und winkt. Wendelin sagt, als du es ihm erzählst: Siehst du. Den Fluss gibt's noch.",
+      "calm": "Der Fahrgast bleibt sitzen, aber ruhig, mit den Händen im Schoß. Er geht nicht. Wendelin sagt, das ist in Ordnung, man kann auch zu zweit auf einen Fluss warten.",
+      "forget": "Der Fahrgast vergisst, dass er übersetzen wollte, und Wendelin vergisst, dass er ihn je übergesetzt hat. Er schläft jetzt hinten im Kahn. Vorne sitzt jemand, und das stört ihn nicht."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 4
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:wendelin-faehr",
+        "secret": "der-letzte-fahrgast"
+      },
+      {
+        "villager": "bewohner:wendelin-faehr",
+        "secret": "die-muenzen"
+      }
+    ],
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
       ]
     }
   }

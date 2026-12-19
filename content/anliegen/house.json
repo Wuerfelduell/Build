@@ -120,6 +120,89 @@
       "villagers": [
         "bewohner:leonhard-eisele"
       ]
+    },
+    "after": [
+      "klopfen-hinter-der-kammertuer"
+    ],
+    "reveals": [
+      {
+        "villager": "bewohner:leonhard-eisele",
+        "secret": "die-schwelle"
+      }
+    ]
+  },
+  {
+    "id": "die-offene-tuer",
+    "domain": "house",
+    "ring": 2,
+    "after": [
+      "die-zugenagelte-tuer"
+    ],
+    "symptoms": [
+      "Bei den versunkenen Höfen steht eine Tür offen, die ich zugenagelt hab. Die Nägel liegen davor, ordentlich in einer Reihe.",
+      "Ich hab eine Tür zugenagelt, und es war noch jemand drin. Ich weiß es seit dem Winter. Jetzt ist die Tür offen.",
+      "Jemand hat meine Nägel zurückgebracht. Sie lagen heute früh auf meiner Schwelle, krumm, wie von Fingern gezogen."
+    ],
+    "details": [
+      "Es war ein Mädchen. Ich hab sie rufen hören, als ich den letzten Nagel schlug. Ich hab gedacht, es ist der Nebel, der so ruft.",
+      "Die Hasenbauers hatten eine Magd, Vroni. Ottilie hat den Namen im Buch. Ich hab ihn mir geben lassen, damit ich ihn nicht vergesse.",
+      "Wenn sie noch da ist, will ich, dass sie lebt. Wenn nicht, will ich, dass sie aufhört zu warten."
+    ],
+    "needs": {
+      "anyOf": [
+        "quicken",
+        "mend",
+        "calm"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Eisen mehr an diese Tür. Davon hat sie genug abbekommen. Von mir."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "farm",
+      "name": "der Hof mit der offenen Tür",
+      "nameTo": "zum Hof mit der offenen Tür",
+      "nameAt": "am Hof mit der offenen Tür",
+      "ring": 2,
+      "task": "find_person",
+      "goal": "Am Hof mit der offenen Tür nach der Magd Vroni suchen, die Leonhard eingenagelt hat, und zurückbringen, was von ihr da ist.",
+      "directions": [
+        "Am Hasenhof vorbei, weiter, wo die Dächer nur noch bis zum Boden reichen. Die Höfe sind versunken, nur dieser steht.",
+        "Die offene Tür siehst du von weitem: Sie ist das Einzige, was dort hell ist."
+      ],
+      "atDestination": "Im Flur sitzt ein Mädchen mit dem Rücken zur Wand, die Knie angezogen, sehr still. Sie hat Rost unter den Fingernägeln. Als du näher kommst, sagt sie: Hat er's endlich gemerkt? Dann steht sie auf und folgt dir, einen halben Schritt zu spät."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Leonhard geht am fünften Tag selbst hinaus, ohne Pfad. Man findet ihn am Abend am Tor, mit Rost unter den Fingernägeln, und er spricht seitdem nur noch flüsternd."
+    },
+    "outcomes": {
+      "quicken": "Vroni wird warm, ihre Wangen bekommen Farbe, und sie isst bei Kunigunde ein ganzes Brot. Sie wohnt jetzt in der Schmiede. Leonhard schläft im Stall und schlägt keinen einzigen Nagel mehr.",
+      "mend": "Ihre Finger heilen, die Rostspuren gehen weg. Sie redet nicht über den Winter. Sie sitzt neben Leonhard am Amboss und reicht ihm die Nägel, und manchmal behält sie einen.",
+      "calm": "Vroni setzt sich in der Schmiede an die Wand, Knie angezogen, sehr still, und lächelt Leonhard an. Am Morgen ist sie Staub. Leonhard kehrt ihn zusammen und begräbt ihn mit Ambros auf dem Friedhof."
+    },
+    "reward": {
+      "kind": "settler",
+      "amount": 1
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:leonhard-eisele",
+        "secret": "die-tueren"
+      }
+    ],
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
     }
   }
 ]

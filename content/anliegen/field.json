@@ -121,5 +121,79 @@
         "Bauer"
       ]
     }
+  },
+  {
+    "id": "die-muehle-die-mahlt",
+    "domain": "field",
+    "ring": 2,
+    "after": [
+      "haende-gehen-auf"
+    ],
+    "symptoms": [
+      "Hinterm Moor steht eine Mühle, die noch mahlt, obwohl keiner mehr da ist. Ich will wissen, was sie mahlt.",
+      "In meinem Mehl war wieder was. Kein Fingernagel diesmal. Ein Ring.",
+      "Mein Brot wird jeden Tag schwerer, bei gleichem Mehl. Es sättigt mehr, als Brot sättigen sollte."
+    ],
+    "details": [
+      "Das Mehl kommt von der Krämerin, und die Krämerin sagt, es kommt vom Wagen. Es gibt keinen Wagen mehr, das weiß inzwischen jeder.",
+      "Der Ring war ein Ehering, mit Namen innen. Ottilie hat ihn mir abgekauft, ohne zu feilschen. Sie feilscht sonst immer.",
+      "Wenn das Mehl von dort kommt, wo ich glaube, dann hat das Dorf den Winter überlebt, weil es gegessen hat, was der Nebel genommen hat."
+    ],
+    "needs": {
+      "anyOf": [
+        "purify",
+        "reveal",
+        "purge"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "hunger",
+        "clues": [
+          "Und mach nichts, was hungrig macht. Hunger ist das Letzte, was dieses Dorf noch mehr braucht."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "mill",
+      "name": "die Mühle hinterm Moor",
+      "nameTo": "zur Mühle hinterm Moor",
+      "nameAt": "an der Mühle hinterm Moor",
+      "ring": 2,
+      "task": "witness",
+      "goal": "Zur Mühle hinterm Moor gehen und sehen, was sie mahlt. Kunigunde erzählen, was du gesehen hast.",
+      "directions": [
+        "Den Moorweg, über die Bohlen, weiter bis zu den versunkenen Höfen. Folg dem Mehlstaub auf dem Nebel, er liegt wie Reif.",
+        "Die Mühle hat keine Flügel mehr und dreht sich trotzdem. Man hört sie, bevor man sie sieht: ein Mahlen, das zu langsam ist."
+      ],
+      "atDestination": "Die Mühlsteine drehen sich ohne Wind und ohne Wasser. In den Trichter rieselt Nebel, und unten kommt Mehl heraus, weiß und fein. Daneben stehen Säcke, mit Ottilies Zeichen, und in der Ecke liegen Dinge, die der Nebel nicht mahlen kann: Ringe, Knöpfe, Zähne."
+    },
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Kunigunde backt nicht mehr. Das Dorf hat drei Tage kein Brot, dann backt sie wieder, schweigend, mit dem Mehl der Krämerin, und isst selbst keins davon."
+    },
+    "outcomes": {
+      "purify": "Das Mehl aus der Mühle ist jetzt nur noch Mehl, ohne Ringe, ohne Zähne. Kunigunde backt weiter damit. Sie sagt: Was der Nebel nimmt, gibt er so wenigstens als Brot zurück. Sie meint es nicht als Trost.",
+      "reveal": "Kunigunde erfährt, woher ihr Mehl kommt, und geht zu Ottilie. Was sie sich sagen, hört keiner. Am nächsten Tag ist Kunigundes Rückstand bei der Krämerin gestrichen.",
+      "purge": "Die Mühle hört auf zu mahlen. Das Dorf hat kein Mehl mehr außer dem, was im Laden steht. Ottilie verkauft das letzte zum Einkaufspreis, und Walburga bringt Kunigunde ihre Rüben."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:kunigunde-pfister",
+        "secret": "das-mehl"
+      }
+    ],
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
   }
 ]

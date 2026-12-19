@@ -104,6 +104,8 @@ export type RunState = {
   /** Things the UI should celebrate (General Knowledge hooks): quest, lamp, codex, ring. */
   achievements: string[];
   usedLines: string[];
+  /** Secrets the keeper has learned through story requests ("bewohner:<slug>#<secret>"). Optional: older saves lack it. */
+  secretsKnown?: string[];
 };
 
 /** Potion forms as the run stores them (and the request format uses them). The magic and combat use the German names. */
@@ -349,7 +351,7 @@ export function offerRequest(s: RunState, c: GameContent): ActiveRequest | null 
     if (a.maxAge !== undefined && v.age > a.maxAge) return false;
     return a.trades?.length ? a.trades.includes(v.trade) : v.domains.includes(r.domain);
   };
-  const candidates = rng.shuffle(c.requests.filter((r) => r.ring <= s.ring && !taken.has(r.id) && solvable(s, r)));
+  const candidates = rng.shuffle(c.requests.filter((r) => r.ring <= s.ring && !taken.has(r.id) && chainOpen(s, c, r) && solvable(s, r)));
   for (const r of candidates) {
     const askers = alive.filter((v) => fits(r, v));
     const v = askers.length ? rng.pick(askers) : alive.find((x) => x.domains.includes(r.domain)) ?? (alive.length ? rng.pick(alive) : null);
@@ -363,6 +365,32 @@ export function offerRequest(s: RunState, c: GameContent): ActiveRequest | null 
     return ar;
   }
   return null;
+}
+
+/**
+ * Story chains (`after`): a request waits for its predecessors. One is over when it was done, failed or ran out,
+ * or when it never came up although its ring has passed (not solvable in this world): a chain never stalls.
+ */
+export function chainOpen(s: RunState, c: GameContent, r: Request): boolean {
+  return (r.after ?? []).every((id) => {
+    const ar = s.requests.find((x) => x.request === id);
+    if (ar) return ar.status !== "open";
+    const p = c.requests.find((x) => x.id === id);
+    return !p || (p.ring < s.ring && !solvable(s, p));
+  });
+}
+
+/** Story beat: what the keeper learns when a request with `reveals` is solved. */
+function revealSecrets(s: RunState, c: GameContent, r: Request): void {
+  for (const rv of r.reveals ?? []) {
+    const key = `${rv.villager}#${rv.secret}`;
+    if ((s.secretsKnown ??= []).includes(key)) continue;
+    const v = c.villagers.find((x) => x.id === rv.villager);
+    const sec = v?.secrets.find((x) => x.id === rv.secret);
+    if (!v || !sec) continue;
+    s.secretsKnown.push(key);
+    log(s, `Jetzt weißt du es, über ${v.name}: ${sec.text}`, "voice");
+  }
 }
 
 /** Everything a villager can still tell about a request: constraint clues first (needed to solve it), then details. */
@@ -445,6 +473,7 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
     applyReward(s, r);
     lines.push(speak(s, c, v, "pay", { Preis: pay }) ?? `Du bekommst ${pay}.`);
     s.achievements.push(`quest:${r.domain}`);
+    revealSecrets(s, c, r);
     log(s, `${v.name}: ${lines.join(" ")}`, "win");
   } else {
     vs.trust = Math.max(-100, vs.trust + BALANCE.trustFail);

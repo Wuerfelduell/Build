@@ -106,6 +106,13 @@ export type Request = {
   reward: { kind: (typeof REWARD_KINDS)[number]; amount: number };
   /** Who can bring it; all fields optional. */
   askers: { villagers?: string[]; trades?: string[]; minAge?: number; maxAge?: number };
+  /**
+   * Story chain (optional): request ids that come first. This one is offered only once each of them is over
+   * (done, failed or run out), or never came up in this world although its ring has passed, so a chain never stalls.
+   */
+  after?: string[];
+  /** Secrets the keeper learns when this request is solved: { villager, secret } (a story beat). */
+  reveals?: { villager: string; secret: string }[];
 };
 
 export type Block = {
@@ -292,7 +299,7 @@ function parseJourney(c: Ctx, x: unknown): Journey {
 
 export function parseRequest(x: unknown, issues: Issue[], path: string): Request | null {
   const c: Ctx = { issues, path };
-  const o = obj(c, x, ["id", "domain", "ring", "symptoms", "details", "needs", "constraints", "deadlineDays", "ifIgnored", "outcomes", "reward", "askers"], ["journey"]);
+  const o = obj(c, x, ["id", "domain", "ring", "symptoms", "details", "needs", "constraints", "deadlineDays", "ifIgnored", "outcomes", "reward", "askers"], ["journey", "after", "reveals"]);
   if (o === null) return null;
   const before = issues.length;
   const needs = obj(at(c, "needs"), o.needs, ["anyOf", "minPotency"], ["form"]) ?? {};
@@ -324,6 +331,11 @@ export function parseRequest(x: unknown, issues: Issue[], path: string): Request
       ...(ask.minAge !== undefined ? { minAge: int(at(c, "askers.minAge"), ask.minAge, 0, 120) } : {}),
       ...(ask.maxAge !== undefined ? { maxAge: int(at(c, "askers.maxAge"), ask.maxAge, 0, 120) } : {}),
     },
+    ...(o.after !== undefined ? { after: arr(at(c, "after"), o.after, slug, 1) } : {}),
+    ...(o.reveals !== undefined ? { reveals: arr(at(c, "reveals"), o.reveals, (c2, y) => {
+      const rv = obj(c2, y, ["villager", "secret"]) ?? {};
+      return { villager: villagerRef(at(c2, "villager"), rv.villager), secret: slug(at(c2, "secret"), rv.secret) };
+    }, 1) } : {}),
   };
   if (o.journey !== undefined) r.journey = parseJourney(at(c, "journey"), o.journey);
   return issues.length === before ? r : null;
