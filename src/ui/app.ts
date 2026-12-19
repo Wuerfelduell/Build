@@ -22,8 +22,15 @@ export type Game = {
   known: string[];
   where: "werkstatt"|"dorf"|"garten";
   save(): void;
-  toast(text: string): void;
+  /** Shows a message; kind colours it like the log (info, danger, win, fog, voice). */
+  toast(text: string, kind?: LogEntry["kind"]): void;
   onJourney(requestId: number): void;
+  /** Walk player 1 (on-screen pad): -1, 0 or 1 per axis, same collision and fog rules as WASD. 0,0 stops. */
+  move(dx: -1 | 0 | 1, dy: -1 | 0 | 1): void;
+  /** Use the nearest place, like E. */
+  use(): void;
+  /** Testing only: let time pass with all phase events (nights resolve, beds grow). */
+  debugAdvance(seconds: number): void;
   paused: boolean;
   newRun(): void;
 };
@@ -49,7 +56,7 @@ export class App {
 
   constructor(private g:Game){
     this.run=g.s;
-    this.worldControls=new WorldControls();
+    this.worldControls=new WorldControls({move:(dx,dy)=>g.move(dx,dy),use:()=>g.use()});
     this.booksButton=button("Bücher",()=>this.isOpen()?this.close():this.open(this.tab),{cls:"books-button",key:"books"});
     this.booksButton.prepend(icon("book"));
     this.booksButton.setAttribute("aria-controls","panel");
@@ -72,16 +79,8 @@ export class App {
     this.toastBox.setAttribute("role","status");
     this.toastBox.setAttribute("aria-live","polite");
     this.toastBox.setAttribute("aria-relevant","additions text");
-    new MutationObserver(()=>{
-      // main.ts und die Szene benutzen weiterhin ihren eigenen Toast-Aufruf.
-      for(const node of Array.from(this.toastBox.children)){
-        if(!(node instanceof HTMLElement)||node.dataset.kind)continue;
-        const entry=[...g.s.log].reverse().find(e=>e.text===node.textContent || (node.textContent && e.text.endsWith(node.textContent)));
-        const kind=entry?.kind ?? (node.textContent?.startsWith("Lehrbuch:")?"win":"info");
-        node.dataset.kind=kind;
-      }
-      while(this.toastBox.childElementCount>3)this.toastBox.firstElementChild?.remove();
-    }).observe(this.toastBox,{childList:true});
+    // Every toast now carries its kind from the source; only the limit of three stays here.
+    new MutationObserver(()=>{while(this.toastBox.childElementCount>3)this.toastBox.firstElementChild?.remove();}).observe(this.toastBox,{childList:true});
     new ResizeObserver(()=>document.documentElement.style.setProperty("--toast-height",this.toastBox.offsetHeight+"px")).observe(this.toastBox);
     window.addEventListener("keydown",e=>{
       if(document.querySelector(".kampf,.lost"))return;
@@ -121,10 +120,7 @@ export class App {
     const wasOpen=this.isOpen();this.panel.hidden=true;this.booksButton.setAttribute("aria-expanded","false");
     if(wasOpen)this.booksButton.focus({preventScroll:true});
   }
-  notify(text:string,kind?:LogEntry["kind"]){
-    this.g.toast(text);
-    if(kind&&this.toastBox.lastElementChild instanceof HTMLElement)this.toastBox.lastElementChild.dataset.kind=kind;
-  }
+  notify(text:string,kind?:LogEntry["kind"]){this.g.toast(text,kind);}
   private context(){
     const s=this.s;
     return [day(s),phase(s),s.weather,s.ring,this.g.where,this.g.known.join(","),s.lost].join("|");

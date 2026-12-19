@@ -45,6 +45,8 @@ export class WeltSzene extends Phaser.Scene {
   private lastLamps = "";
   private prompt = document.getElementById("prompt")!;
   private blockedToast = 0;
+  /** On-screen pad for player 1 (Game.move), added to the keys. */
+  virtual: { dx: number; dy: number } = { dx: 0, dy: 0 };
 
   constructor() { super("welt"); }
 
@@ -213,8 +215,9 @@ export class WeltSzene extends Phaser.Scene {
 
   private movePlayer(p: Player, dt: number) {
     const down = (ks: Phaser.Input.Keyboard.Key[]) => ks.some((k) => k.isDown);
-    let dx = (down(p.keys.right) ? 1 : 0) - (down(p.keys.left) ? 1 : 0);
-    let dy = (down(p.keys.down) ? 1 : 0) - (down(p.keys.up) ? 1 : 0);
+    const pad = p.n === 1 ? this.virtual : { dx: 0, dy: 0 };
+    let dx = Math.sign((down(p.keys.right) ? 1 : 0) - (down(p.keys.left) ? 1 : 0) + pad.dx);
+    let dy = Math.sign((down(p.keys.down) ? 1 : 0) - (down(p.keys.up) ? 1 : 0) + pad.dy);
     if (dx || dy) p.path = [];
     else if (p.path.length) {
       const wp = p.path[0]!;
@@ -240,7 +243,7 @@ export class WeltSzene extends Phaser.Scene {
       const t = tileAt(k, tx, ty);
       if (SOLID.has(t)) return;
       if (this.mode === "dorf" && this.inVillageFog(tx, ty)) {
-        if (this.time.now - this.blockedToast > 2500) { this.blockedToast = this.time.now; this.g.toast("Der Nebel steht wie eine Wand. Ohne Auftrag führt kein Weg hinaus."); }
+        if (this.time.now - this.blockedToast > 2500) { this.blockedToast = this.time.now; this.g.toast("Der Nebel steht wie eine Wand. Ohne Auftrag führt kein Weg hinaus.", "fog"); }
         p.path = [];
         return;
       }
@@ -267,6 +270,14 @@ export class WeltSzene extends Phaser.Scene {
     const inGarden = garden.some((b) => tx >= b.x - 1 && tx <= b.x + 3 && ty >= b.y && ty <= b.y + 3.5);
     this.g.where = inGarden ? "garten" : "dorf";
     if (before !== this.g.where) this.app.renderHud();
+  }
+
+  /** Like pressing E: uses the nearest place of that player. */
+  useNearby(n: 1 | 2) {
+    const p = this.players.find((q) => q.n === n);
+    if (!p || this.hooks.blocking()) return;
+    const sp = this.nearSpot(p);
+    if (sp) this.hooks.onSpot(sp, p.n);
   }
 
   feet(p: Player) { return { x: Math.floor(p.sprite.x / TILE), y: Math.floor((p.sprite.y - 3) / TILE) }; }

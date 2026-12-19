@@ -47,3 +47,16 @@ Die UI funktioniert mit dem vorhandenen Spielstand und den vorhandenen Regeln. D
 **Vorschlag:** `type LampNightResult = { lampId: number; ring: number; frame: string; fuelName: string; held: boolean; burnedOut: boolean; day: number }`; im Lauf eine kleine, gespeicherte Liste dieser Ergebnisse bereitstellen.
 
 **Übergang:** Solange eine Laterne existiert, zeigt die UI ihren tatsächlichen `lastNight`-Wert. Abgebrannte Laternen sind nicht mehr als brennend dargestellt; die bestehende Meldung bleibt im Protokoll.
+
+---
+
+## Erledigt (2026-12-19, Engine)
+
+Alle sechs Wünsche sind umgesetzt; die Übergangslösungen in `src/ui/` sind entfernt.
+
+1. `Game.toast(text, kind?)`. main.ts, die Szene und das Lehrbuch geben den Typ mit; der Toast trägt ihn als `data-kind`. Die UI rät nicht mehr.
+2. `PotionForm` (`tincture | powder | salve | smoke | ward_object`) in `src/game/run.ts`, und `toCombatPotion(s, p)` als einzige Übersetzung an der Kampfgrenze (deutscher Formname, Wirkung, ob bekannt). `runFightUi` bekommt fertige Kampf-Fläschchen.
+3. `window.spiel.debugAdvance(sekunden)`: lässt Zeit mit allen Phasenereignissen vergehen (Nächte, Beete), speichert und zeichnet neu. Nur für Tests.
+4. `Game.move(dx, dy)` und `Game.use()` (intern `WorldView.setMove`/`useNearby`): dieselbe Kollision, derselbe Nebel, derselbe Kampfauslöser wie WASD und E. Das Steuerkreuz ruft sie direkt auf, keine künstlichen Tastenereignisse mehr.
+5. `removeTheory(s, id)`; im Notizbuch gibt es „Streichen“. Der Kodex bleibt.
+6. `RunState.lampNights: LampNightResult[]` (die letzten 24): Rahmen, Füllung, gehalten, erloschen, Tag. Der Laternen-Reiter zeigt heruntergebrannte Laternen mit ihrer letzten Nacht.

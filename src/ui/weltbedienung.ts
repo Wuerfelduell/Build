@@ -1,23 +1,16 @@
 import { h } from "./dom.ts";
 
-// Die Szene besitzt die Bewegungs- und Benutzen-Logik. Solange sie keine
-// Zeiger-Schnittstelle für kontinuierliche Bewegung anbietet, reichen diese
-// Bildschirmknöpfe ausschließlich ihre vorhandenen P1-Tasten weiter.
-const KEYS = {
-  up:["w","KeyW",87], left:["a","KeyA",65], down:["s","KeyS",83], right:["d","KeyD",68], use:["e","KeyE",69]
-} as const;
-type Key = keyof typeof KEYS;
-function forward(type:"keydown"|"keyup",key:Key){
-  const [char,code,keyCode]=KEYS[key];
-  window.dispatchEvent(new KeyboardEvent(type,{key:char,code,keyCode,bubbles:true,cancelable:true}));
-}
+// On-screen pad for touch (and the mouse on expeditions). It drives the scene through Game.move/use, which use the
+// same collision, fog and fight rules as WASD and E.
+type Key = "up" | "left" | "down" | "right" | "use";
+export type PadHooks = { move(dx: -1 | 0 | 1, dy: -1 | 0 | 1): void; use(): void };
 
 export class WorldControls {
   readonly root=h("div","world-controls");
   private held=new Set<Key>();
   private timers=new Map<Key,number>();
   private started=new Map<Key,number>();
-  constructor(){
+  constructor(private hooks: PadHooks){
     this.root.setAttribute("role","group");
     this.root.setAttribute("aria-label","Weltsteuerung");
     for(const [key,text,label] of [["up","↑","Nach oben"],["left","←","Nach links"],["use","E","Benutzen"],["right","→","Nach rechts"],["down","↓","Nach unten"]] as const){
@@ -52,12 +45,18 @@ export class WorldControls {
   private press(key:Key){
     if(this.held.has(key)){const timer=this.timers.get(key);if(timer!==undefined)clearTimeout(timer);this.timers.delete(key);return;}
     if(document.querySelector(".kampf,.lost,#panel:not([hidden])"))return;
-    this.held.add(key);this.started.set(key,performance.now());forward("keydown",key);
+    this.held.add(key);this.started.set(key,performance.now());
+    if(key==="use")this.hooks.use();else this.sync();
+  }
+  /** Direction from the held arrows. */
+  private sync(){
+    const d=(a:Key,b:Key)=>((this.held.has(b)?1:0)-(this.held.has(a)?1:0)) as -1|0|1;
+    this.hooks.move(d("left","right"),d("up","down"));
   }
   private release(key:Key){
     const timer=this.timers.get(key);if(timer!==undefined)clearTimeout(timer);
     this.timers.delete(key);this.started.delete(key);
-    if(this.held.delete(key))forward("keyup",key);
+    if(this.held.delete(key)&&key!=="use")this.sync();
   }
   releaseAll(){for(const key of [...this.held])this.release(key);}
   showExpedition(active:boolean){this.root.classList.toggle("expedition",active);}

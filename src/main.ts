@@ -2,7 +2,7 @@
 import { generateCheckedWorld } from "./magic/solver/identify.ts";
 import { GENERATOR_VERSION } from "./magic/index.ts";
 import { loadBrowserContent } from "./game/content-browser.ts";
-import { advance, newRun, type RunState } from "./game/run.ts";
+import { advance, newRun, type LogEntry, type RunState } from "./game/run.ts";
 import { clearRun, loadRun, saveRun } from "./game/save.ts";
 import { award, loadKnown, saveKnown } from "./game/knowledge-general.ts";
 import { App, lostScreen, type Game } from "./ui/app.ts";
@@ -11,9 +11,10 @@ import { startWorld, type WorldView } from "./world/index.ts";
 const loader = document.getElementById("laden")!;
 const toastBox = document.getElementById("toast")!;
 
-function toast(text: string) {
+function toast(text: string, kind: LogEntry["kind"] = "info") {
   const d = document.createElement("div");
   d.textContent = text;
+  d.dataset.kind = kind;
   toastBox.appendChild(d);
   setTimeout(() => d.remove(), 4500);
 }
@@ -58,6 +59,16 @@ async function boot() {
     save: () => saveRun(g.s),
     toast,
     onJourney: (id) => view?.startJourney(id),
+    move: (dx, dy) => view?.setMove(dx, dy),
+    use: () => view?.useNearby(),
+    debugAdvance: (seconds) => {
+      const before = g.s.log.length;
+      advance(g.s, seconds, content);
+      for (const e of g.s.log.slice(before).slice(-3)) if (e.kind !== "info") toast(e.text, e.kind);
+      g.save();
+      app.renderHud();
+      app.render();
+    },
     newRun: async () => {
       clearRun();
       g.s = await makeRun(content);
@@ -99,7 +110,7 @@ async function boot() {
     while (g.s.achievements.length) {
       const a = g.s.achievements.shift()!;
       const e = award(g.known, a);
-      if (e) { g.known = [...g.known, e.id]; saveKnown(g.known); toast(`Lehrbuch: ${e.text}`); }
+      if (e) { g.known = [...g.known, e.id]; saveKnown(g.known); toast(`Lehrbuch: ${e.text}`, "win"); }
     }
   };
 
@@ -112,7 +123,7 @@ async function boot() {
     if (!g.paused && !g.s.lost && !view?.blocking()) {
       const logBefore = g.s.log.length;
       advance(g.s, dt, content);
-      for (const e of g.s.log.slice(logBefore)) if (e.kind !== "info") toast(e.text);
+      for (const e of g.s.log.slice(logBefore)) if (e.kind !== "info") toast(e.text, e.kind);
       if (g.s.log.length !== logBefore) app.render();
     }
     harvestAchievements();

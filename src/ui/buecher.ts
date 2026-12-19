@@ -83,7 +83,8 @@ export class Books {
     return h("section","lamps",heading("Nebellaternen"),card(h("h3","","Der Nebel an diesem Ring"),front.length?h("ul","front",...front):empty("Still.")),
       card(progress,h("p","","3 brennende Laternen öffnen den nächsten Ring."),h("p","small dim",`${lamps.length} entzündet · ${working} hielten letzte Nacht. Sie müssen in derselben Nacht halten.`)),
       h("h3","","Brennende Laternen"),...s.lamps.map(l=>card(h("div","item-head",icon("lantern"),h("strong","","Laterne im "+VESSELS.find(x=>x.id===l.frame)?.name+"-Gestell")),h("p","",l.fuel.name+" · "+potionReading(s,l.fuel)),h("p","dim",`Ring ${l.ring} · noch ${l.nightsLeft} ${l.nightsLeft===1?"Nacht":"Nächte"}`),h("p",l.lastNight===true?"success":l.lastNight===false?"danger":"dim","Letzte Nacht: "+(l.lastNight===null?"noch nicht erprobt":l.lastNight?"hielt":"flackerte")))),
-      s.lamps.length?null:empty("Keine Laterne brennt."),card(h("h3","","Laterne anzünden"),field("Fläschchen",fuel),field("Rahmen",frame),
+      s.lamps.length?null:empty("Keine Laterne brennt."),
+      ...(()=>{const out=s.lampNights.filter(n=>n.burnedOut).slice(-5).reverse();return out.length?[h("h3","","Heruntergebrannt"),...out.map(n=>card(h("div","item-head",icon("lantern"),h("strong","",`${n.fuelName} im ${VESSELS.find(x=>x.id===n.frame)?.name??n.frame}-Gestell`)),h("p",n.held?"success":"danger",`Letzte Nacht (Tag ${n.day}): ${n.held?"hielt":"flackerte"}, dann erloschen.`)))]:[];})(),card(h("h3","","Laterne anzünden"),field("Fläschchen",fuel),field("Rahmen",frame),
       potion&&frame.value?h("p","notice",lampTest(s,potion,frame.value)?"Es könnte halten.":"Es wird nicht halten."):empty("Du brauchst Brennstoff."),button("Anzünden",()=>{const r=lightLamp(s,Number(fuel.value),frame.value);v.changed(r.text,r.ok?"win":"fog");},{disabled:!potion||!frame.value,cls:"primary",key:"light"})));
   }
   textbook(v:View) {

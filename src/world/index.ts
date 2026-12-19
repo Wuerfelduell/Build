@@ -4,13 +4,18 @@ import Phaser from "phaser";
 import { spawnCreature, startFight } from "../combat/fight.ts";
 import { KAMPF } from "../combat/werte.ts";
 import { afterFight, arrive, endJourney, find, startJourney } from "../game/journey.ts";
-import { speak, villagerOf } from "../game/run.ts";
+import { speak, toCombatPotion, villagerOf } from "../game/run.ts";
 import type { App, Game } from "../ui/app.ts";
 import { runFightUi } from "../ui/kampf.ts";
 import type { Spot } from "./karte.ts";
 import { WeltSzene } from "./szene.ts";
 
-export type WorldView = { startJourney(requestId: number): void; reset(): void; blocking(): boolean };
+export type WorldView = {
+  startJourney(requestId: number): void; reset(): void; blocking(): boolean;
+  /** Pointer/pad movement for player 1 (UI wish 4): same rules as WASD. */
+  setMove(dx: -1 | 0 | 1, dy: -1 | 0 | 1): void;
+  useNearby(): void;
+};
 
 export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   let fighting = false;
@@ -39,32 +44,32 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
       case "beet": g.where = "garten"; app.renderHud(); app.open("vorrat"); break;
       case "brunnen": g.where = "dorf"; app.open("vorrat"); break;
       case "laterne": app.open("laternen"); break;
-      case "kapelle": g.toast("In der Kapelle ist es kalt. Auf dem Pult liegt das Lehrbuch, das keiner geschrieben hat."); app.open("lehrbuch"); break;
+      case "kapelle": g.toast("In der Kapelle ist es kalt. Auf dem Pult liegt das Lehrbuch, das keiner geschrieben hat.", "fog"); app.open("lehrbuch"); break;
       case "haus": {
         const v = s.villagers.find((x) => x.house === sp.index);
         const def = v && villagerOf(g.c, v.id);
-        if (!v || !def || v.lost) { g.toast("Die Tür ist zu. Dahinter ist es still."); break; }
+        if (!v || !def || v.lost) { g.toast("Die Tür ist zu. Dahinter ist es still.", "fog"); break; }
         const line = speak(s, g.c, def, "greeting", {});
-        if (line) g.toast(`${def.name}: ${line}`);
+        if (line) g.toast(`${def.name}: ${line}`, "voice");
         app.open("anliegen");
         break;
       }
       case "tor":
-        if (scene!.mode === "pfad") { g.toast("Du gehst zurück nach Letzthof."); goHome(); break; }
+        if (scene!.mode === "pfad") { g.toast("Du gehst zurück nach Letzthof.", "info"); goHome(); break; }
         if (s.journey) { resume(); break; }
-        g.toast("Ohne Auftrag führt kein Pfad hinaus. Frag die Leute, was sie brauchen.");
+        g.toast("Ohne Auftrag führt kein Pfad hinaus. Frag die Leute, was sie brauchen.", "fog");
         app.open("anliegen");
         break;
       case "ziel": {
         const text = arrive(s, g.c);
-        if (text) g.toast(text);
+        if (text) g.toast(text, "voice");
         app.render();
         g.save();
         break;
       }
       case "fund": {
         const text = find(s, sp.index ?? 0);
-        if (text) { g.toast(text); scene!.takeFund(sp.index ?? 0); }
+        if (text) { g.toast(text, "win"); scene!.takeFund(sp.index ?? 0); }
         break;
       }
     }
@@ -89,7 +94,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
     const ring = Math.min(j.ring, s.ring);
     const c = spawnCreature(s.world, ring, `${j.requestId}:${tile.x},${tile.y}`);
     const f = startFight(s.world, ring, c, keeperHp, `${s.seed}:${s.time}`);
-    const potions = s.potions.map((p) => ({ id: p.id, name: p.name, form: p.form, exp: p.exp, effect: p.effect, known: !!p.effect && s.knownEffects.includes(p.effect) }));
+    const potions = s.potions.map((p) => toCombatPotion(s, p));
     runFightUi(f, potions, (done) => {
       fighting = false;
       keeperHp = Math.max(1, done.keeper.hp);
@@ -123,10 +128,12 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
     startJourney(id) {
       sceneNow();
       const r = startJourney(g.s, g.c, id);
-      g.toast(r.text);
+      g.toast(r.text, r.ok ? "fog" : "info");
       if (r.ok) { keeperHp = KAMPF.keeperHp; resume(); g.save(); }
     },
     reset() { sceneNow(); keeperHp = KAMPF.keeperHp; scene!.showDorf(); },
     blocking: () => fighting,
+    setMove(dx, dy) { sceneNow().virtual = { dx, dy }; },
+    useNearby() { sceneNow().useNearby(1); },
   };
 }

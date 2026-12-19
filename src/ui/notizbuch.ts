@@ -1,7 +1,7 @@
 import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, HEAT_LABEL, MOON_LABEL, PHASE_LABEL, PROCESS_LABEL, TAG_LABEL, WEATHER_LABEL, describeLaw, describeObservation, vesselById, type Channel, type Phase, type Reading } from "../magic/index.ts";
 import { LAW_TAGS } from "../magic/grammar/tags.ts";
 import { describeTheory, type Fact, type Theory } from "../game/knowledge.ts";
-import { addTheory, matName, theoryStatus, writeCodex, type RunState, type TheoryInput } from "../game/run.ts";
+import { addTheory, matName, theoryStatus, writeCodex, type RunState, type TheoryInput, removeTheory } from "../game/run.ts";
 import { button, card, empty, field, h, heading, row, select, type Option } from "./dom.ts";
 import { channelOptions, vesselOptions, type View } from "./views.ts";
 
@@ -89,7 +89,8 @@ export class Notebook {
       return card(h("span","stamp status-"+r.status, r.status),h("p","theory-text "+(r.status==="widerlegt"?"struck":""),describeTheory(t,s.world,ch=>CHANNEL_LABEL[ch],id=>matName(s,id))),
         r.killer !== undefined ? h("p","danger small","Widerlegt durch Befund #"+r.killer) : null,
         r.note ? h("p","dim small",r.note) : null,
-        r.status==="bewiesen" && r.lawId && !s.codex.includes(r.lawId) ? button("In den Kodex schreiben",()=>{const result=writeCodex(s,t);v.changed(result.text,result.ok?"win":"info");},{key:"codex-"+t.id,cls:"primary"}) : null);
+        r.status==="bewiesen" && r.lawId && !s.codex.includes(r.lawId) ? button("In den Kodex schreiben",()=>{const result=writeCodex(s,t);v.changed(result.text,result.ok?"win":"info");},{key:"codex-"+t.id,cls:"primary"}) : null,
+        button("Streichen",()=>{if(removeTheory(s,t.id))v.changed("Theorie gestrichen.","info");},{key:"strike-"+t.id,cls:"quiet small",title:"Aus dem Notizbuch streichen (der Kodex bleibt)"}));
     });
     return h("div","page-inner",h("h3","","Theorien ("+s.theories.length+")"), ...items, !items.length?empty("Noch keine Theorien. Schreib eine Vermutung auf."):null,this.builder(v));
   }

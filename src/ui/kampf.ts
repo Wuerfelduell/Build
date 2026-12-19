@@ -1,5 +1,4 @@
 import { EFFECTS } from "../magic/index.ts";
-import { FORM_NAME } from "../game/run.ts";
 import { KAMPF, QTE, WINDOW, type Grade } from "../combat/werte.ts";
 import { canAct, endRound, enemyPlan, enemyResolve, judgeDefense, judgeTiming, makeZone, playerAct, potionAction, tells, type Action, type Fight, type PotionLike } from "../combat/fight.ts";
 import { button, empty, h, meter, row } from "./dom.ts";
@@ -66,8 +65,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
     const usable=potions.filter(p=>!f.spent.includes(p.id));
     const choices=h("div","fight-potions");
     for(const p of usable){
-      // Der Spielstand serialisiert Form-IDs; die Kampfregeln verwenden deutsche Formnamen.
-      const potion={...p,form:FORM_NAME[p.form]??p.form};
+      const potion=p; // toCombatPotion already gives the German form name the fight rules use
       const verb=potionAction(potion.form)==="throw"?"werfen":potion.form==="Salbe"?"auftragen":potion.form==="Bannding"?"hinlegen":"trinken";
       const a:Action=potionAction(potion.form)==="throw"?{kind:"throw",potion,grade:"good"}:{kind:"use",potion};
       const why=canAct(f,a), cost=a.kind==="throw"?(potion.form==="Rauch"?KAMPF.smokeCost:KAMPF.throwCost):KAMPF.drinkCost;

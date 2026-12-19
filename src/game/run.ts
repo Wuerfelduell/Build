@@ -14,7 +14,7 @@ import { SECONDS_PER_MINUTE, dayOf, moonOf, phaseOf } from "./clock.ts";
 import type { GameContent, Request, Villager } from "./content.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 export type Potion = {
   readonly id: number;
@@ -22,7 +22,7 @@ export type Potion = {
   readonly exp: Experiment;
   readonly effect: EffectId | null;
   readonly potency: number;
-  readonly form: string;
+  readonly form: PotionForm;
   /** Side effects as archetype ids (lowercase, as the request format uses them). */
   readonly sides: readonly string[];
   readonly tags: readonly string[];
@@ -44,6 +44,8 @@ export type ActiveRequest = {
 };
 
 export type Lamp = { readonly id: number; readonly ring: number; readonly frame: string; readonly fuel: Potion; nightsLeft: number; lastNight: boolean | null };
+/** What one lamp did on one night; kept after it burns out (UI wish 6). */
+export type LampNightResult = { readonly lampId: number; readonly ring: number; readonly frame: string; readonly fuelName: string; readonly held: boolean; readonly burnedOut: boolean; readonly day: number };
 export type Bed = { material: string | null; planted: number };
 export type VillagerState = { readonly id: string; trust: number; patience: number; lost: boolean; readonly house: number };
 export type LogEntry = { readonly day: number; readonly time: string; readonly text: string; readonly kind: "info" | "danger" | "win" | "fog" | "voice" };
@@ -69,6 +71,8 @@ export type RunState = {
   requests: ActiveRequest[];
   villagers: VillagerState[];
   lamps: Lamp[];
+  /** The last nights' lamp results, newest last (at most 24). */
+  lampNights: LampNightResult[];
   beds: Bed[];
   fog: number;
   housesLost: number;
@@ -86,8 +90,15 @@ export type RunState = {
   usedLines: string[];
 };
 
-export const FORM_ID: Record<string, string> = { Tinktur: "tincture", Pulver: "powder", Salbe: "salve", Rauch: "smoke", Bannding: "ward_object" };
-export const FORM_NAME: Record<string, string> = Object.fromEntries(Object.entries(FORM_ID).map(([k, v]) => [v, k]));
+/** Potion forms as the run stores them (and the request format uses them). The magic and combat use the German names. */
+export type PotionForm = "tincture" | "powder" | "salve" | "smoke" | "ward_object";
+export const FORM_ID: Record<string, PotionForm> = { Tinktur: "tincture", Pulver: "powder", Salbe: "salve", Rauch: "smoke", Bannding: "ward_object" };
+export const FORM_NAME: Record<PotionForm | string, string> = { tincture: "Tinktur", powder: "Pulver", salve: "Salbe", smoke: "Rauch", ward_object: "Bannding" };
+
+/** A potion as the fight sees it: German form name, plus what the keeper knows about it (UI wish 2). */
+export function toCombatPotion(s: RunState, p: Potion): { id: number; name: string; form: string; exp: Experiment; effect: EffectId | null; known: boolean } {
+  return { id: p.id, name: p.name, form: FORM_NAME[p.form] ?? p.form, exp: p.exp, effect: p.effect, known: !!p.effect && s.knownEffects.includes(p.effect) };
+}
 
 const fmtTime = (t: number) => {
   const f = (t % BALANCE.daySeconds) / BALANCE.daySeconds;
@@ -129,6 +140,7 @@ export function newRun(seed: string, content: GameContent, opts: { world?: World
     requests: [],
     villagers: content.villagers.filter((v) => v.ring === 0).map((v, i) => ({ id: v.id, trust: v.trust, patience: v.patience, lost: false, house: i })),
     lamps: [],
+    lampNights: [],
     beds: Array.from({ length: BALANCE.gardenBeds }, () => ({ material: null, planted: 0 })),
     fog: BALANCE.fogStart,
     housesLost: 0,
@@ -203,6 +215,13 @@ export function addTheory(s: RunState, t: TheoryInput): Theory {
   const th = { ...t, id: s.nextId++ } as Theory;
   s.theories.push(th);
   return th;
+}
+
+/** Strikes a theory from the notebook (UI wish 5). Laws already written into the codex stay. */
+export function removeTheory(s: RunState, theoryId: number): boolean {
+  const before = s.theories.length;
+  s.theories = s.theories.filter((t) => t.id !== theoryId);
+  return s.theories.length < before;
 }
 
 export function theoryStatus(s: RunState, t: Theory): TheoryResult {
@@ -500,7 +519,9 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     l.lastNight = lampTest(s, l.fuel, l.frame, { ...conditions(s), phase: "night" });
     if (l.lastNight) working++;
     l.nightsLeft--;
+    s.lampNights.push({ lampId: l.id, ring: l.ring, frame: l.frame, fuelName: l.fuel.name, held: l.lastNight, burnedOut: l.nightsLeft <= 0, day: d - 1 });
   }
+  s.lampNights = s.lampNights.slice(-24);
   const out = s.lamps.filter((l) => l.nightsLeft <= 0);
   if (out.length) log(s, `${out.length === 1 ? "Eine Laterne ist" : `${out.length} Laternen sind`} heruntergebrannt.`, "fog");
   s.lamps = s.lamps.filter((l) => l.nightsLeft > 0);
