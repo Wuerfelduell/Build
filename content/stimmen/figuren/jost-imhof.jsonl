@@ -1,0 +1,4 @@
+{"id": "fig.jost-imhof.001", "occasion": "greeting", "feeling": "*", "stance": "*", "text": "Meister. Du bist der Meister. Sie hat's mir heut früh gesagt. Ich merk's mir bis Mittag.", "villager": "bewohner:jost-imhof"}
+{"id": "fig.jost-imhof.002", "occasion": "directions", "feeling": "*", "stance": "*", "text": "{ZumZiel}? Den kenn ich. Ich weiß nicht, woher. Nicht stehen bleiben, und nicht umdrehen, wenn's ruft.", "villager": "bewohner:jost-imhof", "secret": "die-karten"}
+{"id": "fig.jost-imhof.003", "occasion": "journey_back", "feeling": "*", "stance": "*", "text": "Du warst {AmZiel}. Stand da einer? Sag nicht, wie er aussah. Ich will's nicht wissen.", "villager": "bewohner:jost-imhof", "secret": "der-andere"}
+{"id": "fig.jost-imhof.004", "occasion": "fog_fear", "feeling": "*", "stance": "*", "text": "Ich geh heut nicht vor die Tür. Draußen wartet einer, dass ich Platz mache.", "villager": "bewohner:jost-imhof", "secret": "der-andere"}

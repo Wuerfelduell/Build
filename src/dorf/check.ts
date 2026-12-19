@@ -100,6 +100,7 @@ export function checkContent(c: Content, opts: { target?: number } = {}) {
       for (const k of s.knownBy) if (!ids.has(k)) add("warning", "UNKNOWN_PERSON", w, `Geheimnis „${s.id}“: ${k} gibt es (noch) nicht.`);
       if (s.knownBy.includes(w)) add("error", "SELF_REFERENCE", w, `Geheimnis „${s.id}“: knownBy enthält die Person selbst.`);
     }
+    for (const [t, st] of Object.entries(v.routine ?? {})) if (st?.reveals !== undefined && !sids.has(st.reveals)) add("error", "UNKNOWN_SECRET", w, `routine.${t}.reveals „${st.reveals}“ ist kein eigenes Geheimnis.`);
     if (!sids.has(v.standingLie.protects)) add("error", "LIE_PROTECTS_NOTHING", w, `standingLie.protects „${v.standingLie.protects}“ ist kein eigenes Geheimnis.`);
     for (const b of v.bonds) {
       if (!ids.has(b.to)) add("warning", "UNKNOWN_PERSON", w, `Bindung zu ${b.to}, die es (noch) nicht gibt.`);

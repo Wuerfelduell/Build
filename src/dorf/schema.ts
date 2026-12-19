@@ -1,8 +1,8 @@
 import {
   BOND_KINDS, CONSEQUENCES, DESTINATIONS, DOMAINS, EFFECTS, FEELINGS, FOG_RELATIONS, FORMS, HINT_DISTORTIONS, HINT_TOPICS, JOURNEY_TASKS,
-  MATERIAL_TAGS, NAME_STYLES, OCCASIONS, PAYMENTS, PROBLEM_HONESTY, REWARD_KINDS, SIDE_EFFECTS, TAGS, TEMPERAMENTS, TIERS, TIMES,
+  MATERIAL_TAGS, NAME_STYLES, OCCASIONS, PAYMENTS, PLACES, PROBLEM_HONESTY, REWARD_KINDS, SIDE_EFFECTS, TAGS, TEMPERAMENTS, TIERS, TIMES,
   type Destination, type Domain, type Effect, type Form, type Feeling, type FogRelation, type MaterialTag, type Occasion, type SideEffect, type Tag,
-  type Temperament, type TimeOfDay,
+  type Place, type Temperament, type TimeOfDay,
 } from "./vocab.ts";
 
 // Data shapes of the village layer (Bewohner, Anliegen, Textbausteine) plus a small validator with
@@ -49,7 +49,14 @@ export type Villager = {
   domains: Domain[];
   problemHonesty: (typeof PROBLEM_HONESTY)[number];
   lore: { topics: (typeof HINT_TOPICS)[number][]; distortions: (typeof HINT_DISTORTIONS)[number][]; source: string };
+  /**
+   * Daily routine (optional): where the person is at each time of day and what someone watching sees.
+   * `reveals` names one of her secrets that this sight gives away to a keeper who looks closely.
+   */
+  routine?: Partial<Record<TimeOfDay, RoutineStep>>;
 };
+
+export type RoutineStep = { at: Place; does: string; reveals?: string };
 
 export type Constraint =
   | { kind: "forbidTag"; tag: MaterialTag; clues: string[] }
@@ -172,7 +179,7 @@ const TAG_KEYS = Object.keys(TAGS) as Tag[];
 
 export function parseVillager(slugName: string, v: unknown, issues: Issue[] = []): Villager | null {
   const c: Ctx = { issues, path: "" };
-  const o = obj(c, v, ["tier", "ring", "name", "sex", "age", "trade", "home", "temperament", "fog", "secrets", "standingLie", "quirks", "voice", "voiceRules", "price", "bonds", "trust", "patience", "domains", "problemHonesty", "lore"]);
+  const o = obj(c, v, ["tier", "ring", "name", "sex", "age", "trade", "home", "temperament", "fog", "secrets", "standingLie", "quirks", "voice", "voiceRules", "price", "bonds", "trust", "patience", "domains", "problemHonesty", "lore"], ["routine"]);
   if (o === null) return null;
   const before = issues.length;
   const vr = obj(at(c, "voiceRules"), o.voiceRules, [], ["address", "nameStyle", "prefixes", "suffixes", "affixChance", "forbiddenTags", "replace"]) ?? {};
@@ -238,6 +245,17 @@ export function parseVillager(slugName: string, v: unknown, issues: Issue[] = []
       source: text(at(c, "lore.source"), lore.source, 300),
     },
   };
+  if (o.routine !== undefined) {
+    const r = obj(at(c, "routine"), o.routine, [], TIMES) ?? {};
+    const routine: Partial<Record<TimeOfDay, RoutineStep>> = {};
+    for (const t of TIMES) {
+      if (r[t] === undefined) continue;
+      const c2 = at(c, `routine.${t}`);
+      const st = obj(c2, r[t], ["at", "does"], ["reveals"]) ?? {};
+      routine[t] = { at: oneOf(at(c2, "at"), st.at, PLACES), does: text(at(c2, "does"), st.does, 300), ...(st.reveals === undefined ? {} : { reveals: slug(at(c2, "reveals"), st.reveals) }) };
+    }
+    result.routine = routine;
+  }
   return issues.length === before ? result : null;
 }
 

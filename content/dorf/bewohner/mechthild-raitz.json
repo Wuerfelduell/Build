@@ -1,0 +1,130 @@
+{
+  "tier": "settler",
+  "ring": 2,
+  "name": "Mechthild Raitz",
+  "sex": "f",
+  "age": 15,
+  "trade": "Laternenträgerin",
+  "home": "Kommt aus dem Nebel mit nichts als einer Laterne. Schläft in der Werkstatt unter der Werkbank, wenn man sie lässt, sonst im Glockenstuhl.",
+  "temperament": "cold",
+  "fog": "touched",
+  "secrets": [
+    {
+      "id": "der-docht",
+      "text": "In ihrer Laterne steckt kein Docht, sondern ein Fingerknochen. Sie hat ihn aus dem Laternenhaus ihres Dorfs mitgenommen, in der Nacht, als dort das Licht ausging. Sie glaubt: Solange er nicht brennt, findet der Nebel sie nicht.",
+      "severity": 4,
+      "knownBy": []
+    },
+    {
+      "id": "ihr-dorf",
+      "text": "In ihrem Dorf war sie diejenige, die die Lampen am Rand angezündet hat. In der letzten Nacht hat sie eine ausgelassen, weil sie müde war. Am Morgen war nur noch sie da.",
+      "severity": 5,
+      "knownBy": []
+    }
+  ],
+  "standingLie": {
+    "claim": "Die ist kaputt. Ich trag sie nur, weil sie von meiner Mutter ist.",
+    "protects": "der-docht"
+  },
+  "quirks": [
+    {
+      "text": "Weiß bei jeder Laterne im Dorf, wie lange sie noch brennt, auf die Stunde genau, ohne hinzusehen.",
+      "behaviour": "Sie sagt dir, welche Laterne heute Nacht ausgeht. Wer auf sie hört, verliert keine Nacht an eine leere Laterne."
+    },
+    {
+      "text": "Lässt niemanden ihre Laterne anfassen, und wer es versucht, dem zeigt sie die Zähne wie ein Hund.",
+      "behaviour": "Wenn die Laterne je angezündet wird, kommt in der Nacht darauf etwas aus dem zweiten Ring bis an die Werkstatt."
+    }
+  ],
+  "voice": {
+    "syntax": "Spricht wenig, sachlich, wie jemand, der schon zu viel erklärt hat. Zählt Dinge auf. Nie ein Wort über sich.",
+    "favouriteWord": "aus",
+    "tic": "Hebt die Laterne kurz an und schaut hinein, bevor sie antwortet.",
+    "sampleLines": [
+      "Die am Nordweg geht heut Nacht aus. Kurz nach zwei.",
+      "Bei uns hatten wir vierzehn. Ihr habt zu wenig.",
+      "Fass sie nicht an."
+    ]
+  },
+  "voiceRules": {
+    "address": "",
+    "nameStyle": "firstname",
+    "prefixes": [],
+    "suffixes": [],
+    "affixChance": 0,
+    "forbiddenTags": [
+      "drink",
+      "flirt",
+      "crude",
+      "violence",
+      "old",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "labour",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "eine Laterne, die nie gebrannt hat",
+    "favourAsk": "Mein Dorf liegt im zweiten Ring. Das Laternenhaus steht noch. Geh hin und zünd die vierzehnte Lampe an, die ich ausgelassen hab. Sieh nicht in die Häuser."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:agnes-ruoff",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Sie erkennen sich: beide die Letzten von irgendwo. Sie reden nie darüber. Sie gehen beide nicht an den Brunnen."
+    },
+    {
+      "to": "bewohner:ambros-zehnder",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Der Mesner lässt sie im Glockenstuhl schlafen und fragt nichts. Er hört nachts mit ihr zusammen nach dem Brunnen."
+    }
+  ],
+  "trust": -20,
+  "patience": 3,
+  "domains": [
+    "fog",
+    "child",
+    "mind"
+  ],
+  "problemHonesty": "often",
+  "lore": {
+    "topics": [
+      "fog",
+      "time",
+      "vessel"
+    ],
+    "distortions": [
+      "true",
+      "partial"
+    ],
+    "source": "Hat in ihrem Dorf jeden Abend die Lampen gefüllt und weiß, was eine Nacht lang hält und was nicht."
+  },
+  "routine": {
+    "dawn": {
+      "at": "rand",
+      "does": "Geht die Laternen am Rand ab und berührt jede am Pfahl, ohne Licht zu machen."
+    },
+    "day": {
+      "at": "werkstatt",
+      "does": "Sitzt auf der Werkstattschwelle und schaut zu, die Laterne auf den Knien."
+    },
+    "dusk": {
+      "at": "kapelle",
+      "does": "Steigt in den Glockenstuhl. Die Laterne hält sie mit dem Körper vom Fenster weg.",
+      "reveals": "der-docht"
+    },
+    "night": {
+      "at": "kapelle",
+      "does": "Wach, oben. Zählt die Lichter im Dorf, laut, und stockt bei vierzehn.",
+      "reveals": "ihr-dorf"
+    }
+  }
+}

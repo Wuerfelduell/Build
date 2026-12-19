@@ -40,6 +40,7 @@ Eine Datei pro Person. Der Dateiname ist die ID: `wendelin-faehr.json` ist `bewo
 | `patience` | 1 bis 10: wie viele vergeigte oder liegen gelassene Anliegen, bis sie nicht mehr kommt. |
 | `domains` | Welche Anliegen sie bringt (mindestens 1): `water`, `livestock`, `field`, `body`, `mind`, `child`, `house`, `dead`, `trade`, `fog`, `visitor`. |
 | `problemHonesty` | `never`, `sometimes`, `often`: wie oft sie über ihr eigenes Anliegen lügt oder etwas verschweigt. |
+| `routine` | Freiwillig, aber erwünscht: Tagesablauf. `{ dawn, day, dusk, night }`, jedes `{ at, does, reveals? }`. `at`: wo sie ist (`haus`, `werkstatt`, `brunnen`, `kapelle`, `kraemer`, `schaenke`, `beet`, `tor`, `rand`, `schmiede`, `backstube`, `friedhof`, `unterwegs`). `does`: was man sieht, wenn man hinschaut, ein Satz, konkret. `reveals`: die `id` eines eigenen Geheimnisses, das dieser Anblick verrät. Mindestens ein Zeitpunkt sollte etwas verraten: Wer die Leute beobachtet, soll mehr wissen als wer nur fragt. |
 | `lore` | Was sie über Magie weiß. `topics`: worüber sie Hinweise geben kann (`vessel`, `time`, `weather`, `moon`, `order`, `dose`, `process`, `fog`, `tag:metal`, `tag:salt`, … siehe vocab). `distortions`: wie sie es verbiegt, mindestens eins von `true`, `partial`, `shifted`, `inverted`, `superstition`. `source`: woher sie es hat, ein Satz. |
 
 Regeln, die die Prüfung erzwingt: `standingLie.protects` ist ein eigenes Geheimnis; settler haben `ring` ab 1; unter 18 keine `love`-Bindung; keine Zahlungsart zugleich in `takes` und `insultedBy`; kein Siezen in den Beispielsätzen.

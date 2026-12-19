@@ -1,0 +1,56 @@
+// Request coverage across seeds (Seb: "Am wichtigsten ist es, dass alles lösbar ist").
+// Worlds differ per seed (which effects exist, which laws), so a request is not solvable in every world.
+// The game only offers solvable ones; this report shows, per request, in how many worlds it can be
+// solved at its own ring, and per seed and ring how many requests are on offer (enough to fill the
+// workshop's queue?). Checked worlds are cached in tools/.cache/ (slow to make, fast to reuse).
+//   npm run anliegen -- [seeds=8] [offset=0]
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { loadContent } from "../src/dorf/load.ts";
+import { generateSolvableWorld } from "../src/magic/solver/identify.ts";
+import { GENERATOR_VERSION } from "../src/magic/grammar/invariants.ts";
+import { MATERIAL_POOL } from "../src/magic/grammar/materials.ts";
+import { newRun, solvable } from "../src/game/run.ts";
+import { BALANCE } from "../src/game/balance.ts";
+import type { World } from "../src/magic/types.ts";
+
+const n = Number(process.argv[2] ?? 8), off = Number(process.argv[3] ?? 0);
+const content = loadContent();
+const dir = new URL("./.cache/", import.meta.url);
+mkdirSync(dir, { recursive: true });
+
+function world(seed: string): World {
+  // The pool size is part of the key: a new material reshuffles every world
+  const f = new URL(`welt-${GENERATOR_VERSION}-p${MATERIAL_POOL.length}-${seed}.json`, dir);
+  if (existsSync(f)) return JSON.parse(readFileSync(f, "utf8")) as World;
+  const w = generateSolvableWorld(seed).world;
+  writeFileSync(f, JSON.stringify(w));
+  return w;
+}
+
+const hits = new Map<string, number>(content.requests.map((r) => [r.id, 0]));
+const short: string[] = [];
+for (let i = off; i < off + n; i++) {
+  const seed = `ANLIEGEN-${i}`;
+  const w = world(seed);
+  const row: string[] = [];
+  for (let r = 0; r < 4; r++) {
+    const s = newRun(seed, { ...content, requests: [] }, { world: w });
+    s.ring = r;
+    const open = content.requests.filter((q) => q.ring <= r);
+    const ok = open.filter((q) => solvable(s, q));
+    for (const q of ok) if (q.ring === r) hits.set(q.id, hits.get(q.id)! + 1);
+    const need = r === 0 ? BALANCE.startRequests + 2 : BALANCE.maxOpenRequests + 2;
+    if (ok.length < need) short.push(`${seed} Ring ${r}: nur ${ok.length} lösbar (Ziel ${need})`);
+    row.push(`R${r} ${ok.length}/${open.length}`);
+  }
+  console.log(`${seed}: ${row.join(" · ")}`);
+}
+console.log("\nPro Anliegen: in wie vielen Welten an seinem eigenen Ring lösbar");
+for (const q of [...content.requests].sort((a, b) => a.ring - b.ring || a.id.localeCompare(b.id))) {
+  const h = hits.get(q.id)!;
+  console.log(`  ${h === 0 ? "NIE " : h < n / 2 ? "SELTEN" : "    "} R${q.ring} ${q.id.padEnd(28)} ${h}/${n}  (${q.needs.anyOf.join(", ")})`);
+}
+if (short.length) console.log(`\nZu wenig Auswahl:\n  ${short.join("\n  ")}`);
+const never = [...hits].filter(([, h]) => h === 0);
+console.log(never.length ? `\n${never.length} Anliegen in keiner Welt lösbar.` : "\nJedes Anliegen ist in mindestens einer Welt lösbar.");
+process.exit(never.length ? 1 : 0);

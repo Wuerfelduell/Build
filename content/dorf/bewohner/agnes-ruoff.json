@@ -19,10 +19,15 @@
       "id": "die-kinder",
       "text": "Trägt eine Schnur mit elf Knoten um den Hals. Für jedes Kind, das sie geholt hat und das nicht geblieben ist. Der letzte Knoten ist frisch.",
       "severity": 3,
-      "knownBy": ["bewohner:kaspar-imhof"]
+      "knownBy": [
+        "bewohner:kaspar-imhof"
+      ]
     }
   ],
-  "standingLie": { "claim": "Ich bin aus dem Süden. Bin dem Weg gefolgt, bis er aufgehört hat.", "protects": "woher" },
+  "standingLie": {
+    "claim": "Ich bin aus dem Süden. Bin dem Weg gefolgt, bis er aufgehört hat.",
+    "protects": "woher"
+  },
   "quirks": [
     {
       "text": "Ihr Atem dampft nicht, auch nicht im Frost.",
@@ -47,28 +52,86 @@
     "address": "",
     "nameStyle": "full",
     "prefixes": [],
-    "suffixes": ["Sauber."],
+    "suffixes": [
+      "Sauber."
+    ],
     "affixChance": 0.1,
-    "forbiddenTags": ["laugh", "flirt", "religious"],
+    "forbiddenTags": [
+      "laugh",
+      "flirt",
+      "religious"
+    ],
     "replace": []
   },
   "price": {
-    "takes": ["goods", "favour"],
-    "insultedBy": ["gossip"],
+    "takes": [
+      "goods",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
     "favourite": "ein Säckchen Asche aus einem Herd, in dem nie Fleisch gebraten wurde",
     "favourAsk": "Geh in die Kate am Moor, wo ich hergekommen bin, und bring mir das Kästchen unter der Schwelle. Mach es nicht auf."
   },
   "bonds": [
-    { "to": "bewohner:gerlinde-haas", "kind": "feud", "strength": 4, "note": "Weiß, dass jemand das Wasser verdorben hat, und sieht die Wirtin dabei zu lange an." },
-    { "to": "bewohner:kaspar-imhof", "kind": "owed", "strength": 2, "note": "Hat dem Jungen den Arm gerichtet. Will nichts dafür, sagt sie." }
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "feud",
+      "strength": 4,
+      "note": "Weiß, dass jemand das Wasser verdorben hat, und sieht die Wirtin dabei zu lange an."
+    },
+    {
+      "to": "bewohner:kaspar-imhof",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Hat dem Jungen den Arm gerichtet. Will nichts dafür, sagt sie."
+    },
+    {
+      "to": "bewohner:walburga-imhof",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Hat Jost untersucht. Hat gesagt: „Sauber.“ Hat nicht gesagt, wessen Puls sie da gefühlt hat."
+    }
   ],
   "trust": -25,
   "patience": 2,
-  "domains": ["body", "child", "dead"],
+  "domains": [
+    "body",
+    "child",
+    "dead"
+  ],
   "problemHonesty": "never",
   "lore": {
-    "topics": ["tag:ash", "tag:fogtouched", "process", "dose"],
-    "distortions": ["true"],
+    "topics": [
+      "tag:ash",
+      "tag:fogtouched",
+      "process",
+      "dose"
+    ],
+    "distortions": [
+      "true"
+    ],
     "source": "Hat draußen überlebt. Weiß, was im Nebel hält und was zerfällt, und sagt es nur, wenn man genau fragt."
+  },
+  "routine": {
+    "dawn": {
+      "at": "backstube",
+      "does": "Holt ein Brot und prüft der Bäckerin den Puls, jeden Morgen, ohne zu fragen."
+    },
+    "day": {
+      "at": "haus",
+      "does": "Richtet Knochen und zählt dabei Knoten an einer Schnur um ihren Hals.",
+      "reveals": "die-kinder"
+    },
+    "dusk": {
+      "at": "rand",
+      "does": "Steht am Nebelrand, mit dem Rücken zum Dorf. Ihr Atem dampft nicht.",
+      "reveals": "woher"
+    },
+    "night": {
+      "at": "haus",
+      "does": "Wäscht sich die Hände in Asche. Vor ihrer Tür hält der Nebel Abstand."
+    }
   }
 }

@@ -1,0 +1,4 @@
+{"id": "fig.walburga-imhof.001", "occasion": "greeting", "feeling": "*", "stance": "*", "text": "Morgen. Das ist Jost. Jost, das ist der Meister. So. Jetzt kennt ihr euch.", "villager": "bewohner:walburga-imhof", "secret": "der-mann"}
+{"id": "fig.walburga-imhof.002", "occasion": "try_item", "feeling": "*", "stance": "*", "text": "{Ding}. Riecht's nach Eisen? Halt still, ich riech selbst. Gut. Kein Eisen.", "villager": "bewohner:walburga-imhof"}
+{"id": "fig.walburga-imhof.003", "occasion": "thanks", "feeling": "*", "stance": "*", "text": "Es geht. Ich sag nicht danke, ich bring dir Rüben. Das ist mehr wert.", "villager": "bewohner:walburga-imhof"}
+{"id": "fig.walburga-imhof.004", "occasion": "fog_fear", "feeling": "*", "stance": "*", "text": "Heut lag das Brot noch da, am Stein. Ganz. Das war früher nie so.", "villager": "bewohner:walburga-imhof", "secret": "das-halbe-brot"}

@@ -1,0 +1,145 @@
+{
+  "tier": "core",
+  "ring": 0,
+  "name": "Walburga Imhof",
+  "sex": "f",
+  "age": 38,
+  "trade": "Bäuerin",
+  "home": "Der Imhof-Hof am Südweg: Haus, Stall, ein Acker, auf dem nur noch Rüben wachsen. Die Axt steht neben dem Bett.",
+  "temperament": "hard",
+  "fog": "afraid",
+  "secrets": [
+    {
+      "id": "der-mann",
+      "text": "Ist nicht sicher, dass der Mann, der im Herbst aus dem Nebel zurückkam, ihr Jost ist. Er hat die richtige Narbe und die falschen Hände. Sie stellt ihn jeden Morgen den Leuten vor, damit er nicht merkt, dass sie es nicht weiß.",
+      "severity": 5,
+      "knownBy": [
+        "bewohner:agnes-ruoff"
+      ]
+    },
+    {
+      "id": "das-halbe-brot",
+      "text": "Legt jeden Morgen ein halbes Brot an den Nebelrand. Das hat ihre Mutter getan und deren Mutter. Seit Jost zurück ist, ist das Brot morgens nicht mehr angerührt.",
+      "severity": 2,
+      "knownBy": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  ],
+  "standingLie": {
+    "claim": "Jost ist wie immer. Er war schon immer still, frag wen du willst.",
+    "protects": "der-mann"
+  },
+  "quirks": [
+    {
+      "text": "Verbietet Eisen an allem, was ihrem Sohn gehört: kein Messer, keine Nägel im Schuh, keine Schnalle.",
+      "behaviour": "Ein Mittel für Kaspar oder für den Hof darf kein Metall enthalten, und sie merkt es am Geruch."
+    },
+    {
+      "text": "Spricht mit den Rüben, wenn sie hackt, und nennt jede beim Namen eines Toten aus dem Dorf.",
+      "behaviour": "Wer zuhört, erfährt Namen von Toten, die sonst keiner mehr nennt. Manche davon stehen in Ottilies Hauptbuch."
+    }
+  ],
+  "voice": {
+    "syntax": "Knapp, laut, mit Händen in den Hüften. Fragt nicht, sagt an. Wenn sie Angst hat, wird sie noch kürzer.",
+    "favouriteWord": "Schluss",
+    "tic": "Wischt sich die Hände an der Schürze ab, auch wenn sie sauber sind.",
+    "sampleLines": [
+      "Kein Eisen an mein Kind. Schluss.",
+      "Jost, das ist der Meister. Meister, das ist Jost. Ja, schon wieder.",
+      "Die Rüben wachsen. Das ist das Einzige hier, was tut, was es soll."
+    ]
+  },
+  "voiceRules": {
+    "address": "",
+    "nameStyle": "firstname",
+    "prefixes": [],
+    "suffixes": [
+      "Schluss."
+    ],
+    "affixChance": 0.08,
+    "forbiddenTags": [
+      "flirt",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "goods",
+      "labour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Bild von Jost, das vor dem Herbst gemacht wurde, damit sie die Hände vergleichen kann",
+    "favourAsk": "Geh zum Holzschlag, wo sie ihn gefunden haben. Er hatte eine Axt dabei, als er ging, und keine, als er kam. Bring mir die Axt."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:kaspar-imhof",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr Sohn. Sie würde für ihn in den Nebel gehen, und genau davor hat sie Angst."
+    },
+    {
+      "to": "bewohner:jost-imhof",
+      "kind": "family",
+      "strength": 3,
+      "note": "Ihr Mann, oder der, der jetzt in seinem Bett schläft. Sie kocht für ihn. Sie dreht ihm nicht den Rücken zu."
+    },
+    {
+      "to": "bewohner:leonhard-eisele",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Der Schmied will dem Jungen ein Messer machen. Sie hat ihm die Tür vor der Nase zugeschlagen, zweimal."
+    },
+    {
+      "to": "bewohner:agnes-ruoff",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Die Hebamme hat Jost untersucht und hinterher nur gesagt: „Sauber.“ Walburga hat seitdem nicht gefragt, was das heißt."
+    }
+  ],
+  "trust": 0,
+  "patience": 4,
+  "domains": [
+    "field",
+    "child",
+    "livestock",
+    "visitor"
+  ],
+  "problemHonesty": "sometimes",
+  "lore": {
+    "topics": [
+      "weather",
+      "tag:organic",
+      "tag:metal"
+    ],
+    "distortions": [
+      "superstition",
+      "partial"
+    ],
+    "source": "Bauernsprüche von der Mutter und der Großmutter. Die Hälfte stimmt, keiner weiß, welche Hälfte."
+  },
+  "routine": {
+    "dawn": {
+      "at": "rand",
+      "does": "Legt ein halbes Brot auf den Grenzstein am Nebelrand und bleibt einen Moment stehen, ohne zu beten.",
+      "reveals": "das-halbe-brot"
+    },
+    "day": {
+      "at": "beet",
+      "does": "Hackt Rüben und redet mit ihnen."
+    },
+    "dusk": {
+      "at": "haus",
+      "does": "Ruft Kaspar herein, dreimal, jedes Mal lauter."
+    },
+    "night": {
+      "at": "haus",
+      "does": "Sitzt angezogen auf der Bettkante, die Axt in Reichweite. Jost schläft daneben.",
+      "reveals": "der-mann"
+    }
+  }
+}

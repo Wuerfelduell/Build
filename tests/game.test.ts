@@ -87,7 +87,7 @@ describe("Nachfragen", () => {
     const heard: string[] = [];
     for (let guard = 0; guard < 40 && askState(s, c, ar) !== "empty"; guard++) {
       if (askState(s, c, ar) === "tired") { expect(askMore(s, c, ar).ok).toBe(false); expect(askState(s, c, ar)).toBe("refused"); }
-      if (askState(s, c, ar) === "refused") { advance(s, 24 * 60 * 60, c); if (ar.status !== "open") return; continue; }
+      if (askState(s, c, ar) === "refused") { advance(s, BALANCE.daySeconds, c); if (ar.status !== "open") return; continue; }
       const res = askMore(s, c, ar);
       expect(res.ok).toBe(true);
       heard.push(res.text);
@@ -98,5 +98,18 @@ describe("Nachfragen", () => {
     expect(askMore(s, c, ar).ok).toBe(true); // one no_more line
     expect(askState(s, c, ar)).toBe("gone");
     expect(askMore(s, c, ar).ok).toBe(false);
+  });
+});
+
+describe("Tagesablauf", () => {
+  it("every villager is somewhere at every time, and a routine reveals only own secrets", async () => {
+    const { whereAt } = await import("../src/dorf/routine.ts");
+    for (const v of content.villagers) {
+      for (const t of ["dawn", "day", "dusk", "night"] as const) {
+        const st = whereAt(v, t);
+        expect(st.at).toBeTruthy();
+        if (st.reveals) expect(v.secrets.map((x) => x.id)).toContain(st.reveals);
+      }
+    }
   });
 });

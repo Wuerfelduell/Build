@@ -1,0 +1,187 @@
+[
+  {
+    "id": "jost-geht-im-schlaf",
+    "domain": "fog",
+    "ring": 0,
+    "symptoms": [
+      "Mein Mann steht nachts auf und geht zum Tor. Mit offenen Augen. Er schläft dabei.",
+      "Jost war heute früh barfuß und hatte Nebel in den Haaren. Er hat das Bett nicht verlassen, sagt er.",
+      "Mein Mann zeichnet nachts Wege in den Lehmboden. Gestern ging einer bis zur Tür hinaus."
+    ],
+    "details": [
+      "Er bleibt am Tor stehen und wartet. Als würde ihm draußen jemand entgegenkommen, der genauso groß ist.",
+      "Ruft man ihn beim Namen, bleibt er stehen. Ruft man ihn zweimal, dreht er sich um. Ich hab ihn noch nie dreimal gerufen.",
+      "Ich hab eine von seinen Zeichnungen abgemalt. Sie endet am Holzschlag, wo sie ihn gefunden haben."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "bind",
+        "calm"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Eisen, gar kein Metall. Er ist mit der Axt in den Wald, und ohne zurück. Was der Nebel aus Eisen gemacht hat, will ich nicht wissen."
+        ]
+      }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "In der dritten Nacht ruft niemand. Am Morgen ist das Bett kalt und am Tor stehen zwei Paar Fußspuren, die aufeinander zugehen und dann aufhören."
+    },
+    "outcomes": {
+      "anchor": "Jost schläft. Die ganze Nacht, wie ein Stein, und wacht morgens mit wunden Fingern auf, als hätte er sich am Bett festgehalten. Draußen am Tor klopft jemand, bis es hell wird.",
+      "bind": "Jost geht nicht mehr allein. Er geht jetzt Walburga hinterher, überall hin, einen halben Schritt hinter ihr. Sie sagt, das sei besser. Ihr Gesicht sagt was anderes.",
+      "calm": "Er geht nachts noch zum Tor, aber langsamer, und kehrt um, bevor er es erreicht. Walburga folgt ihm jede Nacht. Sie schläft jetzt am Tag."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-andere-am-holzschlag",
+    "domain": "fog",
+    "ring": 1,
+    "symptoms": [
+      "Am Holzschlag steht einer, der aussieht wie mein Mann. Kaspar hat ihn gesehen, vom Rand aus.",
+      "Jost wird jeden Tag ein bisschen durchsichtiger. Heute morgen konnte ich durch seine Hand die Rüben sehen.",
+      "Jemand ruft draußen mit Josts Stimme nach mir. Jost sitzt dabei neben mir am Tisch."
+    ],
+    "details": [
+      "Der draußen hat eine Axt. Jost kam ohne Axt zurück.",
+      "Jost weiß den Weg zum Holzschlag genau. Er sagt ihn auf wie ein Gebet, wenn man fragt, und dann weiß er nicht mehr, dass er geredet hat.",
+      "Ich will wissen, welcher der echte ist. Und dann will ich nicht wählen müssen.",
+      "Agnes sagt, beide haben einen Puls. Sie hat beide gefühlt. Sie sagt nicht, wann sie draußen war."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "sever",
+        "anchor"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Eisen, auch draußen nicht. Der andere hat die Axt. Eisen gehört jetzt ihm."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "grove",
+      "name": "der Holzschlag",
+      "nameTo": "zum Holzschlag",
+      "nameAt": "am Holzschlag",
+      "ring": 1,
+      "task": "witness",
+      "goal": "Zum Holzschlag gehen und sehen, wer dort steht. Nicht mit ihm reden. Dann zurück zu Walburga.",
+      "directions": [
+        "Bis zum dritten Grenzstein am Südweg, dann links, wo es nach Kupfer riecht. Nicht stehen bleiben, nicht beim Namen rufen.",
+        "Die Baumstümpfe sind alle gleich hoch geschnitten, bis auf einen. Bei dem steht er."
+      ],
+      "atDestination": "Ein Mann steht am hohen Stumpf, die Axt in der Hand, und schlägt in die Luft, gleichmäßig, als fälle er einen Baum, den es nicht gibt. Er hat Josts Gesicht und die richtigen Hände. Als du näher kommst, hört er auf und schaut zum Dorf."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Am fünften Tag sitzt beim Frühstück ein Jost am Tisch, der Walburga beim Namen kennt, ohne vorgestellt zu werden. Er hat eine Axt dabei. Den anderen hat niemand gehen sehen."
+    },
+    "outcomes": {
+      "reveal": "Walburga weiß jetzt, welcher es ist. Sie sagt es niemandem, auch dir nicht. Am nächsten Morgen stellt sie Jost nicht mehr vor. Sie nennt ihn nur noch du.",
+      "sever": "Der draußen fällt in sich zusammen wie ein leerer Mantel. Jost bricht am selben Tag am Tisch weinend zusammen und kennt plötzlich alle Namen im Dorf, aber keinen einzigen Weg mehr.",
+      "anchor": "Jost wird wieder fest, so fest, dass er die Stube nicht mehr verlassen mag. Draußen am Holzschlag hackt der andere weiter, und man hört es jetzt bis ins Dorf, jede Nacht."
+    },
+    "reward": {
+      "kind": "settler",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-vierzehnte-lampe",
+    "domain": "fog",
+    "ring": 2,
+    "symptoms": [
+      "In meinem Dorf brennen dreizehn Lampen. Ich seh sie von eurem Glockenstuhl aus. Es müssten vierzehn sein.",
+      "Meine Laterne ist warm geworden. Sie war noch nie warm. Ich hab sie nicht angezündet.",
+      "Jede Nacht kommt das Licht aus meinem Dorf ein Stück näher an eures. Bald steht es am Zaun."
+    ],
+    "details": [
+      "Die vierzehnte Lampe war meine. Die am Laternenhaus, ganz außen. Ich hab sie nicht angezündet, die eine Nacht.",
+      "Wer die Lampen in meinem Dorf jetzt anzündet, weiß ich nicht. Es ist keiner mehr da.",
+      "Es muss etwas sein, das dort hängen bleibt. Ein Ding, keine Suppe. Bei uns hatten die Lampen eiserne Haken.",
+      "Wenn das Licht am Zaun steht, will es hereingelassen werden. Bei uns hat es auch gefragt."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "repel"
+      ],
+      "minPotency": 3,
+      "form": [
+        "ward_object",
+        "salve"
+      ]
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Anbringen musst du's, wenn bei uns die Lampen angingen. In der Dämmerung. Sonst ist es zu spät oder zu früh."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "ruin",
+      "name": "das Laternenhaus von Raitzbach",
+      "nameTo": "zum Laternenhaus von Raitzbach",
+      "nameAt": "am Laternenhaus von Raitzbach",
+      "ring": 2,
+      "task": "place_item",
+      "goal": "Das Gefertigte an den leeren vierzehnten Haken am Laternenhaus von Raitzbach hängen. Nicht in die Häuser sehen.",
+      "directions": [
+        "Den Lichtern nach. Dreizehn, dann eine Lücke. Wo die Lücke ist, steht das Laternenhaus.",
+        "Zwischen den Häusern sind Leute. Sie stehen an den Fenstern. Geh in der Mitte der Straße, und schau auf das Pflaster."
+      ],
+      "atDestination": "Dreizehn Lampen brennen ohne Docht und ohne Öl. An jedem Fenster der Straße steht jemand und sieht hinaus, still, die Hände an der Scheibe, und alle haben Mechthilds Augen. Der vierzehnte Haken ist leer und warm."
+    },
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "In der vierten Nacht stehen dreizehn Lichter am Zaun von Letzthof. Sie fragen, mit Mechthilds Stimme, ob sie hereindürfen. Mechthild ist am Morgen fort, ihre Laterne liegt am Tor. Sie brennt."
+    },
+    "outcomes": {
+      "ward": "Die vierzehnte Lampe brennt, und die dreizehn anderen gehen eine nach der anderen aus. Mechthild schläft eine ganze Nacht durch, unten in der Werkstatt. Morgens ist ihre Laterne leicht, und sie trägt sie trotzdem.",
+      "repel": "Das Licht weicht zurück, weit, bis man es vom Glockenstuhl aus nicht mehr sieht. Mechthild steigt jede Nacht hinauf und sucht es. Sie zählt jetzt bis vierzehn und fängt dann von vorn an."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:mechthild-raitz"
+      ]
+    }
+  }
+]

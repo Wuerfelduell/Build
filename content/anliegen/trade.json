@@ -1,0 +1,106 @@
+[
+  {
+    "id": "die-waage-wiegt-leer",
+    "domain": "trade",
+    "ring": 0,
+    "symptoms": [
+      "Meine Waage schlägt aus, wenn nichts drauf liegt. Jeden Morgen ein Lot mehr.",
+      "Die leere Waagschale hängt unten, als läge jemand drin. Nachts knarrt der Balken.",
+      "Ich kann nichts mehr verkaufen, weil meine Waage lügt, und eine Waage, die lügt, ist schlimmer als ein Dieb."
+    ],
+    "details": [
+      "Das Gewicht kommt immer an den Morgen, nachdem jemand verschwunden ist. Ich schreib's mit.",
+      "Wenn ich die Hand über die leere Schale halte, ist es kalt, wie über einem offenen Grab.",
+      "Der alte Meister hat mir die Waage verkauft. Er hat gesagt, sie wiegt alles, was da ist. Ich hab nicht gefragt, was er mit da meinte.",
+      "Ich hab die Gewichtsstücke getauscht, die Schalen geputzt, den Balken neu geölt. Es liegt nicht an der Waage."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "ward",
+        "anchor"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "weight",
+        "clues": [
+          "Nur nichts, was schwerer macht. Wenn sich auf meiner Waage noch was setzt, schmeiß ich sie in den Nebel."
+        ]
+      }
+    ],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Ottilie schließt den Laden. Auf der Tafel steht nur noch ein Gewicht, jeden Tag höher, und daneben ein Name, den keiner kennt."
+    },
+    "outcomes": {
+      "reveal": "Auf der leeren Schale liegen Fingerabdrücke aus Asche, kleine und große, übereinander. Ottilie zählt sie und nickt. Es sind so viele, wie Namen in ihrem Buch stehen.",
+      "ward": "Die Schale hebt sich. Für einen Tag. Dann hängt sie wieder unten, und Ottilie sagt: Gut. Sie sind also noch da. Ich hatte schon Angst.",
+      "anchor": "Die Waage steht still. Sie wiegt jetzt gar nichts mehr, auch kein Mehl. Ottilie verkauft nach Augenmaß, und die Preise sind plötzlich ehrlich."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
+  },
+  {
+    "id": "das-oberste-regal",
+    "domain": "trade",
+    "ring": 1,
+    "symptoms": [
+      "Die Sachen auf meinem obersten Regal stehen morgens anders. Jedes Ding steht so, wie es bei seinen Leuten stand.",
+      "Aus meinem Laden kommen nachts Stimmen. Sie sagen Namen, und ich kenn jeden davon, und sonst keiner mehr.",
+      "Ein Teller auf meinem obersten Regal ist warm, jeden Morgen, als hätte jemand gerade davon gegessen."
+    ],
+    "details": [
+      "Das oberste Regal verkaufe ich nicht. Das gehört nicht mir. Es gehört den Leuten, die keiner mehr kennt.",
+      "Die Stimmen sind leiser an Tagen, an denen ich die Namen im Buch laut vorlese.",
+      "Hieronymus sagt, das sei aktenkundig. Ich hab ihn nicht gefragt.",
+      "Wenn ich eine Sache vom obersten Regal herunternehme, ist sie leicht wie Asche und riecht nach Herdfeuer."
+    ],
+    "needs": {
+      "anyOf": [
+        "forget",
+        "silence",
+        "seal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "requireTag",
+        "tag": "sacred",
+        "clues": [
+          "Es muss was Geweihtes drin sein, wenigstens ein bisschen. Für die Toten nimmt man Geweihtes. Das weiß sogar ich, und ich bin nicht fromm."
+        ]
+      }
+    ],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Ottilie räumt das oberste Regal leer und stellt alles an den Nebelrand. Am Morgen ist es weg, und sie weiß die Namen nicht mehr. Sie weint den ganzen Tag, ohne zu wissen, um wen."
+    },
+    "outcomes": {
+      "forget": "Die Dinge stehen still, die Stimmen schweigen. Ottilie liest im Hauptbuch Namen, die sie nicht mehr kennt, und streicht sie, einen nach dem anderen. Ihr Laden ist um die Hälfte leichter.",
+      "silence": "Die Stimmen hören auf. Die Dinge rücken trotzdem nachts weiter. Ottilie schläft jetzt im Laden, auf einem Stuhl unter dem Regal, damit sie nicht allein sind.",
+      "seal": "Das oberste Regal ist mit einer Kruste überzogen und nichts darauf rührt sich mehr. Ottilie kann nichts mehr herunternehmen, auch nicht, wenn jemand nach einem Erbstück fragt."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
+  }
+]
