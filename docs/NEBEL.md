@@ -60,6 +60,6 @@ Fehler, wenn gar keine Laterne der Nebelachse widersprechen kann.
 
 ## Offen
 
-- Was nach dem Sieg passiert (Lauf endet mit Epilog, oder weiterspielen).
+- Nach dem Sieg (Seb): Epilog mit Rückblick, dann neue Welt oder bleiben (Nebel bleibt ruhig). Erledigt.
 - Kompass und Anomalien im Notizbuch anzeigen (UI).
 - Nebelzungen auf Häusern und an Laternenpfählen.
