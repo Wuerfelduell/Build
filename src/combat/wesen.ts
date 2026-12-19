@@ -226,6 +226,44 @@ export const BESTIARY: readonly KindDef[] = [
   },
 ];
 
+/**
+ * Spielarten: a creature may come with a trait that shifts its numbers and habits, so the same kind plays differently.
+ * The adjective goes in front of the noun ("die flinke Ertrunkene"); weak ending -e works after der/die/das/eine.
+ */
+export type Trait = {
+  readonly id: string;
+  /** Adjective stem with ending, as it stands after the article. */
+  readonly adj: string;
+  readonly hp?: number;
+  readonly dmg?: number;
+  readonly attacks?: number;
+  /** Added to every phase's behaviour weights. */
+  readonly behaviours?: Partial<Record<Behaviour, number>>;
+  /** Gives a curse to a kind that has none. */
+  readonly curse?: Curse;
+  /** Shown after the intro. */
+  readonly text: string;
+  /** Lowest ring it appears in. */
+  readonly minRing: number;
+};
+
+export const TRAITS: readonly Trait[] = [
+  { id: "flink", adj: "flinke", hp: 0.8, attacks: 1, minRing: 0, text: "Es bewegt sich ruckartig, zu schnell für etwas so Nasses." },
+  { id: "uralt", adj: "uralte", hp: 1.3, dmg: 0.9, behaviours: { haut: 2 }, minRing: 0, text: "Moos wächst darauf. Es ist schon sehr lange im Nebel." },
+  { id: "hungrig", adj: "hungrige", behaviours: { saugen: 3 }, minRing: 0, text: "Es starrt auf deinen Hals." },
+  { id: "laut", adj: "rufende", behaviours: { ruf: 3 }, minRing: 1, text: "Hinter ihm im Nebel antwortet etwas, jedes Mal, wenn es atmet." },
+  { id: "fluesternd", adj: "flüsternde", behaviours: { fluch: 3 }, curse: "taub", minRing: 1, text: "Es flüstert ununterbrochen. Du verstehst Bruchstücke deines Namens." },
+  { id: "geduldig", adj: "geduldige", dmg: 1.1, behaviours: { sammeln: 3 }, minRing: 1, text: "Es wartet. Es hat Zeit." },
+  { id: "verblassend", adj: "verblassende", hp: 0.9, behaviours: { schwinden: 3 }, minRing: 2, text: "An den Rändern ist es kaum noch da." },
+  { id: "verwest", adj: "verweste", curse: "faeule", behaviours: { fluch: 2 }, minRing: 2, text: "Es riecht süß und falsch." },
+];
+
+/** Chance that a creature of a ring has a trait (bosses never do). */
+export const TRAIT_CHANCE = [0.3, 0.45, 0.6, 0.75, 0.75];
+
+/** "die Ertrunkene" + "flinke" → "die flinke Ertrunkene". */
+export const traitName = (name: string, adj: string) => { const i = name.indexOf(" "); return i < 0 ? `${adj} ${name}` : `${name.slice(0, i)} ${adj} ${name.slice(i + 1)}`; };
+
 export const kindsForRing = (ring: number) => BESTIARY.filter((k) => !k.boss && ring >= k.rings[0] && ring <= k.rings[1]);
 export const bossOfRing = (ring: number) => BESTIARY.find((k) => k.boss && ring >= k.rings[0] && ring <= k.rings[1]) ?? null;
 export const kindById = (id: string) => BESTIARY.find((k) => k.id === id);

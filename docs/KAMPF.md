@@ -93,3 +93,7 @@ Auf dem Pfad zur Nebelgrenze (`docs/NEBEL.md`) tragen die Wesen die verborgene *
 Am Ende des Pfads bewacht der **Nebelkern** den Kompass (vier Gestalten). Hook: `spawnCreature(world, 4, key, cond, { kompass })` und `spawnBoss(world, 4, cond, { kompass })`. Der Lösbarkeits-Check prüft zehn Grenzkämpfe und den Nebelkern ohne Kompass. Gewinnen muss der Bot dabei mit Tränken aus den Zutaten bis Ring 3.
 
 Grenzwesen: Nachhallding, Vergessene, Gesichtsloser, Gliederbündel.
+
+## Spielarten
+
+Ein Wesen kann eine Eigenheit mitbringen (`TRAITS` in `wesen.ts`, Chance pro Ring `TRAIT_CHANCE`, Bosse nie): die **flinke** Ertrunkene schlägt öfter und hält weniger aus, der **uralte** Hohle verkrustet gern, das **rufende** Nachhallding ruft mehr Echos, die **verblassende** Lichtfresserin schwindet öfter. Die Eigenheit steht im Namen, ändert Zahlen und Verhaltensgewichte und kann einen Fluch mitbringen. Die Lösbarkeit wird wie immer geprüft.

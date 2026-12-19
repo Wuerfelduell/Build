@@ -15,7 +15,7 @@ import { CHANNEL_WORDS, activeLaws, brew, makeRng, stream, templateOf, type Cond
 import type { BrewState } from "../magic/templates/index.ts";
 import { experimentSpace } from "../magic/engine/space.ts";
 import { BEUTE, BOT, GRADE_MULT, KAMPF, QTE, WINDOW, type Grade } from "./werte.ts";
-import { BESTIARY, CURSE_TEXT, INTENT_SHORT, INTENT_TEXT, bossOfRing, kindById, kindsForRing, type Behaviour, type Curse, type KindDef, type PhaseDef } from "./wesen.ts";
+import { BESTIARY, CURSE_TEXT, INTENT_SHORT, INTENT_TEXT, TRAITS, TRAIT_CHANCE, bossOfRing, kindById, kindsForRing, traitName, type Behaviour, type Curse, type KindDef, type PhaseDef, type Trait } from "./wesen.ts";
 
 /** Statuses a creature can carry (rounds left). Most come from a thrown potion's effect. */
 export type CStatus = "calm" | "bind" | "repel" | "silence" | "seal" | "reveal" | "open" | "anchor" | "lure" | "quick";
@@ -55,6 +55,8 @@ export type Creature = {
    * damage type like any other.
    */
   readonly veiled: boolean;
+  /** Spielart (wesen.ts TRAITS), or null. */
+  readonly trait: string | null;
 };
 
 /** Options for spawning at the Nebelgrenze. */
@@ -204,6 +206,7 @@ function makeCreature(w: World, ring: number, kind: KindDef, rng: Rng, cond: Con
     phases: kind.phases, curse: kind.curse ?? null, phase: 0, intent: "schlag", charged: false, echoes: 0, status: {},
     envChanged: C.some((v, i) => i !== w.fog.axis && v !== C0[i]),
     veiled: ring >= 4 && !opts.kompass,
+    trait: (kind as KindDef & { trait?: string }).trait ?? null,
   };
 }
 
@@ -212,7 +215,21 @@ const cloneCreature = (c: Creature): Creature => ({ ...c, C: [...c.C], status: {
 export function rollCreature(w: World, ring: number, key: string, cond: Conditions, opts: SpawnOpts = {}): Creature {
   const rng = stream(w.seed, `kreatur-${ring}-${key}`);
   const kinds = kindsForRing(ring);
-  return makeCreature(w, ring, rng.pick(kinds.length ? kinds : BESTIARY.filter((k) => !k.boss)), rng, cond, opts);
+  const kind = rng.pick(kinds.length ? kinds : BESTIARY.filter((k) => !k.boss));
+  const traits = TRAITS.filter((t) => t.minRing <= ring && !(t.curse && kind.curse));
+  const trait = traits.length && rng.chance(TRAIT_CHANCE[Math.min(ring, TRAIT_CHANCE.length - 1)] ?? 0) ? rng.pick(traits) : null;
+  return makeCreature(w, ring, trait ? withTrait(kind, trait) : kind, rng, cond, opts);
+}
+
+/** A kind with a trait folded in: name, numbers, behaviour weights, curse. */
+function withTrait(k: KindDef, t: Trait): KindDef & { trait: string } {
+  const add = t.behaviours ?? {};
+  return {
+    ...k, trait: t.id, name: traitName(k.name, t.adj),
+    hp: k.hp * (t.hp ?? 1), dmg: k.dmg * (t.dmg ?? 1), attacks: (k.attacks ?? 0) + (t.attacks ?? 0), curse: k.curse ?? t.curse,
+    intro: `${k.intro} ${t.text}`,
+    phases: k.phases.map((p) => ({ ...p, behaviours: Object.fromEntries([...new Set([...Object.keys(p.behaviours), ...Object.keys(add)])].map((b) => [b, (p.behaviours[b as Behaviour] ?? 0) + (add[b as Behaviour] ?? 0)])) })),
+  };
 }
 
 /** Weakens a creature one step (fallback when no roll is winnable): halves its vector and cuts its life. */
@@ -392,7 +409,8 @@ export function startFight(w: World, ring: number, creature: Creature, keeperHp 
     salve: null, smoke: null, ward: null, round: 1, log: [], outcome: null, fleeTries: 0, spent: [], facts: [], startC: [...creature.C],
     rng: makeRng(stream(seed, "kampf").next),
   };
-  const intro = kindById(creature.id)?.intro;
+  const base = kindById(creature.id), trait = TRAITS.find((t) => t.id === creature.trait);
+  const intro = base ? (trait ? `${base.intro} ${trait.text}` : base.intro) : undefined;
   say(f, `Aus dem Nebel löst sich ${creature.name}.${intro ? " " + intro : ""}`, "danger");
   say(f, `${cap(tells(w, ring, creature.C).join(", "))}.`, "info");
   if (creature.veiled) say(f, "Es ist mehr Nebel als Ding. Ohne etwas, das den Nebel misst, triffst du nur, was du sehen kannst.", "danger");

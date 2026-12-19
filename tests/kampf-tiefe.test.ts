@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { generateWorld } from "../src/magic/index.ts";
 import { generateCheckedWorld, solveRing } from "../src/magic/solver/identify.ts";
 import { applyEnvironment, fightTells, reachableWeapons, spawnCreature, spoils, endRound, enemyPlan, enemyResolve, fightBot, intentOf, playerAct, rollBoss, rollCreature, spawnBoss, startFight, type Creature, type PotionLike } from "../src/combat/fight.ts";
-import { BESTIARY, bossOfRing, kindsForRing } from "../src/combat/wesen.ts";
+import { BESTIARY, bossOfRing, kindsForRing, traitName } from "../src/combat/wesen.ts";
 import { KAMPF } from "../src/combat/werte.ts";
 
 const w = generateWorld("KAMPF-1");
@@ -170,4 +170,22 @@ describe("spoils and the Nebelgrenze", () => {
     expect(kern.id).toBe("nebelkern");
     expect(fightBot(w4, 4, kern).won).toBe(true);
     }, 90_000);
+});
+
+describe("Spielarten", () => {
+  it("some creatures come with a trait that changes name, numbers and habits; still winnable", () => {
+    expect(traitName("die Ertrunkene", "flinke")).toBe("die flinke Ertrunkene");
+    expect(traitName("eine Vergessene", "uralte")).toBe("eine uralte Vergessene");
+    const { world } = generateCheckedWorld("LOESBAR-0");
+    const cond = { phase: "night", weather: "clear", moon: "new", fog: "thin" } as const;
+    const rolled = Array.from({ length: 40 }, (_, i) => rollCreature(world, 0, `art${i}`, cond));
+    const withTrait = rolled.filter((c) => c.trait);
+    expect(withTrait.length).toBeGreaterThan(3);
+    expect(withTrait.length).toBeLessThan(rolled.length);
+    const flink = withTrait.find((c) => c.trait === "flink");
+    if (flink) expect(flink.attacks).toBeGreaterThan(1);
+    for (const c of withTrait) expect(c.name.split(" ").length).toBe(3);
+    expect(rollCreature(world, 0, "art3", cond)).toEqual(rolled[3]);
+    for (let i = 0; i < 10; i++) expect(fightBot(world, 0, spawnCreature(world, 0, `art${i}`, cond)).won).toBe(true);
+  }, 60_000);
 });
