@@ -65,6 +65,10 @@ export const KAMPF = {
   quickenAp: 2,
   /** Locken: the creature's blows come this much slower (ms), easier to read. */
   lureLead: 300,
+  /** Ring 4 (Nebelgrenze): creatures carry the fog axis at this strength; without the compass your hits do × veilMult. */
+  fogAxisMin: 3,
+  fogAxisMax: 5,
+  veilMult: 0.6,
   /** Wake shift: the new axis gets base + ring (random sign). */
   wakeBase: 2,
   /** Creatures per ring: hp, capacity, how many attacks, damage per attack. */

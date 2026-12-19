@@ -75,7 +75,8 @@ export function endJourney(s: RunState): void {
 export function bossAt(s: RunState): number | null {
   const j = s.journey;
   if (!j) return null;
-  const ring = Math.min(j.ring, s.ring);
+  // The Nebelgrenze (ring 4) has its own boss, the Nebelkern, guarding the compass
+  const ring = j.requestId === GRENZE_ID ? 4 : Math.min(j.ring, s.ring);
   return (s.bossesBeaten ?? []).includes(ring) ? null : ring;
 }
 

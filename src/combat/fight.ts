@@ -49,7 +49,19 @@ export type Creature = {
   status: Partial<Record<CStatus, number>>;
   /** The night changed it (environment laws). */
   readonly envChanged: boolean;
+  /**
+   * Ring 4 (the Nebelgrenze): it carries the fog's own hidden axis. Without the Nebelkompass it is veiled: you can't
+   * read or hit that part, and everything you throw does less (KAMPF.veilMult). With the compass the fog axis is a
+   * damage type like any other.
+   */
+  readonly veiled: boolean;
 };
+
+/** Options for spawning at the Nebelgrenze. */
+export type SpawnOpts = { readonly kompass?: boolean };
+
+/** The fog axis can be hit (and read) in this fight: ring 4 creature, keeper holds the compass. */
+const fogHittable = (w: World, c: Creature) => (c.ring >= 4 && !c.veiled ? w.fog.axis : -1);
 
 export type PotionLike = { readonly id: number; readonly name: string; readonly form: string; readonly exp: Parameters<typeof brew>[1] };
 
@@ -126,9 +138,9 @@ const awakeAxes = (w: World, ring: number) => w.axes.filter((a) => !a.hidden && 
  * Per axis: opposing sign ×2, target zero ×1, same sign heals ×1. Opposition laws of the world turn into cross-axis
  * damage: if A and B cancel each other, D on A also unmakes T's B component.
  */
-export function resolveHit(w: World, ring: number, D: readonly number[], T: readonly number[], wucht = 0): HitResult {
+export function resolveHit(w: World, ring: number, D: readonly number[], T: readonly number[], wucht = 0, fogAxis = -1): HitResult {
   const res: HitResult = { damage: 0, heal: 0, perAxis: [], cross: 0 };
-  for (const a of awakeAxes(w, ring)) {
+  for (const a of fogAxis >= 0 ? [...awakeAxes(w, ring), fogAxis] : awakeAxes(w, ring)) {
     const d = Math.trunc(D[a] ?? 0), t = T[a] ?? 0;
     if (!d) continue;
     if (t === 0) { res.damage += Math.abs(d) * KAMPF.neutralMult; res.perAxis.push({ axis: a, kind: "neutral", amount: Math.abs(d) }); }
@@ -175,7 +187,7 @@ export function applyEnvironment(w: World, ring: number, C: readonly number[], c
 const phaseCeil = (c: Creature) => Math.round((c.phases[c.phase]?.at ?? 1) * c.hpMax);
 const phaseFloor = (c: Creature) => (c.phase + 1 < c.phases.length ? Math.round(c.phases[c.phase + 1]!.at * c.hpMax) : 0);
 
-function makeCreature(w: World, ring: number, kind: KindDef, rng: Rng, cond: Conditions): Creature {
+function makeCreature(w: World, ring: number, kind: KindDef, rng: Rng, cond: Conditions, opts: SpawnOpts = {}): Creature {
   const stats = KAMPF.creature[Math.min(ring, KAMPF.creature.length - 1)]!;
   const awake = awakeAxes(w, ring);
   const C0: number[] = w.axes.map(() => 0);
@@ -183,22 +195,24 @@ function makeCreature(w: World, ring: number, kind: KindDef, rng: Rng, cond: Con
   for (const a of ax) C0[a] = rng.pick([1, -1]) * rng.int(2, 3 + Math.min(ring, 3));
   const C = applyEnvironment(w, ring, C0, cond);
   if (!C.some((v) => v !== 0)) C[ax[0]!] = C0[ax[0]!]!;
+  if (ring >= 4) C[w.fog.axis] = rng.pick([1, -1]) * rng.int(KAMPF.fogAxisMin, KAMPF.fogAxisMax);
   const hp = Math.max(4, Math.round(stats.hp * kind.hp));
   return {
     id: kind.id, name: kind.name, ring, boss: !!kind.boss, C, hp, hpMax: hp,
     capacity: Math.round(stats.capacity * (kind.boss ? 1.5 : 1)),
     attacks: stats.attacks + (kind.attacks ?? 0), dmg: Math.max(1, Math.round(stats.dmg * kind.dmg)),
     phases: kind.phases, curse: kind.curse ?? null, phase: 0, intent: "schlag", charged: false, echoes: 0, status: {},
-    envChanged: C.some((v, i) => v !== C0[i]),
+    envChanged: C.some((v, i) => i !== w.fog.axis && v !== C0[i]),
+    veiled: ring >= 4 && !opts.kompass,
   };
 }
 
 const cloneCreature = (c: Creature): Creature => ({ ...c, C: [...c.C], status: { ...c.status } });
 
-export function rollCreature(w: World, ring: number, key: string, cond: Conditions): Creature {
+export function rollCreature(w: World, ring: number, key: string, cond: Conditions, opts: SpawnOpts = {}): Creature {
   const rng = stream(w.seed, `kreatur-${ring}-${key}`);
   const kinds = kindsForRing(ring);
-  return makeCreature(w, ring, rng.pick(kinds.length ? kinds : BESTIARY.filter((k) => !k.boss)), rng, cond);
+  return makeCreature(w, ring, rng.pick(kinds.length ? kinds : BESTIARY.filter((k) => !k.boss)), rng, cond, opts);
 }
 
 /** Weakens a creature one step (fallback when no roll is winnable): halves its vector and cuts its life. */
@@ -212,10 +226,10 @@ function weaken(c: Creature): Creature {
  * tonight's conditions. Only creatures the fight bot can beat with potions brewable in that ring are allowed (MAGIC.md
  * 18, Seb: everything must be solvable). If no roll passes, the last one is weakened until it does.
  */
-export function spawnCreature(w: World, ring: number, key: string, cond: Conditions = NIGHT): Creature {
-  let c = rollCreature(w, ring, key, cond);
+export function spawnCreature(w: World, ring: number, key: string, cond: Conditions = NIGHT, opts: SpawnOpts = {}): Creature {
+  let c = rollCreature(w, ring, key, cond, opts);
   for (let k = 0; k < 12; k++) {
-    if (k) c = rollCreature(w, ring, `${key}#${k}`, cond);
+    if (k) c = rollCreature(w, ring, `${key}#${k}`, cond, opts);
     if (fightBot(w, ring, c).won) return c;
   }
   for (let n = 0; n < 8 && !fightBot(w, ring, c).won; n++) c = weaken(c);
@@ -223,14 +237,14 @@ export function spawnCreature(w: World, ring: number, key: string, cond: Conditi
 }
 
 /** The ring's boss as rolled, before any weakening. */
-export function rollBoss(w: World, ring: number, cond: Conditions = NIGHT): Creature | null {
+export function rollBoss(w: World, ring: number, cond: Conditions = NIGHT, opts: SpawnOpts = {}): Creature | null {
   const kind = bossOfRing(ring);
-  return kind ? makeCreature(w, ring, kind, stream(w.seed, `boss-${ring}`), cond) : null;
+  return kind ? makeCreature(w, ring, kind, stream(w.seed, `boss-${ring}`), cond, opts) : null;
 }
 
 /** The ring's boss (wesen.ts), shaped by tonight's conditions; weakened until the fight bot can beat it. */
-export function spawnBoss(w: World, ring: number, cond: Conditions = NIGHT): Creature | null {
-  let c = rollBoss(w, ring, cond);
+export function spawnBoss(w: World, ring: number, cond: Conditions = NIGHT, opts: SpawnOpts = {}): Creature | null {
+  let c = rollBoss(w, ring, cond, opts);
   if (!c) return null;
   for (let n = 0; n < 8 && !fightBot(w, ring, c).won; n++) c = weaken(c);
   return c;
@@ -270,7 +284,8 @@ const STOPPERS: readonly EffectId[] = ["calm", "repel", "ward", "forget"];
  * potion that hurts the creature most right now. At most BOT.maxPotions potions. Deterministic.
  */
 export function fightBot(w: World, ring: number, creature: Creature, maxPotions = (BOT.maxPotions[Math.min(ring, BOT.maxPotions.length - 1)] ?? 6) + (creature.boss ? BOT.bossExtra : 0)): { won: boolean; rounds: number; potions: number; log: FightLog[] } {
-  const weapons = reachableWeapons(w, ring);
+  // Potions come from what the keeper can brew: the bench never goes past Ring 3's materials
+  const weapons = reachableWeapons(w, Math.min(ring, 3));
   const f = startFight(w, ring, creature, KAMPF.keeperHp, `bot:${creature.id}:${creature.C.join(",")}`);
   let used = 0, blow = 0;
   for (let round = 0; round < BOT.maxRounds && !f.outcome; round++) {
@@ -297,7 +312,7 @@ export function fightBot(w: World, ring: number, creature: Creature, maxPotions 
 function previewNet(f: Fight, D: readonly number[], wucht: number, smoke: boolean, effect: Eff | null): number {
   const c = f.creature;
   if (isVanished(c) && !smoke) return 0;
-  const r = resolveHit(f.world, f.ring, D, c.C, wucht);
+  const r = resolveHit(f.world, f.ring, D, c.C, wucht, fogHittable(f.world, c));
   const total = D.reduce((s, v) => s + Math.abs(v), 0);
   if (total > c.capacity) return c.hp - phaseFloor(c);
   let net = r.damage - r.heal;
@@ -333,7 +348,19 @@ export function tells(w: World, ring: number, C: readonly number[], exact = fals
 /** The tells as the keeper reads them in this fight: exact under Enthüllt, nothing while Taub. */
 export function fightTells(f: Fight): string[] {
   if (f.keeper.curses.taub) return ["Du kannst es nicht lesen. Alles an ihm verschwimmt."];
-  return tells(f.world, f.ring, f.creature.C, !!f.creature.status.reveal);
+  const fog = fogTell(f.world, f.creature);
+  const seen = tells(f.world, f.ring, f.creature.C, !!f.creature.status.reveal);
+  const plain = f.creature.C.some((v, i) => v && i !== f.world.fog.axis);
+  return fog.length && !plain ? fog : [...seen, ...fog];
+}
+
+/** The fog axis as the keeper reads it: a blur without the compass, a number with it. */
+function fogTell(w: World, c: Creature): string[] {
+  const v = c.C[w.fog.axis] ?? 0;
+  if (c.ring < 4 || !v) return [];
+  if (c.veiled) return ["Um es ist der Nebel dichter. Woraus es noch gemacht ist, kannst du nicht sehen."];
+  const ax = w.axes[w.fog.axis]!;
+  return [`Der Kompass zittert: ${ax.poles[v > 0 ? 1 : 0]} ${Math.abs(v)}`];
 }
 
 const fill = (t: string, c: Creature) => t.replaceAll("{Name}", cap(c.name)).replaceAll("{name}", c.name);
@@ -368,6 +395,7 @@ export function startFight(w: World, ring: number, creature: Creature, keeperHp 
   const intro = kindById(creature.id)?.intro;
   say(f, `Aus dem Nebel löst sich ${creature.name}.${intro ? " " + intro : ""}`, "danger");
   say(f, `${cap(tells(w, ring, creature.C).join(", "))}.`, "info");
+  if (creature.veiled) say(f, "Es ist mehr Nebel als Ding. Ohne etwas, das den Nebel misst, triffst du nur, was du sehen kannst.", "danger");
   if (creature.envChanged) say(f, "Die Nacht färbt es. Heute ist es nicht ganz, was es sonst wäre.", "info");
   nextIntent(f);
   return f;
@@ -383,7 +411,7 @@ function essenceOf(f: Fight, p: PotionLike): { D: number[]; effect: Eff | null }
 
 const isVanished = (c: Creature) => c.intent === "schwinden" && !c.status.reveal && !c.status.seal && !c.status.bind;
 const isHardened = (c: Creature) => c.intent === "haut" && !c.status.open;
-const dmgMult = (c: Creature) => (isHardened(c) ? KAMPF.hautMult : 1) * (c.status.reveal ? KAMPF.revealMult : 1);
+const dmgMult = (c: Creature) => (isHardened(c) ? KAMPF.hautMult : 1) * (c.status.reveal ? KAMPF.revealMult : 1) * (c.veiled ? KAMPF.veilMult : 1);
 
 /** Takes life off the creature, never past the next phase line; crossing it starts the next phase. */
 function damageCreature(f: Fight, net: number): number {
@@ -467,7 +495,7 @@ function hitCreature(f: Fight, D: readonly number[], wucht: number, mult: number
   const c = f.creature;
   if (isVanished(c) && !opts.smoke) { say(f, `${cap(what)} geht durch ${c.name} hindurch, als wäre es nicht da.`, "info"); return; }
   const scaled = D.map((v) => Math.trunc(v * mult));
-  const r = resolveHit(f.world, f.ring, scaled, c.C, wucht * mult);
+  const r = resolveHit(f.world, f.ring, scaled, c.C, wucht * mult, fogHittable(f.world, c));
   f.facts.push({ D: scaled, C: [...c.C], result: r });
   let net = Math.round(r.damage - r.heal);
   if (net > 0) net = Math.round(net * dmgMult(c));
@@ -615,7 +643,7 @@ export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
   if (f.outcome) return;
   const w = f.world, c = f.creature, k = f.keeper;
   const who = a.kind === "echo" ? "Ein Echo" : cap(c.name);
-  const typ = a.axis < 0 ? "Wucht" : w.axes[a.axis]!.poles[a.sign > 0 ? 1 : 0];
+  const typ = a.axis < 0 ? "Wucht" : a.axis === w.fog.axis && c.veiled ? "Nebel" : w.axes[a.axis]!.poles[a.sign > 0 ? 1 : 0];
   if (wardHolds(f)) { say(f, `${who} stößt gegen den Bann und weicht zurück.`, "info"); return; }
   if (d === "parry") {
     k.ap = Math.min(KAMPF.apMax, k.ap + KAMPF.apPerParry);
@@ -631,7 +659,7 @@ export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
   const r = resolveHit(w, f.ring, D, k.K, a.axis < 0 ? a.dmg / KAMPF.wuchtMult : 0);
   const net = Math.round(r.damage - r.heal);
   // Keeper defence (18.5): neutral K takes the hit ×1; shared sign absorbs; opposed sign doubles.
-  const taken = a.axis < 0 ? a.dmg : Math.max(0, net);
+  const taken = a.axis < 0 || a.axis === w.fog.axis ? a.dmg : Math.max(0, net);
   k.hp = Math.max(0, Math.min(k.hpMax, k.hp - taken));
   const heavy = a.kind === "heavy" ? " mit aller Kraft" : "";
   if (net < 0) say(f, `${who} trifft${heavy} mit ${typ}, aber es fließt in dich hinein, ohne zu schaden.`, "info");
