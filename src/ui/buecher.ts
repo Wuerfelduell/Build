@@ -6,6 +6,7 @@ import { GK_POOL } from "../game/knowledge-general.ts";
 import { INSTRUMENT_FOR, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, villagerOf, type ActiveRequest } from "../game/run.ts";
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
 import { icon, art } from "./icons.ts";
+import { forRecipes } from "./rezeptbuch.ts";
 import { channels, potionOptions, potionReading, vesselOptions, type View } from "./views.ts";
 
 export class Books {
@@ -93,6 +94,7 @@ export class Books {
     const pending=proc==="bury"?s.pending.map(p=>h("span","chip",art("mat:"+p.material,"flask"),`${p.n}× ${matName(s,p.material)} (morgen früh)`)):[];
     return h("section","stores",heading(st.name),h("p","dim",st.hint[0]!.toUpperCase()+st.hint.slice(1)+". Das Ergebnis kommt ins Inventar, die Werkbank nimmt es als eigenen Schritt."),
       h("h3","","Fertig ("+PROCESS_LABEL[proc]+")"),done.length||pending.length?h("div","stock-list",...done.map(([k,n])=>h("span","chip",art("mat:"+unkey(k).material,"flask"),matName(s,unkey(k).material)+" ×"+n)),...pending):empty("Noch nichts."),
+      forRecipes(v,proc),
       h("h3","","Roh im Vorrat"),cards.length?h("div","item-grid",...cards):empty("Keine rohen Zutaten."));
   }
   /** Measuring table: the instruments you own and what they show. */
