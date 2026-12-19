@@ -32,6 +32,7 @@ const TILES: Record<number, Paint[]> = {
   [T.dielen]: [base("#3a2e22"), (c) => { c.fillStyle = "#2e241a"; for (let y = 7; y < S; y += 8) c.fillRect(0, y, S, 1); c.fillRect(11, 0, 1, 8); c.fillRect(23, 8, 1, 8); c.fillRect(5, 16, 1, 8); c.fillRect(19, 24, 1, 8); }],
   [T.feuer]: [base("#2a2622"), (c) => { c.fillStyle = "#4b4640"; c.fillRect(2, 6, S - 4, S - 8); c.fillStyle = "#151210"; c.fillRect(7, 12, S - 14, S - 16); c.fillStyle = "#c8612a"; c.fillRect(11, 20, 10, 6); c.fillStyle = "#e8a040"; c.fillRect(14, 18, 4, 5); }],
   [T.regal]: [base("#3a2e22"), (c) => { c.fillStyle = "#5a4330"; c.fillRect(3, 0, S - 6, S); c.fillStyle = "#2a2018"; for (let y = 4; y < S; y += 10) c.fillRect(5, y, S - 10, 6); c.fillStyle = "#6a8a70"; c.fillRect(8, 5, 4, 5); c.fillStyle = "#8a6a40"; c.fillRect(16, 15, 5, 5); c.fillStyle = "#7a7088"; c.fillRect(10, 25, 4, 5); }],
+  [T.geraet]: [base("#3a2e22"), (c) => { c.fillStyle = "#4a4640"; c.fillRect(4, 6, S - 8, S - 8); c.fillStyle = "#6a665e"; c.fillRect(8, 4, S - 16, 4); c.fillStyle = "#2a2622"; c.fillRect(10, 12, S - 20, S - 18); }],
   [T.messtisch]: [base("#3a2e22"), (c) => { c.fillStyle = "#5e4a34"; c.fillRect(2, 2, S - 4, S - 4); c.fillStyle = "#a8a090"; c.fillRect(8, 8, 6, 2); c.fillRect(10, 6, 2, 8); c.fillStyle = "#6a8a90"; c.fillRect(18, 16, 6, 8); }],
 };
 

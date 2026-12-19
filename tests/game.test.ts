@@ -100,3 +100,28 @@ describe("Nachfragen", () => {
     expect(askMore(s, c, ar).ok).toBe(false);
   });
 });
+
+describe("Verarbeiten", () => {
+  it("processes at stations, brews with processed steps, buries until dawn", async () => {
+    const { processMaterial, have } = await import("../src/game/verarbeiten.ts");
+    const { doBrew } = await import("../src/game/run.ts");
+    const s = newRun("TEST-1", content, { world });
+    const m = Object.keys(s.stock)[0]!;
+    expect(processMaterial(s, m, "grind", 1).ok).toBe(false); // ring 0: station covered
+    s.ring = 3;
+    const raw = s.stock[m]!;
+    expect(processMaterial(s, m, "grind", 2).ok).toBe(true);
+    expect(s.stock[m]).toBe(raw - 2);
+    expect(have(s, m, "grind")).toBe(2);
+    const r = doBrew(s, { steps: [{ material: m, dose: 2, process: "grind" }], vessel: s.vessels[0]!, probe: false });
+    expect(r.ok).toBe(true);
+    expect(have(s, m, "grind")).toBe(0);
+    expect(doBrew(s, { steps: [{ material: m, dose: 1, process: "grind" }], vessel: s.vessels[0]! }).ok).toBe(false);
+    if (phase(s) !== "night") expect(processMaterial(s, m, "moonlight", 1).ok).toBe(false);
+    expect(processMaterial(s, m, "bury", 1).ok).toBe(true);
+    expect(have(s, m, "bury")).toBe(0);
+    const d = day(s);
+    while (day(s) === d) advance(s, 60, content);
+    expect(have(s, m, "bury")).toBe(1);
+  });
+});

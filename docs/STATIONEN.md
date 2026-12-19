@@ -18,6 +18,9 @@ Gebraut, gepflanzt, gesammelt und gekauft wird an **Stationen**, zu denen man hi
 | Brunnen und Wegrand | sammeln | Dorf | 0 |
 | Krämerstand | Gefäße und Instrumente kaufen | Dorf, östlich vom Platz | 0 |
 | Laternenpfahl | Laterne anzünden (einer pro Pfahl) | Nebelrand | 0 |
+| Mörser, Feuerschale, Einweichbottich | mahlen, verbrennen, einweichen (verarbeiten.ts) | Werkstatt | 1 |
+| Destille, Eiskiste | destillieren, gefrieren | Werkstatt | 2 |
+| Grabkiste, Mondfenster | vergraben (fertig am nächsten Morgen), Mondlicht (nur nachts) | Werkstatt | 3 |
 | Pult in der Kapelle | Lehrbuch | Kapelle | 0 |
 | Haus | Bewohner: Anliegen, Nachfragen, Übergeben | Dorf | 0 |
 
@@ -31,6 +34,7 @@ Gebraut, gepflanzt, gesammelt und gekauft wird an **Stationen**, zu denen man hi
 
 1. **Erledigt:** Stationen als Daten, Krämerstand als eigener Ort im Dorf, `openStation` an allen Orten.
 2. **Erledigt (Innenraum):** die Werkstatt hat einen eigenen Innenraum (eigene Karte wie der Nebelpfad, Tür hinein und hinaus) mit Werkbank, Feuerstelle, Regal und Messtisch als einzelnen Orten. Beim Brauen trägt man die gewählten Zutaten von Station zu Station nicht herum: die Werkbank merkt sich den Ansatz, die Feuerstelle stellt die Flamme dafür ein.
-3. **Später:** mehr Stationen, die mit den Ringen kommen (z. B. Destille, Mörser, Trockengestell als eigene Orte für die Verarbeitungsschritte), jede mit eigenem Platz in der Werkstatt. Im Koop arbeitet ein Spieler an den Stationen, der andere draußen.
+3. **Erledigt (Verarbeitung):** jede Verarbeitung hat ihre Station; verarbeitete Zutaten liegen im Inventar und sind an der Werkbank eigene Schritte. Lösbarkeit: dieselben Ringe wie der Versuchsraum der Magie, Vergrabenes zählt für ein Anliegen nur, wenn die Frist mindestens einen Tag ist.
+4. **Später:** mehr Stationen, die mit den Ringen kommen (z. B. Destille, Mörser, Trockengestell als eigene Orte für die Verarbeitungsschritte), jede mit eigenem Platz in der Werkstatt. Im Koop arbeitet ein Spieler an den Stationen, der andere draußen.
 
 Jede neue Station braucht, wie alles, eine Lösbarkeitsprüfung: was nur an ihr geht, muss im Ring, in dem es gebraucht wird, erreichbar und bezahlbar sein.

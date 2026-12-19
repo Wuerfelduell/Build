@@ -23,6 +23,11 @@ export const BALANCE = {
   maxOpenRequests: 4,
   /** Nachfragen: how often per request and day a villager tells something new. */
   askPerDay: 2,
+  /** Processing stations: in-game minutes per unit (bury: once, ready at the next dawn; moonlight only at night). */
+  processing: {
+    grind: { minutes: 10 }, burn: { minutes: 10 }, steep: { minutes: 30 }, distil: { minutes: 40 },
+    freeze: { minutes: 20 }, bury: { minutes: 15 }, moonlight: { minutes: 30 },
+  },
   /** Fog: level 0 (clear) .. lossLevel (workshop swallowed, run lost). */
   fogStart: 2,
   fogLossLevel: 10,

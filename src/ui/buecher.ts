@@ -1,4 +1,6 @@
-import { CHANNEL_LABEL, CHANNEL_WORDS, TUNING, VESSELS } from "../magic/index.ts";
+import { CHANNEL_LABEL, CHANNEL_WORDS, PROCESS_LABEL, TUNING, VESSELS } from "../magic/index.ts";
+import { station, type StationId } from "../game/stationen.ts";
+import { processMaterial, unkey } from "../game/verarbeiten.ts";
 import { BALANCE } from "../game/balance.ts";
 import { GK_POOL } from "../game/knowledge-general.ts";
 import { INSTRUMENT_FOR, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, villagerOf, type ActiveRequest } from "../game/run.ts";
@@ -44,6 +46,7 @@ export class Books {
     return h("section","stores",heading("Inventar"),
       h("p","dim",s.coins+" Münzen"),
       h("h3","","Zutaten"),stock.length?h("div","stock-list",...stock.map(([m,n])=>h("span","chip",art("mat:"+m,"flask"),matName(s,m)+" ×"+n))):empty("Keine Zutaten dabei."),
+      ...(()=>{const pr=Object.entries(s.processed).filter(([,n])=>n>0);return pr.length?[h("h3","","Verarbeitet"),h("div","stock-list",...pr.map(([k,n])=>{const u=unkey(k);return h("span","chip",art("mat:"+u.material,"flask"),matName(s,u.material)+", "+PROCESS_LABEL[u.process]+" ×"+n);}))]:[];})(),
       h("h3","","Fläschchen ("+s.potions.length+")"),s.potions.length?h("div","stock-list",...s.potions.map(p=>h("span","chip",icon("flask"),p.name))):empty("Kein Fläschchen abgefüllt."),
       h("h3","","Saatgut"),seeds.length?h("div","stock-list",...seeds.map(m=>h("span","chip",art("mat:"+m.id,"sprout"),m.name))):empty("Kein Saatgut."),
       h("h3","","Gefäße"),h("div","stock-list",...s.vessels.map(id=>h("span","chip",art("ves:"+id,"flask"),VESSELS.find(x=>x.id===id)?.name??id))),
@@ -78,6 +81,19 @@ export class Books {
     const instruments=channels(s).map(ch=>buy(INSTRUMENT_FOR[ch].name,"Zeigt "+CHANNEL_LABEL[ch]+" genau.",INSTRUMENT_FOR[ch].price,s.instruments.includes(ch),()=>{if(buyInstrument(s,ch))v.changed("Neues Instrument: "+INSTRUMENT_FOR[ch].name+". Es steht jetzt auf dem Messtisch.","win");},"instrument-"+ch,art("ins:"+ch,"eye")));
     const vessels=VESSELS.filter(x=>x.ring<=s.ring&&s.world.vessels.includes(x.id)).map(x=>buy(x.name,"Gefäß für die Werkbank",x.price,s.vessels.includes(x.id),()=>{if(buyVessel(s,x.id))v.changed("Neues Gefäß: "+x.name+".","win");},"buy-"+x.id,art("ves:"+x.id,"flask")));
     return h("section","stores",heading("Krämerstand · "+s.coins+" Münzen"),h("h3","","Instrumente"),h("div","item-grid",...instruments),h("h3","","Gefäße"),h("div","item-grid",...vessels));
+  }
+  /** A processing station: turn raw ingredients into processed ones (verarbeiten.ts). Only at that station. */
+  processing(v:View, id:StationId) {
+    const s=v.g.s, st=station(id), proc=st.process!;
+    const raw=Object.entries(s.stock).filter(([,n])=>n>0);
+    const done=Object.entries(s.processed).filter(([k,n])=>n>0&&unkey(k).process===proc);
+    const run=(m:string,n:number)=>{const r=processMaterial(s,m,proc,n);v.changed(r.text,r.ok?"info":"danger");};
+    const cards=raw.map(([m,n])=>card(h("div","item-head",art("mat:"+m,"flask"),h("strong","",matName(s,m)),h("span","dim small",n+" roh")),
+      row(button("1×",()=>run(m,1),{disabled:n<1,key:"proc1-"+m}),button("3×",()=>run(m,3),{disabled:n<3,key:"proc3-"+m}))));
+    const pending=proc==="bury"?s.pending.map(p=>h("span","chip",art("mat:"+p.material,"flask"),`${p.n}× ${matName(s,p.material)} (morgen früh)`)):[];
+    return h("section","stores",heading(st.name),h("p","dim",st.hint[0]!.toUpperCase()+st.hint.slice(1)+". Das Ergebnis kommt ins Inventar, die Werkbank nimmt es als eigenen Schritt."),
+      h("h3","","Fertig ("+PROCESS_LABEL[proc]+")"),done.length||pending.length?h("div","stock-list",...done.map(([k,n])=>h("span","chip",art("mat:"+unkey(k).material,"flask"),matName(s,unkey(k).material)+" ×"+n)),...pending):empty("Noch nichts."),
+      h("h3","","Roh im Vorrat"),cards.length?h("div","item-grid",...cards):empty("Keine rohen Zutaten."));
   }
   /** Measuring table: the instruments you own and what they show. */
   measure(v:View) {

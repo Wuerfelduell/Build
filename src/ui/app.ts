@@ -14,7 +14,7 @@ import type { View } from "./views.ts";
 
 /** Books are carried and open anywhere; every other screen belongs to one station and opens only there. */
 export type Book = "notizbuch" | "anliegen" | "inventar" | "protokoll";
-export type StationScreen = "werkbank" | "flamme" | "messen" | "beet" | "sammeln" | "laden" | "laternen" | "lehrbuch";
+export type StationScreen = "werkbank" | "verarbeiten" | "flamme" | "messen" | "beet" | "sammeln" | "laden" | "laternen" | "lehrbuch";
 export type Tab = Book | StationScreen;
 const TABS: readonly [Book,string,string,IconName][] = [
   ["notizbuch","Notizbuch","N","book"],["anliegen","Anliegen","Q","hand"],["inventar","Inventar","I","flask"],["protokoll","Protokoll","P","log"]
@@ -22,6 +22,7 @@ const TABS: readonly [Book,string,string,IconName][] = [
 const STATION_SCREEN: Record<StationId, Tab> = {
   werkbank: "werkbank", feuer: "flamme", regal: "inventar", instrumente: "messen", beet: "beet", brunnen: "sammeln",
   kraemer: "laden", laterne: "laternen", lehrbuch: "lehrbuch", haus: "anliegen",
+  moerser: "verarbeiten", feuerschale: "verarbeiten", bottich: "verarbeiten", destille: "verarbeiten", eiskiste: "verarbeiten", grabkiste: "verarbeiten", mondfenster: "verarbeiten",
 };
 const isBook = (t: Tab): t is Book => TABS.some(([b]) => b === t);
 export type Game = {
@@ -179,7 +180,7 @@ export class App {
       changed:(text,kind)=>{this.g.save();if(text)this.notify(text,kind);this.render();this.renderHud();}
     };
     const screen=({werkbank:()=>this.bench.render(view),flamme:()=>this.bench.fire(view),notizbuch:()=>this.notebook.render(view),anliegen:()=>this.books.requests(view),inventar:()=>this.books.inventory(view),
-      beet:()=>this.books.bed(view,this.station?.index??0),sammeln:()=>this.books.gather(view),laden:()=>this.books.shop(view),messen:()=>this.books.measure(view),
+      beet:()=>this.books.bed(view,this.station?.index??0),verarbeiten:()=>this.books.processing(view,this.station?.id??"moerser"),sammeln:()=>this.books.gather(view),laden:()=>this.books.shop(view),messen:()=>this.books.measure(view),
       laternen:()=>this.books.lamps(view),lehrbuch:()=>this.books.textbook(view),protokoll:()=>this.books.log(view)} as Record<Tab,()=>HTMLElement>)[this.tab]();
     this.body.replaceChildren(screen);
     for(const el of this.body.querySelectorAll<HTMLDetailsElement>("details[data-control]"))el.open=this.archiveOpen.has(el.dataset.control!);

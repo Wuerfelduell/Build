@@ -5,7 +5,7 @@ import { spawnCreature, startFight } from "../combat/fight.ts";
 import { KAMPF } from "../combat/werte.ts";
 import { afterFight, arrive, endJourney, find, startJourney } from "../game/journey.ts";
 import { speak, toCombatPotion, villagerOf } from "../game/run.ts";
-import { usable } from "../game/stationen.ts";
+import { station, usable } from "../game/stationen.ts";
 import type { App, Game } from "../ui/app.ts";
 import { runFightUi } from "../ui/kampf.ts";
 import { makeLetzthof, type Spot } from "./karte.ts";
@@ -44,7 +44,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
       case "werkstatt": g.toast("Du trittst in die Werkstatt. Es riecht nach Rauch und nassem Glas.", "info"); scene!.showWerkstatt(); break;
       case "station": {
         const id = sp.station!;
-        if (!usable(id, s.ring)) { g.toast(id === "feuer" ? "Die Feuerstelle ist kalt. Mit dem ersten Ring lernst du, eine Flamme zu halten." : "Das geht hier noch nicht.", "fog"); break; }
+        if (!usable(id, s.ring)) { g.toast(id === "feuer" ? "Die Feuerstelle ist kalt. Mit dem ersten Ring lernst du, eine Flamme zu halten." : `${station(id).name}: noch mit einem Tuch verhängt. Ab Ring ${station(id).fromRing}.`, "fog"); break; }
         app.openStation(id, sp);
         break;
       }
