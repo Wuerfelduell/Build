@@ -21,6 +21,8 @@ export const BALANCE = {
   startRequests: 3,
   requestsPerDawn: 1,
   maxOpenRequests: 4,
+  /** Nachfragen: how often per request and day a villager tells something new. */
+  askPerDay: 2,
   /** Fog: level 0 (clear) .. lossLevel (workshop swallowed, run lost). */
   fogStart: 2,
   fogLossLevel: 10,

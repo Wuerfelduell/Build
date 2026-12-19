@@ -41,6 +41,10 @@ export type ActiveRequest = {
   journeyDone?: boolean;
   /** Lines spoken so far (shown in the request card). */
   lines: string[];
+  /** Nachfragen: how many details were told, and how often asked on which day. */
+  told?: number;
+  askDay?: number;
+  askedToday?: number;
 };
 
 export type Lamp = { readonly id: number; readonly ring: number; readonly frame: string; readonly fuel: Potion; nightsLeft: number; lastNight: boolean | null };
@@ -251,13 +255,14 @@ function feelingFor(v: Villager, occasion: Occasion): Feeling {
   return v.temperament === "cold" ? "indifference" : "distrust";
 }
 
-export function speak(s: RunState, c: GameContent, v: Villager, occasion: Occasion, facts: Facts, stance = "*"): string | null {
+export function speak(s: RunState, c: GameContent, v: Villager, occasion: Occasion, facts: Facts, stance = "*", fresh = false): string | null {
   const rng = stream(s.seed, `voice-${s.nextId++}`);
   const used = new Set(s.usedLines);
+  const before = new Set(used);
   const settlement = c.settlement?.name ?? "Letzthof";
   const f = { Siedlung: settlement, ...facts };
   const b = pickBlock(c.blocks, { occasion, feeling: feelingFor(v, occasion), stance }, v, f, used, () => rng.next());
-  if (!b) return null;
+  if (!b || (fresh && before.has(b.id))) return null;
   s.usedLines = [...used].slice(-400);
   return render(b, v, f, () => rng.next());
 }
@@ -281,6 +286,9 @@ function ringOutcomes(s: RunState) {
 }
 
 export function solvable(s: RunState, r: Request): boolean {
+  // Every clue must be hearable in time: clues come first when asking, askPerDay of them per day.
+  const clues = new Set(r.constraints.flatMap((k) => k.clues)).size;
+  if (r.deadlineDays !== null && Math.ceil(clues / BALANCE.askPerDay) > r.deadlineDays + 1) return false;
   return ringOutcomes(s).some((o) => checkNeeds(s, r, potionLike(s, o, o._exp), "any").ok);
 }
 
@@ -336,19 +344,39 @@ export function offerRequest(s: RunState, c: GameContent): ActiveRequest | null 
   return null;
 }
 
-export function askMore(s: RunState, c: GameContent, ar: ActiveRequest): string {
+/** Everything a villager can still tell about a request: constraint clues first (needed to solve it), then details. */
+function askPool(r: Request): string[] {
+  return [...new Set([...r.constraints.flatMap((k) => k.clues), ...r.details])];
+}
+
+export type AskState = "new" | "tired" | "empty";
+
+/** Can the keeper ask again? "tired" = enough for today, "empty" = nothing new left. */
+export function askState(s: RunState, c: GameContent, ar: ActiveRequest): AskState {
+  const r = c.requests.find((x) => x.id === ar.request);
+  if (!r || (ar.told ?? 0) >= askPool(r).length) return "empty";
+  if (ar.askDay === day(s) && (ar.askedToday ?? 0) >= BALANCE.askPerDay) return "tired";
+  return "new";
+}
+
+export function askMore(s: RunState, c: GameContent, ar: ActiveRequest): { ok: boolean; text: string } {
   const r = c.requests.find((x) => x.id === ar.request)!;
   const v = villagerOf(c, ar.villager)!;
-  const rng = stream(s.seed, `detail-${ar.id}-${ar.lines.length}`);
-  const pool = [...r.details, ...r.constraints.flatMap((k) => k.clues)];
-  const detail = pool[(ar.lines.length - 1) % pool.length] ?? rng.pick(r.details);
-  const line = speak(s, c, v, "describe_symptom", { Detail: detail }, "honest") ?? detail;
+  const st = askState(s, c, ar);
+  if (st === "empty") return { ok: false, text: `${v.name} weiß nichts Neues mehr.` };
+  if (st === "tired") return { ok: false, text: `${v.name} will heute nicht mehr darüber reden. Frag morgen wieder.` };
+  const detail = askPool(r)[ar.told ?? 0]!;
+  ar.told = (ar.told ?? 0) + 1;
+  if (ar.askDay !== day(s)) { ar.askDay = day(s); ar.askedToday = 0; }
+  ar.askedToday = (ar.askedToday ?? 0) + 1;
+  // A frame sentence that was already used reads like a repeat: then the bare detail is said.
+  const line = speak(s, c, v, "describe_symptom", { Detail: detail }, "honest", true) ?? detail;
   ar.lines.push(line);
   if (r.journey && !ar.lines.some((l) => l.startsWith("Weg:"))) {
     const d = speak(s, c, v, "directions", { Ziel: r.journey.name, ZumZiel: r.journey.nameTo, AmZiel: r.journey.nameAt }) ?? r.journey.directions.join(" ");
     ar.lines.push(`Weg: ${d}`);
   }
-  return line;
+  return { ok: true, text: line };
 }
 
 export function deliver(s: RunState, c: GameContent, requestId: number, potionId: number): { ok: boolean; text: string } {

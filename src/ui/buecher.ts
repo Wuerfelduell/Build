@@ -1,7 +1,7 @@
 import { CHANNEL_LABEL, CHANNEL_WORDS, TUNING, VESSELS } from "../magic/index.ts";
 import { BALANCE } from "../game/balance.ts";
 import { GK_POOL } from "../game/knowledge-general.ts";
-import { INSTRUMENT_FOR, askMore, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, villagerOf, type ActiveRequest } from "../game/run.ts";
+import { INSTRUMENT_FOR, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, villagerOf, type ActiveRequest } from "../game/run.ts";
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
 import { icon, art } from "./icons.ts";
 import { channels, potionOptions, potionReading, vesselOptions, type View } from "./views.ts";
@@ -22,7 +22,7 @@ export class Books {
         h("p","symptom",ar.symptom),h("div","speech",...ar.lines.map(line=>h("blockquote","","„"+line+"“"))));
       if(active){
         const choice=this.selection("delivery-"+ar.id,"Fläschchen für "+(person?.name??"Anliegen"),potionOptions(s));
-        node.append(row(button("Nachfragen",()=>{askMore(s,c,ar);v.changed();},{key:"ask-"+ar.id}),req?.journey?button(ar.journeyDone?"Weg gegangen":"Aufbrechen "+req.journey.nameTo,()=>{v.close();g.onJourney(ar.id);g.save();},{disabled:!!ar.journeyDone,key:"journey-"+ar.id}):null),
+        node.append(row((()=>{const st=askState(s,c,ar);return button(st==="empty"?"Weiß nichts Neues":st==="tired"?"Morgen wieder fragen":"Nachfragen",()=>{const r=askMore(s,c,ar);v.changed(r.ok?undefined:r.text,r.ok?undefined:"info");},{disabled:st!=="new",key:"ask-"+ar.id});})(),req?.journey?button(ar.journeyDone?"Weg gegangen":"Aufbrechen "+req.journey.nameTo,()=>{v.close();g.onJourney(ar.id);g.save();},{disabled:!!ar.journeyDone,key:"journey-"+ar.id}):null),
           h("div","form-grid",field("Fläschchen",choice),button("Übergeben",()=>{const r=deliver(s,c,ar.id,Number(choice.value));v.changed(r.text,r.ok?"win":"danger");},{disabled:!s.potions.length,cls:"primary",key:"deliver-"+ar.id})));
       }
       return node;

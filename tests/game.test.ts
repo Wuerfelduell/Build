@@ -75,3 +75,25 @@ describe("run", () => {
     }
   });
 });
+
+describe("Nachfragen", () => {
+  it("is limited per day, never repeats a detail and runs dry", async () => {
+    const { askMore, askState, offerRequest } = await import("../src/game/run.ts");
+    const c = content;
+    const s = newRun("TEST-1", c, { world });
+    const ar = s.requests[0] ?? offerRequest(s, c)!;
+    const r = c.requests.find((x) => x.id === ar.request)!;
+    const pool = new Set([...r.constraints.flatMap((k) => k.clues), ...r.details]);
+    const heard: string[] = [];
+    for (let guard = 0; guard < 40 && askState(s, c, ar) !== "empty"; guard++) {
+      if (askState(s, c, ar) === "tired") { advance(s, 24 * 60 * 60, c); if (ar.status !== "open") return; continue; }
+      const res = askMore(s, c, ar);
+      expect(res.ok).toBe(true);
+      heard.push(res.text);
+      expect(ar.askedToday).toBeLessThanOrEqual(BALANCE.askPerDay);
+    }
+    expect(ar.told).toBe(pool.size);
+    expect(new Set(heard).size).toBe(heard.length);
+    expect(askMore(s, c, ar).ok).toBe(false);
+  });
+});
