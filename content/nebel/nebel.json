@@ -1,0 +1,104 @@
+{
+  "ringe": [
+    {
+      "ring": 0,
+      "name": "Die Lichtung",
+      "oeffnet": "Der Nebel steht am Zaun. Hinter ihm war einmal mehr Letzthof, sagen die Alten, aber keiner weiß mehr, was.",
+      "merkmale": [
+        { "name": "ein umgestürzter Grenzstein", "text": "Auf dem Stein steht ein Name. Du liest ihn, und einen Atemzug später weißt du ihn nicht mehr." },
+        { "name": "ein Zaunpfahl ohne Zaun", "text": "Jemand hat hier einmal eingezäunt, was ihm gehörte. Der Nebel hat den Rest genommen." },
+        { "name": "eine Kinderschaukel", "text": "Das Seil ist neu. Das Brett ist nass. Niemand in Letzthof hat ein Kind, das hier schaukeln würde." }
+      ]
+    },
+    {
+      "ring": 1,
+      "name": "Der Moorrand",
+      "oeffnet": "Der Nebel weicht vom Zaun. Dahinter liegt schwarzer Boden, der nachgibt, und Wasser, das nichts spiegelt.",
+      "merkmale": [
+        { "name": "ein Steg ins Nichts", "text": "Die Bretter führen drei Schritte weit ins Moor und hören dann auf, als hätte jemand vergessen, wohin er wollte." },
+        { "name": "ein Torfstich", "text": "Im Torf steckt ein Spaten. Der Stiel ist warm, als hätte ihn gerade noch jemand gehalten." },
+        { "name": "Laternenreste", "text": "Eine alte Nebellaterne, das Glas gesprungen. Im Docht hängt noch ein Geruch, den du von deiner eigenen Werkbank kennst." }
+      ]
+    },
+    {
+      "ring": 2,
+      "name": "Die versunkenen Höfe",
+      "oeffnet": "Der Nebel gibt Dächer frei. Höfe, halb im Boden, als hätte die Erde sie langsam geschluckt. Die Fenster sind dunkel.",
+      "merkmale": [
+        { "name": "ein Hoftor", "text": "Über dem Tor hängt ein Schild mit einem Hofnamen. Die Buchstaben sind da, aber sie ergeben kein Wort." },
+        { "name": "ein gedeckter Tisch", "text": "Durch ein Fenster siehst du einen Tisch mit vier Tellern. Auf einem liegt noch Brot. Es ist nicht verschimmelt." },
+        { "name": "ein Brunnen voller Steine", "text": "Jemand hat den Brunnen zugeschüttet, Stein um Stein. Von unten klopft es, ganz leise, im Takt deines Herzens." }
+      ]
+    },
+    {
+      "ring": 3,
+      "name": "Das stille Dorf",
+      "oeffnet": "Der Nebel zieht sich zurück und gibt ein Dorf frei, größer als Letzthof. Es ist vollkommen still. Nicht einmal Vögel.",
+      "merkmale": [
+        { "name": "eine Kirchenglocke im Gras", "text": "Die Glocke liegt im Gras, der Klöppel fehlt. Wenn du sie berührst, hörst du in deinem Kopf, wie sie geläutet hat." },
+        { "name": "ein Marktplatz", "text": "Die Stände sind aufgebaut, die Waren liegen aus. Auf jedem Preisschild steht derselbe Preis: nichts." },
+        { "name": "eine Werkstatt", "text": "Eine Werkstatt wie deine. Die Werkbank steht am selben Platz. Auf dem Pult liegt ein Notizbuch in deiner Handschrift." }
+      ]
+    },
+    {
+      "ring": 4,
+      "name": "Die Nebelgrenze",
+      "oeffnet": "Hier hört die Welt nicht auf. Hier fängt das an, was sie vergessen hat.",
+      "merkmale": [
+        { "name": "der letzte Laternenpfahl", "text": "Ein Laternenpfahl, älter als alle in Letzthof. In das Holz sind Striche geritzt, Hunderte. So viele Meister vor dir." },
+        { "name": "eine Wand aus Nebel", "text": "Der Nebel steht hier wie eine Wand, und in der Wand bewegen sich Gesichter. Eines davon kennst du. Du weißt nur nicht, woher." }
+      ]
+    }
+  ],
+  "fragmente": [
+    { "ring": 0, "text": "„Tag 1. Der alte Meister ist fort. Die Werkstatt ist jetzt meine. Ich schreibe alles auf, damit ich es nicht vergesse.“" },
+    { "ring": 1, "text": "„Die Laternen halten den Nebel, aber nicht, weil sie leuchten. Es ist, was in ihnen brennt. Licht allein ist ihm gleich. Es muss dem Nebel widersprechen, auf jede Weise, auf die er drängt.“" },
+    { "ring": 2, "text": "„Manche Gebräue tun Dinge, die zu keinem Gesetz passen. Immer in Nächten, wenn der Nebel dicht ist, oder mit Dingen, die vom Rand kommen. Es gibt eine Eigenschaft, die ich nicht sehen kann. Ich bin mir sicher.“" },
+    { "ring": 3, "text": "„Ich habe ein Werkzeug gebaut, das zeigt, was ich nicht sehen kann. Es liegt an der Grenze, beim letzten Pfahl. Ich hole es morgen. Wer bin ich noch mal? Ich schreibe es auf: Ich bin der Meister von [der Name ist verwischt].“" }
+  ],
+  "grenze": {
+    "pfadName": "der Pfad zur Nebelgrenze",
+    "pfadNameZu": "zur Nebelgrenze",
+    "ruf": "Die Laternen im stillen Dorf halten. Dahinter, wo kein Ring mehr ist, siehst du zum ersten Mal einen Pfad, den dir niemand gezeigt hat. Er beginnt am Tor.",
+    "ziel": "Am letzten Pfahl hängt ein Kompass an einer Kette. Seine Nadel zeigt nicht nach Norden. Sie zeigt auf den Nebel, und dann, langsam, auf die Dinge in deiner Tasche.",
+    "kompass": "Nebelkompass: Du kannst jetzt sehen, was der Nebel in den Dingen ist. Alte Einträge in deinem Notizbuch ergeben auf einmal Sinn.",
+    "laterneNoetig": "Der Nebel an der Grenze weicht nur einer Laterne, die auch seiner eigenen Eigenschaft widerspricht.",
+    "haelt": "Die Laternen an der Grenze halten eine weitere Nacht. In der Nebelwand werden die Gesichter deutlicher.",
+    "sieg": "Die Grenze hält. Der Nebel weicht nicht zurück, er gibt zurück: Namen, Häuser, einen Hof, eine Glocke. Letzthof erinnert sich. Und es erinnert sich an dich."
+  },
+  "zungen": {
+    "kommt": {
+      "beet": "Über Nacht ist der Nebel über den Gartenzaun gekrochen und liegt auf {Ort}. Was dort wächst, weiß nicht mehr, was es werden sollte.",
+      "brunnen": "Am Morgen liegt Nebel im Brunnenschacht. Der Eimer kommt leer herauf, und der Wegrand sieht aus, als hätte dort nie etwas gewachsen.",
+      "kraemer": "Nebel hängt zwischen den Regalen des Krämers. Er steht davor und weiß nicht mehr, was er verkauft."
+    },
+    "ortName": { "beet": "Beet {Nr}", "brunnen": "den Brunnen", "kraemer": "den Krämerstand" },
+    "bleibt": "Der Nebel auf {Ort} ist geblieben und hat Nachschub gerufen.",
+    "vertrieben": "Der Nebel zieht sich von {Ort} zurück wie eine Hand, die sich verbrannt hat.",
+    "falsch": "Der Nebel auf {Ort} rührt sich nicht. Das war nicht, was er fürchtet.",
+    "zuSchwach": "Der Nebel auf {Ort} weicht ein Stück und kommt zurück. Die Wirkung war richtig, aber zu schwach.",
+    "blockiert": "Auf {Ort} liegt Nebel. Erst muss er weg.",
+    "gebannt": "Am Morgen liegt Nebel überall um {Ort}, aber nicht darauf. Das Bannzeichen hält.",
+    "bannGesetzt": "Du setzt das Bannzeichen an {Ort}. Für {Naechte} Nächte sollte der Nebel dort nicht hinkommen.",
+    "bannAus": "Das Bannzeichen an {Ort} ist erloschen."
+  },
+  "wirkungsHinweis": {
+    "purify": "Er riecht trüb und abgestanden, als müsste etwas geläutert werden.",
+    "bind": "Er zerfasert und hält doch zusammen, als wartete er darauf, gebunden zu werden.",
+    "reveal": "Etwas versteckt sich darin. Es will gesehen werden, und fürchtet es.",
+    "calm": "Er brodelt wie ein aufgeregtes Tier. Er müsste besänftigt werden.",
+    "mend": "Er reißt den Boden auf wie eine Wunde, die heilen will.",
+    "repel": "Er drückt gegen alles, was nachts Abstand hält.",
+    "preserve": "Er nagt an allem und lässt es altern. Was bewahrt, würde ihm wehtun.",
+    "lure": "Er hat etwas verschluckt. Man müsste es herauslocken.",
+    "anchor": "Er schwankt hin und her, als könnte man ihn verankern.",
+    "open": "Er hat sich in sich selbst verschlossen. Man müsste ihn öffnen.",
+    "seal": "Er quillt aus jeder Ritze. Man müsste ihn versiegeln.",
+    "purge": "Er sitzt darin wie Fäule. Er muss ausgetrieben werden.",
+    "forget": "Er erinnert sich an etwas und lässt nicht los. Er müsste vergessen.",
+    "quicken": "Alles darunter ist taub und starr. Es müsste belebt werden.",
+    "silence": "Er flüstert unaufhörlich. Er müsste verstummen.",
+    "ward": "Er ist der Nebel selbst, nichts weiter. Nur was bannt, hilft.",
+    "sever": "Er hat sich festgesaugt. Man müsste ihn abtrennen."
+  }
+}

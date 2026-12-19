@@ -4,7 +4,6 @@ import {
   ARCHETYPES, EFFECTS, PROCESS_LABEL, brew, describeLaw, observe, obsKey, stream, vesselById,
   type Channel, type EffectId, type Experiment, type Outcome, type Phase, type Process, type Step, type World,
 } from "../magic/index.ts";
-import { lampOK } from "../magic/engine/lamp.ts";
 import { experimentSpace } from "../magic/engine/space.ts";
 import { generateCheckedWorld } from "../magic/solver/identify.ts";
 import { pickBlock, render, type Facts } from "../dorf/voice.ts";
@@ -14,6 +13,7 @@ import { digUp, have, take } from "./verarbeiten.ts";
 import { SECONDS_PER_MINUTE, dayOf, moonOf, phaseOf } from "./clock.ts";
 import type { GameContent, Request, Villager } from "./content.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
+import { blockiert, grenzeNacht, grenzeRuft, lampHoldsTonight, lampenNoetig, lampenRing, nebelNacht, ringOeffnet } from "./nebel.ts";
 
 export const SAVE_VERSION = 4;
 
@@ -469,6 +469,7 @@ const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 // ---------- Gathering, garden, shop ----------
 
 export function gather(s: RunState, material: string): number {
+  if (blockiert(s, "brunnen")) return 0;
   const n = s.sources[material] ?? 0;
   if (n <= 0) return 0;
   s.sources[material] = 0;
@@ -478,6 +479,7 @@ export function gather(s: RunState, material: string): number {
 }
 
 export function plant(s: RunState, bed: number, material: string): boolean {
+  if (blockiert(s, `beet:${bed}`)) return false;
   const b = s.beds[bed];
   const m = s.world.materials.find((x) => x.id === material);
   if (!b || b.material || !m?.plant || (s.stock[material] ?? 0) < 1) return false;
@@ -488,6 +490,7 @@ export function plant(s: RunState, bed: number, material: string): boolean {
 }
 
 export function harvest(s: RunState, bed: number): number {
+  if (blockiert(s, `beet:${bed}`)) return 0;
   const b = s.beds[bed];
   if (!b?.material || day(s) - b.planted < BALANCE.growDays) return 0;
   s.stock[b.material] = (s.stock[b.material] ?? 0) + BALANCE.harvest;
@@ -501,6 +504,7 @@ export const INSTRUMENT_FOR: Record<Channel, { name: string; price: number }> = 
 };
 
 export function buyInstrument(s: RunState, ch: Channel): boolean {
+  if (blockiert(s, "kraemer")) return false;
   const it = INSTRUMENT_FOR[ch];
   if (s.instruments.includes(ch) || s.coins < it.price) return false;
   s.coins -= it.price;
@@ -510,6 +514,7 @@ export function buyInstrument(s: RunState, ch: Channel): boolean {
 }
 
 export function buyVessel(s: RunState, id: string): boolean {
+  if (blockiert(s, "kraemer")) return false;
   const v = vesselById(id);
   if (s.vessels.includes(id) || v.ring > s.ring || s.coins < v.price) return false;
   s.coins -= v.price;
@@ -520,10 +525,9 @@ export function buyVessel(s: RunState, id: string): boolean {
 
 // ---------- Lamps ----------
 
-export function lampTest(s: RunState, fuel: Potion, frame: string, cond = conditions(s)) {
-  const exp: Experiment = { ...fuel.exp, vessel: frame, cond: { ...cond, phase: "night" } };
-  const o = brew(s.world, exp, { ring: s.ring });
-  return lampOK(o, s.world.fog.fronts[s.ring] ?? [], s.ring, vesselById(frame).capacity);
+/** Does this fuel in this frame hold a front tonight? By default the front lamps face now (the ring's, or the border's). */
+export function lampTest(s: RunState, fuel: Potion, frame: string, cond = conditions(s), ring = lampenRing(s)) {
+  return lampHoldsTonight(s, ring, fuel, frame, cond);
 }
 
 export function lightLamp(s: RunState, potionId: number, frame: string): { ok: boolean; text: string } {
@@ -531,7 +535,7 @@ export function lightLamp(s: RunState, potionId: number, frame: string): { ok: b
   if (!p) return { ok: false, text: "Kein Brennstoff." };
   if (!s.vessels.includes(frame)) return { ok: false, text: "Dieses Gestell hast du nicht." };
   s.potions = s.potions.filter((x) => x !== p);
-  const lamp: Lamp = { id: s.nextId++, ring: s.ring, frame, fuel: p, nightsLeft: BALANCE.lampNightsBase + p.potency * BALANCE.lampNightsPerPotency, lastNight: null };
+  const lamp: Lamp = { id: s.nextId++, ring: lampenRing(s), frame, fuel: p, nightsLeft: BALANCE.lampNightsBase + p.potency * BALANCE.lampNightsPerPotency, lastNight: null };
   s.lamps.push(lamp);
   const ok = lampTest(s, p, frame);
   log(s, ok ? "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht." : "Die Laterne flackert. Ob sie die Nacht übersteht?", ok ? "win" : "fog");
@@ -572,10 +576,13 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     const req = c?.requests.find((x) => x.id === r.request);
     if (req) log(s, req.ifIgnored.text, "danger");
   }
-  let working = 0;
+  // Every lamp is tested against the front of the ring it was lit for; all working ones push the fog back,
+  // but only those on the current front count toward opening the next ring (or holding the border)
+  let working = 0, front = 0;
+  const target = lampenRing(s);
   for (const l of s.lamps) {
-    l.lastNight = lampTest(s, l.fuel, l.frame, { ...conditions(s), phase: "night" });
-    if (l.lastNight) working++;
+    l.lastNight = lampTest(s, l.fuel, l.frame, { ...conditions(s), phase: "night" }, l.ring);
+    if (l.lastNight) { working++; if (l.ring === target) front++; }
     l.nightsLeft--;
     s.lampNights.push({ lampId: l.id, ring: l.ring, frame: l.frame, fuelName: l.fuel.name, held: l.lastNight, burnedOut: l.nightsLeft <= 0, day: d - 1 });
   }
@@ -583,7 +590,8 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   const out = s.lamps.filter((l) => l.nightsLeft <= 0);
   if (out.length) log(s, `${out.length === 1 ? "Eine Laterne ist" : `${out.length} Laternen sind`} heruntergebrannt.`, "fog");
   s.lamps = s.lamps.filter((l) => l.nightsLeft > 0);
-  const delta = BALANCE.fogBase + overdue.length * BALANCE.fogPerOverdue + s.fogCalls * BALANCE.fogPerCall + s.backfires * BALANCE.fogPerBackfire + working * BALANCE.fogPerLamp;
+  const tongues = nebelNacht(s, d);
+  const delta = tongues + BALANCE.fogBase + overdue.length * BALANCE.fogPerOverdue + s.fogCalls * BALANCE.fogPerCall + s.backfires * BALANCE.fogPerBackfire + working * BALANCE.fogPerLamp;
   s.fog = Math.max(0, Math.min(BALANCE.fogLossLevel, s.fog + delta));
   s.fogCalls = 0;
   s.backfires = 0;
@@ -606,13 +614,14 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   }
   // Ring opens when enough lamps hold its front (17.2)
   // The next ring opens only once the world has been checked that far (rings 1-3 are checked in the background)
-  if (working >= BALANCE.lampsToOpenRing && s.ring < 3 && (s.world.meta.checked ?? 0) <= s.ring) {
+  const enough = front >= lampenNoetig(target);
+  if (enough && s.ring < 3 && (s.world.meta.checked ?? 0) <= s.ring) {
     log(s, "Die Laternen halten. Hinter dem Nebel ist noch nichts zu erkennen. Morgen vielleicht.", "fog");
-  } else if (working >= BALANCE.lampsToOpenRing && s.ring < 3) {
+  } else if (enough && s.ring < 3) {
     s.ring++;
     s.fog = Math.max(0, s.fog - BALANCE.ringOpenRelief);
     const woke = s.world.axes.filter((a) => !a.hidden && a.wakesAtRing === s.ring);
-    log(s, `Die Laternen halten. Der Nebel weicht bis zum nächsten Ring zurück.${woke.length ? " In der Werkstatt riecht etwas anders als gestern: Die Dinge haben eine Eigenschaft mehr." : ""}`, "win");
+    log(s, `Die Laternen halten. Der Nebel weicht bis zum nächsten Ring zurück. ${ringOeffnet(s.ring)}${woke.length ? " In der Werkstatt riecht etwas anders als gestern: Die Dinge haben eine Eigenschaft mehr." : ""}`, "win");
     // Every material of the new ring is renewable: non-plants get a source at the fog edge, plants come as seeds for the garden
     for (const m of s.world.materials.filter((x) => x.ring === s.ring)) {
       if (m.plant) s.stock[m.id] = (s.stock[m.id] ?? 0) + BALANCE.ringPlantSeeds;
@@ -621,7 +630,8 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     const gift = BALANCE.ringGiftCoins[s.ring] ?? 0;
     if (gift) { s.coins += gift; log(s, `Die Leute legen zusammen, damit du dir neues Werkzeug kaufen kannst (${gift} Münzen).`, "win"); }
     s.achievements.push("ring");
-  }
+  } else if (enough && s.ring === 3 && target === 3) grenzeRuft(s);
+  grenzeNacht(s, target === 4 ? front : 0);
   // Morning: sources refill, new request, garden
   for (const k of Object.keys(s.sources)) s.sources[k] = Math.min(BALANCE.sourceMax, (s.sources[k] ?? 0) + BALANCE.sourceRefill);
   // No plant is ever lost for good: one with no seed left and nothing growing sprouts again by the fence

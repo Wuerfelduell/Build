@@ -1,0 +1,39 @@
+// All numbers of the fog system in one place (Seb balances). Texts are in content/nebel/nebel.json.
+// The fog level itself (0..fogLossLevel), its nightly creep and the lamp relief stay in BALANCE (balance.ts).
+export const NEBEL = {
+  // ---------- Nebelzungen: at night fog creeps onto a place in Letzthof and blocks it ----------
+  /** From this fog level on, tongues can come at night. */
+  zungenAbStufe: 3,
+  /** Chance per night (0..1) that a tongue comes, at zungenAbStufe; rises per level above it. */
+  zungenChance: 0.35,
+  zungenChanceProStufe: 0.12,
+  /** At most this many tongues at once (never every source of material at once, see nebel.ts). */
+  zungenMax: 2,
+  /** Each night a tongue stays, the fog rises by this much. */
+  zungeNebelProNacht: 1,
+  /** Fog relief when a tongue is driven off. */
+  zungeVertriebenRelief: 0,
+  /** Minimum potency a tongue asks for, per ring (the potion also needs at least the potency the ring can brew). */
+  zungeMinStaerke: [1, 1, 2, 2, 3] as readonly number[],
+  /** In-game minutes it takes to drive a tongue off or set a ward. */
+  zungeMinuten: 10,
+
+  // ---------- Bannzeichen: a ward potion set at a place keeps tongues away ----------
+  /** Effects that work as a ward on a place. */
+  bannWirkungen: ["ward", "seal", "repel"] as readonly string[],
+  /** Nights a ward holds: base + per potency. */
+  bannNaechteBasis: 2,
+  bannNaechteProStaerke: 1,
+
+  // ---------- Lamps per ring ----------
+  /** Working lamps needed on a ring's front to push the fog to the next ring (index = ring; 4 = the fog's own front). */
+  lampenFuerRing: [3, 3, 3, 3, 3] as readonly number[],
+
+  // ---------- Late game: Nebelgrenze and Nebelkompass ----------
+  /** Potency a lamp needs at the fog border (the fog's own front). */
+  grenzeMinStaerke: 4,
+  /** Nights in a row the border lamps must hold until the fog gives up what it took. */
+  grenzeNaechte: 3,
+  /** Fog relief once the Nebelkompass is found. */
+  kompassRelief: 2,
+} as const;
