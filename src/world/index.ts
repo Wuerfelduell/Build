@@ -122,7 +122,8 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
     hooks: { onSpot, onFogStep, blocking: () => fighting },
   });
   game.events.once("ready", () => { scene = game.scene.getScene("welt") as WeltSzene; });
-  const sceneNow = () => (scene ??= game.scene.getScene("welt") as WeltSzene);
+  /** The scene once Phaser has created it (null for the first frames after start). */
+  const sceneNow = () => (scene ??= (game.scene.getScene("welt") as WeltSzene | null) ?? null) as WeltSzene;
 
   return {
     startJourney(id) {
@@ -133,7 +134,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
     },
     reset() { sceneNow(); keeperHp = KAMPF.keeperHp; scene!.showDorf(); },
     blocking: () => fighting,
-    setMove(dx, dy) { sceneNow().virtual = { dx, dy }; },
-    useNearby() { sceneNow().useNearby(1); },
+    setMove(dx, dy) { const sc = sceneNow(); if (sc?.players.length) sc.virtual = { dx, dy }; },
+    useNearby() { const sc = sceneNow(); if (sc?.players.length) sc.useNearby(1); },
   };
 }

@@ -1,4 +1,6 @@
-// Austauschbare, einfarbige Zeichen für die Werkstatt. Kein externes Bildmaterial.
+// Icons: pixel art from Nebelakten where one fits (public/icons/nebelakten, see icon-map.ts), otherwise these
+// single-colour SVG signs. Everything goes through icon() and art(), so swapping art is one place.
+import { PIXEL_ICONS } from "./icon-map.ts";
 const paths = {
   flask: "M9 3h6 M10 3v7l-6 10q0 1 2 1h12q2 0 2-1l-6-10V3 M7 15h10 M10 18h1",
   lantern: "M9 5V3h6v2 M7 8h10l2 3v9H5v-9l2-3 M7 8l2-3h6l2 3 M8 11v9 M16 11v9 M12 12c-3 3-2 5 0 5s3-2 0-5Z",
@@ -12,7 +14,27 @@ const paths = {
   shield: "M12 2l9 4v7q-2 6-9 9-7-3-9-9V6Z",
 } as const;
 export type IconName = keyof typeof paths;
-export function icon(name: IconName) {
+const pixel = (key: string, label = "") => {
+  const img = document.createElement("img");
+  img.src = `${import.meta.env.BASE_URL}icons/nebelakten/${key.replace(":", "_")}.png`;
+  img.className = "icon pix";
+  img.alt = label;
+  if (!label) img.setAttribute("aria-hidden", "true");
+  img.draggable = false;
+  return img;
+};
+
+/** A thing's picture: mat:<material id>, ves:<vessel id>, ins:<channel>, req:<state>. Falls back to the SVG sign. */
+export function art(key: string, fallback: IconName, label = ""): Element {
+  return PIXEL_ICONS.has(key) ? pixel(key, label) : svgIcon(fallback);
+}
+
+/** UI sign: the Nebelakten picture for ui:<name> if there is one, else the SVG. */
+export function icon(name: IconName): Element {
+  return PIXEL_ICONS.has(`ui:${name}`) ? pixel(`ui:${name}`) : svgIcon(name);
+}
+
+function svgIcon(name: IconName) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("aria-hidden", "true");

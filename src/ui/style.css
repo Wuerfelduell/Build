@@ -293,3 +293,9 @@ body:has(#panel:not([hidden])) .world-controls,body:has(.kampf,.lost,#laden:not(
   #toast {bottom:12px;left:auto;right:10px;transform:none;width:min(640px,calc(100vw - 165px))}
   body:has(#panel:not([hidden])) #toast {left:50%;right:auto;transform:translateX(-50%);width:calc(100vw - 28px)}
 }
+/* Pixel icons from Nebelakten: crisp, at whole multiples of 16/32 px where possible */
+.icon.pix {image-rendering:pixelated;object-fit:contain}
+.ingredient .icon.pix {width:32px;height:32px}
+.item-head .icon.pix {width:32px;height:32px}
+.chip .icon.pix {width:16px;height:16px;margin-right:.25rem}
+.book-tabs .icon.pix,.books-button .icon.pix {width:24px;height:24px}

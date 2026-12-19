@@ -3,7 +3,7 @@ import { HIDDEN_TAGS } from "../magic/grammar/tags.ts";
 import { unlocked } from "../game/knowledge-general.ts";
 import { doBrew, phase, matName, FORM_NAME, type BrewResult } from "../game/run.ts";
 import { button, card, empty, field, h, heading, row, select } from "./dom.ts";
-import { icon } from "./icons.ts";
+import { icon, art } from "./icons.ts";
 import { potionReading, type View } from "./views.ts";
 
 export class Bench {
@@ -33,7 +33,7 @@ export class Bench {
     };
     const ingredients = h("div", "ingredient-grid", ...mats.map(m => {
       const b = button("", () => add(m.id), { cls: "ingredient", disabled: !enabled || amount(m.id) < 1 || this.steps.length >= max, key: "mat-" + m.id });
-      b.append(icon("flask"), h("strong", "", m.name), h("span", "quantity", String(s.stock[m.id] ?? 0)), h("span", "small dim tags", m.tags.filter(t => !HIDDEN_TAGS.includes(t)).map(t => TAG_LABEL[t]).join(" · ")));
+      b.append(art("mat:"+m.id, "flask", m.name), h("strong", "", m.name), h("span", "quantity", String(s.stock[m.id] ?? 0)), h("span", "small dim tags", m.tags.filter(t => !HIDDEN_TAGS.includes(t)).map(t => TAG_LABEL[t]).join(" · ")));
       b.draggable = !b.disabled;
       b.addEventListener("dragstart", e => e.dataTransfer?.setData("text/material", m.id));
       return b;

@@ -3,7 +3,7 @@ import { BALANCE } from "../game/balance.ts";
 import { GK_POOL } from "../game/knowledge-general.ts";
 import { INSTRUMENT_FOR, askMore, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, villagerOf, type ActiveRequest } from "../game/run.ts";
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
-import { icon } from "./icons.ts";
+import { icon, art } from "./icons.ts";
 import { channels, potionOptions, potionReading, vesselOptions, type View } from "./views.ts";
 
 export class Books {
@@ -38,8 +38,8 @@ export class Books {
   }
   stores(v:View) {
     const {g}=v,s=g.s, outside=g.where!=="werkstatt";
-    const stock=h("div","stock-list",...Object.entries(s.stock).filter(([,n])=>n>0).map(([m,n])=>h("span","chip",matName(s,m)+" ×"+n)));
-    const sources=Object.entries(s.sources).map(([m,n])=>card(h("div","item-head",h("strong","",matName(s,m)),h("span","dim small",n+" bereit")),button("Sammeln",()=>{if(g.where==="werkstatt")return;const count=gather(s,m);v.changed(count?`${count}× ${matName(s,m)} gesammelt.`:"Hier ist nichts mehr.");},{disabled:!outside||!n,key:"gather-"+m})));
+    const stock=h("div","stock-list",...Object.entries(s.stock).filter(([,n])=>n>0).map(([m,n])=>h("span","chip",art("mat:"+m,"flask"),matName(s,m)+" ×"+n)));
+    const sources=Object.entries(s.sources).map(([m,n])=>card(h("div","item-head",art("mat:"+m,"flask"),h("strong","",matName(s,m)),h("span","dim small",n+" bereit")),button("Sammeln",()=>{if(g.where==="werkstatt")return;const count=gather(s,m);v.changed(count?`${count}× ${matName(s,m)} gesammelt.`:"Hier ist nichts mehr.");},{disabled:!outside||!n,key:"gather-"+m})));
     const plants=s.world.materials.filter(m=>m.plant&&(s.stock[m.id]??0)>0).map(m=>[m.id,m.name] as const);
     const beds=s.beds.map((b,i)=>{
       const node=card(h("div","item-head",icon("sprout"),h("strong","","Beet "+(i+1))));
@@ -52,9 +52,9 @@ export class Books {
         node.append(h("p","dim","Das Beet liegt leer."),field("Saatgut",sel),button("Pflanzen",()=>{const ok=plant(s,i,sel.value);v.changed(ok?"Gesät.":"Das lässt sich nicht säen.",ok?"info":"danger");},{disabled:!plants.length,key:"plant-"+i}));
       }return node;
     });
-    const buy=(name:string,description:string,price:number,owned:boolean,action:()=>void,key:string)=>card(h("div","item-head",h("strong","",name),h("span","dim",owned?"✓ Gekauft":price+" Münzen")),h("p","small dim",description),!owned?button("Kaufen",action,{disabled:s.coins<price,key}):null);
-    const instruments=channels(s).map(ch=>buy(INSTRUMENT_FOR[ch].name,"Zeigt "+CHANNEL_LABEL[ch]+" genau.",INSTRUMENT_FOR[ch].price,s.instruments.includes(ch),()=>{if(buyInstrument(s,ch))v.changed("Neues Instrument: "+INSTRUMENT_FOR[ch].name+".","win");},"instrument-"+ch));
-    const vessels=VESSELS.filter(x=>x.ring<=s.ring&&s.world.vessels.includes(x.id)).map(x=>buy(x.name,"Gefäß für die Werkbank",x.price,s.vessels.includes(x.id),()=>{if(buyVessel(s,x.id))v.changed("Neues Gefäß: "+x.name+".","win");},"buy-"+x.id));
+    const buy=(name:string,description:string,price:number,owned:boolean,action:()=>void,key:string,pic?:Element)=>card(h("div","item-head",pic??null,h("strong","",name),h("span","dim",owned?"✓ Gekauft":price+" Münzen")),h("p","small dim",description),!owned?button("Kaufen",action,{disabled:s.coins<price,key}):null);
+    const instruments=channels(s).map(ch=>buy(INSTRUMENT_FOR[ch].name,"Zeigt "+CHANNEL_LABEL[ch]+" genau.",INSTRUMENT_FOR[ch].price,s.instruments.includes(ch),()=>{if(buyInstrument(s,ch))v.changed("Neues Instrument: "+INSTRUMENT_FOR[ch].name+".","win");},"instrument-"+ch,art("ins:"+ch,"eye")));
+    const vessels=VESSELS.filter(x=>x.ring<=s.ring&&s.world.vessels.includes(x.id)).map(x=>buy(x.name,"Gefäß für die Werkbank",x.price,s.vessels.includes(x.id),()=>{if(buyVessel(s,x.id))v.changed("Neues Gefäß: "+x.name+".","win");},"buy-"+x.id,art("ves:"+x.id,"flask")));
     return h("section","stores",heading("Vorrat & Garten"),h("h3","","Vorrat"),stock.childNodes.length?stock:empty("Der Vorrat ist leer."),h("h3","","Wegrand und Brunnen"),outside?null:h("p","notice","Sammeln geht nur draußen im Dorf."),h("div","item-grid",...sources),h("h3","","Beete"),h("div","item-grid",...beds),h("h3","","Krämer · "+s.coins+" Münzen"),h("h4","","Instrumente"),h("div","item-grid",...instruments),h("h4","","Gefäße"),h("div","item-grid",...vessels));
   }
   lamps(v:View) {
