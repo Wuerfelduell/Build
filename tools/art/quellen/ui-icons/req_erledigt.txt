@@ -1,0 +1,17 @@
+# req_erledigt 16x16
+................
+..kkkkkkkkkk....
+..kwwwwwwwFkk...
+..kwwwwwwwFFkk..
+..kwwwwwwwFFFk..
+..kwwwwwwwwMMk..
+..kwwwwwwwMMMk..
+..kwwwwwwMMMFk..
+..kwMMwwMMMwFk..
+..kwMMMMMMwwFk..
+..kwwMMMMwwwFk..
+..kwwwMMwwwwFk..
+..kwwwwwwwwwFk..
+..kFFFFFFFFFFk..
+..kkkkkkkkkkkk..
+................

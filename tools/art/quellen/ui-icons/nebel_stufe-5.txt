@@ -1,0 +1,17 @@
+# nebel_stufe-5 16x16
+................
+................
+...kkkk.........
+..kkFFkkkkkkkkk.
+..kFkkFkkFFFFFk.
+.kkFkkFkkkkkkkk.
+.kFFFFFFkFFFFFk.
+.kFAAAAFkkkkkkk.
+.kFAwwAFkFFFFFk.
+.kFAwwAFkkkkkkk.
+.kFAAAAFkFFFFFk.
+.kFAAAAFkkkkkkk.
+.kFFFFFFkFFFFFk.
+.kkFFFFkkkkkkkk.
+..kkkkkk........
+................

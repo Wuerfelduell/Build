@@ -1,0 +1,17 @@
+# knopf_vollbild 16x16
+................
+.kkkkkk..kkkkkk.
+.kwwwwk..kwwwwk.
+.kwwwwk..kwwwwk.
+.kwwkkk..kkkwwk.
+.kwwk......kwwk.
+.kkkk......kkkk.
+................
+................
+.kkkk......kkkk.
+.kwwk......kwwk.
+.kwwkkk..kkkwwk.
+.kwwwwk..kwwwwk.
+.kwwwwk..kwwwwk.
+.kkkkkk..kkkkkk.
+................

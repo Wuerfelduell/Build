@@ -1,0 +1,9 @@
+{
+  "ui-icons": {
+    "ziel": "public/icons/letzthof",
+    "umriss": true,
+    "rand": true,
+    "alpha": false,
+    "praefixe": {"taste_": {"rand": false}}
+  }
+}

@@ -1,0 +1,17 @@
+# ui_protokoll 16x16
+................
+..kkkkkkkkkkkk..
+..kwFmmmmmmmmk..
+..kwFmmmmmmmmk..
+..kwFmwwwwwmmk..
+..kwFmmmmmmmmk..
+..kwFmwwwwwmmk..
+..kwFmmmmmmmmk..
+..kwFmwwwwwmmk..
+..kwFmmmmmmmmk..
+..kwFmmmmmmmmk..
+..kwFFFFFFFFFk..
+..kFwwwwwwwwwk..
+..kFFFFFFFFFFk..
+..kkkkkkkkkkkk..
+................
