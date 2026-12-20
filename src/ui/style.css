@@ -468,3 +468,10 @@ body:has(.kampf,.lost,#laden:not([hidden])) .leitfaden {display:none}
 .lamp-fuel-text {flex:1;min-width:0}
 .lamp-fuel-text p {margin:2px 0 0}
 .lamp-fuel-text .notice {padding:0;margin:2px 0 0;background:none;border:0;color:var(--proven)}
+
+/* Notizbuch, Übersicht: Zeichen und Zutaten auf einen Blick */
+.overview-list {list-style:none;margin:6px 0 14px;padding:0;display:grid;gap:6px}
+.overview-list li {padding:6px 10px;border-left:2px solid var(--line);background:var(--paper)}
+.overview-list li.known {border-left-color:var(--accent)}
+.overview-list li p {margin:3px 0 0}
+.potion-action .potion-seen {grid-column:2;font-style:italic}

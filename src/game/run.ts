@@ -1,7 +1,7 @@
 // One run of the game: the whole state as plain JSON plus the actions that change it. No DOM, no Phaser.
 // The browser (src/ui, src/world) calls these and renders the state; tests call them directly.
 import {
-  ARCHETYPES, EFFECTS, PHASE_LABEL, PROCESS_LABEL, brew, describeLaw, observe, obsKey, stream, vesselById,
+  ARCHETYPES, EFFECTS, PHASE_LABEL, PROCESS_LABEL, brew, describeLaw, describeObservation, observe, obsKey, stream, vesselById,
   type Channel, type EffectId, type Experiment, type Outcome, type Phase, type Process, type Step, type World,
 } from "../magic/index.ts";
 import { experimentSpace } from "../magic/engine/space.ts";
@@ -129,8 +129,10 @@ export const FORM_ID: Record<string, PotionForm> = { Tinktur: "tincture", Pulver
 export const FORM_NAME: Record<PotionForm | string, string> = { tincture: "Tinktur", powder: "Pulver", salve: "Salbe", smoke: "Rauch", ward_object: "Bannding" };
 
 /** A potion as the fight sees it: German form name, plus what the keeper knows about it (UI wish 2). */
-export function toCombatPotion(s: RunState, p: Potion): { id: number; name: string; form: string; exp: Experiment; effect: EffectId | null; known: boolean } {
-  return { id: p.id, name: p.name, form: FORM_NAME[p.form] ?? p.form, exp: p.exp, effect: p.effect, known: !!p.effect && s.knownEffects.includes(p.effect) };
+export function toCombatPotion(s: RunState, p: Potion): { id: number; name: string; form: string; exp: Experiment; effect: EffectId | null; known: boolean; seen?: string } {
+  const key = JSON.stringify(p.exp);
+  const fact = [...s.facts].reverse().find((f) => JSON.stringify(f.exp) === key);
+  return { id: p.id, name: p.name, form: FORM_NAME[p.form] ?? p.form, exp: p.exp, effect: p.effect, known: !!p.effect && s.knownEffects.includes(p.effect), ...(fact ? { seen: describeObservation(fact.obs) } : {}) };
 }
 
 const fmtTime = (t: number) => {

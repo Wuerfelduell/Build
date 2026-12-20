@@ -5,7 +5,7 @@ import { button, empty, h, meter, row } from "./dom.ts";
 import { art, icon } from "./icons.ts";
 import "./kampf-juice.css";
 
-type PotionView = PotionLike & {readonly effect:string|null;readonly known:boolean};
+type PotionView = PotionLike & {readonly effect:string|null;readonly known:boolean;readonly seen?:string};
 const cap=(s:string)=>s.charAt(0).toUpperCase()+s.slice(1);
 const gradeText:Record<Grade,string>={perfect:"Genau getroffen",good:"Gut getroffen",miss:"Daneben"};
 const BASE=import.meta.env.BASE_URL;
@@ -116,7 +116,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
       const vessel = potion.exp.vessel;
       const pair = h("span","potion-icons",icon("flask"),art("ves:"+vessel,"flask"));
       pair.title = "Gebraut in: "+vesselById(vessel).name;
-      b.append(pair,h("strong","",p.name+" "+verb),h("span","sr-only",pair.title),h("span","small dim",`${cost} Sammlung${p.known&&p.effect?" · "+(EFFECTS[p.effect as keyof typeof EFFECTS]?.name??""):""}${why?" · "+why:""}`));
+      b.append(pair,h("strong","",p.name+" "+verb),h("span","sr-only",pair.title),h("span","small dim",`${cost} Sammlung${p.known&&p.effect?" · "+(EFFECTS[p.effect as keyof typeof EFFECTS]?.name??""):""}${why?" · "+why:""}`),...(p.seen?[h("span","small dim potion-seen",p.seen)]:[]));
       choices.append(b);
     }
     display(h("h3","","Dein Zug"),row(strike,flee),h("h4","","Fläschchen"),usable.length?choices:empty("Keine Fläschchen dabei."));
