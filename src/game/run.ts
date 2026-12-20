@@ -1,7 +1,7 @@
 // One run of the game: the whole state as plain JSON plus the actions that change it. No DOM, no Phaser.
 // The browser (src/ui, src/world) calls these and renders the state; tests call them directly.
 import {
-  ARCHETYPES, EFFECTS, PROCESS_LABEL, brew, describeLaw, observe, obsKey, stream, vesselById,
+  ARCHETYPES, EFFECTS, PHASE_LABEL, PROCESS_LABEL, brew, describeLaw, observe, obsKey, stream, vesselById,
   type Channel, type EffectId, type Experiment, type Outcome, type Phase, type Process, type Step, type World,
 } from "../magic/index.ts";
 import { experimentSpace } from "../magic/engine/space.ts";
@@ -368,7 +368,11 @@ export function offerRequest(s: RunState, c: GameContent): ActiveRequest | null 
     if (a.maxAge !== undefined && v.age > a.maxAge) return false;
     return a.trades?.length ? a.trades.includes(v.trade) : v.domains.includes(r.domain);
   };
-  const candidates = rng.shuffle(c.requests.filter((r) => r.ring <= s.ring && !taken.has(r.id) && chainOpen(s, c, r) && (solvable(s, r) || !!r.reveals?.length)));
+  let candidates = rng.shuffle(c.requests.filter((r) => r.ring <= s.ring && !taken.has(r.id) && chainOpen(s, c, r) && (solvable(s, r) || !!r.reveals?.length || erstePfad(r))));
+  // First days: from day reiseAbTag on, the first path into the fog (and its first fight) comes before anything else
+  if (day(s) >= BALANCE.einstieg.reiseAbTag && !s.requests.some((x) => c.requests.find((r) => r.id === x.request)?.journey)) {
+    candidates = [...candidates.filter((r) => r.journey), ...candidates.filter((r) => !r.journey)];
+  }
   for (const r of candidates) {
     const askers = alive.filter((v) => fits(r, v));
     const v = askers.length ? rng.pick(askers) : alive.find((x) => x.domains.includes(r.domain)) ?? (alive.length ? rng.pick(alive) : null);
@@ -384,6 +388,9 @@ export function offerRequest(s: RunState, c: GameContent): ActiveRequest | null 
   }
   return null;
 }
+
+/** Ring-0 paths into the fog bend like story steps, so the first path (and the first fight) comes in every world. */
+const erstePfad = (r: Request) => !!r.journey && r.ring === 0;
 
 /** How a story request was bent to fit this world: constraints dropped (by index), form freed, potency lowered, an effect added. */
 export type Adaptation = { readonly drop?: readonly number[]; readonly anyForm?: boolean; readonly minPotency?: number; readonly add?: string };
@@ -413,7 +420,7 @@ function applyAdaptation(r: Request, a: Adaptation): Request {
  * effect that is brewable in this ring is added (ward always is: the lamps need it). Returns null if no change is needed.
  */
 export function adaptRequest(s: RunState, r: Request): Adaptation | null {
-  if (!r.reveals?.length || solvable(s, r)) return null;
+  if (!(r.reveals?.length || erstePfad(r)) || solvable(s, r)) return null;
   const order = [
     ...r.constraints.map((k, i) => [k, i] as const).filter(([k]) => k.kind === "useAt"),
     ...r.constraints.map((k, i) => [k, i] as const).filter(([k]) => k.kind === "forbidSideEffect"),
@@ -522,6 +529,15 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
   const vs = s.villagers.find((x) => x.id === v.id)!;
   if (r.journey && !ar.journeyDone && (r.journey.task === "place_item" || r.journey.task === "find_person" || r.journey.task === "retrieve_object" || r.journey.task === "witness")) {
     return { ok: false, text: `Erst ${r.journey.nameTo}: ${r.journey.goal}` };
+  }
+  // Wrong hour: the villager says when, and the keeper keeps the bottle (first days: no punishment for asking at noon)
+  const at = r.constraints.find((x) => x.kind === "useAt");
+  if (at && at.kind === "useAt" && at.time !== phase(s)) {
+    const when = PHASE_LABEL[at.time as Phase] ?? at.time;
+    const clue = at.clues?.[0];
+    const text = `${v.name}: „Nicht jetzt.“ ${clue ? `„${clue}“ ` : ""}(Es soll zur Zeit „${when}“ wirken. Das Fläschchen behältst du.)`;
+    if (clue && !ar.lines.includes(clue)) ar.lines.push(clue);
+    return { ok: false, text };
   }
   s.potions = s.potions.filter((x) => x !== p);
   zaehle(s, "potionsUsed");

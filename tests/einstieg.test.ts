@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { loadContent } from "../src/dorf/load.ts";
-import { newRun, doBrew, resolveNight, lightLamp } from "../src/game/run.ts";
+import { newRun, doBrew, resolveNight, lightLamp, deliver } from "../src/game/run.ts";
 import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
 import { ERSTE_SCHRITTE, meisterRezept, pruefeSchritte } from "../src/game/einstieg.ts";
 import { naechsterSchritt, nachtVorschau } from "../src/game/leitfaden.ts";
@@ -59,5 +59,25 @@ describe("Erste Schritte", () => {
     expect(s.coins).toBe(coins + got.length * BALANCE.einstieg.lohn);
     expect(pruefeSchritte(s)).toHaveLength(0);
     expect(ERSTE_SCHRITTE.length).toBeGreaterThanOrEqual(8);
+  });
+});
+
+describe("Übergeben zur falschen Stunde", () => {
+  it("keeps the bottle and the trust, and says when", () => {
+    const world = generateCheckedWorld("TEST-1").world;
+    const s = newRun("TEST-1", content, { world });
+    const req = content.requests.find((r) => r.constraints.some((c) => c.kind === "useAt" && c.time === "night"))!;
+    const v = s.villagers[0]!;
+    s.requests = [{ id: 500, request: req.id, villager: v.id, symptom: "", day: 1, deadline: null, status: "open", lines: [] }];
+    const potion = { id: 777, name: "Probe", exp: {} as never, effect: req.needs.anyOf[0]!, potency: 3, form: "tincture" as const, sides: [], tags: [], sign: "x", day: 1 };
+    s.potions.push(potion);
+    const r = { potion };
+    const trust = v.trust;
+    const out = deliver(s, content, 500, r.potion.id);
+    expect(out.ok).toBe(false);
+    expect(out.text).toContain("Nicht jetzt");
+    expect(s.potions.some((p) => p.id === r.potion!.id)).toBe(true);
+    expect(v.trust).toBe(trust);
+    expect(s.requests[0]!.status).toBe("open");
   });
 });
