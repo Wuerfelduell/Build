@@ -1,1 +1,40 @@
 {"id":"fog_loss.fear.any.00002","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Heut Nacht hat's {Person} geholt. Morgen ist wer anders dran. Mach mehr Licht, {Anrede}.","tags":["fog"]}
+{"id":"fog_loss.fear.any.00004","occasion":"fog_loss","feeling":"fear","stance":"*","text":"{Person} fehlt. Mach die Fenster zu!"}
+{"id":"fog_loss.fear.any.00005","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Hat's {Person} durch den Spalt geholt?","tags":["fog"]}
+{"id":"fog_loss.fear.any.00006","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Ruf nicht nach {Person}. Da draußen antwortet was anderes."}
+{"id":"fog_loss.fear.any.00007","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Seit {Person} weg ist, schlaf ich angezogen."}
+{"id":"fog_loss.fear.any.00008","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Vorhin stand {Person} noch da, wo du stehst."}
+{"id":"fog_loss.fear.any.00009","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Wer hat {Person} zuletzt gesehen? Ich will wissen, wie nah es kam.","tags":["fog"]}
+{"id":"fog_loss.fear.any.00010","occasion":"fog_loss","feeling":"fear","stance":"*","text":"{Person} kommt nicht heim. Die Spur hört mitten im Tritt auf."}
+{"id":"fog_loss.fear.any.00011","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Ich hab {Person} verschwinden sehen und weiß nicht mehr, wie."}
+{"id":"fog_loss.fear.any.00012","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Heute {Person}. Und die nächste Nacht?"}
+{"id":"fog_loss.fear.any.00013","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Wo {Person} hingehört, ist nur noch nasser Boden."}
+{"id":"fog_loss.fear.any.00014","occasion":"fog_loss","feeling":"fear","stance":"*","text":"{Person} ist fort und meine Klinke geht schon wieder."}
+{"id":"fog_loss.fear.any.00015","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Keiner weiß, wann {Person} aufgehört hat zu reden."}
+{"id":"fog_loss.fear.any.00016","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Hast du auch den Namen {Person} aus dem Weißen gehört?"}
+{"id":"fog_loss.fear.any.00017","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Bald krieg ich den Namen {Person} nicht mehr ganz heraus."}
+{"id":"fog_loss.fear.any.00018","occasion":"fog_loss","feeling":"fear","stance":"*","text":"{Person} fehlt beim Zählen. Ich zähl lieber noch mal."}
+{"id":"fog_loss.fear.any.00019","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Die Laterne brennt und trotzdem ist {Person} weg."}
+{"id":"fog_loss.fear.any.00020","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Ich will nicht allein da schlafen, wo {Person} verschwunden ist."}
+{"id":"fog_loss.fear.any.00021","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Von {Person} seh ich noch den Atem am Fenster."}
+{"id":"fog_loss.fear.any.00022","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Lass die Hand am Riegel. {Person} hat auch bloß kurz aufgemacht."}
+{"id":"fog_loss.fear.any.00023","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Warum kann ich mir das Gesicht von {Person} nicht mehr vorstellen?"}
+{"id":"fog_loss.fear.any.00024","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Erst war da ein langer Zug Luft. Dann fehlte {Person}."}
+{"id":"fog_loss.fear.any.00025","occasion":"fog_loss","feeling":"fear","stance":"*","text":"{Person} ist draußen. Wer sitzt dann drinnen?"}
+{"id":"fog_loss.fear.any.00026","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Ich hör {Person} um Hilfe rufen, wenn ich die Augen schließ."}
+{"id":"fog_loss.fear.any.00027","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Hat {Person} vor dem Verschwinden auch so geschwitzt?"}
+{"id":"fog_loss.fear.any.00028","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Wenn es {Person} holen kann, wie soll ich mich verstecken?","tags":["fog"]}
+{"id":"fog_loss.fear.any.00029","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Sag, du kennst {Person} noch. Schnell!"}
+{"id":"fog_loss.fear.any.00030","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Keiner hat beim Fortgehen von {Person} einen Ton gehört."}
+{"id":"fog_loss.fear.any.00031","occasion":"fog_loss","feeling":"fear","stance":"*","text":"{Person} ist weg. Ich hab nur einmal geblinzelt."}
+{"id":"fog_loss.fear.any.00032","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Welche Tür hat {Person} genommen? Ich will die andere."}
+{"id":"fog_loss.fear.any.00033","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Der Platz von {Person} wird nass, wenn's eindunkelt."}
+{"id":"fog_loss.fear.any.00034","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Wo wir {Person} suchen, traut sich nicht mal der Hund hin."}
+{"id":"fog_loss.fear.any.00035","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Ist es dir auch kalt geworden, als {Person} verschwand?"}
+{"id":"fog_loss.fear.any.00036","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Ich hab {Person} noch zurückhalten wollen. Jetzt riecht meine Hand nach draußen."}
+{"id":"fog_loss.fear.any.00037","occasion":"fog_loss","feeling":"fear","stance":"*","text":"{Person} fehlt und einer hat schon das Bett gemacht."}
+{"id":"fog_loss.fear.any.00038","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Man darf doch den Namen {Person} noch sagen?"}
+{"id":"fog_loss.fear.any.00039","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Wenn {Person} klopft, woran erkenn ich die Hand?"}
+{"id":"fog_loss.fear.any.00040","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Neben der letzten Spur von {Person} ist Platz für meine."}
+{"id":"fog_loss.fear.any.00041","occasion":"fog_loss","feeling":"fear","stance":"*","text":"{Person} ist weg. Die andern merken es gar nicht!"}
+{"id":"fog_loss.fear.any.00042","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Ich hab Angst, dass morgen keiner mehr nach {Person} fragt."}
