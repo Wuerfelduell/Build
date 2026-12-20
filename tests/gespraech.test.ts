@@ -3,7 +3,7 @@ import { loadContent } from "../src/dorf/load.ts";
 import { newRun, phase } from "../src/game/run.ts";
 import { BALANCE } from "../src/game/balance.ts";
 import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
-import { begegnung, chronik, geheimnisStand, geheimnisWege, reden, stand, themen } from "../src/game/gespraech.ts";
+import { besuch, begegnung, chronik, geheimnisStand, geheimnisWege, reden, stand, themen } from "../src/game/gespraech.ts";
 import TEXTE from "../content/dorf/gespraeche.json" with { type: "json" };
 
 const content = loadContent();
@@ -130,6 +130,21 @@ describe("Gespräche", () => {
     const a = reden(s, content, AMBROS, "befinden");
     expect(a.zeilen[0]).toContain("Wer soll das sein?");
     expect(chronik(s, content).find((e) => e.id === bond.to)!.name).toContain("▒");
+  });
+  it("evening visits: at most one per day, only from people who like you", () => {
+    const s = fresh();
+    for (const v of s.villagers) v.trust = 0;
+    at(s, 0.6);
+    expect(besuch(s, content)).toBeNull();
+    for (const v of s.villagers) v.trust = 60;
+    let visits = 0;
+    for (let d = 0; d < 12; d++) {
+      s.time += BALANCE.daySeconds;
+      if (besuch(s, content)) visits++;
+      expect(besuch(s, content)).toBeNull();
+    }
+    expect(visits).toBeGreaterThan(0);
+    expect(visits).toBeLessThan(12);
   });
   it("story progress counts only people who live here", () => {
     const s = fresh();
