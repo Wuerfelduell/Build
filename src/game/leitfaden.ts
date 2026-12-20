@@ -4,6 +4,7 @@ import { BALANCE } from "./balance.ts";
 import { conditions, day, lampTest, phase, villagerOf, type RunState } from "./run.ts";
 import type { GameContent } from "./content.ts";
 import { lampenNoetig, lampenRing, nebelOf, nebelRuhig } from "./nebel.ts";
+import { NEBEL } from "./nebel-werte.ts";
 import { meisterBrennt, zettelText } from "./einstieg.ts";
 import { zaehlerOf } from "./statistik.ts";
 
@@ -64,7 +65,7 @@ export function naechsterSchritt(s: RunState, c: GameContent | null, where: "wer
   }
   const night = phase(s) === "dusk" || phase(s) === "night";
   const needed = lampenNoetig(lampenRing(s));
-  if (!done && signed.length && open.length && s.knownEffects.length === 0) return { id: "uebergeben", ziel: z, tipp: "Du hast ein Fläschchen mit Zeichen. Lies die Anliegen (Q) und gib es jemandem, dessen Leiden dazu passen könnte. Wirkt es, lernst du das Zeichen." };
+  if (!done && signed.length && open.length && s.knownEffects.length === 0) return { id: "uebergeben", ziel: z, tipp: "Du hast ein Fläschchen mit Zeichen. Lies die Anliegen (Q) und gib es jemandem, dessen Leiden dazu passen könnte: Wirkt es, lernst du das Zeichen. Oder zeig es an einem Laternenpfahl am Rand (E): Ein Bann gibt sich dort zu erkennen." };
   const ownLit = (zaehlerOf(s).lampsLit ?? 0) > 0;
   if (!ownLit && s.zettel && s.ring === 0) {
     const left = s.lamps.find((l) => l.fuel.name === "Des Meisters Licht")?.nightsLeft ?? 0;
@@ -77,6 +78,10 @@ export function naechsterSchritt(s: RunState, c: GameContent | null, where: "wer
   if (!done && !signed.length && s.facts.length < 8) return { id: "probieren", ziel: z, tipp: "Brau weiter mit anderen Zutaten, Mengen und Reihenfolgen. Nur ein Fläschchen mit einem Zeichen wirkt bei den Leuten." };
   if (!done && signed.length && open.length) return { id: "uebergeben", ziel: z, tipp: "Du hast ein Fläschchen mit Zeichen. Lies die Anliegen (Q) und gib es jemandem, dessen Leiden dazu passen könnte. Wirkt es, lernst du das Zeichen." };
   if (!done && !signed.length) return { id: "notizbuch", ziel: z, tipp: "Noch kein Zeichen? Schau ins Notizbuch (N): Welche Zutat macht was? Probier Paare, die sich ähnlich anfühlen." };
+  if (lampenRing(s) >= 4 && front(s) >= needed && !nebelOf(s).erinnert) {
+    const n = nebelOf(s).grenzeNaechte, soon = s.lamps.filter((l) => l.ring >= 4 && l.nightsLeft <= 1).length;
+    return { id: "grenze-halten", ziel: z, tipp: `Die Grenzlaternen halten (${n} von ${NEBEL.grenzeNaechte} Nächten in Folge). Reißt die Reihe, beginnt sie von vorn.${soon ? ` ${soon === 1 ? "Eine Laterne erlischt" : `${soon} Laternen erlöschen`} nach dieser Nacht: brenn rechtzeitig nach.` : ""}` };
+  }
   if (front(s) < needed && s.lamps.length && night) return { id: "mehr-laternen", ziel: z, tipp: `Erst ${front(s)} von ${needed} Laternen brennen an der Front. Am Pfahl siehst du, welches Fläschchen halten wird; was einmal hält, kannst du nachbrauen.` };
   const seeds = s.world.materials.filter((m) => m.plant && (s.stock[m.id] ?? 0) > 0);
   if (seeds.length && s.beds.some((b) => !b.material)) return { id: "garten", ziel: z, tipp: "Im Garten (südlich vom Platz) liegt ein Beet leer. Säen bringt Nachschub an Zutaten." };

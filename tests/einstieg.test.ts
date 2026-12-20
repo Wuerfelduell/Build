@@ -81,3 +81,31 @@ describe("Übergeben zur falschen Stunde", () => {
     expect(s.requests[0]!.status).toBe("open");
   });
 });
+
+import { lerneAusFehlschlag } from "../src/game/einstieg.ts";
+describe("Fehlschlag lehrt", () => {
+  it("rules effects out and names the sign by elimination", () => {
+    const world = generateCheckedWorld("TEST-1").world;
+    const s = newRun("TEST-1", content, { world });
+    const effs = world.effects.filter((e) => e.ring === 0).map((e) => e.effect);
+    const target = effs[0]!, others = effs.slice(1);
+    expect(lerneAusFehlschlag(s, target, "x", [target])).toBeNull(); // the true effect is never ruled out
+    const first = lerneAusFehlschlag(s, target, "x", others.slice(0, 1));
+    expect(first).toContain("nicht");
+    expect(s.knownEffects).not.toContain(target);
+    const last = lerneAusFehlschlag(s, target, "x", others);
+    expect(last).toContain("Durch Ausschluss");
+    expect(s.knownEffects).toContain(target);
+  });
+});
+
+import { zettelBot } from "../src/game/einstieg.ts";
+describe("Zettel-Bot", () => {
+  it("following the master's note (amounts found) opens Ring 1 within the first days", () => {
+    for (const seed of ["TEST-1", "EIN-7"]) {
+      const r = zettelBot(seed, content);
+      expect(r.ringDay, `${seed}: ${r.why}`).not.toBeNull();
+      expect(r.ringDay!, seed).toBeLessThanOrEqual(5);
+    }
+  }, 120000);
+});

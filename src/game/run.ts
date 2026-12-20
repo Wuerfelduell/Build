@@ -1,7 +1,7 @@
 // One run of the game: the whole state as plain JSON plus the actions that change it. No DOM, no Phaser.
 // The browser (src/ui, src/world) calls these and renders the state; tests call them directly.
 import {
-  ARCHETYPES, EFFECTS, PHASE_LABEL, PROCESS_LABEL, brew, describeLaw, observe, obsKey, stream, vesselById,
+  ARCHETYPES, EFFECTS, PHASE_LABEL, PROCESS_LABEL, brew, describeLaw, describeObservation, observe, obsKey, stream, vesselById,
   type Channel, type EffectId, type Experiment, type Outcome, type Phase, type Process, type Step, type World,
 } from "../magic/index.ts";
 import { experimentSpace } from "../magic/engine/space.ts";
@@ -15,7 +15,8 @@ import type { GameContent, Request, Villager } from "./content.ts";
 import type { Recipe } from "./rezepte.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
 import { zaehle } from "./statistik.ts";
-import { meistersErbe, type NachtBericht, type Zettel } from "./einstieg.ts";
+import { STATIONEN } from "./stationen.ts";
+import { lerneAusFehlschlag, meistersErbe, type NachtBericht, type Zettel } from "./einstieg.ts";
 import { blockiert, grenzeNacht, grenzeRuft, lampHoldsTonight, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
 
 export const SAVE_VERSION = 5;
@@ -118,6 +119,8 @@ export type RunState = {
   ersteSchritte?: string[];
   /** What the last night did, for the morning report (einstieg.ts). */
   nacht?: NachtBericht;
+  /** Per true effect of a sign: effects a failed delivery ruled out (einstieg.ts lerneAusFehlschlag). */
+  zeichenNicht?: Partial<Record<EffectId, EffectId[]>>;
 };
 
 /** Potion forms as the run stores them (and the request format uses them). The magic and combat use the German names. */
@@ -126,8 +129,10 @@ export const FORM_ID: Record<string, PotionForm> = { Tinktur: "tincture", Pulver
 export const FORM_NAME: Record<PotionForm | string, string> = { tincture: "Tinktur", powder: "Pulver", salve: "Salbe", smoke: "Rauch", ward_object: "Bannding" };
 
 /** A potion as the fight sees it: German form name, plus what the keeper knows about it (UI wish 2). */
-export function toCombatPotion(s: RunState, p: Potion): { id: number; name: string; form: string; exp: Experiment; effect: EffectId | null; known: boolean } {
-  return { id: p.id, name: p.name, form: FORM_NAME[p.form] ?? p.form, exp: p.exp, effect: p.effect, known: !!p.effect && s.knownEffects.includes(p.effect) };
+export function toCombatPotion(s: RunState, p: Potion): { id: number; name: string; form: string; exp: Experiment; effect: EffectId | null; known: boolean; seen?: string } {
+  const key = JSON.stringify(p.exp);
+  const fact = [...s.facts].reverse().find((f) => JSON.stringify(f.exp) === key);
+  return { id: p.id, name: p.name, form: FORM_NAME[p.form] ?? p.form, exp: p.exp, effect: p.effect, known: !!p.effect && s.knownEffects.includes(p.effect), ...(fact ? { seen: describeObservation(fact.obs) } : {}) };
 }
 
 const fmtTime = (t: number) => {
@@ -572,6 +577,7 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
     lines.push(speak(s, c, v, "failed", {}) ?? `Es hat nicht gewirkt (${res.why}).`);
     lines.push(`(${cap(res.why)}.)`);
     log(s, `${v.name}: ${lines.join(" ")}`, "danger");
+    if (res.why === "wirkt nicht") { const learnt = lerneAusFehlschlag(s, p.effect, p.sign, r.needs.anyOf as readonly EffectId[]); if (learnt) lines.push(learnt); }
   }
   ar.lines.push(...lines);
   return { ok: res.ok, text: lines.join(" ") };
@@ -782,6 +788,20 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     for (const m of s.world.materials.filter((x) => x.ring === s.ring)) {
       if (m.plant) s.stock[m.id] = (s.stock[m.id] ?? 0) + BALANCE.ringPlantSeeds;
       else s.sources[m.id] = BALANCE.ringSourceStart;
+    }
+    // What the new ring brings, said once and plainly: uncovered stations, new things at the fog edge and in the garden, new vessels
+    {
+      const neu = s.world.materials.filter((x) => x.ring === s.ring);
+      const quellen = neu.filter((m) => !m.plant).map((m) => m.name), samen = neu.filter((m) => m.plant).map((m) => m.name);
+      const stationen = STATIONEN.filter((x) => x.fromRing === s.ring).map((x) => x.name);
+      const gefaesse = s.world.vessels.map((id) => vesselById(id)).filter((v) => v.ring === s.ring).map((v) => v.name);
+      const teileNeu = [
+        stationen.length ? `In der Werkstatt fällt das Tuch von: ${stationen.join(", ")}.` : "",
+        quellen.length ? `Am Nebelrand beim Brunnen wächst jetzt: ${quellen.join(", ")}.` : "",
+        samen.length ? `Neues Saatgut für den Garten: ${samen.join(", ")}.` : "",
+        gefaesse.length ? `Beim Krämer gibt es neue Gefäße: ${gefaesse.join(", ")}.` : "",
+      ].filter(Boolean);
+      if (teileNeu.length) log(s, `Ring ${s.ring}: ${teileNeu.join(" ")}`, "win");
     }
     if (c) settle(s, c);
     const gift = BALANCE.ringGiftCoins[s.ring] ?? 0;

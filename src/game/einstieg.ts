@@ -7,11 +7,14 @@
 import { BALANCE } from "./balance.ts";
 import { brew } from "../magic/engine/brew.ts";
 import { lampCandidates } from "../magic/generate/fog.ts";
-import { lampHolds } from "../magic/engine/lamp.ts";
+import { lampHolds, lampNights } from "../magic/engine/lamp.ts";
 import { vesselById } from "../magic/grammar/vessels.ts";
 import { stream } from "../magic/rng.ts";
-import type { Experiment } from "../magic/types.ts";
-import { day, log, matName, potionLike, type Lamp, type RunState } from "./run.ts";
+import type { EffectId, Experiment } from "../magic/types.ts";
+import { EFFECTS } from "../magic/grammar/effects.ts";
+import { advance, day, doBrew, gather, lightLamp, log, matName, newRun, potionLike, type Lamp, type RunState } from "./run.ts";
+import type { GameContent } from "./content.ts";
+import { generateCheckedWorld, solveRing } from "../magic/solver/identify.ts";
 import { zaehlerOf } from "./statistik.ts";
 
 // ---------- The master's legacy ----------
@@ -27,9 +30,12 @@ export function meisterRezept(s: RunState): Experiment | null {
   const startMats = new Set(w.materials.filter((m) => m.ring === 0).map((m) => m.id));
   const all = lampCandidates(w, 0).filter((e) => lampHolds(w, 0, e, front));
   if (!all.length) return null;
+  // Brewable at any hour and in any weather the lamp faces without bursting (the lamp itself is judged at night)
+  const hours = ["dawn", "day", "dusk", "night"] as const;
+  const safe = (e: Experiment) => lampNights(w, 0).every((n) => hours.every((phase) => !brew(w, { ...e, cond: { ...n, phase } }, { ring: 0 }).backfire));
   const simple = all.filter((e) => s.vessels.includes(e.vessel) && e.heat === "none"
-    && e.steps.every((st) => st.process === "none" && startMats.has(st.material)));
-  const pool = simple.length ? simple : all;
+    && e.steps.every((st) => st.process === "none" && startMats.has(st.material)) && safe(e));
+  const pool = simple.length ? simple : all.filter(safe).length ? all.filter(safe) : all;
   // Two or three ingredients make the best first puzzle; one ingredient only leaves the amount to find
   const best = Math.min(...pool.map((e) => Math.abs(e.steps.length - 2.5)));
   const pick = pool.filter((e) => Math.abs(e.steps.length - 2.5) === best);
@@ -146,3 +152,60 @@ export type NachtBericht = {
   readonly ringOpened: number | null;
   readonly expired: number;
 };
+
+// ---------- What a failed delivery teaches ----------
+
+/** Effects a sign is known NOT to be (by the potion's true effect, as the player only sees its sign). */
+export const zeichenNicht = (s: RunState, effect: EffectId): readonly EffectId[] => s.zeichenNicht?.[effect] ?? [];
+
+/**
+ * A bottle with a sign that did nothing: its sign is none of the effects the request wanted. When only one effect of
+ * this world is left that the sign could be, the keeper knows it (by elimination). Returns the line for the log.
+ */
+export function lerneAusFehlschlag(s: RunState, effect: EffectId | null, sign: string | null, wanted: readonly EffectId[]): string | null {
+  if (!effect || !sign || s.knownEffects.includes(effect)) return null;
+  s.zeichenNicht ??= {};
+  const before = s.zeichenNicht[effect] ?? [];
+  const now = [...new Set([...before, ...wanted.filter((e) => e !== effect)])];
+  s.zeichenNicht[effect] = now;
+  const names = (xs: readonly EffectId[]) => xs.map((e) => EFFECTS[e].name).join(", ");
+  // Elimination: effects of this world so far, whose sign is not known yet, and not ruled out
+  const open = s.world.effects.filter((e) => e.ring <= s.ring && !s.knownEffects.includes(e.effect) && !now.includes(e.effect)).map((e) => e.effect);
+  if (open.length === 1 && open[0] === effect) {
+    s.knownEffects.push(effect);
+    const text = `Durch Ausschluss weißt du es jetzt: Das Zeichen „${sign}“ heißt ${EFFECTS[effect].name}.`;
+    log(s, text, "win");
+    return text;
+  }
+  const fresh = now.filter((e) => !before.includes(e));
+  if (!fresh.length) return null;
+  const text = `Notiert: Das Zeichen „${sign}“ ist nicht ${names(fresh)}.`;
+  log(s, text, "info");
+  return text;
+}
+
+// ---------- Pacing bot ----------
+
+/**
+ * A keeper who has found the note's amounts: brews the master's fuel, gathers at the sources when short, lights a
+ * lamp with every bottle, sleeps when nothing is left. Returns the dawn on which Ring 1 opened (null: not by day 10).
+ */
+export function zettelBot(seed: string, content: GameContent): { ringDay: number | null; lit: number; why: string } {
+  const s = newRun(seed, content, { world: generateCheckedWorld(seed).world });
+  s.world = solveRing(s.world, 1).world; // the browser checks ring 1 in the background
+  const exp = meisterRezept(s);
+  if (!exp) return { ringDay: null, lit: 0, why: "kein Rezept" };
+  let lit = 0;
+  while (day(s) <= 10 && s.ring === 0 && !s.lost) {
+    const short = () => exp.steps.filter((st) => (s.stock[st.material] ?? 0) < exp.steps.filter((x) => x.material === st.material).reduce((a, x) => a + x.dose, 0));
+    for (const st of short()) gather(s, st.material);
+    if (!short().length) {
+      const r = doBrew(s, { steps: [...exp.steps], vessel: exp.vessel, heat: exp.heat });
+      if (r.ok && r.potion && lightLamp(s, r.potion.id, exp.vessel).ok) { lit++; continue; }
+    }
+    // Nothing to brew: sleep to the next dawn (sources refill, the garden grows)
+    const d = day(s);
+    while (day(s) === d && !s.lost) advance(s, 60, content);
+  }
+  return { ringDay: s.ring >= 1 ? day(s) : null, lit, why: s.lost ? "verloren" : `Ring ${s.ring} an Tag ${day(s)}` };
+}
