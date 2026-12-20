@@ -1,0 +1,27 @@
+/* Books: less chrome above the content, so the notebook opens on what you found and not on a wall of buttons.
+   Loaded after schlicht.css and juice.css; layout, spacing and type only, the frames stay as they are. */
+
+/* The five book tabs fit in one row: icon and name side by side, the key small in the corner */
+.book-tabs {flex-wrap:nowrap; gap:3px; padding:2px 9px 8px}
+.book-tabs button {position:relative; display:flex; align-items:center; justify-content:center; gap:3px; flex:1 1 0; padding:4px 0; min-height:36px; --size:20px; border-width:8px; border-image-width:8px}
+.book-tabs .tab-name {font-size:.7rem; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.book-tabs kbd {display:none} /* the key is in each tab's title and in the guide's key list */
+.book-tabs .icon.pix {width:18px; height:18px}
+@container (max-width:380px) {
+  .book-tabs button {flex-basis:auto; min-height:36px}
+  .book-tabs .tab-name {display:none}
+  .book-tabs button {--size:22px}
+}
+
+/* Notebook filters: four small fields in one row (two on narrow panels) */
+.filters {grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px}
+.filters .field {margin:2px 0; gap:2px}
+.filters .field > :first-child {font-size:.72rem; color:var(--dim); letter-spacing:.02em}
+.filters select {min-height:30px; padding:0 4px; font-size:.82rem; border-width:8px; border-image-width:8px}
+@container (max-width:380px) {.filters {grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Findings read like entries in a notebook: the recipe in front, what you saw set off below */
+.fact {gap:4px; padding:10px 12px}
+.fact .recipe {font-size:.92rem; color:var(--ink)}
+.fact .observation {border-top:1px dashed var(--line); padding-top:5px; margin-top:2px; font-style:italic}
+.fact:not(.sel):hover {border-left-color:var(--accent)}
