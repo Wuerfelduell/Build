@@ -17,3 +17,6 @@
 .spur-hinweis {color:var(--fog);font-style:italic;border-left:2px dashed var(--fog);padding-left:8px}
 .chronik .faden.ganz {margin:8px 0}
 .chronik .faden.ganz strong {color:var(--proven)}
+/* Portrait: the villager's own figure, scaled 2x in a small lit niche */
+.bildnis-rahmen {flex:none; display:grid; place-items:end center; width:44px; height:66px; margin-right:4px; background:radial-gradient(ellipse at 50% 70%, rgba(240,220,150,.16), transparent 70%); border-bottom:1px solid var(--line)}
+img.bildnis {width:32px; height:64px; image-rendering:pixelated}
