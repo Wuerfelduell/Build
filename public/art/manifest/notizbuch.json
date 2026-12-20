@@ -1,0 +1,212 @@
+[
+  {
+    "datei": "buch_ecke_ol.png",
+    "schluessel": "buch:ecke_ol",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "buch_ecke_ur.png",
+    "schluessel": "buch:ecke_ur",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "buch_klecks_01.png",
+    "schluessel": "buch:klecks_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "buch_klecks_02.png",
+    "schluessel": "buch:klecks_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "buch_lesezeichen.png",
+    "schluessel": "buch:lesezeichen",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "buch_seite.png",
+    "schluessel": "buch:seite",
+    "b": 48,
+    "h": 48,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "buch_tintenfass.png",
+    "schluessel": "buch:tintenfass",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "buch_trenner_01.png",
+    "schluessel": "buch:trenner_01",
+    "b": 64,
+    "h": 8,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "buch_trenner_02.png",
+    "schluessel": "buch:trenner_02",
+    "b": 64,
+    "h": 8,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "buch_trenner_03.png",
+    "schluessel": "buch:trenner_03",
+    "b": 64,
+    "h": 8,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "sinn_COLOUR_neg.png",
+    "schluessel": "sinn:COLOUR_neg",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "sinn_COLOUR_pos.png",
+    "schluessel": "sinn:COLOUR_pos",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "sinn_GLOW_neg.png",
+    "schluessel": "sinn:GLOW_neg",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "sinn_GLOW_pos.png",
+    "schluessel": "sinn:GLOW_pos",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "sinn_HEAT_neg.png",
+    "schluessel": "sinn:HEAT_neg",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "sinn_HEAT_pos.png",
+    "schluessel": "sinn:HEAT_pos",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "sinn_MOTION_neg.png",
+    "schluessel": "sinn:MOTION_neg",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "sinn_MOTION_pos.png",
+    "schluessel": "sinn:MOTION_pos",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "sinn_SHADOW_neg.png",
+    "schluessel": "sinn:SHADOW_neg",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "sinn_SHADOW_pos.png",
+    "schluessel": "sinn:SHADOW_pos",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "sinn_SMELL_neg.png",
+    "schluessel": "sinn:SMELL_neg",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "sinn_SMELL_pos.png",
+    "schluessel": "sinn:SMELL_pos",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "sinn_SOUND_neg.png",
+    "schluessel": "sinn:SOUND_neg",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "sinn_SOUND_pos.png",
+    "schluessel": "sinn:SOUND_pos",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "sinn_TEXTURE_neg.png",
+    "schluessel": "sinn:TEXTURE_neg",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "sinn_TEXTURE_pos.png",
+    "schluessel": "sinn:TEXTURE_pos",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "stempel_bewiesen.png",
+    "schluessel": "stempel:bewiesen",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "stempel_offen.png",
+    "schluessel": "stempel:offen",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "stempel_vermutet.png",
+    "schluessel": "stempel:vermutet",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/art/notizbuch"
+  },
+  {
+    "datei": "stempel_widerlegt.png",
+    "schluessel": "stempel:widerlegt",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/art/notizbuch"
+  }
+]
