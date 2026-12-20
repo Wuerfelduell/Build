@@ -18,7 +18,7 @@
 {"id":"refuse_pay.anger.any.00099","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Du hättest den Mund früher aufmachen sollen.","tags":["money"]}
 {"id":"refuse_pay.anger.any.00100","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Nein! Und jetzt raus aus meinem Weg.","tags":["money"]}
 {"id":"refuse_pay.anger.any.00101","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Das zahl ich, wenn die Toten selber ackern.","tags":["money"]}
-{"id":"refuse_pay.anger.any.00102","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Du hast wohl zu viel an deinen Töpfen gerochen!","tags":["money"]}
+{"id":"refuse_pay.anger.any.00102","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Du hast wohl zu viel an deinen Töpfen gerochen!","tags":["money","workshop"]}
 {"id":"refuse_pay.anger.any.00103","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"So haben wir nicht gewettet.","tags":["money"]}
 {"id":"refuse_pay.anger.any.00104","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Kein Handschlag bindet mich an diese Frechheit.","tags":["money"]}
 {"id":"refuse_pay.anger.any.00105","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Nimm die Zahl zurück!","tags":["money"]}

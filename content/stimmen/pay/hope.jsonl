@@ -16,7 +16,7 @@
 {"id":"pay.hope.any.00059","occasion":"pay","feeling":"hope","stance":"*","text":"Ich kann endlich {Preis} aufbringen.","tags":["money"]}
 {"id":"pay.hope.any.00060","occasion":"pay","feeling":"hope","stance":"*","text":"{Preis} für die Aussicht auf bessere Tage.","tags":["money"]}
 {"id":"pay.hope.any.00061","occasion":"pay","feeling":"hope","stance":"*","text":"Wenn du wieder Zeit für mich hast, umso besser. Hier, {Preis}.","tags":["money"]}
-{"id":"pay.hope.any.00062","occasion":"pay","feeling":"hope","stance":"*","text":"Dir geb ich {Preis} und mir noch eine Chance.","tags":["money"]}
+{"id":"pay.hope.any.00062","occasion":"pay","feeling":"hope","stance":"*","text":"{Preis} kriegst du. Morgen fangen wir beide frisch an.","tags":["money"]}
 {"id":"pay.hope.any.00063","occasion":"pay","feeling":"hope","stance":"*","text":"So kommen wir schon zurecht. {Preis}.","tags":["money"]}
 {"id":"pay.hope.any.00064","occasion":"pay","feeling":"hope","stance":"*","text":"Meinen Teil halt ich ein. {Preis}.","tags":["money"]}
 {"id":"pay.hope.any.00065","occasion":"pay","feeling":"hope","stance":"*","text":"Du hast {Preis} gut bei mir. Nächstes Mal geht's leichter.","tags":["money"]}

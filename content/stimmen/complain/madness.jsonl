@@ -20,11 +20,11 @@
 {"id":"complain.madness.any.00340","occasion":"complain","feeling":"madness","stance":"*","text":"Der Gestank ist bis in den Spiegel gezogen.","tags":["workshop"]}
 {"id":"complain.madness.any.00341","occasion":"complain","feeling":"madness","stance":"*","text":"Meine Schatten husten bei dir um die Wette.","tags":["workshop"]}
 {"id":"complain.madness.any.00342","occasion":"complain","feeling":"madness","stance":"*","text":"Wem hast du die Nacht zum Stampfen gegeben?","tags":["workshop"]}
-{"id":"complain.madness.any.00343","occasion":"complain","feeling":"madness","stance":"*","text":"Die Töpfe haben Hunger nach meinen Knöpfen.","tags":["workshop","food"]}
+{"id":"complain.madness.any.00343","occasion":"complain","feeling":"madness","stance":"*","text":"Die Töpfe haben Hunger nach meinen Knöpfen.","tags":["workshop"]}
 {"id":"complain.madness.any.00344","occasion":"complain","feeling":"madness","stance":"*","text":"Bürste deinem Rauch den Schwanz aus!","tags":["workshop"]}
 {"id":"complain.madness.any.00345","occasion":"complain","feeling":"madness","stance":"*","text":"Dein Feuer knurrt mich immer zuerst an.","tags":["workshop"]}
 {"id":"complain.madness.any.00346","occasion":"complain","feeling":"madness","stance":"*","text":"Aus der Rinne tropft die falsche Stunde.","tags":["workshop"]}
-{"id":"complain.madness.any.00347","occasion":"complain","feeling":"madness","stance":"*","text":"Der Mörser hat Schluckauf. Er soll die Luft anhalten.","tags":["workshop","money","food"]}
+{"id":"complain.madness.any.00347","occasion":"complain","feeling":"madness","stance":"*","text":"Der Mörser hat Schluckauf. Er soll die Luft anhalten.","tags":["workshop"]}
 {"id":"complain.madness.any.00348","occasion":"complain","feeling":"madness","stance":"*","text":"Häng das Pfeifen ans andere Fenster.","tags":["workshop"]}
 {"id":"complain.madness.any.00349","occasion":"complain","feeling":"madness","stance":"*","text":"Wisch deine Finger vom Himmel, es wird ja schon dunkel.","tags":["workshop"]}
 {"id":"complain.madness.any.00350","occasion":"complain","feeling":"madness","stance":"*","text":"Drei Preise auf einer Zunge sind zwei zu viel.","tags":["workshop","money"]}

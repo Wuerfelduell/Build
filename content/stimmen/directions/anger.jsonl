@@ -36,5 +36,5 @@
 {"id":"directions.anger.any.00118","occasion":"directions","feeling":"anger","stance":"*","text":"Sogar ein Esel begreift, wie er {ZumZiel} kommt!"}
 {"id":"directions.anger.any.00119","occasion":"directions","feeling":"anger","stance":"*","text":"Ich zeichne den Pfad {ZumZiel} kein drittes Mal."}
 {"id":"directions.anger.any.00120","occasion":"directions","feeling":"anger","stance":"*","text":"Bleib auf dem Pfad {ZumZiel} und trampel nicht gleich über beide Ränder!"}
-{"id":"directions.anger.any.00121","occasion":"directions","feeling":"anger","stance":"*","text":"Nimm den schmalen Weg {ZumZiel}, den breiten träumst du dir bloß.","tags":["food"]}
+{"id":"directions.anger.any.00121","occasion":"directions","feeling":"anger","stance":"*","text":"Nimm den schmalen Weg {ZumZiel}, den breiten träumst du dir bloß."}
 {"id":"directions.anger.any.00122","occasion":"directions","feeling":"anger","stance":"*","text":"Das Stück {ZumZiel} musst du schon selber laufen!"}

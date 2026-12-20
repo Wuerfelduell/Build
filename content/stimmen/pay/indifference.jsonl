@@ -20,7 +20,7 @@
 {"id":"pay.indifference.any.00300","occasion":"pay","feeling":"indifference","stance":"*","text":"Machen wir's kurz. {Preis}.","tags":["money"]}
 {"id":"pay.indifference.any.00301","occasion":"pay","feeling":"indifference","stance":"*","text":"Von meiner Seite {Preis}.","tags":["money"]}
 {"id":"pay.indifference.any.00302","occasion":"pay","feeling":"indifference","stance":"*","text":"Ich komm der Schuld nach. {Preis}.","tags":["money"]}
-{"id":"pay.indifference.any.00303","occasion":"pay","feeling":"indifference","stance":"*","text":"Hiermit geb ich dir {Preis}.","tags":["money"]}
+{"id":"pay.indifference.any.00303","occasion":"pay","feeling":"indifference","stance":"*","text":"So, nimm {Preis}. Ich brauch beide Hände wieder frei.","tags":["money"]}
 {"id":"pay.indifference.any.00304","occasion":"pay","feeling":"indifference","stance":"*","text":"Über {Preis} streit ich nicht. Nimm nur.","tags":["money"]}
 {"id":"pay.indifference.any.00305","occasion":"pay","feeling":"indifference","stance":"*","text":"Die Arbeit ist getan. Nimm dafür {Preis}.","tags":["money"]}
 {"id":"pay.indifference.any.00306","occasion":"pay","feeling":"indifference","stance":"*","text":"{Preis}. Du kennst das Maß.","tags":["money"]}

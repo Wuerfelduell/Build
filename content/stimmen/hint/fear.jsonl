@@ -69,7 +69,7 @@
 {"id":"hint.fear.unsure.00391","occasion":"hint","feeling":"fear","stance":"unsure","text":"Das soll einer beim Weglaufen gesagt haben. {Hinweis}"}
 {"id":"hint.fear.unsure.00392","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Ich weiß nicht mehr, ob ich da schon wach war."}
 {"id":"hint.fear.unsure.00393","occasion":"hint","feeling":"fear","stance":"unsure","text":"Die Hand zittert mir noch vom Abschreiben. {Hinweis}"}
-{"id":"hint.fear.unsure.00394","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Der Wind hat mir den Rest verschluckt.","tags":["food"]}
+{"id":"hint.fear.unsure.00394","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Der Wind hat mir den Rest verschluckt."}
 {"id":"hint.fear.unsure.00395","occasion":"hint","feeling":"fear","stance":"unsure","text":"Hör nur, was sie sich heimlich erzählen. {Hinweis}"}
 {"id":"hint.fear.unsure.00396","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Was, wenn ich bei dem Geschrei was verdreht hab?"}
 {"id":"hint.fear.unsure.00397","occasion":"hint","feeling":"fear","stance":"unsure","text":"Ein müder Wächter hat mich gewarnt. {Hinweis}"}

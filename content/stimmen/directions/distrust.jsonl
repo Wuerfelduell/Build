@@ -11,7 +11,7 @@
 {"id":"directions.distrust.any.00252","occasion":"directions","feeling":"distrust","stance":"*","text":"Wenn du {ZumZiel} gehst, bleib bei dem, was deine Augen sehen."}
 {"id":"directions.distrust.any.00253","occasion":"directions","feeling":"distrust","stance":"*","text":"Die andern brauchen den Weg {ZumZiel} nicht zu wissen."}
 {"id":"directions.distrust.any.00254","occasion":"directions","feeling":"distrust","stance":"*","text":"Zeig erst, wie du {ZumZiel} laufen würdest."}
-{"id":"directions.distrust.any.00255","occasion":"directions","feeling":"distrust","stance":"*","text":"Ich hab den Pfad {ZumZiel} nie so breit beschrieben.","tags":["food"]}
+{"id":"directions.distrust.any.00255","occasion":"directions","feeling":"distrust","stance":"*","text":"Ich hab den Pfad {ZumZiel} nie so breit beschrieben."}
 {"id":"directions.distrust.any.00256","occasion":"directions","feeling":"distrust","stance":"*","text":"Wenn dir einer {ZumZiel} vorangehen will, lass ihn erst außer Sicht."}
 {"id":"directions.distrust.any.00257","occasion":"directions","feeling":"distrust","stance":"*","text":"Kein Gerede über die Strecke {ZumZiel}, bis wir allein sind."}
 {"id":"directions.distrust.any.00258","occasion":"directions","feeling":"distrust","stance":"*","text":"Sieh dir den Boden neben der Spur {ZumZiel} an. Siehst du den Unterschied?"}

@@ -29,7 +29,7 @@
 {"id":"pay.greed.any.00230","occasion":"pay","feeling":"greed","stance":"*","text":"Wer früh kommt, zahlt den alten Preis. {Preis}.","tags":["money"]}
 {"id":"pay.greed.any.00231","occasion":"pay","feeling":"greed","stance":"*","text":"Nimm {Preis}. Angesehen hab ich dich dabei, mehr gibt's nicht.","tags":["money"]}
 {"id":"pay.greed.any.00232","occasion":"pay","feeling":"greed","stance":"*","text":"Ich geb dir {Preis}. Besser als gar kein Handel.","tags":["money"]}
-{"id":"pay.greed.any.00233","occasion":"pay","feeling":"greed","stance":"*","text":"Keinen Fingerbreit mehr. {Preis}.","tags":["money","food"]}
+{"id":"pay.greed.any.00233","occasion":"pay","feeling":"greed","stance":"*","text":"Keinen Fingerbreit mehr. {Preis}.","tags":["money"]}
 {"id":"pay.greed.any.00234","occasion":"pay","feeling":"greed","stance":"*","text":"Auf {Preis} haben wir uns geeinigt. Mein Wort hält bis dahin.","tags":["money"]}
 {"id":"pay.greed.any.00235","occasion":"pay","feeling":"greed","stance":"*","text":"{Preis}. Am Dank spar ich.","tags":["money"]}
 {"id":"pay.greed.any.00236","occasion":"pay","feeling":"greed","stance":"*","text":"Hätt ich gewartet, wärst du billiger geworden. Hier, {Preis}.","tags":["money"]}

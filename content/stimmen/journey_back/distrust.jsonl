@@ -14,7 +14,7 @@
 {"id":"journey_back.distrust.any.00254","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Wer hat dir {AmZiel} meinen Namen verraten?"}
 {"id":"journey_back.distrust.any.00255","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Ich will die Worte hören, die {AmZiel} gefallen sind. Genau so."}
 {"id":"journey_back.distrust.any.00256","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Was {AmZiel} liegt, weiß ich. Wo warst du wirklich?"}
-{"id":"journey_back.distrust.any.00257","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Hast du {AmZiel} etwas vertauscht?"}
+{"id":"journey_back.distrust.any.00257","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Hast du {AmZiel} etwas vertauscht?","tags":["money"]}
 {"id":"journey_back.distrust.any.00258","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Warum war's auf dem Pfad {ZumZiel} auf einmal so still?"}
 {"id":"journey_back.distrust.any.00259","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Das mit dem Licht {AmZiel} erzähl noch mal."}
 {"id":"journey_back.distrust.any.00260","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Ist dir {AmZiel} wer begegnet, der mich kennt?"}

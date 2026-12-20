@@ -16,7 +16,7 @@
 {"id":"hint.grief.sure.00139","occasion":"hint","feeling":"grief","stance":"sure","text":"Hier, ehe die Erinnerung noch kleiner wird. {Hinweis}"}
 {"id":"hint.grief.sure.00140","occasion":"hint","feeling":"grief","stance":"sure","text":"Den Satz konnt ich noch, als mir die Namen fehlten. {Hinweis}"}
 {"id":"hint.grief.sure.00141","occasion":"hint","feeling":"grief","stance":"sure","text":"{Hinweis} Lass eine Zeile für die Toten frei."}
-{"id":"hint.grief.sure.00142","occasion":"hint","feeling":"grief","stance":"sure","text":"An der Stelle muss ich jedes Mal schlucken. {Hinweis}","tags":["food"]}
+{"id":"hint.grief.sure.00142","occasion":"hint","feeling":"grief","stance":"sure","text":"An der Stelle muss ich jedes Mal schlucken. {Hinweis}"}
 {"id":"hint.grief.sure.00143","occasion":"hint","feeling":"grief","stance":"sure","text":"{Hinweis} Den Trost darin hab ich verloren."}
 {"id":"hint.grief.sure.00144","occasion":"hint","feeling":"grief","stance":"sure","text":"Eins kann ich dir aus der alten Zeit noch geben. {Hinweis}"}
 {"id":"hint.grief.sure.00145","occasion":"hint","feeling":"grief","stance":"sure","text":"{Hinweis} Es hat lange gedauert, bis ich wieder darüber reden konnte."}
@@ -68,7 +68,7 @@
 {"id":"hint.grief.unsure.00509","occasion":"hint","feeling":"grief","stance":"unsure","text":"{Hinweis} Das war einmal Teil einer längeren Geschichte."}
 {"id":"hint.grief.unsure.00510","occasion":"hint","feeling":"grief","stance":"unsure","text":"Mir fällt der Tonfall besser ein als die Worte. {Hinweis}"}
 {"id":"hint.grief.unsure.00511","occasion":"hint","feeling":"grief","stance":"unsure","text":"{Hinweis} Wer's zuerst gesagt hat, trug schon Trauer."}
-{"id":"hint.grief.unsure.00512","occasion":"hint","feeling":"grief","stance":"unsure","text":"Ein Gerücht, das wir beide oft besprochen haben. {Hinweis}"}
+{"id":"hint.grief.unsure.00512","occasion":"hint","feeling":"grief","stance":"unsure","text":"Ein Gerücht, das wir beide oft besprochen haben. {Hinweis}","tags":["gossip"]}
 {"id":"hint.grief.unsure.00513","occasion":"hint","feeling":"grief","stance":"unsure","text":"{Hinweis} Je länger ich grüble, desto ferner klingt's."}
 {"id":"hint.grief.unsure.00514","occasion":"hint","feeling":"grief","stance":"unsure","text":"Das hab ich von einem, der auf dem Weg blieb. {Hinweis}"}
 {"id":"hint.grief.unsure.00515","occasion":"hint","feeling":"grief","stance":"unsure","text":"{Hinweis} Erst beim Ausräumen fand ich den Satz."}

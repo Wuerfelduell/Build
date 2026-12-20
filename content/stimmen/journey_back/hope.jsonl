@@ -1,6 +1,6 @@
 {"id":"journey_back.hope.any.00043","occasion":"journey_back","feeling":"hope","stance":"*","text":"Kann man {AmZiel} wieder stehen, ohne zu frieren?"}
 {"id":"journey_back.hope.any.00044","occasion":"journey_back","feeling":"hope","stance":"*","text":"Und? Wächst {AmZiel} noch was?"}
-{"id":"journey_back.hope.any.00045","occasion":"journey_back","feeling":"hope","stance":"*","text":"Ist der Pfad {ZumZiel} breiter geworden?","tags":["food"]}
+{"id":"journey_back.hope.any.00045","occasion":"journey_back","feeling":"hope","stance":"*","text":"Ist der Pfad {ZumZiel} breiter geworden?"}
 {"id":"journey_back.hope.any.00046","occasion":"journey_back","feeling":"hope","stance":"*","text":"Du lächelst. Gute Kunde von draußen? War's hell {AmZiel}?"}
 {"id":"journey_back.hope.any.00047","occasion":"journey_back","feeling":"hope","stance":"*","text":"Waren {AmZiel} Spuren von Leuten?"}
 {"id":"journey_back.hope.any.00048","occasion":"journey_back","feeling":"hope","stance":"*","text":"Hast du {AmZiel} einen Ruf gehört, einen richtigen?"}

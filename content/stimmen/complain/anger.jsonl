@@ -1,7 +1,7 @@
 {"id":"complain.anger.any.00001","occasion":"complain","feeling":"anger","stance":"*","text":"Aus deinem Schornstein kam heut Nacht grüner Rauch. Meine Hühner legen nicht mehr.","tags":["workshop"]}
 {"id":"complain.anger.any.00083","occasion":"complain","feeling":"anger","stance":"*","text":"Dein Ruß, deine Bürste. Los!","tags":["workshop"]}
 {"id":"complain.anger.any.00084","occasion":"complain","feeling":"anger","stance":"*","text":"Schluss mit dem Getrommel!","tags":["workshop"]}
-{"id":"complain.anger.any.00085","occasion":"complain","feeling":"anger","stance":"*","text":"Soll ich deine Werkstatt mitbezahlen?","tags":["workshop"]}
+{"id":"complain.anger.any.00085","occasion":"complain","feeling":"anger","stance":"*","text":"Soll ich deine Werkstatt mitbezahlen?","tags":["workshop","money"]}
 {"id":"complain.anger.any.00086","occasion":"complain","feeling":"anger","stance":"*","text":"Der Dreck von deiner Schwelle liegt bei mir.","tags":["workshop"]}
 {"id":"complain.anger.any.00087","occasion":"complain","feeling":"anger","stance":"*","text":"Nimm die Nase mal aus deinem eigenen Topf!","tags":["workshop"]}
 {"id":"complain.anger.any.00088","occasion":"complain","feeling":"anger","stance":"*","text":"Weckst du mit Absicht alle auf?","tags":["workshop"]}
@@ -12,7 +12,7 @@
 {"id":"complain.anger.any.00093","occasion":"complain","feeling":"anger","stance":"*","text":"Diese Preise sind eine Frechheit.","tags":["workshop","money"]}
 {"id":"complain.anger.any.00094","occasion":"complain","feeling":"anger","stance":"*","text":"Mir platzt der Schädel vom Hämmern!","tags":["workshop"]}
 {"id":"complain.anger.any.00095","occasion":"complain","feeling":"anger","stance":"*","text":"Mach deinen verdammten Laden dicht!","tags":["workshop","crude"]}
-{"id":"complain.anger.any.00096","occasion":"complain","feeling":"anger","stance":"*","text":"Den Qualm kannst du selber schlucken.","tags":["workshop","food"]}
+{"id":"complain.anger.any.00096","occasion":"complain","feeling":"anger","stance":"*","text":"Den Qualm kannst du selber schlucken.","tags":["workshop"]}
 {"id":"complain.anger.any.00097","occasion":"complain","feeling":"anger","stance":"*","text":"Heb doch die Füße, statt alles umzustoßen!","tags":["workshop"]}
 {"id":"complain.anger.any.00098","occasion":"complain","feeling":"anger","stance":"*","text":"Jeden Abend dasselbe Gekreisch.","tags":["workshop"]}
 {"id":"complain.anger.any.00099","occasion":"complain","feeling":"anger","stance":"*","text":"Hör auf, den Hof vollzukippen!","tags":["workshop"]}

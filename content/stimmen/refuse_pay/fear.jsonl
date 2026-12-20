@@ -3,7 +3,7 @@
 {"id":"refuse_pay.fear.any.00005","occasion":"refuse_pay","feeling":"fear","stance":"*","text":"Lass mir was für die Nacht.","tags":["money"]}
 {"id":"refuse_pay.fear.any.00006","occasion":"refuse_pay","feeling":"fear","stance":"*","text":"Ich trau mich nicht, den Beutel aufzumachen.","tags":["money"]}
 {"id":"refuse_pay.fear.any.00007","occasion":"refuse_pay","feeling":"fear","stance":"*","text":"Kann ich morgen bei Licht zahlen?","tags":["money"]}
-{"id":"refuse_pay.fear.any.00008","occasion":"refuse_pay","feeling":"fear","stance":"*","text":"Nicht vor dem Fenster!","tags":["money"]}
+{"id":"refuse_pay.fear.any.00008","occasion":"refuse_pay","feeling":"fear","stance":"*","text":"Hier vor dem Fenster öffne ich keinen Beutel!","tags":["money"]}
 {"id":"refuse_pay.fear.any.00009","occasion":"refuse_pay","feeling":"fear","stance":"*","text":"Was, wenn wir's noch mal brauchen?","tags":["money"]}
 {"id":"refuse_pay.fear.any.00010","occasion":"refuse_pay","feeling":"fear","stance":"*","text":"Du musst warten, bis der Spuk vorbei ist.","tags":["money","occult"]}
 {"id":"refuse_pay.fear.any.00011","occasion":"refuse_pay","feeling":"fear","stance":"*","text":"Heute geb ich nichts aus der Hand.","tags":["money"]}

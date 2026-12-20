@@ -23,7 +23,7 @@
 {"id":"fog_loss.fear.any.00025","occasion":"fog_loss","feeling":"fear","stance":"*","text":"{Person} ist draußen. Wer sitzt dann drinnen?"}
 {"id":"fog_loss.fear.any.00026","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Ich hör {Person} um Hilfe rufen, wenn ich die Augen schließ."}
 {"id":"fog_loss.fear.any.00027","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Hat {Person} vor dem Verschwinden auch so geschwitzt?"}
-{"id":"fog_loss.fear.any.00028","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Wenn es {Person} holen kann, wie soll ich mich verstecken?","tags":["fog"]}
+{"id":"fog_loss.fear.any.00028","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Wenn es sogar {Person} findet, wohin soll ich mich verkriechen?","tags":["fog"]}
 {"id":"fog_loss.fear.any.00029","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Sag, du kennst {Person} noch. Schnell!"}
 {"id":"fog_loss.fear.any.00030","occasion":"fog_loss","feeling":"fear","stance":"*","text":"Keiner hat beim Fortgehen von {Person} einen Ton gehört."}
 {"id":"fog_loss.fear.any.00031","occasion":"fog_loss","feeling":"fear","stance":"*","text":"{Person} ist weg. Ich hab nur einmal geblinzelt."}

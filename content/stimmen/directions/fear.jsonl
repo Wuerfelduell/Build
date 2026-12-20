@@ -14,8 +14,8 @@
 {"id":"directions.fear.any.00016","occasion":"directions","feeling":"fear","stance":"*","text":"Hast du genug Licht für den Weg {ZumZiel} und heim?"}
 {"id":"directions.fear.any.00017","occasion":"directions","feeling":"fear","stance":"*","text":"Geh heut nicht allein {ZumZiel}, wenn sich's vermeiden lässt."}
 {"id":"directions.fear.any.00018","occasion":"directions","feeling":"fear","stance":"*","text":"Verlier {ZumZiel} bloß die Spur nicht."}
-{"id":"directions.fear.any.00019","occasion":"directions","feeling":"fear","stance":"*","text":"Der Weg {ZumZiel} ist schmaler als deine ausgebreiteten Arme.","tags":["food"]}
-{"id":"directions.fear.any.00020","occasion":"directions","feeling":"fear","stance":"*","text":"Zähl auf dem Gang {ZumZiel} deine eigenen Schritte. Bloß deine."}
+{"id":"directions.fear.any.00019","occasion":"directions","feeling":"fear","stance":"*","text":"Der Weg {ZumZiel} ist schmaler als deine ausgebreiteten Arme."}
+{"id":"directions.fear.any.00020","occasion":"directions","feeling":"fear","stance":"*","text":"Zähl auf dem Gang {ZumZiel} deine Schritte. Hör auf, wenn du mehr Tritte hörst als du zählst."}
 {"id":"directions.fear.any.00021","occasion":"directions","feeling":"fear","stance":"*","text":"Der Dunst verdeckt dir die Füße. So willst du {ZumZiel}?"}
 {"id":"directions.fear.any.00022","occasion":"directions","feeling":"fear","stance":"*","text":"Wenn du {ZumZiel} musst, dann mit offenen Ohren."}
 {"id":"directions.fear.any.00023","occasion":"directions","feeling":"fear","stance":"*","text":"Auf halbem Weg {ZumZiel} dreht man sich so leicht um."}

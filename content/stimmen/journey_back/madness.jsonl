@@ -3,7 +3,7 @@
 {"id":"journey_back.madness.any.00323","occasion":"journey_back","feeling":"madness","stance":"*","text":"Du hast den Weg {ZumZiel} hinter dir hergezogen!"}
 {"id":"journey_back.madness.any.00324","occasion":"journey_back","feeling":"madness","stance":"*","text":"Wie viele Mittage war's {AmZiel} heut?"}
 {"id":"journey_back.madness.any.00325","occasion":"journey_back","feeling":"madness","stance":"*","text":"Dein linkes Ohr lauscht noch {AmZiel}."}
-{"id":"journey_back.madness.any.00326","occasion":"journey_back","feeling":"madness","stance":"*","text":"Haben die Schatten {AmZiel} wieder getauscht?"}
+{"id":"journey_back.madness.any.00326","occasion":"journey_back","feeling":"madness","stance":"*","text":"Haben die Schatten {AmZiel} wieder getauscht?","tags":["money"]}
 {"id":"journey_back.madness.any.00327","occasion":"journey_back","feeling":"madness","stance":"*","text":"Sag, wer hat {AmZiel} meine Stimme anprobiert?"}
 {"id":"journey_back.madness.any.00328","occasion":"journey_back","feeling":"madness","stance":"*","text":"Sind {AmZiel} die Steine schon geschlüpft?"}
 {"id":"journey_back.madness.any.00329","occasion":"journey_back","feeling":"madness","stance":"*","text":"Du bist dreimal {ZumZiel} gegangen. Welche Heimkehr ist das?"}
@@ -31,7 +31,7 @@
 {"id":"journey_back.madness.any.00351","occasion":"journey_back","feeling":"madness","stance":"*","text":"Durftest du {AmZiel} in den Wind hineinfassen?"}
 {"id":"journey_back.madness.any.00352","occasion":"journey_back","feeling":"madness","stance":"*","text":"Sind {AmZiel} meine Zähne vorbeigelaufen?"}
 {"id":"journey_back.madness.any.00353","occasion":"journey_back","feeling":"madness","stance":"*","text":"Knackt's {AmZiel} noch, wenn einer denkt?"}
-{"id":"journey_back.madness.any.00354","occasion":"journey_back","feeling":"madness","stance":"*","text":"Wie oft hat dich der Weg {ZumZiel} verschluckt?","tags":["food"]}
+{"id":"journey_back.madness.any.00354","occasion":"journey_back","feeling":"madness","stance":"*","text":"Wie oft hat dich der Weg {ZumZiel} verschluckt?"}
 {"id":"journey_back.madness.any.00355","occasion":"journey_back","feeling":"madness","stance":"*","text":"Haben sie {AmZiel} das Flüstern schon gemolken?"}
 {"id":"journey_back.madness.any.00356","occasion":"journey_back","feeling":"madness","stance":"*","text":"Der Staub, den du {AmZiel} aufwirbelst, zählt deine Schritte weiter."}
 {"id":"journey_back.madness.any.00357","occasion":"journey_back","feeling":"madness","stance":"*","text":"Kann man {AmZiel} die eigene Stirn sehen?"}

@@ -12,7 +12,7 @@
 {"id":"refuse_pay.greed.any.00212","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Bei den andern krieg ich mehr dafür.","tags":["money"]}
 {"id":"refuse_pay.greed.any.00213","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Drei Dienste zum Preis von einem?","tags":["money"]}
 {"id":"refuse_pay.greed.any.00214","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Verlang morgen noch mal. Vielleicht bist du dann hungriger.","tags":["money"]}
-{"id":"refuse_pay.greed.any.00215","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Die erste Kostprobe geht auf dich.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00215","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Die erste Kostprobe geht auf dich.","tags":["money","food"]}
 {"id":"refuse_pay.greed.any.00216","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Ich kauf nicht die Katze samt Sack.","tags":["money"]}
 {"id":"refuse_pay.greed.any.00217","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Abzüglich meiner guten Worte über dich bleibt nichts.","tags":["money"]}
 {"id":"refuse_pay.greed.any.00218","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Nimm die kleinste Zahl, an die du denkst, und halbier sie.","tags":["money"]}
@@ -33,7 +33,7 @@
 {"id":"refuse_pay.greed.any.00233","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Ich hab noch nicht alle Preise gehört.","tags":["money"]}
 {"id":"refuse_pay.greed.any.00234","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Schreib's auf die nächste Rechnung. Die hat Zeit.","tags":["money"]}
 {"id":"refuse_pay.greed.any.00235","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Warum zahlen, wenn's keiner merkt?","tags":["money"]}
-{"id":"refuse_pay.greed.any.00236","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Da fehlt mir ein Vorteil.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00236","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Und was bleibt mir dann zum Tauschen?","tags":["money"]}
 {"id":"refuse_pay.greed.any.00237","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Ich zahl fürs Gelingen, nicht fürs Schwitzen.","tags":["money"]}
 {"id":"refuse_pay.greed.any.00238","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Deinen Lohn könnt ich dir gegen Zins borgen.","tags":["money"]}
 {"id":"refuse_pay.greed.any.00239","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Den Nachlass verdoppelst du noch.","tags":["money"]}

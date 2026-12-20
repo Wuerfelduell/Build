@@ -1,40 +1,40 @@
-{"id":"fog_loss.greed.any.00202","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Wer erbt, wenn {Person} nicht wiederkommt?"}
+{"id":"fog_loss.greed.any.00202","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Wer erbt, wenn {Person} nicht wiederkommt?","tags":["money"]}
 {"id":"fog_loss.greed.any.00203","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Das leere Bett von {Person} könnt ich brauchen."}
-{"id":"fog_loss.greed.any.00204","occasion":"fog_loss","feeling":"greed","stance":"*","text":"{Person} schuldet mir noch was. Wer kommt dafür auf?"}
-{"id":"fog_loss.greed.any.00205","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Wird für die Suche nach {Person} gezahlt?"}
-{"id":"fog_loss.greed.any.00206","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Wenn du die Sachen von {Person} verteilst, denk an mich."}
+{"id":"fog_loss.greed.any.00204","occasion":"fog_loss","feeling":"greed","stance":"*","text":"{Person} schuldet mir noch was. Wer kommt dafür auf?","tags":["money"]}
+{"id":"fog_loss.greed.any.00205","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Wird für die Suche nach {Person} gezahlt?","tags":["money"]}
+{"id":"fog_loss.greed.any.00206","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Wenn du die Sachen von {Person} verteilst, denk an mich.","tags":["money"]}
 {"id":"fog_loss.greed.any.00207","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Der Platz von {Person} hat das beste Licht."}
-{"id":"fog_loss.greed.any.00208","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Ich hüt den Besitz von {Person}. Gegen einen kleinen Anteil."}
+{"id":"fog_loss.greed.any.00208","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Ich hüt den Besitz von {Person}. Gegen einen kleinen Anteil.","tags":["money"]}
 {"id":"fog_loss.greed.any.00209","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Jetzt ist {Person} weg und wer behält die Schlüssel?"}
-{"id":"fog_loss.greed.any.00210","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Was ist dir eine Spur von {Person} wert?"}
+{"id":"fog_loss.greed.any.00210","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Was ist dir eine Spur von {Person} wert?","tags":["money"]}
 {"id":"fog_loss.greed.any.00211","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Ich hab mir bei {Person} was geliehen. Macht das noch einen Unterschied?"}
-{"id":"fog_loss.greed.any.00212","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Zähl {Person} beim Austeilen ruhig weiter mit. Ich trag's heim."}
+{"id":"fog_loss.greed.any.00212","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Zähl {Person} beim Austeilen ruhig weiter mit. Ich trag's heim.","tags":["money"]}
 {"id":"fog_loss.greed.any.00213","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Für den Dienst von {Person} will ich auch den Lohn.","tags":["money"]}
-{"id":"fog_loss.greed.any.00214","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Vermisst heißt doch noch nicht, dass die Schuld von {Person} verfällt?"}
+{"id":"fog_loss.greed.any.00214","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Vermisst heißt doch noch nicht, dass die Schuld von {Person} verfällt?","tags":["money"]}
 {"id":"fog_loss.greed.any.00215","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Den guten Haken von {Person} hat hoffentlich keiner genommen."}
 {"id":"fog_loss.greed.any.00216","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Gibt's ein Pfand für die letzte Nachricht von {Person}?","tags":["money"]}
 {"id":"fog_loss.greed.any.00217","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Seit {Person} fehlt, haben wir wieder Platz für meine Truhe."}
 {"id":"fog_loss.greed.any.00218","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Wer zahlt mir die Nächte, die ich nach {Person} Ausschau halte?","tags":["money"]}
-{"id":"fog_loss.greed.any.00219","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Das wär jetzt die Zeit, den Anschrieb von {Person} zu bereinigen."}
-{"id":"fog_loss.greed.any.00220","occasion":"fog_loss","feeling":"greed","stance":"*","text":"An der leeren Truhe von {Person} hat schon wer verdient."}
-{"id":"fog_loss.greed.any.00221","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Für die Spurensuche nach {Person} brauch ich bessere Schuhe. Auf deine Rechnung."}
+{"id":"fog_loss.greed.any.00219","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Das wär jetzt die Zeit, den Anschrieb von {Person} zu bereinigen.","tags":["money"]}
+{"id":"fog_loss.greed.any.00220","occasion":"fog_loss","feeling":"greed","stance":"*","text":"An der leeren Truhe von {Person} hat schon wer verdient.","tags":["money"]}
+{"id":"fog_loss.greed.any.00221","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Für die Spurensuche nach {Person} brauch ich bessere Schuhe. Auf deine Rechnung.","tags":["money"]}
 {"id":"fog_loss.greed.any.00222","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Wenn niemand die Arbeit von {Person} will, nenn ich meinen Preis.","tags":["money"]}
 {"id":"fog_loss.greed.any.00223","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Soll der Platz von {Person} wirklich ungenutzt bleiben?"}
 {"id":"fog_loss.greed.any.00224","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Das Holz vor der Tür von {Person} wird schlecht, wenn ich's nicht hol."}
 {"id":"fog_loss.greed.any.00225","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Wer steht mir jetzt für die Schulden von {Person} gerade?","tags":["money"]}
-{"id":"fog_loss.greed.any.00226","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Ich übernehm die Wache von {Person}, wenn das Essen stimmt."}
-{"id":"fog_loss.greed.any.00227","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Seit {Person} fehlt, kommen mehr Leute zu mir. Kann ich jetzt mehr verlangen?"}
+{"id":"fog_loss.greed.any.00226","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Ich übernehm die Wache von {Person}, wenn das Essen stimmt.","tags":["food"]}
+{"id":"fog_loss.greed.any.00227","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Seit {Person} fehlt, kommen mehr Leute zu mir. Kann ich jetzt mehr verlangen?","tags":["money"]}
 {"id":"fog_loss.greed.any.00228","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Heb den Mantel von {Person} gut auf. Der wär mir recht."}
-{"id":"fog_loss.greed.any.00229","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Was bekomme ich dafür, dass ich {Person} im Kopf behalt?"}
+{"id":"fog_loss.greed.any.00229","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Was bekomme ich dafür, dass ich {Person} im Kopf behalt?","tags":["money"]}
 {"id":"fog_loss.greed.any.00230","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Ist das Zeichen von {Person} am Haken noch gültig?"}
 {"id":"fog_loss.greed.any.00231","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Für eine halbe Ration ruf ich den ganzen Abend nach {Person}.","tags":["food"]}
 {"id":"fog_loss.greed.any.00232","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Wenn {Person} heimkommt, kann ich's ja zurückgeben."}
 {"id":"fog_loss.greed.any.00233","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Gleiche Arbeit wie {Person} und dafür bloß mein alter Lohn?","tags":["money"]}
-{"id":"fog_loss.greed.any.00234","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Ich weiß, wo {Person} zuletzt stand. Was ist die Antwort wert?"}
+{"id":"fog_loss.greed.any.00234","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Ich weiß, wo {Person} zuletzt stand. Was ist die Antwort wert?","tags":["money"]}
 {"id":"fog_loss.greed.any.00235","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Vor dem Verschwinden hat {Person} mir was versprochen."}
-{"id":"fog_loss.greed.any.00236","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Wer hat sich den Anteil von {Person} unter den Nagel gerissen?"}
+{"id":"fog_loss.greed.any.00236","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Wer hat sich den Anteil von {Person} unter den Nagel gerissen?","tags":["money"]}
 {"id":"fog_loss.greed.any.00237","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Den Schemel von {Person} wollt ich schon immer."}
 {"id":"fog_loss.greed.any.00238","occasion":"fog_loss","feeling":"greed","stance":"*","text":"{Person} ist weg und mein Pfand gleich mit.","tags":["money"]}
-{"id":"fog_loss.greed.any.00239","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Für wie lange sind die Sachen von {Person} unverkäuflich?"}
-{"id":"fog_loss.greed.any.00240","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Jeder Tag ohne {Person} kostet mich was.","tags":["money"]}
+{"id":"fog_loss.greed.any.00239","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Für wie lange sind die Sachen von {Person} unverkäuflich?","tags":["money"]}
+{"id":"fog_loss.greed.any.00240","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Wer ersetzt mir den Ausfall für jeden Tag, an dem {Person} fehlt?","tags":["money"]}
 {"id":"fog_loss.greed.any.00241","occasion":"fog_loss","feeling":"greed","stance":"*","text":"Die Kerze für {Person} zahl ich nicht allein.","tags":["money"]}

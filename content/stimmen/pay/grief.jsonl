@@ -28,7 +28,7 @@
 {"id":"pay.grief.any.00151","occasion":"pay","feeling":"grief","stance":"*","text":"Schreib für uns alle {Preis} an und streich's gleich durch.","tags":["money"]}
 {"id":"pay.grief.any.00152","occasion":"pay","feeling":"grief","stance":"*","text":"Mach mir das Geben leicht. Nimm {Preis}.","tags":["money"]}
 {"id":"pay.grief.any.00153","occasion":"pay","feeling":"grief","stance":"*","text":"Die Rechnung überlebt uns sonst. {Preis}.","tags":["money"]}
-{"id":"pay.grief.any.00154","occasion":"pay","feeling":"grief","stance":"*","text":"Das letzte Mal, dass wir uns darum sorgen müssen. {Preis}.","tags":["money"]}
+{"id":"pay.grief.any.00154","occasion":"pay","feeling":"grief","stance":"*","text":"Eine Zeile ist noch offen im Buch von daheim. {Preis}. Danach ist's leer.","tags":["money"]}
 {"id":"pay.grief.any.00155","occasion":"pay","feeling":"grief","stance":"*","text":"{Preis} geb ich gern zurück für die paar stillen Stunden.","tags":["money"]}
 {"id":"pay.grief.any.00156","occasion":"pay","feeling":"grief","stance":"*","text":"Mir fällt heut selbst das Zählen schwer. {Preis}.","tags":["money"]}
 {"id":"pay.grief.any.00157","occasion":"pay","feeling":"grief","stance":"*","text":"Behalte {Preis}. Ich hab niemanden mehr zu fragen.","tags":["money"]}

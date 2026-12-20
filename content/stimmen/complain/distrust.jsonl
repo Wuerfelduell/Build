@@ -26,7 +26,7 @@
 {"id":"complain.distrust.any.00266","occasion":"complain","feeling":"distrust","stance":"*","text":"So viel Dreck für so wenig Arbeit?","tags":["workshop"]}
 {"id":"complain.distrust.any.00267","occasion":"complain","feeling":"distrust","stance":"*","text":"Wer kippt deinen Abfall in dunklen Stunden weg?","tags":["workshop"]}
 {"id":"complain.distrust.any.00268","occasion":"complain","feeling":"distrust","stance":"*","text":"Die Dielen knarren bei dir zu zweit.","tags":["workshop"]}
-{"id":"complain.distrust.any.00269","occasion":"complain","feeling":"distrust","stance":"*","text":"Kann ich den Anschrieb von gestern sehen?","tags":["workshop"]}
+{"id":"complain.distrust.any.00269","occasion":"complain","feeling":"distrust","stance":"*","text":"Kann ich den Anschrieb von gestern sehen?","tags":["workshop","money"]}
 {"id":"complain.distrust.any.00270","occasion":"complain","feeling":"distrust","stance":"*","text":"Wobei stör ich dich, wenn ich nach dem Gestank frag?","tags":["workshop"]}
 {"id":"complain.distrust.any.00271","occasion":"complain","feeling":"distrust","stance":"*","text":"Der neue Deckel hat innen Kratzspuren.","tags":["workshop"]}
 {"id":"complain.distrust.any.00272","occasion":"complain","feeling":"distrust","stance":"*","text":"Hast du das Klirren schon vor dem Öffnen berechnet?","tags":["workshop"]}

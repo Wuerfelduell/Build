@@ -17,7 +17,7 @@
 {"id":"pay.madness.any.00337","occasion":"pay","feeling":"madness","stance":"*","text":"Die Schuld trägt jetzt deinen Hut. Nimm {Preis}.","tags":["money"]}
 {"id":"pay.madness.any.00338","occasion":"pay","feeling":"madness","stance":"*","text":"Für das, was du im Schlaf getan hast, auch {Preis}.","tags":["money"]}
 {"id":"pay.madness.any.00339","occasion":"pay","feeling":"madness","stance":"*","text":"Siehst du die Kerben tanzen? {Preis}.","tags":["money"]}
-{"id":"pay.madness.any.00340","occasion":"pay","feeling":"madness","stance":"*","text":"Nicht zweimal schlucken, es gibt nur {Preis}.","tags":["money","food"]}
+{"id":"pay.madness.any.00340","occasion":"pay","feeling":"madness","stance":"*","text":"Nicht zweimal schlucken, es gibt nur {Preis}.","tags":["money"]}
 {"id":"pay.madness.any.00341","occasion":"pay","feeling":"madness","stance":"*","text":"Mein Daumen bürgt für {Preis}. Bitte.","tags":["money"]}
 {"id":"pay.madness.any.00342","occasion":"pay","feeling":"madness","stance":"*","text":"{Preis}. Jetzt ist der Tisch wieder gerade.","tags":["money"]}
 {"id":"pay.madness.any.00343","occasion":"pay","feeling":"madness","stance":"*","text":"Zahlst du mir den Schreck zurück? Ich geb dir {Preis}.","tags":["money"]}

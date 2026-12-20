@@ -9,10 +9,10 @@
 {"id":"refuse_pay.madness.any.00329","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Der Preis hat zu viele Beine.","tags":["money"]}
 {"id":"refuse_pay.madness.any.00330","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Beim Zählen fangen die Finger zu lügen an.","tags":["money"]}
 {"id":"refuse_pay.madness.any.00331","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Die Truhe hat mich enterbt.","tags":["money"]}
-{"id":"refuse_pay.madness.any.00332","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Ich hab die Zahlung im Traum erledigt.","tags":["money"]}
+{"id":"refuse_pay.madness.any.00332","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Im Traum hast du den Lohn schon dreimal eingestrichen.","tags":["money"]}
 {"id":"refuse_pay.madness.any.00333","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Erst soll die Waage mit dem Nicken aufhören.","tags":["money"]}
 {"id":"refuse_pay.madness.any.00334","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Mein Beutel kennt dich nicht mehr.","tags":["money"]}
-{"id":"refuse_pay.madness.any.00335","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Die Zahlen sitzen verkehrt auf dem Strich.","tags":["money","sitting"]}
+{"id":"refuse_pay.madness.any.00335","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Die Zahlen sitzen verkehrt auf dem Strich.","tags":["money"]}
 {"id":"refuse_pay.madness.any.00336","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Die Rechnung hat noch keine Federn. Warte, bis sie fliegt.","tags":["money"]}
 {"id":"refuse_pay.madness.any.00337","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Heute schuldet dir mein anderer Mund was.","tags":["money"]}
 {"id":"refuse_pay.madness.any.00338","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Der Boden hat alles zum Brüten genommen.","tags":["money"]}
@@ -24,7 +24,7 @@
 {"id":"refuse_pay.madness.any.00344","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Der Preis stinkt nach Montag.","tags":["money"]}
 {"id":"refuse_pay.madness.any.00345","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Zähl die Lücken mit, dann sind wir quitt.","tags":["money"]}
 {"id":"refuse_pay.madness.any.00346","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Die Schuld hab ich ins Hemd genäht. Such mal den Anfang.","tags":["money"]}
-{"id":"refuse_pay.madness.any.00347","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Du musst erst den Beutel überreden, das Maul aufzumachen.","tags":["money"]}
+{"id":"refuse_pay.madness.any.00347","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Du musst erst den Beutel überreden, das Maul aufzumachen.","tags":["money","crude"]}
 {"id":"refuse_pay.madness.any.00348","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Ich schuld dem Wind schon jeden Atemzug.","tags":["money"]}
 {"id":"refuse_pay.madness.any.00349","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Warte aufs dritte Heute.","tags":["money"]}
 {"id":"refuse_pay.madness.any.00350","occasion":"refuse_pay","feeling":"madness","stance":"*","text":"Mein Kleingeld ist scheu bei Fremden.","tags":["money"]}

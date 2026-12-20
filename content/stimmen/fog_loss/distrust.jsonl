@@ -36,5 +36,5 @@
 {"id":"fog_loss.distrust.any.00277","occasion":"fog_loss","feeling":"distrust","stance":"*","text":"{Person} fehlt erst seit heut. Wer wusste es gestern?"}
 {"id":"fog_loss.distrust.any.00278","occasion":"fog_loss","feeling":"distrust","stance":"*","text":"Der Riegel bei {Person} ist frisch geschmiert."}
 {"id":"fog_loss.distrust.any.00279","occasion":"fog_loss","feeling":"distrust","stance":"*","text":"Wenn {Person} keiner kennt, wieso weichen alle dem Blick zur Tür aus?"}
-{"id":"fog_loss.distrust.any.00280","occasion":"fog_loss","feeling":"distrust","stance":"*","text":"Wer hat das Gerücht vom Verschwinden von {Person} aufgebracht?"}
+{"id":"fog_loss.distrust.any.00280","occasion":"fog_loss","feeling":"distrust","stance":"*","text":"Wer hat das Gerücht vom Verschwinden von {Person} aufgebracht?","tags":["gossip"]}
 {"id":"fog_loss.distrust.any.00281","occasion":"fog_loss","feeling":"distrust","stance":"*","text":"Lass mich die letzten Einträge von {Person} vergleichen."}

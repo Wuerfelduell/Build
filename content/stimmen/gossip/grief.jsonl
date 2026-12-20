@@ -8,7 +8,7 @@
 {"id":"gossip.grief.any.00294","occasion":"gossip","feeling":"grief","stance":"*","text":"{Geruecht} Ich seh {Person} noch vor mir, wie wir früher beieinanderstanden.","tags":["gossip"]}
 {"id":"gossip.grief.any.00295","occasion":"gossip","feeling":"grief","stance":"*","text":"Lass das mit {Person} nicht zum Spott werden. {Geruecht}","tags":["gossip"]}
 {"id":"gossip.grief.any.00296","occasion":"gossip","feeling":"grief","stance":"*","text":"{Geruecht} Schade um das Vertrauen zwischen mir und {Person}.","tags":["gossip"]}
-{"id":"gossip.grief.any.00297","occasion":"gossip","feeling":"grief","stance":"*","text":"Bei dem Gerede um {Person} ist mir der Appetit vergangen. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.grief.any.00297","occasion":"gossip","feeling":"grief","stance":"*","text":"Bei dem Gerede um {Person} ist mir der Appetit vergangen. {Geruecht}","tags":["gossip","food"]}
 {"id":"gossip.grief.any.00298","occasion":"gossip","feeling":"grief","stance":"*","text":"{Geruecht} Einmal hat {Person} mir fast davon erzählt.","tags":["gossip"]}
 {"id":"gossip.grief.any.00299","occasion":"gossip","feeling":"grief","stance":"*","text":"Wenn {Person} vorbeikommt, denk ich an die alten Tage. {Geruecht}","tags":["gossip"]}
 {"id":"gossip.grief.any.00300","occasion":"gossip","feeling":"grief","stance":"*","text":"{Geruecht} Jetzt trau ich mich kaum noch, {Person} die Hand zu geben.","tags":["gossip"]}

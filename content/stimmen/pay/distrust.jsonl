@@ -34,7 +34,7 @@
 {"id":"pay.distrust.any.00275","occasion":"pay","feeling":"distrust","stance":"*","text":"Merk dir auch den Tag, an dem ich {Preis} bezahle.","tags":["money"]}
 {"id":"pay.distrust.any.00276","occasion":"pay","feeling":"distrust","stance":"*","text":"Ohne Handschlag geht's ebenfalls. {Preis}.","tags":["money"]}
 {"id":"pay.distrust.any.00277","occasion":"pay","feeling":"distrust","stance":"*","text":"Ein Zeuge reicht mir für {Preis}. Nimm nur.","tags":["money"]}
-{"id":"pay.distrust.any.00278","occasion":"pay","feeling":"distrust","stance":"*","text":"Dein Gedächtnis braucht manchmal Hilfe. Hier, {Preis}.","tags":["money"]}
+{"id":"pay.distrust.any.00278","occasion":"pay","feeling":"distrust","stance":"*","text":"Du vergisst gern, was dir einer gibt. Heut sag ich's laut. {Preis}.","tags":["money"]}
 {"id":"pay.distrust.any.00279","occasion":"pay","feeling":"distrust","stance":"*","text":"Wirf den alten Zettel ins Feuer. Für die ganze Rechnung geb ich dir {Preis}.","tags":["money"]}
 {"id":"pay.distrust.any.00280","occasion":"pay","feeling":"distrust","stance":"*","text":"Lass die andere Hand sehen. So. {Preis}.","tags":["money"]}
 {"id":"pay.distrust.any.00281","occasion":"pay","feeling":"distrust","stance":"*","text":"Verlier das Wort „quitt“ nicht unterwegs. {Preis}.","tags":["money"]}

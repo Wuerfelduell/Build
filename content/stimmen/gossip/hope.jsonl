@@ -36,5 +36,5 @@
 {"id":"gossip.hope.any.00282","occasion":"gossip","feeling":"hope","stance":"*","text":"Vielleicht kennt {Person} den Anfang der Geschichte. {Geruecht}","tags":["gossip"]}
 {"id":"gossip.hope.any.00283","occasion":"gossip","feeling":"hope","stance":"*","text":"{Geruecht} Könnte das der Fingerzeig sein, den wir bei {Person} übersehen haben?","tags":["gossip"]}
 {"id":"gossip.hope.any.00284","occasion":"gossip","feeling":"hope","stance":"*","text":"Ich möcht {Person} nicht länger aus dem Weg gehen müssen. {Geruecht}","tags":["gossip"]}
-{"id":"gossip.hope.any.00285","occasion":"gossip","feeling":"hope","stance":"*","text":"{Geruecht} Daraus lässt sich vielleicht was für {Person} machen.","tags":["gossip"]}
+{"id":"gossip.hope.any.00285","occasion":"gossip","feeling":"hope","stance":"*","text":"{Geruecht} Darf ich {Person} sagen, dass du bereit bist zuzuhören?","tags":["gossip"]}
 {"id":"gossip.hope.any.00286","occasion":"gossip","feeling":"hope","stance":"*","text":"Sag mir, wenn ich bei {Person} vermitteln darf. {Geruecht}","tags":["gossip"]}

@@ -24,7 +24,7 @@
 {"id":"refuse_pay.distrust.any.00264","occasion":"refuse_pay","feeling":"distrust","stance":"*","text":"Kein Handel hinterm Rücken der andern.","tags":["money"]}
 {"id":"refuse_pay.distrust.any.00265","occasion":"refuse_pay","feeling":"distrust","stance":"*","text":"Mir fehlt der Beweis, dass wir dann quitt sind.","tags":["money"]}
 {"id":"refuse_pay.distrust.any.00266","occasion":"refuse_pay","feeling":"distrust","stance":"*","text":"Den Strich kenn ich. Der war gestern kürzer.","tags":["money"]}
-{"id":"refuse_pay.distrust.any.00267","occasion":"refuse_pay","feeling":"distrust","stance":"*","text":"Ich will den Lohn mit eigenen Augen abmessen.","tags":["money"]}
+{"id":"refuse_pay.distrust.any.00267","occasion":"refuse_pay","feeling":"distrust","stance":"*","text":"Gib mir das Maß. Ich mess selber nach, eh ich zahl.","tags":["money"]}
 {"id":"refuse_pay.distrust.any.00268","occasion":"refuse_pay","feeling":"distrust","stance":"*","text":"So rund war die Zahl vorhin nicht.","tags":["money"]}
 {"id":"refuse_pay.distrust.any.00269","occasion":"refuse_pay","feeling":"distrust","stance":"*","text":"Lies vor, was du weggefaltet hast.","tags":["money"]}
 {"id":"refuse_pay.distrust.any.00270","occasion":"refuse_pay","feeling":"distrust","stance":"*","text":"Bei der Rechnung stimmt der Anfang schon nicht.","tags":["money"]}

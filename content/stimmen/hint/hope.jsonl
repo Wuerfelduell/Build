@@ -37,9 +37,9 @@
 {"id":"hint.hope.sure.00079","occasion":"hint","feeling":"hope","stance":"sure","text":"Rück die Lampe her, ich zeig's dir gleich. {Hinweis}"}
 {"id":"hint.hope.sure.00080","occasion":"hint","feeling":"hope","stance":"sure","text":"{Hinweis} Wenn du's weitergibst, lern ich den Rest dazu."}
 {"id":"hint.hope.sure.00081","occasion":"hint","feeling":"hope","stance":"sure","text":"Ausgerechnet ich kann dir dabei helfen. {Hinweis}"}
-{"id":"hint.hope.sure.00082","occasion":"hint","feeling":"hope","stance":"sure","text":"Einmal richtig aufgepasst und schon hab ich was für dich. {Hinweis}"}
+{"id":"hint.hope.sure.00082","occasion":"hint","feeling":"hope","stance":"sure","text":"Beim zweiten Hinsehen hab ich den Dreh erkannt. {Hinweis}"}
 {"id":"hint.hope.sure.00083","occasion":"hint","feeling":"hope","stance":"sure","text":"{Hinweis} Das wird dir noch zugutekommen."}
-{"id":"hint.hope.unsure.00403","occasion":"hint","feeling":"hope","stance":"unsure","text":"Kannst du was mit dem Gerücht anfangen? {Hinweis}"}
+{"id":"hint.hope.unsure.00403","occasion":"hint","feeling":"hope","stance":"unsure","text":"Kannst du was mit dem Gerücht anfangen? {Hinweis}","tags":["gossip"]}
 {"id":"hint.hope.unsure.00404","occasion":"hint","feeling":"hope","stance":"unsure","text":"{Hinweis} So hat's mir eine freundliche Seele erzählt."}
 {"id":"hint.hope.unsure.00405","occasion":"hint","feeling":"hope","stance":"unsure","text":"Vielleicht hab ich den fehlenden Satz erwischt. {Hinweis}"}
 {"id":"hint.hope.unsure.00406","occasion":"hint","feeling":"hope","stance":"unsure","text":"{Hinweis} Ich hoff, die Alten erinnern sich recht."}
@@ -54,7 +54,7 @@
 {"id":"hint.hope.unsure.00415","occasion":"hint","feeling":"hope","stance":"unsure","text":"Ein altes Lied fällt mir wieder ein. {Hinweis}"}
 {"id":"hint.hope.unsure.00416","occasion":"hint","feeling":"hope","stance":"unsure","text":"{Hinweis} Vielleicht fällt dir damit der andere Teil ein."}
 {"id":"hint.hope.unsure.00417","occasion":"hint","feeling":"hope","stance":"unsure","text":"So ungefähr steht's auf dem Fetzen, den ich noch retten konnte. {Hinweis}"}
-{"id":"hint.hope.unsure.00418","occasion":"hint","feeling":"hope","stance":"unsure","text":"{Hinweis} Ich würd der Sache eine Chance geben."}
+{"id":"hint.hope.unsure.00418","occasion":"hint","feeling":"hope","stance":"unsure","text":"{Hinweis} Wenn an dem Gerede was dran ist, sind wir ein gutes Stück weiter."}
 {"id":"hint.hope.unsure.00419","occasion":"hint","feeling":"hope","stance":"unsure","text":"Mutter hat mal so was angedeutet. {Hinweis}"}
 {"id":"hint.hope.unsure.00420","occasion":"hint","feeling":"hope","stance":"unsure","text":"{Hinweis} Hab ich da was Brauchbares aufgeschnappt?"}
 {"id":"hint.hope.unsure.00421","occasion":"hint","feeling":"hope","stance":"unsure","text":"Die einen erzählen's so. {Hinweis}"}

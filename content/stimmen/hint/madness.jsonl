@@ -1,5 +1,5 @@
 {"id":"hint.madness.sure.00323","occasion":"hint","feeling":"madness","stance":"sure","text":"Hör auf den Zahn hinten links. {Hinweis}"}
-{"id":"hint.madness.sure.00324","occasion":"hint","feeling":"madness","stance":"sure","text":"{Hinweis} Der letzte Zahn hat mir die Lehre in die Zunge gebissen.","tags":["food"]}
+{"id":"hint.madness.sure.00324","occasion":"hint","feeling":"madness","stance":"sure","text":"{Hinweis} Der letzte Zahn hat mir die Lehre in die Zunge gebissen."}
 {"id":"hint.madness.sure.00325","occasion":"hint","feeling":"madness","stance":"sure","text":"Die Wand schreibt mit, wie sich's gehört. {Hinweis}"}
 {"id":"hint.madness.sure.00326","occasion":"hint","feeling":"madness","stance":"sure","text":"{Hinweis} Meine Knie können den Satz schon tanzen."}
 {"id":"hint.madness.sure.00327","occasion":"hint","feeling":"madness","stance":"sure","text":"Halt das Ohr schräg, damit nichts rausfällt. {Hinweis}"}
@@ -16,7 +16,7 @@
 {"id":"hint.madness.sure.00338","occasion":"hint","feeling":"madness","stance":"sure","text":"Mein Bauch hat's vor dem Mund gewusst. {Hinweis}"}
 {"id":"hint.madness.sure.00339","occasion":"hint","feeling":"madness","stance":"sure","text":"{Hinweis} Wer redet da in mir mit?"}
 {"id":"hint.madness.sure.00340","occasion":"hint","feeling":"madness","stance":"sure","text":"Nimm die feuchte Seite vom Ohr. {Hinweis}"}
-{"id":"hint.madness.sure.00341","occasion":"hint","feeling":"madness","stance":"sure","text":"{Hinweis} Die Toten summen beim letzten Wort."}
+{"id":"hint.madness.sure.00341","occasion":"hint","feeling":"madness","stance":"sure","text":"{Hinweis} Die Toten summen beim letzten Wort.","tags":["occult"]}
 {"id":"hint.madness.sure.00342","occasion":"hint","feeling":"madness","stance":"sure","text":"Ich hab den Spruch beim Ausziehen aus der Naht gezogen. {Hinweis}"}
 {"id":"hint.madness.sure.00343","occasion":"hint","feeling":"madness","stance":"sure","text":"{Hinweis} Jetzt kannst du den Deckel vom Kopf wieder aufsetzen."}
 {"id":"hint.madness.sure.00344","occasion":"hint","feeling":"madness","stance":"sure","text":"Deine Stirn ist schön leer. Da passt's hin. {Hinweis}"}
@@ -67,7 +67,7 @@
 {"id":"hint.madness.unsure.00707","occasion":"hint","feeling":"madness","stance":"unsure","text":"Das Gekritzel auf meinem Rücken les ich im Spiegel so. {Hinweis}"}
 {"id":"hint.madness.unsure.00708","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Der Mund dazu hing lose in der Luft."}
 {"id":"hint.madness.unsure.00709","occasion":"hint","feeling":"madness","stance":"unsure","text":"Mein Atem raunt mir das zu, wenn ich ihn lasse. {Hinweis}"}
-{"id":"hint.madness.unsure.00710","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Hoffentlich hab ich keinen Buchstaben verschluckt.","tags":["food"]}
+{"id":"hint.madness.unsure.00710","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Hoffentlich hab ich keinen Buchstaben verschluckt."}
 {"id":"hint.madness.unsure.00711","occasion":"hint","feeling":"madness","stance":"unsure","text":"Ein Käfer hat mir's in die Hand gelaufen. {Hinweis}"}
 {"id":"hint.madness.unsure.00712","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Oder war die Zeile auf dem Bauch zu lesen?"}
 {"id":"hint.madness.unsure.00713","occasion":"hint","feeling":"madness","stance":"unsure","text":"Das hab ich beim Aufräumen die leeren Stühle tuscheln hören. {Hinweis}"}

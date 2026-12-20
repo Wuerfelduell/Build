@@ -66,7 +66,7 @@
 {"id":"hint.distrust.unsure.00627","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Bevor du's glaubst, sieh selber hin."}
 {"id":"hint.distrust.unsure.00628","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Ich kenn den Spruch bloß aus einem Streit. {Hinweis}"}
 {"id":"hint.distrust.unsure.00629","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Der Mann hat dabei die Tür im Auge behalten."}
-{"id":"hint.distrust.unsure.00630","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Ein Gerücht kommt selten allein. {Hinweis}"}
+{"id":"hint.distrust.unsure.00630","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Ein Gerücht kommt selten allein. {Hinweis}","tags":["gossip"]}
 {"id":"hint.distrust.unsure.00631","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Ich mag den Ton nicht, in dem man's erzählt."}
 {"id":"hint.distrust.unsure.00632","occasion":"hint","feeling":"distrust","stance":"unsure","text":"So raunen sie hinterm Rücken. {Hinweis}"}
 {"id":"hint.distrust.unsure.00633","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Wer weiß, mit wem der Schreiber unter einer Decke steckt?"}

@@ -16,7 +16,7 @@
 {"id":"fog_loss.grief.any.00137","occasion":"fog_loss","feeling":"grief","stance":"*","text":"Ich weiß noch jedes böse Wort, das ich {Person} gesagt hab."}
 {"id":"fog_loss.grief.any.00138","occasion":"fog_loss","feeling":"grief","stance":"*","text":"{Person} fehlt. Sonst wär die Arbeit jetzt schon getan."}
 {"id":"fog_loss.grief.any.00139","occasion":"fog_loss","feeling":"grief","stance":"*","text":"Am letzten Morgen hab ich {Person} nicht richtig zugehört."}
-{"id":"fog_loss.grief.any.00140","occasion":"fog_loss","feeling":"grief","stance":"*","text":"Über den leeren Teller von {Person} krabbelt eine Fliege."}
+{"id":"fog_loss.grief.any.00140","occasion":"fog_loss","feeling":"grief","stance":"*","text":"Über den leeren Teller von {Person} krabbelt eine Fliege.","tags":["food"]}
 {"id":"fog_loss.grief.any.00141","occasion":"fog_loss","feeling":"grief","stance":"*","text":"Ich versuch mich an den Schritt von {Person} zu erinnern."}
 {"id":"fog_loss.grief.any.00142","occasion":"fog_loss","feeling":"grief","stance":"*","text":"Schade, dass {Person} den ersten klaren Tag nicht mehr mit uns sieht."}
 {"id":"fog_loss.grief.any.00143","occasion":"fog_loss","feeling":"grief","stance":"*","text":"Was wird aus den kleinen Gewohnheiten von {Person}?"}

@@ -18,13 +18,13 @@
 {"id":"fog_loss.indifference.any.00298","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"Einer muss für {Person} einspringen."}
 {"id":"fog_loss.indifference.any.00299","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"Mir hat keiner gesagt, wohin {Person} ist."}
 {"id":"fog_loss.indifference.any.00300","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"Der Name {Person} steht noch im Buch."}
-{"id":"fog_loss.indifference.any.00301","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"Für {Person} gibt's heute keinen Anteil."}
+{"id":"fog_loss.indifference.any.00301","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"Für {Person} gibt's heute keinen Anteil.","tags":["money"]}
 {"id":"fog_loss.indifference.any.00302","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"Für den Fall, dass {Person} auftaucht, liegt die Decke bereit."}
 {"id":"fog_loss.indifference.any.00303","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"Was {Person} angefangen hat, bleibt erst mal liegen."}
 {"id":"fog_loss.indifference.any.00304","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"Die Spur von {Person} ist weggetreten."}
 {"id":"fog_loss.indifference.any.00305","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"Seit gestern wartet hier wer auf {Person}."}
 {"id":"fog_loss.indifference.any.00306","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"{Person} ist draußen geblieben."}
-{"id":"fog_loss.indifference.any.00307","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"Ich weiß nur die Stunde, seit der {Person} fehlt."}
+{"id":"fog_loss.indifference.any.00307","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"Wann {Person} weggegangen ist, kann ich dir sagen. Mehr nicht."}
 {"id":"fog_loss.indifference.any.00308","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"Kein Licht, kein Ruf von {Person}."}
 {"id":"fog_loss.indifference.any.00309","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"Den Mantel von {Person} leg ich zu den andern."}
 {"id":"fog_loss.indifference.any.00310","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"Wenn {Person} wieder da ist, sag Bescheid."}
@@ -37,4 +37,4 @@
 {"id":"fog_loss.indifference.any.00317","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"Was mit {Person} ist, klärt sich früh genug."}
 {"id":"fog_loss.indifference.any.00318","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"Lass den Haken von {Person} noch frei."}
 {"id":"fog_loss.indifference.any.00319","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"Ich hab {Person} auf der Liste vermerkt."}
-{"id":"fog_loss.indifference.any.00320","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"Heute fragt keiner mehr nach {Person}."}
+{"id":"fog_loss.indifference.any.00320","occasion":"fog_loss","feeling":"indifference","stance":"*","text":"Die Suche nach {Person} ruht bis zum nächsten Licht."}

@@ -20,7 +20,7 @@
 {"id":"directions.madness.any.00340","occasion":"directions","feeling":"madness","stance":"*","text":"Mein Finger bleibt hier, du gehst da lang {ZumZiel}."}
 {"id":"directions.madness.any.00341","occasion":"directions","feeling":"madness","stance":"*","text":"{ZumZiel} gehst du von deinem Schuh bis zur nächsten Schuhspitze."}
 {"id":"directions.madness.any.00342","occasion":"directions","feeling":"madness","stance":"*","text":"Zähl auf dem Weg {ZumZiel} nur die ungeraden Atemzüge."}
-{"id":"directions.madness.any.00343","occasion":"directions","feeling":"madness","stance":"*","text":"An der Mitte vom Pfad {ZumZiel} kannst du dich festbeißen.","tags":["food"]}
+{"id":"directions.madness.any.00343","occasion":"directions","feeling":"madness","stance":"*","text":"An der Mitte vom Pfad {ZumZiel} kannst du dich festbeißen."}
 {"id":"directions.madness.any.00344","occasion":"directions","feeling":"madness","stance":"*","text":"Binde den Namen fest, bevor du {ZumZiel} gehst."}
 {"id":"directions.madness.any.00345","occasion":"directions","feeling":"madness","stance":"*","text":"Siehst du, wie sich der Weg {ZumZiel} durch die weiße Haut drückt?"}
 {"id":"directions.madness.any.00346","occasion":"directions","feeling":"madness","stance":"*","text":"Schieb mit jedem Schritt die Luft ein Stück {ZumZiel}."}
