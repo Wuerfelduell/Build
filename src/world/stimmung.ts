@@ -105,8 +105,17 @@ function rauschen(size: number, seed: number): HTMLCanvasElement {
 export class NebelDecke {
   private img?: Phaser.GameObjects.Container;
   private keys: string[] = [];
+  private farbe = 0xffffff;
 
   constructor(private scene: Phaser.Scene) {}
+
+  /** At night the fog does not glow: it sinks toward green-black and shows only where a light falls on it. */
+  nacht(grad: number) {
+    const f = nachtFarbe(grad);
+    if (f === this.farbe) return;
+    this.farbe = f;
+    (this.img?.list[0] as Phaser.GameObjects.Image | undefined)?.setTint(f);
+  }
 
   zeichne(k: Karte, dichte: (x: number, y: number) => number, aussen = 1, dauer = 0) {
     const w = (k.w + RAND * 2) * PRO_KACHEL, h = (k.h + RAND * 2) * PRO_KACHEL;
@@ -134,7 +143,7 @@ export class NebelDecke {
     this.keys = [key];
     this.scene.textures.addCanvas(key, c)!.setFilter(Phaser.Textures.FilterMode.LINEAR);
     // One image (cut into pieces, the linear filter shows seams); in a container so the cross-fade has one target
-    const grp = this.scene.add.container(-RAND * TILE, -RAND * TILE, [this.scene.add.image(0, 0, key).setOrigin(0).setScale(TILE / PRO_KACHEL)]).setDepth(DEPTH.fog - 1);
+    const grp = this.scene.add.container(-RAND * TILE, -RAND * TILE, [this.scene.add.image(0, 0, key).setOrigin(0).setScale(TILE / PRO_KACHEL).setTint(this.farbe)]).setDepth(DEPTH.fog - 1);
     this.img = grp;
     const fort = () => { alt?.destroy(); for (const k of altKeys) if (this.scene.textures.exists(k)) this.scene.textures.remove(k); };
     // The fog creeps: the new blanket fades in over the old one (dauer 0 = at once, e.g. a new map)
@@ -150,6 +159,13 @@ export class NebelDecke {
   neu() { this.img?.setVisible(false); }
 }
 
+/** Tint for fog at night grade 0..1: white by day, a little over half as bright at deep night (stepped, so tint changes are rare). */
+export function nachtFarbe(grad: number) {
+  const g = Math.round(Math.max(0, Math.min(1, grad)) * 20) / 20;
+  const r = Math.round(255 - g * 120), gg = Math.round(255 - g * 108), b = Math.round(255 - g * 112);
+  return (r << 16) | (gg << 8) | b;
+}
+
 /** Two layers of slowly drifting mist across the view. Thickness 0 hides them. */
 export class Dunst {
   private lagen: Phaser.GameObjects.TileSprite[] = [];
@@ -163,10 +179,13 @@ export class Dunst {
     }
   }
 
-  update(time: number, dicke: number) {
-    const v = this.scene.cameras.main.worldView;
+  update(time: number, dicke: number, nacht = 0) {
+    const v = this.scene.cameras.main.worldView, n = nachtFarbe(nacht);
+    const mul = (sh: number) => Math.round((((NEBEL_FARBE >> sh) & 255) * ((n >> sh) & 255)) / 255) << sh;
+    const farbe = mul(16) | mul(8) | mul(0);
     this.lagen.forEach((t, i) => {
       if (dicke <= 0.01 || !v.width || GRAFIK.einfach) { t.setVisible(false); return; }
+      if (t.tintTopLeft !== farbe) t.setTint(farbe);
       t.setVisible(true).setPosition(v.x - 2, v.y - 2).setSize(v.width + 4, v.height + 4);
       const sc = i ? 0.75 : 1.25; // the far layer is larger and slower
       t.setTileScale(sc);
