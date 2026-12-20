@@ -570,6 +570,8 @@ export class WeltSzene extends Phaser.Scene {
     this.gesteBis = 0;
     p.step = walking ? p.step + dt * 7 : 0;
     p.sprite.setTexture(tex(this, { a: "fig", f: hüterBild(p.n, p.dir, walking ? Math.floor(p.step) : null) }));
+    // Standing still the keeper breathes (a hair taller and back, feet stay put)
+    p.sprite.setScale(SCALE, walking ? SCALE : SCALE * (1 + 0.018 * Math.max(0, Math.sin(this.time.now * 0.0021 + p.n))));
   }
 
   private tryMove(p: Player, vx: number, vy: number) {
@@ -897,7 +899,7 @@ export class WeltSzene extends Phaser.Scene {
       const name = !walking ? n.fig : Math.abs(dx) >= Math.abs(dy) ? `${n.fig}_rechts_geh_0${k}` : dy > 0 ? `${n.fig}_unten_geh_0${k}` : `${n.fig}_oben`;
       const key = tex(this, { a: "fig", f: name });
       if (key !== "__MISSING") {
-        n.sprite.setTexture(key).setScale(SCALE);
+        n.sprite.setTexture(key).setScale(SCALE, walking ? SCALE : SCALE * (1 + 0.015 * Math.max(0, Math.sin(this.time.now * 0.0019 + n.house * 1.7))));
         if (walking && Math.abs(dx) < Math.abs(dy)) n.sprite.setFlipX(false);
         // Walking away there is only one back view: a small bob carries the step
         if (walking && name.endsWith("_oben")) n.sprite.setScale(SCALE, SCALE * (1 + 0.04 * Math.abs(Math.sin((n.step ?? 0) * Math.PI))));
