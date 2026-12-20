@@ -10,6 +10,7 @@ import { epilogScreen } from "./ui/nebel-ort.ts";
 import { nebelOf } from "./game/nebel.ts";
 import { startWorld, type WorldView } from "./world/index.ts";
 import { Leitfaden, willkommen } from "./ui/leitfaden.ts";
+import { titelbild } from "./ui/titel.ts";
 
 const loader = document.getElementById("laden")!;
 const toastBox = document.getElementById("toast")!;
@@ -105,7 +106,8 @@ async function boot() {
   view = startWorld(document.getElementById("spiel")!, g, app);
   app.renderHud();
   leitfaden.render();
-  willkommen(g);
+  // Title picture first; the welcome page (first start only) follows once it is gone
+  void titelbild(g, saved ? `Weiter in Welt ${s.seed} · Tag ${Math.floor(s.time / 600) + 1}` : `Neue Welt ${s.seed}`).then(() => willkommen(g));
   if (stale) toast("Der Spielstand stammt aus einer älteren Fassung der Welt. Eine neue Welt beginnt.", "fog");
   toast(saved ? `Weiter in Welt ${s.seed}, Tag ${Math.floor(s.time / 600) + 1}.` : `Welt ${s.seed}. Die Leute von Letzthof warten.`);
 
