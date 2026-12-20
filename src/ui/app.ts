@@ -2,6 +2,8 @@ import { statsListe } from "./nebel-ort.ts";
 import type { StationId } from "../game/stationen.ts";
 import { MOON_LABEL, PHASE_LABEL, WEATHER_LABEL } from "../magic/index.ts";
 import { BALANCE } from "../game/balance.ts";
+import { nebelOf } from "../game/nebel.ts";
+import { GRENZE_ID } from "../game/journey.ts";
 import { clockText, moonOf } from "../game/clock.ts";
 import type { GameContent } from "../game/content.ts";
 import { day, phase, type LogEntry, type RunState } from "../game/run.ts";
@@ -13,17 +15,19 @@ import { Notebook } from "./notizbuch.ts";
 import { Books } from "./buecher.ts";
 import { WorldControls } from "./weltbedienung.ts";
 import type { View } from "./views.ts";
+import { Gespraech, chronikBuch } from "./gespraech.ts";
+import { abschied, type Antwort } from "../game/gespraech.ts";
 
 /** Books are carried and open anywhere; every other screen belongs to one station and opens only there. */
-export type Book = "notizbuch" | "anliegen" | "inventar" | "protokoll";
-export type StationScreen = "werkbank" | "kessel" | "verarbeiten" | "flamme" | "messen" | "beet" | "sammeln" | "laden" | "laternen" | "lehrbuch";
+export type Book = "notizbuch" | "anliegen" | "leute" | "inventar" | "protokoll";
+export type StationScreen = "werkbank" | "kessel" | "verarbeiten" | "flamme" | "messen" | "beet" | "sammeln" | "laden" | "laternen" | "lehrbuch" | "gespraech";
 export type Tab = Book | StationScreen;
 const TABS: readonly [Book,string,string,IconName][] = [
-  ["notizbuch","Notizbuch","N","book"],["anliegen","Anliegen","Q","hand"],["inventar","Inventar","I","flask"],["protokoll","Protokoll","P","log"]
+  ["notizbuch","Notizbuch","N","book"],["anliegen","Anliegen","Q","hand"],["leute","Leute","L","eye"],["inventar","Inventar","I","flask"],["protokoll","Protokoll","P","log"]
 ];
 const STATION_SCREEN: Record<StationId, Tab> = {
   werkbank: "werkbank", feuer: "flamme", regal: "inventar", instrumente: "messen", beet: "beet", brunnen: "sammeln",
-  kraemer: "laden", laterne: "laternen", lehrbuch: "lehrbuch", haus: "anliegen",
+  kraemer: "laden", laterne: "laternen", lehrbuch: "lehrbuch", haus: "gespraech",
   braukessel: "kessel", moerser: "verarbeiten", feuerschale: "verarbeiten", bottich: "verarbeiten", destille: "verarbeiten", eiskiste: "verarbeiten", grabkiste: "verarbeiten", mondfenster: "verarbeiten",
 };
 const isBook = (t: Tab): t is Book => TABS.some(([b]) => b === t);
@@ -67,11 +71,13 @@ export class App {
   private booksButton:HTMLButtonElement;
   private pauseButton:HTMLButtonElement;
   private speedButton:HTMLButtonElement;
+  private waitButton:HTMLButtonElement;
   private lastContext="";
   private archiveOpen=new Set<string>();
   private worldControls:WorldControls;
 
   constructor(private g:Game){
+    this.wireRebrew();
     this.run=g.s;
     this.worldControls=new WorldControls({move:(dx,dy)=>g.move(dx,dy),use:()=>g.use()});
     this.booksButton=button("Bücher",()=>this.isOpen()?this.close():this.open(isBook(this.tab)?this.tab:"notizbuch"),{cls:"books-button",key:"books"});
@@ -81,7 +87,8 @@ export class App {
     this.pauseButton=button("Pause",()=>this.pause(),{cls:"pause-button",title:"Umschalt+Leertaste",key:"pause"});
     this.speedButton=button("1×",()=>this.faster(),{cls:"pause-button speed-button",title:"Zeit schneller (T)",key:"speed"});
     this.stats.tabIndex=0;this.stats.setAttribute("aria-label","Tagesdaten und Nebelstufe");
-    this.hud.append(this.stats,this.mobileFog,this.speedButton,this.pauseButton,this.booksButton);
+    this.waitButton=button("Bis zum Morgen",()=>this.untilDawn(),{cls:"pause-button wait-button",title:"Die Nacht abwarten (Z)",key:"wait"});
+    this.hud.append(this.stats,this.mobileFog,this.waitButton,this.speedButton,this.pauseButton,this.booksButton);
     this.nav.setAttribute("aria-label","Bücher");
     for(const [tab,label,key,symbol] of TABS){
       const b=button("",()=>this.open(tab),{key:"tab-"+tab,title:label+" ("+key+")"});
@@ -103,11 +110,12 @@ export class App {
     new MutationObserver(()=>{while(this.toastBox.childElementCount>3)this.toastBox.firstElementChild?.remove();}).observe(this.toastBox,{childList:true});
     new ResizeObserver(()=>document.documentElement.style.setProperty("--toast-height",this.toastBox.offsetHeight+"px")).observe(this.toastBox);
     window.addEventListener("keydown",e=>{
-      if(document.querySelector(".kampf,.lost"))return;
+      if(document.querySelector(".kampf,.lost,.seite,.titel"))return;
       if(e.key==="Escape"&&this.isOpen()){e.preventDefault();this.close();return;}
       if(e.key===" "&&e.shiftKey&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();this.pause();return;}
       if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||(e.target instanceof HTMLElement && (e.target.closest("input,textarea,select,[contenteditable=true]"))))return;
       if(e.key.toLowerCase()==="t"){e.preventDefault();this.faster();return;}
+      if(e.key.toLowerCase()==="z"){e.preventDefault();this.untilDawn();return;}
       const t=TABS.find(([, ,key])=>key.toLowerCase()===e.key.toLowerCase())??(e.key.toLowerCase()==="v"?TABS[2]:undefined);
       if(t){e.preventDefault();this.open(t[0]);}
     });
@@ -123,20 +131,35 @@ export class App {
   get s(){return this.g.s;}
   isOpen(){return !this.panel.hidden;}
   private pause(){this.g.paused=!this.g.paused;this.g.save();this.renderHud();}
+  /** Dusk and night in the village: wait for dawn in one go (the night resolves as usual). Not on a path. */
+  private canWait(){const ph=phase(this.s);return (ph==="dusk"||ph==="night")&&!this.s.journey&&!this.s.lost&&!document.querySelector(".kampf");}
+  private untilDawn(){
+    if(!this.canWait())return;
+    const left=BALANCE.daySeconds-(this.s.time%BALANCE.daySeconds)+1;
+    this.close();
+    this.g.debugAdvance(left);
+  }
+  /** Notebook -> bench: lay a fact's recipe on the bench (the keeper still walks there and brews). */
+  private wireRebrew(){
+    this.notebook.onRebrew=f=>{
+      this.bench.steps=f.exp.steps.map(st=>({...st}));this.bench.vessel=f.exp.vessel;this.bench.heat=f.exp.heat;this.bench.probe=false;
+      this.notify(`Versuch ${this.s.facts.indexOf(f)+1} liegt auf der Werkbank bereit. Geh hin und brau.`,"info");
+    };
+  }
   private faster(){const steps=[1,2,4];this.g.speed=steps[(steps.indexOf(this.g.speed)+1)%steps.length]!;this.renderHud();if(this.g.speed>1)this.notify(`Die Zeit läuft ${this.g.speed}× so schnell.`);}
   private syncRun(){
     if(this.run===this.s)return;
-    this.run=this.s;this.bench=new Bench();this.notebook=new Notebook();this.books=new Books();this.archiveOpen.clear();this.lastContext="";
+    this.run=this.s;this.bench=new Bench();this.notebook=new Notebook();this.wireRebrew();this.books=new Books();this.archiveOpen.clear();this.lastContext="";
     this.close();this.tab="notizbuch";
   }
   /** Talking to someone: their requests on top, marked. */
   private focus:string|null=null;
-  talkTo(villagerId:string){
+  talkTo(villagerId:string, at:{x:number;y:number;index?:number}, auftakt:readonly Antwort[]=[]){
     this.focus=villagerId;
-    this.open("anliegen");
-    const card=this.body.querySelector<HTMLElement>(".card.focus");
-    if(card)card.scrollIntoView({block:"start"});
+    this.gespraech.beginne(villagerId,auftakt);
+    this.openStation("haus",at);
   }
+  private gespraech=new Gespraech();
   /** Opens a book. Station screens cannot be opened this way: only by standing at the station (openStation). */
   open(tab:Tab){
     if(!isBook(tab))return;
@@ -160,7 +183,12 @@ export class App {
   }
   /** Called every frame with the keeper's tile: walking away from the station closes its screen. */
   leftStation(tile:{x:number;y:number}){
-    if(this.station&&this.isOpen()&&Math.hypot(tile.x-this.station.x,tile.y-this.station.y)>2.5)this.close();
+    if(this.station&&this.isOpen()&&Math.hypot(tile.x-this.station.x,tile.y-this.station.y)>2.5){
+      // Walking away from a talk: sometimes a goodbye follows you (voice bank farewell)
+      const bye=this.station.id==="haus"&&this.gespraech.mit?abschied(this.s,this.g.c,this.gespraech.mit):null;
+      this.close();
+      if(bye)this.g.toast(bye,"voice");
+    }
   }
   close(){
     this.station=null;this.focus=null;
@@ -170,12 +198,12 @@ export class App {
   notify(text:string,kind?:LogEntry["kind"]){this.g.toast(text,kind);}
   private context(){
     const s=this.s;
-    return [day(s),phase(s),s.weather,s.ring,this.g.where,this.g.known.join(","),s.lost].join("|");
+    return [day(s),phase(s),s.weather,s.ring,this.g.where,s.journey?.requestId??"",this.g.known.join(","),s.lost].join("|");
   }
   renderHud(){
     this.syncRun();
     this.worldControls.showExpedition(!!this.s.journey);
-    const s=this.s,location={werkstatt:"Werkstatt",garten:"Garten",dorf:"Letzthof"}[this.g.where];
+    const s=this.s,location=s.journey?(s.journey.requestId===GRENZE_ID?"Grenzpfad":"Pfad im Nebel"):{werkstatt:"Werkstatt",garten:"Garten",dorf:"Letzthof"}[this.g.where];
     const fog=()=>meter(s.fog,BALANCE.fogLossLevel,s.fog>=7?"high-fog":"fog-meter","Nebelstufe");
     const stat=(label:string,value:string|number)=>h("span","hud-stat",h("span","hud-label",label),h("strong","",value));
     const coins=stat("Münzen",s.coins);
@@ -184,11 +212,12 @@ export class App {
       h("div","hud-group hud-clock",stat("Tag",day(s)),stat(clockText(s.time),PHASE_LABEL[phase(s)])),
       h("div","hud-group",stat("Wetter",WEATHER_LABEL[s.weather]),stat("Mond",MOON_LABEL[moonOf(day(s))])),
       h("span","hud-stat fog-stat",h("span","hud-label","Nebel "+s.fog+"/"+BALANCE.fogLossLevel),fog()),
-      h("div","hud-group",stat("Ring",s.ring),coins),
+      h("div","hud-group",stat("Ring",nebelOf(s).grenze==="kompass"?"Grenze":s.ring),coins),
       h("div","hud-group",stat("Ort",location))
     );
     this.mobileFog.replaceChildren(h("span","hud-label","Nebel "+s.fog+"/"+BALANCE.fogLossLevel),fog());
     this.pauseButton.textContent=this.g.paused?"Fortsetzen":"Pause";
+    this.waitButton.hidden=!this.canWait();
     this.speedButton.textContent=this.g.speed+"×";this.speedButton.classList.toggle("on",this.g.speed>1);
     this.pauseButton.setAttribute("aria-pressed",String(this.g.paused));
     if(this.isOpen() && this.lastContext!==this.context())this.render();
@@ -209,7 +238,7 @@ export class App {
     };
     const screen=({werkbank:()=>this.bench.render(view),kessel:()=>kettleScreen(view),flamme:()=>this.bench.fire(view),notizbuch:()=>this.notebook.render(view),anliegen:()=>this.books.requests(view,this.focus),inventar:()=>this.books.inventory(view),
       beet:()=>this.books.bed(view,this.station?.index??0),verarbeiten:()=>this.books.processing(view,this.station?.id??"moerser"),sammeln:()=>this.books.gather(view),laden:()=>this.books.shop(view),messen:()=>this.books.measure(view),
-      laternen:()=>this.books.lamps(view),lehrbuch:()=>this.books.textbook(view),protokoll:()=>this.books.log(view)} as Record<Tab,()=>HTMLElement>)[this.tab]();
+      laternen:()=>this.books.lamps(view),lehrbuch:()=>this.books.textbook(view),gespraech:()=>this.gespraech.render(view,(vw,f)=>this.books.requests(vw,f,true)),leute:()=>chronikBuch(view),protokoll:()=>this.books.log(view)} as Record<Tab,()=>HTMLElement>)[this.tab]();
     this.body.replaceChildren(screen);
     for(const el of this.body.querySelectorAll<HTMLDetailsElement>("details[data-control]"))el.open=this.archiveOpen.has(el.dataset.control!);
     this.body.scrollTop=top;

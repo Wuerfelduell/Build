@@ -143,6 +143,24 @@ export function identifyRing(input: World, ring = 0, opts: { bots?: boolean } = 
   const nights = lampNights(truth, ring);
   const lamp = front.some((f) => f !== 0) && space.some((e) => e.cond.phase === "night" && lampOK(brew(truth, { ...e, cond: { ...e.cond, weather: "clear", moon: "new" } }, { ring }), front, ring) && lampHolds(truth, ring, e, front, nights));
   if (!lamp) reasons.push("keine Nebellaterne baubar");
+  else {
+    const fuels = new Map<string, number>();
+    let dayFuel = false;
+    for (const e of space) {
+      if (e.cond.phase !== "night") continue;
+      const key = e.vessel + ":" + e.steps.map((st) => `${st.material}/${st.process}/${st.dose}`).join(">");
+      if (fuels.has(key)) continue;
+      if (lampOK(brew(truth, { ...e, cond: { ...e.cond, weather: "clear", moon: "new" } }, { ring }), front, ring) && lampHolds(truth, ring, e, front, nights)) {
+        fuels.set(key, e.steps.length);
+        // A keeper mostly brews by day: the lamp re-brews its fuel at night, so the day brew only must not backfire
+        if (!brew(truth, { ...e, cond: { ...e.cond, phase: "day", weather: "clear", moon: "new" } }, { ring }).backfire) dayFuel = true;
+      }
+    }
+    if (!dayFuel) reasons.push("kein Laternen-Brennstoff, der sich bei Tag brauen lässt");
+    const need = TUNING.lampFuelsMin[ring] ?? 1;
+    if (fuels.size < need) reasons.push(`nur ${fuels.size} Laternen-Brennstoffe (mindestens ${need})`);
+    if (ring === 0 && ![...fuels.values()].some((n) => n <= 2)) reasons.push("kein einfacher Laternen-Brennstoff (höchstens zwei Schritte)");
+  }
   // Every effect of the ring must be reachable
   for (const sig of truth.effects.filter((s) => s.ring === ring)) {
     if (!space.some((e) => brew(truth, e, { ring }).effect?.id === sig.effect)) reasons.push(`Wirkung ${sig.effect} unerreichbar`);

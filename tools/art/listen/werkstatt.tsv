@@ -1,0 +1,198 @@
+Datei	Größe	Beschreibung	Modus
+dielen_01.png	16x16	Holzdielen	nahtlos
+dielen_02.png	16x16	Astloch	nahtlos
+dielen_03.png	16x16	Nässefleck	nahtlos
+dielen_04.png	16x16	Fuge	nahtlos
+dielen-alt_01.png	16x16	Alte Dielen	nahtlos
+dielen-alt_02.png	16x16	Brandspur	nahtlos
+steinboden_01.png	16x16	Steinplatten	nahtlos
+steinboden_02.png	16x16	Versetzte Platten	nahtlos
+steinboden_03.png	16x16	Riss im Stein	nahtlos
+teppich_ol.png	16x16	Flickenteppich ol
+teppich_o.png	16x16	Flickenteppich o
+teppich_or.png	16x16	Flickenteppich or
+teppich_l.png	16x16	Flickenteppich l
+teppich_m.png	16x16	Flickenteppich m
+teppich_r.png	16x16	Flickenteppich r
+teppich_ul.png	16x16	Flickenteppich ul
+teppich_u.png	16x16	Flickenteppich u
+teppich_ur.png	16x16	Flickenteppich ur
+innenwand-holz_ol.png	16x16	Innenwand Holz ol
+innenwand-holz_o.png	16x16	Innenwand Holz o
+innenwand-holz_or.png	16x16	Innenwand Holz or
+innenwand-holz_l.png	16x16	Innenwand Holz l
+innenwand-holz_m.png	16x16	Innenwand Holz m
+innenwand-holz_r.png	16x16	Innenwand Holz r
+innenwand-holz_ul.png	16x16	Innenwand Holz ul
+innenwand-holz_u.png	16x16	Innenwand Holz u
+innenwand-holz_ur.png	16x16	Innenwand Holz ur
+innenwand-stein_ol.png	16x16	Innenwand Stein ol
+innenwand-stein_o.png	16x16	Innenwand Stein o
+innenwand-stein_or.png	16x16	Innenwand Stein or
+innenwand-stein_l.png	16x16	Innenwand Stein l
+innenwand-stein_m.png	16x16	Innenwand Stein m
+innenwand-stein_r.png	16x16	Innenwand Stein r
+innenwand-stein_ul.png	16x16	Innenwand Stein ul
+innenwand-stein_u.png	16x16	Innenwand Stein u
+innenwand-stein_ur.png	16x16	Innenwand Stein ur
+innen_fenster-tag.png	16x16	Fenster tag
+innen_fenster-nacht.png	16x16	Fenster nacht
+innen_fenster-nebel.png	16x16	Fenster nebel
+innen_fenster-zerbrochen.png	16x16	Fenster zerbrochen
+innen_tuer-zu.png	16x16	Tür zu
+innen_tuer-offen.png	16x16	Tür offen
+innen_treppe.png	16x16	Treppe
+innen_luke.png	16x16	Luke
+innen_balken.png	16x16	Balken
+innen_balken-kraeuter.png	16x16	Balken-Kräuter
+werkbank_stufe-1.png	32x16	Brett auf Böcken
+werkbank_stufe-2.png	32x16	Schublade
+werkbank_stufe-3.png	32x16	Aufsatzregal
+werkbank_aktiv.png	32x16	Ansatzschalen
+feuerstelle_aus.png	32x32	Steinherd aus
+feuerstelle_klein_01.png	32x32	Steinherd klein
+feuerstelle_klein_02.png	32x32	Steinherd klein
+feuerstelle_klein_03.png	32x32	Steinherd klein
+feuerstelle_gross_01.png	32x32	Steinherd gross
+feuerstelle_gross_02.png	32x32	Steinherd gross
+feuerstelle_gross_03.png	32x32	Steinherd gross
+feuerstelle_glimmt.png	32x32	Steinherd glimmt
+regal_leer.png	16x32	Vorratsregal leer
+regal_halb.png	16x32	Vorratsregal halb
+regal_voll.png	16x32	Vorratsregal voll
+regal_unordnung.png	16x32	Vorratsregal unordnung
+messtisch_leer.png	32x16	Leer
+messtisch_1.png	32x16	Zwei Instrumente
+messtisch_2.png	32x16	Vier Instrumente
+messtisch_3.png	32x16	Acht Instrumente
+moerser_leer.png	32x32	Steinmörser auf Klotz, leer
+moerser_arbeitet_01.png	32x32	Steinmörser auf Klotz, in Arbeit, Bild 1
+moerser_arbeitet_02.png	32x32	Steinmörser auf Klotz, in Arbeit, Bild 2
+moerser_fertig.png	32x32	Steinmörser auf Klotz, fertig zur Abholung
+destille_leer.png	32x32	Destille mit Kolben und Auffangglas, leer
+destille_arbeitet_01.png	32x32	Destille mit Kolben und Auffangglas, in Arbeit, Bild 1
+destille_arbeitet_02.png	32x32	Destille mit Kolben und Auffangglas, in Arbeit, Bild 2
+destille_fertig.png	32x32	Destille mit Kolben und Auffangglas, fertig zur Abholung
+trockengestell_leer.png	32x32	Gestell zum Trocknen von Kräutern, leer
+trockengestell_arbeitet_01.png	32x32	Gestell zum Trocknen von Kräutern, in Arbeit, Bild 1
+trockengestell_arbeitet_02.png	32x32	Gestell zum Trocknen von Kräutern, in Arbeit, Bild 2
+trockengestell_fertig.png	32x32	Gestell zum Trocknen von Kräutern, fertig zur Abholung
+eiskiste_leer.png	32x32	Eiskiste mit Reif, leer
+eiskiste_arbeitet_01.png	32x32	Eiskiste mit Reif, in Arbeit, Bild 1
+eiskiste_arbeitet_02.png	32x32	Eiskiste mit Reif, in Arbeit, Bild 2
+eiskiste_fertig.png	32x32	Eiskiste mit Reif, fertig zur Abholung
+grabkiste_leer.png	32x32	Kiste mit Erde, leer
+grabkiste_arbeitet_01.png	32x32	Kiste mit Erde, in Arbeit, Bild 1
+grabkiste_arbeitet_02.png	32x32	Kiste mit Erde, in Arbeit, Bild 2
+grabkiste_fertig.png	32x32	Kiste mit Erde, fertig zur Abholung
+mondfenster_leer.png	32x32	Mondschale am Fenster, leer
+mondfenster_arbeitet_01.png	32x32	Mondschale am Fenster, in Arbeit, Bild 1
+mondfenster_arbeitet_02.png	32x32	Mondschale am Fenster, in Arbeit, Bild 2
+mondfenster_fertig.png	32x32	Mondschale am Fenster, fertig zur Abholung
+kessel_leer.png	32x32	Kessel über dem Feuer, leer
+kessel_arbeitet_01.png	32x32	Kessel über dem Feuer, in Arbeit, Bild 1
+kessel_arbeitet_02.png	32x32	Kessel über dem Feuer, in Arbeit, Bild 2
+kessel_fertig.png	32x32	Kessel über dem Feuer, fertig zur Abholung
+lehrlingspult_leer.png	32x32	Lehrlingspult, leer
+lehrlingspult_arbeitet_01.png	32x32	Lehrlingspult, in Arbeit, Bild 1
+lehrlingspult_arbeitet_02.png	32x32	Lehrlingspult, in Arbeit, Bild 2
+lehrlingspult_fertig.png	32x32	Lehrlingspult, fertig zur Abholung
+feuerschale_leer.png	32x32	Feuerschale, leer
+feuerschale_arbeitet_01.png	32x32	Feuerschale, in Arbeit, Bild 1
+feuerschale_arbeitet_02.png	32x32	Feuerschale, in Arbeit, Bild 2
+feuerschale_fertig.png	32x32	Feuerschale, fertig zur Abholung
+einweichbottich_leer.png	32x32	Einweichbottich, leer
+einweichbottich_arbeitet_01.png	32x32	Einweichbottich, in Arbeit, Bild 1
+einweichbottich_arbeitet_02.png	32x32	Einweichbottich, in Arbeit, Bild 2
+einweichbottich_fertig.png	32x32	Einweichbottich, fertig zur Abholung
+pinnwand_leer.png	32x32	Pinnwand für Anliegen
+pinnwand_voll.png	32x32	Pinnwand für Anliegen
+moebel_bett.png	32x16	Bett
+moebel_bett-offen.png	32x16	Bett-offen
+moebel_stuhl.png	16x16	Stuhl
+moebel_hocker.png	16x16	Hocker
+moebel_tisch.png	32x16	Tisch
+moebel_truhe.png	16x16	Truhe
+moebel_truhe-offen.png	16x16	Truhe-offen
+moebel_fass.png	16x16	Fass
+moebel_eimer.png	16x16	Eimer
+moebel_kiste.png	16x16	Kiste
+moebel_sack.png	16x16	Sack
+moebel_korb.png	16x16	Korb
+moebel_besen.png	16x16	Besen
+moebel_scheite.png	16x16	Scheite
+moebel_teekrug.png	16x16	Teekrug
+moebel_teller.png	16x16	Teller
+moebel_becher.png	16x16	Becher
+moebel_kerze.png	16x16	Kerze
+moebel_kerze-aus.png	16x16	Kerze-aus
+moebel_laterne.png	16x16	Laterne
+moebel_sanduhr.png	16x16	Sanduhr
+moebel_feder.png	16x16	Feder
+moebel_buch.png	16x16	Buch
+moebel_buch-offen.png	16x16	Buch-offen
+moebel_kraeuter.png	16x16	Kräuter
+moebel_pilze.png	16x16	Pilze
+moebel_schluessel.png	16x16	Schlüssel
+moebel_spiegel.png	16x16	Spiegel
+kodex-schrein_stufe-0.png	32x32	Kodex mit 0 Siegeln
+kodex-schrein_stufe-1.png	32x32	Kodex mit 1 Siegeln
+kodex-schrein_stufe-2.png	32x32	Kodex mit 2 Siegeln
+kodex-schrein_stufe-3.png	32x32	Kodex mit 3 Siegeln
+kodex-schrein_stufe-4.png	32x32	Kodex mit 4 Siegeln
+kodex-schrein_stufe-5.png	32x32	Kodex mit 5 Siegeln
+laternenstaender_stufe-0.png	32x32	Laternenständer Stufe 0
+laternenstaender_stufe-1.png	32x32	Laternenständer Stufe 1
+laternenstaender_stufe-2.png	32x32	Laternenständer Stufe 2
+laternenstaender_stufe-3.png	32x32	Laternenständer Stufe 3
+laternenstaender_stufe-4.png	32x32	Laternenständer Stufe 4
+laternenstaender_stufe-5.png	32x32	Laternenständer Stufe 5
+werkstatt_stufe-1.png	48x48	Werkstatt außen Stufe 1
+werkstatt_stufe-2.png	48x48	Werkstatt außen Stufe 2
+werkstatt_stufe-3.png	48x48	Werkstatt außen Stufe 3
+kapelle_altar.png	32x32	Kapelle altar
+kapelle_bank.png	32x32	Kapelle bank
+kapelle_pult.png	32x32	Kapelle pult
+kapelle_pult-leuchtend.png	32x32	Kapelle pult-leuchtend
+kapelle_kelch.png	32x32	Kapelle kelch
+kapelle_opferschale.png	32x32	Kapelle opferschale
+kapelle_leuchter.png	32x32	Kapelle leuchter
+kapelle_kreuz.png	32x32	Kapelle kreuz
+kapelle_fenster.png	32x32	Kapelle fenster
+kapelle_grabplatte.png	32x32	Kapelle grabplatte
+kraemer_leer.png	32x16	Auslage leer
+kraemer_flaschen.png	32x16	Auslage flaschen
+kraemer_kraeuter.png	32x16	Auslage Kräuter
+kraemer_gefaesse.png	32x16	Auslage Gefäße
+kraemer_buecher.png	32x16	Auslage Bücher
+kraemer_obst.png	32x16	Auslage obst
+kraemer_stoff.png	32x16	Auslage stoff
+kraemer_gemischt.png	32x16	Auslage gemischt
+brauen_ansatz_01.png	32x16	Werkbank ansatz 1
+brauen_ansatz_02.png	32x16	Werkbank ansatz 2
+brauen_ansatz_03.png	32x16	Werkbank ansatz 3
+brauen_kocht_01.png	32x16	Werkbank kocht 1
+brauen_kocht_02.png	32x16	Werkbank kocht 2
+brauen_kocht_03.png	32x16	Werkbank kocht 3
+brauen_dampf_01.png	32x16	Werkbank dampf 1
+brauen_dampf_02.png	32x16	Werkbank dampf 2
+brauen_dampf_03.png	32x16	Werkbank dampf 3
+brauen_fertig_01.png	32x16	Werkbank fertig 1
+brauen_fertig_02.png	32x16	Werkbank fertig 2
+brauen_fertig_03.png	32x16	Werkbank fertig 3
+schaden_feuer_01.png	16x16	Rückschlag feuer 1
+schaden_feuer_02.png	16x16	Rückschlag feuer 2
+schaden_feuer_03.png	16x16	Rückschlag feuer 3
+schaden_feuer_04.png	16x16	Rückschlag feuer 4
+schaden_frost_01.png	16x16	Rückschlag frost 1
+schaden_frost_02.png	16x16	Rückschlag frost 2
+schaden_frost_03.png	16x16	Rückschlag frost 3
+schaden_frost_04.png	16x16	Rückschlag frost 4
+schaden_faeulnis_01.png	16x16	Rückschlag Fäulnis 1
+schaden_faeulnis_02.png	16x16	Rückschlag Fäulnis 2
+schaden_faeulnis_03.png	16x16	Rückschlag Fäulnis 3
+schaden_faeulnis_04.png	16x16	Rückschlag Fäulnis 4
+schaden_nebel_01.png	16x16	Rückschlag nebel 1
+schaden_nebel_02.png	16x16	Rückschlag nebel 2
+schaden_nebel_03.png	16x16	Rückschlag nebel 3
+schaden_nebel_04.png	16x16	Rückschlag nebel 4

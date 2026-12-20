@@ -1,8 +1,8 @@
 // One run of the game: the whole state as plain JSON plus the actions that change it. No DOM, no Phaser.
 // The browser (src/ui, src/world) calls these and renders the state; tests call them directly.
 import {
-  ARCHETYPES, EFFECTS, PROCESS_LABEL, brew, describeLaw, observe, obsKey, stream, vesselById,
-  type Channel, type EffectId, type Experiment, type Outcome, type Phase, type Process, type Step, type World,
+  ARCHETYPES, EFFECTS, PHASE_LABEL, PROCESS_LABEL, brew, describeLaw, describeObservation, observe, obsKey, stream, vesselById,
+  type Channel, type EffectId, type Experiment, type Weather, type Outcome, type Phase, type Process, type Step, type World,
 } from "../magic/index.ts";
 import { experimentSpace } from "../magic/engine/space.ts";
 import { generateCheckedWorld } from "../magic/solver/identify.ts";
@@ -15,6 +15,9 @@ import type { GameContent, Request, Villager } from "./content.ts";
 import type { Recipe } from "./rezepte.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
 import { zaehle } from "./statistik.ts";
+import { STATIONEN } from "./stationen.ts";
+import { gatherMinutesOf, lampNightsExtra, sourceMaxOf, sourceRefillOf } from "./ausbau.ts";
+import { lerneAusFehlschlag, meistersErbe, ringZettel, zettelErgaenzen, type NachtBericht, type Zettel } from "./einstieg.ts";
 import { blockiert, grenzeNacht, grenzeRuft, lampHoldsTonight, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
 
 export const SAVE_VERSION = 5;
@@ -84,6 +87,8 @@ export type RunState = {
   facts: Fact[];
   theories: Theory[];
   codex: string[];
+  /** Ausbau der Werkstatt bought in this world (ausbau.ts). */
+  ausbau?: string[];
   knownEffects: EffectId[];
   instruments: Channel[];
   vessels: string[];
@@ -109,8 +114,31 @@ export type RunState = {
   usedLines: string[];
   /** Secrets the keeper has learned through story requests ("bewohner:<slug>#<secret>"). Optional: older saves lack it. */
   secretsKnown?: string[];
+  /** What the keeper knows about each person from talking (gespraech.ts). Optional for older saves. */
+  leute?: Record<string, import("./gespraech.ts").LeuteStand>;
+  /** Story threads whose secrets are all known (gespraech.ts faeden). */
+  faeden?: string[];
+  /** Day of the last night sign (gespraech.ts nachtZeichen). */
+  zeichenTag?: number;
+  /** Day of the last evening visit check (gespraech.ts besuch). */
+  besuchTag?: number;
+  /** Der Ruf: a sleeper walking to the fog edge tonight (gespraech.ts nachtRuf), and the day of the last check. */
+  ruf?: { villager: string; tag: number };
+  rufTag?: number;
+  /** Night whose losses a villager already spoke about (gespraech.ts verlustStimme). */
+  verlustTag?: number;
   /** Rings whose boss (src/combat/wesen.ts) the keeper has beaten in this run. Optional for older saves. */
   bossesBeaten?: number[];
+  /** The old master's note: the fuel of his lamp without the amounts (einstieg.ts). Optional for older saves. */
+  zettel?: Zettel;
+  /** "Erste Schritte" already ticked off (einstieg.ts). */
+  ersteSchritte?: string[];
+  /** Meisterschritte ticked off (meisterschritte.ts). */
+  meisterSchritte?: string[];
+  /** What the last night did, for the morning report (einstieg.ts). */
+  nacht?: NachtBericht;
+  /** Per true effect of a sign: effects a failed delivery ruled out (einstieg.ts lerneAusFehlschlag). */
+  zeichenNicht?: Partial<Record<EffectId, EffectId[]>>;
 };
 
 /** Potion forms as the run stores them (and the request format uses them). The magic and combat use the German names. */
@@ -119,8 +147,10 @@ export const FORM_ID: Record<string, PotionForm> = { Tinktur: "tincture", Pulver
 export const FORM_NAME: Record<PotionForm | string, string> = { tincture: "Tinktur", powder: "Pulver", salve: "Salbe", smoke: "Rauch", ward_object: "Bannding" };
 
 /** A potion as the fight sees it: German form name, plus what the keeper knows about it (UI wish 2). */
-export function toCombatPotion(s: RunState, p: Potion): { id: number; name: string; form: string; exp: Experiment; effect: EffectId | null; known: boolean } {
-  return { id: p.id, name: p.name, form: FORM_NAME[p.form] ?? p.form, exp: p.exp, effect: p.effect, known: !!p.effect && s.knownEffects.includes(p.effect) };
+export function toCombatPotion(s: RunState, p: Potion): { id: number; name: string; form: string; exp: Experiment; effect: EffectId | null; known: boolean; seen?: string } {
+  const key = JSON.stringify(p.exp);
+  const fact = [...s.facts].reverse().find((f) => JSON.stringify(f.exp) === key);
+  return { id: p.id, name: p.name, form: FORM_NAME[p.form] ?? p.form, exp: p.exp, effect: p.effect, known: !!p.effect && s.knownEffects.includes(p.effect), ...(fact ? { seen: describeObservation(fact.obs) } : {}) };
 }
 
 const fmtTime = (t: number) => {
@@ -141,7 +171,7 @@ export const villagerOf = (c: GameContent, id: string) => c.villagers.find((v) =
 
 // ---------- New run ----------
 
-export function newRun(seed: string, content: GameContent, opts: { world?: World } = {}): RunState {
+export function newRun(seed: string, content: GameContent, opts: { world?: World; ohneErbe?: boolean } = {}): RunState {
   const world = opts.world ?? generateCheckedWorld(seed).world;
   const start = world.materials.filter((m) => m.ring === 0);
   const s: RunState = {
@@ -182,6 +212,7 @@ export function newRun(seed: string, content: GameContent, opts: { world?: World
   };
   log(s, `${content.settlement?.name ?? "Letzthof"}. Der alte Meister ist fort, die Werkstatt ist jetzt deine. Ringsum Nebel.`, "info");
   for (let i = 0; i < BALANCE.startRequests; i++) offerRequest(s, content);
+  if (!opts.ohneErbe) meistersErbe(s);
   return s;
 }
 
@@ -223,7 +254,8 @@ export function doBrew(s: RunState, input: { steps: Step[]; vessel: string; heat
     const tags = [...new Set(input.steps.flatMap((st) => s.world.materials.find((m) => m.id === st.material)?.tags ?? []))];
     potion = {
       id: s.nextId++,
-      name: `${outcome.form} Nr. ${s.potions.length + 1}`,
+      // Numbered by brews so far, so two bottles never share a name once some are used up
+      name: `${outcome.form} Nr. ${s.facts.filter((f) => !f.exp.probe).length}`,
       exp,
       effect: outcome.effect?.id ?? null,
       potency: outcome.effect?.potency ?? 0,
@@ -284,13 +316,13 @@ function feelingFor(v: Villager, occasion: Occasion): Feeling {
   return v.temperament === "cold" ? "indifference" : "distrust";
 }
 
-export function speak(s: RunState, c: GameContent, v: Villager, occasion: Occasion, facts: Facts, stance = "*", fresh = false): string | null {
+export function speak(s: RunState, c: GameContent, v: Villager, occasion: Occasion, facts: Facts, stance = "*", fresh = false, feeling?: Feeling): string | null {
   const rng = stream(s.seed, `voice-${s.nextId++}`);
   const used = new Set(s.usedLines);
   const before = new Set(used);
   const settlement = c.settlement?.name ?? "Letzthof";
   const f = { Siedlung: settlement, ...facts };
-  const b = pickBlock(c.blocks, { occasion, feeling: feelingFor(v, occasion), stance }, v, f, used, () => rng.next());
+  const b = pickBlock(c.blocks, { occasion, feeling: feeling ?? feelingFor(v, occasion), stance }, v, f, used, () => rng.next());
   if (!b || (fresh && before.has(b.id))) return null;
   s.usedLines = [...used].slice(-5000); // per run: a block should not repeat within a run
   return render(b, v, f, () => rng.next());
@@ -359,7 +391,17 @@ export function offerRequest(s: RunState, c: GameContent): ActiveRequest | null 
     if (a.maxAge !== undefined && v.age > a.maxAge) return false;
     return a.trades?.length ? a.trades.includes(v.trade) : v.domains.includes(r.domain);
   };
-  const candidates = rng.shuffle(c.requests.filter((r) => r.ring <= s.ring && !taken.has(r.id) && chainOpen(s, c, r) && (solvable(s, r) || !!r.reveals?.length)));
+  let candidates = rng.shuffle(c.requests.filter((r) => r.ring <= s.ring && !taken.has(r.id) && chainOpen(s, c, r) && (solvable(s, r) || !!r.reveals?.length || erstePfad(r))));
+  // First days: from day reiseAbTag on, the first path into the fog (and its first fight) comes before anything else
+  if (day(s) >= BALANCE.einstieg.reiseAbTag && !s.requests.some((x) => c.requests.find((r) => r.id === x.request)?.journey)) {
+    candidates = [...candidates.filter((r) => r.journey), ...candidates.filter((r) => !r.journey)];
+  }
+  // Plain requests come back once every fresh one is taken, so a slow keeper never runs out of work (no story, no paths)
+  const chained = new Set(c.requests.flatMap((r) => r.after ?? []));
+  const lastDay = (id: string) => Math.max(...s.requests.filter((x) => x.request === id).map((x) => x.day));
+  const again = candidates.length ? [] : rng.shuffle(c.requests.filter((r) => r.ring <= s.ring && taken.has(r.id) && !r.journey && !r.reveals?.length && !r.after?.length && !chained.has(r.id)
+    && !s.requests.some((x) => x.request === r.id && x.status === "open") && day(s) - lastDay(r.id) >= BALANCE.repeatAfterDays && solvable(s, r)));
+  if (!candidates.length) candidates = again;
   for (const r of candidates) {
     const askers = alive.filter((v) => fits(r, v));
     const v = askers.length ? rng.pick(askers) : alive.find((x) => x.domains.includes(r.domain)) ?? (alive.length ? rng.pick(alive) : null);
@@ -375,6 +417,9 @@ export function offerRequest(s: RunState, c: GameContent): ActiveRequest | null 
   }
   return null;
 }
+
+/** Ring-0 paths into the fog bend like story steps, so the first path (and the first fight) comes in every world. */
+const erstePfad = (r: Request) => !!r.journey && r.ring === 0;
 
 /** How a story request was bent to fit this world: constraints dropped (by index), form freed, potency lowered, an effect added. */
 export type Adaptation = { readonly drop?: readonly number[]; readonly anyForm?: boolean; readonly minPotency?: number; readonly add?: string };
@@ -404,7 +449,7 @@ function applyAdaptation(r: Request, a: Adaptation): Request {
  * effect that is brewable in this ring is added (ward always is: the lamps need it). Returns null if no change is needed.
  */
 export function adaptRequest(s: RunState, r: Request): Adaptation | null {
-  if (!r.reveals?.length || solvable(s, r)) return null;
+  if (!(r.reveals?.length || erstePfad(r)) || solvable(s, r)) return null;
   const order = [
     ...r.constraints.map((k, i) => [k, i] as const).filter(([k]) => k.kind === "useAt"),
     ...r.constraints.map((k, i) => [k, i] as const).filter(([k]) => k.kind === "forbidSideEffect"),
@@ -454,6 +499,7 @@ function revealSecrets(s: RunState, c: GameContent, r: Request): void {
     if (!v || !sec) continue;
     s.secretsKnown.push(key);
     log(s, `Jetzt weißt du es, über ${v.name}: ${sec.text}`, "voice");
+    s.achievements.push("geheimnis");
   }
 }
 
@@ -514,6 +560,15 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
   if (r.journey && !ar.journeyDone && (r.journey.task === "place_item" || r.journey.task === "find_person" || r.journey.task === "retrieve_object" || r.journey.task === "witness")) {
     return { ok: false, text: `Erst ${r.journey.nameTo}: ${r.journey.goal}` };
   }
+  // Wrong hour: the villager says when, and the keeper keeps the bottle (first days: no punishment for asking at noon)
+  const at = r.constraints.find((x) => x.kind === "useAt");
+  if (at && at.kind === "useAt" && at.time !== phase(s)) {
+    const when = PHASE_LABEL[at.time as Phase] ?? at.time;
+    const clue = at.clues?.[0];
+    const text = `${v.name}: „Nicht jetzt.“ ${clue ? `„${clue}“ ` : ""}(Es soll zur Zeit „${when}“ wirken. Das Fläschchen behältst du.)`;
+    if (clue && !ar.lines.includes(clue)) ar.lines.push(clue);
+    return { ok: false, text };
+  }
   s.potions = s.potions.filter((x) => x !== p);
   zaehle(s, "potionsUsed");
   const res = checkNeeds(s, r, p, phase(s));
@@ -547,10 +602,28 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
     lines.push(speak(s, c, v, "failed", {}) ?? `Es hat nicht gewirkt (${res.why}).`);
     lines.push(`(${cap(res.why)}.)`);
     log(s, `${v.name}: ${lines.join(" ")}`, "danger");
+    if (res.why === "wirkt nicht") { const learnt = lerneAusFehlschlag(s, p.effect, p.sign, r.needs.anyOf as readonly EffectId[]); if (learnt) lines.push(learnt); }
   }
   ar.lines.push(...lines);
   return { ok: res.ok, text: lines.join(" ") };
 }
+
+/** What a request pays, in the keeper's words (same numbers as applyReward). */
+export function rewardText(r: Request): string {
+  const amt = r.reward.amount;
+  if (r.reward.kind === "coin") return `${amt} Münzen`;
+  if (r.reward.kind === "goods") return `ein Korb mit ${Math.max(2, amt)} Zutaten`;
+  if (r.reward.kind === "clarity") { const n = Math.max(1, Math.round(amt / 2)); return `der Nebel weicht um ${n} ${n === 1 ? "Stufe" : "Stufen"}`; }
+  const n = Math.max(1, Math.round(amt / 2));
+  return `ein Gefallen (${n} ${n === 1 ? "Münze" : "Münzen"})`;
+}
+
+/** The weather of day d (set at its dawn). Its own stream, so the keeper can be told tomorrow's weather today. */
+export function wetterAm(s: RunState, d: number): Weather {
+  return stream(s.seed, `wetter-${d}`).pick(["clear", "clear", "rain", "mist", "frost", "storm"] as const);
+}
+/** Tomorrow's weather: what the lamps lit today will face in their second night. */
+export const wetterMorgen = (s: RunState): Weather => wetterAm(s, day(s) + 1);
 
 function applyReward(s: RunState, r: Request) {
   const amt = r.reward.amount;
@@ -567,13 +640,16 @@ const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 
 // ---------- Gathering, garden, shop ----------
 
+/** In-game minutes one gathering takes (BALANCE.gatherMinutes). */
+export const GATHER_MINUTES = BALANCE.gatherMinutes;
+
 export function gather(s: RunState, material: string): number {
   if (blockiert(s, "brunnen")) return 0;
   const n = s.sources[material] ?? 0;
   if (n <= 0) return 0;
   s.sources[material] = 0;
   s.stock[material] = (s.stock[material] ?? 0) + n;
-  advance(s, 15 * SECONDS_PER_MINUTE, null);
+  advance(s, gatherMinutesOf(s) * SECONDS_PER_MINUTE, null);
   return n;
 }
 
@@ -612,6 +688,42 @@ export function buyInstrument(s: RunState, ch: Channel): boolean {
   return true;
 }
 
+/** What the Krämer pays for a bottle. */
+export const sellPrice = (p: Potion): number => (p.effect ? BALANCE.sellSigned : BALANCE.sellPlain);
+
+/** The plants the Krämer has seeds of: every garden plant of the rings open so far. */
+export function seedsForSale(s: RunState) {
+  return s.world.materials.filter((m) => m.plant && m.ring <= s.ring);
+}
+export function seedPrice(s: RunState, id: string): number {
+  const m = s.world.materials.find((x) => x.id === id);
+  return m ? BALANCE.seedPrice[m.rarity] : Infinity;
+}
+/** Buy one seed (one unit of the plant, to sow). */
+export function buySeed(s: RunState, id: string): boolean {
+  if (blockiert(s, "kraemer")) return false;
+  if (!seedsForSale(s).some((m) => m.id === id)) return false;
+  const price = seedPrice(s, id);
+  if (s.coins < price) return false;
+  s.coins -= price;
+  s.stock[id] = (s.stock[id] ?? 0) + 1;
+  return true;
+}
+
+/** Sell bottles to the Krämer (clears out the shelf of failed tries; a few coins). Returns the coins earned. */
+export function sellPotions(s: RunState, ids: readonly number[]): number {
+  if (blockiert(s, "kraemer")) return 0;
+  let coins = 0;
+  for (const id of ids) {
+    const i = s.potions.findIndex((p) => p.id === id);
+    if (i < 0) continue;
+    coins += sellPrice(s.potions[i]!);
+    s.potions.splice(i, 1);
+  }
+  s.coins += coins;
+  return coins;
+}
+
 export function buyVessel(s: RunState, id: string): boolean {
   if (blockiert(s, "kraemer")) return false;
   const v = vesselById(id);
@@ -637,11 +749,12 @@ export function lightLamp(s: RunState, potionId: number, frame: string): { ok: b
   s.potions = s.potions.filter((x) => x !== p);
   zaehle(s, "potionsUsed");
   zaehle(s, "lampsLit");
-  const lamp: Lamp = { id: s.nextId++, ring: lampenRing(s), frame, fuel: p, nightsLeft: BALANCE.lampNightsBase + p.potency * BALANCE.lampNightsPerPotency, lastNight: null };
+  const lamp: Lamp = { id: s.nextId++, ring: lampenRing(s), frame, fuel: p, nightsLeft: BALANCE.lampNightsBase + p.potency * BALANCE.lampNightsPerPotency + lampNightsExtra(s), lastNight: null };
   s.lamps.push(lamp);
   const ok = lampTest(s, p, frame);
   log(s, ok ? "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht." : "Die Laterne flackert. Ob sie die Nacht übersteht?", ok ? "win" : "fog");
-  return { ok, text: ok ? "Die Laterne hält den Nebel." : "Die Laterne wird den Nebel heute Nacht nicht halten." };
+  const zettel = ok ? zettelErgaenzen(s, p.exp) : null;
+  return { ok, text: (ok ? "Die Laterne hält den Nebel." : "Die Laterne wird den Nebel heute Nacht nicht halten.") + (zettel ? ` ${zettel}` : "") };
 }
 
 // ---------- Time ----------
@@ -678,7 +791,9 @@ export function settle(s: RunState, c: GameContent): void {
 export function resolveNight(s: RunState, c: GameContent | null): void {
   const d = day(s);
   digUp(s);
-  const rng = stream(s.seed, `night-${d}`);
+  const fogBefore = s.fog, callsBefore = s.fogCalls, backfiresBefore = s.backfires;
+  const lostNames: string[] = [];
+  let ringOpened: number | null = null;
   const overdue = s.requests.filter((r) => r.status === "open" && r.deadline !== null && r.deadline < d);
   for (const r of overdue) {
     r.status = "expired";
@@ -701,6 +816,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   const out = s.lamps.filter((l) => l.nightsLeft <= 0);
   if (out.length) log(s, `${out.length === 1 ? "Eine Laterne ist" : `${out.length} Laternen sind`} heruntergebrannt.`, "fog");
   s.lamps = s.lamps.filter((l) => l.nightsLeft > 0);
+  const burnedOut = out.length;
   const tongues = nebelNacht(s, d);
   const creep = tongues + BALANCE.fogBase + overdue.length * BALANCE.fogPerOverdue + s.fogCalls * BALANCE.fogPerCall + s.backfires * BALANCE.fogPerBackfire + working * BALANCE.fogPerLamp;
   // After the win the fog stays quiet (Seb: epilogue, then play on if you like)
@@ -716,10 +832,24 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     for (const v of s.villagers.filter((x) => x.house === house && !x.lost)) {
       v.lost = true;
       const name = c?.villagers.find((x) => x.id === v.id)?.name ?? "Jemand";
+      lostNames.push(name);
       log(s, `Das Haus am Rand ist im Nebel. ${name} ist fort, und schon jetzt fällt dir der Name schwer.`, "danger");
     }
     s.housesLost++;
   }
+  const teile: { text: string; n: number }[] = [{ text: "Der Nebel kriecht jede Nacht", n: BALANCE.fogBase }];
+  if (overdue.length) teile.push({ text: `${overdue.length === 1 ? "Ein Anliegen ist" : `${overdue.length} Anliegen sind`} abgelaufen`, n: overdue.length * BALANCE.fogPerOverdue });
+  if (callsBefore) teile.push({ text: "Gebräu, das der Nebel gehört hat", n: callsBefore * BALANCE.fogPerCall });
+  if (backfiresBefore) teile.push({ text: "Fehlschläge an der Werkbank", n: backfiresBefore * BALANCE.fogPerBackfire });
+  if (tongues) teile.push({ text: "Nebelzungen", n: tongues });
+  if (working) teile.push({ text: `${working === 1 ? "Eine Laterne hielt" : `${working} Laternen hielten`}`, n: working * BALANCE.fogPerLamp });
+  // After the win nothing pushes the fog any more: the report says so instead of listing a creep that does not happen
+  if (nebelRuhig(s)) teile.splice(0, teile.length);
+  const bericht = (): NachtBericht => ({
+    day: d, fogBefore, fogAfter: s.fog, teile, lampsHeld: working, lampsFlickered: s.lampNights.filter((n) => n.day === d - 1 && !n.held).length,
+    burnedOut, lost: lostNames, ringOpened, expired: overdue.length,
+  });
+  s.nacht = bericht();
   if (s.fog >= BALANCE.fogLossLevel) {
     s.lost = true;
     log(s, "Der Nebel steht vor der Werkstatt. Dann ist er drinnen. Letzthof hat dich vergessen.", "danger");
@@ -732,6 +862,8 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     log(s, "Die Laternen halten. Hinter dem Nebel ist noch nichts zu erkennen. Morgen vielleicht.", "fog");
   } else if (enough && s.ring < 3) {
     s.ring++;
+    ringOpened = s.ring;
+    if (s.fog > 0) teile.push({ text: `Ring ${s.ring} öffnet sich`, n: -Math.min(s.fog, BALANCE.ringOpenRelief) });
     s.fog = Math.max(0, s.fog - BALANCE.ringOpenRelief);
     const woke = s.world.axes.filter((a) => !a.hidden && a.wakesAtRing === s.ring);
     log(s, `Die Laternen halten. Der Nebel weicht bis zum nächsten Ring zurück. ${ringOeffnet(s.ring)}${woke.length ? " In der Werkstatt riecht etwas anders als gestern: Die Dinge haben eine Eigenschaft mehr." : ""}`, "win");
@@ -740,20 +872,36 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
       if (m.plant) s.stock[m.id] = (s.stock[m.id] ?? 0) + BALANCE.ringPlantSeeds;
       else s.sources[m.id] = BALANCE.ringSourceStart;
     }
+    // What the new ring brings, said once and plainly: uncovered stations, new things at the fog edge and in the garden, new vessels
+    {
+      const neu = s.world.materials.filter((x) => x.ring === s.ring);
+      const quellen = neu.filter((m) => !m.plant).map((m) => m.name), samen = neu.filter((m) => m.plant).map((m) => m.name);
+      const stationen = STATIONEN.filter((x) => x.fromRing === s.ring).map((x) => x.name);
+      const gefaesse = s.world.vessels.map((id) => vesselById(id)).filter((v) => v.ring === s.ring).map((v) => v.name);
+      const teileNeu = [
+        stationen.length ? `In der Werkstatt fällt das Tuch von: ${stationen.join(", ")}.` : "",
+        quellen.length ? `Am Nebelrand beim Brunnen wächst jetzt: ${quellen.join(", ")}.` : "",
+        samen.length ? `Neues Saatgut für den Garten: ${samen.join(", ")}. Nachkaufen kannst du es beim Krämer.` : "",
+        gefaesse.length ? `Beim Krämer gibt es neue Gefäße: ${gefaesse.join(", ")}.` : "",
+      ].filter(Boolean);
+      if (teileNeu.length) log(s, `Ring ${s.ring}: ${teileNeu.join(" ")}`, "win");
+    }
     if (c) settle(s, c);
+    ringZettel(s, c?.villagers.find((v) => v.ring === s.ring)?.name ?? null);
     const gift = BALANCE.ringGiftCoins[s.ring] ?? 0;
     if (gift) { s.coins += gift; log(s, `Die Leute legen zusammen, damit du dir neues Werkzeug kaufen kannst (${gift} Münzen).`, "win"); }
     s.achievements.push("ring");
   } else if (enough && s.ring === 3 && target === 3) grenzeRuft(s);
   grenzeNacht(s, target === 4 ? front : 0);
   // Morning: sources refill, new request, garden
-  for (const k of Object.keys(s.sources)) s.sources[k] = Math.min(BALANCE.sourceMax, (s.sources[k] ?? 0) + BALANCE.sourceRefill);
+  for (const k of Object.keys(s.sources)) s.sources[k] = Math.min(sourceMaxOf(s), (s.sources[k] ?? 0) + sourceRefillOf(s));
   // No plant is ever lost for good: one with no seed left and nothing growing sprouts again by the fence
   for (const m of s.world.materials.filter((x) => x.plant && x.ring <= s.ring)) {
     if ((s.stock[m.id] ?? 0) === 0 && !s.beds.some((b) => b.material === m.id)) { s.stock[m.id] = 1; log(s, `Am Zaun wächst ein Schössling: ${m.name}.`, "info"); }
   }
-  s.weather = rng.pick(["clear", "clear", "rain", "mist", "frost", "storm"] as const);
+  s.weather = wetterAm(s, d);
   if (c) for (let i = 0; i < BALANCE.requestsPerDawn; i++) offerRequest(s, c);
+  s.nacht = bericht();
   log(s, `Tag ${d}. ${({ clear: "Klarer Himmel.", rain: "Es regnet.", mist: "Dunst liegt über den Feldern.", frost: "Frost auf den Fenstern.", storm: "Sturm." } as const)[s.weather]}`, "info");
 }
 

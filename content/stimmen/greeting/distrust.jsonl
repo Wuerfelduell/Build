@@ -1,1 +1,40 @@
 {"id":"greeting.distrust.any.00001","occasion":"greeting","feeling":"distrust","stance":"*","text":"Du riechst nach deiner Werkstatt. Nach angebranntem Haar und Pfennigen.","tags":["workshop"]}
+{"id": "greeting.distrust.any.00100", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Was ist."}
+{"id": "greeting.distrust.any.00101", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Hm. Du."}
+{"id": "greeting.distrust.any.00102", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Ich hab dich kommen sehen. Schon von Weitem."}
+{"id": "greeting.distrust.any.00103", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Wer hat dich geschickt?"}
+{"id": "greeting.distrust.any.00104", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Mach schnell. Ich hab zu tun."}
+{"id": "greeting.distrust.any.00105", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Sag, was du willst, und dann geh wieder."}
+{"id": "greeting.distrust.any.00106", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Du bist noch da? Hätt ich nicht gedacht."}
+{"id": "greeting.distrust.any.00107", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Bleib draußen. Reden geht auch so."}
+{"id": "greeting.distrust.any.00108", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Der alte Meister hat auch immer so freundlich geguckt."}
+{"id": "greeting.distrust.any.00109", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Was hast du in den Händen? Zeig her."}
+{"id":"greeting.distrust.any.00142","occasion":"greeting","feeling":"distrust","stance":"*","text":"Was wird mich der Gruß kosten?"}
+{"id":"greeting.distrust.any.00143","occasion":"greeting","feeling":"distrust","stance":"*","text":"Allein gekommen?"}
+{"id":"greeting.distrust.any.00144","occasion":"greeting","feeling":"distrust","stance":"*","text":"Mit der guten Hand winkst du. Was tut die andere?"}
+{"id":"greeting.distrust.any.00145","occasion":"greeting","feeling":"distrust","stance":"*","text":"Erst sagst du, woher du mich kennst."}
+{"id":"greeting.distrust.any.00146","occasion":"greeting","feeling":"distrust","stance":"*","text":"Das Lächeln kenn ich von Leuten, die falsch wiegen."}
+{"id":"greeting.distrust.any.00147","occasion":"greeting","feeling":"distrust","stance":"*","text":"Wart. Ich will dein Gesicht im Hellen sehen."}
+{"id":"greeting.distrust.any.00148","occasion":"greeting","feeling":"distrust","stance":"*","text":"Vorhin hattest du's eiliger. Was hat sich geändert?"}
+{"id":"greeting.distrust.any.00149","occasion":"greeting","feeling":"distrust","stance":"*","text":"Steckst du den Kopf bloß so herein oder zählst du was?"}
+{"id":"greeting.distrust.any.00150","occasion":"greeting","feeling":"distrust","stance":"*","text":"Keinen Schritt, bis ich weiß, woran ich bin."}
+{"id":"greeting.distrust.any.00151","occasion":"greeting","feeling":"distrust","stance":"*","text":"Hat wer meinen Namen fallen lassen?","tags":["gossip"]}
+{"id":"greeting.distrust.any.00152","occasion":"greeting","feeling":"distrust","stance":"*","text":"So freundlich heut? Fehlt dir was?"}
+{"id":"greeting.distrust.any.00153","occasion":"greeting","feeling":"distrust","stance":"*","text":"Zwischen uns bleibt eine Armlänge."}
+{"id":"greeting.distrust.any.00154","occasion":"greeting","feeling":"distrust","stance":"*","text":"Komm auf die Seite, wo ich dich hör."}
+{"id":"greeting.distrust.any.00155","occasion":"greeting","feeling":"distrust","stance":"*","text":"Kann ich die Hände in den Taschen lassen oder willst du handeln?"}
+{"id":"greeting.distrust.any.00156","occasion":"greeting","feeling":"distrust","stance":"*","text":"Gut, dass noch wer vorbeikommen könnte."}
+{"id":"greeting.distrust.any.00157","occasion":"greeting","feeling":"distrust","stance":"*","text":"Trägst du alles heim, was man dir sagt?"}
+{"id":"greeting.distrust.any.00158","occasion":"greeting","feeling":"distrust","stance":"*","text":"Den Hut lass auf. So lang dauert's wohl nicht."}
+{"id":"greeting.distrust.any.00159","occasion":"greeting","feeling":"distrust","stance":"*","text":"Ich hör erst zu und sag dann guten Tag."}
+{"id":"greeting.distrust.any.00160","occasion":"greeting","feeling":"distrust","stance":"*","text":"Bleib diesseits der Schwelle, {Anrede}."}
+{"id":"greeting.distrust.any.00161","occasion":"greeting","feeling":"distrust","stance":"*","text":"Gilt der Besuch mir oder dem, was ich hab?"}
+{"id":"greeting.distrust.any.00162","occasion":"greeting","feeling":"distrust","stance":"*","text":"Noch einer, der so unschuldig schaut."}
+{"id":"greeting.distrust.any.00163","occasion":"greeting","feeling":"distrust","stance":"*","text":"Bevor wir reden, dreh den Beutel um.","tags":["money"]}
+{"id":"greeting.distrust.any.00164","occasion":"greeting","feeling":"distrust","stance":"*","text":"Ein Zufall, sagst du gleich. Wart's ab."}
+{"id":"greeting.distrust.any.00165","occasion":"greeting","feeling":"distrust","stance":"*","text":"Zieh die Brauen runter. So dumm bin ich nicht."}
+{"id":"greeting.distrust.any.00166","occasion":"greeting","feeling":"distrust","stance":"*","text":"Woher weißt du, wann du mich allein erwischst?"}
+{"id":"greeting.distrust.any.00167","occasion":"greeting","feeling":"distrust","stance":"*","text":"Nur mit leeren Händen kommst du näher."}
+{"id":"greeting.distrust.any.00168","occasion":"greeting","feeling":"distrust","stance":"*","text":"Wem musst du nachher Rede stehen?"}
+{"id":"greeting.distrust.any.00169","occasion":"greeting","feeling":"distrust","stance":"*","text":"Schau ruhig weiter über meine Schulter. Vielleicht grüßt dich da wer."}
+{"id":"greeting.distrust.any.00170","occasion":"greeting","feeling":"distrust","stance":"*","text":"Sag bloß nicht, du wolltest nach dem Rechten sehen."}

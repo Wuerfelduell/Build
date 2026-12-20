@@ -17,7 +17,7 @@ export type Light = {
 };
 
 const glatt = (t: number) => t * t * (3 - 2 * t);
-const mix = (a: number, b: number, k: number) => {
+export const mix = (a: number, b: number, k: number) => {
   const ch = (s: number) => Math.round(((a >> s) & 255) + (((b >> s) & 255) - ((a >> s) & 255)) * k);
   return (ch(16) << 16) | (ch(8) << 8) | ch(0);
 };
@@ -36,7 +36,8 @@ export function nachtGrad(time: number): number {
 
 export function lichtLage(time: number, weather: string, fog: number, indoor = false): Lage {
   const grad = nachtGrad(time);
-  const nacht = 0.9, tag = indoor ? 0.35 : 0.12;
+  // Indoors the room stays readable at night: candles and the bench light carry it (0.7 instead of 0.9)
+  const nacht = indoor ? 0.7 : 0.9, tag = indoor ? 0.35 : 0.12;
   let alpha = tag + (nacht - tag) * grad + Math.min(0.12, fog * 0.012);
   if (weather === "storm" || weather === "rain") alpha += 0.05;
   if (weather === "mist") alpha += 0.04;

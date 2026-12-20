@@ -1,0 +1,17 @@
+# gras-dunkel_01 16x16
+llllllllllllllll
+llllllllllllllll
+llllllllllllllll
+lllllmllllllllll
+lllmlmllllllllll
+llllmmllllllllll
+llldddllllllllll
+llllllllllllllll
+llllllllllllllll
+llllllllllmlllll
+lllllllllmmlmlll
+llllllllllmmmlll
+lllllllllllddlll
+llllllllllllllll
+llllllllllllllll
+llllllllllllllll

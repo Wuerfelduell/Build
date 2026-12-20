@@ -1,0 +1,17 @@
+# moebel_kiste 16x16
+................
+................
+..kkkkkkkkkkkk..
+.koooooooooooek.
+.kBBBBBBBBeBBek.
+.kBBBBBBBeeoBek.
+.kBBBBBBeeoBBek.
+.kBBBBBeeoBBBek.
+.kBBBeeooBBBBek.
+.kBBeeoBBBBBBek.
+.kBeeoBBBBBBBek.
+.keeoBBBBBBBBek.
+.kBoBBBBBBBBBek.
+.keeeeeeeeeeeek.
+..kkkkkkkkkkkk..
+nnnnnnnnnnnnnnnn

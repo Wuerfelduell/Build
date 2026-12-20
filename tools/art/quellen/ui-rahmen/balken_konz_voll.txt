@@ -1,0 +1,9 @@
+# balken_konz_voll 4x8
+llll
+CCCC
+FFFF
+CCCC
+CCCC
+CCCC
+CCCC
+llll

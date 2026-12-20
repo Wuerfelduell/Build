@@ -1,0 +1,17 @@
+# kan_TEXTURE_pos2 16x16
+................
+................
+.kkkkkkkkkkkkkk.
+.kAAAAAAAAAAAAk.
+.kaaaaaaaaaaaak.
+.kkkkkkkkkkkkkk.
+.kkkkkkkkkkkkkk.
+.kAAAAAAAAAAAAk.
+.kaaaaaaaaaaaak.
+.kkkkkkkkkkkkkk.
+.kkkkkkkkkkkkkk.
+.kAAAAAAAAAAAAk.
+.kaaaaaaaaaaaak.
+.kkkkkkkkkkkkkk.
+................
+................

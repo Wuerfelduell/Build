@@ -36,6 +36,10 @@
     {
       "text": "Betritt nie den Brunnenplatz. Geht immer außen herum, auch im Regen, auch mit vollem Eimer vom Bach.",
       "behaviour": "Wer ihn beim Brunnen sieht, weiß: Etwas ist mit dem Brunnen geschehen, und es ist ernst."
+    },
+    {
+      "text": "Schiebt vor dem ersten Ruf die Schemel unter die Bänke. Einer bleibt stets im Gang, mit der Sitzfläche zur Tür.",
+      "behaviour": "An den nassen Sohlenabdrücken auf dem Schemel erkennt man, ob nachts jemand zum Glockenstuhl hinaufgestiegen ist."
     }
   ],
   "voice": {
@@ -45,7 +49,19 @@
     "sampleLines": [
       "Drei Uhr! Ich hab's gerufen, also ist es drei.",
       "In der Kapelle wird nicht geflucht. Draußen meinetwegen. Draußen hört eh keiner zu.",
-      "Das Buch auf dem Pult ist vollständig. Wer was anderes sagt, soll's beweisen."
+      "Das Buch auf dem Pult ist vollständig. Wer was anderes sagt, soll's beweisen.",
+      "Hut ab, Meister! Zugluft hin oder her, der Kopf bleibt draußen bedeckt und drinnen bloß.",
+      "Selig sind die Stillen, denn sie hören, wenn ich die Stunde ruf!",
+      "Regen bis in die Sakristei. Stell den Kübel unters Kreuz, das tropft am meisten.",
+      "Mir fehlt nichts! Eins, zwei … Was hast du gesagt?",
+      "Auf dem Friedhof wird der Reihe nach gelegen. Der Zaun kommt wieder hin, wo er war.",
+      "Der alte Meister hat mir die Kerzen bis auf den Stummel zurückgegeben. Den Stummel hat er behalten.",
+      "Ehre Vater und Mutter und mach das Gatter zu! Steht alles beieinander.",
+      "Meine Knie knacken beim Aufstehen. Wer da hinten Amen sagt, kann sich die Mühe sparen!",
+      "Haas soll die Läden öffnen, wenn ich ruf. Das Wetter hat Ohren, ihre Gäste wohl auch!",
+      "Ordnung muss sein. Für einen, den keiner mehr kennt, bet ich das ganze Gebet.",
+      "Komm vom Fenster weg! Da draußen kniet schon einer mit.",
+      "Leiser heut, Meister. Ich hab die Nacht durch für zwei gewacht."
     ]
   },
   "voiceRules": {
@@ -81,7 +97,7 @@
       "to": "bewohner:wendelin-faehr",
       "kind": "feud",
       "strength": 4,
-      "note": "Weiß, dass der Fährmann den Toten die Münzen nimmt. Hat ihm das Grab verwehrt, wenn er stirbt. Der Fährmann hat gelacht."
+      "note": "Der Fährmann bückt sich früh zwischen den Gräbern. Hinterher klimpert es in seiner Tasche. Als der Mesner ihm das Grab verwehrt hat, hat der Kerl gelacht."
     },
     {
       "to": "bewohner:ottilie-brandauer",
@@ -94,6 +110,42 @@
       "kind": "loyalty",
       "strength": 4,
       "note": "Der Schmied schlägt die Nägel für die Särge, ohne zu fragen, für wen. Das ist Ordnung."
+    },
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "feud",
+      "strength": 2,
+      "note": "Beim letzten Ruf schlägt die Wirtin mit dem Schanklöffel ans Fass und ruft lauter als er. Seit wann hat die Schänke das Recht, den Tag zu verlängern?"
+    },
+    {
+      "to": "bewohner:kaspar-imhof",
+      "kind": "complicity",
+      "strength": 1,
+      "note": "Der Hirtenbub zeigt ihm aus der letzten Bank an den Fingern, wie viele Strophen noch kommen. Nur bei langen Liedern zieht er einen Finger ein."
+    },
+    {
+      "to": "bewohner:kunigunde-pfister",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Die Bäckerin schneidet ihm die harte Rinde ab und steckt sie obenauf. So sieht auf dem Heimweg keiner, wie wenig Zähne dem Mesner geblieben sind."
+    },
+    {
+      "to": "bewohner:walburga-imhof",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Die Bäuerin zupft beim Jäten die Schürze übers Knie, sobald er am Zaun die Toten aufzählt. Nur sie merkt, wenn einer fehlt."
+    },
+    {
+      "to": "bewohner:mechthild-raitz",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Das Mädchen zieht vor der Leiter die Schuhe aus und stellt sie oben wieder ordentlich nebeneinander. Auch in der finstersten Nacht findet es die dritte Sprosse, die lose ist."
+    },
+    {
+      "to": "bewohner:hieronymus-strobl",
+      "kind": "feud",
+      "strength": 2,
+      "note": "Der Schreiber setzt hinter jedes „Hier ruht“ auf seiner Liste ein Fragezeichen. Ambros hat ihn mit der Liste vom Friedhof gejagt."
     }
   ],
   "trust": -5,

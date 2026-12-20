@@ -1,0 +1,436 @@
+Datei	Größe	Beschreibung
+hueter_unten_stand.png	16x32	unten, Stand
+hueter2_unten_stand.png	16x32	Koop, unten, Stand
+hueter_unten_geh_01.png	16x32	unten, Schritt 1
+hueter2_unten_geh_01.png	16x32	Koop, unten, Schritt 1
+hueter_unten_geh_02.png	16x32	unten, Schritt 2
+hueter2_unten_geh_02.png	16x32	Koop, unten, Schritt 2
+hueter_unten_geh_03.png	16x32	unten, Schritt 3
+hueter2_unten_geh_03.png	16x32	Koop, unten, Schritt 3
+hueter_unten_geh_04.png	16x32	unten, Schritt 4
+hueter2_unten_geh_04.png	16x32	Koop, unten, Schritt 4
+hueter_oben_stand.png	16x32	oben, Stand
+hueter2_oben_stand.png	16x32	Koop, oben, Stand
+hueter_oben_geh_01.png	16x32	oben, Schritt 1
+hueter_oben_geh_02.png	16x32	oben, Schritt 2
+hueter_oben_geh_03.png	16x32	oben, Schritt 3
+hueter_oben_geh_04.png	16x32	oben, Schritt 4
+hueter_links_stand.png	16x32	links, Stand
+hueter2_links_stand.png	16x32	Koop, links, Stand
+hueter_links_geh_01.png	16x32	links, Schritt 1
+hueter_links_geh_02.png	16x32	links, Schritt 2
+hueter_links_geh_03.png	16x32	links, Schritt 3
+hueter_links_geh_04.png	16x32	links, Schritt 4
+hueter_rechts_stand.png	16x32	rechts, Stand
+hueter2_rechts_stand.png	16x32	Koop, rechts, Stand
+hueter_rechts_geh_01.png	16x32	rechts, Schritt 1
+hueter_rechts_geh_02.png	16x32	rechts, Schritt 2
+hueter_rechts_geh_03.png	16x32	rechts, Schritt 3
+hueter_rechts_geh_04.png	16x32	rechts, Schritt 4
+hueter_brauen_01.png	16x32	Rühren an der Werkbank, Bild 1/3
+hueter_brauen_02.png	16x32	Rühren an der Werkbank, Bild 2/3
+hueter_brauen_03.png	16x32	Rühren an der Werkbank, Bild 3/3
+hueter_sammeln_01.png	16x32	Fund aufheben, Bild 1/3
+hueter_sammeln_02.png	16x32	Fund aufheben, Bild 2/3
+hueter_sammeln_03.png	16x32	Fund aufheben, Bild 3/3
+hueter_saeen_01.png	16x32	Saat streuen, Bild 1/2
+hueter_saeen_02.png	16x32	Saat streuen, Bild 2/2
+hueter_trinken_01.png	16x32	Flasche zum Mund führen, Bild 1/3
+hueter_trinken_02.png	16x32	Flasche zum Mund führen, Bild 2/3
+hueter_trinken_03.png	16x32	Flasche zum Mund führen, Bild 3/3
+hueter_werfen_01.png	16x32	Flasche werfen, Bild 1/3
+hueter_werfen_02.png	16x32	Flasche werfen, Bild 2/3
+hueter_werfen_03.png	16x32	Flasche werfen, Bild 3/3
+hueter_schlagen_01.png	16x32	Stabschlag, Bild 1/3
+hueter_schlagen_02.png	16x32	Stabschlag, Bild 2/3
+hueter_schlagen_03.png	16x32	Stabschlag, Bild 3/3
+hueter_parade_01.png	16x32	Mit Stab parieren, Bild 1/2
+hueter_parade_02.png	16x32	Mit Stab parieren, Bild 2/2
+hueter_ausweichen_01.png	16x32	Seitlich ausweichen, Bild 1/2
+hueter_ausweichen_02.png	16x32	Seitlich ausweichen, Bild 2/2
+hueter_getroffen_01.png	16x32	Zurückzucken, Bild 1/2
+hueter_getroffen_02.png	16x32	Zurückzucken, Bild 2/2
+hueter_fallen_01.png	16x32	Zu Boden sinken, Bild 1/3
+hueter_fallen_02.png	16x32	Zu Boden sinken, Bild 2/3
+hueter_fallen_03.png	16x32	Zu Boden sinken, Bild 3/3
+hueter_anzuenden_01.png	16x32	Laterne anzünden, Bild 1/3
+hueter_anzuenden_02.png	16x32	Laterne anzünden, Bild 2/3
+hueter_anzuenden_03.png	16x32	Laterne anzünden, Bild 3/3
+leute_schmied.png	16x32	Schmied, Lederschürze und Ruß
+portraet_schmied.png	32x32	Porträt – Schmied, Lederschürze und Ruß
+leute_muellerin.png	16x32	Muellerin, Mehl am Kopftuch
+portraet_muellerin.png	32x32	Porträt – Muellerin, Mehl am Kopftuch
+leute_fischer.png	16x32	Fischer, Ölzeug mit Netz
+portraet_fischer.png	32x32	Porträt – Fischer, Ölzeug mit Netz
+leute_faehrmann.png	16x32	Faehrmann, Kapuze und Stange
+portraet_faehrmann.png	32x32	Porträt – Faehrmann, Kapuze und Stange
+leute_totengraeber.png	16x32	Totengraeber, Spaten
+portraet_totengraeber.png	32x32	Porträt – Totengraeber, Spaten
+leute_hebamme.png	16x32	Hebamme, Haube mit Arzttasche
+portraet_hebamme.png	32x32	Porträt – Hebamme, Haube mit Arzttasche
+leute_mesner.png	16x32	Mesner, Kerzenstumpf und Schlüssel
+portraet_mesner.png	32x32	Porträt – Mesner, Kerzenstumpf und Schlüssel
+leute_kraemerin.png	16x32	Kraemerin, Schürzentaschen und Waage
+portraet_kraemerin.png	32x32	Porträt – Kraemerin, Schürzentaschen und Waage
+leute_schaeferin.png	16x32	Schaeferin, Wollumhang und Hirtenstab
+portraet_schaeferin.png	32x32	Porträt – Schaeferin, Wollumhang und Hirtenstab
+leute_bauer-alt.png	16x32	Bauer-alt, Strohhut und Stock
+portraet_bauer-alt.png	32x32	Porträt – Bauer-alt, Strohhut und Stock
+leute_baeuerin-jung.png	16x32	Baeuerin-jung, Korb und freie Unterarme
+portraet_baeuerin-jung.png	32x32	Porträt – Baeuerin-jung, Korb und freie Unterarme
+leute_magd.png	16x32	Magd, Blecheimer
+portraet_magd.png	32x32	Porträt – Magd, Blecheimer
+leute_knecht.png	16x32	Knecht, Mistgabel
+portraet_knecht.png	32x32	Porträt – Knecht, Mistgabel
+leute_witwe.png	16x32	Witwe, Trauerschleier
+portraet_witwe.png	32x32	Porträt – Witwe, Trauerschleier
+leute_witwer.png	16x32	Witwer, Hängende Schultern und Hut
+portraet_witwer.png	32x32	Porträt – Witwer, Hängende Schultern und Hut
+leute_maedchen.png	16x32	Maedchen, Zöpfe im großen Mantel
+portraet_maedchen.png	32x32	Porträt – Maedchen, Zöpfe im großen Mantel
+leute_junge.png	16x32	Junge, Mütze und nackte Füße
+portraet_junge.png	32x32	Porträt – Junge, Mütze und nackte Füße
+leute_mutter.png	16x32	Mutter, Säugling im Wickeltuch
+portraet_mutter.png	32x32	Porträt – Mutter, Säugling im Wickeltuch
+leute_imker.png	16x32	Imker, Schleierhut
+portraet_imker.png	32x32	Porträt – Imker, Schleierhut
+leute_koehler.png	16x32	Koehler, Ruß und Schaufel
+portraet_koehler.png	32x32	Porträt – Koehler, Ruß und Schaufel
+leute_jaegerin.png	16x32	Jaegerin, Pelzkragen und Bogen
+portraet_jaegerin.png	32x32	Porträt – Jaegerin, Pelzkragen und Bogen
+leute_holzfaeller.png	16x32	Holzfaeller, Breitaxt
+portraet_holzfaeller.png	32x32	Porträt – Holzfaeller, Breitaxt
+leute_weberin.png	16x32	Weberin, Brille und Wollknäuel
+portraet_weberin.png	32x32	Porträt – Weberin, Brille und Wollknäuel
+leute_schneider.png	16x32	Schneider, Maßband
+portraet_schneider.png	32x32	Porträt – Schneider, Maßband
+leute_schlachter.png	16x32	Schlachter, Befleckte Schürze und Beil
+portraet_schlachter.png	32x32	Porträt – Schlachter, Befleckte Schürze und Beil
+leute_brunnenmeisterin.png	16x32	Brunnenmeisterin, Seil und Eimer
+portraet_brunnenmeisterin.png	32x32	Porträt – Brunnenmeisterin, Seil und Eimer
+leute_nachtwaechter.png	16x32	Nachtwaechter, Spieß, Horn und Laterne
+portraet_nachtwaechter.png	32x32	Porträt – Nachtwaechter, Spieß, Horn und Laterne
+leute_schankwirtin.png	16x32	Schankwirtin, Schürze und Krug
+portraet_schankwirtin.png	32x32	Porträt – Schankwirtin, Schürze und Krug
+leute_kranke.png	16x32	Kranke, Decke
+portraet_kranke.png	32x32	Porträt – Kranke, Decke
+leute_blinder.png	16x32	Blinder, Augenbinde und Stock
+portraet_blinder.png	32x32	Porträt – Blinder, Augenbinde und Stock
+leute_bettler.png	16x32	Bettler, Flicken und Schale
+portraet_bettler.png	32x32	Porträt – Bettler, Flicken und Schale
+leute_zimmermann.png	16x32	Zimmermann, Säge und Stift
+portraet_zimmermann.png	32x32	Porträt – Zimmermann, Säge und Stift
+leute_waescherin.png	16x32	Waescherin, Waschbrett
+portraet_waescherin.png	32x32	Porträt – Waescherin, Waschbrett
+leute_gaensehirtin.png	16x32	Gaensehirtin, Weidenrute
+portraet_gaensehirtin.png	32x32	Porträt – Gaensehirtin, Weidenrute
+leute_schulmeister.png	16x32	Schulmeister, Brille und Buch
+portraet_schulmeister.png	32x32	Porträt – Schulmeister, Brille und Buch
+leute_baecker.png	16x32	Baecker, Brotlaib
+portraet_baecker.png	32x32	Porträt – Baecker, Brotlaib
+leute_gerber.png	16x32	Gerber, Tierhaut
+portraet_gerber.png	32x32	Porträt – Gerber, Tierhaut
+leute_toepferin.png	16x32	Toepferin, Tonkrug
+portraet_toepferin.png	32x32	Porträt – Toepferin, Tonkrug
+leute_kraeuterfrau.png	16x32	Kraeuterfrau, Kräuterbündel
+portraet_kraeuterfrau.png	32x32	Porträt – Kraeuterfrau, Kräuterbündel
+leute_kuesterin.png	16x32	Kuesterin, Holzkreuz
+portraet_kuesterin.png	32x32	Porträt – Kuesterin, Holzkreuz
+leute_seiler.png	16x32	Seiler, Taurolle
+portraet_seiler.png	32x32	Porträt – Seiler, Taurolle
+leute_kuefer.png	16x32	Kuefer, Holzfass
+portraet_kuefer.png	32x32	Porträt – Kuefer, Holzfass
+leute_schreiberin.png	16x32	Schreiberin, Feder und Papier
+portraet_schreiberin.png	32x32	Porträt – Schreiberin, Feder und Papier
+leute_waise.png	16x32	Waise, Stoffpuppe
+portraet_waise.png	32x32	Porträt – Waise, Stoffpuppe
+besucher_haendler.png	16x32	Haendler, Rückenkorb
+besucher_pilger.png	16x32	Pilger, Pilgerkreuz
+besucher_bote.png	16x32	Bote, Versiegelter Brief
+besucher_wanderarzt.png	16x32	Wanderarzt, Arzttasche
+besucher_fahrende.png	16x32	Fahrende, Laute
+besucher_fremder.png	16x32	Fremder, Verhüllte Gestalt
+geher_schmal_unten_geh_01.png	16x32	Grundkörper schmal, unten, Schritt 1
+geher_schmal_unten_geh_02.png	16x32	Grundkörper schmal, unten, Schritt 2
+geher_schmal_unten_geh_03.png	16x32	Grundkörper schmal, unten, Schritt 3
+geher_schmal_unten_geh_04.png	16x32	Grundkörper schmal, unten, Schritt 4
+geher_schmal_oben_geh_01.png	16x32	Grundkörper schmal, oben, Schritt 1
+geher_schmal_oben_geh_02.png	16x32	Grundkörper schmal, oben, Schritt 2
+geher_schmal_oben_geh_03.png	16x32	Grundkörper schmal, oben, Schritt 3
+geher_schmal_oben_geh_04.png	16x32	Grundkörper schmal, oben, Schritt 4
+geher_schmal_links_geh_01.png	16x32	Grundkörper schmal, links, Schritt 1
+geher_schmal_links_geh_02.png	16x32	Grundkörper schmal, links, Schritt 2
+geher_schmal_links_geh_03.png	16x32	Grundkörper schmal, links, Schritt 3
+geher_schmal_links_geh_04.png	16x32	Grundkörper schmal, links, Schritt 4
+geher_schmal_rechts_geh_01.png	16x32	Grundkörper schmal, rechts, Schritt 1
+geher_schmal_rechts_geh_02.png	16x32	Grundkörper schmal, rechts, Schritt 2
+geher_schmal_rechts_geh_03.png	16x32	Grundkörper schmal, rechts, Schritt 3
+geher_schmal_rechts_geh_04.png	16x32	Grundkörper schmal, rechts, Schritt 4
+geher_breit_unten_geh_01.png	16x32	Grundkörper breit, unten, Schritt 1
+geher_breit_unten_geh_02.png	16x32	Grundkörper breit, unten, Schritt 2
+geher_breit_unten_geh_03.png	16x32	Grundkörper breit, unten, Schritt 3
+geher_breit_unten_geh_04.png	16x32	Grundkörper breit, unten, Schritt 4
+geher_breit_oben_geh_01.png	16x32	Grundkörper breit, oben, Schritt 1
+geher_breit_oben_geh_02.png	16x32	Grundkörper breit, oben, Schritt 2
+geher_breit_oben_geh_03.png	16x32	Grundkörper breit, oben, Schritt 3
+geher_breit_oben_geh_04.png	16x32	Grundkörper breit, oben, Schritt 4
+geher_breit_links_geh_01.png	16x32	Grundkörper breit, links, Schritt 1
+geher_breit_links_geh_02.png	16x32	Grundkörper breit, links, Schritt 2
+geher_breit_links_geh_03.png	16x32	Grundkörper breit, links, Schritt 3
+geher_breit_links_geh_04.png	16x32	Grundkörper breit, links, Schritt 4
+geher_breit_rechts_geh_01.png	16x32	Grundkörper breit, rechts, Schritt 1
+geher_breit_rechts_geh_02.png	16x32	Grundkörper breit, rechts, Schritt 2
+geher_breit_rechts_geh_03.png	16x32	Grundkörper breit, rechts, Schritt 3
+geher_breit_rechts_geh_04.png	16x32	Grundkörper breit, rechts, Schritt 4
+geher_kind_unten_geh_01.png	16x32	Grundkörper kind, unten, Schritt 1
+geher_kind_unten_geh_02.png	16x32	Grundkörper kind, unten, Schritt 2
+geher_kind_unten_geh_03.png	16x32	Grundkörper kind, unten, Schritt 3
+geher_kind_unten_geh_04.png	16x32	Grundkörper kind, unten, Schritt 4
+geher_kind_oben_geh_01.png	16x32	Grundkörper kind, oben, Schritt 1
+geher_kind_oben_geh_02.png	16x32	Grundkörper kind, oben, Schritt 2
+geher_kind_oben_geh_03.png	16x32	Grundkörper kind, oben, Schritt 3
+geher_kind_oben_geh_04.png	16x32	Grundkörper kind, oben, Schritt 4
+geher_kind_links_geh_01.png	16x32	Grundkörper kind, links, Schritt 1
+geher_kind_links_geh_02.png	16x32	Grundkörper kind, links, Schritt 2
+geher_kind_links_geh_03.png	16x32	Grundkörper kind, links, Schritt 3
+geher_kind_links_geh_04.png	16x32	Grundkörper kind, links, Schritt 4
+geher_kind_rechts_geh_01.png	16x32	Grundkörper kind, rechts, Schritt 1
+geher_kind_rechts_geh_02.png	16x32	Grundkörper kind, rechts, Schritt 2
+geher_kind_rechts_geh_03.png	16x32	Grundkörper kind, rechts, Schritt 3
+geher_kind_rechts_geh_04.png	16x32	Grundkörper kind, rechts, Schritt 4
+tier_katze.png	16x16	Katze mit aufgestelltem Schwanz
+tier_hund.png	16x16	Hofhund mit Schlappohr
+tier_gans.png	16x16	Gans mit langem Hals
+tier_huhn.png	16x16	Henne mit rotem Kamm
+tier_rabe.png	16x16	Rabe mit hellem Schnabel
+tier_ratte.png	16x16	Ratte mit nacktem Schwanz
+tier_ziege.png	16x16	Ziege mit Hörnern und Bart
+tier_schaf.png	16x16	Schaf mit dichtem Vlies
+tier_schwein.png	16x16	Schwein mit Ringelschwanz
+tier_frosch.png	16x16	Hockender Frosch
+veraendert_gesichtslos.png	16x32	Glatte Haut statt Augen
+veraendert_langarm.png	16x32	Hände schleifen am Boden
+veraendert_doppelblick.png	16x32	Zweites Augenpaar am Kragen
+veraendert_hohl.png	16x32	Leerer Durchblick durch die Brust
+veraendert_geweih.png	16x32	Äste wachsen aus der Stirn
+veraendert_umgekehrt.png	16x32	Kopf verkehrt herum
+leute_schmied_rechts_geh_01.png	16x32	Schmied, breite Lederschürze und Ruß, nach rechts, vorderes Bein vor
+leute_schmied_rechts_geh_02.png	16x32	Schmied, breite Lederschürze und Ruß, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_schmied_unten_geh_01.png	16x32	Schmied, breite Lederschürze und Ruß, nach unten, linkes Bein vor
+leute_schmied_unten_geh_02.png	16x32	Schmied, breite Lederschürze und Ruß, nach unten, rechtes Bein vor
+leute_schmied_oben.png	16x32	Schmied, breite Lederschürze und Ruß, Rückansicht, stehend
+leute_muellerin_rechts_geh_01.png	16x32	Müllerin, mehlbestäubtes Kopftuch, nach rechts, vorderes Bein vor
+leute_muellerin_rechts_geh_02.png	16x32	Müllerin, mehlbestäubtes Kopftuch, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_muellerin_unten_geh_01.png	16x32	Müllerin, mehlbestäubtes Kopftuch, nach unten, linkes Bein vor
+leute_muellerin_unten_geh_02.png	16x32	Müllerin, mehlbestäubtes Kopftuch, nach unten, rechtes Bein vor
+leute_muellerin_oben.png	16x32	Müllerin, mehlbestäubtes Kopftuch, Rückansicht, stehend
+leute_fischer_rechts_geh_01.png	16x32	Fischer, Ölzeug und Netz, nach rechts, vorderes Bein vor
+leute_fischer_rechts_geh_02.png	16x32	Fischer, Ölzeug und Netz, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_fischer_unten_geh_01.png	16x32	Fischer, Ölzeug und Netz, nach unten, linkes Bein vor
+leute_fischer_unten_geh_02.png	16x32	Fischer, Ölzeug und Netz, nach unten, rechtes Bein vor
+leute_fischer_oben.png	16x32	Fischer, Ölzeug und Netz, Rückansicht, stehend
+leute_faehrmann_rechts_geh_01.png	16x32	Fährmann, Kapuze und langer Stab, nach rechts, vorderes Bein vor
+leute_faehrmann_rechts_geh_02.png	16x32	Fährmann, Kapuze und langer Stab, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_faehrmann_unten_geh_01.png	16x32	Fährmann, Kapuze und langer Stab, nach unten, linkes Bein vor
+leute_faehrmann_unten_geh_02.png	16x32	Fährmann, Kapuze und langer Stab, nach unten, rechtes Bein vor
+leute_faehrmann_oben.png	16x32	Fährmann, Kapuze und langer Stab, Rückansicht, stehend
+leute_totengraeber_rechts_geh_01.png	16x32	Totengräber, krummer Rücken und Spaten, nach rechts, vorderes Bein vor
+leute_totengraeber_rechts_geh_02.png	16x32	Totengräber, krummer Rücken und Spaten, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_totengraeber_unten_geh_01.png	16x32	Totengräber, krummer Rücken und Spaten, nach unten, linkes Bein vor
+leute_totengraeber_unten_geh_02.png	16x32	Totengräber, krummer Rücken und Spaten, nach unten, rechtes Bein vor
+leute_totengraeber_oben.png	16x32	Totengräber, krummer Rücken und Spaten, Rückansicht, stehend
+leute_hebamme_rechts_geh_01.png	16x32	Hebamme, weiße Haube und Tasche, nach rechts, vorderes Bein vor
+leute_hebamme_rechts_geh_02.png	16x32	Hebamme, weiße Haube und Tasche, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_hebamme_unten_geh_01.png	16x32	Hebamme, weiße Haube und Tasche, nach unten, linkes Bein vor
+leute_hebamme_unten_geh_02.png	16x32	Hebamme, weiße Haube und Tasche, nach unten, rechtes Bein vor
+leute_hebamme_oben.png	16x32	Hebamme, weiße Haube und Tasche, Rückansicht, stehend
+leute_mesner_rechts_geh_01.png	16x32	Mesner, Kerzenstumpf und Schlüsselring, nach rechts, vorderes Bein vor
+leute_mesner_rechts_geh_02.png	16x32	Mesner, Kerzenstumpf und Schlüsselring, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_mesner_unten_geh_01.png	16x32	Mesner, Kerzenstumpf und Schlüsselring, nach unten, linkes Bein vor
+leute_mesner_unten_geh_02.png	16x32	Mesner, Kerzenstumpf und Schlüsselring, nach unten, rechtes Bein vor
+leute_mesner_oben.png	16x32	Mesner, Kerzenstumpf und Schlüsselring, Rückansicht, stehend
+leute_kraemerin_rechts_geh_01.png	16x32	Krämerin, Schürzentaschen und Waage, nach rechts, vorderes Bein vor
+leute_kraemerin_rechts_geh_02.png	16x32	Krämerin, Schürzentaschen und Waage, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_kraemerin_unten_geh_01.png	16x32	Krämerin, Schürzentaschen und Waage, nach unten, linkes Bein vor
+leute_kraemerin_unten_geh_02.png	16x32	Krämerin, Schürzentaschen und Waage, nach unten, rechtes Bein vor
+leute_kraemerin_oben.png	16x32	Krämerin, Schürzentaschen und Waage, Rückansicht, stehend
+leute_schaeferin_rechts_geh_01.png	16x32	Schäferin, Wollumhang und Hirtenstab, nach rechts, vorderes Bein vor
+leute_schaeferin_rechts_geh_02.png	16x32	Schäferin, Wollumhang und Hirtenstab, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_schaeferin_unten_geh_01.png	16x32	Schäferin, Wollumhang und Hirtenstab, nach unten, linkes Bein vor
+leute_schaeferin_unten_geh_02.png	16x32	Schäferin, Wollumhang und Hirtenstab, nach unten, rechtes Bein vor
+leute_schaeferin_oben.png	16x32	Schäferin, Wollumhang und Hirtenstab, Rückansicht, stehend
+leute_bauer-alt_rechts_geh_01.png	16x32	Alter Bauer, Strohhut und Stock, nach rechts, vorderes Bein vor
+leute_bauer-alt_rechts_geh_02.png	16x32	Alter Bauer, Strohhut und Stock, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_bauer-alt_unten_geh_01.png	16x32	Alter Bauer, Strohhut und Stock, nach unten, linkes Bein vor
+leute_bauer-alt_unten_geh_02.png	16x32	Alter Bauer, Strohhut und Stock, nach unten, rechtes Bein vor
+leute_bauer-alt_oben.png	16x32	Alter Bauer, Strohhut und Stock, Rückansicht, stehend
+leute_baeuerin-jung_rechts_geh_01.png	16x32	Junge Bäuerin, hochgekrempelte Ärmel und Korb, nach rechts, vorderes Bein vor
+leute_baeuerin-jung_rechts_geh_02.png	16x32	Junge Bäuerin, hochgekrempelte Ärmel und Korb, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_baeuerin-jung_unten_geh_01.png	16x32	Junge Bäuerin, hochgekrempelte Ärmel und Korb, nach unten, linkes Bein vor
+leute_baeuerin-jung_unten_geh_02.png	16x32	Junge Bäuerin, hochgekrempelte Ärmel und Korb, nach unten, rechtes Bein vor
+leute_baeuerin-jung_oben.png	16x32	Junge Bäuerin, hochgekrempelte Ärmel und Korb, Rückansicht, stehend
+leute_magd_rechts_geh_01.png	16x32	Magd, Haube und Eimer, nach rechts, vorderes Bein vor
+leute_magd_rechts_geh_02.png	16x32	Magd, Haube und Eimer, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_magd_unten_geh_01.png	16x32	Magd, Haube und Eimer, nach unten, linkes Bein vor
+leute_magd_unten_geh_02.png	16x32	Magd, Haube und Eimer, nach unten, rechtes Bein vor
+leute_magd_oben.png	16x32	Magd, Haube und Eimer, Rückansicht, stehend
+leute_knecht_rechts_geh_01.png	16x32	Knecht, Mistgabel und schmutzige Hose, nach rechts, vorderes Bein vor
+leute_knecht_rechts_geh_02.png	16x32	Knecht, Mistgabel und schmutzige Hose, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_knecht_unten_geh_01.png	16x32	Knecht, Mistgabel und schmutzige Hose, nach unten, linkes Bein vor
+leute_knecht_unten_geh_02.png	16x32	Knecht, Mistgabel und schmutzige Hose, nach unten, rechtes Bein vor
+leute_knecht_oben.png	16x32	Knecht, Mistgabel und schmutzige Hose, Rückansicht, stehend
+leute_witwe_rechts_geh_01.png	16x32	Witwe, Trauerschleier, nach rechts, vorderes Bein vor
+leute_witwe_rechts_geh_02.png	16x32	Witwe, Trauerschleier, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_witwe_unten_geh_01.png	16x32	Witwe, Trauerschleier, nach unten, linkes Bein vor
+leute_witwe_unten_geh_02.png	16x32	Witwe, Trauerschleier, nach unten, rechtes Bein vor
+leute_witwe_oben.png	16x32	Witwe, Trauerschleier, Rückansicht, stehend
+leute_witwer_rechts_geh_01.png	16x32	Witwer, gesenkte Schultern und Hut, nach rechts, vorderes Bein vor
+leute_witwer_rechts_geh_02.png	16x32	Witwer, gesenkte Schultern und Hut, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_witwer_unten_geh_01.png	16x32	Witwer, gesenkte Schultern und Hut, nach unten, linkes Bein vor
+leute_witwer_unten_geh_02.png	16x32	Witwer, gesenkte Schultern und Hut, nach unten, rechtes Bein vor
+leute_witwer_oben.png	16x32	Witwer, gesenkte Schultern und Hut, Rückansicht, stehend
+leute_maedchen_rechts_geh_01.png	16x32	Mädchen, Zöpfe im großen Mantel, nach rechts, vorderes Bein vor
+leute_maedchen_rechts_geh_02.png	16x32	Mädchen, Zöpfe im großen Mantel, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_maedchen_unten_geh_01.png	16x32	Mädchen, Zöpfe im großen Mantel, nach unten, linkes Bein vor
+leute_maedchen_unten_geh_02.png	16x32	Mädchen, Zöpfe im großen Mantel, nach unten, rechtes Bein vor
+leute_maedchen_oben.png	16x32	Mädchen, Zöpfe im großen Mantel, Rückansicht, stehend
+leute_junge_rechts_geh_01.png	16x32	Junge, Mütze und nackte Füße, nach rechts, vorderes Bein vor
+leute_junge_rechts_geh_02.png	16x32	Junge, Mütze und nackte Füße, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_junge_unten_geh_01.png	16x32	Junge, Mütze und nackte Füße, nach unten, linkes Bein vor
+leute_junge_unten_geh_02.png	16x32	Junge, Mütze und nackte Füße, nach unten, rechtes Bein vor
+leute_junge_oben.png	16x32	Junge, Mütze und nackte Füße, Rückansicht, stehend
+leute_mutter_rechts_geh_01.png	16x32	Mutter, Säugling im Wickeltuch, nach rechts, vorderes Bein vor
+leute_mutter_rechts_geh_02.png	16x32	Mutter, Säugling im Wickeltuch, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_mutter_unten_geh_01.png	16x32	Mutter, Säugling im Wickeltuch, nach unten, linkes Bein vor
+leute_mutter_unten_geh_02.png	16x32	Mutter, Säugling im Wickeltuch, nach unten, rechtes Bein vor
+leute_mutter_oben.png	16x32	Mutter, Säugling im Wickeltuch, Rückansicht, stehend
+leute_imker_rechts_geh_01.png	16x32	Imker, Schleierhut, nach rechts, vorderes Bein vor
+leute_imker_rechts_geh_02.png	16x32	Imker, Schleierhut, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_imker_unten_geh_01.png	16x32	Imker, Schleierhut, nach unten, linkes Bein vor
+leute_imker_unten_geh_02.png	16x32	Imker, Schleierhut, nach unten, rechtes Bein vor
+leute_imker_oben.png	16x32	Imker, Schleierhut, Rückansicht, stehend
+leute_koehler_rechts_geh_01.png	16x32	Köhler, Ruß und Schaufel, nach rechts, vorderes Bein vor
+leute_koehler_rechts_geh_02.png	16x32	Köhler, Ruß und Schaufel, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_koehler_unten_geh_01.png	16x32	Köhler, Ruß und Schaufel, nach unten, linkes Bein vor
+leute_koehler_unten_geh_02.png	16x32	Köhler, Ruß und Schaufel, nach unten, rechtes Bein vor
+leute_koehler_oben.png	16x32	Köhler, Ruß und Schaufel, Rückansicht, stehend
+leute_jaegerin_rechts_geh_01.png	16x32	Jägerin, Pelzkragen und Bogen, nach rechts, vorderes Bein vor
+leute_jaegerin_rechts_geh_02.png	16x32	Jägerin, Pelzkragen und Bogen, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_jaegerin_unten_geh_01.png	16x32	Jägerin, Pelzkragen und Bogen, nach unten, linkes Bein vor
+leute_jaegerin_unten_geh_02.png	16x32	Jägerin, Pelzkragen und Bogen, nach unten, rechtes Bein vor
+leute_jaegerin_oben.png	16x32	Jägerin, Pelzkragen und Bogen, Rückansicht, stehend
+leute_holzfaeller_rechts_geh_01.png	16x32	Holzfäller, Breitaxt, nach rechts, vorderes Bein vor
+leute_holzfaeller_rechts_geh_02.png	16x32	Holzfäller, Breitaxt, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_holzfaeller_unten_geh_01.png	16x32	Holzfäller, Breitaxt, nach unten, linkes Bein vor
+leute_holzfaeller_unten_geh_02.png	16x32	Holzfäller, Breitaxt, nach unten, rechtes Bein vor
+leute_holzfaeller_oben.png	16x32	Holzfäller, Breitaxt, Rückansicht, stehend
+leute_weberin_rechts_geh_01.png	16x32	Weberin, Brille und Wollknäuel, nach rechts, vorderes Bein vor
+leute_weberin_rechts_geh_02.png	16x32	Weberin, Brille und Wollknäuel, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_weberin_unten_geh_01.png	16x32	Weberin, Brille und Wollknäuel, nach unten, linkes Bein vor
+leute_weberin_unten_geh_02.png	16x32	Weberin, Brille und Wollknäuel, nach unten, rechtes Bein vor
+leute_weberin_oben.png	16x32	Weberin, Brille und Wollknäuel, Rückansicht, stehend
+leute_schneider_rechts_geh_01.png	16x32	Schneider, Maßband, nach rechts, vorderes Bein vor
+leute_schneider_rechts_geh_02.png	16x32	Schneider, Maßband, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_schneider_unten_geh_01.png	16x32	Schneider, Maßband, nach unten, linkes Bein vor
+leute_schneider_unten_geh_02.png	16x32	Schneider, Maßband, nach unten, rechtes Bein vor
+leute_schneider_oben.png	16x32	Schneider, Maßband, Rückansicht, stehend
+leute_schlachter_rechts_geh_01.png	16x32	Schlachter, befleckte Schürze und Beil, nach rechts, vorderes Bein vor
+leute_schlachter_rechts_geh_02.png	16x32	Schlachter, befleckte Schürze und Beil, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_schlachter_unten_geh_01.png	16x32	Schlachter, befleckte Schürze und Beil, nach unten, linkes Bein vor
+leute_schlachter_unten_geh_02.png	16x32	Schlachter, befleckte Schürze und Beil, nach unten, rechtes Bein vor
+leute_schlachter_oben.png	16x32	Schlachter, befleckte Schürze und Beil, Rückansicht, stehend
+leute_brunnenmeisterin_rechts_geh_01.png	16x32	Brunnenmeisterin, Seil und Eimer, nach rechts, vorderes Bein vor
+leute_brunnenmeisterin_rechts_geh_02.png	16x32	Brunnenmeisterin, Seil und Eimer, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_brunnenmeisterin_unten_geh_01.png	16x32	Brunnenmeisterin, Seil und Eimer, nach unten, linkes Bein vor
+leute_brunnenmeisterin_unten_geh_02.png	16x32	Brunnenmeisterin, Seil und Eimer, nach unten, rechtes Bein vor
+leute_brunnenmeisterin_oben.png	16x32	Brunnenmeisterin, Seil und Eimer, Rückansicht, stehend
+leute_nachtwaechter_rechts_geh_01.png	16x32	Nachtwächter, Spieß, Horn und Laterne, nach rechts, vorderes Bein vor
+leute_nachtwaechter_rechts_geh_02.png	16x32	Nachtwächter, Spieß, Horn und Laterne, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_nachtwaechter_unten_geh_01.png	16x32	Nachtwächter, Spieß, Horn und Laterne, nach unten, linkes Bein vor
+leute_nachtwaechter_unten_geh_02.png	16x32	Nachtwächter, Spieß, Horn und Laterne, nach unten, rechtes Bein vor
+leute_nachtwaechter_oben.png	16x32	Nachtwächter, Spieß, Horn und Laterne, Rückansicht, stehend
+leute_schankwirtin_rechts_geh_01.png	16x32	Schankwirtin, Schürze und Krug, nach rechts, vorderes Bein vor
+leute_schankwirtin_rechts_geh_02.png	16x32	Schankwirtin, Schürze und Krug, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_schankwirtin_unten_geh_01.png	16x32	Schankwirtin, Schürze und Krug, nach unten, linkes Bein vor
+leute_schankwirtin_unten_geh_02.png	16x32	Schankwirtin, Schürze und Krug, nach unten, rechtes Bein vor
+leute_schankwirtin_oben.png	16x32	Schankwirtin, Schürze und Krug, Rückansicht, stehend
+leute_kranke_rechts_geh_01.png	16x32	Kranke, in die Decke gehüllt, nach rechts, vorderes Bein vor
+leute_kranke_rechts_geh_02.png	16x32	Kranke, in die Decke gehüllt, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_kranke_unten_geh_01.png	16x32	Kranke, in die Decke gehüllt, nach unten, linkes Bein vor
+leute_kranke_unten_geh_02.png	16x32	Kranke, in die Decke gehüllt, nach unten, rechtes Bein vor
+leute_kranke_oben.png	16x32	Kranke, in die Decke gehüllt, Rückansicht, stehend
+leute_blinder_rechts_geh_01.png	16x32	Blinder, Augenbinde und Stock, nach rechts, vorderes Bein vor
+leute_blinder_rechts_geh_02.png	16x32	Blinder, Augenbinde und Stock, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_blinder_unten_geh_01.png	16x32	Blinder, Augenbinde und Stock, nach unten, linkes Bein vor
+leute_blinder_unten_geh_02.png	16x32	Blinder, Augenbinde und Stock, nach unten, rechtes Bein vor
+leute_blinder_oben.png	16x32	Blinder, Augenbinde und Stock, Rückansicht, stehend
+leute_bettler_rechts_geh_01.png	16x32	Bettler, Flicken und Schale, nach rechts, vorderes Bein vor
+leute_bettler_rechts_geh_02.png	16x32	Bettler, Flicken und Schale, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_bettler_unten_geh_01.png	16x32	Bettler, Flicken und Schale, nach unten, linkes Bein vor
+leute_bettler_unten_geh_02.png	16x32	Bettler, Flicken und Schale, nach unten, rechtes Bein vor
+leute_bettler_oben.png	16x32	Bettler, Flicken und Schale, Rückansicht, stehend
+leute_zimmermann_rechts_geh_01.png	16x32	Zimmermann, Säge und Stift, nach rechts, vorderes Bein vor
+leute_zimmermann_rechts_geh_02.png	16x32	Zimmermann, Säge und Stift, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_zimmermann_unten_geh_01.png	16x32	Zimmermann, Säge und Stift, nach unten, linkes Bein vor
+leute_zimmermann_unten_geh_02.png	16x32	Zimmermann, Säge und Stift, nach unten, rechtes Bein vor
+leute_zimmermann_oben.png	16x32	Zimmermann, Säge und Stift, Rückansicht, stehend
+leute_waescherin_rechts_geh_01.png	16x32	Wäscherin, Waschbrett, nach rechts, vorderes Bein vor
+leute_waescherin_rechts_geh_02.png	16x32	Wäscherin, Waschbrett, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_waescherin_unten_geh_01.png	16x32	Wäscherin, Waschbrett, nach unten, linkes Bein vor
+leute_waescherin_unten_geh_02.png	16x32	Wäscherin, Waschbrett, nach unten, rechtes Bein vor
+leute_waescherin_oben.png	16x32	Wäscherin, Waschbrett, Rückansicht, stehend
+leute_gaensehirtin_rechts_geh_01.png	16x32	Gänsehirtin, Weidenrute, nach rechts, vorderes Bein vor
+leute_gaensehirtin_rechts_geh_02.png	16x32	Gänsehirtin, Weidenrute, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_gaensehirtin_unten_geh_01.png	16x32	Gänsehirtin, Weidenrute, nach unten, linkes Bein vor
+leute_gaensehirtin_unten_geh_02.png	16x32	Gänsehirtin, Weidenrute, nach unten, rechtes Bein vor
+leute_gaensehirtin_oben.png	16x32	Gänsehirtin, Weidenrute, Rückansicht, stehend
+leute_schulmeister_rechts_geh_01.png	16x32	Schulmeister, Brille und Buch, nach rechts, vorderes Bein vor
+leute_schulmeister_rechts_geh_02.png	16x32	Schulmeister, Brille und Buch, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_schulmeister_unten_geh_01.png	16x32	Schulmeister, Brille und Buch, nach unten, linkes Bein vor
+leute_schulmeister_unten_geh_02.png	16x32	Schulmeister, Brille und Buch, nach unten, rechtes Bein vor
+leute_schulmeister_oben.png	16x32	Schulmeister, Brille und Buch, Rückansicht, stehend
+leute_baecker_rechts_geh_01.png	16x32	Bäcker, Brotlaib, nach rechts, vorderes Bein vor
+leute_baecker_rechts_geh_02.png	16x32	Bäcker, Brotlaib, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_baecker_unten_geh_01.png	16x32	Bäcker, Brotlaib, nach unten, linkes Bein vor
+leute_baecker_unten_geh_02.png	16x32	Bäcker, Brotlaib, nach unten, rechtes Bein vor
+leute_baecker_oben.png	16x32	Bäcker, Brotlaib, Rückansicht, stehend
+leute_gerber_rechts_geh_01.png	16x32	Gerber, Tierhaut, nach rechts, vorderes Bein vor
+leute_gerber_rechts_geh_02.png	16x32	Gerber, Tierhaut, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_gerber_unten_geh_01.png	16x32	Gerber, Tierhaut, nach unten, linkes Bein vor
+leute_gerber_unten_geh_02.png	16x32	Gerber, Tierhaut, nach unten, rechtes Bein vor
+leute_gerber_oben.png	16x32	Gerber, Tierhaut, Rückansicht, stehend
+leute_toepferin_rechts_geh_01.png	16x32	Töpferin, Tonkrug, nach rechts, vorderes Bein vor
+leute_toepferin_rechts_geh_02.png	16x32	Töpferin, Tonkrug, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_toepferin_unten_geh_01.png	16x32	Töpferin, Tonkrug, nach unten, linkes Bein vor
+leute_toepferin_unten_geh_02.png	16x32	Töpferin, Tonkrug, nach unten, rechtes Bein vor
+leute_toepferin_oben.png	16x32	Töpferin, Tonkrug, Rückansicht, stehend
+leute_kraeuterfrau_rechts_geh_01.png	16x32	Kräuterfrau, Kräuterbündel, nach rechts, vorderes Bein vor
+leute_kraeuterfrau_rechts_geh_02.png	16x32	Kräuterfrau, Kräuterbündel, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_kraeuterfrau_unten_geh_01.png	16x32	Kräuterfrau, Kräuterbündel, nach unten, linkes Bein vor
+leute_kraeuterfrau_unten_geh_02.png	16x32	Kräuterfrau, Kräuterbündel, nach unten, rechtes Bein vor
+leute_kraeuterfrau_oben.png	16x32	Kräuterfrau, Kräuterbündel, Rückansicht, stehend
+leute_kuesterin_rechts_geh_01.png	16x32	Küsterin, Holzkreuz, nach rechts, vorderes Bein vor
+leute_kuesterin_rechts_geh_02.png	16x32	Küsterin, Holzkreuz, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_kuesterin_unten_geh_01.png	16x32	Küsterin, Holzkreuz, nach unten, linkes Bein vor
+leute_kuesterin_unten_geh_02.png	16x32	Küsterin, Holzkreuz, nach unten, rechtes Bein vor
+leute_kuesterin_oben.png	16x32	Küsterin, Holzkreuz, Rückansicht, stehend
+leute_seiler_rechts_geh_01.png	16x32	Seiler, Taurolle, nach rechts, vorderes Bein vor
+leute_seiler_rechts_geh_02.png	16x32	Seiler, Taurolle, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_seiler_unten_geh_01.png	16x32	Seiler, Taurolle, nach unten, linkes Bein vor
+leute_seiler_unten_geh_02.png	16x32	Seiler, Taurolle, nach unten, rechtes Bein vor
+leute_seiler_oben.png	16x32	Seiler, Taurolle, Rückansicht, stehend
+leute_kuefer_rechts_geh_01.png	16x32	Küfer, Holzfass, nach rechts, vorderes Bein vor
+leute_kuefer_rechts_geh_02.png	16x32	Küfer, Holzfass, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_kuefer_unten_geh_01.png	16x32	Küfer, Holzfass, nach unten, linkes Bein vor
+leute_kuefer_unten_geh_02.png	16x32	Küfer, Holzfass, nach unten, rechtes Bein vor
+leute_kuefer_oben.png	16x32	Küfer, Holzfass, Rückansicht, stehend
+leute_schreiberin_rechts_geh_01.png	16x32	Schreiberin, Feder und Papier, nach rechts, vorderes Bein vor
+leute_schreiberin_rechts_geh_02.png	16x32	Schreiberin, Feder und Papier, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_schreiberin_unten_geh_01.png	16x32	Schreiberin, Feder und Papier, nach unten, linkes Bein vor
+leute_schreiberin_unten_geh_02.png	16x32	Schreiberin, Feder und Papier, nach unten, rechtes Bein vor
+leute_schreiberin_oben.png	16x32	Schreiberin, Feder und Papier, Rückansicht, stehend
+leute_waise_rechts_geh_01.png	16x32	Waise, Stoffpuppe, nach rechts, vorderes Bein vor
+leute_waise_rechts_geh_02.png	16x32	Waise, Stoffpuppe, nach rechts, Beine geschlossen und Kopf einen Pixel höher
+leute_waise_unten_geh_01.png	16x32	Waise, Stoffpuppe, nach unten, linkes Bein vor
+leute_waise_unten_geh_02.png	16x32	Waise, Stoffpuppe, nach unten, rechtes Bein vor
+leute_waise_oben.png	16x32	Waise, Stoffpuppe, Rückansicht, stehend

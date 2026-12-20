@@ -34,6 +34,10 @@
     {
       "text": "Spricht jeden mit seinen Vergehen an, die er in den Akten vermutet, und liegt dabei erschreckend oft richtig.",
       "behaviour": "In seiner Nähe kommen Geheimnisse anderer Leute heraus, ob sie wollen oder nicht. Das kostet Vertrauen bei allen, die mit ihm reden."
+    },
+    {
+      "text": "Schiebt bei jeder Aussage einen leeren Schemel neben den Sprecher. Zum Schluss wartet er, bis auch der Schemel zu Ende geredet hat.",
+      "behaviour": "Was er zum leeren Platz hin wiederholt, stammt von einem fehlenden Zeugen. Wer den Wortlaut am Brunnen wiederhört, weiß, zu wem die Aussage gehört."
     }
   ],
   "voice": {
@@ -43,7 +47,19 @@
     "sampleLines": [
       "Vermerk: Der Beschuldigte betritt die Werkstatt, äußert sich nicht. Weiter.",
       "Du hast vorgestern gesagt, die Laterne hält. Ich hab's hier. Wörtlich.",
-      "Das Vergessen ist eine Strafe, keine Krankheit. Das ist aktenkundig."
+      "Das Vergessen ist eine Strafe, keine Krankheit. Das ist aktenkundig.",
+      "Auf die Frage nach dem Befinden erklärt der Schreiber, es gehe. Wohin, ist noch zu erheben.",
+      "Am zweiunddreißigsten März, mittags, fiel mir beim Essen ein Zahn aus. Beweisstück liegt im Napf.",
+      "Du bist zu früh. Der gestrige Tag ist noch nicht unterschrieben.",
+      "Der Regen, der durch das Dach des Hinterzimmers dringt, hat drei Zeugen entlastet. Die Namen sind fort.",
+      "Zur Sache mit der Gans, Blatt neun von sechs. Die Gans ist erschienen. Der Eigentümer säumig.",
+      "Gerlinde Haas verrechnet mir für ein Bett zwei Schlafstellen. Angeblich breite ich mich aus. Es sind die Akten.",
+      "Dass der alte Meister kein Wort darüber verlor, ist aktenkundig. Ich hätte gern gewusst, worüber.",
+      "Halt still, Beschuldigter. Du wirfst mir deinen Schatten genau auf die Stelle, wo der andere gestanden hat.",
+      "Mit diesem Daumen hab ich vierzig Jahre geblättert. Gestern ist mir zum ersten Mal eine Seite entgegengekommen.",
+      "Am Brunnen wird geflüstert. Seit wann, bitte, darf ein Zeuge dem andern ins Ohr aussagen?",
+      "Ich beantrage, für die Dauer der Nacht die Tür offen zu … Nein. Streich das. Schieb vor.",
+      "Heut beim Aufruf hat sich auf meinen Namen keiner gemeldet. Auch der Schreiber nicht. Das gibt zu denken."
     ]
   },
   "voiceRules": {
@@ -83,19 +99,25 @@
       "to": "bewohner:gerlinde-haas",
       "kind": "feud",
       "strength": 3,
-      "note": "Wohnt bei ihr und liest ihr Schankbuch, wenn sie schläft. Sie weiß, dass er es tut. Sie weiß nicht, was er herausgeschrieben hat."
+      "note": "Die Wirtin klemmt vor dem Schlafengehen ein Haar zwischen die Seiten ihres Buchs. Neuerdings ist es ein langes, helles. Seine eigenen taugen nicht mehr als Ersatz."
     },
     {
       "to": "bewohner:ottilie-brandauer",
       "kind": "complicity",
       "strength": 3,
-      "note": "Beide führen Bücher über Leute, die keiner mehr kennt. Sie tauschen Namen, nachts, im Laden."
+      "note": "Die Krämerin liest ihm bei Ladenschluss die Namen vor. Setzt er bei einem zum Nachnamen an, legt sie das Lineal quer über die Zeile und wartet ab, ob er ihn zu Ende bringt."
     },
     {
       "to": "bewohner:wendelin-faehr",
       "kind": "owed",
       "strength": 2,
       "note": "Hat in seinen Akten einen Fährmann, der einen Verurteilten übersetzte, ohne Fährgeld. Er hat es ihm noch nicht gesagt."
+    },
+    {
+      "to": "bewohner:ambros-zehnder",
+      "kind": "feud",
+      "strength": 1,
+      "note": "Der Mesner bezeugt auf jedem Grab, der Betreffende ruhe, und brüllt bei der geringsten Nachfrage den ganzen Friedhof wach. Der Schreiber lässt die Frage offen."
     }
   ],
   "trust": -30,

@@ -1,0 +1,17 @@
+# moebel_korb 16x16
+................
+......kkkk......
+.....keeeek.....
+....kekkkkek....
+...kek....kek...
+..kek......kek..
+.kkekkkkkkkkekk.
+kBBBBBBBBBBBBBBk
+kBBBBBBBBBBBBBBk
+.kBBBBBBBBBBBek.
+.koooooooooooek.
+.kBBBBBBBBBBBek.
+.kBBBBBBBBBBBek.
+.keeeeeeeeeeeek.
+..kkkkkkkkkkkk..
+nnnnnnnnnnnnnnnn

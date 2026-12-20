@@ -1,0 +1,17 @@
+# taste_esc 16x16
+................
+kkkkkkkkkkkkkkkk
+kFwwwwwwwwwwwwFk
+kFddddddddddddFk
+kFddddddddddddFk
+kFddwwwwwdddddFk
+kFddwwddddddddFk
+kFddwwwwddddddFk
+kFddwwdwwdddddFk
+kFddddddwwddddFk
+kFdddddddwwdddFk
+kFddddddddddddFk
+kFFFFFFFFFFFFFFk
+kffffffffffffffk
+kkkkkkkkkkkkkkkk
+................

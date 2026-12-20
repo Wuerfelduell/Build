@@ -1,7 +1,8 @@
+import { zeichenNicht } from "../game/einstieg.ts";
 import { anomalie, kompassText, kompassWert } from "../game/nebel.ts";
 import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, HEAT_LABEL, MOON_LABEL, PHASE_LABEL, PROCESS_LABEL, TAG_LABEL, WEATHER_LABEL, describeLaw, describeObservation, vesselById, type Channel, type Phase, type Reading } from "../magic/index.ts";
 import { LAW_TAGS } from "../magic/grammar/tags.ts";
-import { describeTheory, type Fact, type Theory } from "../game/knowledge.ts";
+import { describeTheory, ideasFrom, type Fact, type Theory } from "../game/knowledge.ts";
 import { addTheory, matName, theoryStatus, writeCodex, type RunState, type TheoryInput, removeTheory } from "../game/run.ts";
 import { button, card, empty, field, h, heading, row, select, type Option } from "./dom.ts";
 import { channelOptions, vesselOptions, type View } from "./views.ts";
@@ -9,6 +10,9 @@ import { channelOptions, vesselOptions, type View } from "./views.ts";
 const phases: Option[] = Object.entries(PHASE_LABEL);
 const stepText = (s: RunState, f: Fact) => f.exp.steps.map(st => `${st.dose}× ${matName(s,st.material)} (${PROCESS_LABEL[st.process]})`).join(" → ");
 const readingText = (r?: Reading) => !r ? "nicht erfasst" : r.masked ? "überdeckt" : r.exact !== undefined ? String(r.exact) : r.bin === 0 ? "still" : `${r.bin === 1 ? "schwach" : "stark"} ${r.sign > 0 ? CHANNEL_WORDS[r.channel].posWord : CHANNEL_WORDS[r.channel].negWord}`;
+/** Sense marks (Codex order 12): one small picture per sense that answered, so a finding can be read at a glance. */
+const sinnBild = (r: Reading) => { const img = document.createElement("img"); img.className = "sinn" + (r.bin === 2 ? " stark" : ""); img.src = `${import.meta.env.BASE_URL}art/notizbuch/sinn_${r.channel}_${r.sign > 0 ? "pos" : "neg"}.png`; img.alt = ""; img.title = `${CHANNEL_LABEL[r.channel]}: ${readingText(r)}`; return img; };
+const sinne = (rs: readonly Reading[]) => { const laut = rs.filter(r => !r.masked && r.sign !== 0 && r.bin !== 0); return laut.length ? h("span", "sinne", ...laut.map(sinnBild)) : null; };
 const effectText = (s: RunState, f: Fact) => {
   const sign = f.obs.effectSign;
   if (!sign) return "träge";
@@ -18,6 +22,8 @@ const effectText = (s: RunState, f: Fact) => {
 
 export class Notebook {
   private selected: number[] = [];
+  /** Set by the app: lays a fact's recipe onto the bench (same ingredients, doses, order, vessel, flame). */
+  onRebrew: ((f: Fact) => void) | null = null;
   private page = "befunde";
   private filters = { material: "", vessel: "", phase: "", effect: "" };
   private draft: Record<string,string> = {kind: "prop", sign: "1", sign2: "1", mode: "stronger", phase: "dawn"};
@@ -25,6 +31,7 @@ export class Notebook {
     const s = v.g.s;
     const sections = [
       ["befunde","Befunde", this.facts(v)],
+      ["uebersicht","Übersicht",this.overview(s)],
       ["theorien","Theorien",this.theories(v)],
       ["kodex","Kodex",this.codex(s)]
     ] as const;
@@ -35,8 +42,29 @@ export class Notebook {
       b.setAttribute("aria-pressed", String(id===this.page)); tabs.append(b);
     }
     const pages = h("div","notebook-pages", ...sections.map(([id,,node])=>h("section","notebook-page "+(id===this.page?"current":""),node)));
-    const comparison=this.compare(s);
+    const comparison=this.compare(s,v);
     return h("section","notebook",heading("Notizbuch"),tabs,comparison?h("section","notebook-comparison "+(this.page==="befunde"?"current":""),comparison):null,pages);
+  }
+  /** What the keeper has seen so far, gathered: every sign and what it means, every ingredient and how it behaved alone.
+   * Only bookkeeping of the facts (nothing the keeper has not observed), so the deduction stays theirs. */
+  private overview(s: RunState) {
+    const signs = new Map<string, number>();
+    for (const f of s.facts) if (f.obs.effectSign) signs.set(f.obs.effectSign, (signs.get(f.obs.effectSign) ?? 0) + 1);
+    const signRows = [...signs].map(([sign, n]) => {
+      const eff = s.world.effects.find((x) => x.signText === sign && s.knownEffects.includes(x.effect));
+      return h("li", eff ? "known" : "", h("strong", "", `„${sign}“`), " · ", eff ? h("span", "success", EFFECTS[eff.effect].name) : h("span", "dim", (() => { const truth = s.world.effects.find((x) => x.signText === sign); const no = truth ? zeichenNicht(s, truth.effect) : []; return no.length ? `nicht: ${no.map((e) => EFFECTS[e].name).join(", ")}` : "Bedeutung noch unbekannt"; })()), h("span", "small dim", ` · ${n}× gesehen`));
+    });
+    const mats = [...new Set([...Object.keys(s.stock).filter((id) => (s.stock[id] ?? 0) > 0), ...s.facts.flatMap((f) => f.exp.steps.map((st) => st.material))])];
+    const triesOf = (id: string) => s.facts.filter((f) => f.exp.steps.some((st) => st.material === id)).length;
+    const matRows = mats.sort((a, b) => triesOf(b) - triesOf(a)).map((id) => {
+      const tries = s.facts.filter((f) => f.exp.steps.some((st) => st.material === id));
+      const alone = [...tries].reverse().find((f) => f.exp.steps.length === 1 && f.exp.steps[0]!.process === "none" && !f.obs.backfire);
+      return h("li", "", h("strong", "", matName(s, id)), h("span", "small dim", ` · in ${tries.length} ${tries.length === 1 ? "Versuch" : "Versuchen"}`),
+        h("p", alone ? "" : "dim small", alone ? `Allein (${alone.exp.steps[0]!.dose} Löffel, ${PHASE_LABEL[alone.exp.cond.phase]}): ${describeObservation(alone.obs)}` : "Noch nie allein gebraut. Ein Versuch mit nur dieser Zutat zeigt, was sie selbst mitbringt."));
+    });
+    return h("div", "overview",
+      h("h3", "", "Zeichen"), signRows.length ? h("ul", "overview-list", ...signRows) : empty("Noch kein Gebräu trug ein Zeichen."),
+      h("h3", "", "Zutaten"), matRows.length ? h("ul", "overview-list", ...matRows) : empty("Noch keine Zutaten."));
   }
   private facts(v: View) {
     const s = v.g.s;
@@ -61,16 +89,19 @@ export class Notebook {
       const selected = this.selected.includes(f.id);
       const b = button("",()=>{this.selected=selected?this.selected.filter(id=>id!==f.id):[...this.selected,f.id].slice(-2);v.refresh();},{cls:"fact "+(selected?"sel":""),key:"fact-"+f.id});
       b.setAttribute("aria-pressed",String(selected));
-      b.append(h("span","fact-top",h("strong","","#"+f.id),h("span","small dim", selected ? "✓ Markiert" : "Vergleichen")),h("span","small dim",`Tag ${f.day} · ${PHASE_LABEL[f.exp.cond.phase]} · ${vesselById(f.exp.vessel).name}${f.exp.probe?" · Probe":""} · ${HEAT_LABEL[f.exp.heat]}`),h("span","recipe",stepText(s,f)),h("span","observation",describeObservation(f.obs)));
+      b.append(h("span","fact-top",h("strong","","Versuch "+(s.facts.indexOf(f)+1)),h("span","small dim", selected ? "✓ Markiert" : "Vergleichen")),h("span","small dim",`Tag ${f.day} · ${PHASE_LABEL[f.exp.cond.phase]} · ${vesselById(f.exp.vessel).name}${f.exp.probe?" · Probe":""} · ${HEAT_LABEL[f.exp.heat]}`),h("span","recipe",stepText(s,f)),h("span","observation",describeObservation(f.obs)));
+      const sn = sinne(f.obs.readings); if (sn) b.append(sn);
       const an = anomalie(s,f), kw = kompassWert(s,f.exp);
       if (an) b.append(h("span",an.wert===null?"small danger":"small success",an.text));
       else if (kw !== null) b.append(h("span","small dim",kompassText(kw)));
       list.append(b);
     }
-    return h("div","page-inner", h("h3","","Befunde ("+s.facts.length+")"), s.facts.length ? filters : null, s.facts.length ? h("p","small dim",`Zwei Befunde markieren · ${this.selected.length}/2`) : null,
+    const marked = s.facts.find(f=>f.id===this.selected.at(-1));
+    const rebrew = marked && this.onRebrew ? row(button(`Versuch ${s.facts.indexOf(marked)+1} auf die Werkbank legen`,()=>this.onRebrew!(marked),{cls:"quiet small",key:"rebrew",title:"Gleiche Zutaten, Mengen, Reihenfolge, Gefäß und Flamme. Brauen musst du an der Werkbank."})) : null;
+    return h("div","page-inner", h("h3","","Befunde ("+s.facts.length+")"), s.facts.length ? filters : null, s.facts.length ? h("p","small dim",`Zwei Befunde markieren · ${this.selected.length}/2`) : null, rebrew,
       filtered.length ? list : empty(s.facts.length ? "Kein Befund passt zu diesen Filtern." : "Noch keine Befunde. Brau etwas."));
   }
-  compare(s: RunState) {
+  compare(s: RunState, v?: View) {
     const [a,b] = this.selected.map(id => s.facts.find(f=>f.id===id));
     if (!a || !b) return null;
     const entries: [string,string,string][] = [
@@ -82,10 +113,18 @@ export class Notebook {
     const chs = new Set([...a.obs.readings,...b.obs.readings].map(r=>r.channel));
     for (const ch of chs) entries.push([CHANNEL_LABEL[ch], readingText(a.obs.readings.find(r=>r.channel===ch)),readingText(b.obs.readings.find(r=>r.channel===ch))]);
     entries.push(["Weitere Zeichen",a.obs.signs.join(" · ")||"–",b.obs.signs.join(" · ")||"–"],["Warnung",a.obs.warning??"–",b.obs.warning??"–"],["Rückschlag",a.obs.backfire??"–",b.obs.backfire??"–"]);
-    const table=h("table","comparison",h("caption","","Vergleich"),h("thead","",h("tr","",h("th","","Merkmal"),h("th","","#"+a.id),h("th","","#"+b.id))));
-    table.append(h("tbody","",...entries.map(([label,left,right])=>h("tr",left!==right?"different":"",h("th","",label),h("td","",left),h("td","",right)))));
-    return h("div","compare-wrap",table,h("p","small dim","Gold hinterlegt: unterschiedlich."));
+    const table=h("table","comparison",h("caption","","Vergleich"),h("thead","",h("tr","",h("th","","Merkmal"),h("th","","Versuch "+(s.facts.indexOf(a)+1)),h("th","","Versuch "+(s.facts.indexOf(b)+1)))));
+    table.append(h("tbody","",...entries.map(([label,left,right])=>{
+      const ch=[...chs].find(c=>CHANNEL_LABEL[c]===label), ra=ch&&a.obs.readings.find(r=>r.channel===ch), rb=ch&&b.obs.readings.find(r=>r.channel===ch);
+      const cell=(text:string,r?:Reading|"")=>h("td","",r&&!r.masked&&r.sign!==0&&r.bin!==0?sinnBild(r):null,text);
+      return h("tr",left!==right?"different":"",h("th","",label),cell(left,ra),cell(right,rb));
+    })));
+    const ideas = v ? ideasFrom(a, b, s.theories, (t) => theoryStatus(s, { ...t, id: -1 } as Theory).status !== "widerlegt") : [];
+    const ideaBox = ideas.length ? h("div","compare-ideas",h("p","small","Nur eins ist anders. Daraus ließe sich vermuten:"),
+      ...ideas.map(t=>button(describeTheory(t as Theory,s.world,ch=>CHANNEL_LABEL[ch],id=>matName(s,id)),()=>{addTheory(s,t);this.page="theorien";v!.changed("Als Theorie angepinnt. Unter Theorien siehst du, ob die Befunde sie stützen.","info");},{cls:"quiet small",key:"idea-"+JSON.stringify(t)}))) : null;
+    return h("div","compare-wrap",table,h("p","small dim","Gold hinterlegt: unterschiedlich."),ideaBox);
   }
+
   private theories(v: View) {
     const s = v.g.s;
     const items = s.theories.map(t=>{

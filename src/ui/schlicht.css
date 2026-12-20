@@ -1,0 +1,49 @@
+/* The simple UI set from Codex order 04 (public/ui/schlicht): nine-slice frames at twice their pixel size.
+   Loaded after style.css; only frames and dividers change, layout and colours stay there. */
+:root {--px:2px}
+#panel,.kbox,.combatant,.card,#toast>div,#prompt,.leitfaden,button,select,textarea,h3,#hud {image-rendering:pixelated}
+
+#panel {border:16px solid transparent;border-image:url(/ui/schlicht/rah_fenster.png) 8 fill / 16px stretch;border-radius:0;background:none;box-shadow:-10px 0 35px var(--shadow)}
+.kbox {border:16px solid transparent;border-image:url(/ui/schlicht/rah_kampfkasten.png) 8 fill / 16px stretch;border-radius:0;background:none}
+.card,.combatant {border:16px solid transparent;border-image:url(/ui/schlicht/rah_karte.png) 8 fill / 16px stretch;border-radius:0;background:none;padding:0 2px}
+.combatant.foe.boss {border-image-source:url(/ui/schlicht/rah_karte-gefahr.png)}
+#toast>div,#prompt {border:16px solid transparent;border-image:url(/ui/schlicht/rah_tooltip.png) 8 fill / 16px stretch;border-radius:0;background:none;padding:0 4px}
+#toast [data-kind] {border-color:transparent}
+#toast [data-kind=danger] {border-image-source:url(/ui/schlicht/rah_karte-gefahr.png)}
+#toast [data-kind=win] {border-image-source:url(/ui/schlicht/rah_karte-gold.png)}
+.leitfaden {border:16px solid transparent;border-image:url(/ui/schlicht/rah_notiz-zettel.png) 8 fill / 16px stretch;border-radius:0;background:none;padding:0 2px}
+
+button {border:8px solid transparent;border-image:url(/ui/schlicht/knp_neben_normal.png) 4 fill / 8px stretch;border-radius:0;background:none;padding:.2rem .4rem}
+@media (hover:hover) {button:hover:not(:disabled) {background:none;border-color:transparent;border-image-source:url(/ui/schlicht/knp_neben_hover.png)}}
+button:active:not(:disabled) {border-image-source:url(/ui/schlicht/knp_neben_gedrueckt.png)}
+button:disabled {background:none;border-color:transparent;border-image-source:url(/ui/schlicht/knp_neben_gesperrt.png)}
+button.primary {background:none;color:var(--ink);border-color:transparent;border-image-source:url(/ui/schlicht/knp_haupt_normal.png)}
+@media (hover:hover) {button.primary:hover:not(:disabled) {background:none;color:var(--ink);border-image-source:url(/ui/schlicht/knp_haupt_hover.png)}}
+button.primary:active:not(:disabled) {border-image-source:url(/ui/schlicht/knp_haupt_gedrueckt.png)}
+button.primary:disabled {background:none;border-color:transparent;border-image-source:url(/ui/schlicht/knp_haupt_gesperrt.png)}
+.primary kbd {color:var(--ink);border-color:var(--line)}
+.book-tabs button.on,.subtabs button.on {background:none;border-color:transparent;box-shadow:none;border-image-source:url(/ui/schlicht/knp_haupt_normal.png)}
+select,textarea {border:16px solid transparent;border-image:url(/ui/schlicht/rah_feld.png) 8 fill / 16px stretch;border-radius:0;background:none;padding:0 2px}
+
+h3 {border-bottom:4px solid transparent;border-image:url(/ui/schlicht/trenner_waagrecht.png) 0 0 4 0 / 0 0 4px 0 round}
+#hud {border-bottom:4px solid transparent;border-image:url(/ui/schlicht/trenner_waagrecht.png) 0 0 4 0 / 0 0 4px 0 round}
+
+/* Brewing signs at the bench: three frames, one after the other */
+.brau-anim {position:relative;display:inline-block;width:48px;height:48px}
+.brau-anim img {position:absolute;inset:0;width:48px;height:48px;image-rendering:pixelated;opacity:0;animation:brau-bild .9s steps(1) infinite}
+.brau-anim img:nth-child(2) {animation-delay:.3s}
+.brau-anim img:nth-child(3) {animation-delay:.6s}
+@keyframes brau-bild {0% {opacity:1} 33.4% {opacity:0} 100% {opacity:0}}
+.brew-mark:has(.brau-anim) {width:auto;height:auto;display:flex;gap:2px;padding:4px 8px;border-radius:8px}
+
+/* Event signs in the notes at the bottom: four frames */
+#toast>div {display:flex;align-items:center;gap:8px}
+.ereignis-anim {position:relative;flex:0 0 32px;width:32px;height:32px}
+.ereignis-anim img {position:absolute;inset:0;width:32px;height:32px;image-rendering:pixelated;opacity:0;animation:ereignis-bild 1.2s steps(1) infinite}
+.ereignis-anim img:nth-child(2) {animation-delay:.3s}
+.ereignis-anim img:nth-child(3) {animation-delay:.6s}
+.ereignis-anim img:nth-child(4) {animation-delay:.9s}
+@keyframes ereignis-bild {0% {opacity:1} 25.1% {opacity:0} 100% {opacity:0}}
+.brau-anim.still img {animation:none;opacity:1}
+.brau-anim.feuer-bild {display:block;width:96px;height:96px;margin:8px auto}
+.brau-anim.feuer-bild img {width:96px;height:96px}

@@ -1,7 +1,7 @@
 // The notebook's reasoning (MAGIC.md 10): facts are logged observations, theories are law-shaped guesses with a
 // computed status. A theory is a predicate on worlds; its status comes from which nearby worlds (the truth and
 // single changes of it) are still consistent with every fact the keeper has logged.
-import { brew, observe, obsKey, templateOf, type Channel, type EffectId, type Experiment, type Law, type Observation, type Phase, type World } from "../magic/index.ts";
+import { brew, observe, obsKey, templateOf, vesselById, type Channel, type EffectId, type Experiment, type Law, type Observation, type Phase, type World } from "../magic/index.ts";
 
 export type FactOptions = { readonly instruments: readonly Channel[]; readonly known: readonly EffectId[] };
 export type Fact = {
@@ -150,8 +150,38 @@ export function describeTheory(t: Theory, world: World, label: (ch: Channel) => 
     case "gate": return `Nur bei ${phase(t.phase)} wirkt ${label(t.channel)}.`;
     case "shift": return `Bei ${phase(t.phase)} kommt ${sign(t.sign, t.channel)} hinzu.`;
     case "threshold": return `Viel ${sign(t.sign, t.channel)} bringt ${sign(t.tsign, t.target)} mit sich.`;
-    case "vessel": return `Im ${t.vessel === "clay" ? "Tonschale" : t.vessel === "iron" ? "Eisentopf" : t.vessel} wird ${label(t.channel)} ${t.mode === "stronger" ? "stärker" : "still"}.`;
+    case "vessel": return `${vesselById(t.vessel)?.name ?? t.vessel}: ${label(t.channel)} wird darin ${t.mode === "stronger" ? "stärker" : "still"}.`;
     case "catalyst": return `Ein wenig ${t.tag} verdoppelt ${label(t.channel)}.`;
   }
   void world;
 }
+
+/** Theories a careful keeper could draw from two brews that differ in one thing only (same ingredients, doses and flame):
+ * the time of day or the vessel. Built from the two observations alone, never from the world's laws, so they can be
+ * wrong; the notebook tests them like any other guess. Leaves out what is already pinned and what keep() rejects
+ * (the notebook drops guesses the facts already refute). */
+export function ideasFrom(a: Fact, b: Fact, pinned: readonly Theory[], keep: (t: TheoryIdea) => boolean = () => true): TheoryIdea[] {
+  if (a.obs.backfire || b.obs.backfire) return [];
+  if (JSON.stringify(a.exp.steps) !== JSON.stringify(b.exp.steps) || a.exp.heat !== b.exp.heat) return [];
+  const phaseDiff = a.exp.cond.phase !== b.exp.cond.phase, vesselDiff = a.exp.vessel !== b.exp.vessel;
+  if (phaseDiff === vesselDiff) return [];
+  const out: TheoryIdea[] = [];
+  for (const rb of b.obs.readings) {
+    const ra = a.obs.readings.find((r) => r.channel === rb.channel);
+    if (!ra || ra.masked || rb.masked || (ra.bin === rb.bin && ra.sign === rb.sign)) continue;
+    // hi: the brew where the sense shows more
+    const [lo, hi, fl, fh] = rb.bin > ra.bin ? [ra, rb, a, b] : [rb, ra, b, a];
+    if (phaseDiff) {
+      if (lo.bin === 0) out.push({ kind: "gate", channel: hi.channel, phase: fh.exp.cond.phase });
+      else if (hi.sign !== 0) out.push({ kind: "shift", channel: hi.channel, phase: fh.exp.cond.phase, sign: hi.sign > 0 ? 1 : -1 });
+    } else {
+      out.push({ kind: "vessel", channel: hi.channel, vessel: fh.exp.vessel, mode: "stronger" });
+      if (lo.bin === 0) out.push({ kind: "vessel", channel: hi.channel, vessel: fl.exp.vessel, mode: "silent" });
+    }
+  }
+  const key = (t: object) => JSON.stringify(Object.entries(t).filter(([k]) => k !== "id").sort());
+  const have = new Set(pinned.map(key));
+  return out.filter((t) => !have.has(key(t)) && keep(t)).slice(0, 4);
+}
+
+export type TheoryIdea = Theory extends infer T ? (T extends Theory ? Omit<T, "id"> : never) : never;

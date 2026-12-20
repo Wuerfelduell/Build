@@ -1,0 +1,60 @@
+/* Feel of the panels and station screens: presses, picks, the brew result revealed. Only transform, filter, opacity
+   and shadows, so the pixel frames from schlicht.css (border-image) stay untouched. */
+button:not(:disabled) {transition: transform .08s ease-out, filter .12s ease-out}
+button:not(:disabled):hover {filter: brightness(1.12)}
+button:not(:disabled):active {transform: translateY(1px) scale(.97); filter: brightness(.92)}
+
+/* Ingredients lift under the pointer; the one just taken pulses */
+.ingredient:not(:disabled):hover {transform: translateY(-2px)}
+.ingredient:not(:disabled):hover .icon {transform: scale(1.12) rotate(-4deg); transition: transform .15s}
+.ingredient.genommen {animation: genommen .35s ease-out}
+@keyframes genommen {0% {filter: brightness(1.6)} 100% {filter: none}}
+.ingredient.genommen .quantity {animation: menge .4s ease-out}
+@keyframes menge {0% {transform: scale(1.6); color: #e0705f} 100% {transform: none}}
+
+/* A step drops into the vessel */
+.step.neu {animation: hinein .32s cubic-bezier(.2,1.5,.4,1)}
+@keyframes hinein {from {transform: translateY(-14px) scale(.9); opacity: 0} to {transform: none; opacity: 1}}
+
+/* The brew result: the mark bubbles up, then the text, then the sign */
+.result.frisch {animation: ergebnis .45s ease-out}
+.result.frisch .brew-mark {animation: blubb .7s cubic-bezier(.2,1.6,.4,1)}
+.result.frisch > :not(.brew-mark) {animation: auftauchen .5s ease-out backwards}
+.result.frisch > :nth-child(2) {animation-delay: .15s}
+.result.frisch > :nth-child(3) {animation-delay: .3s}
+.result.frisch > :nth-child(4) {animation-delay: .45s}
+.result.frisch > :nth-child(5) {animation-delay: .6s}
+.result.frisch > :nth-child(n+6) {animation-delay: .75s}
+.result.frisch.bad {animation: ergebnis .45s ease-out, rueckschlag .4s .1s}
+@keyframes ergebnis {from {opacity: 0; transform: translateY(10px)} to {opacity: 1; transform: none}}
+@keyframes blubb {0% {transform: scale(.3); opacity: 0} 60% {transform: scale(1.15)} 100% {transform: none; opacity: 1}}
+@keyframes auftauchen {from {opacity: 0; filter: blur(3px)} to {opacity: 1; filter: none}}
+@keyframes rueckschlag {0%,100% {translate: 0} 20% {translate: -6px} 40% {translate: 5px} 60% {translate: -3px} 80% {translate: 2px}}
+/* A potion that carries a sign: a slow golden shimmer */
+.sign-yes {background: linear-gradient(100deg, transparent 30%, rgba(217,197,106,.18) 50%, transparent 70%) 0 0 / 250% 100% no-repeat; animation: schimmer 2.8s ease-in-out infinite}
+@keyframes schimmer {from {background-position: 120% 0} to {background-position: -120% 0}}
+
+/* Panel tabs and cards: a soft rise on hover */
+.card {transition: transform .15s ease-out, box-shadow .15s}
+.card:hover {transform: translateY(-1px)}
+
+@media (prefers-reduced-motion: reduce) {
+  button, .ingredient, .card {transition: none}
+  .ingredient.genommen, .step.neu, .result.frisch, .result.frisch *, .sign-yes {animation: none}
+}
+
+/* Item cards: the name wraps at word breaks (hyphenated), the price sits under it instead of squeezing it */
+.item-head {display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:8px; row-gap:1px; align-items:center}
+.item-head > :first-child:is(img,svg) {grid-row:span 2}
+.item-head strong {overflow-wrap:normal; hyphens:auto; line-height:1.2}
+.item-head > .dim {grid-column:2}
+/* What you cannot afford or do yet reads as such */
+button:disabled {filter: saturate(.35) brightness(.72); cursor: not-allowed}
+
+/* A page (welcome, help, first fight) stands alone: banner, toasts, guide and the E prompt step back behind it */
+body:has(.seite) :is(.ortsbanner, #toast, .leitfaden, #prompt) {opacity:0; transition: opacity .3s}
+.seite {animation: seite-dunkel .35s ease-out}
+.seite-page {animation: seite-auf .45s cubic-bezier(.2,1.2,.4,1)}
+@keyframes seite-dunkel {from {background: transparent}}
+@keyframes seite-auf {from {opacity:0; transform: translateY(10px) scale(.985)}}
+@media (prefers-reduced-motion: reduce) {.seite, .seite-page {animation:none}}

@@ -8,7 +8,31 @@ Grundlage ist MAGIC.md Abschnitt 18 (Schaden ist Physik: jeder Pol jeder wachen 
 - `npm run loesbar`: der volle Lösbarkeits-Check. Pro Ring jetzt auch `Boss 5/5 (ungeschwächt x/5)`.
 - Ein Wesen, das der Bot mit den in diesem Ring brau­baren Wurftränken nicht schlägt, kommt so nie ins Spiel: `spawnCreature`/`spawnBoss` würfeln neu oder schwächen es, bis er gewinnt (Seb: alles muss lösbar sein).
 
-Der Bot spielt fair, nicht perfekt: gutes Timing, pariert jeden zweiten Schlag, weicht dem angekündigten schweren Schlag aus, verschwendet keine Tränke auf eine Kruste oder ein geschwundenes Wesen, wirft Besänftigen/Abwehren, wenn ein schwerer Schlag kommt. Höchstens `BOT.maxPotions` Tränke (Bosse `+ BOT.bossExtra`).
+Der Bot spielt fair, nicht perfekt: gutes Timing (nie genau), pariert jeden zweiten Schlag, weicht dem angekündigten schweren Schlag aus (parieren geht da nicht), verschwendet keine Tränke auf eine Kruste oder ein geschwundenes Wesen, wirft Besänftigen/Abwehren, wenn ein schwerer Schlag kommt. Höchstens `BOT.maxPotions` Tränke (Bosse `+ BOT.bossExtra`).
+
+## Der Zug (wie in Nebelakten)
+
+Der Ablauf folgt Nebelakten (`src/core/Combat.js`, `CombatGegner.js`, `kampfWerte.js` dort):
+
+- **Dein Zug:** Zuschlagen (Leertaste) läuft über den Taktbalken. Dunkelgrün gut, hellgrün genau, der kleine rote Kern in der Mitte ist ein **Meistertreffer** (× `GRADE_MULT.meister`). Ein Schlag gibt `apPerStrike` Sammlung, ein genauer oder Meistertreffer `apPerPerfect`. Fläschchen kosten Sammlung.
+- **Ansage:** Über dem Wesen steht, was es als Nächstes tut, wie in Nebelakten mit Namen der Attacke, Zahl der Schläge, Schadensart und Schaden je Schlag („Als Nächstes: Nasser Griff (2 Schläge) · Glut 3 · Frost 2“) und Warnungen („⚠ nicht parierbar, ausweichen!“, „in Rage: setzt nach!“, „Treffer heilen es“). Die Anzeige ist immer der aktuelle Stand: Wirfst du Besänftigen, steht dort, dass es sich nicht rührt. Hast du etwas getrunken, steht bei jedem Schlag, ob dein Trank ihn **fängt** (gleiches Vorzeichen) oder **schlimmer macht** (Gegenpol). Das macht Trinken zu einer echten Entscheidung.
+- **Gegnerzug am Stück:** Ansage, kurze Pause (`telegraph`), dann ein Ring je Schlag. Ein Ring erscheint erst, wenn der vorige eingeschlagen hat (`ringGap`). Jeder Ring schließt sich mit eigener Kurve (`RING_CURVES`: linear, schnell-langsam, stocken, Finte …). Gewöhnliche Wesen nutzen die sanften fünf (`RING_CURVES_SANFT`), Bosse alle und wechselnde Takte (`RHYTHMS`: anziehen, bremsen, zögern, Salve). Vorlauf: erster Ring `ringLeadFirst`, Folgeringe `ringLeadFollow`, Locken verlängert ihn.
+- **Abwehr wie in Nebelakten:** **Leertaste weicht aus** (± `WINDOW.dodge`), **F pariert** (± `WINDOW.parry`, gibt Sammlung und einen kleinen Konter). Zu frühe Drücke (mehr als `earlyLimit` vor dem Einschlag) zählen noch nicht.
+- **Der schwere Schlag** (nach „holt aus“) kommt als langer, gerader, goldener Ring (`heavyLead`) und ist **nicht parierbar**: nur Ausweichen, Besänftigen/Abwehren/Vergessen vorher, oder einstecken.
+- **Gegenschlag:** Alle Schläge einer Runde pariert (auch vom Bann abgehalten) → am Rundenende ein voller Schlag (`riposteMult`), mit Salbe, wenn der Stock gesalbt ist.
+- **Bosse in ihrer letzten Gestalt** hängen manchmal einen Schlag an (`followupChance`, Ansage „in Rage: setzt nach!“).
+- **Stil:** Fällt das Wesen durch einen Meistertreffer, einen Gegenschlag oder einen Konter beim Parieren, liegt `BEUTE.styleBonus` mehr von der letzten Zutat da.
+- **Ergebnis:** Nach dem Kampf stehen Runden, ausgeteilter und eingesteckter Schaden, Paraden, Gegenschläge und die Beute. Ein **sauberer Sieg** (kein Schaden eingesteckt) lässt `BEUTE.cleanBonus` mehr von der ersten Zutat liegen.
+
+Attackennamen: `strike` je Wesen in `wesen.ts`, sonst `ATTACK_NAME` je Absicht.
+
+## Wer was kann (neue Bewegungen, 2026-12-20)
+
+Ring 0 bleibt zum Lernen schlicht (nur die Flutmutter wütet in ihrer letzten Gestalt). Ring 1 zehrt (Nachhallding, Lichtfresserin, Stimmlose), der Hunger wütet in seiner letzten Gestalt statt eines Extraschlags. Ring 2: der Zählende und die Krähenmutter wüten. Ring 3 spiegelt (Gesichtsloser in Gestalt 2, Spiegelmann oft), das Gliederbündel wütet zuletzt. Der Nebelkern spiegelt in Gestalt 3 und wütet in Gestalt 4.
+
+## Boss-Balance (2026-12-20)
+
+Die Bosse in Ring 2 bis 4 töteten den Bot fast immer in drei Treffern (24 Leben gegen bis zu 8 je Schlag) und wurden deshalb fast immer automatisch geschwächt. Geändert in `wesen.ts`: Krähenmutter Schaden 1.05 → 0.85; Spiegelmann Leben 2.5 → 2.0, Schaden 1.05 → 0.8; Nebelkern Leben 2.3 → 1.7, Schaden 0.8 → 0.6. Ungeschwächt schlägt der Bot sie jetzt (10 Welten × 5 Wetter): Krähenmutter 45/50, Spiegelmann 50/50, Nebelkern 45/50 (vorher etwa 30/50, 15/50, 5/50). Die automatische Schwächung bleibt als Sicherheitsnetz.
 
 ## Phasen (gegen One-Shots)
 
@@ -33,12 +57,15 @@ Am Ende jeder Runde sagt das Wesen an, was es als Nächstes tut (`intentOf(f)`, 
 |---|---|---|
 | `schlag` | normale Schläge | parieren, ausweichen |
 | `sammeln` | kein Schlag, nächste Runde `schwer` | Besänftigen, Abwehren, Vergessen werfen, oder ausweichen |
-| `schwer` | ein Schlag × `heavyMult` auf seine stärkste Achse | ausweichen |
+| `schwer` | ein Schlag × `heavyMult` auf seine stärkste Achse, nicht parierbar | ausweichen |
 | `haut` | deine Treffer diese Runde × `hautMult` | zuschlagen (Sammlung holen), Öffnen werfen |
 | `ruf` | ein Echo mehr (bis `echoMax`), jedes schlägt jede Runde schwach | Rauch (alle weg), Pulver (eins weg), Verstummen, Trennen |
 | `saugen` | seine Schläge heilen es | Versiegeln, gut abwehren |
 | `schwinden` | Schläge und Würfe gehen durch es durch, nur Rauch hält | Sammlung holen, Rauch, Enthüllen/Binden/Versiegeln |
 | `fluch` | ein Schlag, der einen Fluch hinterlässt | Bewahren trinken, Läutern trinken |
+| `spiegeln` | ein Schlag; ein Wurf in dieser Runde fliegt zu dir zurück (× `mirrorMult`) | nicht werfen (zuschlagen, trinken, salben), oder vorher Enthüllen: dann siehst du durch die Spiegel |
+| `zehren` | seine Schläge nehmen dir je `zehrAp` Sammlung, wenn sie treffen | Sammlung vorher ausgeben, abwehren, Verstummen |
+| `wueten` | `wuetenExtra` Schläge mehr zu je × `wuetenMult`, schnelle Salve | alle parieren = Gegenschlag; Binden macht daraus normale Schläge |
 
 Flüche auf dir (`KAMPF.curseTurns` Runden): **Fäule** (Leben pro Runde), **Klamm** (Schläge bringen keine Sammlung), **Taub** (du kannst das Wesen und seine Absicht nicht lesen).
 

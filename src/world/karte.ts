@@ -20,6 +20,8 @@ export type Spot = {
   readonly x: number; readonly y: number; // tile coordinates
   readonly index?: number;
   readonly label: string;
+  /** For kind "station": the tiles the station stands on (the art is drawn over them). */
+  readonly area?: { x: number; y: number; w: number; h: number };
 };
 
 export type Karte = {
@@ -126,7 +128,7 @@ export function makeWerkstatt(): Karte {
   k.spots.push({ kind: "ausgang", x: door.x, y: door.y - 1, label: "Hinaus nach Letzthof" });
   const put = (station: StationId, label: string, tile: number, tx: number, ty: number, sx: number, sy: number, tw = 1, th = 1) => {
     rect(k, tx, ty, tw, th, tile);
-    k.spots.push({ kind: "station", station, x: sx, y: sy, label });
+    k.spots.push({ kind: "station", station, x: sx, y: sy, label, area: { x: tx, y: ty, w: tw, h: th } });
   };
   // Back wall: fire, bench, mortar; right wall: shelf, still, ice chest; left wall: measuring table, fire bowl, soaking tub;
   // front corners: grave box and moon window

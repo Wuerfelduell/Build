@@ -1,0 +1,107 @@
+// Gespräch screen (at a villager, E) and the Chronik book (L): the HTML side of src/game/gespraech.ts.
+import "./gespraech.css";
+import { BALANCE } from "../game/balance.ts";
+import { braucht, chronik, faeden, gerufen, geheimnisStand, reden, themen, vertrauenWort, type Antwort } from "../game/gespraech.ts";
+import { whereAt } from "../dorf/routine.ts";
+import { phase, villagerOf } from "../game/run.ts";
+import { button, card, details, empty, h, heading, meter } from "./dom.ts";
+import { icon } from "./icons.ts";
+import { figurOf } from "../world/kunst-wahl.ts";
+import type { View } from "./views.ts";
+
+const TIME = { dawn: "dawn", day: "day", dusk: "dusk", night: "night" } as const;
+
+/** One line of a talk: quoted speech as a quote, everything else as narration. */
+const zeile = (z: string) => (z.startsWith("„") ? h("blockquote", "", z) : h("p", "small erzaehlt", z));
+
+export class Gespraech {
+  private wer: string | null = null;
+  /** Who the keeper is talking to (for the goodbye when walking away). */
+  get mit(): string | null { return this.wer; }
+  private verlauf: Antwort[] = [];
+
+  /** A new talk begins (the screen opens): earlier lines go, the greeting and what happened on arrival come first. */
+  beginne(villagerId: string, auftakt: readonly Antwort[]) {
+    this.wer = villagerId;
+    this.verlauf = [...auftakt];
+  }
+
+  render(v: View, anliegen: (v: View, focus: string) => HTMLElement): HTMLElement {
+    const { g } = v, s = g.s, c = g.c;
+    const def = this.wer ? villagerOf(c, this.wer) : undefined;
+    const vs = this.wer ? s.villagers.find((x) => x.id === this.wer) : undefined;
+    if (!def || !vs || vs.lost) return h("section", "gespraech", heading("Gespräch"), empty("Hier ist niemand mehr."));
+    const does = gerufen(s, def.id) ? "schläft im Gehen, auf dem Weg zum Nebelrand" : whereAt(def, TIME[phase(s)]).does;
+    const kopf = card(
+      h("div", "person-head", bildnis(def.id, def as { sex?: string; age?: number }), h("div", "", h("h3", "", def.name), h("span", "dim", def.trade)),
+        h("span", "small vertrauen", vertrauenWort(vs.trust))),
+      meter(vs.trust + 100, 200, "trust-meter", "Vertrauen"),
+      does ? h("p", "small dim", "Gerade: " + does) : null,
+    );
+    const verlauf = h("div", "speech gespraech-verlauf", ...this.verlauf.flatMap((a) => a.zeilen.map((z) => { const el = zeile(z); el.classList.add("k-" + a.kind); return el; })));
+    const liste = themen(s, c, def.id);
+    const knöpfe = h("div", "themen", ...liste.map((t) => h("div", "thema",
+      button(t.label, () => {
+        const a = reden(s, c, def.id, t.id);
+        this.verlauf.push({ zeilen: [`Du: ${t.label}`], kind: "info" }, a);
+        if (this.verlauf.length > 24) this.verlauf.splice(0, this.verlauf.length - 24);
+        v.changed();
+        const box = document.querySelector(".gespraech-verlauf");
+        box?.lastElementChild?.scrollIntoView({ block: "nearest" });
+      }, { disabled: !t.offen, key: "thema-" + t.id }),
+      !t.offen && t.warum ? h("span", "small dim", t.warum) : null)));
+    return h("section", "gespraech", heading("Gespräch"), kopf, verlauf, knöpfe, anliegen(v, def.id));
+  }
+}
+
+/** The Chronik: what you know about everyone in Letzthof. A book: open anywhere (L). */
+export function chronikBuch(v: View): HTMLElement {
+  const { g } = v, s = g.s, c = g.c;
+  const stand = geheimnisStand(s, c);
+  const leute = chronik(s, c);
+  const L = BALANCE.leute;
+  return h("section", "chronik", heading("Leute", `Geheimnisse: ${stand.known} von ${stand.total}. Hilf den Leuten, rede jeden Tag mit ihnen, und sieh hin, was sie zu welcher Stunde tun.`),
+    (() => {
+      const fs = faeden(s, c);
+      const ganz = fs.filter((f) => f.ganz).length;
+      return card(h("h3", "", `Fäden ${ganz}/${fs.length}`), h("p", "small dim", "Manche Geheimnisse gehören zusammen. Kennst du alle Teile, fügt sich ein Faden."),
+        ...(() => { const n = fs.filter((f) => !f.ganz && !f.known && !f.gross).length; return n > 1 ? [h("p", "small dim", `${n} Fäden, von denen du noch keinen Teil kennst.`)] : []; })(),
+        ...fs.filter((f) => f.ganz || f.known || f.gross || fs.filter((g) => !g.ganz && !g.known && !g.gross).length <= 1).map((f) => f.ganz
+          ? h("div", "faden ganz", h("strong", "", (f.gross ? "★ " : "") + f.name), h("p", "small geheimnis", f.erkenntnis ?? ""))
+          : h("p", "small " + (f.known ? "spur" : "dim"), (f.gross ? "★ " : "") + (f.known ? `${f.name}: ${f.known} von ${f.total} Teilen (${f.wer.join(", ")} …)${f.naechst ? ` Vielleicht weiß ${f.naechst} mehr.` : ""}` : f.gross ? `Etwas Großes, ${f.total} Teile. Es hat mit dem Nebel selbst zu tun.` : `Ein Faden, ${f.total} Teile. Noch kennst du keinen.`))));
+    })(),
+    ...leute.map((e) => {
+      const node = card(
+        h("div", "person-head", e.lost ? icon("lock") : bildnis(e.id, c.villagers.find((x) => x.id === e.id) as { sex?: string; age?: number } | undefined), h("div", "", h("h3", "", e.name), h("span", "dim", e.lost ? "vergessen" : e.trade)),
+          e.lost ? null : h("span", "small vertrauen", e.wort)),
+        e.lost ? h("p", "small dim", "Der Nebel hat dieses Haus genommen. Du weißt nicht mehr genau, wer hier gewohnt hat.") : meter(e.trust + 100, 200, "trust-meter", "Vertrauen"),
+      );
+      if (e.lost) { node.classList.add("vergessen"); return node; }
+      if (e.ganz) node.append(h("p", "small hilft", "Ganz erzählt."));
+      if (e.gabe) node.append(h("p", "small hilft", `Hat etwas für dich. Rede mit ${e.name.split(" ")[0]}.`));
+      const known = e.geheimnisse.filter((x) => x.known);
+      const offen = e.geheimnisse.length - known.length;
+      node.append(h("h4", "", `Geheimnisse ${known.length}/${e.geheimnisse.length}`));
+      for (const k of known) node.append(h("p", "small geheimnis", k.text));
+      for (const f of e.folgen) node.append(h("p", "small hilft", `Da steckt noch etwas drin. Im Gespräch: „${f}“ (${braucht(L.folgeAb)}).`));
+      for (const sp of e.spuren) node.append(h("p", "small spur", `Gesehen: ${sp} Was hat das zu bedeuten? (Fragen ${braucht(L.gesehenAb)})`));
+      for (const a of e.ahnungen) node.append(h("p", "small spur", a));
+      if (e.behauptung) node.append(h("p", "small " + (e.behauptung.gestanden ? "dim" : e.behauptung.gelogen ? "danger" : ""),
+        `Behauptet: „${e.behauptung.text}“ ` + (e.behauptung.gestanden ? "(Hat es zugegeben.)" : e.behauptung.gelogen ? `(Gelogen. Halt es vor, ${braucht(L.beichteAb)}.)` : "")));
+      if (offen && !e.spuren.length) node.append(h("p", "small dim", offen === 1 ? "Da ist noch etwas." : `Da ist noch mehr. ${offen} Dinge.`));
+      if (e.hinweise.length) node.append(details(`Über die Magie (${e.hinweise.length})`, e.hinweise.map((x) => h("p", "small " + (x.urteil === "falsch" ? "danger" : x.urteil === "wahr" ? "hilft" : ""), x.text + (x.urteil === "wahr" ? " ✓ stimmt" : x.urteil === "halb" ? " ✓ stimmt, aber nur halb" : x.urteil === "falsch" ? " ✗ stimmt so nicht" : "")))));
+      if (e.gehoert.length) node.append(details(`Gehört (${e.gehoert.length})`, e.gehoert.map((x) => h("p", "small", x))));
+      return node;
+    }),
+    leute.length ? null : empty("Niemand. Nur Nebel."));
+}
+
+/** The person's own figure from the village (Codex order 08), standing in a small lit niche at the head of the talk. */
+export function bildnis(id: string, def?: { sex?: string; age?: number }) {
+  const img = document.createElement("img");
+  img.className = "bildnis";
+  img.alt = "";
+  img.src = `${import.meta.env.BASE_URL}art/figuren/${figurOf(id, def)}.png`;
+  img.onerror = () => img.replaceWith(icon("hand"));
+  return h("span", "bildnis-rahmen", img);
+}
