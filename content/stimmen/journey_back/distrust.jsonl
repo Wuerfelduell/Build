@@ -1,1 +1,40 @@
 {"id":"journey_back.distrust.any.00002","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Du warst länger weg, als der Weg lang ist. Was hast du {AmZiel} gemacht?"}
+{"id":"journey_back.distrust.any.00242","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Wie sah der Boden {AmZiel} aus? Zeig die Sohlen."}
+{"id":"journey_back.distrust.any.00243","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Hat dich {AmZiel} jemand reden gehört?"}
+{"id":"journey_back.distrust.any.00244","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Nenn mir das letzte Zeichen vor dem Abzweig {ZumZiel}."}
+{"id":"journey_back.distrust.any.00245","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Wieso fragst du, ob ich selbst schon {AmZiel} war?"}
+{"id":"journey_back.distrust.any.00246","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Wer wusste noch von deinem Gang {ZumZiel}?"}
+{"id":"journey_back.distrust.any.00247","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Gestern hieß es noch, {AmZiel} wär kein Durchkommen."}
+{"id":"journey_back.distrust.any.00248","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Gab's {AmZiel} so saubere Wege?"}
+{"id":"journey_back.distrust.any.00249","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Warum riecht der Mantel nach Rauch, wenn {AmZiel} alles kalt ist?"}
+{"id":"journey_back.distrust.any.00250","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Bist du den ganzen Pfad {ZumZiel} gegangen?"}
+{"id":"journey_back.distrust.any.00251","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Wessen Spur führt neben deiner {ZumZiel}?"}
+{"id":"journey_back.distrust.any.00252","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Was hast du {AmZiel} versprochen?"}
+{"id":"journey_back.distrust.any.00253","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Du weichst mir aus, seit du {AmZiel} warst."}
+{"id":"journey_back.distrust.any.00254","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Wer hat dir {AmZiel} meinen Namen verraten?"}
+{"id":"journey_back.distrust.any.00255","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Ich will die Worte hören, die {AmZiel} gefallen sind. Genau so."}
+{"id":"journey_back.distrust.any.00256","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Was {AmZiel} liegt, weiß ich. Wo warst du wirklich?"}
+{"id":"journey_back.distrust.any.00257","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Hast du {AmZiel} etwas vertauscht?"}
+{"id":"journey_back.distrust.any.00258","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Warum war's auf dem Pfad {ZumZiel} auf einmal so still?"}
+{"id":"journey_back.distrust.any.00259","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Das mit dem Licht {AmZiel} erzähl noch mal."}
+{"id":"journey_back.distrust.any.00260","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Ist dir {AmZiel} wer begegnet, der mich kennt?"}
+{"id":"journey_back.distrust.any.00261","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Dein linker Schuh ist trocken. Wie kommt man damit {ZumZiel}?"}
+{"id":"journey_back.distrust.any.00262","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Zeig mir, wie du {AmZiel} gestanden bist."}
+{"id":"journey_back.distrust.any.00263","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Ist das alles, was du {AmZiel} erfahren hast?"}
+{"id":"journey_back.distrust.any.00264","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Wer bezahlt dich sonst noch für den Gang {ZumZiel}?","tags":["money"]}
+{"id":"journey_back.distrust.any.00265","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Und die letzte Strecke {ZumZiel}? Die lässt du jedes Mal aus."}
+{"id":"journey_back.distrust.any.00266","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Du hast {AmZiel} doch nichts unterschrieben?"}
+{"id":"journey_back.distrust.any.00267","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Welche Hand hast du {AmZiel} zuerst ausgestreckt?"}
+{"id":"journey_back.distrust.any.00268","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Den Weg {ZumZiel} kennt sonst keiner, sagst du?"}
+{"id":"journey_back.distrust.any.00269","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Ist {AmZiel} noch wer zurückgeblieben?"}
+{"id":"journey_back.distrust.any.00270","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Seit wann kann man {AmZiel} so weit sehen?"}
+{"id":"journey_back.distrust.any.00271","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Was ist in der Tasche, die du {AmZiel} noch nicht hattest?"}
+{"id":"journey_back.distrust.any.00272","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Du schweigst genau da, wo es {AmZiel} eng wird."}
+{"id":"journey_back.distrust.any.00273","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Hast du {AmZiel} auf meinen Ruf geantwortet? Ich war hier."}
+{"id":"journey_back.distrust.any.00274","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Warum fragst du mich, wie lang es bis {ZumZiel} dauert?"}
+{"id":"journey_back.distrust.any.00275","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Was sollte ich {AmZiel} lieber nicht nachprüfen?"}
+{"id":"journey_back.distrust.any.00276","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Einen Zeugen für deinen Besuch {AmZiel} gibt's wohl kaum."}
+{"id":"journey_back.distrust.any.00277","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Wer hat dir {AmZiel} den Heimweg gezeigt?"}
+{"id":"journey_back.distrust.any.00278","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Erzähl die Strecke {ZumZiel} mal rückwärts."}
+{"id":"journey_back.distrust.any.00279","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Kannst du schwören, dass du {AmZiel} allein warst?"}
+{"id":"journey_back.distrust.any.00280","occasion":"journey_back","feeling":"distrust","stance":"*","text":"Weshalb wischst du die Zeichen vom Gang {ZumZiel} so eilig ab?"}
