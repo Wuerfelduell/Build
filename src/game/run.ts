@@ -15,6 +15,7 @@ import type { GameContent, Request, Villager } from "./content.ts";
 import type { Recipe } from "./rezepte.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
 import { zaehle } from "./statistik.ts";
+import { STATIONEN } from "./stationen.ts";
 import { meistersErbe, type NachtBericht, type Zettel } from "./einstieg.ts";
 import { blockiert, grenzeNacht, grenzeRuft, lampHoldsTonight, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
 
@@ -782,6 +783,20 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     for (const m of s.world.materials.filter((x) => x.ring === s.ring)) {
       if (m.plant) s.stock[m.id] = (s.stock[m.id] ?? 0) + BALANCE.ringPlantSeeds;
       else s.sources[m.id] = BALANCE.ringSourceStart;
+    }
+    // What the new ring brings, said once and plainly: uncovered stations, new things at the fog edge and in the garden, new vessels
+    {
+      const neu = s.world.materials.filter((x) => x.ring === s.ring);
+      const quellen = neu.filter((m) => !m.plant).map((m) => m.name), samen = neu.filter((m) => m.plant).map((m) => m.name);
+      const stationen = STATIONEN.filter((x) => x.fromRing === s.ring).map((x) => x.name);
+      const gefaesse = s.world.vessels.map((id) => vesselById(id)).filter((v) => v.ring === s.ring).map((v) => v.name);
+      const teileNeu = [
+        stationen.length ? `In der Werkstatt fällt das Tuch von: ${stationen.join(", ")}.` : "",
+        quellen.length ? `Am Nebelrand beim Brunnen wächst jetzt: ${quellen.join(", ")}.` : "",
+        samen.length ? `Neues Saatgut für den Garten: ${samen.join(", ")}.` : "",
+        gefaesse.length ? `Beim Krämer gibt es neue Gefäße: ${gefaesse.join(", ")}.` : "",
+      ].filter(Boolean);
+      if (teileNeu.length) log(s, `Ring ${s.ring}: ${teileNeu.join(" ")}`, "win");
     }
     if (c) settle(s, c);
     const gift = BALANCE.ringGiftCoins[s.ring] ?? 0;
