@@ -254,5 +254,25 @@
         "rand": false
       }
     }
+  },
+  "notizbuch": {
+    "ziel": "public/art/notizbuch",
+    "umriss": true,
+    "rand": true,
+    "alpha": false,
+    "praefixe": {
+      "sinn_": {
+        "umriss": true,
+        "rand": true
+      },
+      "stempel_": {
+        "umriss": true,
+        "rand": true
+      },
+      "buch_": {
+        "umriss": false,
+        "rand": false
+      }
+    }
   }
 }
