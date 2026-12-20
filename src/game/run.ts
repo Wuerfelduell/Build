@@ -793,7 +793,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   } else if (enough && s.ring < 3) {
     s.ring++;
     ringOpened = s.ring;
-    teile.push({ text: `Ring ${s.ring} öffnet sich`, n: -Math.min(s.fog, BALANCE.ringOpenRelief) });
+    if (s.fog > 0) teile.push({ text: `Ring ${s.ring} öffnet sich`, n: -Math.min(s.fog, BALANCE.ringOpenRelief) });
     s.fog = Math.max(0, s.fog - BALANCE.ringOpenRelief);
     const woke = s.world.axes.filter((a) => !a.hidden && a.wakesAtRing === s.ring);
     log(s, `Die Laternen halten. Der Nebel weicht bis zum nächsten Ring zurück. ${ringOeffnet(s.ring)}${woke.length ? " In der Werkstatt riecht etwas anders als gestern: Die Dinge haben eine Eigenschaft mehr." : ""}`, "win");
