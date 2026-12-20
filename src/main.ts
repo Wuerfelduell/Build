@@ -18,6 +18,19 @@ function toast(text: string, kind: LogEntry["kind"] = "info") {
   const d = document.createElement("div");
   d.textContent = text;
   d.dataset.kind = kind;
+  // Codex event signs (public/art/effekte/ereignis_*): what kind of news this is, four frames cycling in CSS
+  const ereignis = ({ win: "erkenntnis", fog: "nebelstoss", danger: "verlust" } as Record<string, string>)[kind];
+  if (ereignis) {
+    const span = document.createElement("span");
+    span.className = "ereignis-anim";
+    for (let i = 1; i <= 4; i++) {
+      const img = document.createElement("img");
+      img.src = `${import.meta.env.BASE_URL}art/effekte/ereignis_${ereignis}_0${i}.png`;
+      img.alt = "";
+      span.append(img);
+    }
+    d.prepend(span);
+  }
   toastBox.appendChild(d);
   setTimeout(() => d.remove(), 4500);
 }
