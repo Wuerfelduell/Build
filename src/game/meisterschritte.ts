@@ -1,0 +1,47 @@
+// Meisterschritte: the second list in the Leitfaden, once the Erste Schritte are done. Bigger milestones of a run,
+// each paying BALANCE.meister.lohn coins the first time it comes true (small visible wins between the rings).
+import { BALANCE } from "./balance.ts";
+import { schritteFertig } from "./einstieg.ts";
+import { nebelOf } from "./nebel.ts";
+import { log, type RunState } from "./run.ts";
+import { zaehlerOf } from "./statistik.ts";
+
+export type MeisterSchritt = { readonly id: string; readonly text: string; readonly done: (s: RunState) => boolean };
+
+/** Most nights hold this many lamps at once only when the keeper has really learnt the front. */
+const heldInOneNight = (s: RunState): number => {
+  const per = new Map<number, number>();
+  for (const n of s.lampNights) if (n.held) per.set(n.day, (per.get(n.day) ?? 0) + 1);
+  return Math.max(0, ...per.values());
+};
+
+export const MEISTER_SCHRITTE: readonly MeisterSchritt[] = [
+  { id: "ring1", text: "Den ersten Ring öffnen", done: (s) => s.ring >= 1 },
+  { id: "kampf", text: "Ein Ding aus dem Nebel besiegen", done: (s) => (zaehlerOf(s).fightsWon ?? 0) > 0 },
+  { id: "anliegen5", text: "Fünf Anliegen erfüllen", done: (s) => s.requests.filter((r) => r.status === "done").length >= 5 },
+  { id: "kodex", text: "Ein Gesetz in den Kodex schreiben", done: (s) => s.codex.length > 0 },
+  { id: "instrument", text: "Ein Instrument kaufen", done: (s) => s.instruments.length > 0 },
+  { id: "ausbau", text: "Die Werkstatt ausbauen (Krämer)", done: (s) => (s.ausbau ?? []).length > 0 },
+  { id: "waechter", text: "Einen Wächter am Ziel besiegen", done: (s) => (s.bossesBeaten ?? []).length > 0 },
+  { id: "drei", text: "Drei Laternen halten in einer Nacht", done: (s) => heldInOneNight(s) >= 3 },
+  { id: "ring3", text: "Ring 3 öffnen", done: (s) => s.ring >= 3 },
+  { id: "kompass", text: "Den Nebelkompass finden", done: (s) => nebelOf(s).grenze === "kompass" },
+];
+
+export const meisterErledigt = (s: RunState): readonly string[] => s.meisterSchritte ?? [];
+export const meisterFertig = (s: RunState) => MEISTER_SCHRITTE.every((st) => meisterErledigt(s).includes(st.id));
+
+/** Ticks off milestones that came true (only after the Erste Schritte), pays and returns them for a toast each. */
+export function pruefeMeister(s: RunState): { schritt: MeisterSchritt; lohn: number }[] {
+  if (s.lost || !schritteFertig(s)) return [];
+  s.meisterSchritte ??= [];
+  const out: { schritt: MeisterSchritt; lohn: number }[] = [];
+  for (const st of MEISTER_SCHRITTE) {
+    if (s.meisterSchritte.includes(st.id) || !st.done(s)) continue;
+    s.meisterSchritte.push(st.id);
+    s.coins += BALANCE.meister.lohn;
+    log(s, `Meisterschritt: ${st.text} (+${BALANCE.meister.lohn} Münzen)`, "win");
+    out.push({ schritt: st, lohn: BALANCE.meister.lohn });
+  }
+  return out;
+}
