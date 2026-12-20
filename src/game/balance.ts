@@ -79,6 +79,8 @@ export const BALANCE = {
     /** Trust to hear what someone knows of the old master's magic (geruechte.ts), once a day. */
     meisterAb: 0,
     /** Evening visits (gespraech.ts besuch): chance per day, trust needed, fog level from which they come to warn. */
+    /** Trust when someone's whole story is told (all secrets, the lie confessed). */
+    ganzPlus: 15,
     besuchChance: 0.5, besuchAb: 25, besuchNebel: 6, siegelNebel: 2, muenzenKrug: 12,
   },
   /** Codex: clarity (fog relief) per confirmed law. */
