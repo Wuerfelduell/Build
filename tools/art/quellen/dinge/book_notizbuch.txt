@@ -1,0 +1,17 @@
+# book_notizbuch 16x16
+................
+................
+....kkkkkkkkk...
+...koooooooook..
+..kOBBBBBBBBok..
+..kOBhhhhhhBok..
+..kOBhBBhhhBok..
+..kOBhhhhhhBok..
+..kOBBBBBBBBok..
+..kOBBBBBBoook..
+..kOBBBBBBBBok..
+..kOBBBBBBBBok..
+..kOhhhhhhhhhk..
+...kBBBBBBBBBk..
+....kkkkkkkkk...
+................
