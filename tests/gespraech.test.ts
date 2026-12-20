@@ -138,3 +138,40 @@ describe("Gespräche", () => {
     expect(g.total).toBe(s.villagers.length * 2);
   });
 });
+
+import { geruecht, stimmte } from "../src/game/geruechte.ts";
+import { describeLaw } from "../src/magic/index.ts";
+
+describe("Gerüchte über die Magie", () => {
+  it("each villager hints at real laws, bent only by her own distortions; proven laws show who was right", () => {
+    for (const seed of ["TEST-1", "PROBE-1"]) {
+      const s = newRun(seed, content, seed === "TEST-1" ? { world } : {});
+      s.ring = 1;
+      for (const v of content.villagers) {
+        const told: ReturnType<typeof geruecht>[] = [];
+        for (let i = 0; i < 3; i++) {
+          const h = geruecht(s, v, told.filter((x): x is NonNullable<typeof x> => !!x), String(i));
+          if (!h) continue;
+          told.push(h);
+          expect(["true", "partial", "shifted", "inverted", "superstition"]).toContain(h.d);
+          if (h.d !== "true" && h.d !== "partial") expect(v.lore.distortions.some((d) => d === h.d || d === "inverted")).toBe(true);
+          if (h.d === "superstition") { expect(h.law).toBeNull(); continue; }
+          const law = s.world.laws.find((l) => l.id === h.law)!;
+          const truth = describeLaw(law, s.world);
+          if (h.d === "true") expect(h.text).toContain(truth);
+          if (h.d === "shifted" || h.d === "inverted") expect(h.text).not.toContain(`„${truth}“`);
+          s.codex.push(law.id);
+          expect(stimmte(s, h)).toBe(h.d === "true" ? "wahr" : h.d === "partial" ? "halb" : "falsch");
+          s.codex.pop();
+        }
+      }
+    }
+  });
+  it("asking about the old master: once a day, logged, shown in the Leute book", () => {
+    const s = fresh();
+    trust(s, AMBROS, 0);
+    reden(s, content, AMBROS, "meister");
+    expect(themen(s, content, AMBROS).find((t) => t.id === "meister")!.offen).toBe(false);
+    expect(chronik(s, content).find((e) => e.id === AMBROS)!.hinweise.length).toBe(1);
+  });
+});
