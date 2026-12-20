@@ -1,0 +1,32 @@
+/* Screen overlay of the world view (stimmung.ts): vignette, fog bite, place-name banner. Above the canvas, below the HUD. */
+.bildrand {
+  position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  --nacht: 0; --nebelnah: 0;
+  background: radial-gradient(ellipse at 50% 55%, transparent 45%, rgba(4, 8, 6, calc(0.35 + var(--nacht) * 0.3)) 100%);
+  transition: background 1.2s;
+}
+/* The fog creeping close: a pale rim that grows as the fog nears the workshop */
+.bildrand::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 55%, transparent 55%, rgba(154, 170, 162, calc(var(--nebelnah) * 0.35)) 100%);
+}
+.bildrand[data-ort="pfad"] {
+  background: radial-gradient(ellipse at 50% 55%, transparent 30%, rgba(2, 6, 4, 0.75) 100%);
+}
+.bildrand[data-ort="pfad"]::before { background: radial-gradient(ellipse at 50% 55%, transparent 40%, rgba(154, 170, 162, 0.22) 100%); }
+.bildrand[data-ort="werkstatt"] { background: radial-gradient(ellipse at 50% 60%, transparent 40%, rgba(10, 6, 2, 0.55) 100%); }
+.bildrand::after { content: ""; position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(120, 20, 20, 0.6) 100%); }
+.bildrand.biss::after { animation: biss .7s ease-out; }
+@keyframes biss { 0% { opacity: 1 } 100% { opacity: 0 } }
+
+.ortsbanner {
+  position: absolute; left: 50%; top: 7%; transform: translate(-50%, -6px); z-index: 3; pointer-events: none;
+  display: grid; justify-items: center; gap: 4px; text-align: center; opacity: 0;
+  color: #d6e3d4; text-shadow: 0 0 6px #000, 0 0 14px #000;
+  transition: opacity .9s ease, transform .9s ease;
+}
+.ortsbanner strong { font-size: clamp(1.3rem, 2.6vw, 2rem); letter-spacing: .14em; font-weight: normal; font-variant: small-caps; }
+.ortsbanner span { font-size: .95rem; color: #9fb4a6; letter-spacing: .06em; font-style: italic; }
+.ortsbanner::before, .ortsbanner::after { content: ""; width: 120px; height: 1px; background: linear-gradient(90deg, transparent, #8ea595, transparent); }
+.ortsbanner.zeigen { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .ortsbanner { transition: none } .bildrand.biss::after { animation: none } }

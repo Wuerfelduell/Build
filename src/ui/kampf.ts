@@ -3,6 +3,7 @@ import { KAMPF, QTE, WINDOW, type Grade } from "../combat/werte.ts";
 import { canAct, endRound, enemyPlan, enemyResolve, fightTells, intentOf, judgeDefense, judgeTiming, makeZone, playerAct, potionAction, statusList, type Action, type Fight, type PotionLike } from "../combat/fight.ts";
 import { button, empty, h, meter, row } from "./dom.ts";
 import { art, icon } from "./icons.ts";
+import "./kampf-juice.css";
 
 type PotionView = PotionLike & {readonly effect:string|null;readonly known:boolean};
 const cap=(s:string)=>s.charAt(0).toUpperCase()+s.slice(1);
@@ -20,7 +21,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
   root.style.setProperty("--buehne",`url("${BASE}art/kampf/buehne_${buehneFuer(f.creature)}.png")`);
   const foeImg=pix(kreaturBild(f.creature.id,0,false,f.creature.hp),f.creature.name);
   const keeperImg=pix(`${BASE}art/figuren/hueter_unten_stand.png`,"Du");
-  let frame=0,lastHp=f.creature.hp,hitUntil=0;
+  let frame=0,lastHp=f.creature.hp,hitUntil=0,lastKeeperHp=f.keeper.hp;
   const blink=setInterval(()=>{frame++;foeImg.src=kreaturBild(f.creature.id,frame,Date.now()<hitUntil,f.creature.hp);},520);
   root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","Kampf im Nebel");
   root.tabIndex=-1;
@@ -44,8 +45,10 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
   window.addEventListener("keydown",keyHandler,true);
   const draw=()=>{
     const k=f.keeper,c=f.creature;
-    if(c.hp<lastHp){hitUntil=Date.now()+450;foeImg.src=kreaturBild(c.id,frame,true,c.hp);}
-    lastHp=c.hp;
+    if(c.hp<lastHp){hitUntil=Date.now()+450;foeImg.src=kreaturBild(c.id,frame,true,c.hp);ruck(foeImg,c.hp<=0?"zerfall":"zuck");zahl(foeImg,`−${lastHp-c.hp}`,"schaden");}
+    if(k.hp<lastKeeperHp){ruck(keeperImg,"zuck");ruck(box,"wackeln");ruck(root,"rot");zahl(keeperImg,`−${lastKeeperHp-k.hp}`,"wunde");}
+    else if(k.hp>lastKeeperHp)zahl(keeperImg,`+${k.hp-lastKeeperHp}`,"heil");
+    lastHp=c.hp;lastKeeperHp=k.hp;
     const concentration=h("div","concentration",...Array.from({length:KAMPF.apMax},(_,i)=>h("span",i<k.ap?"filled":"")));
     concentration.setAttribute("aria-label",`Sammlung ${k.ap} von ${KAMPF.apMax}`);
     const st=statusList(f),intent=intentOf(f);
@@ -56,6 +59,17 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
       h("section","combatant you",h("h2","","Du"),h("div","keeper-sign",keeperImg),meter(k.hp,k.hpMax,"you","Dein Leben"),h("p","small dim",`${k.hp}/${k.hpMax} Leben`),h("span","small dim","Sammlung"),concentration,h("div","status-list",...status.map(t=>h("span","chip",t))))));
     logs.replaceChildren(...f.log.slice(-7).map(l=>h("li",l.kind,l.text)));
   };
+  /** Restarts a one-shot CSS animation class (kampf-juice.css). */
+  function ruck(el:HTMLElement,cls:string){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);el.addEventListener("animationend",()=>{if(cls!=="zerfall")el.classList.remove(cls);},{once:true});}
+  /** A number that floats up from a picture: damage dealt, wounds taken, life back. */
+  function zahl(at:HTMLElement,text:string,kind:string){
+    requestAnimationFrame(()=>{
+      const r=at.getBoundingClientRect();if(!r.width)return;
+      const n=h("div","kampf-zahl "+kind,text);n.setAttribute("aria-hidden","true");
+      n.style.left=`${r.left+r.width/2+(Math.random()*24-12)}px`;n.style.top=`${r.top+r.height*0.3}px`;
+      root.append(n);n.addEventListener("animationend",()=>n.remove(),{once:true});
+    });
+  }
   const display=(...nodes:HTMLElement[])=>{stage.replaceChildren(...nodes);draw();};
   const focus=(el:HTMLElement)=>el.focus({preventScroll:true});
   const stopKey=(e:KeyboardEvent)=>{e.preventDefault();e.stopPropagation();};
@@ -115,6 +129,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
       const pos=(performance.now()-t0)/QTE.dur;
       const grade=judgeTiming(pos<=1?pos:null,zone);
       display(h("p","timing-result "+grade,gradeText[grade]));
+      if(grade==="perfect")ruck(box,"genau");
       delay=window.setTimeout(()=>then(grade),180);
     }
     display(h("h3","","Triff die helle Mitte"),qte,h("p","small dim","Drück die Leertaste oder tipp auf den Balken, wenn die Marke das helle Feld erreicht."),hit);
@@ -163,6 +178,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
         resolved=true;keys=null;
         const d=pressed?judgeDefense(pressed.kind,pressed.offset):judgeDefense(null,offset);
         enemyResolve(f,attack,d);
+        if(d==="parry")ruck(box,"genau");
         display(h("p","defense-result "+(d==="miss"?"danger":"success"),d==="parry"?"Pariert":d==="dodge"?"Ausgewichen":"Nicht abgewehrt"));
         delay=window.setTimeout(()=>defend(attacks,i+1),220);
         return;
