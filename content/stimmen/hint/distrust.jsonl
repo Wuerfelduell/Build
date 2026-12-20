@@ -1,1 +1,80 @@
 {"id":"hint.distrust.sure.00002","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Das sag ich dir einmal. Schreib's in dein Buch, ich sag's nicht nochmal."}
+{"id":"hint.distrust.sure.00244","occasion":"hint","feeling":"distrust","stance":"sure","text":"Steck erst den Stift weg. {Hinweis}"}
+{"id":"hint.distrust.sure.00245","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Von mir weißt du das nicht."}
+{"id":"hint.distrust.sure.00246","occasion":"hint","feeling":"distrust","stance":"sure","text":"Ich kenn die Antwort, aber wozu brauchst du sie? {Hinweis}"}
+{"id":"hint.distrust.sure.00247","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Bei wem willst du damit Eindruck machen?"}
+{"id":"hint.distrust.sure.00248","occasion":"hint","feeling":"distrust","stance":"sure","text":"Zeig, dass hinter dir keiner steht. {Hinweis}"}
+{"id":"hint.distrust.sure.00249","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Wenn das die Runde macht, weiß ich, wer redet."}
+{"id":"hint.distrust.sure.00250","occasion":"hint","feeling":"distrust","stance":"sure","text":"Komm auf die Seite ohne Fenster. {Hinweis}"}
+{"id":"hint.distrust.sure.00251","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Den Rest behalt ich bei mir."}
+{"id":"hint.distrust.sure.00252","occasion":"hint","feeling":"distrust","stance":"sure","text":"Nur weil du die Frage richtig stellst. {Hinweis}"}
+{"id":"hint.distrust.sure.00253","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Wiederhol's, damit ich hör, was du draus machst."}
+{"id":"hint.distrust.sure.00254","occasion":"hint","feeling":"distrust","stance":"sure","text":"Ich geb dir den Wortlaut, keine Auslegung. {Hinweis}"}
+{"id":"hint.distrust.sure.00255","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Über die Herkunft schweig ich."}
+{"id":"hint.distrust.sure.00256","occasion":"hint","feeling":"distrust","stance":"sure","text":"Schließ die Läden, ich kenn die Nachbarn. {Hinweis}"}
+{"id":"hint.distrust.sure.00257","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Pass auf, wen du mithören lässt."}
+{"id":"hint.distrust.sure.00258","occasion":"hint","feeling":"distrust","stance":"sure","text":"Warum fragst du, wenn du die Zeile schon aufgeschlagen hast? {Hinweis}"}
+{"id":"hint.distrust.sure.00259","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Mein Name hat daneben nichts verloren."}
+{"id":"hint.distrust.sure.00260","occasion":"hint","feeling":"distrust","stance":"sure","text":"Hör lieber auf deine Augen, wenn du's nachprüfst. {Hinweis}"}
+{"id":"hint.distrust.sure.00261","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Nimm's, aber nimm mich nicht beim nächsten Streit zum Zeugen."}
+{"id":"hint.distrust.sure.00262","occasion":"hint","feeling":"distrust","stance":"sure","text":"Ich kenn das Lächeln. Hör trotzdem zu. {Hinweis}"}
+{"id":"hint.distrust.sure.00263","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Den Zettel nimmst du nicht mit."}
+{"id":"hint.distrust.sure.00264","occasion":"hint","feeling":"distrust","stance":"sure","text":"Du brauchst nicht näher zu rücken. {Hinweis}"}
+{"id":"hint.distrust.sure.00265","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Behalt deine eigenen Schlüsse für dich."}
+{"id":"hint.distrust.sure.00266","occasion":"hint","feeling":"distrust","stance":"sure","text":"Ich sag's dir vor Zeugen genau so. {Hinweis}"}
+{"id":"hint.distrust.sure.00267","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Wem hast du das schon entlockt?"}
+{"id":"hint.distrust.sure.00268","occasion":"hint","feeling":"distrust","stance":"sure","text":"Lass das feine Nachfragen. {Hinweis}"}
+{"id":"hint.distrust.sure.00269","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Hier endet meine Auskunft."}
+{"id":"hint.distrust.sure.00270","occasion":"hint","feeling":"distrust","stance":"sure","text":"Halt dich an jedes Wort, auch ans kleinste. {Hinweis}"}
+{"id":"hint.distrust.sure.00271","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Hast du die Frage für jemand andern gestellt?"}
+{"id":"hint.distrust.sure.00272","occasion":"hint","feeling":"distrust","stance":"sure","text":"Ich geb dir keinen Namen dazu. {Hinweis}"}
+{"id":"hint.distrust.sure.00273","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Beim Abschreiben seh ich zu."}
+{"id":"hint.distrust.sure.00274","occasion":"hint","feeling":"distrust","stance":"sure","text":"Dreh die Tafel um, solange ich rede. {Hinweis}"}
+{"id":"hint.distrust.sure.00275","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Vorhin hast du mich mit Absicht falsch verstanden."}
+{"id":"hint.distrust.sure.00276","occasion":"hint","feeling":"distrust","stance":"sure","text":"Was ich selbst mitanseh, brauch ich mir nicht ausreden zu lassen. {Hinweis}"}
+{"id":"hint.distrust.sure.00277","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Darüber lässt sich schlecht lügen, wenn man dabeistand."}
+{"id":"hint.distrust.sure.00278","occasion":"hint","feeling":"distrust","stance":"sure","text":"Aus meiner Tür geht die Kunde nur mit dir. {Hinweis}"}
+{"id":"hint.distrust.sure.00279","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Überleg, wem das in die Hände fallen könnte."}
+{"id":"hint.distrust.sure.00280","occasion":"hint","feeling":"distrust","stance":"sure","text":"Du kennst die Hälfte ja schon. {Hinweis}"}
+{"id":"hint.distrust.sure.00281","occasion":"hint","feeling":"distrust","stance":"sure","text":"{Hinweis} Meine Zeugen lässt du in Frieden."}
+{"id":"hint.distrust.sure.00282","occasion":"hint","feeling":"distrust","stance":"sure","text":"Wenn du's jemandem vorsagst, dann ohne ein Wort mehr. {Hinweis}"}
+{"id":"hint.distrust.unsure.00602","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Wer mir das erzählt hat, lügt gern. {Hinweis}"}
+{"id":"hint.distrust.unsure.00603","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Mich wundert, dass alle denselben Wortlaut kennen."}
+{"id":"hint.distrust.unsure.00604","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Ich hab nur durch die Wand gehört. {Hinweis}"}
+{"id":"hint.distrust.unsure.00605","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Du kennst doch das Gerede."}
+{"id":"hint.distrust.unsure.00606","occasion":"hint","feeling":"distrust","stance":"unsure","text":"So heißt es bei denen, die selbst nie hinsehen. {Hinweis}"}
+{"id":"hint.distrust.unsure.00607","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Ob da wer ein Wort weggelassen hat?"}
+{"id":"hint.distrust.unsure.00608","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Der Zettel trägt kein Zeichen. {Hinweis}"}
+{"id":"hint.distrust.unsure.00609","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Ich frag mich, wer das in Umlauf bringt."}
+{"id":"hint.distrust.unsure.00610","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Namenlos kam die Nachricht. {Hinweis}"}
+{"id":"hint.distrust.unsure.00611","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Denen, die's behaupten, trau ich keinen Schritt."}
+{"id":"hint.distrust.unsure.00612","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Es klang zu glatt, als sie sagten, es ginge so. {Hinweis}"}
+{"id":"hint.distrust.unsure.00613","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Hab ich dich das nicht schon mal fragen hören?"}
+{"id":"hint.distrust.unsure.00614","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Hier ist meine Abschrift von einer Abschrift. {Hinweis}"}
+{"id":"hint.distrust.unsure.00615","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Jemand will, dass du genau diesen Satz hörst."}
+{"id":"hint.distrust.unsure.00616","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Vom Wegschauen wird der Erzähler ganz rot. {Hinweis}"}
+{"id":"hint.distrust.unsure.00617","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Ich stand zu weit weg für den Anfang."}
+{"id":"hint.distrust.unsure.00618","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Das hat mir einer mit fremder Handschrift geschickt. {Hinweis}"}
+{"id":"hint.distrust.unsure.00619","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Den Beweis bleiben sie bis heut schuldig."}
+{"id":"hint.distrust.unsure.00620","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Man hat's ausgerechnet mir ins Ohr gesagt. {Hinweis}"}
+{"id":"hint.distrust.unsure.00621","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Ich frag noch einen, der nichts davon hat."}
+{"id":"hint.distrust.unsure.00622","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Das hier erzählen sie den Neuen. {Hinweis}"}
+{"id":"hint.distrust.unsure.00623","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Der zweite Zeuge hat bloß genickt."}
+{"id":"hint.distrust.unsure.00624","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Wenn der Bote nichts verwechselt hat, heißt es so. {Hinweis}"}
+{"id":"hint.distrust.unsure.00625","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Und jetzt wollen sie wissen, wie du reagierst."}
+{"id":"hint.distrust.unsure.00626","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Der letzte Strich sieht frisch aus. Ich lese das so. {Hinweis}"}
+{"id":"hint.distrust.unsure.00627","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Bevor du's glaubst, sieh selber hin."}
+{"id":"hint.distrust.unsure.00628","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Ich kenn den Spruch bloß aus einem Streit. {Hinweis}"}
+{"id":"hint.distrust.unsure.00629","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Der Mann hat dabei die Tür im Auge behalten."}
+{"id":"hint.distrust.unsure.00630","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Ein Gerücht kommt selten allein. {Hinweis}","tags":["gossip"]}
+{"id":"hint.distrust.unsure.00631","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Ich mag den Ton nicht, in dem man's erzählt."}
+{"id":"hint.distrust.unsure.00632","occasion":"hint","feeling":"distrust","stance":"unsure","text":"So raunen sie hinterm Rücken. {Hinweis}"}
+{"id":"hint.distrust.unsure.00633","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Wer weiß, mit wem der Schreiber unter einer Decke steckt?"}
+{"id":"hint.distrust.unsure.00634","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Die Geschichte beginnt jedes Mal woanders. {Hinweis}"}
+{"id":"hint.distrust.unsure.00635","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Ich geb nur weiter, was mich stutzig macht."}
+{"id":"hint.distrust.unsure.00636","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Sie sagen, sie hätten es gesehen. {Hinweis}"}
+{"id":"hint.distrust.unsure.00637","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Hast du davon schon aus einem andern Mund gehört?"}
+{"id":"hint.distrust.unsure.00638","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Wer mir das zuträgt, will was dafür. {Hinweis}"}
+{"id":"hint.distrust.unsure.00639","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Die Hälfte vom Blatt hat einer abgerissen."}
+{"id":"hint.distrust.unsure.00640","occasion":"hint","feeling":"distrust","stance":"unsure","text":"Vielleicht les ich die Zeichen falsch. {Hinweis}"}
+{"id":"hint.distrust.unsure.00641","occasion":"hint","feeling":"distrust","stance":"unsure","text":"{Hinweis} Keiner kann mir sagen, wann das gewesen sein soll."}

@@ -1,1 +1,40 @@
 {"id":"pay.gratitude.any.00002","occasion":"pay","feeling":"gratitude","stance":"*","text":"Hier, {Preis}. Und sag's nicht weiter, sonst wollen's alle so billig."}
+{"id":"pay.gratitude.any.00164","occasion":"pay","feeling":"gratitude","stance":"*","text":"Nimm {Preis}. Du hast mir mehr gegeben.","tags":["money"]}
+{"id":"pay.gratitude.any.00165","occasion":"pay","feeling":"gratitude","stance":"*","text":"Für solche Hände geb ich gern {Preis}.","tags":["money"]}
+{"id":"pay.gratitude.any.00166","occasion":"pay","feeling":"gratitude","stance":"*","text":"Was dir zusteht, zuerst. {Preis}. Dann mein Dank.","tags":["money"]}
+{"id":"pay.gratitude.any.00167","occasion":"pay","feeling":"gratitude","stance":"*","text":"{Preis} für den Dienst und einen Gruß obendrauf.","tags":["money"]}
+{"id":"pay.gratitude.any.00168","occasion":"pay","feeling":"gratitude","stance":"*","text":"Ich geb dir {Preis} mit Freuden.","tags":["money"]}
+{"id":"pay.gratitude.any.00169","occasion":"pay","feeling":"gratitude","stance":"*","text":"Ein Glück, dass ich dir {Preis} geben kann.","tags":["money"]}
+{"id":"pay.gratitude.any.00170","occasion":"pay","feeling":"gratitude","stance":"*","text":"Du hast dich krumm gemacht für mich. Hier, {Preis}.","tags":["money"]}
+{"id":"pay.gratitude.any.00171","occasion":"pay","feeling":"gratitude","stance":"*","text":"{Preis}. Ruf mich, wenn du mehr brauchst.","tags":["money"]}
+{"id":"pay.gratitude.any.00172","occasion":"pay","feeling":"gratitude","stance":"*","text":"Gern hätt ich dir die Mühe erspart. Nimm {Preis}.","tags":["money"]}
+{"id":"pay.gratitude.any.00173","occasion":"pay","feeling":"gratitude","stance":"*","text":"Meinen Dank kriegst du auch ohne Handel. Dazu {Preis}.","tags":["money"]}
+{"id":"pay.gratitude.any.00174","occasion":"pay","feeling":"gratitude","stance":"*","text":"Dir geb ich {Preis}, ohne mit der Wimper zu zucken.","tags":["money"]}
+{"id":"pay.gratitude.any.00175","occasion":"pay","feeling":"gratitude","stance":"*","text":"Für {Preis} hab ich selten so gut dagestanden.","tags":["money"]}
+{"id":"pay.gratitude.any.00176","occasion":"pay","feeling":"gratitude","stance":"*","text":"Das ist mir deine Geduld allemal wert. {Preis}.","tags":["money"]}
+{"id":"pay.gratitude.any.00177","occasion":"pay","feeling":"gratitude","stance":"*","text":"Ein ehrlicher Lohn für ehrliche Arbeit. {Preis}.","tags":["money"]}
+{"id":"pay.gratitude.any.00178","occasion":"pay","feeling":"gratitude","stance":"*","text":"Hier, {Preis}. Und wenn du's brauchst, pack ich mit an.","tags":["money"]}
+{"id":"pay.gratitude.any.00179","occasion":"pay","feeling":"gratitude","stance":"*","text":"Den guten Willen kann ich nicht bezahlen. Die Arbeit schon. {Preis}.","tags":["money"]}
+{"id":"pay.gratitude.any.00180","occasion":"pay","feeling":"gratitude","stance":"*","text":"Ich schuld dir weit mehr als {Preis}. Fang damit an.","tags":["money"]}
+{"id":"pay.gratitude.any.00181","occasion":"pay","feeling":"gratitude","stance":"*","text":"Danke fürs Warten auf {Preis}. Jetzt ist's so weit.","tags":["money"]}
+{"id":"pay.gratitude.any.00182","occasion":"pay","feeling":"gratitude","stance":"*","text":"{Preis} kriegst du vor allen andern.","tags":["money"]}
+{"id":"pay.gratitude.any.00183","occasion":"pay","feeling":"gratitude","stance":"*","text":"Gut, dass du mich beim Wort genommen hast. {Preis}.","tags":["money"]}
+{"id":"pay.gratitude.any.00184","occasion":"pay","feeling":"gratitude","stance":"*","text":"Wär ich reicher, gäb ich mehr. Nimm {Preis}.","tags":["money"]}
+{"id":"pay.gratitude.any.00185","occasion":"pay","feeling":"gratitude","stance":"*","text":"Lass mich dir wenigstens {Preis} geben.","tags":["money"]}
+{"id":"pay.gratitude.any.00186","occasion":"pay","feeling":"gratitude","stance":"*","text":"Auf deine Hand ist Verlass, auf meine auch. {Preis}.","tags":["money"]}
+{"id":"pay.gratitude.any.00187","occasion":"pay","feeling":"gratitude","stance":"*","text":"Du tust mehr als nötig. Ich geb dir {Preis}.","tags":["money"]}
+{"id":"pay.gratitude.any.00188","occasion":"pay","feeling":"gratitude","stance":"*","text":"{Preis} von mir und ein gutes Wort bei den Leuten.","tags":["money"]}
+{"id":"pay.gratitude.any.00189","occasion":"pay","feeling":"gratitude","stance":"*","text":"Sei bedankt. Für dich hab ich {Preis}.","tags":["money"]}
+{"id":"pay.gratitude.any.00190","occasion":"pay","feeling":"gratitude","stance":"*","text":"Deine Zeit war mir lieb. {Preis}.","tags":["money"]}
+{"id":"pay.gratitude.any.00191","occasion":"pay","feeling":"gratitude","stance":"*","text":"Ich möcht, dass du {Preis} annimmst. Gern sogar.","tags":["money"]}
+{"id":"pay.gratitude.any.00192","occasion":"pay","feeling":"gratitude","stance":"*","text":"Endlich kann ich mich erkenntlich zeigen. {Preis}.","tags":["money"]}
+{"id":"pay.gratitude.any.00193","occasion":"pay","feeling":"gratitude","stance":"*","text":"Nimm {Preis} und dazu meinen Segen.","tags":["money","religious"]}
+{"id":"pay.gratitude.any.00194","occasion":"pay","feeling":"gratitude","stance":"*","text":"{Preis} zum Dank. Den Rest vergess ich dir nicht.","tags":["money"]}
+{"id":"pay.gratitude.any.00195","occasion":"pay","feeling":"gratitude","stance":"*","text":"Mir hast du den Rücken frei gemacht. Hier, {Preis}.","tags":["money"]}
+{"id":"pay.gratitude.any.00196","occasion":"pay","feeling":"gratitude","stance":"*","text":"Heute zahl ich mit gutem Gewissen. {Preis}.","tags":["money"]}
+{"id":"pay.gratitude.any.00197","occasion":"pay","feeling":"gratitude","stance":"*","text":"Verhandeln wär hier eine Schande. {Preis}.","tags":["money"]}
+{"id":"pay.gratitude.any.00198","occasion":"pay","feeling":"gratitude","stance":"*","text":"Ich weiß, was du wert bist. Nimm {Preis}.","tags":["money"]}
+{"id":"pay.gratitude.any.00199","occasion":"pay","feeling":"gratitude","stance":"*","text":"Selbst ein Geizhals gäb dir jetzt {Preis}. Hier.","tags":["money"]}
+{"id":"pay.gratitude.any.00200","occasion":"pay","feeling":"gratitude","stance":"*","text":"Bei keinem andern geb ich so gern {Preis} her.","tags":["money"]}
+{"id":"pay.gratitude.any.00201","occasion":"pay","feeling":"gratitude","stance":"*","text":"{Preis} für dich. Daheim hört man noch lang von dir.","tags":["money"]}
+{"id":"pay.gratitude.any.00202","occasion":"pay","feeling":"gratitude","stance":"*","text":"Du hast mein Wort und jetzt auch {Preis}.","tags":["money"]}

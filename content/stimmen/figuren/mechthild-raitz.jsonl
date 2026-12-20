@@ -12,3 +12,8 @@
 {"id":"fig.mechthild-raitz.012","occasion":"fog_fear","feeling":"fear","stance":"*","villager":"bewohner:mechthild-raitz","text":"Glas innen trocken. Außen vier Finger breit blind. Jetzt fünf.","tags":["fog","child"]}
 {"id":"fig.mechthild-raitz.013","occasion":"fog_fear","feeling":"fear","stance":"*","villager":"bewohner:mechthild-raitz","text":"Drei Lampen im Weiß. Nur zwei Pfosten.","tags":["fog","child"]}
 {"id":"fig.mechthild-raitz.014","occasion":"fog_fear","feeling":"fear","stance":"*","villager":"bewohner:mechthild-raitz","text":"Die gegenüber geht aus. Jetzt. Das dahinter ist kein Docht.","tags":["fog","child"]}
+{"id":"fig.mechthild-raitz.015","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:mechthild-raitz","text":"Von draußen sieht man das Licht unter deiner Tür. Der Spalt ist gut so.","tags":["child"]}
+{"id":"fig.mechthild-raitz.016","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:mechthild-raitz","text":"Ein Bügel, vier Scheiben. Mehr kommt nicht mit rein. Lass den Bügel los.","tags":["child"]}
+{"id":"fig.mechthild-raitz.017","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:mechthild-raitz","text":"Die letzte vorm Tor hält bis Mitternacht. Gib einen Schemel her, dann länger.","tags":["child"]}
+{"id":"fig.mechthild-raitz.018","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:mechthild-raitz","text":"Unter der Werkbank ist Platz. Schieb den Eimer weg. Die Laterne bleibt aus.","tags":["child","workshop"]}
+{"id":"fig.mechthild-raitz.019","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:mechthild-raitz","text":"Drei Schritte vom letzten Licht bis hier. Vier, wenn du müde bist. Häng noch eins dazwischen.","tags":["child"]}
