@@ -1,0 +1,1402 @@
+[
+  {
+    "datei": "licht_rund-32.png",
+    "schluessel": "licht:rund-32",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "licht_rund-64.png",
+    "schluessel": "licht:rund-64",
+    "b": 64,
+    "h": 64,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "licht_rund-128.png",
+    "schluessel": "licht:rund-128",
+    "b": 128,
+    "h": 128,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "licht_kegel.png",
+    "schluessel": "licht:kegel",
+    "b": 64,
+    "h": 64,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "licht_fenster.png",
+    "schluessel": "licht:fenster",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "licht_flackern-1.png",
+    "schluessel": "licht:flackern-1",
+    "b": 64,
+    "h": 64,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "licht_flackern-2.png",
+    "schluessel": "licht:flackern-2",
+    "b": 64,
+    "h": 64,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "licht_flackern-3.png",
+    "schluessel": "licht:flackern-3",
+    "b": 64,
+    "h": 64,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "nebel-a.png",
+    "schluessel": "nebel-a",
+    "b": 64,
+    "h": 64,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "nebel-b.png",
+    "schluessel": "nebel-b",
+    "b": 64,
+    "h": 64,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "nebel_schwade_01.png",
+    "schluessel": "nebel:schwade_01",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "nebel_schwade_02.png",
+    "schluessel": "nebel:schwade_02",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "nebel_schwade_03.png",
+    "schluessel": "nebel:schwade_03",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "nebel_schwade_04.png",
+    "schluessel": "nebel:schwade_04",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "nebel_vignette-ol.png",
+    "schluessel": "nebel:vignette-ol",
+    "b": 64,
+    "h": 64,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "nebel_vignette-or.png",
+    "schluessel": "nebel:vignette-or",
+    "b": 64,
+    "h": 64,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "nebel_vignette-ul.png",
+    "schluessel": "nebel:vignette-ul",
+    "b": 64,
+    "h": 64,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "nebel_vignette-ur.png",
+    "schluessel": "nebel:vignette-ur",
+    "b": 64,
+    "h": 64,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "wetter_regen_01.png",
+    "schluessel": "wetter:regen_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "wetter_regen_02.png",
+    "schluessel": "wetter:regen_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "wetter_regen_03.png",
+    "schluessel": "wetter:regen_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "wetter_spritzer_01.png",
+    "schluessel": "wetter:spritzer_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "wetter_spritzer_02.png",
+    "schluessel": "wetter:spritzer_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "wetter_spritzer_03.png",
+    "schluessel": "wetter:spritzer_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "wetter_schnee_01.png",
+    "schluessel": "wetter:schnee_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "wetter_schnee_02.png",
+    "schluessel": "wetter:schnee_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "wetter_schnee_03.png",
+    "schluessel": "wetter:schnee_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "wetter_blatt_01.png",
+    "schluessel": "wetter:blatt_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "wetter_blatt_02.png",
+    "schluessel": "wetter:blatt_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "wetter_blatt_03.png",
+    "schluessel": "wetter:blatt_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "wetter_reif_01.png",
+    "schluessel": "wetter:reif_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "wetter_reif_02.png",
+    "schluessel": "wetter:reif_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "wetter_blitz_01.png",
+    "schluessel": "wetter:blitz_01",
+    "b": 32,
+    "h": 64,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "wetter_blitz_02.png",
+    "schluessel": "wetter:blitz_02",
+    "b": 32,
+    "h": 64,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "wetter_dunst_01.png",
+    "schluessel": "wetter:dunst_01",
+    "b": 64,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "wetter_dunst_02.png",
+    "schluessel": "wetter:dunst_02",
+    "b": 64,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "feuer_funken_01.png",
+    "schluessel": "feuer:funken_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "feuer_funken_02.png",
+    "schluessel": "feuer:funken_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "feuer_funken_03.png",
+    "schluessel": "feuer:funken_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "feuer_funken_04.png",
+    "schluessel": "feuer:funken_04",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "feuer_glut_01.png",
+    "schluessel": "feuer:glut_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "feuer_glut_02.png",
+    "schluessel": "feuer:glut_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "feuer_glut_03.png",
+    "schluessel": "feuer:glut_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "feuer_rauch_01.png",
+    "schluessel": "feuer:rauch_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "feuer_rauch_02.png",
+    "schluessel": "feuer:rauch_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "feuer_rauch_03.png",
+    "schluessel": "feuer:rauch_03",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "feuer_rauch_04.png",
+    "schluessel": "feuer:rauch_04",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "feuer_dampf_01.png",
+    "schluessel": "feuer:dampf_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "feuer_dampf_02.png",
+    "schluessel": "feuer:dampf_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "feuer_dampf_03.png",
+    "schluessel": "feuer:dampf_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_COLOUR_neg_01.png",
+    "schluessel": "brau:COLOUR_neg_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_COLOUR_neg_02.png",
+    "schluessel": "brau:COLOUR_neg_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_COLOUR_neg_03.png",
+    "schluessel": "brau:COLOUR_neg_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_COLOUR_pos_01.png",
+    "schluessel": "brau:COLOUR_pos_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_COLOUR_pos_02.png",
+    "schluessel": "brau:COLOUR_pos_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_COLOUR_pos_03.png",
+    "schluessel": "brau:COLOUR_pos_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_GLOW_neg_01.png",
+    "schluessel": "brau:GLOW_neg_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_GLOW_neg_02.png",
+    "schluessel": "brau:GLOW_neg_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_GLOW_neg_03.png",
+    "schluessel": "brau:GLOW_neg_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_GLOW_pos_01.png",
+    "schluessel": "brau:GLOW_pos_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_GLOW_pos_02.png",
+    "schluessel": "brau:GLOW_pos_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_GLOW_pos_03.png",
+    "schluessel": "brau:GLOW_pos_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_SOUND_neg_01.png",
+    "schluessel": "brau:SOUND_neg_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_SOUND_neg_02.png",
+    "schluessel": "brau:SOUND_neg_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_SOUND_neg_03.png",
+    "schluessel": "brau:SOUND_neg_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_SOUND_pos_01.png",
+    "schluessel": "brau:SOUND_pos_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_SOUND_pos_02.png",
+    "schluessel": "brau:SOUND_pos_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_SOUND_pos_03.png",
+    "schluessel": "brau:SOUND_pos_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_SMELL_neg_01.png",
+    "schluessel": "brau:SMELL_neg_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_SMELL_neg_02.png",
+    "schluessel": "brau:SMELL_neg_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_SMELL_neg_03.png",
+    "schluessel": "brau:SMELL_neg_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_SMELL_pos_01.png",
+    "schluessel": "brau:SMELL_pos_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_SMELL_pos_02.png",
+    "schluessel": "brau:SMELL_pos_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_SMELL_pos_03.png",
+    "schluessel": "brau:SMELL_pos_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_HEAT_neg_01.png",
+    "schluessel": "brau:HEAT_neg_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_HEAT_neg_02.png",
+    "schluessel": "brau:HEAT_neg_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_HEAT_neg_03.png",
+    "schluessel": "brau:HEAT_neg_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_HEAT_pos_01.png",
+    "schluessel": "brau:HEAT_pos_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_HEAT_pos_02.png",
+    "schluessel": "brau:HEAT_pos_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_HEAT_pos_03.png",
+    "schluessel": "brau:HEAT_pos_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_TEXTURE_neg_01.png",
+    "schluessel": "brau:TEXTURE_neg_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_TEXTURE_neg_02.png",
+    "schluessel": "brau:TEXTURE_neg_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_TEXTURE_neg_03.png",
+    "schluessel": "brau:TEXTURE_neg_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_TEXTURE_pos_01.png",
+    "schluessel": "brau:TEXTURE_pos_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_TEXTURE_pos_02.png",
+    "schluessel": "brau:TEXTURE_pos_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_TEXTURE_pos_03.png",
+    "schluessel": "brau:TEXTURE_pos_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_MOTION_neg_01.png",
+    "schluessel": "brau:MOTION_neg_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_MOTION_neg_02.png",
+    "schluessel": "brau:MOTION_neg_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_MOTION_neg_03.png",
+    "schluessel": "brau:MOTION_neg_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_MOTION_pos_01.png",
+    "schluessel": "brau:MOTION_pos_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_MOTION_pos_02.png",
+    "schluessel": "brau:MOTION_pos_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_MOTION_pos_03.png",
+    "schluessel": "brau:MOTION_pos_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_SHADOW_neg_01.png",
+    "schluessel": "brau:SHADOW_neg_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_SHADOW_neg_02.png",
+    "schluessel": "brau:SHADOW_neg_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_SHADOW_neg_03.png",
+    "schluessel": "brau:SHADOW_neg_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_SHADOW_pos_01.png",
+    "schluessel": "brau:SHADOW_pos_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_SHADOW_pos_02.png",
+    "schluessel": "brau:SHADOW_pos_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "brau_SHADOW_pos_03.png",
+    "schluessel": "brau:SHADOW_pos_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_HEAT_leicht.png",
+    "schluessel": "rueck:HEAT_leicht",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_HEAT_schwer.png",
+    "schluessel": "rueck:HEAT_schwer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_WEIGHT_leicht.png",
+    "schluessel": "rueck:WEIGHT_leicht",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_WEIGHT_schwer.png",
+    "schluessel": "rueck:WEIGHT_schwer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_MEMORY_leicht.png",
+    "schluessel": "rueck:MEMORY_leicht",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_MEMORY_schwer.png",
+    "schluessel": "rueck:MEMORY_schwer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_HUNGER_leicht.png",
+    "schluessel": "rueck:HUNGER_leicht",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_HUNGER_schwer.png",
+    "schluessel": "rueck:HUNGER_schwer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_ECHO_leicht.png",
+    "schluessel": "rueck:ECHO_leicht",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_ECHO_schwer.png",
+    "schluessel": "rueck:ECHO_schwer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_LIGHT_leicht.png",
+    "schluessel": "rueck:LIGHT_leicht",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_LIGHT_schwer.png",
+    "schluessel": "rueck:LIGHT_schwer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_ROT_leicht.png",
+    "schluessel": "rueck:ROT_leicht",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_ROT_schwer.png",
+    "schluessel": "rueck:ROT_schwer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_TIDE_leicht.png",
+    "schluessel": "rueck:TIDE_leicht",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_TIDE_schwer.png",
+    "schluessel": "rueck:TIDE_schwer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_BLOOD_leicht.png",
+    "schluessel": "rueck:BLOOD_leicht",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_BLOOD_schwer.png",
+    "schluessel": "rueck:BLOOD_schwer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_DREAM_leicht.png",
+    "schluessel": "rueck:DREAM_leicht",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_DREAM_schwer.png",
+    "schluessel": "rueck:DREAM_schwer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_BONE_leicht.png",
+    "schluessel": "rueck:BONE_leicht",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_BONE_schwer.png",
+    "schluessel": "rueck:BONE_schwer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_THRESHOLD_leicht.png",
+    "schluessel": "rueck:THRESHOLD_leicht",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "rueck_THRESHOLD_schwer.png",
+    "schluessel": "rueck:THRESHOLD_schwer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "marke_anliegen.png",
+    "schluessel": "marke:anliegen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "marke_frage.png",
+    "schluessel": "marke:frage",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "marke_erledigt.png",
+    "schluessel": "marke:erledigt",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "marke_gespraech.png",
+    "schluessel": "marke:gespraech",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "marke_handel.png",
+    "schluessel": "marke:handel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "marke_gefahr.png",
+    "schluessel": "marke:gefahr",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "marke_ziel.png",
+    "schluessel": "marke:ziel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "marke_laterne.png",
+    "schluessel": "marke:laterne",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "marke_werkstatt.png",
+    "schluessel": "marke:werkstatt",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "marke_brunnen.png",
+    "schluessel": "marke:brunnen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "marke_pfad.png",
+    "schluessel": "marke:pfad",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "marke_nebel.png",
+    "schluessel": "marke:nebel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "umwelt_wasser_01.png",
+    "schluessel": "umwelt:wasser_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "umwelt_wasser_02.png",
+    "schluessel": "umwelt:wasser_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "umwelt_wasser_03.png",
+    "schluessel": "umwelt:wasser_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "umwelt_gras_01.png",
+    "schluessel": "umwelt:gras_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "umwelt_gras_02.png",
+    "schluessel": "umwelt:gras_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "umwelt_gras_03.png",
+    "schluessel": "umwelt:gras_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "umwelt_fahne_01.png",
+    "schluessel": "umwelt:fahne_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "umwelt_fahne_02.png",
+    "schluessel": "umwelt:fahne_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "umwelt_fahne_03.png",
+    "schluessel": "umwelt:fahne_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "umwelt_laterne_01.png",
+    "schluessel": "umwelt:laterne_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "umwelt_laterne_02.png",
+    "schluessel": "umwelt:laterne_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "umwelt_laterne_03.png",
+    "schluessel": "umwelt:laterne_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "ereignis_bann_01.png",
+    "schluessel": "ereignis:bann_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "ereignis_bann_02.png",
+    "schluessel": "ereignis:bann_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "ereignis_bann_03.png",
+    "schluessel": "ereignis:bann_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "ereignis_bann_04.png",
+    "schluessel": "ereignis:bann_04",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "ereignis_nebelstoss_01.png",
+    "schluessel": "ereignis:nebelstoss_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "ereignis_nebelstoss_02.png",
+    "schluessel": "ereignis:nebelstoss_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "ereignis_nebelstoss_03.png",
+    "schluessel": "ereignis:nebelstoss_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "ereignis_nebelstoss_04.png",
+    "schluessel": "ereignis:nebelstoss_04",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "ereignis_erkenntnis_01.png",
+    "schluessel": "ereignis:erkenntnis_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "ereignis_erkenntnis_02.png",
+    "schluessel": "ereignis:erkenntnis_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "ereignis_erkenntnis_03.png",
+    "schluessel": "ereignis:erkenntnis_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "ereignis_erkenntnis_04.png",
+    "schluessel": "ereignis:erkenntnis_04",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "ereignis_verlust_01.png",
+    "schluessel": "ereignis:verlust_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "ereignis_verlust_02.png",
+    "schluessel": "ereignis:verlust_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "ereignis_verlust_03.png",
+    "schluessel": "ereignis:verlust_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "ereignis_verlust_04.png",
+    "schluessel": "ereignis:verlust_04",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/effekte"
+  },
+  {
+    "datei": "wissen_determinism.png",
+    "schluessel": "wissen:determinism",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_additive.png",
+    "schluessel": "wissen:additive",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_stages.png",
+    "schluessel": "wissen:stages",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_one-channel.png",
+    "schluessel": "wissen:one-channel",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_bipolar.png",
+    "schluessel": "wissen:bipolar",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_cap-clay.png",
+    "schluessel": "wissen:cap-clay",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_cap-iron.png",
+    "schluessel": "wissen:cap-iron",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_cap-glass.png",
+    "schluessel": "wissen:cap-glass",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_cap-bone.png",
+    "schluessel": "wissen:cap-bone",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_probe.png",
+    "schluessel": "wissen:probe",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_bins.png",
+    "schluessel": "wissen:bins",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_mask-sound.png",
+    "schluessel": "wissen:mask-sound",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_mask-glow.png",
+    "schluessel": "wissen:mask-glow",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_mask-motion.png",
+    "schluessel": "wissen:mask-motion",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_warn.png",
+    "schluessel": "wissen:warn",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_side.png",
+    "schluessel": "wissen:side",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_kind-opposition.png",
+    "schluessel": "wissen:kind-opposition",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_kind-gate.png",
+    "schluessel": "wissen:kind-gate",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_kind-threshold.png",
+    "schluessel": "wissen:kind-threshold",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_kind-vessel.png",
+    "schluessel": "wissen:kind-vessel",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_lamp.png",
+    "schluessel": "wissen:lamp",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_lamp-frame.png",
+    "schluessel": "wissen:lamp-frame",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_fog-forgets.png",
+    "schluessel": "wissen:fog-forgets",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_feed.png",
+    "schluessel": "wissen:feed",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_unmake.png",
+    "schluessel": "wissen:unmake",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_telegraph.png",
+    "schluessel": "wissen:telegraph",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_night-shapes.png",
+    "schluessel": "wissen:night-shapes",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_phases.png",
+    "schluessel": "wissen:phases",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_too-much.png",
+    "schluessel": "wissen:too-much",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_path.png",
+    "schluessel": "wissen:path",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_cleared.png",
+    "schluessel": "wissen:cleared",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_waking.png",
+    "schluessel": "wissen:waking",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wissen_one-more.png",
+    "schluessel": "wissen:one-more",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "titel_letzthof.png",
+    "schluessel": "titel:letzthof",
+    "b": 320,
+    "h": 180,
+    "ordner": "public/art/titel"
+  },
+  {
+    "datei": "titel_werkstatt.png",
+    "schluessel": "titel:werkstatt",
+    "b": 320,
+    "h": 180,
+    "ordner": "public/art/titel"
+  },
+  {
+    "datei": "titel_verloren.png",
+    "schluessel": "titel:verloren",
+    "b": 320,
+    "h": 180,
+    "ordner": "public/art/titel"
+  },
+  {
+    "datei": "titel_neue-welt.png",
+    "schluessel": "titel:neue-welt",
+    "b": 320,
+    "h": 180,
+    "ordner": "public/art/titel"
+  },
+  {
+    "datei": "titel_logo.png",
+    "schluessel": "titel:logo",
+    "b": 160,
+    "h": 48,
+    "ordner": "public/art/titel"
+  }
+]
