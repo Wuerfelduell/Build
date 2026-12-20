@@ -8,6 +8,7 @@ import { GK_POOL } from "../game/knowledge-general.ts";
 import { AUSBAU, gatherMinutesOf, hatAusbau, kaufeAusbau, priceOf } from "../game/ausbau.ts";
 import { INSTRUMENT_FOR, rewardText, wetterMorgen, conditions, sellPotions, sellPrice, seedsForSale, seedPrice, buySeed, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
+import { bildnis } from "./gespraech.ts";
 import { icon, art, letzthofKey } from "./icons.ts";
 /** A seed's picture: its own seed drawing (Codex order 01: samen_<id>) where there is one, else the plant itself. */
 const samenBild=(id:string)=>art(letzthofKey("samen:"+id)?"samen:"+id:"mat:"+id,"sprout");
@@ -29,7 +30,7 @@ export class Books {
     const requestCard=(ar:ActiveRequest,active:boolean)=>{
       const person=villagerOf(c,ar.villager),req=c.requests.find(r=>r.id===ar.request);
       const left=ar.deadline===null?null:ar.deadline-day(s), status={open:"Offen",done:"Erledigt",failed:"Gescheitert",expired:"Verfallen"}[ar.status];
-      const node=card(h("div","person-head",icon("hand"),h("div","",h("h3","",person?.name??"Unbekannt"),h("span","dim",person?.trade??"")),h("span",left!==null&&left<=1&&active?"danger small":"small dim",active ? left===null?"Ohne Frist":left<=0?"Frist: heute Nacht":`Noch ${left} ${left===1?"Tag":"Tage"}`:status)),
+      const node=card(h("div","person-head",person?bildnis(person.id,person as {sex?:string;age?:number}):icon("hand"),h("div","",h("h3","",person?.name??"Unbekannt"),h("span","dim",person?.trade??"")),h("span",left!==null&&left<=1&&active?"danger small":"small dim",active ? left===null?"Ohne Frist":left<=0?"Frist: heute Nacht":`Noch ${left} ${left===1?"Tag":"Tage"}`:status)),
         ...(ar.lines.some(line=>line.startsWith(ar.symptom.trim()))?[]:[h("p","symptom",ar.symptom)]),h("div","speech",...ar.lines.map(line=>h("blockquote","","„"+line+"“"))));
       const need=requestOf(c,ar)?.needs;
       // Story steps (reveals / chains): a hint that there is more behind it (gespraech.ts, Leute book)
