@@ -1,1 +1,9 @@
 {"id":"greeting.fear.any.00002","occasion":"greeting","feeling":"fear","stance":"*","text":"Mach die Tür zu. Schnell. Hast du gesehen, wie weit es heut Nacht gekommen ist?","tags":["fog"]}
+{"id": "greeting.fear.any.00100", "occasion": "greeting", "feeling": "fear", "stance": "*", "text": "Psst. Nicht so laut. Komm rein, schnell.", "tags": ["fog"]}
+{"id": "greeting.fear.any.00101", "occasion": "greeting", "feeling": "fear", "stance": "*", "text": "Hast du die Tür hinter dir zugemacht?", "tags": ["fog"]}
+{"id": "greeting.fear.any.00102", "occasion": "greeting", "feeling": "fear", "stance": "*", "text": "Ist es draußen schon dunkel? Sag mir nicht, wie dunkel.", "tags": ["fog"]}
+{"id": "greeting.fear.any.00103", "occasion": "greeting", "feeling": "fear", "stance": "*", "text": "Du bist's. Gott sei Dank, du bist's. Ich dachte, es klopft wieder.", "tags": ["fog", "religious"]}
+{"id": "greeting.fear.any.00104", "occasion": "greeting", "feeling": "fear", "stance": "*", "text": "Bleib nicht im Fenster stehen.", "tags": ["fog"]}
+{"id": "greeting.fear.any.00105", "occasion": "greeting", "feeling": "fear", "stance": "*", "text": "Ich mach nicht auf. Red durch die Tür.", "tags": ["fog"]}
+{"id": "greeting.fear.any.00106", "occasion": "greeting", "feeling": "fear", "stance": "*", "text": "Hast du unterwegs jemanden gesehen? Jemanden, der nicht hergehört?", "tags": ["fog"]}
+{"id": "greeting.fear.any.00107", "occasion": "greeting", "feeling": "fear", "stance": "*", "text": "Komm, aber dreh dich nicht um.", "tags": ["fog"]}

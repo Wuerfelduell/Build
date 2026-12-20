@@ -300,13 +300,13 @@ function feelingFor(v: Villager, occasion: Occasion): Feeling {
   return v.temperament === "cold" ? "indifference" : "distrust";
 }
 
-export function speak(s: RunState, c: GameContent, v: Villager, occasion: Occasion, facts: Facts, stance = "*", fresh = false): string | null {
+export function speak(s: RunState, c: GameContent, v: Villager, occasion: Occasion, facts: Facts, stance = "*", fresh = false, feeling?: Feeling): string | null {
   const rng = stream(s.seed, `voice-${s.nextId++}`);
   const used = new Set(s.usedLines);
   const before = new Set(used);
   const settlement = c.settlement?.name ?? "Letzthof";
   const f = { Siedlung: settlement, ...facts };
-  const b = pickBlock(c.blocks, { occasion, feeling: feelingFor(v, occasion), stance }, v, f, used, () => rng.next());
+  const b = pickBlock(c.blocks, { occasion, feeling: feeling ?? feelingFor(v, occasion), stance }, v, f, used, () => rng.next());
   if (!b || (fresh && before.has(b.id))) return null;
   s.usedLines = [...used].slice(-5000); // per run: a block should not repeat within a run
   return render(b, v, f, () => rng.next());

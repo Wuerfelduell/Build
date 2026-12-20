@@ -409,3 +409,19 @@ export class Fundflug {
     window.setTimeout(() => el.remove(), 1700);
   }
 }
+
+/** A few grey puffs rise and spread (a flame dies, a house goes dark). */
+export function rauch(scene: Phaser.Scene, x: number, y: number, n = 6, farbe = 0x8a948e) {
+  if (GRAFIK.einfach) n = Math.ceil(n / 2);
+  n = Math.min(n, MAX_TEILCHEN - teilchen);
+  for (let i = 0; i < n; i++) {
+    teilchen++;
+    const img = scene.add.image(x + Phaser.Math.Between(-3, 3), y, "staub").setDepth(DEPTH.dark + 1).setTint(farbe).setAlpha(0).setScale(0.4);
+    scene.tweens.add({
+      targets: img, delay: i * 90, duration: 1600 + Math.random() * 600, ease: "Sine.easeOut",
+      y: y - 18 - Math.random() * 14, x: img.x + Phaser.Math.Between(-6, 6), scale: 1.3 + Math.random() * 0.5,
+      alpha: { from: 0.55, to: 0 },
+      onComplete: () => { img.destroy(); teilchen--; },
+    });
+  }
+}
