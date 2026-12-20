@@ -1,3 +1,4 @@
+import { zeichenNicht } from "../game/einstieg.ts";
 import { anomalie, kompassText, kompassWert } from "../game/nebel.ts";
 import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, HEAT_LABEL, MOON_LABEL, PHASE_LABEL, PROCESS_LABEL, TAG_LABEL, WEATHER_LABEL, describeLaw, describeObservation, vesselById, type Channel, type Phase, type Reading } from "../magic/index.ts";
 import { LAW_TAGS } from "../magic/grammar/tags.ts";
@@ -46,7 +47,7 @@ export class Notebook {
     for (const f of s.facts) if (f.obs.effectSign) signs.set(f.obs.effectSign, (signs.get(f.obs.effectSign) ?? 0) + 1);
     const signRows = [...signs].map(([sign, n]) => {
       const eff = s.world.effects.find((x) => x.signText === sign && s.knownEffects.includes(x.effect));
-      return h("li", eff ? "known" : "", h("strong", "", `„${sign}“`), " · ", eff ? h("span", "success", EFFECTS[eff.effect].name) : h("span", "dim", "Bedeutung noch unbekannt"), h("span", "small dim", ` · ${n}× gesehen`));
+      return h("li", eff ? "known" : "", h("strong", "", `„${sign}“`), " · ", eff ? h("span", "success", EFFECTS[eff.effect].name) : h("span", "dim", (() => { const truth = s.world.effects.find((x) => x.signText === sign); const no = truth ? zeichenNicht(s, truth.effect) : []; return no.length ? `nicht: ${no.map((e) => EFFECTS[e].name).join(", ")}` : "Bedeutung noch unbekannt"; })()), h("span", "small dim", ` · ${n}× gesehen`));
     });
     const mats = [...new Set([...Object.keys(s.stock).filter((id) => (s.stock[id] ?? 0) > 0), ...s.facts.flatMap((f) => f.exp.steps.map((st) => st.material))])];
     const triesOf = (id: string) => s.facts.filter((f) => f.exp.steps.some((st) => st.material === id)).length;
