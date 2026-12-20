@@ -73,3 +73,11 @@ img.sinn.stark {opacity:1; filter:drop-shadow(0 0 3px rgba(240,220,150,.35))}
 .stamp.status-gestützt::before {background-image:url(/art/notizbuch/stempel_vermutet.png)}
 .stamp.status-ungeprüft::before {background-image:url(/art/notizbuch/stempel_offen.png)}
 .law .stamp::before {transform:rotate(6deg)}
+
+/* Help page: wider, each topic as a margin word and its line, so you find "Krämer" without reading the whole wall */
+.hilfe .seite-page {max-width:760px}
+.seite-page p.stichwort {display:grid; grid-template-columns:9.5em 1fr; gap:12px; margin:0; padding:6px 0; border-top:1px dashed var(--line); line-height:1.45}
+.seite-page p.stichwort strong {color:var(--accent); font-weight:normal; letter-spacing:.02em; text-align:right}
+@media (max-width:560px) {.seite-page p.stichwort {grid-template-columns:1fr; gap:2px} .seite-page p.stichwort strong {text-align:left}}
+.hilfe .seite-page > p:not(.stichwort) {margin:0; padding:6px 0 6px calc(9.5em + 12px); border-top:1px dashed var(--line); line-height:1.45}
+@media (max-width:560px) {.hilfe .seite-page > p:not(.stichwort) {padding-left:0}}
