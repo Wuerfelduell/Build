@@ -99,7 +99,9 @@ export class Bench {
       else {
         const obs = r.fact.obs, colour = obs.readings.find(x => x.channel === "COLOUR" && !x.masked && x.sign), heat = obs.readings.find(x => x.channel === "HEAT" && !x.masked && x.sign);
         const tone = colour?.sign ? (colour.sign > 0 ? "warm" : "cold") : heat?.sign ? (heat.sign > 0 ? "warm" : "cold") : "neutral";
-        const mark = h("div", `brew-mark ${tone} ${this.animate ? "steam" : ""}`, icon("flask"));
+        // Codex brewing signs (public/art/effekte/brau_<channel>_<pos|neg>_0n.png): one per reading that showed, at most three
+        const shown = obs.readings.filter(x => !x.masked && x.sign).slice(0, 3);
+        const mark = h("div", `brew-mark ${tone} ${this.animate ? "steam" : ""}`, ...(shown.length ? shown.map(x => brauZeichen(x.channel, x.sign > 0)) : [icon("flask")]));
         this.animate = false;
         root.append(h("article", `result ${obs.backfire ? "bad" : ""}`, mark, h("h3","","Versuch " + (Math.max(0, s.facts.findIndex(f => f.id === r.fact.id)) + 1) + (obs.backfire ? " · Rückschlag" : "")),
           h("p", "observation" + (obs.backfire || obs.warning ? " danger" : ""),describeObservation(obs)),
@@ -117,4 +119,17 @@ export class Bench {
     root.append(h("h3","","Fläschchen ("+s.potions.length+")"), s.potions.length ? h("div","bottle-strip", ...s.potions.map(p=>card(icon("flask"), h("strong","",p.name), h("span","dim small", FORM_NAME[p.form] ?? p.form), h("p","",potionReading(s,p))))) : empty("Noch kein Fläschchen abgefüllt."));
     return root;
   }
+}
+
+/** A brewing sign from the effects set, three frames cycling in CSS (.brau-anim in style.css). */
+function brauZeichen(channel: string, pos: boolean): HTMLElement {
+  const span = h("span", "brau-anim");
+  span.title = channel;
+  for (let i = 1; i <= 3; i++) {
+    const img = document.createElement("img");
+    img.src = `${import.meta.env.BASE_URL}art/effekte/brau_${channel}_${pos ? "pos" : "neg"}_0${i}.png`;
+    img.alt = ""; img.className = "pix"; img.draggable = false;
+    span.append(img);
+  }
+  return span;
 }

@@ -1,0 +1,81 @@
+// Weather you can see (Codex order 10, effects atlas): rain with splashes, storm with leaves and lightning, frost as
+// drifting snow, mist as slow wisps. Particles live in world space around the camera; only outdoors.
+import Phaser from "phaser";
+import { DEPTH } from "./licht.ts";
+import { tex } from "./kunst.ts";
+
+export type Wetterart = "clear" | "rain" | "storm" | "frost" | "mist";
+type Teil = { img: Phaser.GameObjects.Image; vx: number; vy: number; spin: number };
+
+const SCALE = 0.5;
+/** How many particles of which picture, and how they move (world units per second). */
+const ART: Record<Wetterart, { f: string[]; n: number; vx: [number, number]; vy: [number, number]; alpha: number; spin?: number }[]> = {
+  clear: [],
+  rain: [{ f: ["wetter_regen_01", "wetter_regen_02", "wetter_regen_03"], n: 70, vx: [-40, -25], vy: [220, 280], alpha: 0.55 }],
+  storm: [
+    { f: ["wetter_regen_01", "wetter_regen_02", "wetter_regen_03"], n: 110, vx: [-120, -80], vy: [280, 340], alpha: 0.6 },
+    { f: ["wetter_blatt_01", "wetter_blatt_02", "wetter_blatt_03"], n: 8, vx: [-160, -90], vy: [20, 60], alpha: 0.9, spin: 3 },
+  ],
+  frost: [{ f: ["wetter_schnee_01", "wetter_schnee_02", "wetter_schnee_03"], n: 45, vx: [-12, 12], vy: [14, 26], alpha: 0.75 }],
+  mist: [{ f: ["wetter_dunst_01", "wetter_dunst_02"], n: 10, vx: [6, 14], vy: [-1, 1], alpha: 0.35 }],
+};
+
+export class Wetter {
+  private teile: Teil[] = [];
+  private art: Wetterart | "" = "";
+  private blitz?: Phaser.GameObjects.Image;
+  private nextBlitz = 0;
+
+  constructor(private scene: Phaser.Scene) {}
+
+  /** Call every frame: `art` is today's weather, or "clear" indoors. */
+  update(art: Wetterart, dt: number, time: number) {
+    if (art !== this.art) this.setze(art);
+    const v = this.scene.cameras.main.worldView;
+    if (!v.width) return;
+    for (const t of this.teile) {
+      t.img.x += t.vx * dt; t.img.y += t.vy * dt;
+      if (t.spin) t.img.rotation += t.spin * dt;
+      const out = t.img.y > v.bottom + 8 || t.img.x < v.left - 40 || t.img.x > v.right + 40 || t.img.y < v.top - 40;
+      if (out) {
+        if (t.vy > 100 && Math.random() < 0.25) this.spritzer(Phaser.Math.Between(v.left, v.right), Phaser.Math.Between(v.top, v.bottom));
+        this.platziere(t, v, true);
+      }
+    }
+    if (this.art === "storm" && time > this.nextBlitz) {
+      this.nextBlitz = time + 6000 + Math.random() * 9000;
+      this.blitz?.destroy();
+      this.blitz = this.scene.add.image(Phaser.Math.Between(v.left + 20, v.right - 20), v.top + 10, tex(this.scene, { a: "fx", f: Math.random() < 0.5 ? "wetter_blitz_01" : "wetter_blitz_02" }))
+        .setOrigin(0.5, 0).setScale(SCALE).setDepth(DEPTH.dark + 5).setBlendMode(Phaser.BlendModes.ADD);
+      this.scene.cameras.main.flash(120, 200, 220, 210);
+      this.scene.time.delayedCall(140, () => { this.blitz?.destroy(); this.blitz = undefined; });
+    }
+  }
+
+  private setze(art: Wetterart) {
+    this.art = art;
+    for (const t of this.teile) t.img.destroy();
+    this.teile = [];
+    const v = this.scene.cameras.main.worldView;
+    for (const g of ART[art]) for (let i = 0; i < g.n; i++) {
+      const img = this.scene.add.image(0, 0, tex(this.scene, { a: "fx", f: g.f[i % g.f.length]! })).setScale(SCALE).setAlpha(g.alpha).setDepth(DEPTH.dark + 2);
+      const t = { img, vx: Phaser.Math.FloatBetween(...g.vx), vy: Phaser.Math.FloatBetween(...g.vy), spin: g.spin ? Phaser.Math.FloatBetween(-g.spin, g.spin) : 0 };
+      this.platziere(t, v, false);
+      this.teile.push(t);
+    }
+  }
+
+  /** Anywhere in view at the start; afterwards back in at the upwind edge. */
+  private platziere(t: Teil, v: Phaser.Geom.Rectangle, rand: boolean) {
+    const w = Math.max(v.width, 320), h = Math.max(v.height, 200);
+    if (!rand) { t.img.setPosition(v.left + Math.random() * w, v.top + Math.random() * h); return; }
+    if (Math.abs(t.vy) > Math.abs(t.vx)) t.img.setPosition(v.left + Math.random() * (w + 60), v.top - 10);
+    else t.img.setPosition(t.vx > 0 ? v.left - 30 : v.right + 30, v.top + Math.random() * h);
+  }
+
+  private spritzer(x: number, y: number) {
+    const img = this.scene.add.image(x, y, tex(this.scene, { a: "fx", f: "wetter_spritzer_01" })).setScale(SCALE).setAlpha(0.6).setDepth(y);
+    for (const [n, ms] of [[2, 90], [3, 180]] as const) this.scene.time.delayedCall(ms, () => img.active && img.setTexture(tex(this.scene, { a: "fx", f: `wetter_spritzer_0${n}` })));
+    this.scene.time.delayedCall(280, () => img.destroy());
+  }
+}

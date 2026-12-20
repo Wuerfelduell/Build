@@ -168,8 +168,10 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   });
   game.events.once("ready", () => {
     scene = game.scene.getScene("welt") as WeltSzene;
-    // Dev only: ?pfadvorschau=<ring> shows a fog path right away, to look at the art (npm run dev)
+    // Dev only: ?pfadvorschau=<ring> shows a fog path right away, ?wetter=rain|storm|frost|mist sets today's weather, to look at the art (npm run dev)
     const vorschau = import.meta.env.DEV ? new URLSearchParams(location.search).get("pfadvorschau") : null;
+    const wetter = import.meta.env.DEV ? new URLSearchParams(location.search).get("wetter") : null;
+    if (wetter) g.s.weather = wetter as typeof g.s.weather;
     if (vorschau !== null) setTimeout(() => scene!.showPfad(`${g.s.seed}:vorschau`, Number(vorschau) || 1, "witness", "bog"), 200);
   });
   /** The scene once Phaser has created it (null for the first frames after start). */

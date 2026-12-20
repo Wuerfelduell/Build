@@ -13,6 +13,7 @@ import type { Place } from "../dorf/vocab.ts";
 import { SOLID, T, TILE, findPath, fogDist, freieWege, fogRadius, makeLetzthof, makePfad, makeWerkstatt, tileAt, type Karte, type Spot } from "./karte.ts";
 import { LEUTE_FARBEN, SCALE, makeTextures } from "./platzhalter.ts";
 import { kunstDa, malen, preloadKunst, tex } from "./kunst.ts";
+import { Wetter } from "./wetter.ts";
 import { STATION_BILD, bühneDorf, bühnePfad, bühneWerkstatt, figurOf, fundBild, hüterBild, merkmalBild, pfadKachel, type Bild, type Bühne, type Richtung } from "./kunst-wahl.ts";
 
 const SPEED = 64; // world units per second
@@ -70,6 +71,7 @@ export class WeltSzene extends Phaser.Scene {
   /** Ring and seed of the path on screen, to repaint a tile a fight cleared. */
   private pfadRing = 0;
   private pfadSeed = "";
+  private wetter?: Wetter;
 
   constructor() { super("welt"); }
 
@@ -80,6 +82,7 @@ export class WeltSzene extends Phaser.Scene {
   create() {
     makeTextures(this);
     this.kunst = kunstDa(this);
+    if (this.kunst) this.wetter = new Wetter(this);
     this.lighting = new Lighting(this, { width: this.scale.width, height: this.scale.height });
     this.scale.on("resize", (s: Phaser.Structs.Size) => { this.lighting.resize(s.width, s.height); this.cameras.main.setSize(s.width, s.height); });
     this.cameras.main.setZoom(2.5).setBackgroundColor("#121614");
@@ -146,6 +149,9 @@ export class WeltSzene extends Phaser.Scene {
 
   /** A picture's texture key, or the placeholder key when the art is missing. */
   private bild(b: Bild, fallback: string) { return this.kunst ? tex(this, b) : fallback; }
+
+  /** A fog wisp from the effects set (four drawings), or the round placeholder puff. */
+  private schwade(fallback: string, n: number) { return this.bild({ a: "fx", f: `nebel_schwade_0${(n % 4) + 1}` }, fallback); }
 
   /** Request markers: over the villager when they are out, over their door when they are inside. */
   private updateMarks() {
@@ -282,7 +288,7 @@ export class WeltSzene extends Phaser.Scene {
     const rnd = new Phaser.Math.RandomDataGenerator([seed]);
     for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
       if (tileAt(k, x, y) !== T.nebel || !rnd.frac() || rnd.frac() > 0.35) continue;
-      const img = this.add.image((x + 0.5) * TILE, (y + 0.5) * TILE, rnd.frac() < 0.5 ? "nebel-a" : "nebel-b").setScale(0.5 + rnd.frac() * 0.4).setAlpha(0.5).setDepth(DEPTH.fog);
+      const img = this.add.image((x + 0.5) * TILE, (y + 0.5) * TILE, this.schwade(rnd.frac() < 0.5 ? "nebel-a" : "nebel-b", Math.floor(rnd.frac() * 4))).setScale(0.5 + rnd.frac() * 0.4).setAlpha(0.5).setDepth(DEPTH.fog);
       img.setData("ox", img.x).setData("ph", rnd.frac() * 6);
       this.fogPuffs.push(img);
     }
@@ -297,7 +303,7 @@ export class WeltSzene extends Phaser.Scene {
     this.fogGfx = this.add.graphics().setDepth(DEPTH.fog - 1);
     const k = this.karte;
     for (let i = 0; i < 70; i++) {
-      const img = this.add.image(0, 0, i % 2 ? "nebel-a" : "nebel-b").setDepth(DEPTH.fog).setAlpha(0.6);
+      const img = this.add.image(0, 0, this.schwade(i % 2 ? "nebel-a" : "nebel-b", i % 4)).setDepth(DEPTH.fog).setAlpha(0.6);
       img.setData("a", (i / 70) * Math.PI * 2).setData("ph", Math.random() * 6).setData("r", Math.random());
       this.fogPuffs.push(img);
     }
@@ -355,6 +361,7 @@ export class WeltSzene extends Phaser.Scene {
     if (this.mode === "pfad") this.lighting.lage = { ...this.lighting.lage, alpha: Math.max(0.55, this.lighting.lage.alpha) };
     this.lighting.update(time);
     for (const a of this.anim) a.img.setTexture(a.frames[Math.floor(time / a.ms) % a.frames.length]!);
+    this.wetter?.update(this.mode === "werkstatt" ? "clear" : s.weather, dt, time);
     this.updateLabels();
     if (this.mode === "dorf") this.updateMarks();
     this.updatePrompt();

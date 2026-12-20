@@ -444,4 +444,3 @@ body:has(.kampf,.lost,#laden:not([hidden])) .leitfaden {display:none}
 .creature-sign,.keeper-sign {height:104px}
 .kampf-bild {width:96px;height:96px;object-fit:contain;image-rendering:pixelated}
 .keeper-sign .kampf-bild {width:48px}
-.kampf .kbox, .kampf .combatant {image-rendering:auto}
