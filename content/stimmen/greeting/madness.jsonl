@@ -1,1 +1,9 @@
 {"id":"greeting.madness.any.00006","occasion":"greeting","feeling":"madness","stance":"*","text":"Ich hab heut Nacht deinen Namen rückwärts geträumt. Er klingt besser so.","temperament":["mad"]}
+{"id": "greeting.madness.any.00100", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Du bist zu früh. Oder ich bin zu spät. Einer von uns ist nicht da.", "tags": ["fog"]}
+{"id": "greeting.madness.any.00101", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Ich hab dich schon begrüßt. Vorhin. Da warst du anders.", "tags": ["fog"]}
+{"id": "greeting.madness.any.00102", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Hörst du, wie die Häuser atmen? Unseres atmet flach.", "tags": ["fog"]}
+{"id": "greeting.madness.any.00103", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Willkommen, willkommen. Zählen wir die Finger? Ich zähl sie jeden Abend.", "tags": ["fog"]}
+{"id": "greeting.madness.any.00104", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Der Nebel lässt grüßen. Er kennt dich schon.", "tags": ["fog"]}
+{"id": "greeting.madness.any.00105", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Komm rein. Die anderen sind auch schon da. Siehst du sie nicht?", "tags": ["fog"]}
+{"id": "greeting.madness.any.00106", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Ich hab deinen Namen geträumt. Er war länger.", "tags": ["fog"]}
+{"id": "greeting.madness.any.00107", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Schön, dass du dich noch an den Weg erinnerst.", "tags": ["fog"]}
