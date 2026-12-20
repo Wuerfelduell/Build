@@ -10,6 +10,9 @@ import { channelOptions, vesselOptions, type View } from "./views.ts";
 const phases: Option[] = Object.entries(PHASE_LABEL);
 const stepText = (s: RunState, f: Fact) => f.exp.steps.map(st => `${st.dose}× ${matName(s,st.material)} (${PROCESS_LABEL[st.process]})`).join(" → ");
 const readingText = (r?: Reading) => !r ? "nicht erfasst" : r.masked ? "überdeckt" : r.exact !== undefined ? String(r.exact) : r.bin === 0 ? "still" : `${r.bin === 1 ? "schwach" : "stark"} ${r.sign > 0 ? CHANNEL_WORDS[r.channel].posWord : CHANNEL_WORDS[r.channel].negWord}`;
+/** Sense marks (Codex order 12): one small picture per sense that answered, so a finding can be read at a glance. */
+const sinnBild = (r: Reading) => { const img = document.createElement("img"); img.className = "sinn" + (r.bin === 2 ? " stark" : ""); img.src = `${import.meta.env.BASE_URL}art/notizbuch/sinn_${r.channel}_${r.sign > 0 ? "pos" : "neg"}.png`; img.alt = ""; img.title = `${CHANNEL_LABEL[r.channel]}: ${readingText(r)}`; return img; };
+const sinne = (rs: readonly Reading[]) => { const laut = rs.filter(r => !r.masked && r.sign !== 0 && r.bin !== 0); return laut.length ? h("span", "sinne", ...laut.map(sinnBild)) : null; };
 const effectText = (s: RunState, f: Fact) => {
   const sign = f.obs.effectSign;
   if (!sign) return "träge";
@@ -87,6 +90,7 @@ export class Notebook {
       const b = button("",()=>{this.selected=selected?this.selected.filter(id=>id!==f.id):[...this.selected,f.id].slice(-2);v.refresh();},{cls:"fact "+(selected?"sel":""),key:"fact-"+f.id});
       b.setAttribute("aria-pressed",String(selected));
       b.append(h("span","fact-top",h("strong","","Versuch "+(s.facts.indexOf(f)+1)),h("span","small dim", selected ? "✓ Markiert" : "Vergleichen")),h("span","small dim",`Tag ${f.day} · ${PHASE_LABEL[f.exp.cond.phase]} · ${vesselById(f.exp.vessel).name}${f.exp.probe?" · Probe":""} · ${HEAT_LABEL[f.exp.heat]}`),h("span","recipe",stepText(s,f)),h("span","observation",describeObservation(f.obs)));
+      const sn = sinne(f.obs.readings); if (sn) b.append(sn);
       const an = anomalie(s,f), kw = kompassWert(s,f.exp);
       if (an) b.append(h("span",an.wert===null?"small danger":"small success",an.text));
       else if (kw !== null) b.append(h("span","small dim",kompassText(kw)));
@@ -110,7 +114,11 @@ export class Notebook {
     for (const ch of chs) entries.push([CHANNEL_LABEL[ch], readingText(a.obs.readings.find(r=>r.channel===ch)),readingText(b.obs.readings.find(r=>r.channel===ch))]);
     entries.push(["Weitere Zeichen",a.obs.signs.join(" · ")||"–",b.obs.signs.join(" · ")||"–"],["Warnung",a.obs.warning??"–",b.obs.warning??"–"],["Rückschlag",a.obs.backfire??"–",b.obs.backfire??"–"]);
     const table=h("table","comparison",h("caption","","Vergleich"),h("thead","",h("tr","",h("th","","Merkmal"),h("th","","Versuch "+(s.facts.indexOf(a)+1)),h("th","","Versuch "+(s.facts.indexOf(b)+1)))));
-    table.append(h("tbody","",...entries.map(([label,left,right])=>h("tr",left!==right?"different":"",h("th","",label),h("td","",left),h("td","",right)))));
+    table.append(h("tbody","",...entries.map(([label,left,right])=>{
+      const ch=[...chs].find(c=>CHANNEL_LABEL[c]===label), ra=ch&&a.obs.readings.find(r=>r.channel===ch), rb=ch&&b.obs.readings.find(r=>r.channel===ch);
+      const cell=(text:string,r?:Reading|"")=>h("td","",r&&!r.masked&&r.sign!==0&&r.bin!==0?sinnBild(r):null,text);
+      return h("tr",left!==right?"different":"",h("th","",label),cell(left,ra),cell(right,rb));
+    })));
     const ideas = v ? ideasFrom(a, b, s.theories, (t) => theoryStatus(s, { ...t, id: -1 } as Theory).status !== "widerlegt") : [];
     const ideaBox = ideas.length ? h("div","compare-ideas",h("p","small","Nur eins ist anders. Daraus ließe sich vermuten:"),
       ...ideas.map(t=>button(describeTheory(t as Theory,s.world,ch=>CHANNEL_LABEL[ch],id=>matName(s,id)),()=>{addTheory(s,t);this.page="theorien";v!.changed("Als Theorie angepinnt. Unter Theorien siehst du, ob die Befunde sie stützen.","info");},{cls:"quiet small",key:"idea-"+JSON.stringify(t)}))) : null;
