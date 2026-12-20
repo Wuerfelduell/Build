@@ -70,6 +70,7 @@ export function chronikBuch(v: View): HTMLElement {
       const offen = e.geheimnisse.length - known.length;
       node.append(h("h4", "", `Geheimnisse ${known.length}/${e.geheimnisse.length}`));
       for (const k of known) node.append(h("p", "small geheimnis", k.text));
+      for (const f of e.folgen) node.append(h("p", "small hilft", `Da steckt noch etwas drin. Im Gespräch: „${f}“ (${braucht(L.folgeAb)}).`));
       for (const sp of e.spuren) node.append(h("p", "small spur", `Gesehen: ${sp} Was hat das zu bedeuten? (Fragen ${braucht(L.gesehenAb)})`));
       for (const a of e.ahnungen) node.append(h("p", "small spur", a));
       if (e.behauptung) node.append(h("p", "small " + (e.behauptung.gestanden ? "dim" : e.behauptung.gelogen ? "danger" : ""),
