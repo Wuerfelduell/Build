@@ -14,7 +14,7 @@ import { BALANCE } from "./balance.ts";
 import type { GameContent, Villager } from "./content.ts";
 import { day, log, matName, phase, speak, type RunState, type VillagerState } from "./run.ts";
 
-type Texte = { thema: string; beichte: string; abwehr: string; erzaehlt: Record<string, string> };
+type Texte = { thema: string; beichte: string; abwehr: string; erzaehlt: Record<string, string>; abschluss?: string };
 const texteOf = (id: string): Texte | undefined => (TEXTE as unknown as Record<string, Texte>)[id];
 
 /** What the keeper knows about one person (s.leute[villagerId]). */
@@ -31,6 +31,8 @@ export type LeuteStand = {
   spuren?: string[];
   /** Trust gifts already given (thresholds). */
   gaben?: number[];
+  /** Their whole story is told (all secrets known, the lie confessed): the closing scene was shown. */
+  ganz?: boolean;
   /** Hints about the magic this person gave (geruechte.ts). */
   hinweise?: Hinweis[];
   /** Sample lines said (index), so "Wie geht's" does not repeat. */
@@ -208,8 +210,9 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
     else {
       const lines = v.voice.sampleLines;
       const i = (st.saetze ?? 0);
+      // Their own lines first; once all are said, the text bank's greeting by trust, and every third day an old line again
       if (i < lines.length) { z.push(`„${lines[i]}“`); st.saetze = i + 1; }
-      else z.push(`„${gruss(s, c, v.id) ?? "Geht schon."}“`);
+      else { const g = day(s) % 3 ? gruss(s, c, v.id) : null; z.push(`„${g ?? lines[day(s) % lines.length] ?? "Geht schon."}“`); }
     }
     // Something you notice about them, once: their quirk
     const q = v.quirks[(st.saetze ?? 0) % Math.max(1, v.quirks.length)];
@@ -265,7 +268,7 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
   if (themaId === "meister") {
     const told = (st.hinweise ??= []);
     const h = geruecht(s, v, told, `${day(s)}-${told.length}`);
-    if (!h) return { zeilen: [`„${v.lore.source}“`, `(${name} weiß nichts mehr, was du nicht schon selbst herausgefunden hast.)`], kind: "voice" };
+    if (!h) return { zeilen: [`(Was man über ${name} sagt: ${v.lore.source})`, `(${name} weiß nichts mehr, was du nicht schon selbst herausgefunden hast.)`], kind: "voice" };
     told.push(h);
     log(s, `${v.name} über die Magie: ${h.text}`, "voice");
     return { zeilen: [h.text, "(Ob das stimmt, zeigt nur die Werkbank.)"], kind: "voice" };
@@ -295,7 +298,8 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
       addTrust(vs, G.beichtePlus);
       log(s, `${v.name} gibt es zu: „${tx.beichte}“`, "voice");
       s.achievements.push("beichte");
-      return { zeilen: [`„${tx.beichte}“`, `(${name} sieht erleichtert aus. Und älter.)`], kind: "win" };
+      const ende = abschluss(s, c, v, vs);
+      return { zeilen: [`„${tx.beichte}“`, `(${name} sieht erleichtert aus. Und älter.)`, ...(ende?.zeilen ?? [])], kind: "win" };
     }
     addTrust(vs, G.abwehrMinus);
     return { zeilen: [`„${tx.abwehr}“`, `(${name} glaubt dir nicht genug, um es zuzugeben. ${braucht(G.beichteAb)}.)`], kind: "danger" };
@@ -320,7 +324,26 @@ export function begegnung(s: RunState, c: GameContent, villagerId: string, nah: 
     out.push({ zeilen: [`Dir fällt etwas auf: ${sp.does}`, vs.trust >= G.gesehenAb ? "(Du könntest fragen.)" : `(Merk es dir. Fragen kannst du ${braucht(G.gesehenAb)}.)`], kind: "info" });
   }
   out.push(...gaben(s, c, v, vs));
+  const ende = abschluss(s, c, v, vs);
+  if (ende) out.push(ende);
   return out;
+}
+
+/** Everything about this person is known and she confessed: a closing scene, once, and she trusts you for good. */
+function abschluss(s: RunState, c: GameContent, v: Villager, vs: VillagerState): Antwort | null {
+  const st = stand(s, v.id);
+  if (st.ganz || !ganzErzaehlt(s, v)) return null;
+  st.ganz = true;
+  addTrust(vs, G.ganzPlus);
+  s.achievements.push("geschichte");
+  const text = texteOf(v.id)?.abschluss ?? `${first(v.name)} sieht dich lange an. Es ist alles gesagt.`;
+  log(s, `Die Geschichte von ${v.name} ist erzählt. ${text}`, "win");
+  return { zeilen: [text, `(Die Geschichte von ${v.name} ist ganz erzählt.)`], kind: "win" };
+}
+
+/** All secrets of this person known, and her standing lie confessed (if she has one). */
+export function ganzErzaehlt(s: RunState, v: Villager): boolean {
+  return v.secrets.every((x) => known(s, v.id, x.id)) && (!v.standingLie || !!s.leute?.[v.id]?.beichte);
 }
 
 /** Trust gifts: at each threshold once. Ingredients, then coins and what they know of the old master, then a night watch. */
@@ -434,6 +457,7 @@ export type ChronikEintrag = {
   readonly gabe: boolean;
   /** Hints about the magic, and once proven whether they were right. */
   readonly hinweise: readonly { readonly text: string; readonly urteil: string | null }[];
+  readonly ganz: boolean;
   /** Known secrets that hide a thing not yet asked for (FOLGEN). */
   readonly folgen: readonly string[];
 };
@@ -467,6 +491,7 @@ export function chronik(s: RunState, c: GameContent): ChronikEintrag[] {
       spuren, ahnungen,
       behauptung: lie && st.luege ? { text: lie.claim, gelogen: known(s, v.id, lie.protects), gestanden: !!st.beichte } : null,
       gehoert, gabe: gabeWartet(s, v.id),
+      ganz: !!st.ganz,
       hinweise: (st.hinweise ?? []).map((x) => ({ text: x.text, urteil: stimmte(s, x) })),
       folgen: FOLGEN.filter((f) => f.villager === v.id && known(s, v.id, f.secret) && !(st.gehoert ?? []).includes(`folge:${f.secret}`)).map((f) => f.label),
     }];

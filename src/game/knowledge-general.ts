@@ -37,6 +37,7 @@ export const GK_POOL: readonly GKEntry[] = [
   { id: "waking", text: "Wenn eine neue Eigenschaft erwacht, bleibt alles Bewiesene wahr. Es kommt nur etwas dazu.", from: ["ring"] },
   { id: "routine", text: "Wer etwas verbirgt, tut es jeden Tag zur selben Stunde. Wer zur richtigen Stunde hinsieht, sieht es.", from: ["geheimnis"] },
   { id: "trust", text: "Was die Leute dir erzählen, hängt davon ab, wie oft du ihnen geholfen hast, nicht davon, wie oft du fragst.", from: ["vertrauen", "beichte"] },
+  { id: "story", text: "Jeder im Dorf trägt etwas, das mit dem Nebel zu tun hat. Wer es ausspricht, trägt es nicht mehr allein.", from: ["geschichte"] },
   { id: "one-more", text: "Es gibt immer noch eine Eigenschaft mehr.", from: ["ring"] },
 ];
 

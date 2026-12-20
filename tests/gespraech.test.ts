@@ -25,7 +25,7 @@ describe("Gespräche", () => {
     for (const v of content.villagers) {
       const t = T[v.id];
       expect(t, v.id).toBeTruthy();
-      expect(t!.thema && t!.beichte && t!.abwehr).toBeTruthy();
+      expect(t!.thema && t!.beichte && t!.abwehr && (t as { abschluss?: string }).abschluss).toBeTruthy();
       for (const sec of v.secrets) expect(t!.erzaehlt[sec.id], `${v.id}#${sec.id}`).toBeTruthy();
     }
   });
@@ -145,6 +145,16 @@ describe("Gespräche", () => {
     }
     expect(visits).toBeGreaterThan(0);
     expect(visits).toBeLessThan(12);
+  });
+  it("a whole story told: closing scene once, more trust", () => {
+    const s = fresh();
+    s.secretsKnown = [`${AMBROS}#die-glocke`, `${AMBROS}#die-seiten`];
+    trust(s, AMBROS, BALANCE.leute.beichteAb);
+    reden(s, content, AMBROS, "nachbohren");
+    const a = reden(s, content, AMBROS, "vorhalten");
+    expect(a.zeilen.join(" ")).toContain("ganz erzählt");
+    expect(stand(s, AMBROS).ganz).toBe(true);
+    expect(begegnung(s, content, AMBROS, false).some((x) => x.zeilen.join(" ").includes("ganz erzählt"))).toBe(false);
   });
   it("story progress counts only people who live here", () => {
     const s = fresh();

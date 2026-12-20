@@ -7,7 +7,8 @@
     "erzaehlt": {
       "woher": "Du willst es wissen. Gut. Ich sag es einmal.",
       "die-kinder": "Elf Knoten. Fass sie nicht an. Ich zähl sie jeden Abend, damit keiner fehlt."
-    }
+    },
+    "abschluss": "Agnes nimmt die Schnur mit den Knoten vom Hals und legt sie dir in die Hand. „Halt du sie eine Nacht. Ich will einmal schlafen, ohne zu zählen.“"
   },
   "bewohner:ambros-zehnder": {
     "thema": "Nach der Glocke fragen",
@@ -16,7 +17,8 @@
     "erzaehlt": {
       "die-glocke": "Hörst du's auch? Nein. Natürlich nicht. Dann hör zu, was ich höre.",
       "die-seiten": "Der Stein. Du hast mich gesehen. Gut. Unter dem Stein liegen Seiten. Ich kann sie nicht lesen. Ich will sie nicht lesen."
-    }
+    },
+    "abschluss": "Ambros ruft keine Stunde mehr aus. Er steht neben dir an der Kapellentür, und zum ersten Mal sagt er die richtige Zeit. „Ordnung“, sagt er leise. „Endlich Ordnung.“"
   },
   "bewohner:gerlinde-haas": {
     "thema": "Nach dem Eisengeschmack im Brunnen fragen",
@@ -25,7 +27,8 @@
     "erzaehlt": {
       "das-wasser": "Setz dich. Nein, da nicht. Da hört der Wendelin mit. Hier.",
       "das-schankbuch": "Du willst wissen, was ich nachts schreibe? Was die Leute erzählen, wenn sie zu viel hatten. Mit Datum. Irgendwer muss sich erinnern."
-    }
+    },
+    "abschluss": "Gerlinde schenkt dir ein Glas Wasser ein, aus einem Krug, den sie selbst vom Bach geholt hat. „Auf mich, Schätzchen. Das erste ehrliche Glas in diesem Haus.“"
   },
   "bewohner:hieronymus-strobl": {
     "thema": "Fragen, wer das Urteil geschrieben hat",
@@ -34,7 +37,8 @@
     "erzaehlt": {
       "das-urteil": "Nachts les ich es noch einmal. Ohne das Siegel zu brechen. Man kann es durch das Papier lesen, wenn die Lampe richtig steht.",
       "die-zweite-abschrift": "Es gibt eine zweite. Darauf steht ein Name, den du kennst. Ein Versehen. Bestimmt ein Versehen."
-    }
+    },
+    "abschluss": "Hieronymus streicht einen Satz in seinem Protokoll durch, sorgfältig, mit Lineal. „Vermerk: Der Schreiber ist nicht der Richter. Aber er war dabei.“ Dann schläft er am Tisch ein."
   },
   "bewohner:jost-imhof": {
     "thema": "Fragen, was im Holz war",
@@ -43,7 +47,8 @@
     "erzaehlt": {
       "die-karten": "Morgens ist Lehm unter meinen Nägeln. Walburga sagt nichts. Sie wischt den Boden, bevor ich aufsteh.",
       "der-andere": "Manchmal hör ich mich draußen reden. Mit meiner Stimme. Aber ich bin doch hier."
-    }
+    },
+    "abschluss": "Jost sagt deinen Namen, ohne dass ihn jemand vorgestellt hat. Er erschrickt selbst darüber. „Er wartet noch draußen“, sagt er. „Aber er kennt dich nicht. Nur ich.“"
   },
   "bewohner:kaspar-imhof": {
     "thema": "Fragen, wo er die Ziegen grasen lässt",
@@ -52,7 +57,8 @@
     "erzaehlt": {
       "der-pfiff": "Also, wenn ich pfeife, kommen alle. Die eine kommt aber von der falschen Seite. Aus dem Weißen.",
       "der-schatten": "Also, versprich, dass du's der Mama nicht sagst. Mein Schatten. Der bleibt manchmal stehen."
-    }
+    },
+    "abschluss": "Kaspar flüstert dir den Namen der Ziege ins Ohr. Du vergisst ihn sofort wieder. „Siehst du“, sagt er zufrieden. „So soll's sein.“"
   },
   "bewohner:kunigunde-pfister": {
     "thema": "Fragen, woher das Mehl kommt",
@@ -61,7 +67,8 @@
     "erzaehlt": {
       "das-kleine-brot": "Das kleine Brot ohne Salz. Das ist nicht für uns. Frag nicht, für wen. Ich frag auch nicht mehr.",
       "das-mehl": "Komm näher. Riech. Riechst du die Erde? Ich riech sie jeden Morgen."
-    }
+    },
+    "abschluss": "Kunigunde backt dir ein kleines Brot, mit Salz. „Das ist für dich. Für dich allein. Iss es, bevor es dunkel wird.“"
   },
   "bewohner:leonhard-eisele": {
     "thema": "Fragen, wofür er die vielen Nägel braucht",
@@ -70,7 +77,8 @@
     "erzaehlt": {
       "die-schwelle": "Dreihundertzwölf. Einen jede Nacht. Die eine Nacht, wo ich's vergessen hab, hat's geklopft. Von innen. An meiner Kammertür.",
       "die-tueren": "Du hast mich mit dem Hammer gesehen. Am Rand. Nachts. Gut. Dann sag ich's dir."
-    }
+    },
+    "abschluss": "Leonhard zieht vor deinen Augen einen Nagel aus der Schwelle. Er wartet. Nichts klopft. „Krumm“, sagt er. „Alles war krumm. Der hier nicht.“ Er gibt ihn dir."
   },
   "bewohner:mechthild-raitz": {
     "thema": "Nach ihrer Laterne fragen",
@@ -79,7 +87,8 @@
     "erzaehlt": {
       "der-docht": "Du hast reingesehen. Dann weißt du es halb. Die andere Hälfte sag ich dir.",
       "ihr-dorf": "Bei uns hab ich die Lampen angezündet. Alle. Bis auf eine. Ich war müde. Am Morgen war nur noch ich da."
-    }
+    },
+    "abschluss": "Mechthild hält dir die Laterne hin. „Wenn ich mal nicht mehr da bin, zündest du sie an. Nicht vorher. Versprich's.“"
   },
   "bewohner:ottilie-brandauer": {
     "thema": "Fragen, wann der Wagen das letzte Mal kam",
@@ -88,7 +97,8 @@
     "erzaehlt": {
       "die-ware": "Du warst früh auf. Du hast mich am Rand gesehen, mit dem Korb. Setz dich. Ich rechne dir das vor.",
       "der-gruene-wagen": "Der mit dem grünen Wagen. Lorenz. Mein Mann. Er hat das Zeug nur mit Handschuhen angefasst. Das sagt doch alles."
-    }
+    },
+    "abschluss": "Ottilie schlägt das Hauptbuch auf und liest dir die Namen vor, alle, mit Gewicht und Schuld. Als sie fertig ist, ist es Nacht. „Jetzt wissen es zwei“, sagt sie."
   },
   "bewohner:walburga-imhof": {
     "thema": "Fragen, ob Jost noch derselbe ist",
@@ -97,7 +107,8 @@
     "erzaehlt": {
       "der-mann": "Du hast's gesehen, wie ich ihn anschau. Gut. Dann red ich.",
       "das-halbe-brot": "Jeden Morgen ein halbes Brot an den Rand. Seit er zurück ist, liegt es morgens noch da. Keiner draußen will es mehr."
-    }
+    },
+    "abschluss": "Walburga stellt dich Jost vor, wie jeden Morgen. Dann stellt sie Jost dir vor. „Schluss“, sagt sie. „Ab jetzt weiß er's, und ich weiß, dass er's weiß.“"
   },
   "bewohner:wendelin-faehr": {
     "thema": "Nach dem Fluss fragen",
@@ -106,7 +117,8 @@
     "erzaehlt": {
       "der-letzte-fahrgast": "Hinten im Kahn. Sieh nicht hin. Er sieht zurück.",
       "die-muenzen": "Augenmünzen. Zwei Krüge. Der Nebel gibt sie her. Ich nehm sie nur."
-    }
+    },
+    "abschluss": "Wendelin zeigt auf die hintere Bank. Sie ist leer. „Bezahlt“, sagt er. „Von dir. Du weißt nicht womit. Besser so.“"
   },
   "_zurufe": {
     "_info": "Kurze Zurufe im Vorbeigehen (Sprechblase über dem Kopf). Die Leute sagen Meister oder du. Nach Vertrauen sortiert, nachts eigene.",

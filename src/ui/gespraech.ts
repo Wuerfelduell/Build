@@ -65,6 +65,7 @@ export function chronikBuch(v: View): HTMLElement {
         e.lost ? h("p", "small dim", "Der Nebel hat dieses Haus genommen. Du weißt nicht mehr genau, wer hier gewohnt hat.") : meter(e.trust + 100, 200, "trust-meter", "Vertrauen"),
       );
       if (e.lost) { node.classList.add("vergessen"); return node; }
+      if (e.ganz) node.append(h("p", "small hilft", "Ganz erzählt."));
       if (e.gabe) node.append(h("p", "small hilft", `Hat etwas für dich. Rede mit ${e.name.split(" ")[0]}.`));
       const known = e.geheimnisse.filter((x) => x.known);
       const offen = e.geheimnisse.length - known.length;
