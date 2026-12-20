@@ -240,3 +240,15 @@ describe("Ausbau der Werkstatt", () => {
     expect(A.maxBatchOf(s)).toBe(BALANCE.kettle.maxBatch + BALANCE.ausbau.kesselExtra);
   });
 });
+
+describe("weather forecast", () => {
+  it("tomorrow's weather is what the next dawn brings", async () => {
+    const { wetterMorgen } = await import("../src/game/run.ts");
+    const s = newRun("TEST-1", content, { world });
+    for (let i = 0; i < 4; i++) {
+      const f = wetterMorgen(s), d = day(s);
+      while (day(s) === d) advance(s, 30, content);
+      expect(s.weather).toBe(f);
+    }
+  });
+});

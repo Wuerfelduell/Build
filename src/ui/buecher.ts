@@ -5,7 +5,7 @@ import { processMaterial, unkey } from "../game/verarbeiten.ts";
 import { BALANCE } from "../game/balance.ts";
 import { GK_POOL } from "../game/knowledge-general.ts";
 import { AUSBAU, gatherMinutesOf, hatAusbau, kaufeAusbau, priceOf } from "../game/ausbau.ts";
-import { INSTRUMENT_FOR, rewardText, conditions, sellPotions, sellPrice, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
+import { INSTRUMENT_FOR, rewardText, wetterMorgen, conditions, sellPotions, sellPrice, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
 import { icon, art, letzthofKey } from "./icons.ts";
 /** A seed's picture: its own seed drawing (Codex order 01: samen_<id>) where there is one, else the plant itself. */
@@ -189,7 +189,8 @@ export class Books {
       const w=(Object.keys(WEATHER_LABEL) as (keyof typeof WEATHER_LABEL)[]).filter(x=>!lampTest(s,p,frame,{...cond,weather:x})).map(x=>WEATHER_LABEL[x]);
       const m=(Object.keys(MOON_LABEL) as (keyof typeof MOON_LABEL)[]).filter(x=>!lampTest(s,p,frame,{...cond,moon:x})).map(x=>MOON_LABEL[x]);
       const all=[...w.map(x=>x==="klar"?"klarem Himmel":x),...m.map(x=>x==="zunehmend"?"zunehmendem Mond":x==="abnehmend"?"abnehmendem Mond":x)];
-      return all.length?`Bei ${all.join(", ")} hielte sie nicht.`:"Hält bei jedem Wetter und Mond.";
+      const morgen=wetterMorgen(s), kipptMorgen=morgen!==cond.weather&&!lampTest(s,p,frame,{...cond,weather:morgen});
+      return (all.length?`Bei ${all.join(", ")} hielte sie nicht.`:"Hält bei jedem Wetter und Mond.")+(kipptMorgen?` Morgen kommt ${WEATHER_LABEL[morgen]==="klar"?"klarer Himmel":WEATHER_LABEL[morgen]}: Dann flackert sie.`:"");
     };
     const rows=rated.map(({p,frame,why,rank})=>h("li","lamp-fuel "+(rank===0?"holds":rank===1?"almost":"no"),
       h("div","lamp-fuel-text",h("strong","",p.name),h("span","dim small"," · "+potionReading(s,p)),h("p",rank===0?"success":rank===1?"notice":"dim small",rank===0?`✦ Hält heute Nacht (im ${frameName(frame)}-Gestell). ${weak(p,frame)}`:why!),rank===0?null:(()=>{const z=zettelHinweis(s,p.exp);return z?h("p","small zettel-hinweis",z):null;})()),
