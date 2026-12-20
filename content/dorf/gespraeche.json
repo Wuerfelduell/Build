@@ -134,7 +134,18 @@
       "das-kleine-brot": "Das kleine Brot ohne Salz. Das ist nicht für uns. Frag nicht, für wen. Ich frag auch nicht mehr.",
       "das-mehl": "Komm näher. Riech. Riechst du die Erde? Ich riech sie jeden Morgen."
     },
-    "abschluss": "Kunigunde backt dir ein kleines Brot, mit Salz. „Das ist für dich. Für dich allein. Iss es, bevor es dunkel wird.“"
+    "abschluss": "Kunigunde backt dir ein kleines Brot, mit Salz. „Das ist für dich. Für dich allein. Iss es, bevor es dunkel wird.“",
+    "ruf": {
+      "wecken": [
+        "„Ach, die Händchen. Komm, ich mach sie dir warm.“ {name} nimmt deine Hände zwischen ihre. „Meister, du bist das? In der Küche langen immer so kleine Händchen über den Tischrand.“",
+        "{name} schnuppert an deinem Kragen. „Rauch. Seife. Ein bissel Schweiß.“ Auf einmal steht sie kerzengerade. „Und eben noch frische Erde. Ganz unten im Mehl.“",
+        "„Zweihundertachtundneunzig.“ {name} knetet deinen Ärmel. „Meisterchen, halt mir den Mund zu. Wenn ich bis dreihundert komm, muss ich aufmachen.“"
+      ],
+      "vergessen": [
+        "Ein Stückchen vom Rand legt {name} dir sonst beim ersten Backen in die Hand. Heut wiegt sie es mit dem Laib zusammen. „Sagst du mir noch, zu welchem Haus du gehörst?“",
+        "Heut früh riecht {name} dreimal an deinen Händen. Dann ruft sie in die Backstube, ob dort jemand den Geruch kennt. Du stehst noch mit offenen Händen da, als die Tür schon zu ist."
+      ]
+    }
   },
   "bewohner:leonhard-eisele": {
     "thema": "Fragen, wofür er die vielen Nägel braucht",
@@ -144,7 +155,18 @@
       "die-schwelle": "Dreihundertzwölf. Einen jede Nacht. Die eine Nacht, wo ich's vergessen hab, hat's geklopft. Von innen. An meiner Kammertür.",
       "die-tueren": "Du hast mich mit dem Hammer gesehen. Am Rand. Nachts. Gut. Dann sag ich's dir."
     },
-    "abschluss": "Leonhard zieht vor deinen Augen einen Nagel aus der Schwelle. Er wartet. Nichts klopft. „Krumm“, sagt er. „Alles war krumm. Der hier nicht.“ Er gibt ihn dir."
+    "abschluss": "Leonhard zieht vor deinen Augen einen Nagel aus der Schwelle. Er wartet. Nichts klopft. „Krumm“, sagt er. „Alles war krumm. Der hier nicht.“ Er gibt ihn dir.",
+    "ruf": {
+      "wecken": [
+        "Du klopfst zweimal kurz an den Pfahl. {name} lässt die Fäuste sinken. „WAS? Was ist denn, Bub?“ Er erkennt dich. „Meister. Wer von euch klopft jetzt noch?“",
+        "„Den Balg loslassen! Loslassen!“ {name} wischt sich über die Stirn. „Hörst du's? Hörst du's jetzt? Der saugt mir die ganze Stube leer.“ Der schwarze Strich über den Brauen glänzt nass.",
+        "Mit der Wange am Holz hört {name} dir zu. „Sag's noch mal! Noch mal!“ Beim zweiten Mal weicht er zurück. „Genau so klingt's durch eine Tür, wenn der Mund dicht am Spalt ist.“"
+      ],
+      "vergessen": [
+        "Beim Morgengruß legst du wie immer die Hand auf den Amboss. {name} nimmt sie herunter und wischt mit der Schürze nach. „In der Schmiede fasst du erst was an, wenn ich's dir zeig.“",
+        "Beim ersten Hammerschlag hebst du zwei Finger zum Gruß. Gewöhnlich schlägt {name} zweimal auf die blanke Bahn zurück. Heute zählt er dir zwei Nägel ab und hält die Hand auf."
+      ]
+    }
   },
   "bewohner:mechthild-raitz": {
     "thema": "Nach ihrer Laterne fragen",
@@ -154,7 +176,18 @@
       "der-docht": "Du hast reingesehen. Dann weißt du es halb. Die andere Hälfte sag ich dir.",
       "ihr-dorf": "Bei uns hab ich die Lampen angezündet. Alle. Bis auf eine. Ich war müde. Am Morgen war nur noch ich da."
     },
-    "abschluss": "Mechthild hält dir die Laterne hin. „Wenn ich mal nicht mehr da bin, zündest du sie an. Nicht vorher. Versprich's.“"
+    "abschluss": "Mechthild hält dir die Laterne hin. „Wenn ich mal nicht mehr da bin, zündest du sie an. Nicht vorher. Versprich's.“",
+    "ruf": {
+      "wecken": [
+        "{name} hebt die eigene Laterne bis ans Kinn. „Glas heil. Bügel fest.“ Ein kurzer Blick auf deine Finger. „Gut. Kein Ruß.“",
+        "„Elf. Zwölf. Dreizehn.“ Als du {name} ansprichst, dreht sie den Kopf. „Noch mal von vorn. Diesmal zählst du. Laut.“",
+        "Mit einem Ruck zieht {name} den kleinen Finger aus der Lücke im Zaun. „Zwei Hände auf der andern Seite. Eine winkt. Die andere schiebt den Riegel hoch.“"
+      ],
+      "vergessen": [
+        "Auf der Morgenrunde zeigt dir {name} sonst jede Lampe, die vor der Zeit ausgeht. Heute musst du hinterherlaufen. „Wie lang die brennen, geht dich nichts an.“",
+        "Auf der Werkstattschwelle sitzt {name} mit der Laterne auf den Knien. Als du aufsperrst, steht sie auf und klopft sich den Rock ab. „Darf man hier sitzen?“"
+      ]
+    }
   },
   "bewohner:ottilie-brandauer": {
     "thema": "Fragen, wann der Wagen das letzte Mal kam",
@@ -164,7 +197,18 @@
       "die-ware": "Du warst früh auf. Du hast mich am Rand gesehen, mit dem Korb. Setz dich. Ich rechne dir das vor.",
       "der-gruene-wagen": "Der mit dem grünen Wagen. Lorenz. Mein Mann. Er hat das Zeug nur mit Handschuhen angefasst. Das sagt doch alles."
     },
-    "abschluss": "Ottilie schlägt das Hauptbuch auf und liest dir die Namen vor, alle, mit Gewicht und Schuld. Als sie fertig ist, ist es Nacht. „Jetzt wissen es zwei“, sagt sie."
+    "abschluss": "Ottilie schlägt das Hauptbuch auf und liest dir die Namen vor, alle, mit Gewicht und Schuld. Als sie fertig ist, ist es Nacht. „Jetzt wissen es zwei“, sagt sie.",
+    "ruf": {
+      "wecken": [
+        "„Zwei Lot zu viel.“ {name} tippt dir zweimal mit dem Nagel auf die hohle Hand. „Ach, Meister. Halt sie noch ein Weilchen so. Ich möchte sehen, was davonfliegt, wenn es leichter wird.“",
+        "{name} streicht über die leere Armbeuge. „Sechs Teller im Korb. Fünf klappern. Den sechsten hält noch jemand fest.“ Zum ersten Mal siehst du sie mit den Fingern nachrechnen.",
+        "Vom Weg her quietscht es. {name} stellt sich auf die Zehen. „Ein Rad bei jeder Umdrehung, das andere bei jeder dritten. Den Wagen kenn ich, Meister. Hilf mir vom Weg.“"
+      ],
+      "vergessen": [
+        "Beim ersten Einkauf schlägt {name} die richtige Seite im Hauptbuch auf, ohne zu suchen. Du siehst deinen Namen unter ihrem Finger. „Zu dem hier gehörst du also. Darfst du für ihn anschreiben lassen?“",
+        "Wie jeden Morgen hältst du {name} die Hand über die Waagschale. Heut legt sie erst ein Stück Papier dazwischen. Für die Leute von draußen liegt ein ganzer Stoß davon bereit."
+      ]
+    }
   },
   "bewohner:walburga-imhof": {
     "thema": "Fragen, ob Jost noch derselbe ist",
@@ -174,7 +218,18 @@
       "der-mann": "Du hast's gesehen, wie ich ihn anschau. Gut. Dann red ich.",
       "das-halbe-brot": "Jeden Morgen ein halbes Brot an den Rand. Seit er zurück ist, liegt es morgens noch da. Keiner draußen will es mehr."
     },
-    "abschluss": "Walburga stellt dich Jost vor, wie jeden Morgen. Dann stellt sie Jost dir vor. „Schluss“, sagt sie. „Ab jetzt weiß er's, und ich weiß, dass er's weiß.“"
+    "abschluss": "Walburga stellt dich Jost vor, wie jeden Morgen. Dann stellt sie Jost dir vor. „Schluss“, sagt sie. „Ab jetzt weiß er's, und ich weiß, dass er's weiß.“",
+    "ruf": {
+      "wecken": [
+        "„Zweimal hab ich erst gerufen.“ {name} stemmt die Hände in die Hüften. „Beim dritten Mal antwortet er. Halt dich still.“ Dann flüstert sie. „Ruf du. Ich trau mich nimmer.“",
+        "{name} fährt mit beiden Daumen über deine Handballen. „Zeig die andern.“ Du sagst, du hast bloß die zwei. Sie lässt dich los. „Gut. So gehört sich's.“",
+        "Schon im Aufwachen rafft {name} die Schürze zu einem Beutel. „Halt die Hände auf. Die Hälfte kriegst du.“ Ein Blick in die Schürze. „Bloß Krümel. Die streu ich nicht. Sonst findet's heim.“"
+      ],
+      "vergessen": [
+        "Wie jeden Morgen stellt {name} dir ihren Mann vor. Dann dreht sie sich zu ihm. „Und das hier ist …“ Du hilfst ihr aus. Sie wischt die Hände an der Schürze ab. „Wenn du's sagst.“",
+        "Du hebst den Fuß über den niedrigen Zaun. {name} stellt die Hacke quer. „Außen rum.“ Der kleine Durchlass, den sie dir eigens freihält, ist heut früh mit Reisig zugesteckt."
+      ]
+    }
   },
   "bewohner:wendelin-faehr": {
     "thema": "Nach dem Fluss fragen",
@@ -184,7 +239,18 @@
       "der-letzte-fahrgast": "Hinten im Kahn. Sieh nicht hin. Er sieht zurück.",
       "die-muenzen": "Augenmünzen. Zwei Krüge. Der Nebel gibt sie her. Ich nehm sie nur."
     },
-    "abschluss": "Wendelin zeigt auf die hintere Bank. Sie ist leer. „Bezahlt“, sagt er. „Von dir. Du weißt nicht womit. Besser so.“"
+    "abschluss": "Wendelin zeigt auf die hintere Bank. Sie ist leer. „Bezahlt“, sagt er. „Von dir. Du weißt nicht womit. Besser so.“",
+    "ruf": {
+      "wecken": [
+        "Zweimal klopft {name} gegen den Pfahl. „Hörst du die Bank? Jetzt rückt er. Halt den Kahn fest, Junge.“",
+        "„Fährgeld?“ {name} blinzelt auf die leere Hand. „Grad war's noch da. Kalt und rund.“ Er reibt sich die Augen. „Jetzt weiß ich, wo's liegt.“",
+        "„Wie tief?“ Du sagst {name}, hier ist kein Wasser. Langsam streicht er sich den Schlamm vom Kinn. „So tief.“"
+      ],
+      "vergessen": [
+        "Am Brunnen reichst du {name} in der Früh das lose Ende des Taus. Er löst deinen Knoten. „Wer hat dir den gezeigt?“ Du sagst es ihm. Er schüttelt den Kopf. „Meine gehen anders.“",
+        "Heut früh hörst du {name} am Kahn nach dir rufen. Du gehst hin. „Aus dem Weg, Junge.“ Er legt die Hände an den Mund und ruft an dir vorbei noch einmal."
+      ]
+    }
   },
   "_zurufe": {
     "_info": "Kurze Zurufe im Vorbeigehen (Sprechblase über dem Kopf). Die Leute sagen Meister oder du. Nach Vertrauen sortiert, nachts eigene.",
