@@ -9,7 +9,8 @@ import { day, matName, phase, type RunState } from "../game/run.ts";
 import { BALANCE } from "../game/balance.ts";
 import { art } from "../ui/icons.ts";
 import { nebelOf } from "../game/nebel.ts";
-import { DEPTH, Lighting, lichtLage, type Light } from "./licht.ts";
+import { DEPTH, Lighting, lichtLage, mix, type Light } from "./licht.ts";
+import { moonOf } from "../game/clock.ts";
 import { station, usable } from "../game/stationen.ts";
 import { whereAt } from "../dorf/routine.ts";
 import { gabeWartet, verdaechtig } from "../game/gespraech.ts";
@@ -516,6 +517,12 @@ export class WeltSzene extends Phaser.Scene {
     this.lighting.lage = lichtLage(s.time, s.weather, this.mode === "pfad" ? 8 : s.fog, this.mode === "werkstatt");
     // On the path it is always dusk-dark, but never so black that the way is lost (0.55..0.8)
     if (this.mode === "pfad") this.lighting.lage = { ...this.lighting.lage, alpha: Math.min(0.8, Math.max(0.55, this.lighting.lage.alpha)) };
+    // Outdoors the moon lights the night a little (not through rain or storm clouds): the village stays readable
+    // even at new moon, and a full moon night is cold and blue
+    if (this.mode === "dorf") {
+      const L = this.lighting.lage, mond = { new: 0, waxing: 0.5, waning: 0.5, full: 1 }[moonOf(day(s))] * (s.weather === "clear" || s.weather === "frost" ? 1 : 0.3);
+      this.lighting.lage = { ...L, alpha: Math.min(0.86, L.alpha - 0.12 * mond * L.grad), color: mix(L.color, 0x0c1828, 0.6 * mond * L.grad) };
+    }
     this.lighting.update(time);
     for (const a of this.anim) {
       if (!a.frames.length) { a.img.setAlpha(0.22 * (1 - this.lighting.lage.grad) * (0.9 + 0.1 * Math.sin(time * 0.0009))); continue; }

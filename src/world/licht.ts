@@ -17,7 +17,7 @@ export type Light = {
 };
 
 const glatt = (t: number) => t * t * (3 - 2 * t);
-const mix = (a: number, b: number, k: number) => {
+export const mix = (a: number, b: number, k: number) => {
   const ch = (s: number) => Math.round(((a >> s) & 255) + (((b >> s) & 255) - ((a >> s) & 255)) * k);
   return (ch(16) << 16) | (ch(8) << 8) | ch(0);
 };
