@@ -101,7 +101,8 @@ function genMaterialsRing(rng: Rng, axes: readonly Axis[], ring: number, st: Mat
       const vec = new Array<number>(axes.length).fill(0);
       const k = weighted(rng, [[1, TUNING.sparsity[0]!], [2, TUNING.sparsity[1]!], [3, TUNING.sparsity[2]!]] as const);
       // Prefer axes that are awake in this ring, but allow dormant components (they wake later)
-      const choice = rng.shuffle(visible.map((a) => a.index)).sort((a, b) => Number(axes[a]!.wakesAtRing > ring) - Number(axes[b]!.wakesAtRing > ring) || (rng.chance(0.5) ? 1 : -1));
+      // (The shuffle already orders ties; a random comparator made worlds differ between JavaScript engines.)
+      const choice = rng.shuffle(visible.map((a) => a.index)).sort((a, b) => Number(axes[a]!.wakesAtRing > ring) - Number(axes[b]!.wakesAtRing > ring));
       for (const a of choice.slice(0, k)) vec[a] = rng.pick([-3, -2, -2, -1, -1, 1, 1, 2, 2, 3]);
       if (src.tags.includes("fogtouched")) vec[fogAxis] = rng.pick([-2, -1, 1, 2]);
       else if (rng.chance(0.08)) vec[fogAxis] = rng.pick([-1, 1]);
