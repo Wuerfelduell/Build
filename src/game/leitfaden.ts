@@ -6,7 +6,7 @@ import type { GameContent } from "./content.ts";
 import { lampenNoetig, lampenRing, nebelOf, nebelRuhig } from "./nebel.ts";
 import { GRENZE_ID } from "./journey.ts";
 import { NEBEL } from "./nebel-werte.ts";
-import { meisterBrennt, zettelAktiv, zettelText } from "./einstieg.ts";
+import { meisterBrennt, zettelAktiv, zettelFlasche, zettelText } from "./einstieg.ts";
 import { zaehlerOf } from "./statistik.ts";
 import { have } from "./verarbeiten.ts";
 
@@ -76,6 +76,8 @@ export function naechsterSchritt(s: RunState, c: GameContent | null, where: "wer
   }
   const night = phase(s) === "dusk" || phase(s) === "night";
   const needed = lampenNoetig(lampenRing(s));
+  const nachZettel = zettelFlasche(s);
+  if (nachZettel && !s.lamps.some((l) => l.ring === s.ring && l.fuel.name !== "Des Meisters Licht")) return { id: "zettel-pfahl", ziel: z, tipp: `„${nachZettel.name}“ ist nach dem Zettel gebraut. Bring es zu einem Laternenpfahl am Rand (E): Dort steht, ob es heute Nacht hält. Wenn nicht, sagt dir der Pfahl, welche verwischte Menge du ändern musst.` };
   if (!done && signed.length && open.length && s.knownEffects.length === 0) return { id: "uebergeben", ziel: z, tipp: "Du hast ein Fläschchen mit Zeichen. Lies die Anliegen (Q) und gib es jemandem, dessen Leiden dazu passen könnte: Wirkt es, lernst du das Zeichen. Oder zeig es an einem Laternenpfahl am Rand (E): Ein Bann gibt sich dort zu erkennen." };
   const ownLit = (zaehlerOf(s).lampsLit ?? 0) > 0;
   const zettel = zettelAktiv(s);

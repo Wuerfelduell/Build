@@ -314,6 +314,12 @@ export function zettelBot(seed: string, content: GameContent, bisRing = 1, maxTa
 const passt = (z: Zettel, exp: Experiment) => exp.steps.length === z.materials.length
   && exp.steps.every((st, j) => st.material === z.materials[j] && st.process === (z.processes?.[j] ?? "none"));
 
+/** A bottle in the bag brewed from the current note's ingredients (the guide sends it to the lamp post first). */
+export function zettelFlasche(s: RunState): { name: string } | null {
+  const z = zettelAktiv(s);
+  return z ? s.potions.find((p) => passt(z, p.exp)) ?? null : null;
+}
+
 export function zettelHinweis(s: RunState, exp: Experiment): string | null {
   const z = zettelAktiv(s);
   if (!z || !passt(z, exp)) return null;
