@@ -84,7 +84,7 @@ export class NebelDecke {
 
   constructor(private scene: Phaser.Scene) {}
 
-  zeichne(k: Karte, dichte: (x: number, y: number) => number, aussen = 1) {
+  zeichne(k: Karte, dichte: (x: number, y: number) => number, aussen = 1, dauer = 0) {
     const w = (k.w + RAND * 2) * PRO_KACHEL, h = (k.h + RAND * 2) * PRO_KACHEL;
     const roh = document.createElement("canvas");
     roh.width = k.w + RAND * 2; roh.height = k.h + RAND * 2;
@@ -105,16 +105,22 @@ export class NebelDecke {
     ctx.imageSmoothingEnabled = true;
     ctx.filter = `blur(${PRO_KACHEL * 0.9}px)`;
     ctx.drawImage(roh, 0, 0, w, h);
-    const alt = this.key;
+    const alt = this.img, altKey = this.key;
     this.key = `nebeldecke-${nextKey++}`;
     this.scene.textures.addCanvas(this.key, c)!.setFilter(Phaser.Textures.FilterMode.LINEAR);
-    if (!this.img) this.img = this.scene.add.image(0, 0, this.key).setOrigin(0).setDepth(DEPTH.fog - 1);
-    else this.img.setTexture(this.key);
-    this.img.setPosition(-RAND * TILE, -RAND * TILE).setScale(TILE / PRO_KACHEL).setVisible(true);
-    if (alt && this.scene.textures.exists(alt)) this.scene.textures.remove(alt);
+    this.img = this.scene.add.image(-RAND * TILE, -RAND * TILE, this.key).setOrigin(0).setDepth(DEPTH.fog - 1).setScale(TILE / PRO_KACHEL);
+    const fort = () => { alt?.destroy(); if (altKey && this.scene.textures.exists(altKey)) this.scene.textures.remove(altKey); };
+    // The fog creeps: the new blanket fades in over the old one (dauer 0 = at once, e.g. a new map)
+    if (alt?.visible && dauer > 0) {
+      this.img.setAlpha(0);
+      this.scene.tweens.add({ targets: this.img, alpha: 1, duration: dauer, ease: "Sine.easeInOut", onComplete: fort });
+    } else fort();
   }
 
   weg() { this.img?.setVisible(false); }
+
+  /** Forget the old blanket on a map change, so the next one appears at once. */
+  neu() { this.img?.setVisible(false); }
 }
 
 /** Two layers of slowly drifting mist across the view. Thickness 0 hides them. */

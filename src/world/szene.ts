@@ -14,6 +14,7 @@ import { SOLID, T, TILE, findPath, fogDist, freieWege, fogRadius, makeLetzthof, 
 import { LEUTE_FARBEN, SCALE, makeTextures } from "./platzhalter.ts";
 import { kunstDa, malen, preloadKunst, tex } from "./kunst.ts";
 import { Wetter } from "./wetter.ts";
+import { Leben } from "./leben.ts";
 import { Bildrand, Dunst, Hinweis, Irrlichter, NebelDecke, funken, staub, stimmungsTexturen } from "./stimmung.ts";
 import { STATION_BILD, bühneDorf, bühnePfad, bühneWerkstatt, figurOf, fundBild, hüterBild, merkmalBild, pfadKachel, type Bild, type Bühne, type Richtung } from "./kunst-wahl.ts";
 
@@ -79,6 +80,9 @@ export class WeltSzene extends Phaser.Scene {
   private dunst!: Dunst;
   private irr!: Irrlichter;
   private hinweis!: Hinweis;
+  private leben!: Leben;
+  /** Fog level the blanket was last drawn for (-1: new map, draw at once). */
+  private deckeFog = -1;
   private rand?: Bildrand;
   /** Time of the last footstep puff, per player. */
   private schritt = [0, 0];
@@ -101,6 +105,7 @@ export class WeltSzene extends Phaser.Scene {
     this.dunst = new Dunst(this);
     this.irr = new Irrlichter(this);
     this.hinweis = new Hinweis(this);
+    this.leben = new Leben(this);
     if (this.game.canvas.parentElement) this.rand = new Bildrand(this.game.canvas.parentElement);
     this.scale.on("resize", (s: Phaser.Structs.Size) => { this.lighting.resize(s.width, s.height); this.cameras.main.setSize(s.width, s.height); });
     this.cameras.main.setZoom(2.5).setBackgroundColor("#121614");
@@ -147,6 +152,9 @@ export class WeltSzene extends Phaser.Scene {
     this.ground = this.add.image(0, 0, key).setOrigin(0).setScale(SCALE).setDepth(0);
     this.cameras.main.setBounds(-TILE * 4, -TILE * 4, (k.w + 8) * TILE, (k.h + 8) * TILE);
     this.cameras.main.resetFX();
+    this.decke.neu();
+    this.deckeFog = -1;
+    this.leben.abbauen();
     this.cameras.main.fadeIn(this.mode === "pfad" ? 1100 : 450, 4, 8, 6);
     this.biss = false;
   }
@@ -252,6 +260,7 @@ export class WeltSzene extends Phaser.Scene {
       }
     }
     this.makeFog();
+    if (this.kunst) this.leben.aufbauen(k, s.seed, this.props, (x, y) => !SOLID.has(tileAt(k, x, y)) && !this.inVillageFog(x, y) && tileAt(k, x, y) !== T.beet);
     this.makePlayers(at ?? k.start);
     this.lastFog = -1;
     if (!at || this.lastOrt !== "dorf") this.rand?.ort("Letzthof", `Tag ${day(s)}`);
@@ -326,9 +335,9 @@ export class WeltSzene extends Phaser.Scene {
   }
 
   /** The fog blanket over the path: thick on every fog tile, thicker in the outer rings, solid past the edge. */
-  private pfadNebel() {
+  private pfadNebel(dauer = 0) {
     const k = this.karte, dicht = 0.55 + Math.min(4, this.pfadRing) * 0.08;
-    this.decke.zeichne(k, (x, y) => (tileAt(k, x, y) === T.nebel ? dicht : 0), 0.95);
+    this.decke.zeichne(k, (x, y) => (tileAt(k, x, y) === T.nebel ? dicht : 0), 0.95, dauer);
   }
 
   /** Village fog: everything beyond fogRadius(level) on the ellipse is veiled; houses inside it are gone. */
@@ -358,7 +367,8 @@ export class WeltSzene extends Phaser.Scene {
       if (d < -0.5) return 0;
       if (this.kept.has(y * k.w + x)) return d > 0 ? 0.2 : 0;
       return Math.min(0.88, 0.3 + Math.max(0, d) * 0.13);
-    }, 0.9);
+    }, 0.9, this.deckeFog < 0 ? 0 : 3500);
+    this.deckeFog = lvl;
   }
 
   private inVillageFog(x: number, y: number) {
@@ -396,6 +406,7 @@ export class WeltSzene extends Phaser.Scene {
     for (const a of this.anim) a.img.setTexture(a.frames[Math.floor(time / a.ms) % a.frames.length]!);
     this.wetter?.update(this.mode === "werkstatt" ? "clear" : s.weather, dt, time);
     this.stimmung(time, dt);
+    if (this.mode === "dorf") this.leben.update(time, dt, this.players[0] ? { x: this.players[0].sprite.x, y: this.players[0].sprite.y } : null, this.lighting.lage.grad);
     this.updateLabels();
     if (this.mode === "dorf") this.updateMarks();
     this.updatePrompt();
@@ -532,7 +543,7 @@ export class WeltSzene extends Phaser.Scene {
     else tex.getContext("2d")!.drawImage(this.textures.get(`kachel-${T.pfad}`).getSourceImage() as HTMLCanvasElement, tile.x * S, tile.y * S);
     (this.ground!.texture as Phaser.Textures.CanvasTexture).refresh?.();
     for (const img of this.fogPuffs) if (Math.abs(img.getData("ox") - (tile.x + 0.5) * TILE) < TILE && Math.abs(img.y - (tile.y + 0.5) * TILE) < TILE) img.setVisible(false);
-    this.pfadNebel();
+    this.pfadNebel(600);
     funken(this, (tile.x + 0.5) * TILE, (tile.y + 0.5) * TILE, 0xc8e8d8, 14);
   }
 
@@ -602,6 +613,13 @@ export class WeltSzene extends Phaser.Scene {
   /** Mist, motes, the ground mark and the screen rim, every frame. */
   private stimmung(time: number, dt: number) {
     const s = this.g.s, nacht = this.lighting.lage.grad, p = this.players[0];
+    // The camera looks a little ahead where the keeper walks (not in the small workshop)
+    if (p) {
+      const walking = p.step > 0 && this.mode !== "werkstatt";
+      const ax = walking ? (p.dir === "links" ? 22 : p.dir === "rechts" ? -22 : 0) : 0, ay = walking ? (p.dir === "oben" ? 14 : p.dir === "unten" ? -14 : 0) : 0;
+      const off = this.cameras.main.followOffset, k = Math.min(1, dt * 1.6);
+      off.set(off.x + (ax - off.x) * k, off.y + (ay - off.y) * k);
+    }
     let dicke = 0;
     if (this.mode === "pfad") dicke = 0.4 + Math.min(4, this.pfadRing) * 0.07;
     else if (this.mode === "dorf") dicke = Math.min(0.35, s.fog * 0.025 + (s.weather === "mist" ? 0.2 : 0));
