@@ -103,7 +103,7 @@ export class App {
     new MutationObserver(()=>{while(this.toastBox.childElementCount>3)this.toastBox.firstElementChild?.remove();}).observe(this.toastBox,{childList:true});
     new ResizeObserver(()=>document.documentElement.style.setProperty("--toast-height",this.toastBox.offsetHeight+"px")).observe(this.toastBox);
     window.addEventListener("keydown",e=>{
-      if(document.querySelector(".kampf,.lost"))return;
+      if(document.querySelector(".kampf,.lost,.seite,.titel"))return;
       if(e.key==="Escape"&&this.isOpen()){e.preventDefault();this.close();return;}
       if(e.key===" "&&e.shiftKey&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();this.pause();return;}
       if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||(e.target instanceof HTMLElement && (e.target.closest("input,textarea,select,[contenteditable=true]"))))return;

@@ -82,11 +82,11 @@ describe("run", () => {
 
 describe("Nachfragen", () => {
   it("is limited per day, never repeats a detail and runs dry", async () => {
-    const { askMore, askState, offerRequest } = await import("../src/game/run.ts");
+    const { askMore, askState, offerRequest, requestOf } = await import("../src/game/run.ts");
     const c = content;
     const s = newRun("TEST-1", c, { world });
     const ar = s.requests[0] ?? offerRequest(s, c)!;
-    const r = c.requests.find((x) => x.id === ar.request)!;
+    const r = requestOf(c, ar)!; // as adapted to this world (dropped constraints tell nothing)
     const pool = new Set([...r.constraints.flatMap((k) => k.clues), ...r.details]);
     const heard: string[] = [];
     for (let guard = 0; guard < 40 && askState(s, c, ar) !== "empty"; guard++) {
