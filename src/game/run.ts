@@ -603,6 +603,16 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
   return { ok: res.ok, text: lines.join(" ") };
 }
 
+/** What a request pays, in the keeper's words (same numbers as applyReward). */
+export function rewardText(r: Request): string {
+  const amt = r.reward.amount;
+  if (r.reward.kind === "coin") return `${amt} Münzen`;
+  if (r.reward.kind === "goods") return `ein Korb mit ${Math.max(2, amt)} Zutaten`;
+  if (r.reward.kind === "clarity") { const n = Math.max(1, Math.round(amt / 2)); return `der Nebel weicht um ${n} ${n === 1 ? "Stufe" : "Stufen"}`; }
+  const n = Math.max(1, Math.round(amt / 2));
+  return `ein Gefallen (${n} ${n === 1 ? "Münze" : "Münzen"})`;
+}
+
 function applyReward(s: RunState, r: Request) {
   const amt = r.reward.amount;
   if (r.reward.kind === "coin") s.coins += amt;
