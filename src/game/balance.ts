@@ -75,7 +75,9 @@ export const BALANCE = {
     /** Secrets that hide a thing (gespraech.ts FOLGEN): trust to ask for it, fog the court's seal pushes back, coins from the ferryman's jars. */
     folgeAb: 25,
     /** Trust to hear what someone knows of the old master's magic (geruechte.ts), once a day. */
-    meisterAb: 0, siegelNebel: 2, muenzenKrug: 12,
+    meisterAb: 0,
+    /** Evening visits (gespraech.ts besuch): chance per day, trust needed, fog level from which they come to warn. */
+    besuchChance: 0.5, besuchAb: 25, besuchNebel: 6, siegelNebel: 2, muenzenKrug: 12,
   },
   /** Codex: clarity (fog relief) per confirmed law. */
   codexRelief: 1,

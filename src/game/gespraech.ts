@@ -514,3 +514,40 @@ export function zuruf(s: RunState, c: GameContent, villagerId: string, rnd: () =
   if (rnd() < 0.3) return pick(v.voice.sampleLines);
   return pick(vs.trust < 0 ? ZURUFE.kalt : vs.trust < G.stufen[1]! ? ZURUFE.lau : ZURUFE.warm);
 }
+
+// ---------- Besuch: someone knocks at the workshop in the evening ----------
+
+/**
+ * Once a day at dusk, with some chance, a person who likes the keeper comes by on her own: with a warning when the
+ * fog is high, a rumour about the magic, or gossip. Logged as "voice" (the browser shows it). Call it every tick.
+ */
+export function besuch(s: RunState, c: GameContent): string | null {
+  if (phase(s) !== "dusk" || s.besuchTag === day(s) || s.lost) return null;
+  s.besuchTag = day(s);
+  const rng = stream(s.seed, `besuch-${day(s)}`);
+  if (!rng.chance(G.besuchChance)) return null;
+  const friends = s.villagers.filter((x) => !x.lost && x.trust >= G.besuchAb);
+  if (!friends.length) return null;
+  const vs = rng.pick(friends);
+  const v = c.villagers.find((x) => x.id === vs.id);
+  if (!v) return null;
+  const st = stand(s, v.id);
+  const name = first(v.name);
+  let text: string;
+  if (s.fog >= G.besuchNebel) {
+    text = `Es klopft. ${name} steht vor der Werkstatt, die Laterne tief: „Heut Nacht kommt er nah. Ich hab's an den Hühnern gesehen. Mach die Lampen ordentlich.“`;
+  } else {
+    const told = (st.hinweise ??= []);
+    const h = rng.chance(0.6) ? geruecht(s, v, told, `besuch-${day(s)}`) : null;
+    if (h) { told.push(h); text = `Es klopft. ${name} steht vor der Werkstatt und will nicht reinkommen. ${h.text}`; }
+    else {
+      const heard = (st.gehoert ??= []);
+      const b = bande(s, c, v).find((x) => !heard.includes(`bond:${x.to}`) && vs.trust >= bandAb(x.strength));
+      const o = b && c.villagers.find((x) => x.id === b.to);
+      if (b && o) { heard.push(`bond:${b.to}`); text = `Es klopft. ${name} schaut kurz herein, nur um zu reden. Über ${o.name}: ${b.note}`; }
+      else text = `Es klopft. ${name} stellt dir etwas Warmes zu essen vor die Tür und geht, bevor du aufmachst.`;
+    }
+  }
+  log(s, text, "voice");
+  return text;
+}

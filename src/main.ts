@@ -12,6 +12,7 @@ import { startWorld, type WorldView } from "./world/index.ts";
 import { Leitfaden, morgenBericht, willkommen } from "./ui/leitfaden.ts";
 import { pruefeSchritte } from "./game/einstieg.ts";
 import { titelbild } from "./ui/titel.ts";
+import { besuch } from "./game/gespraech.ts";
 
 const loader = document.getElementById("laden")!;
 const toastBox = document.getElementById("toast")!;
@@ -152,6 +153,7 @@ async function boot() {
     if (!g.paused && !g.s.lost && !view?.blocking()) {
       const logBefore = g.s.log.length;
       advance(g.s, dt * g.speed, content);
+      besuch(g.s, content); // at dusk someone may knock at the workshop (gespraech.ts)
       for (const e of g.s.log.slice(logBefore)) if (e.kind !== "info") toast(e.text, e.kind);
       if (g.s.log.length !== logBefore) app.render();
     }
