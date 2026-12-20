@@ -457,3 +457,4 @@ body:has(.kampf,.lost,#laden:not([hidden])) .leitfaden {display:none}
 .morgen .teile li {display:flex;justify-content:space-between;gap:12px;padding:2px 0;border-bottom:1px dotted var(--line)}
 .morgen .teile .rise {color:var(--fog)} .morgen .teile .fall {color:var(--success)}
 .morgen .bilanz {font-size:1.05rem}
+.hilft {color:var(--accent-strong);margin:6px 0 2px}

@@ -1,16 +1,16 @@
-import { CHANNEL_LABEL, CHANNEL_WORDS, PROCESS_LABEL, TUNING, VESSELS } from "../magic/index.ts";
+import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, POTENCY_LABEL, PROCESS_LABEL, TUNING, VESSELS, type EffectId } from "../magic/index.ts";
 import { station, type StationId } from "../game/stationen.ts";
 import { processMaterial, unkey } from "../game/verarbeiten.ts";
 import { BALANCE } from "../game/balance.ts";
 import { GK_POOL } from "../game/knowledge-general.ts";
-import { INSTRUMENT_FOR, conditions, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, villagerOf, type ActiveRequest } from "../game/run.ts";
+import { INSTRUMENT_FOR, conditions, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
 import { icon, art } from "./icons.ts";
 import { forRecipes } from "./rezeptbuch.ts";
 import { nebelOrt } from "./nebel-ort.ts";
 import { frontFor, kompassText, lampGrund, lampenNoetig, lampenRing, nebelOf, ringName } from "../game/nebel.ts";
 import { NEBEL } from "../game/nebel-werte.ts";
-import { channels, potionOptions, potionReading, vesselOptions, type View } from "./views.ts";
+import { channels, potionLabel, potionOptions, potionReading, vesselOptions, type View } from "./views.ts";
 
 export class Books {
   private choices = new Map<string,string>();
@@ -26,8 +26,16 @@ export class Books {
       const left=ar.deadline===null?null:ar.deadline-day(s), status={open:"Offen",done:"Erledigt",failed:"Gescheitert",expired:"Verfallen"}[ar.status];
       const node=card(h("div","person-head",icon("hand"),h("div","",h("h3","",person?.name??"Unbekannt"),h("span","dim",person?.trade??"")),h("span",left!==null&&left<=1&&active?"danger small":"small dim",active ? left===null?"Ohne Frist":left<=0?"Frist: heute Nacht":`Noch ${left} ${left===1?"Tag":"Tage"}`:status)),
         h("p","symptom",ar.symptom),h("div","speech",...ar.lines.map(line=>h("blockquote","","„"+line+"“"))));
+      const need=requestOf(c,ar)?.needs;
+      if(active&&need){
+        // What could help, in plain words: the effects (not their signs: which sign is which stays the puzzle)
+        const names=need.anyOf.map(e=>EFFECTS[e as EffectId]?.name??e);
+        const list=names.length>1?names.slice(0,-1).join(", ")+" oder "+names.at(-1):names[0];
+        node.append(h("p","small hilft","Helfen könnte: "+list+(need.minPotency>=2?" (mindestens "+POTENCY_LABEL[need.minPotency]+")":"")+"."));
+      }
       if(active){
-        const choice=this.selection("delivery-"+ar.id,"Fläschchen für "+(person?.name??"Anliegen"),potionOptions(s));
+        const fits=(p:Potion)=>!p.effect||!s.knownEffects.includes(p.effect)||!need?"":need.anyOf.includes(p.effect as never)&&p.potency>=need.minPotency?"✓ ":"✗ ";
+        const choice=this.selection("delivery-"+ar.id,"Fläschchen für "+(person?.name??"Anliegen"),s.potions.map(p=>[String(p.id),fits(p)+potionLabel(s,p)] as const));
         node.append(row((()=>{const st=askState(s,c,ar);return st==="gone"?null:button(st==="refused"?"Morgen wieder fragen":"Nachfragen",()=>{const r=askMore(s,c,ar);v.changed(r.ok?undefined:r.text,r.ok?undefined:"voice");},{disabled:st==="refused",key:"ask-"+ar.id});})(),req?.journey?button(ar.journeyDone?"Weg gegangen":"Aufbrechen "+req.journey.nameTo,()=>{v.close();g.onJourney(ar.id);g.save();},{disabled:!!ar.journeyDone,key:"journey-"+ar.id}):null),
           h("div","form-grid",field("Fläschchen",choice),button("Übergeben",()=>{const r=deliver(s,c,ar.id,Number(choice.value));v.changed(r.text,r.ok?"win":"danger");},{disabled:!s.potions.length,cls:"primary",key:"deliver-"+ar.id})));
       }
