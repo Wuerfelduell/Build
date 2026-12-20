@@ -11,6 +11,7 @@ import { nebelOf } from "./game/nebel.ts";
 import { startWorld, type WorldView } from "./world/index.ts";
 import { Leitfaden, morgenBericht, willkommen } from "./ui/leitfaden.ts";
 import { pruefeSchritte } from "./game/einstieg.ts";
+import { pruefeMeister } from "./game/meisterschritte.ts";
 import { titelbild } from "./ui/titel.ts";
 import { besuch } from "./game/gespraech.ts";
 
@@ -159,6 +160,11 @@ async function boot() {
     }
     for (const x of pruefeSchritte(g.s)) {
       toast(`✓ ${x.schritt.text} (+${x.lohn} Münzen)${x.alle ? " · Alle ersten Schritte geschafft!" : ""}`, "win");
+      leitfaden.markNeu(x.schritt.id);
+      app.renderHud();
+    }
+    for (const x of pruefeMeister(g.s)) {
+      toast(`✦ Meisterschritt: ${x.schritt.text} (+${x.lohn} Münzen)`, "win");
       leitfaden.markNeu(x.schritt.id);
       app.renderHud();
     }
