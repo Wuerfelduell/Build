@@ -5,7 +5,8 @@
 import Phaser from "phaser";
 import type { Game } from "../ui/app.ts";
 import type { App } from "../ui/app.ts";
-import { day, phase } from "../game/run.ts";
+import { day, matName, phase, type RunState } from "../game/run.ts";
+import { art } from "../ui/icons.ts";
 import { nebelOf } from "../game/nebel.ts";
 import { DEPTH, Lighting, lichtLage, type Light } from "./licht.ts";
 import { station, usable } from "../game/stationen.ts";
@@ -16,7 +17,7 @@ import { LEUTE_FARBEN, SCALE, makeTextures } from "./platzhalter.ts";
 import { kunstDa, malen, preloadKunst, tex } from "./kunst.ts";
 import { Wetter } from "./wetter.ts";
 import { Leben } from "./leben.ts";
-import { Augen, Bildrand, Dunst, GRAFIK, Hinweis, Irrlichter, NebelDecke, funken, staub, stimmungsTexturen } from "./stimmung.ts";
+import { Augen, Bildrand, Dunst, Fundflug, GRAFIK, Hinweis, Irrlichter, NebelDecke, funken, staub, stimmungsTexturen } from "./stimmung.ts";
 import { STATION_BILD, bühneDorf, bühnePfad, bühneWerkstatt, figurOf, fundBild, hüterBild, merkmalBild, pfadKachel, type Bild, type Bühne, type Richtung } from "./kunst-wahl.ts";
 
 const SPEED = 64; // world units per second
@@ -97,6 +98,8 @@ export class WeltSzene extends Phaser.Scene {
   /** Fog level the blanket was last drawn for (-1: new map, draw at once). */
   private deckeFog = -1;
   private rand?: Bildrand;
+  private fund?: Fundflug;
+  private fundStand?: RunState;
   /** Time of the last footstep puff, per player. */
   private schritt = [0, 0];
   /** A fog step is about to become a fight (the screen jolts first). */
@@ -120,7 +123,10 @@ export class WeltSzene extends Phaser.Scene {
     this.hinweis = new Hinweis(this);
     this.leben = new Leben(this);
     this.augen = new Augen(this);
-    if (this.game.canvas.parentElement) this.rand = new Bildrand(this.game.canvas.parentElement);
+    if (this.game.canvas.parentElement) {
+      this.rand = new Bildrand(this.game.canvas.parentElement);
+      this.fund = new Fundflug(document.body, (k) => art(k, k === "ui:coin" ? "shield" : "flask"));
+    }
     this.scale.on("resize", (s: Phaser.Structs.Size) => { this.lighting.resize(s.width, s.height); this.cameras.main.setSize(s.width, s.height); this.fitZoom(); });
     this.cameras.main.setZoom(2.5).setBackgroundColor("#121614");
     this.input.on("pointerdown", (p: Phaser.Input.Pointer) => this.tap(p));
@@ -717,6 +723,23 @@ export class WeltSzene extends Phaser.Scene {
   }
 
   /** Mist, motes, the ground mark and the screen rim, every frame. */
+  /** Gains (stock, coins, potions) rise over the keeper's head. */
+  private fundflug(time: number, s: RunState) {
+    if (!this.fund) return;
+    if (this.fundStand !== s) { this.fundStand = s; this.fund.vergiss(); }
+    const jetzt = new Map(Object.entries(s.stock));
+    jetzt.set("@muenzen", s.coins);
+    jetzt.set("@traenke", s.potions.length);
+    this.fund.sieh(jetzt, (k) => k === "@traenke" ? "Trank" : matName(s, k));
+    this.fund.update(time, () => {
+      const p = this.players[0], cam = this.cameras.main, c = this.game.canvas;
+      if (!p || !c.isConnected) return null;
+      const r = c.getBoundingClientRect(), k = r.width / this.scale.width;
+      const x = r.left + (p.sprite.x - cam.worldView.x) * cam.zoom * k, y = r.top + (p.sprite.y - p.sprite.displayHeight * 0.9 - cam.worldView.y) * cam.zoom * k;
+      return x < r.left || x > r.right || y < r.top || y > r.bottom ? null : { x, y };
+    });
+  }
+
   private stimmung(time: number, dt: number) {
     const s = this.g.s, nacht = this.lighting.lage.grad, p = this.players[0];
     // Until the player chooses: measure the frame rate a while, and go simple once if it stays low
@@ -752,6 +775,7 @@ export class WeltSzene extends Phaser.Scene {
       nah = Math.max(0, Math.min(1, 1 - (fogRadius(s.fog) - fogDist(k, f.x + 0.5, f.y + 0.5)) / 6));
     }
     this.rand?.lage(this.mode, nacht, nah);
+    this.fundflug(time, s);
     this.augen.update(time, this.mode === "pfad" ? Math.max(0.6, nacht) : this.mode === "dorf" ? nacht : 0, () => this.augenOrt());
     // Finds on the path glint now and then, so they are seen in the dark
     if (this.mode === "pfad" && Math.random() < dt * 0.8) {

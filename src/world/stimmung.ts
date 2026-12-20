@@ -343,3 +343,50 @@ export class Augen {
 
   weg() { this.paar?.destroy(); this.paar = undefined; }
 }
+
+/** What the keeper just got (gathered, harvested, brewed, bought) rises over their head: icon, amount, name. DOM, so the
+ *  pixel icons stay sharp. Only gains are shown, a few at a time, the rest summed up. */
+export class Fundflug {
+  private alt: Map<string, number> | null = null;
+  private schlange: { key: string; n: number; name: string; art: "mat" | "trank" | "muenze" }[] = [];
+  private naechste = 0;
+  constructor(private parent: HTMLElement, private bild: (key: string) => Element) {}
+
+  /** Forget the last count (new world loaded): the next look takes it as given. */
+  vergiss() { this.alt = null; this.schlange = []; }
+
+  /** Compare with the last look; gains join the queue. */
+  sieh(jetzt: Map<string, number>, name: (key: string) => string) {
+    const alt = this.alt;
+    this.alt = jetzt;
+    if (!alt) return;
+    for (const [k, n] of jetzt) {
+      const d = n - (alt.get(k) ?? 0);
+      if (d <= 0) continue;
+      const art = k === "@muenzen" ? "muenze" : k === "@traenke" ? "trank" : "mat";
+      const da = this.schlange.find((x) => x.key === k);
+      if (da) da.n += d; else this.schlange.push({ key: k, n: d, name: name(k), art });
+    }
+  }
+
+  /** Let the next one rise over the screen point (x, y), at most one every 0.42 s. */
+  update(time: number, wo: () => { x: number; y: number } | null) {
+    if (!this.schlange.length || time < this.naechste) return;
+    const p = wo();
+    if (!p) { this.schlange = []; return; }
+    const f = this.schlange.shift()!;
+    this.naechste = time + 420;
+    const el = document.createElement("div");
+    el.className = `fundflug ${f.art}`;
+    el.style.left = `${p.x}px`;
+    el.style.top = `${p.y}px`;
+    el.setAttribute("aria-hidden", "true");
+    const key = f.art === "muenze" ? "ui:coin" : f.art === "trank" ? "ui:flask" : `mat:${f.key}`;
+    el.append(this.bild(key));
+    const t = document.createElement("span");
+    t.textContent = f.art === "muenze" ? `+${f.n}` : `+${f.n} ${f.name}`;
+    el.append(t);
+    this.parent.append(el);
+    window.setTimeout(() => el.remove(), 1700);
+  }
+}
