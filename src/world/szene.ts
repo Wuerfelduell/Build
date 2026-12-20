@@ -19,7 +19,7 @@ import { LEUTE_FARBEN, SCALE, makeTextures } from "./platzhalter.ts";
 import { kunstDa, malen, preloadKunst, tex } from "./kunst.ts";
 import { Wetter } from "./wetter.ts";
 import { Leben } from "./leben.ts";
-import { Augen, Bildrand, Dunst, Fundflug, GRAFIK, Hinweis, Irrlichter, NebelDecke, funken, staub, stimmungsTexturen } from "./stimmung.ts";
+import { Augen, Bildrand, Dunst, Fundflug, GRAFIK, Hinweis, Irrlichter, NebelDecke, funken, rauch, staub, stimmungsTexturen } from "./stimmung.ts";
 import { STATION_BILD, bühneDorf, bühnePfad, bühneWerkstatt, figurOf, fundBild, hüterBild, merkmalBild, pfadKachel, type Bild, type Bühne, type Richtung } from "./kunst-wahl.ts";
 
 const SPEED = 64; // world units per second
@@ -80,6 +80,8 @@ export class WeltSzene extends Phaser.Scene {
   private kept = new Set<number>();
   /** How many villagers the village map was built for (a settler moving in rebuilds it). */
   private builtFor = 0;
+  /** Villagers already lost when last looked (null: look again after a rebuild, without effects). */
+  private verloren: Set<string> | null = null;
   /** On-screen pad for player 1 (Game.move), added to the keys. */
   virtual: { dx: number; dy: number } = { dx: 0, dy: 0 };
   /** Codex art loaded (else the code-drawn placeholders). */
@@ -283,6 +285,7 @@ export class WeltSzene extends Phaser.Scene {
     const s = this.g.s;
     const k = makeLetzthof(s.seed, s.villagers.length, s.beds.length);
     this.builtFor = s.villagers.length;
+    this.verloren = null;
     this.build(k, this.kunst ? bühneDorf(k, s.seed) : undefined);
     this.kept = freieWege(k);
     for (const sp of k.spots) {
@@ -496,6 +499,7 @@ export class WeltSzene extends Phaser.Scene {
       this.drawFog();
       this.updateNpcs(dt);
       this.updateLamps();
+      this.updateHaeuser();
       const k = this.karte, r = fogRadius(s.fog);
       for (const img of this.fogPuffs) {
         const a = img.getData("a") + time * 0.00002, rr = (r + 1 + img.getData("r") * 4) * TILE;
@@ -892,6 +896,24 @@ export class WeltSzene extends Phaser.Scene {
   }
 
   /** Lamp posts: one per lit lamp, in slot order; burning ones light the fog edge. */
+  /** A house the fog took tonight: its window light gutters out, dark smoke rises, the screen edge bites. */
+  private updateHaeuser() {
+    const s = this.g.s, jetzt = new Set(s.villagers.filter((v) => v.lost).map((v) => v.id));
+    const alt = this.verloren;
+    this.verloren = jetzt;
+    if (!alt) return;
+    for (const v of s.villagers) {
+      if (!v.lost || alt.has(v.id)) continue;
+      const sp = this.karte.spots.find((x) => x.kind === "haus" && x.index === v.house);
+      if (!sp) continue;
+      const x = (sp.x + 0.5) * TILE, y = (sp.y - 1) * TILE;
+      const tot = this.lighting.add({ x, y, radius: 26, intensity: 0.6, color: 0xffa860, glowAlpha: 0.2, flicker: 0.6 });
+      this.tweens.add({ targets: tot, radius: 0, intensity: 0, duration: 1400, ease: "Quad.easeIn", onComplete: () => this.lighting.remove(tot) });
+      rauch(this, x, y, 12, 0x66706b);
+      if (this.cameras.main.worldView.contains(x, y)) { this.cameras.main.shake(260, 0.004); this.rand?.biss(); }
+    }
+  }
+
   private updateLamps() {
     const s = this.g.s;
     const state = s.lamps.map((l) => `${l.id}:${l.nightsLeft}:${l.lastNight}`).join(",");
@@ -904,7 +926,16 @@ export class WeltSzene extends Phaser.Scene {
       const lamp = s.lamps[i];
       const burning = !!lamp && lamp.nightsLeft > 0 && lamp.lastNight !== false;
       img.setTexture(this.bild({ a: "dorf", f: burning ? "pfahl_licht" : "pfahl_aus" }, burning ? "laterne-an" : "laterne"));
-      if (!burning) { img.setData("brannte", false); return; }
+      if (!burning) {
+        // It went out (not on rebuilding the map): the flame gutters, shrinks and leaves smoke
+        if (img.getData("brannte") === true) {
+          const tot = this.lighting.add({ x: img.x, y: img.y - 26, radius: 70, intensity: 0.95, color: 0xffd890, glowAlpha: 0.35, flicker: 0.5, nacht: 0.8 });
+          this.tweens.add({ targets: tot, radius: 0, intensity: 0, duration: 1100, ease: "Quad.easeIn", onComplete: () => this.lighting.remove(tot) });
+          rauch(this, img.x, img.y - 24, 7);
+        }
+        img.setData("brannte", false);
+        return;
+      }
       const l = this.lighting.add({ x: img.x, y: img.y - 26, radius: 70, intensity: 0.95, color: 0xffd890, glowAlpha: 0.35, flicker: 0.08, nacht: 0.8 });
       this.lampLights.push(l);
       // Newly lit (not on rebuilding the map): the flame catches with a flare and sparks
