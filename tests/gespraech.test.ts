@@ -3,7 +3,7 @@ import { loadContent } from "../src/dorf/load.ts";
 import { newRun, phase } from "../src/game/run.ts";
 import { BALANCE } from "../src/game/balance.ts";
 import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
-import { faeden, pruefeFaeden, nachtZeichen, besuch, begegnung, chronik, geheimnisStand, geheimnisWege, reden, stand, themen } from "../src/game/gespraech.ts";
+import { faeden, pruefeFaeden, nachtRuf, gerufen, nichtDaheim, nachtZeichen, besuch, begegnung, chronik, geheimnisStand, geheimnisWege, reden, stand, themen } from "../src/game/gespraech.ts";
 import TEXTE from "../content/dorf/gespraeche.json" with { type: "json" };
 
 const content = loadContent();
@@ -242,5 +242,49 @@ describe("Gerüchte über die Magie", () => {
     reden(s, content, AMBROS, "meister");
     expect(themen(s, content, AMBROS).find((t) => t.id === "meister")!.offen).toBe(false);
     expect(chronik(s, content).find((e) => e.id === AMBROS)!.hinweise.length).toBe(1);
+  });
+  it("Der Ruf: high fog calls a sleeper; waking them before dawn earns trust, missing it costs trust", () => {
+    const G = BALANCE.leute;
+    const run = (wake: boolean) => {
+      const s = fresh();
+      s.fog = G.rufNebel;
+      let called: string | null = null;
+      for (let d = 0; d < 40 && !called; d++) {
+        s.time = (G.rufAbTag + d) * BALANCE.daySeconds; at(s, 0.9);
+        expect(phase(s)).toBe("night");
+        if (nachtRuf(s, content)) called = s.ruf!.villager;
+        expect(nachtRuf(s, content)).toBeNull();
+      }
+      expect(called).toBeTruthy();
+      const vs = s.villagers.find((v) => v.id === called)!;
+      vs.trust = 20;
+      expect(gerufen(s, called!)).toBe(true);
+      expect(themen(s, content, called!).map((t) => t.id)).toEqual(["wecken"]);
+      expect(nichtDaheim(s, content.villagers.find((v) => v.id === called)!)).toContain("Nebelrand");
+      if (wake) reden(s, content, called!, "wecken");
+      s.time += BALANCE.daySeconds; at(s, 0.1);
+      nachtRuf(s, content);
+      expect(s.ruf).toBeUndefined();
+      return vs.trust;
+    };
+    expect(run(true)).toBe(20 + G.rufPlus);
+    expect(run(false)).toBe(20 - G.rufMinus);
+  });
+  it("Der Ruf stays quiet while the fog is low or in the first days", () => {
+    const s = fresh();
+    s.fog = BALANCE.leute.rufNebel - 1;
+    for (let d = 0; d < 30; d++) { s.time = d * BALANCE.daySeconds; at(s, 0.9); expect(nachtRuf(s, content)).toBeNull(); }
+    const s2 = fresh();
+    s2.fog = 9;
+    for (let d = 0; d < BALANCE.leute.rufAbTag; d++) { s2.time = d * BALANCE.daySeconds; at(s2, 0.9); expect(nachtRuf(s2, content)).toBeNull(); }
+  });
+  it("a thread with one known part points at someone who holds a missing one", () => {
+    const s = fresh();
+    expect(faeden(s, content).every((f) => f.naechst === null)).toBe(true);
+    const F = (TEXTE as unknown as { _faeden: Record<string, { teile: string[] } | string> })._faeden;
+    const [, f] = Object.entries(F).find(([, x]) => typeof x === "object" && x.teile.length > 1 && x.teile.slice(1).some((p) => s.villagers.some((v) => v.id === p.split("#")[0]))) as [string, { teile: string[] }];
+    (s.secretsKnown ??= []).push(f.teile[0]!);
+    const hit = faeden(s, content).find((x) => x.known === 1)!;
+    expect(hit.naechst).toBeTruthy();
   });
 });

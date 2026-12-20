@@ -333,6 +333,29 @@
       "Mir fehlt wer, wenn ich an die Tür geh."
     ]
   },
+  "_ruf": {
+    "_info": "Der Ruf (gespraech.ts nachtRuf): at high fog the forgotten calls a sleeper to the fog edge at night. {name} = first name. beginn: the night sign; wecken: what they say when the keeper wakes them; vergessen: the morning after, when nobody came.",
+    "beginn": [
+      "Eine Tür schlägt im Wind. {name} geht barfuß durch Letzthof, zum Nebelrand, und sagt dabei einen Namen, den du nicht kennst. Weck {name}, bevor es hell wird.",
+      "Unten auf dem Weg geht jemand im Nachthemd. {name}. Die Augen offen, der Blick nirgends. Der Nebel am Rand atmet. Hol {name} zurück, bevor es dämmert.",
+      "Ein Hund bellt einmal und dann nicht mehr. {name} steht nicht im Bett, sondern draußen bei den Laternen und hört etwas, das du nicht hörst. Weck {name} vor dem Morgen.",
+      "Im Nebel singt etwas ein Kinderlied, falsch, mit einem Wort zu viel. {name} geht darauf zu wie gerufen. Du hast bis zur Dämmerung.",
+      "Du siehst eine Laterne schwanken, die keiner trägt. Dann siehst du {name} darunter, schlafend, auf dem Weg zum Rand. Wenn du bis zum Morgen wartest, kommt nicht alles zurück."
+    ],
+    "wecken": [
+      "{name} zuckt zusammen, als du die Schulter berührst. „Wo … ich war doch im Bett. Da hat einer meinen Namen gesagt. Mit meiner Stimme.“",
+      "„Lass los, sie wartet doch …“ Dann ist {name} wach und weiß nicht mehr, wer gewartet hat. „Bring mich heim. Und erzähl's keinem.“",
+      "{name} starrt auf die nackten Füße im Nebelreif. „Ich hab geträumt, ich hätte was vergessen. Ich wollt's nur holen.“ Die Hand in deiner ist eiskalt.",
+      "„Du bist das.“ {name} atmet aus, als wäre es das erste Mal heute Nacht. „Gut, dass du's bist. Ich hätt nicht gewusst, wie man umdreht.“",
+      "{name} wacht auf und lacht, zu laut. „Schlafwandeln. Hab ich als Kind auch gemacht.“ Dann, leiser: „Als Kind war da kein Nebel.“"
+    ],
+    "vergessen": [
+      "Am Morgen sitzt {name} vor der eigenen Tür, die Füße voller Reif, und schaut dich an wie einen Fremden. Ein paar Tage, sagt man, dann kommt's wieder. Meistens.",
+      "{name} ist im Morgengrauen zurückgekommen, allein. Grüßt dich höflich. Fragt, ob du neu bist im Ort.",
+      "Bei Tagesanbruch steht {name} am Rand und weiß nicht, warum. Was du für {name} getan hast, hat der Nebel genommen, ein Stück davon.",
+      "{name} hat den Weg zurück gefunden. Nur nicht den zu dir. Der Gruß heute früh war kalt und ohne Namen."
+    ]
+  },
   "_faeden": {
     "_info": "Fäden: Geheimnisse verschiedener Leute, die zusammengehören. Sind alle bekannt, schreibt der Meister seine Erkenntnis ins Buch Leute. teile = bewohner#geheimnis. Der letzte Faden (urteil) ist die große Enthüllung.",
     "brunnen": {

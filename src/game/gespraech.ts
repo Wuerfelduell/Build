@@ -112,6 +112,7 @@ export function gruss(s: RunState, c: GameContent, villagerId: string): string |
   const v = c.villagers.find((x) => x.id === villagerId);
   const vs = vsOf(s, villagerId);
   if (!v || !vs) return null;
+  if (gerufen(s, villagerId)) return null;
   return speak(s, c, v, "greeting", {}, "*", false, grussGefuehl(s, v, vs.trust));
 }
 
@@ -123,6 +124,7 @@ const ORT: Record<string, string> = {
 
 /** Knocking at the door of someone who is out: where their routine has them now. */
 export function nichtDaheim(s: RunState, v: Villager): string {
+  if (gerufen(s, v.id)) return `Die Tür steht offen, das Bett ist kalt. ${first(v.name)} ist draußen am Nebelrand, bei den Laternen.`;
   const st = whereAt(v, PHASE_TO_TIME[phase(s)]!);
   return `Niemand macht auf. ${first(v.name)} ist um diese Zeit ${ORT[st.at] ?? "unterwegs"}.${st.reveals ? " Was dort geschieht, musst du selbst sehen." : st.does ? ` Man sagt: ${st.does}` : ""}`;
 }
@@ -142,6 +144,8 @@ export function themen(s: RunState, c: GameContent, villagerId: string): Thema[]
   neuerTag(s, st);
   const used = (id: string) => (st.heute ?? []).includes(id);
   const t: Thema[] = [];
+  // Called by the fog tonight: first wake them, nothing else matters
+  if (gerufen(s, villagerId)) return [{ id: "wecken", label: `${first(v.name)} wecken`, offen: true }];
   t.push({ id: "befinden", label: "Wie geht's dir?", offen: !used("befinden"), ...(used("befinden") ? { warum: "Heute schon gefragt." } : {}) });
   t.push({ id: "tratsch", label: "Was erzählt man sich?", offen: !used("tratsch"), ...(used("tratsch") ? { warum: "Für heute ist alles erzählt." } : {}) });
   {
@@ -207,6 +211,7 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
   (st.heute ??= []).push(themaId);
   const name = first(v.name);
   const rng = stream(s.seed, `gespraech-${villagerId}-${day(s)}-${themaId}`);
+  if (themaId === "wecken") return wecken(s, v, vs);
 
   if (themaId === "befinden") {
     const z: string[] = [];
@@ -356,6 +361,7 @@ export function begegnung(s: RunState, c: GameContent, villagerId: string, nah: 
   const v = c.villagers.find((x) => x.id === villagerId);
   const vs = vsOf(s, villagerId);
   if (!v || !vs || vs.lost) return [];
+  if (gerufen(s, villagerId)) return [{ zeilen: [`${first(v.name)} steht mit offenen Augen im Reif und sieht durch dich hindurch, in den Nebel.`], kind: "danger" }];
   const out: Antwort[] = [];
   // The very first talk of a run: one line on how talking works
   if (!Object.values(s.leute ?? {}).some((x) => x.tag !== undefined || (x.gehoert ?? []).includes("tipp"))) {
@@ -639,7 +645,7 @@ export function besuch(s: RunState, c: GameContent): string | null {
 type FadenDef = { name: string; teile: string[]; erkenntnis: string; gross?: boolean };
 const FAEDEN: [string, FadenDef][] = Object.entries((TEXTE as unknown as { _faeden: Record<string, FadenDef | string> })._faeden).filter((e): e is [string, FadenDef] => typeof e[1] === "object");
 
-export type Faden = { readonly id: string; readonly name: string; readonly known: number; readonly total: number; readonly ganz: boolean; readonly gross: boolean; readonly wer: readonly string[]; readonly erkenntnis: string | null };
+export type Faden = { readonly id: string; readonly name: string; readonly known: number; readonly total: number; readonly ganz: boolean; readonly gross: boolean; readonly wer: readonly string[]; readonly erkenntnis: string | null; readonly naechst: string | null };
 
 /** All story threads with progress. Who is involved shows only for parts already known. */
 export function faeden(s: RunState, c: GameContent): Faden[] {
@@ -647,7 +653,11 @@ export function faeden(s: RunState, c: GameContent): Faden[] {
   return FAEDEN.map(([id, f]) => {
     const k = f.teile.filter((x) => (s.secretsKnown ?? []).includes(x));
     const wer = [...new Set(k.map((x) => c.villagers.find((v) => v.id === x.split("#")[0])?.name.split(" ")[0] ?? ""))].filter(Boolean);
-    return { id, name: f.name, known: k.length, total: f.teile.length, ganz: done.includes(id), gross: !!f.gross, wer, erkenntnis: done.includes(id) ? f.erkenntnis : null };
+    // Once one part is known, the thread points at someone who holds a missing part (living people first)
+    const offen = f.teile.filter((x) => !(s.secretsKnown ?? []).includes(x)).map((x) => x.split("#")[0]!);
+    const nid = k.length ? (offen.find((x) => s.villagers.some((v) => v.id === x && !v.lost)) ?? null) : null;
+    const naechst = nid ? c.villagers.find((v) => v.id === nid)?.name.split(" ")[0] ?? null : null;
+    return { id, name: f.name, known: k.length, total: f.teile.length, ganz: done.includes(id), gross: !!f.gross, wer, erkenntnis: done.includes(id) ? f.erkenntnis : null, naechst };
   });
 }
 
@@ -689,4 +699,59 @@ export function nachtZeichen(s: RunState, c: GameContent): string | null {
   log(s, text, "fog");
   void c;
   return text;
+}
+
+// ---------- Der Ruf: the forgotten calls a sleeper to the fog edge ----------
+
+type RufTexte = { beginn: string[]; wecken: string[]; vergessen: string[] };
+const RUF = (TEXTE as unknown as { _ruf: RufTexte })._ruf;
+const mitName = (t: string, name: string) => t.replaceAll("{name}", name);
+
+/** The person the fog calls tonight, while nobody has woken them yet. */
+export function gerufen(s: RunState, villagerId: string): boolean {
+  return s.ruf?.villager === villagerId && !vsOf(s, villagerId)?.lost;
+}
+
+/**
+ * Once a night, from day rufAbTag and when the fog stands high, the forgotten may call one sleeper: they walk to the
+ * fog edge (the world sends them to a lamp post). Wake them by talking to them before dawn (+rufPlus trust);
+ * if nobody comes, at dawn they have forgotten part of what the keeper did for them (−rufMinus trust).
+ * Trust gates no request, so solvability is untouched. Logs as "fog"/"danger". Call every tick.
+ */
+export function nachtRuf(s: RunState, c: GameContent): string | null {
+  if (s.lost) return null;
+  const ph = phase(s);
+  if (s.ruf && ph !== "night" && day(s) > s.ruf.tag) {
+    const r = s.ruf;
+    delete s.ruf;
+    const vs = vsOf(s, r.villager), v = c.villagers.find((x) => x.id === r.villager);
+    if (!vs || !v || vs.lost) return null;
+    vs.trust = Math.max(-100, vs.trust - G.rufMinus);
+    const text = mitName(stream(s.seed, `ruf-vergessen-${r.tag}`).pick(RUF.vergessen), first(v.name)) + ` (Vertrauen −${G.rufMinus})`;
+    log(s, text, "danger");
+    return text;
+  }
+  if (ph !== "night" || s.ruf || s.rufTag === day(s) || day(s) < G.rufAbTag) return null;
+  s.rufTag = day(s);
+  if (s.fog < G.rufNebel) return null;
+  const rng = stream(s.seed, `ruf-${day(s)}`);
+  if (!rng.chance(G.rufChance)) return null;
+  const here = s.villagers.filter((x) => !x.lost && c.villagers.some((v) => v.id === x.id));
+  if (!here.length) return null;
+  const vs = rng.pick(here);
+  const v = c.villagers.find((x) => x.id === vs.id)!;
+  s.ruf = { villager: vs.id, tag: day(s) };
+  const text = mitName(rng.pick(RUF.beginn), first(v.name));
+  log(s, text, "fog");
+  return text;
+}
+
+/** Waking the called sleeper (topic "wecken"). */
+function wecken(s: RunState, v: Villager, vs: VillagerState): Antwort {
+  delete s.ruf;
+  addTrust(vs, G.rufPlus);
+  s.achievements.push("geweckt");
+  const text = mitName(stream(s.seed, `ruf-wecken-${day(s)}`).pick(RUF.wecken), first(v.name));
+  log(s, `Du hast ${first(v.name)} vom Nebelrand zurückgeholt. (Vertrauen +${G.rufPlus})`, "win");
+  return { zeilen: [text], kind: "win" };
 }
