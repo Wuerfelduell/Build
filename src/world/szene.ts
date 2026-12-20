@@ -777,7 +777,8 @@ export class WeltSzene extends Phaser.Scene {
     let dicke = 0;
     if (this.mode === "pfad") dicke = 0.4 + Math.min(4, this.pfadRing) * 0.07;
     else if (this.mode === "dorf") dicke = s.weather === "mist" || s.fog >= 5 ? Math.min(0.35, s.fog * 0.025 + (s.weather === "mist" ? 0.2 : 0)) : 0;
-    this.dunst.update(time, dicke);
+    this.dunst.update(time, dicke, nacht);
+    this.decke.nacht(this.mode === "werkstatt" ? 0 : nacht);
     // Simple graphics: no fog wisps (the blanket still carries the fog)
     for (const img of this.fogPuffs) img.setVisible(!GRAFIK.einfach && !img.getData("weg"));
     this.irr.feld = this.mode === "werkstatt" ? new Phaser.Geom.Rectangle(TILE, 2 * TILE, (this.karte.w - 2) * TILE, (this.karte.h - 3) * TILE) : null;
