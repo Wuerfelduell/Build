@@ -335,26 +335,14 @@ export class WeltSzene extends Phaser.Scene {
     for (let y = 0; y < k.h; y += 1) for (let x = 0; x < k.w; x++) {
       if (tileAt(k, x, y) === T.pfad && (x * 7 + y * 13) % 5 === 0) this.lighting.add({ x: (x + 0.5) * TILE, y: (y + 0.5) * TILE, radius: 20, intensity: 0.7, color: 0x9fb8a8, glowAlpha: 0.16, flicker: 0.2 });
     }
-    // Mute the fog tiles' dither so the path reads first: a flat veil over every fog tile, darker away from the path
-    {
-      const S = TILE / SCALE, cv = this.ground!.texture.getSourceImage() as HTMLCanvasElement, ctx = cv.getContext("2d")!;
-      for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
-        if (tileAt(k, x, y) !== T.nebel) continue;
-        let near = 9;
-        for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) if (tileAt(k, x + dx, y + dy) !== T.nebel) near = Math.min(near, Math.max(Math.abs(dx), Math.abs(dy)));
-        ctx.fillStyle = `rgba(16,22,19,${Math.min(0.82, 0.38 + near * 0.12)})`;
-        ctx.fillRect(x * S, y * S, S, S);
-      }
-      (this.ground!.texture as Phaser.Textures.CanvasTexture).refresh?.();
-    }
     // Fog over every fog tile, thick
     this.fogGfx?.destroy();
     for (const p of this.fogPuffs) p.destroy();
     this.fogPuffs = [];
     const rnd = new Phaser.Math.RandomDataGenerator([seed]);
     for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
-      if (tileAt(k, x, y) !== T.nebel || !rnd.frac() || rnd.frac() > 0.3) continue;
-      const img = this.add.image((x + 0.5) * TILE, (y + 0.5) * TILE, this.schwade(rnd.frac() < 0.5 ? "nebel-a" : "nebel-b", Math.floor(rnd.frac() * 4))).setScale(0.7 + rnd.frac() * 0.6).setAlpha(0.32 + rnd.frac() * 0.2).setDepth(DEPTH.fog);
+      if (tileAt(k, x, y) !== T.nebel || !rnd.frac() || rnd.frac() > 0.35) continue;
+      const img = this.add.image((x + 0.5) * TILE, (y + 0.5) * TILE, this.schwade(rnd.frac() < 0.5 ? "nebel-a" : "nebel-b", Math.floor(rnd.frac() * 4))).setScale(0.5 + rnd.frac() * 0.4).setAlpha(0.5).setDepth(DEPTH.fog);
       img.setData("ox", img.x).setData("ph", rnd.frac() * 6);
       this.fogPuffs.push(img);
     }
