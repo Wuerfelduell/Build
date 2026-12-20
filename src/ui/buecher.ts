@@ -4,7 +4,7 @@ import { station, type StationId } from "../game/stationen.ts";
 import { processMaterial, unkey } from "../game/verarbeiten.ts";
 import { BALANCE } from "../game/balance.ts";
 import { GK_POOL } from "../game/knowledge-general.ts";
-import { INSTRUMENT_FOR, conditions, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
+import { GATHER_MINUTES, INSTRUMENT_FOR, conditions, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
 import { icon, art } from "./icons.ts";
 import { forRecipes } from "./rezeptbuch.ts";
@@ -92,7 +92,12 @@ export class Books {
     const s=v.g.s;
     const sources=Object.entries(s.sources).map(([m,n])=>card(h("div","item-head",art("mat:"+m,"flask"),h("strong","",matName(s,m)),h("span","dim small",n+" bereit")),button("Sammeln",()=>{const count=gather(s,m);v.changed(count?`${count}× ${matName(s,m)} gesammelt.`:"Hier ist nichts mehr.");},{disabled:!n,key:"gather-"+m})));
     const n=nebelOrtTeile(v,"brunnen");
-    return h("section","stores",heading("Brunnen und Wegrand"),n.oben,sources.length?h("div","item-grid",...sources):empty("Hier wächst gerade nichts."),n.unten);
+    const ready=Object.entries(s.sources).filter(([,k])=>k>0);
+    const all=ready.length>1?button(`Alles sammeln (${ready.length} Sorten, etwa ${Math.max(1,Math.round(ready.length*GATHER_MINUTES/60))} Std.)`,()=>{
+      const got=ready.map(([m])=>[m,gather(s,m)] as const).filter(([,k])=>k>0);
+      v.changed(got.length?"Gesammelt: "+got.map(([m,k])=>`${k}× ${matName(s,m)}`).join(", ")+".":"Hier ist nichts mehr.");
+    },{cls:"primary",key:"gather-all"}):null;
+    return h("section","stores",heading("Brunnen und Wegrand"),n.oben,all,sources.length?h("div","item-grid",...sources):empty("Hier wächst gerade nichts."),n.unten);
   }
   /** The shopkeeper's stall: buying, only there. */
   shop(v:View) {

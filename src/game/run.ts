@@ -607,13 +607,16 @@ const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 
 // ---------- Gathering, garden, shop ----------
 
+/** In-game minutes one gathering takes. */
+export const GATHER_MINUTES = 15;
+
 export function gather(s: RunState, material: string): number {
   if (blockiert(s, "brunnen")) return 0;
   const n = s.sources[material] ?? 0;
   if (n <= 0) return 0;
   s.sources[material] = 0;
   s.stock[material] = (s.stock[material] ?? 0) + n;
-  advance(s, 15 * SECONDS_PER_MINUTE, null);
+  advance(s, GATHER_MINUTES * SECONDS_PER_MINUTE, null);
   return n;
 }
 
