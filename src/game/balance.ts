@@ -21,6 +21,9 @@ export const BALANCE = {
   startRequests: 3,
   requestsPerDawn: 1,
   maxOpenRequests: 4,
+  /** Krämer buys bottles: coins for one without a sign (träge) and one with a sign. */
+  sellPlain: 1,
+  sellSigned: 2,
   /** Days before a plain request (no story, no path) can come again, once every fresh one has been taken. */
   repeatAfterDays: 4,
   /** Nachfragen: how often per request and day a villager tells something new. */
