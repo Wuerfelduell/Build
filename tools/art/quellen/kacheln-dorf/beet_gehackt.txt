@@ -1,0 +1,17 @@
+# beet_gehackt 16x16
+eeeeeeeeeeeeeeee
+eeeeeeeeeBBBeeee
+bbbboooooobBBBbb
+bbbbbbbbbbbbbbbb
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeBBBeeeee
+bbbbboooooBBBbbb
+bbbbbbbbbbbbbbbb
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeBBBeeeeee
+bboooooobBBBbbbb
+bbbbbbbbbbbbbbbb
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee

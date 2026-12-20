@@ -1,0 +1,17 @@
+# ue-gras-wasser_0101 16x16
+mmmmmmmmcccccccc
+mmmmmmmmlccccccc
+mmmmmmllcccccccc
+mmmmmmmmlccccccc
+mmmmmmmmlccccccc
+mmmmmmmmMccccccc
+mmmmmmMlMccccccc
+mmmmmmMlMmcccccc
+mmmmmmmllccccccc
+mmmmmmmllccccccc
+mmmmmmllmlCCCccc
+mmmmmmlclccccccc
+mmmmmmmlcccccccc
+mmmmmmmmlccccccc
+mmmmmmmmlccccccc
+mmmmmmmmcccccccc

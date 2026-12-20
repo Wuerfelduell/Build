@@ -1,0 +1,17 @@
+# steinwand_or 16x16
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+ffffffffffffffff
+ssssssssssssfffs
+SSssTTTSSSSsfffs
+SSsSSSSSSSSsfffs
+SSsSSSSSSSSsssss
+SssSSSSSSSssfffs
+ssssssssssssfffs
+TTTSSssTTTSSfffs
+SSSSSsSSSSSSfffs
+SSSSSsSSSSSSfffs
+SSSSssSSSSSSfffs
+SSSSSsSSSSSSfffs
+ssssssssssssssss

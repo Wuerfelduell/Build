@@ -1,0 +1,17 @@
+# strohdach_ol 16x16
+.....OoBOOOOOOOO
+....OoBOOOOOOOOO
+....OoBooooooooo
+....OoBeeeeeeeee
+...OoBoBoooBoooB
+...OoBmmooBBooBB
+...OoBmmmmBBoBBB
+..OoBmmmBBBBBBBB
+..OoBooBoooBoooB
+..OoBooBOooBOooB
+.OoBOooBOooBOooB
+.OoBOooBOooBOooB
+.OoBoooBoooBoooB
+OoBBooBBooBBooBB
+OoBBoBBBoBBBoBBB
+OoBBBBBBBBBBBBBB
