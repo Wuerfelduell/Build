@@ -357,6 +357,11 @@ export function begegnung(s: RunState, c: GameContent, villagerId: string, nah: 
   const vs = vsOf(s, villagerId);
   if (!v || !vs || vs.lost) return [];
   const out: Antwort[] = [];
+  // The very first talk of a run: one line on how talking works
+  if (!Object.values(s.leute ?? {}).some((x) => x.tag !== undefined || (x.gehoert ?? []).includes("tipp"))) {
+    (stand(s, v.id).gehoert ??= []).push("tipp");
+    out.push({ zeilen: ["(Rede jeden Tag ein wenig mit den Leuten. Wer dir vertraut, erzählt mehr. Und sieh hin, was sie zu welcher Stunde tun: Im Buch Leute (L) steht, was du weißt.)"], kind: "info" });
+  }
   // Seen up close, or (for what happens indoors) through the door you knock on
   const sp = nah || whereAt(v, PHASE_TO_TIME[phase(s)]!).at === "haus" ? verdaechtig(s, v) : null;
   if (sp) {

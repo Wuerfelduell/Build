@@ -48,7 +48,7 @@ describe("Gespräche", () => {
     expect(phase(s)).toBe("dusk");
     trust(s, AMBROS, 0);
     const out = begegnung(s, content, AMBROS, true);
-    expect(out[0]!.zeilen[0]).toContain("Dir fällt etwas auf");
+    expect(out.some((a) => a.zeilen[0]!.includes("Dir fällt etwas auf"))).toBe(true);
     expect(stand(s, AMBROS).spuren).toEqual(["die-seiten"]);
     const t = themen(s, content, AMBROS).find((x) => x.id === "gesehen:die-seiten")!;
     expect(t.offen).toBe(false);
@@ -95,7 +95,7 @@ describe("Gespräche", () => {
     s.fog = 5;
     trust(s, AMBROS, 80);
     const out = begegnung(s, content, AMBROS, false);
-    expect(out.length).toBe(3);
+    expect(out.filter((a) => a.kind === "win").length).toBe(3);
     expect(Object.values(s.stock).reduce((a, b) => a + b, 0)).toBe(stock + BALANCE.leute.gabeZutaten);
     expect(s.coins).toBe(coins + BALANCE.leute.gabeMuenzen);
     expect(s.fog).toBe(5 - BALANCE.leute.wacheNebel);
