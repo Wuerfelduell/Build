@@ -1,0 +1,17 @@
+# innen_tuer-offen 16x16
+bbbbbbbbbbbbbbeb
+bBeeeeeeeeeeeeeb
+bBeBBFFFFFFFFeeb
+bBeBBFFFFFFFFeeb
+bBeBBFFFFFFFFeeb
+bBeBBFFFFFFFFeeb
+bBeBBFFFFFFFFeeb
+bBeBBFFFFFFFFeeb
+bBeBBFFFFFFFFeeb
+bBeBBFFFFFFFFeeb
+bBeBBFFFFFFFFeeb
+bBeBBffffffffeeb
+bBeBBffffffffeeb
+bBeBBffffffffeeb
+bBeBBffffffffeeb
+beeeeeeeeeeeeeeb

@@ -1,0 +1,17 @@
+# innen_balken-kraeuter 16x16
+oooooooooooooooo
+bbbbbbbbbbbbbbbb
+bbbbobbbbbobbbbb
+bbbbobbbbbobbbbb
+eeeeoeeeeeoeeeee
+bbbbobbbbbobbbbb
+bbbbmbbbbbmbbbbb
+bbbbmbbbbbmmbbbb
+bbbmMmbbbmMmbbbb
+bbbMmmbbbMmmmbbb
+bbbMmmmbMmmmmmbb
+bbMmmmmbmmmbbbbb
+bbMmmmmmbbbbbbbb
+bmmmmbbbbbbbbbbb
+bmbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
