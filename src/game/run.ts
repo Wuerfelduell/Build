@@ -16,6 +16,7 @@ import type { Recipe } from "./rezepte.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
 import { zaehle } from "./statistik.ts";
 import { STATIONEN } from "./stationen.ts";
+import { gatherMinutesOf, lampNightsExtra, sourceMaxOf, sourceRefillOf } from "./ausbau.ts";
 import { lerneAusFehlschlag, meistersErbe, zettelErgaenzen, type NachtBericht, type Zettel } from "./einstieg.ts";
 import { blockiert, grenzeNacht, grenzeRuft, lampHoldsTonight, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
 
@@ -86,6 +87,8 @@ export type RunState = {
   facts: Fact[];
   theories: Theory[];
   codex: string[];
+  /** Ausbau der Werkstatt bought in this world (ausbau.ts). */
+  ausbau?: string[];
   knownEffects: EffectId[];
   instruments: Channel[];
   vessels: string[];
@@ -618,7 +621,7 @@ export function gather(s: RunState, material: string): number {
   if (n <= 0) return 0;
   s.sources[material] = 0;
   s.stock[material] = (s.stock[material] ?? 0) + n;
-  advance(s, GATHER_MINUTES * SECONDS_PER_MINUTE, null);
+  advance(s, gatherMinutesOf(s) * SECONDS_PER_MINUTE, null);
   return n;
 }
 
@@ -699,7 +702,7 @@ export function lightLamp(s: RunState, potionId: number, frame: string): { ok: b
   s.potions = s.potions.filter((x) => x !== p);
   zaehle(s, "potionsUsed");
   zaehle(s, "lampsLit");
-  const lamp: Lamp = { id: s.nextId++, ring: lampenRing(s), frame, fuel: p, nightsLeft: BALANCE.lampNightsBase + p.potency * BALANCE.lampNightsPerPotency, lastNight: null };
+  const lamp: Lamp = { id: s.nextId++, ring: lampenRing(s), frame, fuel: p, nightsLeft: BALANCE.lampNightsBase + p.potency * BALANCE.lampNightsPerPotency + lampNightsExtra(s), lastNight: null };
   s.lamps.push(lamp);
   const ok = lampTest(s, p, frame);
   log(s, ok ? "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht." : "Die Laterne flackert. Ob sie die Nacht übersteht?", ok ? "win" : "fog");
@@ -842,7 +845,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   } else if (enough && s.ring === 3 && target === 3) grenzeRuft(s);
   grenzeNacht(s, target === 4 ? front : 0);
   // Morning: sources refill, new request, garden
-  for (const k of Object.keys(s.sources)) s.sources[k] = Math.min(BALANCE.sourceMax, (s.sources[k] ?? 0) + BALANCE.sourceRefill);
+  for (const k of Object.keys(s.sources)) s.sources[k] = Math.min(sourceMaxOf(s), (s.sources[k] ?? 0) + sourceRefillOf(s));
   // No plant is ever lost for good: one with no seed left and nothing growing sprouts again by the fence
   for (const m of s.world.materials.filter((x) => x.plant && x.ring <= s.ring)) {
     if ((s.stock[m.id] ?? 0) === 0 && !s.beds.some((b) => b.material === m.id)) { s.stock[m.id] = 1; log(s, `Am Zaun wächst ein Schössling: ${m.name}.`, "info"); }
