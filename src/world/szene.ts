@@ -52,6 +52,8 @@ export class WeltSzene extends Phaser.Scene {
   private lampLights: Light[] = [];
   private lastFog = -1;
   private lastOrt = "";
+  /** Ring last seen (-1 before the first frame), to celebrate an opening. */
+  private lastRing = -1;
   /** Fog level, tongues and wards the village blanket was drawn for. */
   private lastZungen = "";
   private bannLichter: Light[] = [];
@@ -213,7 +215,11 @@ export class WeltSzene extends Phaser.Scene {
     const s = this.g.s, today = day(s);
     const want = new Map<string, boolean>();
     for (const r of s.requests) if (r.status === "open") want.set(r.villager, (want.get(r.villager) ?? false) || (r.deadline !== null && r.deadline <= today));
-    for (const [id, m] of this.marks) if (!want.has(id)) { m.destroy(); this.marks.delete(id); }
+    for (const [id, m] of this.marks) if (!want.has(id)) {
+      // A request settled: the mark bursts into a few golden sparks instead of just vanishing
+      if (m.visible) funken(this, m.x, m.y - 4, 0xd9c56a, 10);
+      m.destroy(); this.marks.delete(id);
+    }
     for (const n of this.npcs) {
       const urgent = want.get(n.id);
       if (urgent === undefined) continue;
@@ -722,6 +728,15 @@ export class WeltSzene extends Phaser.Scene {
       const f = funde[Math.floor(Math.random() * funde.length)];
       if (f) funken(this, f.x + Phaser.Math.Between(-3, 3), f.y - 2, 0xf0e0a0, 4);
     }
+    // A ring opened: the moment of the run. Gold flash, sparks on every burning lamp, the banner.
+    if (this.lastRing >= 0 && s.ring > this.lastRing) {
+      this.cameras.main.flash(600, 217, 197, 106);
+      this.rand?.ort(`Ring ${s.ring} ist offen`, "Der Nebel weicht ein Stück zurück.");
+      for (const l of this.lampLights) funken(this, l.x, l.y, 0xd9c56a, 18);
+      const pp = this.players[0];
+      if (pp) funken(this, pp.sprite.x, pp.sprite.y - 16, 0xd9c56a, 20);
+    }
+    this.lastRing = s.ring;
     // A new time of day: its name, quietly (not on the path, where it would hide the way)
     const ph = phase(s);
     if (ph !== this.lastPhase) {
