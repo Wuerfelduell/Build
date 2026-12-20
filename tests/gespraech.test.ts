@@ -1,0 +1,110 @@
+import { describe, expect, it } from "vitest";
+import { loadContent } from "../src/dorf/load.ts";
+import { newRun, phase } from "../src/game/run.ts";
+import { BALANCE } from "../src/game/balance.ts";
+import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
+import { begegnung, chronik, geheimnisStand, geheimnisWege, reden, stand, themen } from "../src/game/gespraech.ts";
+import TEXTE from "../content/dorf/gespraeche.json" with { type: "json" };
+
+const content = loadContent();
+const world = generateCheckedWorld("TEST-1").world;
+const AMBROS = "bewohner:ambros-zehnder";
+const fresh = () => newRun("TEST-1", content, { world, ohneErbe: true });
+const at = (s: ReturnType<typeof fresh>, share: number) => { s.time = Math.floor(s.time / BALANCE.daySeconds) * BALANCE.daySeconds + share * BALANCE.daySeconds; };
+const trust = (s: ReturnType<typeof fresh>, id: string, n: number) => { s.villagers.find((v) => v.id === id)!.trust = n; };
+
+describe("Gespräche", () => {
+  it("every secret can be learned without luck: watching, gossip or a story request", () => {
+    for (const w of geheimnisWege(content)) expect(w.wege.length, `${w.villager}#${w.secret}`).toBeGreaterThan(0);
+  });
+  it("daily talk alone reaches the trust to ask about what you saw (no world can lock a routine secret)", () => {
+    expect(BALANCE.leute.redenBis).toBeGreaterThanOrEqual(BALANCE.leute.gesehenAb);
+  });
+  it("every villager has talk texts for the lie and every secret", () => {
+    const T = TEXTE as unknown as Record<string, { thema: string; beichte: string; abwehr: string; erzaehlt: Record<string, string> }>;
+    for (const v of content.villagers) {
+      const t = T[v.id];
+      expect(t, v.id).toBeTruthy();
+      expect(t!.thema && t!.beichte && t!.abwehr).toBeTruthy();
+      for (const sec of v.secrets) expect(t!.erzaehlt[sec.id], `${v.id}#${sec.id}`).toBeTruthy();
+    }
+  });
+  it("asking how someone is: once a day, a little trust, capped", () => {
+    const s = fresh();
+    const v = s.villagers.find((x) => x.id === AMBROS)!;
+    const t0 = v.trust;
+    const a = reden(s, content, AMBROS, "befinden");
+    expect(a.zeilen.length).toBeGreaterThan(0);
+    expect(v.trust).toBe(t0 + BALANCE.leute.redenPlus);
+    expect(themen(s, content, AMBROS).find((t) => t.id === "befinden")!.offen).toBe(false);
+    v.trust = BALANCE.leute.redenBis + 5;
+    s.time += BALANCE.daySeconds;
+    reden(s, content, AMBROS, "befinden");
+    expect(v.trust).toBe(BALANCE.leute.redenBis + 5);
+  });
+  it("seeing what someone does at the right hour, then asking once they trust you, reveals the secret", () => {
+    const s = fresh();
+    at(s, 0.6);
+    expect(phase(s)).toBe("dusk");
+    trust(s, AMBROS, 0);
+    const out = begegnung(s, content, AMBROS, true);
+    expect(out[0]!.zeilen[0]).toContain("Dir fällt etwas auf");
+    expect(stand(s, AMBROS).spuren).toEqual(["die-seiten"]);
+    const t = themen(s, content, AMBROS).find((x) => x.id === "gesehen:die-seiten")!;
+    expect(t.offen).toBe(false);
+    expect(chronik(s, content).find((e) => e.id === AMBROS)!.spuren.length).toBe(1);
+    trust(s, AMBROS, BALANCE.leute.gesehenAb);
+    const a = reden(s, content, AMBROS, "gesehen:die-seiten");
+    expect(a.kind).toBe("win");
+    expect(s.secretsKnown).toContain(`${AMBROS}#die-seiten`);
+    expect(s.achievements).toContain("geheimnis");
+  });
+  it("from afar (not next to them) nothing is noticed", () => {
+    const s = fresh();
+    at(s, 0.6);
+    begegnung(s, content, AMBROS, false);
+    expect(stand(s, AMBROS).spuren ?? []).toEqual([]);
+  });
+  it("a lie can be confronted once its secret is known; confession needs trust", () => {
+    const s = fresh();
+    reden(s, content, AMBROS, "nachbohren");
+    expect(themen(s, content, AMBROS).some((t) => t.id === "vorhalten")).toBe(false);
+    s.secretsKnown = [`${AMBROS}#die-glocke`];
+    trust(s, AMBROS, 0);
+    expect(reden(s, content, AMBROS, "vorhalten").kind).toBe("danger");
+    s.time += BALANCE.daySeconds;
+    trust(s, AMBROS, BALANCE.leute.beichteAb);
+    expect(reden(s, content, AMBROS, "vorhalten").kind).toBe("win");
+    expect(stand(s, AMBROS).beichte).toBe(true);
+    expect(themen(s, content, AMBROS).some((t) => t.id === "vorhalten" || t.id === "nachbohren")).toBe(false);
+  });
+  it("gossip: someone who knows another's secret hints first, tells once trusted", () => {
+    const s = fresh();
+    const OTT = "bewohner:ottilie-brandauer"; // knows Ambros' die-seiten
+    trust(s, OTT, 0);
+    reden(s, content, OTT, "tratsch");
+    expect(chronik(s, content).find((e) => e.id === OTT)!.ahnungen.length).toBe(1);
+    s.time += BALANCE.daySeconds;
+    trust(s, OTT, BALANCE.leute.wissenAb);
+    reden(s, content, OTT, "tratsch");
+    expect(s.secretsKnown).toContain(`${AMBROS}#die-seiten`);
+  });
+  it("trust gifts: ingredients, coins, then a night watch that pushes the fog back, each once", () => {
+    const s = fresh();
+    const stock = Object.values(s.stock).reduce((a, b) => a + b, 0), coins = s.coins;
+    s.fog = 5;
+    trust(s, AMBROS, 80);
+    const out = begegnung(s, content, AMBROS, false);
+    expect(out.length).toBe(3);
+    expect(Object.values(s.stock).reduce((a, b) => a + b, 0)).toBe(stock + BALANCE.leute.gabeZutaten);
+    expect(s.coins).toBe(coins + BALANCE.leute.gabeMuenzen);
+    expect(s.fog).toBe(5 - BALANCE.leute.wacheNebel);
+    expect(begegnung(s, content, AMBROS, false).length).toBe(0);
+  });
+  it("story progress counts only people who live here", () => {
+    const s = fresh();
+    const g = geheimnisStand(s, content);
+    expect(g.known).toBe(0);
+    expect(g.total).toBe(s.villagers.length * 2);
+  });
+});

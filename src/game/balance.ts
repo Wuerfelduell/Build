@@ -21,6 +21,8 @@ export const BALANCE = {
   startRequests: 3,
   requestsPerDawn: 1,
   maxOpenRequests: 4,
+  /** Days before a plain request (no story, no path) can come again, once every fresh one has been taken. */
+  repeatAfterDays: 4,
   /** Nachfragen: how often per request and day a villager tells something new. */
   askPerDay: 2,
   /** Processing stations: in-game minutes per unit (bury: once, ready at the next dawn; moonlight only at night). */
@@ -56,6 +58,18 @@ export const BALANCE = {
   trustSuccess: 15,
   trustFail: -10,
   trustOverdue: -20,
+  /** Gespräche (gespraech.ts): trust thresholds for gifts (ingredients, coins + lore, a night watch against the fog),
+   *  trust per daily talk and how far talking alone can carry it, the trust needed to hear gossip per bond strength (1-5),
+   *  to be told what you saw, to hear someone else's secret, and to make someone confess a lie.
+   *  Keep the thresholds on the trust words' borders (0, 25, 50, 75: gespraech.ts vertrauenWort), the UI names them by word.
+   *  redenBis >= gesehenAb: watching + daily talk alone reach every routine secret, in every world. */
+  leute: {
+    stufen: [25, 50, 75] as readonly number[],
+    redenPlus: 2, redenBis: 30,
+    tratschAb: [-30, 0, 0, 25, 50] as readonly number[],
+    gesehenAb: 25, wissenAb: 50, beichteAb: 50, beichtePlus: 10, abwehrMinus: -5,
+    gabeZutaten: 2, gabeMuenzen: 8, wacheNebel: 1,
+  },
   /** Codex: clarity (fog relief) per confirmed law. */
   codexRelief: 1,
   /** First days (einstieg.ts): nights the old master's lamp still burns at the start (0 = none), coins per

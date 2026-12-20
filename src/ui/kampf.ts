@@ -73,7 +73,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
       ...(an?.tags?[h("span","intent-tags small",an.tags)]:[]));
     head.replaceChildren(h("div","fight-round",h("span","dim small",c.boss?"Am Ziel":"Abseits des Pfads"),h("strong","","Runde "+f.round)),
       h("div","kopf",h("section","combatant foe"+(c.boss?" boss":""),h("h2","",cap(c.name)),h("div","creature-sign",foeImg),meter(c.hp,c.hpMax,"foe","Leben der Kreatur"),h("p","small dim",`${c.hp}/${c.hpMax} Leben`),plan,h("div","status-list",...st.creature.map(t=>h("span","chip",t))),h("ul","tells",...fightTells(f).map(t=>h("li","",cap(t))))),
-      h("section","combatant you",h("h2","","Du"),h("div","keeper-sign",keeperImg),meter(k.hp,k.hpMax,"you","Dein Leben"),h("p","small dim",`${k.hp}/${k.hpMax} Leben`),h("span","small dim","Sammlung"),concentration,h("div","status-list",...status.map(t=>h("span","chip",t))))));
+      h("section","combatant you"+(k.hp>0&&k.hp<=k.hpMax*0.3?" schwach":""),h("h2","","Du"),h("div","keeper-sign",keeperImg),meter(k.hp,k.hpMax,"you","Dein Leben"),h("p","small dim",`${k.hp}/${k.hpMax} Leben`),h("span","small dim","Sammlung"),concentration,h("div","status-list",...status.map(t=>h("span","chip",t))))));
     logs.replaceChildren(...f.log.slice(-7).map(l=>h("li",l.kind,l.text)));
   };
   /** The keeper acts out a move (Codex art: hueter_schlagen_01..03 and friends), then stands again. */
@@ -117,7 +117,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     const next=button("Weiter",close,{cls:"primary"});
     const st=f.stats, sauber=f.outcome==="won"&&st.taken===0;
     const zeilen=[`${f.round} ${f.round===1?"Runde":"Runden"}`,`${st.dealt} Schaden ausgeteilt`,`${st.taken} eingesteckt`,st.parries?`${st.parries} pariert`:"",st.ripostes?`${st.ripostes}× Gegenschlag`:"",st.precise?`${st.precise} genaue Treffer`:""].filter(Boolean);
-    display(h("div","fight-result",h("h2","",title),
+    display(h("div","fight-result "+(f.outcome??""),h("h2","",title),
       ...(sauber?[h("p","sauber","Sauberer Sieg: nicht ein Kratzer.")]:[]),
       h("p","small dim",zeilen.join(" · ")),
       ...(beute.length?[h("h4","","Im Matsch liegt"),h("ul","beute",...beute.map(t=>h("li","",t)))]:[]),
@@ -215,7 +215,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
       plan.push({appear,impact:appear+a.lead,done:false});
       t=appear+a.lead;
     }
-    let cur=0;
+    let cur=0,shown=-1;
     const resolve=(d:ReturnType<typeof judgeDefense>)=>{
       const a=attacks[cur]!;plan[cur]!.done=true;
       const hpBefore=f.keeper.hp;
@@ -247,8 +247,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
       const now=performance.now(),p=plan[cur]!,a=attacks[cur]!;
       if(now<p.appear){ring.style.opacity="0";label.textContent=cur?"":"…";}
       else{
-        ringWrap.classList.toggle("schwer",a.unparryable);
-        ringWrap.classList.remove("attempted");
+        if(shown!==cur){shown=cur;ringWrap.classList.toggle("schwer",a.unparryable);ringWrap.classList.toggle("echo",a.kind==="echo");ringWrap.classList.remove("attempted");ruck(foeImg,a.unparryable?"ansturm-schwer":"ansturm");}
         const u=Math.min(1,(now-p.appear)/a.lead);
         const closedShare=(RING_CURVES[a.curve]??RING_CURVES.linear!)(u);
         const after=Math.max(0,now-p.impact)/a.lead;

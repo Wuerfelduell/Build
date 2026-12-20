@@ -109,3 +109,34 @@ describe("Zettel-Bot", () => {
     }
   }, 120000);
 });
+
+import { zettelHinweis } from "../src/game/einstieg.ts";
+describe("Zettel-Hinweis am Laternenpfahl", () => {
+  it("points at the smudged amount for the note's ingredients, and at nothing else", () => {
+    const s = newRun("TEST-1", content, { world: generateCheckedWorld("TEST-1").world });
+    const exp = meisterRezept(s)!;
+    const z = s.zettel!;
+    const steps = exp.steps.map((st, j) => ({ ...st, dose: (z.doses?.[j] ?? 1) as 1 | 2 | 3 }));
+    const hint = zettelHinweis(s, { ...exp, steps });
+    if (z.doses?.some((d) => d == null)) expect(hint).toContain("verwischte");
+    expect(zettelHinweis(s, { ...exp, steps: [...steps].reverse() })).toBeNull();
+  });
+});
+
+import { zettelErgaenzen } from "../src/game/einstieg.ts";
+describe("Zettel ergänzen", () => {
+  it("fills in the smudged amounts once a lamp from the note holds", () => {
+    for (const seed of ["TEST-1", "PROBE-1", "EIN-3"]) {
+      const s = newRun(seed, content, { world: generateCheckedWorld(seed).world });
+      if (!s.zettel!.doses!.some((d) => d == null)) continue;
+      const exp = meisterRezept(s)!;
+      const r = doBrew(s, { steps: [...exp.steps], vessel: exp.vessel, heat: exp.heat });
+      if (!r.ok || !r.potion) throw new Error("brew");
+      const out = lightLamp(s, r.potion.id, exp.vessel);
+      expect(out.ok).toBe(true);
+      expect(out.text).toContain("verwischte Menge");
+      expect(s.zettel!.doses).toEqual(exp.steps.map((st) => st.dose));
+      expect(zettelErgaenzen(s, exp)).toBeNull();
+    }
+  });
+});

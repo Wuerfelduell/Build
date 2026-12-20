@@ -16,7 +16,7 @@ import type { Recipe } from "./rezepte.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
 import { zaehle } from "./statistik.ts";
 import { STATIONEN } from "./stationen.ts";
-import { lerneAusFehlschlag, meistersErbe, type NachtBericht, type Zettel } from "./einstieg.ts";
+import { lerneAusFehlschlag, meistersErbe, zettelErgaenzen, type NachtBericht, type Zettel } from "./einstieg.ts";
 import { blockiert, grenzeNacht, grenzeRuft, lampHoldsTonight, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
 
 export const SAVE_VERSION = 5;
@@ -111,6 +111,8 @@ export type RunState = {
   usedLines: string[];
   /** Secrets the keeper has learned through story requests ("bewohner:<slug>#<secret>"). Optional: older saves lack it. */
   secretsKnown?: string[];
+  /** What the keeper knows about each person from talking (gespraech.ts). Optional for older saves. */
+  leute?: Record<string, import("./gespraech.ts").LeuteStand>;
   /** Rings whose boss (src/combat/wesen.ts) the keeper has beaten in this run. Optional for older saves. */
   bossesBeaten?: number[];
   /** The old master's note: the fuel of his lamp without the amounts (einstieg.ts). Optional for older saves. */
@@ -378,6 +380,12 @@ export function offerRequest(s: RunState, c: GameContent): ActiveRequest | null 
   if (day(s) >= BALANCE.einstieg.reiseAbTag && !s.requests.some((x) => c.requests.find((r) => r.id === x.request)?.journey)) {
     candidates = [...candidates.filter((r) => r.journey), ...candidates.filter((r) => !r.journey)];
   }
+  // Plain requests come back once every fresh one is taken, so a slow keeper never runs out of work (no story, no paths)
+  const chained = new Set(c.requests.flatMap((r) => r.after ?? []));
+  const lastDay = (id: string) => Math.max(...s.requests.filter((x) => x.request === id).map((x) => x.day));
+  const again = candidates.length ? [] : rng.shuffle(c.requests.filter((r) => r.ring <= s.ring && taken.has(r.id) && !r.journey && !r.reveals?.length && !r.after?.length && !chained.has(r.id)
+    && !s.requests.some((x) => x.request === r.id && x.status === "open") && day(s) - lastDay(r.id) >= BALANCE.repeatAfterDays && solvable(s, r)));
+  if (!candidates.length) candidates = again;
   for (const r of candidates) {
     const askers = alive.filter((v) => fits(r, v));
     const v = askers.length ? rng.pick(askers) : alive.find((x) => x.domains.includes(r.domain)) ?? (alive.length ? rng.pick(alive) : null);
@@ -475,6 +483,7 @@ function revealSecrets(s: RunState, c: GameContent, r: Request): void {
     if (!v || !sec) continue;
     s.secretsKnown.push(key);
     log(s, `Jetzt weißt du es, über ${v.name}: ${sec.text}`, "voice");
+    s.achievements.push("geheimnis");
   }
 }
 
@@ -672,7 +681,8 @@ export function lightLamp(s: RunState, potionId: number, frame: string): { ok: b
   s.lamps.push(lamp);
   const ok = lampTest(s, p, frame);
   log(s, ok ? "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht." : "Die Laterne flackert. Ob sie die Nacht übersteht?", ok ? "win" : "fog");
-  return { ok, text: ok ? "Die Laterne hält den Nebel." : "Die Laterne wird den Nebel heute Nacht nicht halten." };
+  const zettel = ok ? zettelErgaenzen(s, p.exp) : null;
+  return { ok, text: (ok ? "Die Laterne hält den Nebel." : "Die Laterne wird den Nebel heute Nacht nicht halten.") + (zettel ? ` ${zettel}` : "") };
 }
 
 // ---------- Time ----------
