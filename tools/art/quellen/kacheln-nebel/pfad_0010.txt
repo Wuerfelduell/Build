@@ -1,0 +1,17 @@
+# pfad_0010 16x16
+nnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn
+nnfnfnfnnnnnnnnn
+nfnfnfnnnnnnnnnn
+nnnnnnbbbbnnnnnn
+nnnnnbbbbbbnnnnn
+nnnnbbTTSSbbfnfn
+nnnnbTSSSSSbnfnn
+nnnnbbSSSSbbfnfn
+nfnfbbbbbbbbnfnn
+nnfnfbbbbbbnnnnn
+nfnfnbbbbbbbnnnn
+nnfnbbbTSSbbnnnn
+nnnnbbSSSSbnnnnn
+nnnnnbbbbbbnnnnn
+nnnnnbbbbbbnnnnn
