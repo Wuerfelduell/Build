@@ -81,3 +81,8 @@ img.sinn.stark {opacity:1; filter:drop-shadow(0 0 3px rgba(240,220,150,.35))}
 @media (max-width:560px) {.seite-page p.stichwort {grid-template-columns:1fr; gap:2px} .seite-page p.stichwort strong {text-align:left}}
 .hilfe .seite-page > p:not(.stichwort) {margin:0; padding:6px 0 6px calc(9.5em + 12px); border-top:1px dashed var(--line); line-height:1.45}
 @media (max-width:560px) {.hilfe .seite-page > p:not(.stichwort) {padding-left:0}}
+
+/* Beet screen: the bed itself, soil tiled 4x with the plant at its stage */
+.beet-bild {display:flex; align-items:flex-end; justify-content:space-evenly; height:96px; margin:4px 0 8px; background-size:64px 64px; background-repeat:repeat; image-rendering:pixelated; border:1px solid var(--line); box-shadow:inset 0 0 22px rgba(0,0,0,.55)}
+.beet-bild .pflanze {width:64px; height:64px; image-rendering:pixelated; margin-bottom:10px; filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.beet-bild .pflanze.reif {filter:drop-shadow(0 0 6px rgba(240,220,150,.45))}
