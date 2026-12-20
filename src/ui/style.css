@@ -432,7 +432,7 @@ body:has(.kampf,.lost,#laden:not([hidden])) .leitfaden {display:none}
 .speed-button.on {border-color:var(--accent);color:var(--accent-strong)}
 /* Welcome and help pages */
 .seite {position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:color-mix(in srgb,var(--black) 70%,var(--clear));padding:20px}
-.seite-page {max-width:560px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:20px 24px;box-shadow:0 10px 40px var(--shadow)}
+.seite-page {max-width:560px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:20px 24px;box-shadow:0 10px 40px var(--shadow);max-height:calc(100vh - 40px);overflow-y:auto}
 .seite-page h2 {margin:0 0 8px;color:var(--accent-strong)}
 .seite-page p {margin:8px 0}
 .seite-page button {margin-top:12px}
