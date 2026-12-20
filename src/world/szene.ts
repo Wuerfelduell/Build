@@ -51,6 +51,8 @@ export class WeltSzene extends Phaser.Scene {
   private lampLights: Light[] = [];
   private lastFog = -1;
   private lastOrt = "";
+  /** Until when a gesture (sowing, lighting, gathering) holds the keeper's picture. */
+  private gesteBis = 0;
   private lastLamps = "";
   private prompt = document.getElementById("prompt")!;
   private blockedToast = 0;
@@ -431,7 +433,7 @@ export class WeltSzene extends Phaser.Scene {
       if (Math.hypot(ddx, ddy) < 2) { p.path.shift(); if (!p.path.length) this.arrive(p); return; }
       dx = ddx; dy = ddy;
     }
-    if (p.keys.use.some((k) => Phaser.Input.Keyboard.JustDown(k))) { const sp = this.nearSpot(p); if (sp) { this.hooks.onSpot(sp, p.n); return; } }
+    if (p.keys.use.some((k) => Phaser.Input.Keyboard.JustDown(k))) { const sp = this.nearSpot(p); if (sp) { this.geste(p, sp); this.hooks.onSpot(sp, p.n); return; } }
     if (!dx && !dy) { this.pose(p, false, dt); return; }
     const len = Math.hypot(dx, dy);
     const vx = (dx / len) * SPEED * dt, vy = (dy / len) * SPEED * dt;
@@ -445,6 +447,8 @@ export class WeltSzene extends Phaser.Scene {
   /** The keeper's walk cycle: four frames per direction, about seven steps a second. */
   private pose(p: Player, walking: boolean, dt: number) {
     if (!this.kunst || !p.sprite.scene) return;
+    if (!walking && this.time.now < this.gesteBis) return;
+    this.gesteBis = 0;
     p.step = walking ? p.step + dt * 7 : 0;
     p.sprite.setTexture(tex(this, { a: "fig", f: hüterBild(p.n, p.dir, walking ? Math.floor(p.step) : null) }));
   }
@@ -496,12 +500,26 @@ export class WeltSzene extends Phaser.Scene {
     if (before !== this.g.where) this.app.renderHud();
   }
 
+  /** A small gesture when the keeper uses a place: a squash, and where there is a drawing for it, the movement
+   * (sowing at the beds, lighting at a lamp, drawing water, working at a station). Looks only. */
+  private geste(p: Player, sp: Spot) {
+    this.tweens.add({ targets: p.sprite, scaleY: SCALE * 0.9, scaleX: SCALE * 1.06, duration: 70, yoyo: true, ease: "Quad.easeOut", onComplete: () => p.sprite.setScale(SCALE) });
+    if (!this.kunst || p.n !== 1) return;
+    const art = sp.kind === "beet" ? "saeen" : sp.kind === "laterne" ? "anzuenden" : sp.kind === "brunnen" || sp.kind === "fund" ? "sammeln" : sp.kind === "station" && sp.station && usable(sp.station, this.g.s.ring) ? "brauen" : null;
+    if (!art) return;
+    const frames = [1, 2, 3].map((n) => tex(this, { a: "fig", f: `hueter_${art}_0${n}` })).filter((k) => k !== "__MISSING");
+    if (!frames.length) return;
+    this.gesteBis = this.time.now + frames.length * 140 + 160;
+    frames.forEach((f, i) => this.time.delayedCall(i * 140, () => { if (p.sprite.scene && this.time.now < this.gesteBis) p.sprite.setTexture(f); }));
+    if (sp.kind === "laterne") this.time.delayedCall(280, () => funken(this, p.sprite.x + 4, p.sprite.y - 14, 0xffd890, 6));
+  }
+
   /** Like pressing E: uses the nearest place of that player. */
   useNearby(n: 1 | 2) {
     const p = this.players.find((q) => q.n === n);
     if (!p || this.hooks.blocking()) return;
     const sp = this.nearSpot(p);
-    if (sp) this.hooks.onSpot(sp, p.n);
+    if (sp) { this.geste(p, sp); this.hooks.onSpot(sp, p.n); }
   }
 
   feet(p: Player) { return { x: Math.floor(p.sprite.x / TILE), y: Math.floor((p.sprite.y - 3) / TILE) }; }
@@ -594,7 +612,7 @@ export class WeltSzene extends Phaser.Scene {
 
   private arrive(p: Player) {
     const goal = (p as Player & { goal?: Spot | null }).goal;
-    if (goal) { (p as Player & { goal?: Spot | null }).goal = null; this.hooks.onSpot(goal, p.n); }
+    if (goal) { (p as Player & { goal?: Spot | null }).goal = null; this.geste(p, goal); this.hooks.onSpot(goal, p.n); }
   }
 
   /** Where a routine place is on the Letzthof map (src/dorf/routine.ts). Places without a building of their own yet
