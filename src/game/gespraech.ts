@@ -9,6 +9,7 @@ import TEXTE from "../../content/dorf/gespraeche.json" with { type: "json" };
 import { describeLaw, stream } from "../magic/index.ts";
 import type { TimeOfDay } from "../dorf/vocab.ts";
 import { whereAt } from "../dorf/routine.ts";
+import { geruecht, stimmte, type Hinweis } from "./geruechte.ts";
 import { BALANCE } from "./balance.ts";
 import type { GameContent, Villager } from "./content.ts";
 import { day, log, matName, phase, speak, type RunState, type VillagerState } from "./run.ts";
@@ -30,6 +31,8 @@ export type LeuteStand = {
   spuren?: string[];
   /** Trust gifts already given (thresholds). */
   gaben?: number[];
+  /** Hints about the magic this person gave (geruechte.ts). */
+  hinweise?: Hinweis[];
   /** Sample lines said (index), so "Wie geht's" does not repeat. */
   saetze?: number;
 };
@@ -126,6 +129,10 @@ export function themen(s: RunState, c: GameContent, villagerId: string): Thema[]
   const t: Thema[] = [];
   t.push({ id: "befinden", label: "Wie geht's dir?", offen: !used("befinden"), ...(used("befinden") ? { warum: "Heute schon gefragt." } : {}) });
   t.push({ id: "tratsch", label: "Was erzählt man sich?", offen: !used("tratsch"), ...(used("tratsch") ? { warum: "Für heute ist alles erzählt." } : {}) });
+  {
+    const ok = vs.trust >= G.meisterAb;
+    t.push({ id: "meister", label: "Nach dem alten Meister fragen", offen: ok && !used("meister"), ...(!ok ? { warum: `Erzählt ${braucht(G.meisterAb)}.` } : used("meister") ? { warum: "Heute nicht mehr." } : {}) });
+  }
   for (const sec of st.spuren ?? []) {
     if (known(s, v.id, sec)) continue;
     const id = `gesehen:${sec}`;
@@ -241,6 +248,15 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
     if (text) z.push(text);
     addTrust(vs, 3);
     return { zeilen: z, kind: "win" };
+  }
+
+  if (themaId === "meister") {
+    const told = (st.hinweise ??= []);
+    const h = geruecht(s, v, told, `${day(s)}-${told.length}`);
+    if (!h) return { zeilen: [`„${v.lore.source}“`, `(${name} weiß nichts mehr, was du nicht schon selbst herausgefunden hast.)`], kind: "voice" };
+    told.push(h);
+    log(s, `${v.name} über die Magie: ${h.text}`, "voice");
+    return { zeilen: [h.text, "(Ob das stimmt, zeigt nur die Werkbank.)"], kind: "voice" };
   }
 
   if (themaId.startsWith("folge:")) {
@@ -404,6 +420,8 @@ export type ChronikEintrag = {
   readonly behauptung: { readonly text: string; readonly gelogen: boolean; readonly gestanden: boolean } | null;
   readonly gehoert: readonly string[];
   readonly gabe: boolean;
+  /** Hints about the magic, and once proven whether they were right. */
+  readonly hinweise: readonly { readonly text: string; readonly urteil: string | null }[];
   /** Known secrets that hide a thing not yet asked for (FOLGEN). */
   readonly folgen: readonly string[];
 };
@@ -437,6 +455,7 @@ export function chronik(s: RunState, c: GameContent): ChronikEintrag[] {
       spuren, ahnungen,
       behauptung: lie && st.luege ? { text: lie.claim, gelogen: known(s, v.id, lie.protects), gestanden: !!st.beichte } : null,
       gehoert, gabe: gabeWartet(s, v.id),
+      hinweise: (st.hinweise ?? []).map((x) => ({ text: x.text, urteil: stimmte(s, x) })),
       folgen: FOLGEN.filter((f) => f.villager === v.id && known(s, v.id, f.secret) && !(st.gehoert ?? []).includes(`folge:${f.secret}`)).map((f) => f.label),
     }];
   });

@@ -76,6 +76,7 @@ export function chronikBuch(v: View): HTMLElement {
       if (e.behauptung) node.append(h("p", "small " + (e.behauptung.gestanden ? "dim" : e.behauptung.gelogen ? "danger" : ""),
         `Behauptet: „${e.behauptung.text}“ ` + (e.behauptung.gestanden ? "(Hat es zugegeben.)" : e.behauptung.gelogen ? `(Gelogen. Halt es vor, ${braucht(L.beichteAb)}.)` : "")));
       if (offen && !e.spuren.length) node.append(h("p", "small dim", offen === 1 ? "Da ist noch etwas." : `Da ist noch mehr. ${offen} Dinge.`));
+      if (e.hinweise.length) node.append(details(`Über die Magie (${e.hinweise.length})`, e.hinweise.map((x) => h("p", "small " + (x.urteil === "falsch" ? "danger" : x.urteil === "wahr" ? "hilft" : ""), x.text + (x.urteil === "wahr" ? " ✓ stimmt" : x.urteil === "halb" ? " ✓ stimmt, aber nur halb" : x.urteil === "falsch" ? " ✗ stimmt so nicht" : "")))));
       if (e.gehoert.length) node.append(details(`Gehört (${e.gehoert.length})`, e.gehoert.map((x) => h("p", "small", x))));
       return node;
     }),
