@@ -1,1 +1,23 @@
 {"id":"bring_problem.anger.honest.00005","occasion":"bring_problem","feeling":"anger","stance":"honest","text":"Ich zahl seit zwei Wintern für deine Lampe mit, also hör zu. {Symptom}","tags":["money"]}
+{"id":"bring_problem.anger.any.00349","occasion":"bring_problem","feeling":"anger","stance":"*","text":"Eh ich den ganzen Laden zusammenschrei. {Symptom}"}
+{"id":"bring_problem.anger.any.00350","occasion":"bring_problem","feeling":"anger","stance":"*","text":"{Symptom} Wofür haben wir denn einen Meister?"}
+{"id":"bring_problem.anger.any.00351","occasion":"bring_problem","feeling":"anger","stance":"*","text":"Jetzt reißt mir endgültig der Geduldsfaden. {Symptom}"}
+{"id":"bring_problem.anger.any.00352","occasion":"bring_problem","feeling":"anger","stance":"*","text":"{Symptom} Und da soll einer noch Maß halten."}
+{"id":"bring_problem.anger.any.00353","occasion":"bring_problem","feeling":"anger","stance":"*","text":"Halt dich fest, ich komm nicht zum Schmeicheln. {Symptom}"}
+{"id":"bring_problem.anger.any.00354","occasion":"bring_problem","feeling":"anger","stance":"*","text":"{Symptom} Ich hab den Ärger so satt wie kalten Brei."}
+{"id":"bring_problem.anger.any.00355","occasion":"bring_problem","feeling":"anger","stance":"*","text":"Da muss einer ran, der mehr kann als glotzen. {Symptom}"}
+{"id":"bring_problem.anger.any.00356","occasion":"bring_problem","feeling":"anger","stance":"*","text":"{Symptom} Sag bloß nicht, das gehört sich so."}
+{"id":"bring_problem.anger.any.00357","occasion":"bring_problem","feeling":"anger","stance":"*","text":"Zum Fluchen hab ich schon den Weg gehabt. {Symptom}"}
+{"id":"bring_problem.anger.any.00358","occasion":"bring_problem","feeling":"anger","stance":"*","text":"{Symptom} Wär's dein Ärger, wie rasch würd's gehen?"}
+{"id":"bring_problem.anger.any.00359","occasion":"bring_problem","feeling":"anger","stance":"*","text":"Steck dir dein Bedauern sonst wohin. {Symptom}"}
+{"id":"bring_problem.anger.any.00360","occasion":"bring_problem","feeling":"anger","stance":"*","text":"{Symptom} Mach ein Ende mit dem Jammer."}
+{"id":"bring_problem.anger.any.00361","occasion":"bring_problem","feeling":"anger","stance":"*","text":"Mir steht der Zorn bis in die Ohren. {Symptom}"}
+{"id":"bring_problem.anger.any.00362","occasion":"bring_problem","feeling":"anger","stance":"*","text":"{Symptom} Ich würd am liebsten was entzweihauen."}
+{"id":"bring_problem.anger.any.00363","occasion":"bring_problem","feeling":"anger","stance":"*","text":"Wer hört mir denn hier endlich zu? {Symptom}"}
+{"id":"bring_problem.anger.any.00364","occasion":"bring_problem","feeling":"anger","stance":"*","text":"{Symptom} Was soll ich denn noch alles hinnehmen?"}
+{"id":"bring_problem.anger.any.00365","occasion":"bring_problem","feeling":"anger","stance":"*","text":"Jetzt kommst du an die Reihe mit dem Kopfzerbrechen. {Symptom}"}
+{"id":"bring_problem.anger.any.00366","occasion":"bring_problem","feeling":"anger","stance":"*","text":"{Symptom} Und wehe, du lachst.","tags":["laugh"]}
+{"id":"bring_problem.anger.any.00367","occasion":"bring_problem","feeling":"anger","stance":"*","text":"Mein Mund ist nicht fein heut. Den Grund sag ich dir gern. {Symptom}"}
+{"id":"bring_problem.anger.any.00368","occasion":"bring_problem","feeling":"anger","stance":"*","text":"{Symptom} Verflucht noch mal, wozu wart ich länger?"}
+{"id":"bring_problem.anger.any.00493","occasion":"bring_problem","feeling":"anger","stance":"*","text":"Lass mich erst den Kiefer locker machen. {Symptom} Mir tut das Zubeißen weh."}
+{"id":"bring_problem.anger.any.00494","occasion":"bring_problem","feeling":"anger","stance":"*","text":"{Symptom} Ich kann doch nicht bis über beide Ohren in der Not stehn und höflich bleiben."}

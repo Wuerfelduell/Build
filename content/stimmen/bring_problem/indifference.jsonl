@@ -1,1 +1,21 @@
 {"id":"bring_problem.indifference.hiding.00003","occasion":"bring_problem","feeling":"indifference","stance":"hiding","text":"Mir ist es eigentlich egal, aber meine Frau gibt keine Ruhe. {Symptom}"}
+{"id":"bring_problem.indifference.any.00449","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"Eine Arbeit hätt ich noch für dich. {Symptom}"}
+{"id":"bring_problem.indifference.any.00450","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"{Symptom} Kannst du's oder muss ich weiter?"}
+{"id":"bring_problem.indifference.any.00451","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"Man hat eben seine Plage. {Symptom}"}
+{"id":"bring_problem.indifference.any.00452","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"{Symptom} Das kostet mich Zeit, sonst wenig.","tags":["money"]}
+{"id":"bring_problem.indifference.any.00453","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"Hör hin, wenn du nebenbei kannst. {Symptom}"}
+{"id":"bring_problem.indifference.any.00454","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"{Symptom} Ich mag nicht länger dran herumtun."}
+{"id":"bring_problem.indifference.any.00455","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"Was fängt man deiner Meinung nach damit an? {Symptom}"}
+{"id":"bring_problem.indifference.any.00456","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"{Symptom} Mir ist einerlei, wie du's anpackst."}
+{"id":"bring_problem.indifference.any.00457","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"Du bist näher als die andern. {Symptom}"}
+{"id":"bring_problem.indifference.any.00458","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"{Symptom} Wenn du fertig bist, sag Bescheid."}
+{"id":"bring_problem.indifference.any.00459","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"Ich hätt die Hände lieber frei für anderes. {Symptom}"}
+{"id":"bring_problem.indifference.any.00460","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"{Symptom} Jeden trifft's einmal."}
+{"id":"bring_problem.indifference.any.00461","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"Schreib's unter die lästigen Arbeiten. {Symptom}"}
+{"id":"bring_problem.indifference.any.00462","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"{Symptom} Das Mitleid lass weg, es hält auf."}
+{"id":"bring_problem.indifference.any.00463","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"Solang ich schon hier steh. {Symptom}"}
+{"id":"bring_problem.indifference.any.00464","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"{Symptom} Wo stell ich mich hin, bis du nachgedacht hast?"}
+{"id":"bring_problem.indifference.any.00465","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"Es gehört erledigt, damit hat sich's. {Symptom}"}
+{"id":"bring_problem.indifference.any.00466","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"{Symptom} Werd mir deswegen kein Bein ausreißen."}
+{"id":"bring_problem.indifference.any.00467","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"Dein Geschäft, mein Weg. {Symptom}"}
+{"id":"bring_problem.indifference.any.00468","occasion":"bring_problem","feeling":"indifference","stance":"*","text":"{Symptom} So hat ein jeder sein Kreuz."}

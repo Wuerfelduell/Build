@@ -1,0 +1,25 @@
+{"id":"describe_symptom.greed.any.00405","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"{Detail} Was ist dir das wert?"}
+{"id":"describe_symptom.greed.any.00406","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"Schlägst du mir dafür was vom Preis ab? {Detail}","tags":["money"]}
+{"id":"describe_symptom.greed.any.00407","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"{Detail} Damit spar ich dir doch Arbeit."}
+{"id":"describe_symptom.greed.any.00408","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"Für so feine Auskunft gehört mir ein Anteil. {Detail}"}
+{"id":"describe_symptom.greed.any.00409","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"{Detail} Und wo bleib ich bei der Rechnung?"}
+{"id":"describe_symptom.greed.any.00410","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"Gemach, erst einen Handschlag. {Detail}"}
+{"id":"describe_symptom.greed.any.00411","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"{Detail} Hätt ich das bloß zu Geld gemacht.","tags":["money"]}
+{"id":"describe_symptom.greed.any.00412","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"Das geb ich dir als Dreingabe. {Detail}"}
+{"id":"describe_symptom.greed.any.00413","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"{Detail} Schreib auch auf, wem du's verdankst."}
+{"id":"describe_symptom.greed.any.00414","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"Was zahlst du einem, der dir das sagen kann? {Detail}","tags":["money"]}
+{"id":"describe_symptom.greed.any.00415","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"{Detail} Beim nächsten Handel denkst du an mich."}
+{"id":"describe_symptom.greed.any.00416","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"Einen Vorteil hätt ich gern davon. {Detail}"}
+{"id":"describe_symptom.greed.any.00417","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"{Detail} So was kriegst du sonst nicht geschenkt."}
+{"id":"describe_symptom.greed.any.00418","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"Leg eine Kleinigkeit drauf, ich bin bescheiden. {Detail}"}
+{"id":"describe_symptom.greed.any.00419","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"{Detail} Zählt das schon als Anzahlung?","tags":["money"]}
+{"id":"describe_symptom.greed.any.00420","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"Über ein Stück Brot redet sich's besser. {Detail}","tags":["food"]}
+{"id":"describe_symptom.greed.any.00421","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"{Detail} Meine Mühe war doch wenigstens den Weg wert."}
+{"id":"describe_symptom.greed.any.00422","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"Bleibt uns da was zum Teilen? {Detail}"}
+{"id":"describe_symptom.greed.any.00423","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"{Detail} Nun schuldest du mir eine ebenso gute Auskunft."}
+{"id":"describe_symptom.greed.any.00424","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"Die erste Kostprobe war umsonst. {Detail}"}
+{"id":"describe_symptom.greed.any.00493","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"{Detail} Für den kleinen Vorsprung hätt ich dir sonst den ganzen Tag dienen müssen."}
+{"id":"describe_symptom.greed.any.00494","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"Was krieg ich, wenn dir das weiterhilft? {Detail}"}
+{"id":"describe_symptom.greed.any.00495","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"{Detail} Wäre ich jetzt an deiner Stelle, ich würd mir den besten Teil sichern."}
+{"id":"describe_symptom.greed.any.00496","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"Ich geb dir noch eine Handvoll davon ab. {Detail}"}
+{"id":"describe_symptom.greed.any.00497","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"{Detail} Bei der Ernte von dem Gedanken bin ich dabei."}
