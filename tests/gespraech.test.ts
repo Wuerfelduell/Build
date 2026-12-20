@@ -287,4 +287,14 @@ describe("Gerüchte über die Magie", () => {
     const hit = faeden(s, content).find((x) => x.known === 1)!;
     expect(hit.naechst).toBeTruthy();
   });
+  it("Der Ruf texts: shared lists filled, own lines per person well formed", () => {
+    const T = TEXTE as unknown as Record<string, { ruf?: { wecken?: string[]; vergessen?: string[] } }> & { _ruf: { beginn: string[]; wecken: string[]; vergessen: string[] } };
+    for (const k of ["beginn", "wecken", "vergessen"] as const) expect(T._ruf[k].length, k).toBeGreaterThanOrEqual(4);
+    for (const b of T._ruf.beginn) expect(b).toContain("{name}");
+    for (const v of content.villagers) {
+      const r = T[v.id]?.ruf;
+      if (!r) continue;
+      for (const x of [...(r.wecken ?? []), ...(r.vergessen ?? [])]) { expect(x.length, v.id).toBeLessThanOrEqual(300); expect(x.replaceAll("{name}", "")).not.toMatch(/\{/); }
+    }
+  });
 });

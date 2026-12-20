@@ -705,6 +705,11 @@ export function nachtZeichen(s: RunState, c: GameContent): string | null {
 
 type RufTexte = { beginn: string[]; wecken: string[]; vergessen: string[] };
 const RUF = (TEXTE as unknown as { _ruf: RufTexte })._ruf;
+/** Lines of one person (gespraeche.json <villager>.ruf) when there are some, else the shared ones. */
+const rufVon = (id: string, k: "wecken" | "vergessen"): string[] => {
+  const own = (texteOf(id) as { ruf?: Partial<RufTexte> } | undefined)?.ruf?.[k];
+  return own?.length ? own : RUF[k];
+};
 const mitName = (t: string, name: string) => t.replaceAll("{name}", name);
 
 /** The person the fog calls tonight, while nobody has woken them yet. */
@@ -727,7 +732,7 @@ export function nachtRuf(s: RunState, c: GameContent): string | null {
     const vs = vsOf(s, r.villager), v = c.villagers.find((x) => x.id === r.villager);
     if (!vs || !v || vs.lost) return null;
     vs.trust = Math.max(-100, vs.trust - G.rufMinus);
-    const text = mitName(stream(s.seed, `ruf-vergessen-${r.tag}`).pick(RUF.vergessen), first(v.name)) + ` (Vertrauen −${G.rufMinus})`;
+    const text = mitName(stream(s.seed, `ruf-vergessen-${r.tag}`).pick(rufVon(v.id, "vergessen")), first(v.name)) + ` (Vertrauen −${G.rufMinus})`;
     log(s, text, "danger");
     return text;
   }
@@ -751,7 +756,7 @@ function wecken(s: RunState, v: Villager, vs: VillagerState): Antwort {
   delete s.ruf;
   addTrust(vs, G.rufPlus);
   s.achievements.push("geweckt");
-  const text = mitName(stream(s.seed, `ruf-wecken-${day(s)}`).pick(RUF.wecken), first(v.name));
+  const text = mitName(stream(s.seed, `ruf-wecken-${day(s)}`).pick(rufVon(v.id, "wecken")), first(v.name));
   log(s, `Du hast ${first(v.name)} vom Nebelrand zurückgeholt. (Vertrauen +${G.rufPlus})`, "win");
   return { zeilen: [text], kind: "win" };
 }
