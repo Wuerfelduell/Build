@@ -19,3 +19,5 @@
 {"id":"bring_problem.anger.any.00366","occasion":"bring_problem","feeling":"anger","stance":"*","text":"{Symptom} Und wehe, du lachst.","tags":["laugh"]}
 {"id":"bring_problem.anger.any.00367","occasion":"bring_problem","feeling":"anger","stance":"*","text":"Mein Mund ist nicht fein heut. Den Grund sag ich dir gern. {Symptom}"}
 {"id":"bring_problem.anger.any.00368","occasion":"bring_problem","feeling":"anger","stance":"*","text":"{Symptom} Verflucht noch mal, wozu wart ich länger?"}
+{"id":"bring_problem.anger.any.00493","occasion":"bring_problem","feeling":"anger","stance":"*","text":"Lass mich erst den Kiefer locker machen. {Symptom} Mir tut das Zubeißen weh."}
+{"id":"bring_problem.anger.any.00494","occasion":"bring_problem","feeling":"anger","stance":"*","text":"{Symptom} Ich kann doch nicht bis über beide Ohren in der Not stehn und höflich bleiben."}

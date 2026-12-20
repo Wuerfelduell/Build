@@ -19,3 +19,8 @@
 {"id":"bring_problem.greed.any.00426","occasion":"bring_problem","feeling":"greed","stance":"*","text":"{Symptom} Ich möcht einen Teil vom Verdienst, wenn du was dabei lernst."}
 {"id":"bring_problem.greed.any.00427","occasion":"bring_problem","feeling":"greed","stance":"*","text":"Kein feines Stück, eins für alle Tage genügt. {Symptom}"}
 {"id":"bring_problem.greed.any.00428","occasion":"bring_problem","feeling":"greed","stance":"*","text":"{Symptom} Wie viel ist ein Meisterwort wert, wenn ich's selber mach?"}
+{"id":"bring_problem.greed.any.00497","occasion":"bring_problem","feeling":"greed","stance":"*","text":"Sei gut zu mir, ich hab dir was Einträgliches mitgebracht. {Symptom}"}
+{"id":"bring_problem.greed.any.00498","occasion":"bring_problem","feeling":"greed","stance":"*","text":"{Symptom} Welcher Nachbar würd mir für den Gang zu dir wohl was schulden?"}
+{"id":"bring_problem.greed.any.00499","occasion":"bring_problem","feeling":"greed","stance":"*","text":"Bevor du fragst, wie viel ich hergeben will, frag erst, was mir fehlt. {Symptom}"}
+{"id":"bring_problem.greed.any.00500","occasion":"bring_problem","feeling":"greed","stance":"*","text":"{Symptom} Am liebsten wär mir, du nähmst die Mühe als Übung für dich."}
+{"id":"bring_problem.greed.any.00501","occasion":"bring_problem","feeling":"greed","stance":"*","text":"Eins für dich, eins für mich, wenn wir die Sache klug anpacken. {Symptom}"}

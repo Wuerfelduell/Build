@@ -3,7 +3,7 @@
 {"id":"failed.grief.any.00045","occasion":"failed","feeling":"grief","stance":"*","text":"Hätt ich mich nur nicht so früh gefreut."}
 {"id":"failed.grief.any.00046","occasion":"failed","feeling":"grief","stance":"*","text":"Der Weg heim wird lang."}
 {"id":"failed.grief.any.00047","occasion":"failed","feeling":"grief","stance":"*","text":"Da fällt mir jetzt nichts mehr ein."}
-{"id":"failed.grief.any.00048","occasion":"failed","feeling":"grief","stance":"*","text":"Kannst du mir einen Platz zum Sitzen zeigen?"}
+{"id":"failed.grief.any.00048","occasion":"failed","feeling":"grief","stance":"*","text":"Kannst du mir einen Platz zum Sitzen zeigen?","tags":["sitting"]}
 {"id":"failed.grief.any.00049","occasion":"failed","feeling":"grief","stance":"*","text":"Ausgerechnet heut hätt ich ein bisschen Glück gebraucht."}
 {"id":"failed.grief.any.00050","occasion":"failed","feeling":"grief","stance":"*","text":"Gut, dann trag ich's eben weiter."}
 {"id":"failed.grief.any.00051","occasion":"failed","feeling":"grief","stance":"*","text":"Das Warten war leichter als das Wissen."}

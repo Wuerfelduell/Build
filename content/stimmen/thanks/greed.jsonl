@@ -13,7 +13,7 @@
 {"id":"thanks.greed.any.00257","occasion":"thanks","feeling":"greed","stance":"*","text":"Den Handel würd ich sofort wieder machen."}
 {"id":"thanks.greed.any.00258","occasion":"thanks","feeling":"greed","stance":"*","text":"Wär schade, wenn nur wir zwei daran verdienen."}
 {"id":"thanks.greed.any.00259","occasion":"thanks","feeling":"greed","stance":"*","text":"Merk dir meinen Namen, falls dir was Billigeres gelingt."}
-{"id":"thanks.greed.any.00260","occasion":"thanks","feeling":"greed","stance":"*","text":"Dafür geb ich selbst den festen Knoten am Beutel auf."}
+{"id":"thanks.greed.any.00260","occasion":"thanks","feeling":"greed","stance":"*","text":"Dafür geb ich selbst den festen Knoten am Beutel auf.","tags":["money"]}
 {"id":"thanks.greed.any.00261","occasion":"thanks","feeling":"greed","stance":"*","text":"Meine Sorge ist weg, die Ersparnis bleibt mir."}
 {"id":"thanks.greed.any.00262","occasion":"thanks","feeling":"greed","stance":"*","text":"Für so ein Stück Arbeit find ich dir Kundschaft."}
 {"id":"thanks.greed.any.00263","occasion":"thanks","feeling":"greed","stance":"*","text":"Ein schöner Vorteil für uns. Mehr für mich, hoff ich."}

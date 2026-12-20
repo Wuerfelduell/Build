@@ -32,7 +32,7 @@
 {"id":"gossip.greed.any.00155","occasion":"gossip","feeling":"greed","stance":"*","text":"Ist {Person} dir die Mühe wert, mir einmal unter die Arme zu greifen? {Geruecht}","tags":["gossip"]}
 {"id":"gossip.greed.any.00156","occasion":"gossip","feeling":"greed","stance":"*","text":"{Geruecht} Das erzähl ich {Person} selbst, wenn du nicht mehr bietest.","tags":["gossip"]}
 {"id":"gossip.greed.any.00157","occasion":"gossip","feeling":"greed","stance":"*","text":"Einmal nur, eh das Gerücht um {Person} billig wird. {Geruecht}","tags":["gossip"]}
-{"id":"gossip.greed.any.00158","occasion":"gossip","feeling":"greed","stance":"*","text":"Wenn du die Geschichte über {Person} weitererzählst, lass meinen Beutel nicht leer ausgehen. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.greed.any.00158","occasion":"gossip","feeling":"greed","stance":"*","text":"Wenn du die Geschichte über {Person} weitererzählst, lass meinen Beutel nicht leer ausgehen. {Geruecht}","tags":["gossip","money"]}
 {"id":"gossip.greed.any.00159","occasion":"gossip","feeling":"greed","stance":"*","text":"{Geruecht} Wer mir das über {Person} sagte, hat jetzt was gut bei mir.","tags":["gossip"]}
 {"id":"gossip.greed.any.00160","occasion":"gossip","feeling":"greed","stance":"*","text":"Mir wär lieber, du würdest mir die Sache um {Person} abkaufen. {Geruecht}","tags":["gossip","money"]}
 {"id":"gossip.greed.any.00161","occasion":"gossip","feeling":"greed","stance":"*","text":"Nimm's als Anzahlung auf deine Verschwiegenheit, es geht um {Person}. {Geruecht}","tags":["gossip","money"]}

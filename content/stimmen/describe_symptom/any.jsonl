@@ -280,7 +280,7 @@
 {"id":"describe_symptom.any.lying.00284","occasion":"describe_symptom","feeling":"*","stance":"lying","text":"{Detail} Halb so schlimm, wenn man's mit einem Auge ansieht.","temperament":["mad"]}
 {"id":"describe_symptom.any.hiding.00285","occasion":"describe_symptom","feeling":"*","stance":"hiding","text":"{Detail} Hinter dem Satz sitzt was und hält mir die Zunge fest.","temperament":["mad"]}
 {"id":"describe_symptom.any.hiding.00286","occasion":"describe_symptom","feeling":"*","stance":"hiding","text":"Ich sag die weißen Wörter. Die schwarzen schluck ich. {Detail}","temperament":["mad"]}
-{"id":"describe_symptom.any.hiding.00287","occasion":"describe_symptom","feeling":"*","stance":"hiding","text":"{Detail} Der Name bleibt in der Faust.","temperament":["mad"],"tags":["threat"]}
+{"id":"describe_symptom.any.hiding.00287","occasion":"describe_symptom","feeling":"*","stance":"hiding","text":"{Detail} Der Name bleibt in der Faust.","temperament":["mad"]}
 {"id":"describe_symptom.any.hiding.00288","occasion":"describe_symptom","feeling":"*","stance":"hiding","text":"Wart, bis das Ohr im Türblatt wegschaut. {Detail}","temperament":["mad"]}
 {"id":"describe_symptom.any.hiding.00289","occasion":"describe_symptom","feeling":"*","stance":"hiding","text":"{Detail} Frag den Mund unter meinem Kinn. Der darf mehr.","temperament":["mad"]}
 {"id":"describe_symptom.any.hiding.00290","occasion":"describe_symptom","feeling":"*","stance":"hiding","text":"Der Anfang hat sich eingerollt. Lass ihn schlafen. {Detail}","temperament":["mad"]}
@@ -298,3 +298,8 @@
 {"id":"describe_symptom.any.hiding.00302","occasion":"describe_symptom","feeling":"*","stance":"hiding","text":"Halte dir ein Auge zu. Fürs andere hab ich was. {Detail}","temperament":["mad"]}
 {"id":"describe_symptom.any.hiding.00303","occasion":"describe_symptom","feeling":"*","stance":"hiding","text":"{Detail} Den Grund hab ich unter der Zunge begraben.","temperament":["mad"]}
 {"id":"describe_symptom.any.hiding.00304","occasion":"describe_symptom","feeling":"*","stance":"hiding","text":"Die Hälfte sag ich dir, die andere Hälfte meinem Kissen. {Detail}","temperament":["mad"]}
+{"id":"describe_symptom.any.lying.00485","occasion":"describe_symptom","feeling":"*","stance":"lying","text":"Wärst du zehn Atemzüge früher da gewesen, hättest du mich freigesprochen. {Detail}","temperament":["sly"]}
+{"id":"describe_symptom.any.lying.00486","occasion":"describe_symptom","feeling":"*","stance":"lying","text":"{Detail} Und falls jemand meint, ich hätt was verschuldet, zeig ich dir gern, wer mir's eingeredet hat.","temperament":["sly"]}
+{"id":"describe_symptom.any.honest.00487","occasion":"describe_symptom","feeling":"*","stance":"honest","text":"Wenn du was anderes erwartet hast, tut's mir leid. {Detail}","temperament":["soft"]}
+{"id":"describe_symptom.any.lying.00488","occasion":"describe_symptom","feeling":"*","stance":"lying","text":"Ein wenig übermütig war ich höchstens im Reden. {Detail} Sonst bin ich ganz still geblieben.","temperament":["soft"]}
+{"id":"describe_symptom.any.hiding.00489","occasion":"describe_symptom","feeling":"*","stance":"hiding","text":"Lass den Vorhang hängen. Dahinter geht's dich nichts an. {Detail}","temperament":["hard"]}

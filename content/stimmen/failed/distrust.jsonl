@@ -25,7 +25,7 @@
 {"id":"failed.distrust.any.00107","occasion":"failed","feeling":"distrust","stance":"*","text":"Ich möcht den nächsten Versuch von Anfang an sehen."}
 {"id":"failed.distrust.any.00108","occasion":"failed","feeling":"distrust","stance":"*","text":"War der Fehler schon drin, als du mir's gegeben hast?"}
 {"id":"failed.distrust.any.00109","occasion":"failed","feeling":"distrust","stance":"*","text":"Dein Mund sagt Pech, die Finger kneten das Hemd."}
-{"id":"failed.distrust.any.00110","occasion":"failed","feeling":"distrust","stance":"*","text":"Hat dich wer gebeten, mich warten zu lassen?","tags":["religious"]}
+{"id":"failed.distrust.any.00110","occasion":"failed","feeling":"distrust","stance":"*","text":"Hat dich wer gebeten, mich warten zu lassen?"}
 {"id":"failed.distrust.any.00111","occasion":"failed","feeling":"distrust","stance":"*","text":"So geht's aus, wenn man einem freundlichen Gesicht traut."}
 {"id":"failed.distrust.any.00112","occasion":"failed","feeling":"distrust","stance":"*","text":"Welchen Teil meiner Bitte hast du denn gehört?"}
 {"id":"failed.distrust.any.00113","occasion":"failed","feeling":"distrust","stance":"*","text":"Gib her, ich will's mit eigenen Augen vergleichen."}

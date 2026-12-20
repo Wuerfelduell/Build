@@ -38,3 +38,6 @@
 {"id":"gossip.madness.any.00201","occasion":"gossip","feeling":"madness","stance":"*","text":"{Geruecht} Glaub's nur der Hälfte von {Person}, die du noch nicht kennst.","tags":["gossip"]}
 {"id":"gossip.madness.any.00202","occasion":"gossip","feeling":"madness","stance":"*","text":"In meinem Hut streitet {Person} mit dem Futter. Es geht darum. {Geruecht}","tags":["gossip"]}
 {"id":"gossip.madness.any.00203","occasion":"gossip","feeling":"madness","stance":"*","text":"{Geruecht} Steht so im Staub, wenn {Person} aufsteht.","tags":["gossip"]}
+{"id":"gossip.madness.any.00204","occasion":"gossip","feeling":"madness","stance":"*","text":"In der Stille nach dem Namen {Person} kannst du's deutlich hören. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.madness.any.00205","occasion":"gossip","feeling":"madness","stance":"*","text":"{Geruecht} So hat's mir der Mantel von {Person} erzählt, als er allein am Haken hing.","tags":["gossip"]}
+{"id":"gossip.madness.any.00206","occasion":"gossip","feeling":"madness","stance":"*","text":"Die Spur von {Person} ist tiefer, wo alle drüber reden. {Geruecht}","tags":["gossip"]}

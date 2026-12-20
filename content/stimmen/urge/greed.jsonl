@@ -6,10 +6,10 @@
 {"id":"urge.greed.any.00209","occasion":"urge","feeling":"greed","stance":"*","text":"{Frist}. Später gibt's bei mir nichts mehr zu holen."}
 {"id":"urge.greed.any.00210","occasion":"urge","feeling":"greed","stance":"*","text":"Jede verlorene Stunde fehlt mir am Verdienst. {Frist}."}
 {"id":"urge.greed.any.00211","occasion":"urge","feeling":"greed","stance":"*","text":"Magst deinen Lohn, solang er noch was wert ist? {Frist}.","tags":["money"]}
-{"id":"urge.greed.any.00212","occasion":"urge","feeling":"greed","stance":"*","text":"Wer {Frist} liefert, hat den Lohn. Schön muss es nicht sein."}
+{"id":"urge.greed.any.00212","occasion":"urge","feeling":"greed","stance":"*","text":"Wer {Frist} liefert, hat den Lohn. Schön muss es nicht sein.","tags":["money"]}
 {"id":"urge.greed.any.00213","occasion":"urge","feeling":"greed","stance":"*","text":"Den Vorschuss besprechen wir beim Gehen. {Frist}."}
 {"id":"urge.greed.any.00214","occasion":"urge","feeling":"greed","stance":"*","text":"Der Verlust wird größer, je länger du brauchst. {Frist}."}
-{"id":"urge.greed.any.00215","occasion":"urge","feeling":"greed","stance":"*","text":"{Frist}. Danach feilschen wir um den Schaden."}
+{"id":"urge.greed.any.00215","occasion":"urge","feeling":"greed","stance":"*","text":"{Frist}. Danach feilschen wir um den Schaden.","tags":["money"]}
 {"id":"urge.greed.any.00216","occasion":"urge","feeling":"greed","stance":"*","text":"Wie teuer kommt mich dein schnellster Griff? {Frist}."}
 {"id":"urge.greed.any.00217","occasion":"urge","feeling":"greed","stance":"*","text":"Bring's rechtzeitig, ich leg ein gutes Wort drauf. {Frist}."}
 {"id":"urge.greed.any.00218","occasion":"urge","feeling":"greed","stance":"*","text":"Spar mir den zweiten Gang. {Frist}. Ich hab noch anderes zu tun."}

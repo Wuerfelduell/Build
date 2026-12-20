@@ -1,6 +1,6 @@
 {"id":"side_effect.anger.any.00002","occasion":"side_effect","feeling":"anger","stance":"*","text":"{Nebenwirkung} Das hast du nicht gesagt. Du hast gar nichts gesagt."}
 {"id":"side_effect.anger.any.00044","occasion":"side_effect","feeling":"anger","stance":"*","text":"{Nebenwirkung} Das kannst du gleich wieder in Ordnung bringen."}
-{"id":"side_effect.anger.any.00045","occasion":"side_effect","feeling":"anger","stance":"*","text":"Hab ich dich darum gebeten? {Nebenwirkung}","tags":["religious"]}
+{"id":"side_effect.anger.any.00045","occasion":"side_effect","feeling":"anger","stance":"*","text":"Hab ich dich darum gebeten? {Nebenwirkung}"}
 {"id":"side_effect.anger.any.00046","occasion":"side_effect","feeling":"anger","stance":"*","text":"{Nebenwirkung} Dafür zieh ich dir was ab."}
 {"id":"side_effect.anger.any.00047","occasion":"side_effect","feeling":"anger","stance":"*","text":"Der Erfolg hat einen verdammt langen Schwanz. {Nebenwirkung}"}
 {"id":"side_effect.anger.any.00048","occasion":"side_effect","feeling":"anger","stance":"*","text":"{Nebenwirkung} Jetzt sag noch, das wär Absicht."}
@@ -14,7 +14,7 @@
 {"id":"side_effect.anger.any.00056","occasion":"side_effect","feeling":"anger","stance":"*","text":"{Nebenwirkung} Stell dich nicht dümmer als ich."}
 {"id":"side_effect.anger.any.00057","occasion":"side_effect","feeling":"anger","stance":"*","text":"Hätt ich den Mund nur nicht so voll genommen mit deinem Lob. {Nebenwirkung}"}
 {"id":"side_effect.anger.any.00058","occasion":"side_effect","feeling":"anger","stance":"*","text":"{Nebenwirkung} Den Teil von deinem Können verschenk woanders."}
-{"id":"side_effect.anger.any.00059","occasion":"side_effect","feeling":"anger","stance":"*","text":"Der Teufel hol die Dreingabe. {Nebenwirkung}"}
+{"id":"side_effect.anger.any.00059","occasion":"side_effect","feeling":"anger","stance":"*","text":"Der Teufel hol die Dreingabe. {Nebenwirkung}","tags":["religious"]}
 {"id":"side_effect.anger.any.00060","occasion":"side_effect","feeling":"anger","stance":"*","text":"{Nebenwirkung} Schau mich dabei an, wenn du dich rausredest."}
 {"id":"side_effect.anger.any.00061","occasion":"side_effect","feeling":"anger","stance":"*","text":"Ich hab dir meine Arbeit nicht zum Verderben gebracht. {Nebenwirkung}"}
 {"id":"side_effect.anger.any.00062","occasion":"side_effect","feeling":"anger","stance":"*","text":"{Nebenwirkung} Sag mir, wer dafür die Verantwortung trägt."}

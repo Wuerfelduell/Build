@@ -5,7 +5,7 @@
 {"id":"describe_symptom.anger.any.00348","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"Hörst diesmal bis hinten zu? {Detail}"}
 {"id":"describe_symptom.anger.any.00349","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"{Detail} Und dafür lauf ich mir die Hacken ab."}
 {"id":"describe_symptom.anger.any.00350","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"Was reibst du dir das Kinn? {Detail}"}
-{"id":"describe_symptom.anger.any.00351","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"{Detail} Ein Grund mehr zum Fluchen."}
+{"id":"describe_symptom.anger.any.00351","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"{Detail} Das reicht mir für eine Woche Fluchen."}
 {"id":"describe_symptom.anger.any.00352","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"Schreib schneller. {Detail}"}
 {"id":"describe_symptom.anger.any.00353","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"{Detail} Du hättest mich gleich danach fragen können."}
 {"id":"describe_symptom.anger.any.00354","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"Das ist doch zum Auswachsen. {Detail}"}
@@ -19,3 +19,4 @@
 {"id":"describe_symptom.anger.any.00362","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"Himmeldonner, wie oft muss ich noch ansetzen? {Detail}"}
 {"id":"describe_symptom.anger.any.00363","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"{Detail} Soweit hätt's nie kommen dürfen."}
 {"id":"describe_symptom.anger.any.00364","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"Mich juckt die Faust, wenn ich dran denk. {Detail}","tags":["threat"]}
+{"id":"describe_symptom.anger.any.00490","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"{Detail} Soll ich die Frage gleich mitbeantworten, die dir auf der Zunge brennt?"}

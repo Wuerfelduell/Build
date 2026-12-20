@@ -32,10 +32,12 @@
 {"id":"side_effect.madness.any.00353","occasion":"side_effect","feeling":"madness","stance":"*","text":"{Nebenwirkung} Das gefällt dem kleinen Mann hinter meiner Stirn."}
 {"id":"side_effect.madness.any.00354","occasion":"side_effect","feeling":"madness","stance":"*","text":"Deine Arbeit macht nach Feierabend weiter. {Nebenwirkung}"}
 {"id":"side_effect.madness.any.00355","occasion":"side_effect","feeling":"madness","stance":"*","text":"{Nebenwirkung} Hast du dem Zufall einen Löffel gegeben?"}
-{"id":"side_effect.madness.any.00356","occasion":"side_effect","feeling":"madness","stance":"*","text":"So hört's sich an, wenn mein Glück rülpst. {Nebenwirkung}"}
+{"id":"side_effect.madness.any.00356","occasion":"side_effect","feeling":"madness","stance":"*","text":"So hört's sich an, wenn mein Glück rülpst. {Nebenwirkung}","tags":["crude"]}
 {"id":"side_effect.madness.any.00357","occasion":"side_effect","feeling":"madness","stance":"*","text":"{Nebenwirkung} Auf welchem Fuß steht man, um das zu begreifen?"}
 {"id":"side_effect.madness.any.00358","occasion":"side_effect","feeling":"madness","stance":"*","text":"Einen Zahn hat die Sache doch noch. {Nebenwirkung}"}
 {"id":"side_effect.madness.any.00359","occasion":"side_effect","feeling":"madness","stance":"*","text":"{Nebenwirkung} Ich wetz schon mal die Augen."}
 {"id":"side_effect.madness.any.00360","occasion":"side_effect","feeling":"madness","stance":"*","text":"Wir haben das Ende verkehrt angenäht. {Nebenwirkung}"}
 {"id":"side_effect.madness.any.00361","occasion":"side_effect","feeling":"madness","stance":"*","text":"{Nebenwirkung} Das behalt ich zum Erschrecken für später."}
 {"id":"side_effect.madness.any.00362","occasion":"side_effect","feeling":"madness","stance":"*","text":"Schau, die Zugabe kann schon alleine stehen. {Nebenwirkung}"}
+{"id":"side_effect.madness.any.00366","occasion":"side_effect","feeling":"madness","stance":"*","text":"Die Rechnung stimmt, wenn ich ein Auge herausrechne. {Nebenwirkung}"}
+{"id":"side_effect.madness.any.00367","occasion":"side_effect","feeling":"madness","stance":"*","text":"{Nebenwirkung} Ist das jetzt die Antwort oder hat deine Hand noch eine Frage gestellt?"}

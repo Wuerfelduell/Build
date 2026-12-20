@@ -10,8 +10,8 @@
 {"id": "greeting.anger.any.00109", "occasion": "greeting", "feeling": "anger", "stance": "*", "text": "Du riechst nach Rauch und nach Lüge."}
 {"id":"greeting.anger.any.00112","occasion":"greeting","feeling":"anger","stance":"*","text":"Spar dir den Gruß."}
 {"id":"greeting.anger.any.00113","occasion":"greeting","feeling":"anger","stance":"*","text":"Für dich mach ich keinen Schritt zur Seite."}
-{"id":"greeting.anger.any.00114","occasion":"greeting","feeling":"anger","stance":"*","text":"Grins nur. Lang hält das nicht."}
-{"id":"greeting.anger.any.00115","occasion":"greeting","feeling":"anger","stance":"*","text":"Da kommt der Grund für mein schlechtes Maul."}
+{"id":"greeting.anger.any.00114","occasion":"greeting","feeling":"anger","stance":"*","text":"Grins nur. Lang hält das nicht.","tags":["laugh","threat"]}
+{"id":"greeting.anger.any.00115","occasion":"greeting","feeling":"anger","stance":"*","text":"Da kommt der Grund für mein schlechtes Maul.","tags":["crude"]}
 {"id":"greeting.anger.any.00116","occasion":"greeting","feeling":"anger","stance":"*","text":"Deine Hand kannst wieder einstecken."}
 {"id":"greeting.anger.any.00117","occasion":"greeting","feeling":"anger","stance":"*","text":"Musst du mir selbst den Tag verderben? Schick doch wen."}
 {"id":"greeting.anger.any.00118","occasion":"greeting","feeling":"anger","stance":"*","text":"Behüt mich Gott. Jetzt steht's vor mir.","tags":["religious"]}
@@ -35,6 +35,10 @@
 {"id":"greeting.anger.any.00136","occasion":"greeting","feeling":"anger","stance":"*","text":"Scher dich zum Teufel, der braucht auch wen zum Ärgern.","tags":["crude"]}
 {"id":"greeting.anger.any.00137","occasion":"greeting","feeling":"anger","stance":"*","text":"Bei deinem Schritt stellt sich mir das Haar auf."}
 {"id":"greeting.anger.any.00138","occasion":"greeting","feeling":"anger","stance":"*","text":"Nein, wir sind noch lang nicht gut miteinander."}
-{"id":"greeting.anger.any.00139","occasion":"greeting","feeling":"anger","stance":"*","text":"Anspucken tät ich dich, wenn der Mund nicht so trocken wär."}
+{"id":"greeting.anger.any.00139","occasion":"greeting","feeling":"anger","stance":"*","text":"Anspucken tät ich dich, wenn der Mund nicht so trocken wär.","tags":["crude"]}
 {"id":"greeting.anger.any.00140","occasion":"greeting","feeling":"anger","stance":"*","text":"Dein Glück, dass man uns sieht."}
 {"id":"greeting.anger.any.00141","occasion":"greeting","feeling":"anger","stance":"*","text":"Hast du dir die Entschuldigung unterwegs zurechtgelegt?"}
+{"id":"greeting.anger.any.00396","occasion":"greeting","feeling":"anger","stance":"*","text":"Lieber steck ich beide Hände in ein Wespennest, als dir eine zu reichen."}
+{"id":"greeting.anger.any.00397","occasion":"greeting","feeling":"anger","stance":"*","text":"Holst du dir deinen Fluch ab oder eilst du weiter?"}
+{"id":"greeting.anger.any.00398","occasion":"greeting","feeling":"anger","stance":"*","text":"Da hast du ja noch den Mut, mir unter die Augen zu treten."}
+{"id":"greeting.anger.any.00399","occasion":"greeting","feeling":"anger","stance":"*","text":"Stell dich hinten an. Noch hinter den Regen."}

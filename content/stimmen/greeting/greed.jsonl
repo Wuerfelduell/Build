@@ -2,11 +2,11 @@
 {"id":"greeting.greed.any.00357","occasion":"greeting","feeling":"greed","stance":"*","text":"Klingelt's bei dir oder hab ich mir das gewünscht?","tags":["money"]}
 {"id":"greeting.greed.any.00358","occasion":"greeting","feeling":"greed","stance":"*","text":"Was hast mir mitgebracht? Außer den Stiefeln voll Dreck."}
 {"id":"greeting.greed.any.00359","occasion":"greeting","feeling":"greed","stance":"*","text":"Für einen Gruß reicht's. Was legst du drauf?"}
-{"id":"greeting.greed.any.00360","occasion":"greeting","feeling":"greed","stance":"*","text":"Komm auf die gute Seite. Da sieht man deinen Beutel besser."}
+{"id":"greeting.greed.any.00360","occasion":"greeting","feeling":"greed","stance":"*","text":"Komm auf die gute Seite. Da sieht man deinen Beutel besser.","tags":["money"]}
 {"id":"greeting.greed.any.00361","occasion":"greeting","feeling":"greed","stance":"*","text":"An einem Meister soll man sich halten, heißt's. Ich halt mich fest."}
 {"id":"greeting.greed.any.00362","occasion":"greeting","feeling":"greed","stance":"*","text":"Reden wir gleich übers Geld, dann sind wir noch freundlich dabei.","tags":["money"]}
 {"id":"greeting.greed.any.00363","occasion":"greeting","feeling":"greed","stance":"*","text":"Geht sich ein kleiner Gefallen aus, eh du fragst?"}
-{"id":"greeting.greed.any.00364","occasion":"greeting","feeling":"greed","stance":"*","text":"Dein Kommen spart mir den Weg. Jetzt fehlt nur noch der Lohn."}
+{"id":"greeting.greed.any.00364","occasion":"greeting","feeling":"greed","stance":"*","text":"Dein Kommen spart mir den Weg. Jetzt fehlt nur noch der Lohn.","tags":["money"]}
 {"id":"greeting.greed.any.00365","occasion":"greeting","feeling":"greed","stance":"*","text":"Lass sehen, was heut von der Arbeit übrig ist."}
 {"id":"greeting.greed.any.00366","occasion":"greeting","feeling":"greed","stance":"*","text":"Schöner Knopf. Hängt locker. Brauchst du den?"}
 {"id":"greeting.greed.any.00367","occasion":"greeting","feeling":"greed","stance":"*","text":"Ist dir der Gruß einen Heller wert?","tags":["money"]}

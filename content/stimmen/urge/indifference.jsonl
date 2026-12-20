@@ -13,7 +13,7 @@
 {"id":"urge.indifference.any.00296","occasion":"urge","feeling":"indifference","stance":"*","text":"Klopf {Frist} einmal ans Fenster, wenn du fertig bist."}
 {"id":"urge.indifference.any.00297","occasion":"urge","feeling":"indifference","stance":"*","text":"Lass das Unnötige liegen. {Frist}."}
 {"id":"urge.indifference.any.00298","occasion":"urge","feeling":"indifference","stance":"*","text":"Brauchst du die ganze Frist? {Frist}."}
-{"id":"urge.indifference.any.00299","occasion":"urge","feeling":"indifference","stance":"*","text":"Zum langen Sitzen reicht's nimmer. {Frist}."}
+{"id":"urge.indifference.any.00299","occasion":"urge","feeling":"indifference","stance":"*","text":"Zum langen Sitzen reicht's nimmer. {Frist}.","tags":["sitting"]}
 {"id":"urge.indifference.any.00300","occasion":"urge","feeling":"indifference","stance":"*","text":"{Frist}. Falls du die Tage vertauscht hast."}
 {"id":"urge.indifference.any.00301","occasion":"urge","feeling":"indifference","stance":"*","text":"Ich geh vor Ablauf der Frist kein zweites Mal vorbei. {Frist}."}
 {"id":"urge.indifference.any.00302","occasion":"urge","feeling":"indifference","stance":"*","text":"Zeit zum Anfangen, mein ich. {Frist}."}
@@ -38,3 +38,4 @@
 {"id":"urge.indifference.any.00321","occasion":"urge","feeling":"indifference","stance":"*","text":"Den Rest besprechen wir, wenn die Eile vorüber ist. {Frist}."}
 {"id":"urge.indifference.any.00322","occasion":"urge","feeling":"indifference","stance":"*","text":"Ich nehm's im Vorbeigehen mit. {Frist}."}
 {"id":"urge.indifference.any.00323","occasion":"urge","feeling":"indifference","stance":"*","text":"Die Arbeit hat einen letzten Tag. {Frist}. Das wär's."}
+{"id":"urge.indifference.any.00364","occasion":"urge","feeling":"indifference","stance":"*","text":"Ich hab die Abmachung im Kopf. {Frist}. Bleibt's dabei?"}

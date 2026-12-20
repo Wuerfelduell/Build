@@ -1,5 +1,5 @@
 {"id":"describe_symptom.indifference.honest.00003","occasion":"describe_symptom","feeling":"indifference","stance":"honest","text":"{Detail} Kann sein, dass ich mir das einbilde. Schreib's trotzdem auf."}
-{"id":"describe_symptom.indifference.any.00445","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"{Detail} Tu's zu den übrigen Sachen."}
+{"id":"describe_symptom.indifference.any.00445","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"{Detail} Leg's zu dem, was du schon weißt."}
 {"id":"describe_symptom.indifference.any.00446","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"Hätt ich jetzt weggelassen. {Detail}"}
 {"id":"describe_symptom.indifference.any.00447","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"{Detail} Sag du, ob's wichtig ist."}
 {"id":"describe_symptom.indifference.any.00448","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"Wenn du schon danach gräbst. {Detail}"}

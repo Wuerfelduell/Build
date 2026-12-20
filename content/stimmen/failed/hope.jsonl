@@ -26,8 +26,8 @@
 {"id":"failed.hope.any.00189","occasion":"failed","feeling":"hope","stance":"*","text":"Jetzt wär ein guter Augenblick für eine dumme Idee."}
 {"id":"failed.hope.any.00190","occasion":"failed","feeling":"hope","stance":"*","text":"Du hast mich überzeugt, weiterzusuchen. Ich bleib."}
 {"id":"failed.hope.any.00191","occasion":"failed","feeling":"hope","stance":"*","text":"Liegt's an mir, kann ich was ändern?"}
-{"id":"failed.hope.any.00192","occasion":"failed","feeling":"hope","stance":"*","text":"Wenn dir beim Essen was einfällt, komm gleich zu mir."}
-{"id":"failed.hope.any.00193","occasion":"failed","feeling":"hope","stance":"*","text":"Gegen loses Glück hilft manchmal Sturheit."}
+{"id":"failed.hope.any.00192","occasion":"failed","feeling":"hope","stance":"*","text":"Wenn dir beim Essen was einfällt, komm gleich zu mir.","tags":["food"]}
+{"id":"failed.hope.any.00193","occasion":"failed","feeling":"hope","stance":"*","text":"Wenn uns das Glück im Stich lässt, bleiben wir eben stur."}
 {"id":"failed.hope.any.00194","occasion":"failed","feeling":"hope","stance":"*","text":"Auf die eine Art nicht. Das merk ich mir."}
 {"id":"failed.hope.any.00195","occasion":"failed","feeling":"hope","stance":"*","text":"Kann ich dir noch was zeigen, bevor du's aufgibst?"}
 {"id":"failed.hope.any.00196","occasion":"failed","feeling":"hope","stance":"*","text":"Wir haben doch kaum angefangen."}

@@ -18,7 +18,7 @@
 {"id":"thanks.anger.any.00182","occasion":"thanks","feeling":"anger","stance":"*","text":"Hut ab. Aber den Dreck räum ich nicht auch noch weg."}
 {"id":"thanks.anger.any.00183","occasion":"thanks","feeling":"anger","stance":"*","text":"Der Ärger war teurer als dein Lohn.","tags":["money"]}
 {"id":"thanks.anger.any.00184","occasion":"thanks","feeling":"anger","stance":"*","text":"Hast Glück, dass du so gute Arbeit machst."}
-{"id":"thanks.anger.any.00185","occasion":"thanks","feeling":"anger","stance":"*","text":"Ich dank dir, und der Rest kann mich mal."}
+{"id":"thanks.anger.any.00185","occasion":"thanks","feeling":"anger","stance":"*","text":"Ich dank dir, und der Rest kann mich mal.","tags":["crude"]}
 {"id":"thanks.anger.any.00186","occasion":"thanks","feeling":"anger","stance":"*","text":"Den Sieg reib ich ihnen unter die Nase."}
 {"id":"thanks.anger.any.00187","occasion":"thanks","feeling":"anger","stance":"*","text":"Schön, du hast mich eines Besseren belehrt. Reit nicht drauf herum."}
 {"id":"thanks.anger.any.00188","occasion":"thanks","feeling":"anger","stance":"*","text":"Was soll das Grinsen? Passt eh.","tags":["laugh"]}
@@ -26,7 +26,7 @@
 {"id":"thanks.anger.any.00190","occasion":"thanks","feeling":"anger","stance":"*","text":"Deine Hände mag ich besser als dein Mundwerk."}
 {"id":"thanks.anger.any.00191","occasion":"thanks","feeling":"anger","stance":"*","text":"Gut war's. Ein zweites Lob gibt's nicht."}
 {"id":"thanks.anger.any.00192","occasion":"thanks","feeling":"anger","stance":"*","text":"Die Plage wär weg. Wer gibt mir die Zeit zurück?"}
-{"id":"thanks.anger.any.00193","occasion":"thanks","feeling":"anger","stance":"*","text":"Gottverdammich, jetzt muss ich mich bei dir entschuldigen."}
+{"id":"thanks.anger.any.00193","occasion":"thanks","feeling":"anger","stance":"*","text":"Gottverdammich, jetzt muss ich mich bei dir entschuldigen.","tags":["religious","crude"]}
 {"id":"thanks.anger.any.00194","occasion":"thanks","feeling":"anger","stance":"*","text":"Auf dich lass ich heute nichts kommen. Versuchen soll's wer."}
 {"id":"thanks.anger.any.00195","occasion":"thanks","feeling":"anger","stance":"*","text":"Ich hätt gern unrecht gehabt mit dem ganzen Rest auch."}
 {"id":"thanks.anger.any.00196","occasion":"thanks","feeling":"anger","stance":"*","text":"Hörst du's? Ich sag Danke. Trotz allem."}
@@ -37,4 +37,9 @@
 {"id":"thanks.anger.any.00201","occasion":"thanks","feeling":"anger","stance":"*","text":"Wozu erst all das Elend, wenn's so geht?"}
 {"id":"thanks.anger.any.00202","occasion":"thanks","feeling":"anger","stance":"*","text":"Ich könnt mich ohrfeigen, dass ich so lang gewartet hab.","tags":["violence"]}
 {"id":"thanks.anger.any.00203","occasion":"thanks","feeling":"anger","stance":"*","text":"Siehst, was einer kann, wenn er die Zähne auseinanderkriegt?"}
-{"id":"thanks.anger.any.00204","occasion":"thanks","feeling":"anger","stance":"*","text":"Hol der Teufel meinen Stolz. Gut gemacht."}
+{"id":"thanks.anger.any.00204","occasion":"thanks","feeling":"anger","stance":"*","text":"Hol der Teufel meinen Stolz. Gut gemacht.","tags":["religious"]}
+{"id":"thanks.anger.any.00365","occasion":"thanks","feeling":"anger","stance":"*","text":"Jetzt bist du der Einzige, den ich heut nicht zur Tür hinauswerf."}
+{"id":"thanks.anger.any.00366","occasion":"thanks","feeling":"anger","stance":"*","text":"Gegönnt hätt ich dir den Triumph nicht. Verdient hast du ihn."}
+{"id":"thanks.anger.any.00367","occasion":"thanks","feeling":"anger","stance":"*","text":"Gut, ich nehm meinen Vorwurf zurück. Die Stimme bleibt laut."}
+{"id":"thanks.anger.any.00368","occasion":"thanks","feeling":"anger","stance":"*","text":"Siehst du, wie leicht mir das Danken fällt, wenn du mich endlich ernst nimmst?"}
+{"id":"thanks.anger.any.00369","occasion":"thanks","feeling":"anger","stance":"*","text":"So, die Sache taugt. Über die Wartezeit reden wir noch."}

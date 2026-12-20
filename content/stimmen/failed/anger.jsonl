@@ -35,7 +35,10 @@
 {"id":"failed.anger.any.00037","occasion":"failed","feeling":"anger","stance":"*","text":"Zeig mir, was du gemacht hast, damit ich's lassen kann."}
 {"id":"failed.anger.any.00038","occasion":"failed","feeling":"anger","stance":"*","text":"So gewinnst du keine Freunde in {Siedlung}."}
 {"id":"failed.anger.any.00039","occasion":"failed","feeling":"anger","stance":"*","text":"Dein guter Ruf taugt mir nichts. Ich brauch Hilfe."}
-{"id":"failed.anger.any.00040","occasion":"failed","feeling":"anger","stance":"*","text":"Leck mich, noch so ein verpatzter Tag."}
+{"id":"failed.anger.any.00040","occasion":"failed","feeling":"anger","stance":"*","text":"Leck mich, noch so ein verpatzter Tag.","tags":["crude"]}
 {"id":"failed.anger.any.00041","occasion":"failed","feeling":"anger","stance":"*","text":"Du bleibst da, bis wir weiterwissen."}
 {"id":"failed.anger.any.00042","occasion":"failed","feeling":"anger","stance":"*","text":"Hab ich dir meine Not zum Spielen gegeben?"}
 {"id":"failed.anger.any.00043","occasion":"failed","feeling":"anger","stance":"*","text":"Was für eine Schande um die Mühe."}
+{"id":"failed.anger.any.00364","occasion":"failed","feeling":"anger","stance":"*","text":"Her mit meinem Hut. Ich such mir wen, der besser zuhört."}
+{"id":"failed.anger.any.00365","occasion":"failed","feeling":"anger","stance":"*","text":"Das ist doch zum Ausderhautfahren. Wozu erklär ich dir's so genau?"}
+{"id":"failed.anger.any.00366","occasion":"failed","feeling":"anger","stance":"*","text":"Ein so gewaltiges Nichts bring ich dir mit dem kleinen Finger fertig."}

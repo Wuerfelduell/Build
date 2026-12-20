@@ -27,7 +27,7 @@
 {"id":"thanks.fear.any.00111","occasion":"thanks","feeling":"fear","stance":"*","text":"Gut gegangen. Mir ist schlecht vor Glück."}
 {"id":"thanks.fear.any.00112","occasion":"thanks","feeling":"fear","stance":"*","text":"Einmal nur schauen, ob ich mich auch nicht täusch."}
 {"id":"thanks.fear.any.00113","occasion":"thanks","feeling":"fear","stance":"*","text":"Da hätt ich beinah geschrien. Dabei hast du's geschafft."}
-{"id":"thanks.fear.any.00114","occasion":"thanks","feeling":"fear","stance":"*","text":"Gottlob. Jetzt erst trau ich mich, die Augen aufzumachen."}
+{"id":"thanks.fear.any.00114","occasion":"thanks","feeling":"fear","stance":"*","text":"Gottlob. Jetzt erst trau ich mich, die Augen aufzumachen.","tags":["religious"]}
 {"id":"thanks.fear.any.00115","occasion":"thanks","feeling":"fear","stance":"*","text":"Die Angst geht langsamer als die Not."}
 {"id":"thanks.fear.any.00116","occasion":"thanks","feeling":"fear","stance":"*","text":"Ich dank dir von hier aus. Näher komm ich gleich."}
 {"id":"thanks.fear.any.00117","occasion":"thanks","feeling":"fear","stance":"*","text":"Hab noch den Hut vor dem Gesicht. Alte Gewohnheit."}
@@ -38,3 +38,4 @@
 {"id":"thanks.fear.any.00122","occasion":"thanks","feeling":"fear","stance":"*","text":"Wenn ich heute schlaf, glaub ich's ganz."}
 {"id":"thanks.fear.any.00123","occasion":"thanks","feeling":"fear","stance":"*","text":"So dünn ist meine Stimme noch. Aber du hast meinen Dank gehört?"}
 {"id":"thanks.fear.any.00124","occasion":"thanks","feeling":"fear","stance":"*","text":"Nimm mir nicht übel, dass ich noch einmal nachseh."}
+{"id":"thanks.fear.any.00370","occasion":"thanks","feeling":"fear","stance":"*","text":"Der Schreck ist noch so frisch, ich steh mitten im Glück auf Zehenspitzen."}

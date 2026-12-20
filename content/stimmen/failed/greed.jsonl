@@ -18,7 +18,7 @@
 {"id":"failed.greed.any.00261","occasion":"failed","feeling":"greed","stance":"*","text":"Meine Börse hält mehr aus als deine Ehre."}
 {"id":"failed.greed.any.00262","occasion":"failed","feeling":"greed","stance":"*","text":"Sogar die Wartezeit möcht ich abziehen."}
 {"id":"failed.greed.any.00263","occasion":"failed","feeling":"greed","stance":"*","text":"Kannst du mir den Verlust in Arbeit abgelten?"}
-{"id":"failed.greed.any.00264","occasion":"failed","feeling":"greed","stance":"*","text":"Wie viele solcher Versuche soll mein Beutel aushalten?"}
+{"id":"failed.greed.any.00264","occasion":"failed","feeling":"greed","stance":"*","text":"Wie viele solcher Versuche soll mein Beutel aushalten?","tags":["money"]}
 {"id":"failed.greed.any.00265","occasion":"failed","feeling":"greed","stance":"*","text":"Ich nehm auch was anderes an Zahlungs statt.","tags":["money"]}
 {"id":"failed.greed.any.00266","occasion":"failed","feeling":"greed","stance":"*","text":"Verdient hat bloß, wer uns zugeschaut hat."}
 {"id":"failed.greed.any.00267","occasion":"failed","feeling":"greed","stance":"*","text":"Gute Lehre, schlechter Lohn.","tags":["money"]}
@@ -34,7 +34,7 @@
 {"id":"failed.greed.any.00277","occasion":"failed","feeling":"greed","stance":"*","text":"Nimm die feine Arbeit zurück und gib mir eine, die taugt."}
 {"id":"failed.greed.any.00278","occasion":"failed","feeling":"greed","stance":"*","text":"Mein Schaden, dein Lehrgeld.","tags":["money"]}
 {"id":"failed.greed.any.00279","occasion":"failed","feeling":"greed","stance":"*","text":"Das frisst mir den Vorrat auf."}
-{"id":"failed.greed.any.00280","occasion":"failed","feeling":"greed","stance":"*","text":"Feilschen wir jetzt um die Schuld?"}
+{"id":"failed.greed.any.00280","occasion":"failed","feeling":"greed","stance":"*","text":"Feilschen wir jetzt um die Schuld?","tags":["money"]}
 {"id":"failed.greed.any.00281","occasion":"failed","feeling":"greed","stance":"*","text":"Wenn jeder Fehlschlag was kostet, bist du bald ein reicher Mensch.","tags":["money"]}
 {"id":"failed.greed.any.00282","occasion":"failed","feeling":"greed","stance":"*","text":"Die Probe verkauf einem, der nichts davon weiß.","tags":["money"]}
 {"id":"failed.greed.any.00283","occasion":"failed","feeling":"greed","stance":"*","text":"Ich will mit heilen Taschen hier raus."}

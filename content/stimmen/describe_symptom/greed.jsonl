@@ -18,3 +18,8 @@
 {"id":"describe_symptom.greed.any.00422","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"Bleibt uns da was zum Teilen? {Detail}"}
 {"id":"describe_symptom.greed.any.00423","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"{Detail} Nun schuldest du mir eine ebenso gute Auskunft."}
 {"id":"describe_symptom.greed.any.00424","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"Die erste Kostprobe war umsonst. {Detail}"}
+{"id":"describe_symptom.greed.any.00493","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"{Detail} Für den kleinen Vorsprung hätt ich dir sonst den ganzen Tag dienen müssen."}
+{"id":"describe_symptom.greed.any.00494","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"Was krieg ich, wenn dir das weiterhilft? {Detail}"}
+{"id":"describe_symptom.greed.any.00495","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"{Detail} Wäre ich jetzt an deiner Stelle, ich würd mir den besten Teil sichern."}
+{"id":"describe_symptom.greed.any.00496","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"Ich geb dir noch eine Handvoll davon ab. {Detail}"}
+{"id":"describe_symptom.greed.any.00497","occasion":"describe_symptom","feeling":"greed","stance":"*","text":"{Detail} Bei der Ernte von dem Gedanken bin ich dabei."}

@@ -33,8 +33,9 @@
 {"id":"failed.madness.any.00356","occasion":"failed","feeling":"madness","stance":"*","text":"Nimm das missratene Heute zurück, ich will gestern haben."}
 {"id":"failed.madness.any.00357","occasion":"failed","feeling":"madness","stance":"*","text":"Ich hab die Augen gefragt. Beide schütteln den Kopf."}
 {"id":"failed.madness.any.00358","occasion":"failed","feeling":"madness","stance":"*","text":"Da müssen wir den Tag wohl noch mal ausbrüten."}
-{"id":"failed.madness.any.00359","occasion":"failed","feeling":"madness","stance":"*","text":"Die alte Sorge ist noch schwer genug, um drauf zu sitzen."}
+{"id":"failed.madness.any.00359","occasion":"failed","feeling":"madness","stance":"*","text":"Die alte Sorge ist noch schwer genug, um drauf zu sitzen.","tags":["sitting"]}
 {"id":"failed.madness.any.00360","occasion":"failed","feeling":"madness","stance":"*","text":"Meine Not hat dich gar nicht erkannt."}
 {"id":"failed.madness.any.00361","occasion":"failed","feeling":"madness","stance":"*","text":"Schlaf drüber, vielleicht glückt's dem Kopf von unten."}
 {"id":"failed.madness.any.00362","occasion":"failed","feeling":"madness","stance":"*","text":"Der Ärger wächst mir aus den Hosentaschen."}
 {"id":"failed.madness.any.00363","occasion":"failed","feeling":"madness","stance":"*","text":"Das war ein prächtiges Garnichts."}
+{"id":"failed.madness.any.00367","occasion":"failed","feeling":"madness","stance":"*","text":"Einmal durch die ganze Stube gerannt und die Not hängt immer noch am selben Haken."}

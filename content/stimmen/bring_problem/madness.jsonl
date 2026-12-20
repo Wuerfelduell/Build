@@ -18,3 +18,4 @@
 {"id":"bring_problem.madness.any.00486","occasion":"bring_problem","feeling":"madness","stance":"*","text":"{Symptom} Das hab ich dir im Schlaf beichten wollen. Du warst nicht da.","tags":["religious"]}
 {"id":"bring_problem.madness.any.00487","occasion":"bring_problem","feeling":"madness","stance":"*","text":"Sieh mir in die Ohren, sonst glaubst du's nicht. {Symptom}"}
 {"id":"bring_problem.madness.any.00488","occasion":"bring_problem","feeling":"madness","stance":"*","text":"{Symptom} Nun stopf mir den Gedanken wieder rein, er friert."}
+{"id":"bring_problem.madness.any.00496","occasion":"bring_problem","feeling":"madness","stance":"*","text":"Ein Anliegen hab ich in der Faust. {Symptom} Warte, jetzt rinnen die Ränder davon."}

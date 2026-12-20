@@ -30,7 +30,7 @@
 {"id":"greeting.distrust.any.00160","occasion":"greeting","feeling":"distrust","stance":"*","text":"Bleib diesseits der Schwelle, {Anrede}."}
 {"id":"greeting.distrust.any.00161","occasion":"greeting","feeling":"distrust","stance":"*","text":"Gilt der Besuch mir oder dem, was ich hab?"}
 {"id":"greeting.distrust.any.00162","occasion":"greeting","feeling":"distrust","stance":"*","text":"Noch einer, der so unschuldig schaut."}
-{"id":"greeting.distrust.any.00163","occasion":"greeting","feeling":"distrust","stance":"*","text":"Bevor wir reden, dreh den Beutel um."}
+{"id":"greeting.distrust.any.00163","occasion":"greeting","feeling":"distrust","stance":"*","text":"Bevor wir reden, dreh den Beutel um.","tags":["money"]}
 {"id":"greeting.distrust.any.00164","occasion":"greeting","feeling":"distrust","stance":"*","text":"Ein Zufall, sagst du gleich. Wart's ab."}
 {"id":"greeting.distrust.any.00165","occasion":"greeting","feeling":"distrust","stance":"*","text":"Zieh die Brauen runter. So dumm bin ich nicht."}
 {"id":"greeting.distrust.any.00166","occasion":"greeting","feeling":"distrust","stance":"*","text":"Woher weißt du, wann du mich allein erwischst?"}

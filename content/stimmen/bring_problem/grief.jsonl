@@ -18,4 +18,5 @@
 {"id":"bring_problem.grief.any.00385","occasion":"bring_problem","feeling":"grief","stance":"*","text":"{Symptom} Bei jedem Wort ist mir schwerer geworden."}
 {"id":"bring_problem.grief.any.00386","occasion":"bring_problem","feeling":"grief","stance":"*","text":"Ich kann mich noch nicht damit abfinden. {Symptom}"}
 {"id":"bring_problem.grief.any.00387","occasion":"bring_problem","feeling":"grief","stance":"*","text":"{Symptom} Wie redet man von so was und geht dann heim zu seiner Arbeit?"}
-{"id":"bring_problem.grief.any.00388","occasion":"bring_problem","feeling":"grief","stance":"*","text":"Lange hab ich bloß dagesessen. Jetzt bin ich hier. {Symptom}"}
+{"id":"bring_problem.grief.any.00388","occasion":"bring_problem","feeling":"grief","stance":"*","text":"Lange hab ich bloß dagesessen. Jetzt bin ich hier. {Symptom}","tags":["sitting"]}
+{"id":"bring_problem.grief.any.00495","occasion":"bring_problem","feeling":"grief","stance":"*","text":"Halt den Blick auf deine Hände, wenn ich stock. {Symptom}"}

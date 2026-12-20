@@ -12,10 +12,10 @@
 {"id":"urge.anger.any.00094","occasion":"urge","feeling":"anger","stance":"*","text":"Mir steht die Warterei bis hier. {Frist}."}
 {"id":"urge.anger.any.00095","occasion":"urge","feeling":"anger","stance":"*","text":"{Frist}. Dann kannst du dir die Ausrede schenken."}
 {"id":"urge.anger.any.00096","occasion":"urge","feeling":"anger","stance":"*","text":"Aufgeschoben hast du's lang genug. {Frist}."}
-{"id":"urge.anger.any.00097","occasion":"urge","feeling":"anger","stance":"*","text":"Hätt ich dir die Zeit in den Hintern treten sollen? {Frist}."}
+{"id":"urge.anger.any.00097","occasion":"urge","feeling":"anger","stance":"*","text":"Hätt ich dir die Zeit in den Hintern treten sollen? {Frist}.","tags":["crude"]}
 {"id":"urge.anger.any.00098","occasion":"urge","feeling":"anger","stance":"*","text":"Rühr dich, ehe ich selber drangeh. {Frist}."}
 {"id":"urge.anger.any.00099","occasion":"urge","feeling":"anger","stance":"*","text":"Für Geschwätz hast du Zeit. {Frist}. Und dafür?"}
-{"id":"urge.anger.any.00100","occasion":"urge","feeling":"anger","stance":"*","text":"{Frist}. Hol der Teufel deine Gemütlichkeit."}
+{"id":"urge.anger.any.00100","occasion":"urge","feeling":"anger","stance":"*","text":"{Frist}. Hol der Teufel deine Gemütlichkeit.","tags":["religious"]}
 {"id":"urge.anger.any.00101","occasion":"urge","feeling":"anger","stance":"*","text":"Noch so ein langer Seufzer und wir sind zu spät dran. {Frist}."}
 {"id":"urge.anger.any.00102","occasion":"urge","feeling":"anger","stance":"*","text":"Ich hab dir eine Frist genannt, keinen Wunsch. {Frist}."}
 {"id":"urge.anger.any.00103","occasion":"urge","feeling":"anger","stance":"*","text":"Schluss mit dem Trödeln. {Frist}."}
@@ -33,7 +33,7 @@
 {"id":"urge.anger.any.00115","occasion":"urge","feeling":"anger","stance":"*","text":"Meine Sohlen sind dünn vom Nachfragen. {Frist}."}
 {"id":"urge.anger.any.00116","occasion":"urge","feeling":"anger","stance":"*","text":"Willst du wirklich {Frist} noch mit leeren Händen dastehen?"}
 {"id":"urge.anger.any.00117","occasion":"urge","feeling":"anger","stance":"*","text":"Leg den verdammten Lappen weg. {Frist}."}
-{"id":"urge.anger.any.00118","occasion":"urge","feeling":"anger","stance":"*","text":"Ich hab's im Stehen satt, dir beim Sitzen zuzuschauen. {Frist}."}
+{"id":"urge.anger.any.00118","occasion":"urge","feeling":"anger","stance":"*","text":"Ich hab's im Stehen satt, dir beim Sitzen zuzuschauen. {Frist}.","tags":["sitting"]}
 {"id":"urge.anger.any.00119","occasion":"urge","feeling":"anger","stance":"*","text":"Ich lass mich {Frist} kein zweites Mal ans Ende stellen."}
 {"id":"urge.anger.any.00120","occasion":"urge","feeling":"anger","stance":"*","text":"{Frist}. Hinterher kannst du dich bei wem anders entschuldigen."}
 {"id":"urge.anger.any.00121","occasion":"urge","feeling":"anger","stance":"*","text":"Den Buckel krumm und ran. {Frist}."}

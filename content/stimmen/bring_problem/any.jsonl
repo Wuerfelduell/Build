@@ -27,19 +27,19 @@
 {"id":"bring_problem.any.lying.00035","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Ich hab alles getan, was ein guter Mensch tun muss. {Symptom}","temperament":["soft"]}
 {"id":"bring_problem.any.lying.00036","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Gewusst hab ich's erst, als ich schon auf dem Weg zu dir war.","temperament":["soft"]}
 {"id":"bring_problem.any.lying.00037","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Bestimmt legt sich's auch ohne dich. {Symptom}","temperament":["soft"]}
-{"id":"bring_problem.any.lying.00038","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Das bisschen Schuld trägt der liebe Gott wohl mit.","temperament":["soft"]}
+{"id":"bring_problem.any.lying.00038","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Das bisschen Schuld trägt der liebe Gott wohl mit.","temperament":["soft"],"tags":["religious"]}
 {"id":"bring_problem.any.lying.00039","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Mir wär nie eingefallen, dass ich dir deswegen Umstände mach. {Symptom}","temperament":["soft"]}
 {"id":"bring_problem.any.lying.00040","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Auf meine Finger hab ich so gut achtgegeben. Die waren's nicht.","temperament":["soft"]}
 {"id":"bring_problem.any.lying.00041","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Verzeih, die Leute haben mich hergedrängt. Ich selber hätt noch gewartet. {Symptom}","temperament":["soft"]}
 {"id":"bring_problem.any.lying.00042","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Ein argloser Spaß, weiter war da nichts.","temperament":["soft"]}
 {"id":"bring_problem.any.lying.00043","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Daran ist kein böser Wille, das weiß ich ganz genau. {Symptom}","temperament":["soft"]}
-{"id":"bring_problem.any.lying.00044","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Ich hab treu gewartet, wie man's mir aufgetragen hat.","temperament":["soft"]}
+{"id":"bring_problem.any.lying.00044","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Gewartet hab ich brav, wie man's mir aufgetragen hat.","temperament":["soft"]}
 {"id":"bring_problem.any.lying.00045","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Alles noch wie es sich gehört, bis auf eine Kleinigkeit. {Symptom}","temperament":["soft"]}
 {"id":"bring_problem.any.lying.00046","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Wirklich, mir fehlt's bloß an Schlaf, sonst wär ich nicht gekommen.","temperament":["soft"]}
 {"id":"bring_problem.any.lying.00047","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Es muss im Durcheinander geschehen sein, ganz versehentlich. {Symptom}","temperament":["soft"]}
 {"id":"bring_problem.any.lying.00048","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Man hat mir versichert, dass ich nichts dafür kann.","temperament":["soft"]}
 {"id":"bring_problem.any.hiding.00049","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"Ich muss dir was anvertrauen. Nicht alles auf einmal. {Symptom}","temperament":["soft"]}
-{"id":"bring_problem.any.hiding.00050","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"{Symptom} Könnten wir so tun, als wüsstest du nicht, wer dich gebeten hat?","temperament":["soft"],"tags":["religious"]}
+{"id":"bring_problem.any.hiding.00050","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"{Symptom} Könnten wir so tun, als wüsstest du nicht, wer dich gebeten hat?","temperament":["soft"]}
 {"id":"bring_problem.any.hiding.00051","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"Einer wär mir böse, wenn er mich hier … Ach. {Symptom}","temperament":["soft"]}
 {"id":"bring_problem.any.hiding.00052","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"{Symptom} Hab Erbarmen und frag mich nicht, wie lang schon.","temperament":["soft"]}
 {"id":"bring_problem.any.hiding.00053","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"Mir tut so leid, dass ich … Also. {Symptom}","temperament":["soft"]}
@@ -82,7 +82,7 @@
 {"id":"bring_problem.any.lying.00090","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Mir macht das so viel wie einer Sau der Regen.","temperament":["hard"]}
 {"id":"bring_problem.any.lying.00091","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Ich komm nur, damit das Gezeter aufhört. {Symptom}","temperament":["hard"]}
 {"id":"bring_problem.any.lying.00092","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Wer was anderes sagt, den stell vor mich.","temperament":["hard"]}
-{"id":"bring_problem.any.lying.00093","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Kein Schwein hätt das kommen sehen. {Symptom}","temperament":["hard"]}
+{"id":"bring_problem.any.lying.00093","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Kein Schwein hätt das kommen sehen. {Symptom}","temperament":["hard"],"tags":["crude"]}
 {"id":"bring_problem.any.lying.00094","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Bei mir war alles fest und in Ordnung.","temperament":["hard"]}
 {"id":"bring_problem.any.lying.00095","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Mir zuliebe brauchst keinen Finger zu krümmen. Betrifft mich kaum. {Symptom}","temperament":["hard"]}
 {"id":"bring_problem.any.lying.00096","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Wenn die andern was könnten, käm ich gar nicht erst.","temperament":["hard"]}
@@ -131,7 +131,7 @@
 {"id":"bring_problem.any.honest.00139","occasion":"bring_problem","feeling":"*","stance":"honest","text":"Ein klares Wort vorweg. Ich weiß keinen Rat. {Symptom}","temperament":["cold"]}
 {"id":"bring_problem.any.honest.00140","occasion":"bring_problem","feeling":"*","stance":"honest","text":"{Symptom} Ich bin bereit, für die Mühe aufzukommen.","temperament":["cold"]}
 {"id":"bring_problem.any.honest.00141","occasion":"bring_problem","feeling":"*","stance":"honest","text":"Schreib den heutigen Tag oben hin. {Symptom}","temperament":["cold"]}
-{"id":"bring_problem.any.honest.00142","occasion":"bring_problem","feeling":"*","stance":"honest","text":"{Symptom} Wenn du fragst, kann ich's genauer eingrenzen.","temperament":["cold"]}
+{"id":"bring_problem.any.honest.00142","occasion":"bring_problem","feeling":"*","stance":"honest","text":"{Symptom} Frag nach, wenn dir das zu ungenau ist.","temperament":["cold"]}
 {"id":"bring_problem.any.honest.00143","occasion":"bring_problem","feeling":"*","stance":"honest","text":"Wir sparen uns die lange Anrede. {Symptom}","temperament":["cold"]}
 {"id":"bring_problem.any.honest.00144","occasion":"bring_problem","feeling":"*","stance":"honest","text":"{Symptom} Ob ich's verschuldet hab, weiß ich nicht.","temperament":["cold"]}
 {"id":"bring_problem.any.honest.00145","occasion":"bring_problem","feeling":"*","stance":"honest","text":"Deiner Arbeit wegen komm ich. {Symptom}","temperament":["cold"]}
@@ -151,19 +151,19 @@
 {"id":"bring_problem.any.lying.00159","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Meine Vorkehrungen waren ausreichend. {Symptom}","temperament":["cold"]}
 {"id":"bring_problem.any.lying.00160","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Die Beteiligten sind sich in der Sache einig.","temperament":["cold"]}
 {"id":"bring_problem.any.lying.00161","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Ich hatte zu dem Zeitpunkt andere Pflichten. {Symptom}","temperament":["cold"]}
-{"id":"bring_problem.any.lying.00162","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Ich hab schon für alles vorgesorgt.","temperament":["cold"]}
+{"id":"bring_problem.any.lying.00162","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Schon vor Tagen hab ich die nötige Vorsicht walten lassen.","temperament":["cold"]}
 {"id":"bring_problem.any.lying.00163","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Von Anfang an war jemand zur Aufsicht da. {Symptom}","temperament":["cold"]}
 {"id":"bring_problem.any.lying.00164","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Das lässt sich allein mit dem Wechsel der Jahreszeit erklären.","temperament":["cold"]}
 {"id":"bring_problem.any.lying.00165","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Die Sache kam erst vor wenigen Atemzügen zu meiner Kenntnis. {Symptom}","temperament":["cold"]}
 {"id":"bring_problem.any.lying.00166","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Kein Handgriff erfolgte ohne Zustimmung.","temperament":["cold"]}
 {"id":"bring_problem.any.lying.00167","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Eine Beschwerde von auswärts führt mich her. {Symptom}","temperament":["cold"]}
-{"id":"bring_problem.any.lying.00168","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Ich hab davon weder Vorteil noch Schaden.","temperament":["cold"]}
+{"id":"bring_problem.any.lying.00168","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Mir erwächst daraus weder Vorteil noch Schaden.","temperament":["cold"]}
 {"id":"bring_problem.any.hiding.00169","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"Ich brauch deine Arbeit ohne Eintrag im Buch. {Symptom}","temperament":["cold"]}
 {"id":"bring_problem.any.hiding.00170","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"{Symptom} Meine Verbindung dazu bleibt unerwähnt.","temperament":["cold"]}
 {"id":"bring_problem.any.hiding.00171","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"Wir reden über die Sache, nicht über den Auftraggeber. {Symptom}","temperament":["cold"]}
 {"id":"bring_problem.any.hiding.00172","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"{Symptom} Du erfährst die Herkunft, falls sie nötig wird.","temperament":["cold"]}
 {"id":"bring_problem.any.hiding.00173","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"Lass die Zeile für den Tag noch frei. {Symptom}","temperament":["cold"]}
-{"id":"bring_problem.any.hiding.00174","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"{Symptom} Die Unterschrift liefere ich nach.","temperament":["cold"]}
+{"id":"bring_problem.any.hiding.00174","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"{Symptom} Wer dafür mit seinem Namen hinsteht, wird sich zeigen.","temperament":["cold"]}
 {"id":"bring_problem.any.hiding.00175","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"Zur Vorgeschichte bin ich nicht zu befragen. {Symptom}","temperament":["cold"]}
 {"id":"bring_problem.any.hiding.00176","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"{Symptom} Wie es dahin kam, steht auf einem anderen Blatt.","temperament":["cold"]}
 {"id":"bring_problem.any.hiding.00177","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"Es gibt eine Bedingung, über die wir später reden. {Symptom}","temperament":["cold"]}
@@ -180,7 +180,7 @@
 {"id":"bring_problem.any.hiding.00188","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"{Symptom} Frag nach dem Zustand, nicht nach dem Besitz.","temperament":["cold"]}
 {"id":"bring_problem.any.honest.00189","occasion":"bring_problem","feeling":"*","stance":"honest","text":"Wir könnten ein Geschäft machen. Ich sag dir gleich, wo's hinkt. {Symptom}","temperament":["sly"]}
 {"id":"bring_problem.any.honest.00190","occasion":"bring_problem","feeling":"*","stance":"honest","text":"{Symptom} Wärst du an meiner Stell, wem würdest du's erzählen?","temperament":["sly"]}
-{"id":"bring_problem.any.honest.00191","occasion":"bring_problem","feeling":"*","stance":"honest","text":"Für einmal spar ich mir das Feilschen. {Symptom}","temperament":["sly"]}
+{"id":"bring_problem.any.honest.00191","occasion":"bring_problem","feeling":"*","stance":"honest","text":"Für einmal spar ich mir das Feilschen. {Symptom}","temperament":["sly"],"tags":["money"]}
 {"id":"bring_problem.any.honest.00192","occasion":"bring_problem","feeling":"*","stance":"honest","text":"{Symptom} Merkst du, dass ich diesmal mit der schlechten Seite anfang?","temperament":["sly"]}
 {"id":"bring_problem.any.honest.00193","occasion":"bring_problem","feeling":"*","stance":"honest","text":"Tausch eine Sorge gegen zwei brauchbare Hände. {Symptom}","temperament":["sly"]}
 {"id":"bring_problem.any.honest.00194","occasion":"bring_problem","feeling":"*","stance":"honest","text":"{Symptom} Da gilt der Spruch vom Fuchs, der selber in der Schlinge hängt.","temperament":["sly"]}
@@ -197,7 +197,7 @@
 {"id":"bring_problem.any.honest.00205","occasion":"bring_problem","feeling":"*","stance":"honest","text":"Einmal will ich den ganzen Sack ausschütten. {Symptom}","temperament":["sly"]}
 {"id":"bring_problem.any.honest.00206","occasion":"bring_problem","feeling":"*","stance":"honest","text":"{Symptom} Das Geständnis kostet dich nichts. Mich schon.","temperament":["sly"],"tags":["money"]}
 {"id":"bring_problem.any.honest.00207","occasion":"bring_problem","feeling":"*","stance":"honest","text":"Neugierig, wer mich überlistet hat? Ich selber. {Symptom}","temperament":["sly"]}
-{"id":"bring_problem.any.honest.00208","occasion":"bring_problem","feeling":"*","stance":"honest","text":"{Symptom} Und nun feilschen wir um die Mühe, die ich dir mache.","temperament":["sly"]}
+{"id":"bring_problem.any.honest.00208","occasion":"bring_problem","feeling":"*","stance":"honest","text":"{Symptom} Und nun feilschen wir um die Mühe, die ich dir mache.","temperament":["sly"],"tags":["money"]}
 {"id":"bring_problem.any.lying.00209","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Du wirst deinen Augen kaum trauen, wie unschuldig ich dreinschau. Mit Recht. {Symptom}","temperament":["sly"]}
 {"id":"bring_problem.any.lying.00210","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Wär ich dran schuld, käm ich doch nicht freiwillig her.","temperament":["sly"]}
 {"id":"bring_problem.any.lying.00211","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Ein anderer hat den Stein ins Rollen gebracht. Ich halt ihn bloß auf. {Symptom}","temperament":["sly"]}
@@ -214,7 +214,7 @@
 {"id":"bring_problem.any.lying.00222","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Kaum der Rede wert, schon gar nicht des vollen Preises.","temperament":["sly"],"tags":["money"]}
 {"id":"bring_problem.any.lying.00223","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Jemand will dir wohl eine harte Nuss zu knacken geben. {Symptom}","temperament":["sly"]}
 {"id":"bring_problem.any.lying.00224","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Ich hab deine Kunst vor allen gelobt. Jetzt musst du ran.","temperament":["sly"]}
-{"id":"bring_problem.any.lying.00225","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Die Ursache sitzt auf einem fremden Hintern. {Symptom}","temperament":["sly"]}
+{"id":"bring_problem.any.lying.00225","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Die Ursache sitzt auf einem fremden Hintern. {Symptom}","temperament":["sly"],"tags":["crude"]}
 {"id":"bring_problem.any.lying.00226","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Falls du dich fragst, ich tu das aus lauter Nächstenliebe.","temperament":["sly"]}
 {"id":"bring_problem.any.lying.00227","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Mich hat die Neugier hergebracht, weiter nichts. {Symptom}","temperament":["sly"]}
 {"id":"bring_problem.any.lying.00228","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Gib mir den kleinsten Rest, der reicht dafür allemal.","temperament":["sly"]}
@@ -266,7 +266,7 @@
 {"id":"bring_problem.any.lying.00274","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Ich kann's nicht gewesen sein. Ich hab mich gesucht.","temperament":["mad"]}
 {"id":"bring_problem.any.lying.00275","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Ein winziges Unglück, unter dem Nagel wär noch Platz dafür. {Symptom}","temperament":["mad"]}
 {"id":"bring_problem.any.lying.00276","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Das hat sich selber gemacht, während ich mir beim Schlafen zusah.","temperament":["mad"]}
-{"id":"bring_problem.any.lying.00277","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Ich hab Zeugen. Alle unter der Zunge. {Symptom}","temperament":["mad"]}
+{"id":"bring_problem.any.lying.00277","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Unter der Zunge hab ich ein ganzes Nest voll Zeugen. {Symptom}","temperament":["mad"]}
 {"id":"bring_problem.any.lying.00278","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} In den linken Ärmel schwör ich dir, ich war brav.","temperament":["mad"]}
 {"id":"bring_problem.any.lying.00279","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Der Tag hat falsch gezählt. {Symptom}","temperament":["mad"]}
 {"id":"bring_problem.any.lying.00280","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Halb so dick wie ein Haar ist die ganze Not.","temperament":["mad"]}
@@ -298,3 +298,6 @@
 {"id":"bring_problem.any.hiding.00306","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"{Symptom} Den heimlichen Satz verhör ich selber.","temperament":["mad"]}
 {"id":"bring_problem.any.hiding.00307","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"Zwei bitten, einer steht vor dir. Frag nicht, welcher. {Symptom}","temperament":["mad"]}
 {"id":"bring_problem.any.hiding.00308","occasion":"bring_problem","feeling":"*","stance":"hiding","text":"{Symptom} In der Falte hinterm Ohr ist das, was du nicht wissen sollst.","temperament":["mad"]}
+{"id":"bring_problem.any.lying.00489","occasion":"bring_problem","feeling":"*","stance":"lying","text":"Laut hab ich gerufen, eh überhaupt was war. {Symptom} Gehört hat keiner.","temperament":["hard"]}
+{"id":"bring_problem.any.lying.00490","occasion":"bring_problem","feeling":"*","stance":"lying","text":"So lieb, dass du fragst. {Symptom} Mir geht's dabei gut, ich muss nur ein bisschen seltener dran denken.","temperament":["soft"]}
+{"id":"bring_problem.any.lying.00491","occasion":"bring_problem","feeling":"*","stance":"lying","text":"{Symptom} Wär mein Nutzen dabei, hättest du mich doch längst vor der Tür stehen sehen.","temperament":["sly"]}
