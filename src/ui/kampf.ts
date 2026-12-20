@@ -1,7 +1,7 @@
 import { EFFECTS, vesselById } from "../magic/index.ts";
 import { KAMPF, QTE, WINDOW, type Grade } from "../combat/werte.ts";
 import { RING_CURVES } from "../combat/werte.ts";
-import { attackName, blowType, canAct, endRound, enemyPlan, enemyResolve, fightTells, intentOf, judgeDefense, judgeTiming, makeZone, playerAct, potionAction, statusList, type Action, type Attack, type Fight, type PotionLike, type Telegraph } from "../combat/fight.ts";
+import { STIL, attackName, blowType, isMirroring, canAct, endRound, enemyPlan, enemyResolve, fightTells, intentOf, judgeDefense, judgeTiming, makeZone, playerAct, potionAction, statusList, type Action, type Attack, type Fight, type PotionLike, type Telegraph } from "../combat/fight.ts";
 import { button, empty, h, meter, row } from "./dom.ts";
 import { art, icon } from "./icons.ts";
 import "./kampf-juice.css";
@@ -118,7 +118,8 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     const st=f.stats, sauber=f.outcome==="won"&&st.taken===0;
     const zeilen=[`${f.round} ${f.round===1?"Runde":"Runden"}`,`${st.dealt} Schaden ausgeteilt`,`${st.taken} eingesteckt`,st.parries?`${st.parries} pariert`:"",st.ripostes?`${st.ripostes}× Gegenschlag`:"",st.precise?`${st.precise} genaue Treffer`:""].filter(Boolean);
     display(h("div","fight-result "+(f.outcome??""),h("h2","",title),
-      ...(sauber?[h("p","sauber","Sauberer Sieg: nicht ein Kratzer.")]:[]),
+      ...(sauber?[h("p","sauber","Sauberer Sieg: nicht ein Kratzer. Mehr Beute.")]:[]),
+      ...(f.outcome==="won"&&st.finish?[h("p","sauber",`${STIL[st.finish]}: mehr Beute.`)]:[]),
       h("p","small dim",zeilen.join(" · ")),
       ...(beute.length?[h("h4","","Im Matsch liegt"),h("ul","beute",...beute.map(t=>h("li","",t)))]:[]),
       next));focus(next);
@@ -140,7 +141,8 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
       const verb=potionAction(potion.form)==="throw"?"werfen":potion.form==="Salbe"?"auftragen":potion.form==="Bannding"?"hinlegen":"trinken";
       const a:Action=potionAction(potion.form)==="throw"?{kind:"throw",potion,grade:"good"}:{kind:"use",potion};
       const why=canAct(f,a), cost=a.kind==="throw"?(potion.form==="Rauch"?KAMPF.smokeCost:KAMPF.throwCost):KAMPF.drinkCost;
-      const b=button("",()=>act(a),{disabled:!!why,title:why??"",cls:"potion-action"});
+      const zurueck=a.kind==="throw"&&isMirroring(f.creature);
+      const b=button("",()=>act(a),{disabled:!!why,title:zurueck?"Es spiegelt: der Wurf fliegt zu dir zurück.":why??"",cls:"potion-action"+(zurueck?" gefahr":"")});
       const vessel = potion.exp.vessel;
       const pair = h("span","potion-icons",icon("flask"),art("ves:"+vessel,"flask"));
       pair.title = "Gebraut in: "+vesselById(vessel).name;

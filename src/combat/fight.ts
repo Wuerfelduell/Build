@@ -108,9 +108,17 @@ export type Fight = {
   turn: { blows: number; parried: number };
   /** For the result screen and the notebook. */
   readonly stats: FightStats;
+  /** Which kind of blow is landing right now (for FightStats.finish). */
+  blowBy: FightStats["finish"];
 };
 
-export type FightStats = { taken: number; dealt: number; parries: number; dodges: number; precise: number; ripostes: number; rounds: number };
+export type FightStats = {
+  taken: number; dealt: number; parries: number; dodges: number; precise: number; ripostes: number; rounds: number;
+  /** How the last blow fell: a master hit, a counter-strike or a parry's counter ends a fight with style (BEUTE.styleBonus). */
+  finish?: "meister" | "gegenschlag" | "konter" | null;
+};
+/** The finishing blows that count as style. */
+export const STIL: Record<string, string> = { meister: "Meistertreffer zum Schluss", gegenschlag: "Gegenschlag zum Schluss", konter: "Konter zum Schluss" };
 
 export type AttackKind = "normal" | "heavy" | "echo" | "curse";
 /**
@@ -120,6 +128,8 @@ export type AttackKind = "normal" | "heavy" | "echo" | "curse";
 export type Attack = {
   readonly axis: number; readonly sign: 1 | -1; readonly dmg: number; readonly lead: number; readonly kind: AttackKind; readonly drain: boolean;
   readonly curve: string; readonly gap: number; readonly unparryable: boolean;
+  /** Zehren: if it lands, it takes KAMPF.zehrAp Sammlung. */
+  readonly steal?: boolean;
 };
 export type Defense = "parry" | "dodge" | "miss";
 type Eff = { readonly id: EffectId; readonly potency: number };
@@ -360,6 +370,7 @@ function previewStrike(f: Fight) {
   return f.salve ? previewNet(f, f.salve.D, KAMPF.strikeBase, false, null) : previewNet(f, [], KAMPF.strikeBase, false, null);
 }
 function previewThrow(f: Fight, D: readonly number[], form: string, effect: Eff | null) {
+  if (isMirroring(f.creature)) return -1;
   const s = form === "Rauch" ? (KAMPF.formMult.Rauch ?? 0.5) : (KAMPF.formMult[form] ?? 1);
   const sD = D.map((v) => Math.trunc(v * s));
   const once = previewNet(f, sD, 0, form === "Rauch", effect);
@@ -424,6 +435,10 @@ export function intentOf(f: Fight): Telegraph | null {
   if (calls) tags.push("ruft ein Echo");
   if (attacks.some((a) => a.kind === "curse")) tags.push("Treffer hinterlässt einen Fluch");
   if (attacks.some((a) => a.drain)) tags.push("Treffer heilen es");
+  if (attacks.some((a) => a.steal)) tags.push(`Treffer kosten ${KAMPF.zehrAp} Sammlung`);
+  if (isMirroring(c)) tags.push("⚠ ein Wurf jetzt fliegt zu dir zurück");
+  else if (b === "spiegeln") tags.push("Enthüllt: du siehst durch die Spiegel");
+  if (b === "wueten" && !c.status.bind && !stopped) tags.push("viele schwache Schläge: alle parieren gibt Gegenschlag");
   const own = attacks.filter((a) => a.kind !== "echo").length;
   const expected = Math.max(1, c.attacks + (c.phases[c.phase]?.attacks ?? 0) + (c.status.quick ? 1 : 0) - (c.status.bind ? 1 : 0));
   if (c.boss && own > expected && (b === "schlag" || b === "saugen")) tags.push("in Rage: setzt nach!");
@@ -448,7 +463,7 @@ export function startFight(w: World, ring: number, creature: Creature, keeperHp 
     world: w, ring, creature: cloneCreature(creature),
     keeper: { hp: keeperHp, hpMax: KAMPF.keeperHp, K: w.axes.map(() => 0), kTurns: 0, ap: KAMPF.apStart, curses: {}, guard: 0 },
     salve: null, smoke: null, ward: null, round: 1, log: [], outcome: null, fleeTries: 0, spent: [], facts: [], startC: [...creature.C],
-    rng: makeRng(stream(seed, "kampf").next), aim: 0, turn: { blows: 0, parried: 0 },
+    rng: makeRng(stream(seed, "kampf").next), aim: 0, turn: { blows: 0, parried: 0 }, blowBy: null,
     stats: { taken: 0, dealt: 0, parries: 0, dodges: 0, precise: 0, ripostes: 0, rounds: 0 },
   };
   const base = kindById(creature.id), trait = TRAITS.find((t) => t.id === creature.trait);
@@ -470,6 +485,8 @@ function essenceOf(f: Fight, p: PotionLike): { D: number[]; effect: Eff | null }
 }
 
 const isVanished = (c: Creature) => c.intent === "schwinden" && !c.status.reveal && !c.status.seal && !c.status.bind;
+/** Spiegeln: a potion thrown this round flies back, unless Enthüllt shows the real one among the shards. */
+export const isMirroring = (c: Creature) => c.intent === "spiegeln" && !c.status.reveal;
 const isHardened = (c: Creature) => c.intent === "haut" && !c.status.open;
 const dmgMult = (c: Creature) => (isHardened(c) ? KAMPF.hautMult : 1) * (c.status.reveal ? KAMPF.revealMult : 1) * (c.veiled ? KAMPF.veilMult : 1);
 
@@ -480,7 +497,7 @@ function damageCreature(f: Fight, net: number): number {
   const before = c.hp;
   c.hp = Math.max(floor, c.hp - net);
   f.stats.dealt += before - c.hp;
-  if (c.hp <= 0) { c.hp = 0; f.outcome = "won"; say(f, `${cap(c.name)} ist fort. Nur Nebel, wo es stand.`, "win"); }
+  if (c.hp <= 0) { c.hp = 0; f.outcome = "won"; f.stats.finish = f.blowBy; say(f, `${cap(c.name)} ist fort. Nur Nebel, wo es stand.`, "win"); }
   else if (c.hp <= floor && floor > 0) enterPhase(f, c.phase + 1);
   return before - c.hp;
 }
@@ -624,6 +641,7 @@ export function playerAct(f: Fight, a: Action): void {
     if (precise) f.stats.precise++;
     if (!k.curses.klamm) k.ap = Math.min(KAMPF.apMax, k.ap + (precise ? KAMPF.apPerPerfect : KAMPF.apPerStrike));
     const mult = GRADE_MULT[a.grade];
+    f.blowBy = a.grade === "meister" ? "meister" : null;
     if (f.salve) {
       const eff = f.salve.effect;
       f.salve.effect = null;
@@ -631,8 +649,18 @@ export function playerAct(f: Fight, a: Action): void {
       if (f.salve && --f.salve.strikes <= 0) f.salve = null;
     } else hitCreature(f, [], KAMPF.strikeBase, mult, a.grade === "miss" ? "der Streifschlag" : "dein Stock");
   } else if (a.kind === "throw") {
+    f.blowBy = null;
     const { D, effect } = essenceOf(f, a.potion);
     f.spent.push(a.potion.id);
+    if (isMirroring(f.creature)) {
+      k.ap -= a.potion.form === "Rauch" ? KAMPF.smokeCost : KAMPF.throwCost;
+      const back = resolveHit(f.world, f.ring, D.map((v) => Math.trunc(v * KAMPF.mirrorMult * (KAMPF.formMult[a.potion.form] ?? 1))), k.K);
+      const n = Math.min(k.hp, Math.max(0, Math.round(back.damage - back.heal)));
+      k.hp -= n; f.stats.taken += n;
+      say(f, `${cap(a.potion.name)} fliegt in die Scherben und kommt zu dir zurück (${n}).`, "danger");
+      if (k.hp <= 0) { f.outcome = "lost"; say(f, "Der Nebel schließt sich über dir.", "danger"); }
+      return;
+    }
     if (a.potion.form === "Rauch") {
       k.ap -= KAMPF.smokeCost;
       f.smoke = { D: D.map((v) => v * (KAMPF.formMult.Rauch ?? 0.5)), turns: KAMPF.smokeTurns };
@@ -684,13 +712,13 @@ export function plannedBlows(f: Fight): { attacks: Attack[]; calls: boolean } {
   const r = aimRng(f);
   const axes = c.C.map((v, i) => [v, i] as const).filter(([v]) => v !== 0);
   const curves = c.boss ? Object.keys(RING_CURVES) : RING_CURVES_SANFT;
-  const one = (dmg: number, kind: AttackKind, drain: boolean) => {
+  const one = (dmg: number, kind: AttackKind, drain: boolean, steal = false) => {
     const pick = r.next(), curve = curves[Math.floor(r.next() * curves.length)]!;
     const lead = KAMPF.ringLeadFirst[0] + r.next() * (KAMPF.ringLeadFirst[1] - KAMPF.ringLeadFirst[0]);
     const follow = KAMPF.ringLeadFollow[0] + r.next() * (KAMPF.ringLeadFollow[1] - KAMPF.ringLeadFollow[0]);
-    if (!axes.length) return { axis: -1, sign: 1 as const, dmg: Math.max(1, Math.round(dmg)), kind, drain, curve, lead, follow };
+    if (!axes.length) return { axis: -1, sign: 1 as const, dmg: Math.max(1, Math.round(dmg)), kind, drain, steal, curve, lead, follow };
     const [v, axis] = kind === "heavy" ? ([c.C[strongestAxis(c.C)]!, strongestAxis(c.C)] as const) : axes[Math.floor(pick * axes.length)]!;
-    return { axis, sign: (v > 0 ? 1 : -1) as 1 | -1, dmg: Math.max(1, Math.round(dmg * Math.min(1.5, Math.abs(v) / 3))), kind, drain, curve, lead, follow };
+    return { axis, sign: (v > 0 ? 1 : -1) as 1 | -1, dmg: Math.max(1, Math.round(dmg * Math.min(1.5, Math.abs(v) / 3))), kind, drain, steal, curve, lead, follow };
   };
   const phaseAttacks = c.phases[c.phase]?.attacks ?? 0;
   const n = Math.max(1, c.attacks + phaseAttacks + (c.status.quick ? 1 : 0) - (c.status.bind ? 1 : 0));
@@ -706,19 +734,26 @@ export function plannedBlows(f: Fight): { attacks: Attack[]; calls: boolean } {
       for (let i = 0; i < n - 1; i++) raw.push(one(c.dmg, "normal", false));
       break;
     case "saugen": for (let i = 0; i < n; i++) raw.push(one(c.dmg, "normal", !c.status.seal)); break;
+    case "spiegeln": raw.push(one(c.dmg, "normal", false)); break;
+    case "zehren": for (let i = 0; i < n; i++) raw.push(one(c.dmg, "normal", false, !c.status.silence)); break;
+    case "wueten":
+      if (c.status.bind) { for (let i = 0; i < n; i++) raw.push(one(c.dmg, "normal", false)); break; }
+      for (let i = 0; i < n + KAMPF.wuetenExtra; i++) raw.push(one(c.dmg * KAMPF.wuetenMult, "normal", false));
+      break;
     default: for (let i = 0; i < n; i++) raw.push(one(c.dmg, "normal", false));
   }
   if (c.boss && c.phase === c.phases.length - 1 && (c.intent === "schlag" || c.intent === "saugen") && r.next() < KAMPF.followupChance) raw.push(one(c.dmg, "normal", c.intent === "saugen" && !c.status.seal));
   const echoes = c.status.silence ? 0 : c.echoes + (calls ? 1 : 0);
   for (let i = 0; i < echoes; i++) raw.push(one(Math.max(1, Math.round(c.dmg * KAMPF.echoMult)), "echo", false));
   const names = Object.keys(RHYTHMS);
-  const rhythm = c.boss && raw.length > 1 ? names[Math.floor(r.next() * names.length)]! : "gleich";
+  const rolled = c.boss && raw.length > 1 ? names[Math.floor(r.next() * names.length)]! : "gleich";
+  const rhythm = c.intent === "wueten" && !c.status.bind ? "salve" : rolled;
   const slow = c.status.lure ? KAMPF.lureLead : 0;
   const attacks = raw.map((b, i): Attack => {
     const beat = RHYTHMS[rhythm]!(i, raw.length);
     const heavy = b.kind === "heavy";
     const lead = heavy ? KAMPF.heavyLead : Math.max(KAMPF.ringLeadMin, Math.round((i ? b.follow : b.lead) * beat.lead));
-    return { axis: b.axis, sign: b.sign, dmg: b.dmg, kind: b.kind, drain: b.drain, curve: heavy ? "linear" : b.curve, lead: lead + slow, gap: beat.gap, unparryable: heavy };
+    return { axis: b.axis, sign: b.sign, dmg: b.dmg, kind: b.kind, drain: b.drain, steal: b.steal, curve: heavy ? "linear" : b.curve, lead: lead + slow, gap: beat.gap, unparryable: heavy };
   });
   return { attacks, calls };
 }
@@ -788,7 +823,9 @@ export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
     k.ap = Math.min(KAMPF.apMax, k.ap + KAMPF.apPerParry);
     if (a.kind === "echo") { say(f, `Pariert (${typ}).`, "you"); return; }
     const counter = Math.max(1, Math.round(KAMPF.strikeBase * KAMPF.counterMult * 2));
+    f.blowBy = "konter";
     const done = isVanished(c) ? 0 : damageCreature(f, counter);
+    f.blowBy = null;
     say(f, `Pariert (${typ}).${done ? ` Konter: ${done}.` : ""}`, "you");
     return;
   }
@@ -804,6 +841,7 @@ export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
   const heavy = a.kind === "heavy" ? " mit aller Kraft" : "";
   if (net < 0) say(f, `${who} trifft${heavy} mit ${typ}, aber es fließt in dich hinein, ohne zu schaden.`, "info");
   else say(f, `${who} trifft${heavy} mit ${typ}: ${taken}.`, "foe");
+  if (a.steal && taken > 0 && k.ap > 0) { const n = Math.min(k.ap, KAMPF.zehrAp); k.ap -= n; say(f, `${cap(c.name)} zieht dir die Gedanken ab (−${n} Sammlung).`, "danger"); }
   if (a.drain && taken > 0) { const n = healCreature(f, taken); if (n) say(f, `${cap(c.name)} trinkt davon (+${n}).`, "danger"); }
   if (a.kind === "curse" && c.curse) {
     if (k.guard) say(f, "Der Fluch findet keinen Halt an dir.", "you");
@@ -837,7 +875,9 @@ export function endRound(f: Fight): void {
   if (f.turn.blows > 0 && f.turn.parried === f.turn.blows && !isVanished(c)) {
     f.stats.ripostes++;
     say(f, "Alles pariert. Du setzt nach.", "you");
+    f.blowBy = "gegenschlag";
     hitCreature(f, f.salve?.D ?? [], KAMPF.strikeBase, KAMPF.riposteMult, "dein Gegenschlag");
+    f.blowBy = null;
     if (f.outcome) return;
   }
   if (f.smoke) { hitCreature(f, f.smoke.D, 0, 1, "der Rauch", { smoke: true }); if (f.smoke && --f.smoke.turns <= 0) f.smoke = null; }
