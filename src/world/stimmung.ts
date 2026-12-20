@@ -265,3 +265,38 @@ export class Bildrand {
     this.bannerTimer = window.setTimeout(() => this.banner.classList.remove("zeigen"), 2600);
   }
 }
+
+/**
+ * Eyes in the fog: now and then, in the dark, a pair of pale eyes opens at the fog's edge, blinks, and is gone.
+ * Nothing comes of it. `wo()` picks a spot in the fog near the view (or null when there is none).
+ */
+export class Augen {
+  private paar?: Phaser.GameObjects.Container;
+  private next = 0;
+
+  constructor(private scene: Phaser.Scene) {}
+
+  update(time: number, dunkel: number, wo: () => { x: number; y: number } | null) {
+    if (this.paar || time < this.next) return;
+    this.next = time + 9000 + Math.random() * 16000;
+    if (dunkel < 0.45 || Math.random() < 0.3) return;
+    const at = wo();
+    if (!at) return;
+    const farbe = Math.random() < 0.2 ? 0xe0705f : 0xd8e8d0;
+    const auge = (dx: number) => this.scene.add.image(dx, 0, "staub").setTint(farbe).setScale(0.42, 0.3).setBlendMode(Phaser.BlendModes.ADD);
+    const paar = this.scene.add.container(at.x, at.y, [auge(-2.6), auge(2.6)]).setDepth(DEPTH.dark + 1).setAlpha(0);
+    this.paar = paar;
+    const blink = () => this.scene.tweens.add({ targets: paar, scaleY: 0.1, duration: 70, yoyo: true });
+    this.scene.tweens.chain({
+      targets: paar,
+      tweens: [
+        { alpha: 0.9, duration: 900, ease: "Sine.easeIn" },
+        { alpha: 0.9, duration: 1400, onStart: () => this.scene.time.delayedCall(700, blink) },
+        { alpha: 0, duration: 260, ease: "Sine.easeOut" },
+      ],
+      onComplete: () => { paar.destroy(); this.paar = undefined; },
+    });
+  }
+
+  weg() { this.paar?.destroy(); this.paar = undefined; }
+}
