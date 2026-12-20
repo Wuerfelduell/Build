@@ -444,6 +444,19 @@ body:has(.kampf,.lost,#laden:not([hidden])) .leitfaden {display:none}
 .creature-sign,.keeper-sign {height:104px}
 .kampf-bild {width:96px;height:96px;object-fit:contain;image-rendering:pixelated}
 .keeper-sign .kampf-bild {width:48px}
+.kampf .kbox, .kampf .combatant {image-rendering:auto}
+/* Einstieg: the master's note on the bench, the first steps in the guide, the morning report */
+.zettel {margin:0 0 12px;padding:8px 10px;border:1px dashed var(--line);border-radius:4px;background:color-mix(in srgb,var(--paper) 80%,#c8b88a 6%);font-size:.9rem}
+.zettel p {margin:4px 0 8px;font-style:italic}
+.lf-schritte {list-style:none;margin:6px 0 0;padding:6px 0 0;border-top:1px solid var(--line)}
+.lf-schritte li {margin:2px 0;font-size:.84rem}
+.lf-schritte li.done {color:var(--success);opacity:.75}
+.lf-schritte li.neu {color:var(--success);font-weight:bold;opacity:1}
+.lf-schritte .lf-zahl {float:right;opacity:.7}
+.morgen .teile {list-style:none;padding:0;margin:6px 0}
+.morgen .teile li {display:flex;justify-content:space-between;gap:12px;padding:2px 0;border-bottom:1px dotted var(--line)}
+.morgen .teile .rise {color:var(--fog)} .morgen .teile .fall {color:var(--success)}
+.morgen .bilanz {font-size:1.05rem}
 
 /* Laternenpfahl: jedes Fläschchen mit seinem Urteil für heute Nacht */
 .lamp-fuels {list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}

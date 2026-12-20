@@ -2,6 +2,7 @@
 // first start and the help page (H). Rules come from src/game/leitfaden.ts; this only draws them.
 import { naechsterSchritt, nachtVorschau } from "../game/leitfaden.ts";
 import { BALANCE } from "../game/balance.ts";
+import { ERSTE_SCHRITTE, schritteErledigt, schritteFertig, type NachtBericht } from "../game/einstieg.ts";
 import { button, h } from "./dom.ts";
 import type { Game } from "./app.ts";
 
@@ -12,6 +13,11 @@ export class Leitfaden {
   private box = h("aside", "leitfaden");
   private folded = localStorage.getItem(KEY_FOLDED) === "1";
   private last = "";
+  /** Steps ticked off in the last seconds, shown highlighted (id -> until when). */
+  private neu = new Map<string, number>();
+
+  /** A step was just done: highlight it for a while. */
+  markNeu(id: string) { this.neu.set(id, performance.now() + 6000); this.last = ""; }
 
   constructor(private g: Game) {
     this.box.setAttribute("aria-live", "polite");
@@ -39,12 +45,14 @@ export class Leitfaden {
     const step = naechsterSchritt(s, this.g.c, this.g.where);
     const v = nachtVorschau(s);
     const sign = v.delta > 0 ? `+${v.delta}` : String(v.delta);
-    const key = [this.folded, step.id, step.ziel, step.tipp, v.delta, v.zungen, v.hausFaellt, s.fog, v.teile.join()].join("|");
+    const now = performance.now();
+    for (const [id, until] of this.neu) if (until < now) { this.neu.delete(id); this.last = ""; }
+    const key = [this.folded, schritteErledigt(s).length, this.neu.size, step.id, step.ziel, step.tipp, v.delta, v.zungen, v.hausFaellt, s.fog, v.teile.join()].join("|");
     if (key === this.last) return;
     this.last = key;
     const danger = s.fog + Math.max(0, v.delta) >= BALANCE.fogLossLevel - 2;
     const night = h("p", `lf-nacht ${v.delta > 0 ? (danger ? "danger" : "rise") : "fall"}`,
-      h("strong", "", v.delta === 0 ? (v.teile[0] === "die ersten Nächte sind still" ? "Heute Nacht bleibt der Nebel noch still" : "Heute Nacht: der Nebel steht still") : `Heute Nacht: Nebel ${sign}`), v.zungen ? " (und Nebelzungen)" : "", v.hausFaellt ? h("span", "danger", " · ein Haus am Rand fällt") : null);
+      h("strong", "", v.delta === 0 ? "Heute Nacht: der Nebel steht still" : `Heute Nacht: Nebel ${sign}`), v.zungen ? " (und Nebelzungen)" : "", v.hausFaellt ? h("span", "danger", " · ein Haus am Rand fällt") : null);
     night.title = v.teile.join("\n");
     const fold = button(this.folded ? "Leitfaden ▸" : "▾", () => this.toggle(), { cls: "lf-fold", title: "Leitfaden ein- und ausklappen (G)" });
     if (this.folded) { this.box.replaceChildren(h("div", "lf-head", fold, night)); return; }
@@ -52,9 +60,40 @@ export class Leitfaden {
       h("div", "lf-head", h("span", "lf-ziel", step.ziel), fold),
       h("p", "lf-tipp", step.tipp),
       night,
+      this.schritte() ?? "",
       h("p", "lf-keys dim small", "H Hilfe · G Leitfaden · T Zeit schneller"),
     );
   }
+  /** Erste Schritte: the count, the ones just done, and the next three open ones. Gone once all are done. */
+  private schritte(): HTMLElement | null {
+    const s = this.g.s;
+    if (schritteFertig(s) && !this.neu.size) return null;
+    const done = schritteErledigt(s);
+    const rows = ERSTE_SCHRITTE.filter((st) => this.neu.has(st.id) || !done.includes(st.id)).slice(0, 3 + this.neu.size);
+    const list = h("ul", "lf-schritte", h("li", "dim", h("span", "lf-zahl", `${done.length}/${ERSTE_SCHRITTE.length}`), `Erste Schritte (je +${BALANCE.einstieg.lohn} Münzen)`),
+      ...rows.map((st) => h("li", this.neu.has(st.id) ? "neu" : "", (done.includes(st.id) ? "✓ " : "○ ") + st.text)));
+    return list;
+  }
+}
+
+/** The morning after a night: what moved the fog, and why. */
+export function morgenBericht(g: Game, b: NachtBericht) {
+  const delta = b.fogAfter - b.fogBefore;
+  const bilanz = delta > 0 ? `Der Nebel kam näher: ${b.fogBefore} → ${b.fogAfter} von ${BALANCE.fogLossLevel}.`
+    : delta < 0 ? `Der Nebel ist zurückgewichen: ${b.fogBefore} → ${b.fogAfter} von ${BALANCE.fogLossLevel}.`
+    : `Der Nebel steht still bei ${b.fogAfter} von ${BALANCE.fogLossLevel}.`;
+  const teile = h("ul", "teile", ...b.teile.map((t) => h("li", "", h("span", "", t.text), h("strong", t.n > 0 ? "rise" : "fall", t.n > 0 ? `+${t.n}` : String(t.n)))));
+  const lines: (string | Node)[] = [h("p", `bilanz ${delta > 0 ? "danger" : "success"}`, bilanz), teile];
+  if (b.lampsFlickered) lines.push(`${b.lampsFlickered === 1 ? "Eine Laterne flackerte" : `${b.lampsFlickered} Laternen flackerten`} und half nicht. Am Pfahl steht, warum.`);
+  if (b.burnedOut) lines.push(`${b.burnedOut === 1 ? "Eine Laterne ist" : `${b.burnedOut} Laternen sind`} heruntergebrannt.`);
+  if (b.expired) lines.push("Wer zu lange wartet, verliert das Vertrauen. Achte auf die roten Ausrufezeichen.");
+  if (b.lost.length) lines.push(h("p", "danger", `Fort im Nebel: ${b.lost.join(", ")}.`));
+  if (b.ringOpened !== null) lines.push(h("p", "success", `Ring ${b.ringOpened} ist offen. Neue Zutaten wachsen am Nebelrand, und jemand kommt aus dem Nebel.`));
+  else if (!b.lost.length && b.fogAfter < BALANCE.fogLossLevel) {
+    const rest = BALANCE.fogLossLevel - b.fogAfter;
+    lines.push(h("p", "dim small", `Bis zur Werkstatt: noch ${rest} ${rest === 1 ? "Stufe" : "Stufen"}. Jede Laterne, die hält, nimmt eine Stufe weg.`));
+  }
+  seite(g, `Morgen von Tag ${b.day}`, lines, "morgen", "Weiter");
 }
 
 /** First start ever: who you are, what to do, how to move. */
@@ -82,15 +121,15 @@ export function hilfe(g: Game) {
   ], "hilfe");
 }
 
-function seite(g: Game, title: string, lines: string[], cls = "") {
+function seite(g: Game, title: string, lines: (string | Node)[], cls = "", okText = "Los geht's") {
   const wasPaused = g.paused;
   g.paused = true;
   const root = h("div", `seite ${cls}`);
   const close = () => { root.remove(); g.paused = wasPaused; window.removeEventListener("keydown", esc, true); };
   const esc = (e: KeyboardEvent) => { if (e.key === "Escape" || e.key === "Enter") { e.preventDefault(); e.stopPropagation(); close(); } };
   window.addEventListener("keydown", esc, true);
-  const ok = button("Los geht's", close, { cls: "primary" });
-  root.append(h("section", "seite-page", h("h2", "", title), ...lines.map((l) => h("p", "", l)), ok));
+  const ok = button(okText, close, { cls: "primary" });
+  root.append(h("section", "seite-page", h("h2", "", title), ...lines.map((l) => typeof l === "string" ? h("p", "", l) : l), ok));
   root.setAttribute("role", "dialog");
   root.setAttribute("aria-modal", "true");
   root.addEventListener("click", (e) => { if (e.target === root) close(); });

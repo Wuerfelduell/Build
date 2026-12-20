@@ -9,7 +9,9 @@ import { App, lostScreen, type Game } from "./ui/app.ts";
 import { epilogScreen } from "./ui/nebel-ort.ts";
 import { nebelOf } from "./game/nebel.ts";
 import { startWorld, type WorldView } from "./world/index.ts";
-import { Leitfaden, willkommen } from "./ui/leitfaden.ts";
+import { Leitfaden, morgenBericht, willkommen } from "./ui/leitfaden.ts";
+import { pruefeSchritte } from "./game/einstieg.ts";
+import { titelbild } from "./ui/titel.ts";
 
 const loader = document.getElementById("laden")!;
 const toastBox = document.getElementById("toast")!;
@@ -70,6 +72,7 @@ async function boot() {
 
   let view: WorldView | null = null;
   let lostShown = false;
+  let nachtGezeigt = s.nacht?.day ?? 0;
   const g: Game = {
     s,
     c: content,
@@ -105,7 +108,8 @@ async function boot() {
   view = startWorld(document.getElementById("spiel")!, g, app);
   app.renderHud();
   leitfaden.render();
-  willkommen(g);
+  // Title picture first; the welcome page (first start only) follows once it is gone
+  void titelbild(g, saved ? `Weiter in Welt ${s.seed} · Tag ${Math.floor(s.time / 600) + 1}` : `Neue Welt ${s.seed}`).then(() => willkommen(g));
   if (stale) toast("Der Spielstand stammt aus einer älteren Fassung der Welt. Eine neue Welt beginnt.", "fog");
   toast(saved ? `Weiter in Welt ${s.seed}, Tag ${Math.floor(s.time / 600) + 1}.` : `Welt ${s.seed}. Die Leute von Letzthof warten.`);
 
@@ -150,6 +154,16 @@ async function boot() {
       advance(g.s, dt * g.speed, content);
       for (const e of g.s.log.slice(logBefore)) if (e.kind !== "info") toast(e.text, e.kind);
       if (g.s.log.length !== logBefore) app.render();
+    }
+    for (const x of pruefeSchritte(g.s)) {
+      toast(`✓ ${x.schritt.text} (+${x.lohn} Münzen)${x.alle ? " · Alle ersten Schritte geschafft!" : ""}`, "win");
+      leitfaden.markNeu(x.schritt.id);
+      app.renderHud();
+    }
+    // Morning report once per night, when nothing else is on screen (not during a fight or journey)
+    if (g.s.nacht && g.s.nacht.day !== nachtGezeigt && !g.s.lost && !view?.blocking() && !document.querySelector(".seite,.titel,.kampf,.lost")) {
+      nachtGezeigt = g.s.nacht.day;
+      morgenBericht(g, g.s.nacht);
     }
     harvestAchievements();
     renderTimer += dt;

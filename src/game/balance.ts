@@ -8,7 +8,7 @@ export const BALANCE = {
   brewMinutes: 20,
   probeMinutes: 10,
   /** Starting stock per ring-0 material. */
-  startStock: 4,
+  startStock: 6,
   /** Materials regrow at their source each dawn (ring 0 village sources). */
   sourceRefill: 2,
   sourceMax: 6,
@@ -35,8 +35,6 @@ export const BALANCE = {
   fogLossLevel: 10,
   /** Per night: base creep, per overdue request, per fog-calling brew, per working lamp (negative). */
   fogBase: 1,
-  /** The first nights are calm: the base creep starts after this many nights (a first-time keeper needs time to find a ward). */
-  calmNights: 2,
   fogPerOverdue: 1,
   fogPerCall: 1,
   fogPerLamp: -1,
@@ -60,4 +58,8 @@ export const BALANCE = {
   trustOverdue: -20,
   /** Codex: clarity (fog relief) per confirmed law. */
   codexRelief: 1,
+  /** First days (einstieg.ts): nights the old master's lamp still burns at the start (0 = none), coins per
+   *  "Erster Schritt", extra coins when all are done, and the share of amount guesses on the master's note that must
+   *  hold a lamp (higher = more amounts written down, easier). */
+  einstieg: { meisterNaechte: 2, lohn: 2, lohnAlle: 5, zettelTreffer: 0.25 },
 } as const;
