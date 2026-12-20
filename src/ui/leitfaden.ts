@@ -87,7 +87,7 @@ export function morgenBericht(g: Game, b: NachtBericht) {
     : `Der Nebel steht still bei ${b.fogAfter} von ${BALANCE.fogLossLevel}.`;
   const teile = h("ul", "teile", ...b.teile.map((t) => h("li", "", h("span", "", t.text), h("strong", t.n > 0 ? "rise" : "fall", t.n > 0 ? `+${t.n}` : String(t.n)))));
   const lines: (string | Node)[] = [h("p", `bilanz ${delta > 0 ? "danger" : "success"}`, bilanz), teile];
-  if (b.lampsFlickered) lines.push(`${b.lampsFlickered === 1 ? "Eine Laterne flackerte" : `${b.lampsFlickered} Laternen flackerten`} und half nicht. Am Pfahl steht, warum.`);
+  if (b.lampsFlickered) lines.push(`${b.lampsFlickered === 1 ? "Eine Laterne flackerte und half nicht" : `${b.lampsFlickered} Laternen flackerten und halfen nicht`}. Am Pfahl steht, warum.`);
   if (b.burnedOut) lines.push(`${b.burnedOut === 1 ? "Eine Laterne ist" : `${b.burnedOut} Laternen sind`} heruntergebrannt.`);
   if (b.expired) lines.push("Wer zu lange wartet, verliert das Vertrauen. Achte auf die roten Ausrufezeichen.");
   if (b.lost.length) lines.push(h("p", "danger", `Fort im Nebel: ${b.lost.join(", ")}.`));
@@ -145,7 +145,7 @@ export function hilfe(g: Game) {
     "Gehen: WASD oder Pfeiltasten, oder hinklicken. Benutzen: E (oder auf den Ort klicken).",
     "Bücher: N Notizbuch · Q Anliegen · L Leute · I Inventar · P Protokoll · Esc schließt.",
     "Leute: E bei jemandem öffnet ein Gespräch. Rede jeden Tag, hilf ihnen, und sieh hin, was sie zu welcher Stunde tun (? über dem Kopf). Wer dir vertraut, erzählt mehr und bringt dir etwas (+).",
-    "Zeit: Umschalt+Leertaste Pause · T Zeit schneller (1×, 2×, 4×). Ein Tag dauert 10 Minuten.",
+    "Zeit: Umschalt+Leertaste Pause · T Zeit schneller (1×, 2×, 4×) · Z ab der Dämmerung bis zum Morgen warten. Ein Tag dauert 10 Minuten.",
     "Brauen: an der Werkbank Zutaten anklicken (Reihenfolge zählt), Gefäß wählen, Brauen. Nur ein Fläschchen mit Zeichen wirkt.",
     "Zeichen lernen: Gib ein Fläschchen mit Zeichen einer Person, deren Leiden passen könnte. Wirkt es, weißt du, was das Zeichen bedeutet.",
     "Nebel: steigt jede Nacht um 1, mehr für abgelaufene Anliegen. Jede Laterne, die nachts hält, senkt ihn um 1. Halten genug, öffnet sich der nächste Ring.",
