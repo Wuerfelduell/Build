@@ -13,17 +13,19 @@ import { Notebook } from "./notizbuch.ts";
 import { Books } from "./buecher.ts";
 import { WorldControls } from "./weltbedienung.ts";
 import type { View } from "./views.ts";
+import { Gespraech, chronikBuch } from "./gespraech.ts";
+import type { Antwort } from "../game/gespraech.ts";
 
 /** Books are carried and open anywhere; every other screen belongs to one station and opens only there. */
-export type Book = "notizbuch" | "anliegen" | "inventar" | "protokoll";
-export type StationScreen = "werkbank" | "kessel" | "verarbeiten" | "flamme" | "messen" | "beet" | "sammeln" | "laden" | "laternen" | "lehrbuch";
+export type Book = "notizbuch" | "anliegen" | "leute" | "inventar" | "protokoll";
+export type StationScreen = "werkbank" | "kessel" | "verarbeiten" | "flamme" | "messen" | "beet" | "sammeln" | "laden" | "laternen" | "lehrbuch" | "gespraech";
 export type Tab = Book | StationScreen;
 const TABS: readonly [Book,string,string,IconName][] = [
-  ["notizbuch","Notizbuch","N","book"],["anliegen","Anliegen","Q","hand"],["inventar","Inventar","I","flask"],["protokoll","Protokoll","P","log"]
+  ["notizbuch","Notizbuch","N","book"],["anliegen","Anliegen","Q","hand"],["leute","Leute","L","eye"],["inventar","Inventar","I","flask"],["protokoll","Protokoll","P","log"]
 ];
 const STATION_SCREEN: Record<StationId, Tab> = {
   werkbank: "werkbank", feuer: "flamme", regal: "inventar", instrumente: "messen", beet: "beet", brunnen: "sammeln",
-  kraemer: "laden", laterne: "laternen", lehrbuch: "lehrbuch", haus: "anliegen",
+  kraemer: "laden", laterne: "laternen", lehrbuch: "lehrbuch", haus: "gespraech",
   braukessel: "kessel", moerser: "verarbeiten", feuerschale: "verarbeiten", bottich: "verarbeiten", destille: "verarbeiten", eiskiste: "verarbeiten", grabkiste: "verarbeiten", mondfenster: "verarbeiten",
 };
 const isBook = (t: Tab): t is Book => TABS.some(([b]) => b === t);
@@ -131,12 +133,12 @@ export class App {
   }
   /** Talking to someone: their requests on top, marked. */
   private focus:string|null=null;
-  talkTo(villagerId:string){
+  talkTo(villagerId:string, at:{x:number;y:number;index?:number}, auftakt:readonly Antwort[]=[]){
     this.focus=villagerId;
-    this.open("anliegen");
-    const card=this.body.querySelector<HTMLElement>(".card.focus");
-    if(card)card.scrollIntoView({block:"start"});
+    this.gespraech.beginne(villagerId,auftakt);
+    this.openStation("haus",at);
   }
+  private gespraech=new Gespraech();
   /** Opens a book. Station screens cannot be opened this way: only by standing at the station (openStation). */
   open(tab:Tab){
     if(!isBook(tab))return;
@@ -209,7 +211,7 @@ export class App {
     };
     const screen=({werkbank:()=>this.bench.render(view),kessel:()=>kettleScreen(view),flamme:()=>this.bench.fire(view),notizbuch:()=>this.notebook.render(view),anliegen:()=>this.books.requests(view,this.focus),inventar:()=>this.books.inventory(view),
       beet:()=>this.books.bed(view,this.station?.index??0),verarbeiten:()=>this.books.processing(view,this.station?.id??"moerser"),sammeln:()=>this.books.gather(view),laden:()=>this.books.shop(view),messen:()=>this.books.measure(view),
-      laternen:()=>this.books.lamps(view),lehrbuch:()=>this.books.textbook(view),protokoll:()=>this.books.log(view)} as Record<Tab,()=>HTMLElement>)[this.tab]();
+      laternen:()=>this.books.lamps(view),lehrbuch:()=>this.books.textbook(view),gespraech:()=>this.gespraech.render(view,(vw,f)=>this.books.requests(vw,f,true)),leute:()=>chronikBuch(view),protokoll:()=>this.books.log(view)} as Record<Tab,()=>HTMLElement>)[this.tab]();
     this.body.replaceChildren(screen);
     for(const el of this.body.querySelectorAll<HTMLDetailsElement>("details[data-control]"))el.open=this.archiveOpen.has(el.dataset.control!);
     this.body.scrollTop=top;

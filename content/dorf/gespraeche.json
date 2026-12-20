@@ -1,0 +1,160 @@
+{
+  "_info": "Gesprächstexte pro Bewohner (src/game/gespraech.ts). thema: wonach du fragst, wenn du nachbohrst (die Antwort ist standingLie.claim). beichte: was sie sagen, wenn du ihnen die Lüge vorhältst und sie dir genug vertrauen. abwehr: wenn nicht. erzaehlt: pro Geheimnis der Satz, mit dem sie es dir selbst erzählen (danach steht der Geheimnistext im Protokoll).",
+  "bewohner:agnes-ruoff": {
+    "thema": "Fragen, woher sie kommt",
+    "beichte": "Gut. Aus dem Dorf hinter dem zweiten Ring. Ich war die Letzte. Ich bin nicht vor dem Nebel weg. Ich bin weg, als er wieder ging. Er hat nichts übrig gelassen, was mich halten konnte. Schreib das nicht auf.",
+    "abwehr": "Süden. Hab ich gesagt. Der Befund ändert sich nicht, nur weil du ihn noch mal ansiehst.",
+    "erzaehlt": {
+      "woher": "Du willst es wissen. Gut. Ich sag es einmal.",
+      "die-kinder": "Elf Knoten. Fass sie nicht an. Ich zähl sie jeden Abend, damit keiner fehlt."
+    }
+  },
+  "bewohner:ambros-zehnder": {
+    "thema": "Nach der Glocke fragen",
+    "beichte": "Ich hab sie abgenommen. Ich. Mit dem Seil, an dem sie hing. Jedes Mal, wenn sie geschlagen hat, war morgens ein Haus weniger. Also hab ich sie in den Brunnen gelassen. Und jetzt schlägt sie da unten. Einmal. Ganz dumpf. Ich zähl mit. Ordnung muss sein.",
+    "abwehr": "Für Kanonen, hab ich gesagt! Wer was anderes behauptet, lügt vor dem Altar. Raus.",
+    "erzaehlt": {
+      "die-glocke": "Hörst du's auch? Nein. Natürlich nicht. Dann hör zu, was ich höre.",
+      "die-seiten": "Der Stein. Du hast mich gesehen. Gut. Unter dem Stein liegen Seiten. Ich kann sie nicht lesen. Ich will sie nicht lesen."
+    }
+  },
+  "bewohner:gerlinde-haas": {
+    "thema": "Nach dem Eisengeschmack im Brunnen fragen",
+    "beichte": "Ach, Schätzchen. Ja. Ich hab was reingekippt, vor dem Winter. Damit die Leute zu mir kommen statt zum Brunnen. Hatte es von einem Händler mit grünem Wagen. Der kam nie wieder. Und das Wasser schmeckt seitdem nach Blut. Noch ein Bier?",
+    "abwehr": "Frost in den Steinen, Schätzchen. Willst du was trinken, oder willst du mir das Geschäft verderben?",
+    "erzaehlt": {
+      "das-wasser": "Setz dich. Nein, da nicht. Da hört der Wendelin mit. Hier.",
+      "das-schankbuch": "Du willst wissen, was ich nachts schreibe? Was die Leute erzählen, wenn sie zu viel hatten. Mit Datum. Irgendwer muss sich erinnern."
+    }
+  },
+  "bewohner:hieronymus-strobl": {
+    "thema": "Fragen, wer das Urteil geschrieben hat",
+    "beichte": "Zu Protokoll: Der Schreiber hat geschrieben. Der Schreiber hat das Urteil geschrieben, Aktenzeichen fehlt, Datum unleserlich. Eine ganze Gegend, zum Vergessen. Ich hab die Abschrift. Das Siegel ist ganz. Wo es liegt, wagt sich der Nebel nicht hin. Ich schlafe darauf.",
+    "abwehr": "Aktenkundig ist: Ich schreibe auf, was gesagt wird. Sonst nichts. Die Sitzung ist geschlossen.",
+    "erzaehlt": {
+      "das-urteil": "Nachts les ich es noch einmal. Ohne das Siegel zu brechen. Man kann es durch das Papier lesen, wenn die Lampe richtig steht.",
+      "die-zweite-abschrift": "Es gibt eine zweite. Darauf steht ein Name, den du kennst. Ein Versehen. Bestimmt ein Versehen."
+    }
+  },
+  "bewohner:jost-imhof": {
+    "thema": "Fragen, was im Holz war",
+    "beichte": "Im Holz. Holz. Ich war nicht ich, als ich rauskam. Ich weiß nicht, wer reingegangen ist. Ich weiß nur: Der andere steht noch draußen. Er wartet, dass ich Platz mache. Links vom dritten Stein. Da steht er.",
+    "abwehr": "Verlaufen. Verlaufen. Drei Tage. Mehr war nicht.",
+    "erzaehlt": {
+      "die-karten": "Morgens ist Lehm unter meinen Nägeln. Walburga sagt nichts. Sie wischt den Boden, bevor ich aufsteh.",
+      "der-andere": "Manchmal hör ich mich draußen reden. Mit meiner Stimme. Aber ich bin doch hier."
+    }
+  },
+  "bewohner:kaspar-imhof": {
+    "thema": "Fragen, wo er die Ziegen grasen lässt",
+    "beichte": "Also, eigentlich am Nebelrand. Da ist das Gras süßer. Und eine kommt immer trocken zurück, auch wenn's regnet. Ich hab ihr einen Namen gegeben. Den sag ich aber nicht. Sie hört nur auf den.",
+    "abwehr": "Also, hinterm Stall. Immer. Du kannst sie ja zählen. Sind alle da. Glaub ich.",
+    "erzaehlt": {
+      "der-pfiff": "Also, wenn ich pfeife, kommen alle. Die eine kommt aber von der falschen Seite. Aus dem Weißen.",
+      "der-schatten": "Also, versprich, dass du's der Mama nicht sagst. Mein Schatten. Der bleibt manchmal stehen."
+    }
+  },
+  "bewohner:kunigunde-pfister": {
+    "thema": "Fragen, woher das Mehl kommt",
+    "beichte": "Ach, Krümelchen. Von der Krämerin kommt es. Und keiner weiß, wo Korn wächst. Ich hab einmal einen Fingernagel drin gefunden. Einen ganzen. Mit Erde drunter. Ich hab weitergebacken. Das Dorf muss essen. Iss du auch was.",
+    "abwehr": "Gutes Mehl, Schätzchen. Riech mal. Riecht nach Mühle. Nach nichts sonst.",
+    "erzaehlt": {
+      "das-kleine-brot": "Das kleine Brot ohne Salz. Das ist nicht für uns. Frag nicht, für wen. Ich frag auch nicht mehr.",
+      "das-mehl": "Komm näher. Riech. Riechst du die Erde? Ich riech sie jeden Morgen."
+    }
+  },
+  "bewohner:leonhard-eisele": {
+    "thema": "Fragen, wofür er die vielen Nägel braucht",
+    "beichte": "WAS? Ach so. Ja. Wenn ein Haus am Rand kippt, geh ich vorher hin. Nagel die Tür zu. Von außen. Damit der Nebel draußen bleibt. Einmal war noch wer drin. Ich hab's gehört. Ich hab weitergeschlagen. Ein Nagel ist ein Nagel.",
+    "abwehr": "Nägel braucht man immer! Särge, Dächer, Türen! Was willst du noch?",
+    "erzaehlt": {
+      "die-schwelle": "Dreihundertzwölf. Einen jede Nacht. Die eine Nacht, wo ich's vergessen hab, hat's geklopft. Von innen. An meiner Kammertür.",
+      "die-tueren": "Du hast mich mit dem Hammer gesehen. Am Rand. Nachts. Gut. Dann sag ich's dir."
+    }
+  },
+  "bewohner:mechthild-raitz": {
+    "thema": "Nach ihrer Laterne fragen",
+    "beichte": "Kein Docht. Ein Finger. Vom Laternenhaus bei uns. In der Nacht, als das Licht ausging, hab ich ihn mitgenommen. Solange er nicht brennt, findet er mich nicht. Der Nebel. Mach sie nicht an. Nie.",
+    "abwehr": "Kaputt. Von meiner Mutter. Fertig.",
+    "erzaehlt": {
+      "der-docht": "Du hast reingesehen. Dann weißt du es halb. Die andere Hälfte sag ich dir.",
+      "ihr-dorf": "Bei uns hab ich die Lampen angezündet. Alle. Bis auf eine. Ich war müde. Am Morgen war nur noch ich da."
+    }
+  },
+  "bewohner:ottilie-brandauer": {
+    "thema": "Fragen, wann der Wagen das letzte Mal kam",
+    "beichte": "Gewicht ist Gewicht. Der Wagen kommt nicht. Ich hol es aus den Häusern, die der Nebel genommen hat. Morgens, wenn er dünn ist. In meinem Buch stehen die Namen, wem es gehört hat. Ich bin die Einzige, die sie noch weiß. Irgendwer muss die Schulden führen.",
+    "abwehr": "Jeden Frühling, war immer so. Willst du was kaufen oder nur die Waage anstarren?",
+    "erzaehlt": {
+      "die-ware": "Du warst früh auf. Du hast mich am Rand gesehen, mit dem Korb. Setz dich. Ich rechne dir das vor.",
+      "der-gruene-wagen": "Der mit dem grünen Wagen. Lorenz. Mein Mann. Er hat das Zeug nur mit Handschuhen angefasst. Das sagt doch alles."
+    }
+  },
+  "bewohner:walburga-imhof": {
+    "thema": "Fragen, ob Jost noch derselbe ist",
+    "beichte": "Schluss. Gut. Ich weiß es nicht. Die Narbe stimmt. Die Hände nicht. Ich stell ihn jeden Morgen den Leuten vor, damit er's nicht merkt. Dass ich es nicht weiß. Sag ihm nichts.",
+    "abwehr": "Wie immer, hab ich gesagt. Frag wen du willst. Schluss jetzt.",
+    "erzaehlt": {
+      "der-mann": "Du hast's gesehen, wie ich ihn anschau. Gut. Dann red ich.",
+      "das-halbe-brot": "Jeden Morgen ein halbes Brot an den Rand. Seit er zurück ist, liegt es morgens noch da. Keiner draußen will es mehr."
+    }
+  },
+  "bewohner:wendelin-faehr": {
+    "thema": "Nach dem Fluss fragen",
+    "beichte": "Da war einer. Letzte Nacht am Fluss. Hat nicht bezahlt. Sitzt seitdem hinten. Jede Nacht. Ich schlaf vorne. Frag nicht nach hinten.",
+    "abwehr": "Gibt's noch. Liegt woanders. Fährgeld?",
+    "erzaehlt": {
+      "der-letzte-fahrgast": "Hinten im Kahn. Sieh nicht hin. Er sieht zurück.",
+      "die-muenzen": "Augenmünzen. Zwei Krüge. Der Nebel gibt sie her. Ich nehm sie nur."
+    }
+  },
+  "_zurufe": {
+    "_info": "Kurze Zurufe im Vorbeigehen (Sprechblase über dem Kopf). Die Leute sagen Meister oder du. Nach Vertrauen sortiert, nachts eigene.",
+    "kalt": [
+      "(dreht sich weg)",
+      "Was glotzt du.",
+      "Geh weiter.",
+      "(spuckt aus)",
+      "Du riechst nach Werkstatt.",
+      "Der alte Meister hat wenigstens gegrüßt.",
+      "Nicht stehen bleiben. Nicht hier.",
+      "(sieht durch dich durch)"
+    ],
+    "lau": [
+      "Na.",
+      "Meister.",
+      "Wieder unterwegs?",
+      "Viel Nebel heute.",
+      "Hast du was gebraut, das hilft?",
+      "Die Lampen. Denk an die Lampen.",
+      "(nickt knapp)",
+      "Morgen wird's kälter. Sagt mein Knie."
+    ],
+    "warm": [
+      "Meister! Gut, dass du da bist.",
+      "Komm später vorbei. Ich hab was für dich.",
+      "Du siehst müde aus. Iss was.",
+      "Seit du da bist, schlaf ich besser.",
+      "Pass draußen auf dich auf.",
+      "Ich hab für dich gebetet. Oder so was Ähnliches.",
+      "(winkt dir zu)",
+      "Wenn einer das schafft, dann du."
+    ],
+    "nacht": [
+      "Hörst du das? Nein? Gut.",
+      "Geh rein. Es ist zu spät für draußen.",
+      "Jemand hat meinen Namen gerufen. Mit meiner Stimme.",
+      "(flüstert Namen, die du nicht kennst)",
+      "Nicht in die Lampen schauen. Nur daneben.",
+      "Der Brunnen. Hörst du den Brunnen?",
+      "Wie viele Häuser waren es gestern?",
+      "(zählt die Fenster und kommt jedes Mal auf eins weniger)"
+    ],
+    "vergessen": [
+      "Wer hat da drüben gewohnt? Da war doch wer.",
+      "Ich hab heut Morgen für einen mehr gedeckt. Weiß nicht, für wen.",
+      "Komisch. Ich kenn das Haus. Ich kenn nur keinen, der drin war.",
+      "Da fehlt was. Im Dorf. Wie ein Zahn."
+    ]
+  }
+}

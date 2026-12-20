@@ -11,6 +11,8 @@ import { nebelOf } from "../game/nebel.ts";
 import { DEPTH, Lighting, lichtLage, type Light } from "./licht.ts";
 import { station, usable } from "../game/stationen.ts";
 import { whereAt } from "../dorf/routine.ts";
+import { gabeWartet, verdaechtig } from "../game/gespraech.ts";
+import { Plausch } from "./plausch.ts";
 import type { Place } from "../dorf/vocab.ts";
 import { SOLID, T, TILE, findPath, fogDist, freieWege, fogRadius, makeLetzthof, makePfad, makeWerkstatt, tileAt, type Karte, type Spot } from "./karte.ts";
 import { LEUTE_FARBEN, SCALE, makeTextures } from "./platzhalter.ts";
@@ -65,7 +67,11 @@ export class WeltSzene extends Phaser.Scene {
   private lastLamps = "";
   private prompt = document.getElementById("prompt")!;
   private blockedToast = 0;
-  private nearNpc: Npc | null = null;
+  /** The villager the keeper stands next to (not only their door), see nearSpot. */
+  nearNpc: Npc | null = null;
+  private plausch = new Plausch(this);
+  /** Tile of the villager the keeper stands next to (the talk screen closes when the keeper walks away from there). */
+  npcTile(): { x: number; y: number } | null { const n = this.nearNpc; return n ? { x: Math.floor(n.sprite.x / TILE), y: Math.floor((n.sprite.y - 3) / TILE) } : null; }
   /** Place names floating over the map (fade with distance in the village, always on in the workshop). */
   private labels: { text: Phaser.GameObjects.Text; x: number; y: number; always: boolean; reach: number }[] = [];
   /** "!" over villagers (or their door) with an open request; red when it is due tonight. */
@@ -229,6 +235,9 @@ export class WeltSzene extends Phaser.Scene {
     const s = this.g.s, today = day(s);
     const want = new Map<string, boolean>();
     for (const r of s.requests) if (r.status === "open") want.set(r.villager, (want.get(r.villager) ?? false) || (r.deadline !== null && r.deadline <= today));
+    // A trust gift waiting (gespraech.ts): a "+" over people without a request
+    const asks = new Set(want.keys());
+    for (const v of s.villagers) if (!asks.has(v.id) && gabeWartet(s, v.id)) want.set(v.id, false);
     for (const [id, m] of this.marks) if (!want.has(id)) {
       // A request settled: the mark bursts into a few golden sparks instead of just vanishing
       if (m.visible) funken(this, m.x, m.y - 4, 0xd9c56a, 10);
@@ -244,7 +253,7 @@ export class WeltSzene extends Phaser.Scene {
         m = this.add.text(0, 0, "!", { fontFamily: "Georgia, serif", fontStyle: "bold", fontSize: "10px", color: "#d9c56a", stroke: "#060907", strokeThickness: 3, resolution: 4 }).setOrigin(0.5, 1).setDepth(DEPTH.ui);
         this.marks.set(n.id, m);
       }
-      m.setColor(urgent ? "#e0705f" : "#d9c56a").setVisible(true);
+      m.setText(asks.has(n.id) ? "!" : "+").setColor(urgent ? "#e0705f" : asks.has(n.id) ? "#d9c56a" : "#a7e3a0").setVisible(true);
       const bob = Math.sin(this.time.now / 300) * 1.2;
       if (n.sprite.visible) m.setPosition(n.sprite.x, n.sprite.y - n.sprite.displayHeight - 1 + bob);
       else m.setPosition((n.home.x + 0.5) * TILE, (n.home.y - 1) * TILE + bob);
@@ -270,6 +279,7 @@ export class WeltSzene extends Phaser.Scene {
 
   showDorf(at?: { x: number; y: number }) {
     this.mode = "dorf";
+    this.plausch.weg();
     const s = this.g.s;
     const k = makeLetzthof(s.seed, s.villagers.length, s.beds.length);
     this.builtFor = s.villagers.length;
@@ -503,6 +513,8 @@ export class WeltSzene extends Phaser.Scene {
     if (this.mode === "dorf") this.leben.update(time, dt, this.players[0] ? { x: this.players[0].sprite.x, y: this.players[0].sprite.y } : null, this.lighting.lage.grad);
     this.updateLabels();
     if (this.mode === "dorf") this.updateMarks();
+    if (this.mode === "dorf") this.plausch.update(time, this.g.s, this.g.c, this.npcs, this.players[0] ? { x: this.players[0].sprite.x, y: this.players[0].sprite.y } : null, this.hooks.blocking());
+    else this.plausch.weg();
     this.updatePrompt();
   }
 
@@ -678,6 +690,9 @@ export class WeltSzene extends Phaser.Scene {
       label = this.g.c.villagers.find((x) => x.id === v?.id)?.name ?? label;
       // What the person is doing right now (routine), when you stand next to them
       if (this.nearNpc?.does) label += ` · ${this.nearNpc.does}`;
+      // Something odd at this hour that the keeper has not noticed yet (gespraech.ts: talk to note it)
+      const def = this.nearNpc && this.g.c.villagers.find((x) => x.id === this.nearNpc!.id);
+      if (def && verdaechtig(this.g.s, def)) label += " (?)";
     }
     this.prompt.textContent = `E: ${label}`;
     this.prompt.hidden = false;
