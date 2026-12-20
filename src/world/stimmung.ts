@@ -157,40 +157,47 @@ type Teil = { img: Phaser.GameObjects.Image; x: number; y: number; ph: number; s
 export class Irrlichter {
   private teile: Teil[] = [];
   private art = "";
+  /** Where motes may be seen (the workshop room); null = anywhere. */
+  feld: Phaser.Geom.Rectangle | null = null;
 
   constructor(private scene: Phaser.Scene) {}
 
-  update(time: number, dt: number, art: "dorf" | "pfad" | "keine", nacht: number, ziel?: { x: number; y: number }) {
+  update(time: number, dt: number, art: "dorf" | "pfad" | "werkstatt" | "keine", nacht: number, ziel?: { x: number; y: number }) {
     if (art !== this.art) {
       this.art = art;
       for (const t of this.teile) t.img.destroy();
       this.teile = [];
       if (art === "keine") return;
-      const n = art === "pfad" ? 9 : 16;
+      const n = art === "pfad" ? 9 : art === "werkstatt" ? 12 : 16;
       const v = this.scene.cameras.main.worldView;
       for (let i = 0; i < n; i++) {
-        const img = this.scene.add.image(0, 0, "staub").setBlendMode(Phaser.BlendModes.ADD).setDepth(DEPTH.dark + 1).setTint(art === "pfad" ? 0xc8e8d8 : 0xd8e070);
+        const img = this.scene.add.image(0, 0, "staub").setBlendMode(Phaser.BlendModes.ADD).setDepth(DEPTH.dark + 1).setTint(art === "pfad" ? 0xc8e8d8 : art === "werkstatt" ? 0xf0e0c0 : 0xd8e070);
         this.teile.push({ img, x: v.x + Math.random() * Math.max(320, v.width), y: v.y + Math.random() * Math.max(200, v.height), ph: Math.random() * 6, sp: 0.5 + Math.random() });
       }
     }
     if (art === "keine") return;
     const v = this.scene.cameras.main.worldView;
     // Fireflies only at night; the wisps on the path are always there, brighter in the dark
-    const sicht = art === "pfad" ? 0.35 + 0.65 * nacht : Math.max(0, nacht * 1.4 - 0.4);
+    // Dust in the workshop floats in the daylight from the windows
+    const sicht = art === "pfad" ? 0.35 + 0.65 * nacht : art === "werkstatt" ? 0.15 + 0.35 * (1 - nacht) : Math.max(0, nacht * 1.4 - 0.4);
     for (const t of this.teile) {
       t.x += Math.sin(time * 0.0006 * t.sp + t.ph) * 8 * dt;
-      t.y += Math.cos(time * 0.0005 * t.sp + t.ph * 2) * 6 * dt - (art === "dorf" ? 2 * dt : 0);
+      const k = art === "werkstatt" ? 0.35 : 1;
+      t.x -= Math.sin(time * 0.0006 * t.sp + t.ph) * 8 * dt * (1 - k);
+      t.y += Math.cos(time * 0.0005 * t.sp + t.ph * 2) * 6 * dt * k - (art === "dorf" ? 2 * dt : 0);
       // Wisps drift towards the keeper, slowly, and shy away when close
       if (art === "pfad" && ziel) {
         const dx = ziel.x - t.x, dy = ziel.y - 10 - t.y, d = Math.hypot(dx, dy) || 1;
         const k = d > 40 ? 3 : -6;
         t.x += (dx / d) * k * dt; t.y += (dy / d) * k * dt;
       }
-      if (v.width && (t.x < v.x - 30 || t.x > v.right + 30 || t.y < v.y - 30 || t.y > v.bottom + 30)) {
-        t.x = v.x + Math.random() * v.width; t.y = v.y + Math.random() * v.height;
+      const r = this.feld ?? v, m = this.feld ? 0 : 30;
+      if (r.width && (t.x < r.x - m || t.x > r.right + m || t.y < r.y - m || t.y > r.bottom + m)) {
+        t.x = r.x + Math.random() * r.width; t.y = r.y + Math.random() * r.height;
       }
       const blink = 0.5 + 0.5 * Math.sin(time * 0.002 * t.sp + t.ph * 5);
-      t.img.setPosition(t.x, t.y).setScale(art === "pfad" ? 0.9 + blink * 0.4 : 0.45 + blink * 0.25).setAlpha(sicht * (art === "pfad" ? 0.25 + 0.35 * blink : blink * 0.9));
+      const sc = art === "pfad" ? 0.9 + blink * 0.4 : art === "werkstatt" ? 0.25 + blink * 0.1 : 0.45 + blink * 0.25;
+      t.img.setPosition(t.x, t.y).setScale(sc).setAlpha(sicht * (art === "pfad" ? 0.25 + 0.35 * blink : art === "werkstatt" ? 0.4 + 0.4 * blink : blink * 0.9));
     }
   }
 }
