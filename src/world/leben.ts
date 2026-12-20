@@ -9,7 +9,7 @@ type Tier = {
   img: Phaser.GameObjects.Image; art: string; ziel: { x: number; y: number } | null; warte: number; tempo: number;
   hops: number; nacht: boolean; tag: boolean; flieht: number;
 };
-type Wipp = { img: Phaser.GameObjects.Image; frames: string[]; ph: number; ms: number };
+type Wipp = { img: Phaser.GameObjects.Image; frames: string[]; ph: number; ms: number; i?: number };
 
 /** Which animals live in Letzthof, and when they are out. Ravens and rats belong to the dark and the fog. */
 const TIERE: { art: string; n: number; tag: boolean; nacht: boolean; tempo: number }[] = [
@@ -70,7 +70,10 @@ export class Leben {
 
   update(time: number, dt: number, keeper: { x: number; y: number } | null, nacht: number) {
     if (!this.k) return;
-    for (const w of this.wipp) w.img.setTexture(w.frames[Math.floor(time / w.ms + w.ph) % w.frames.length]!);
+    for (const w of this.wipp) {
+      const i = Math.floor(time / w.ms + w.ph) % w.frames.length;
+      if (i !== w.i) { w.i = i; w.img.setTexture(w.frames[i]!); }
+    }
     for (const c of this.kamine) {
       if (time < c.next) continue;
       c.next = time + 380 + Math.random() * 260;
