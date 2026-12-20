@@ -29,3 +29,12 @@
 /* Theory sentence: the blanks sit in the line like words, so it reads as one sentence ("Rost macht Farbe rot.") */
 .sentence select {min-height:28px; padding:0 4px; font-size:.86rem; border-width:6px; border-image-width:8px; min-width:0; width:auto}
 .sentence {line-height:2.1}
+
+/* Textbook: a written page spans the whole row and glows; locked pages are small tiles, so the shelf of 36 does not bury what you know */
+.lehr-pages {grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); grid-auto-flow:dense}
+.lehr-page.written {grid-column:1/-1; min-height:0; box-shadow:inset 0 0 18px rgba(217,197,106,.08)}
+.lehr-page.locked {min-height:0; padding:7px 6px; text-align:center; opacity:.8}
+.lehr-page.locked .locked-message {--size:20px; gap:2px}
+.lehr-page.locked .locked-message > span:not(.small) {display:none}
+.lehr-page.locked .locked-message .small {font-size:.68rem}
+.lehr-page.locked > .small {font-size:.7rem}
