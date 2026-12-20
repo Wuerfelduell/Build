@@ -8,7 +8,7 @@ export const BALANCE = {
   brewMinutes: 20,
   probeMinutes: 10,
   /** Starting stock per ring-0 material. */
-  startStock: 4,
+  startStock: 6,
   /** Materials regrow at their source each dawn (ring 0 village sources). */
   sourceRefill: 2,
   sourceMax: 6,
@@ -58,4 +58,8 @@ export const BALANCE = {
   trustOverdue: -20,
   /** Codex: clarity (fog relief) per confirmed law. */
   codexRelief: 1,
+  /** First days (einstieg.ts): nights the old master's lamp still burns at the start (0 = none), coins per
+   *  "Erster Schritt", extra coins when all are done, and the share of amount guesses on the master's note that must
+   *  hold a lamp (higher = more amounts written down, easier). */
+  einstieg: { meisterNaechte: 2, lohn: 2, lohnAlle: 5, zettelTreffer: 0.25 },
 } as const;
