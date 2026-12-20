@@ -1,5 +1,5 @@
 import { zettelHinweis } from "../game/einstieg.ts";
-import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, POTENCY_LABEL, PROCESS_LABEL, TUNING, VESSELS, type EffectId } from "../magic/index.ts";
+import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, MOON_LABEL, POTENCY_LABEL, PROCESS_LABEL, TUNING, VESSELS, WEATHER_LABEL, type EffectId } from "../magic/index.ts";
 import { station, type StationId } from "../game/stationen.ts";
 import { processMaterial, unkey } from "../game/verarbeiten.ts";
 import { BALANCE } from "../game/balance.ts";
@@ -179,8 +179,15 @@ export class Books {
     const learnt=bannErkannt(s,rated.filter(r=>r.rank<=1).map(r=>r.p));
     if(learnt)queueMicrotask(()=>v.changed(learnt,"win"));
     const frameName=(id:string)=>VESSELS.find(x=>x.id===id)?.name??id;
+    // Lamps burn several nights, and weather and moon change: say where a holding lamp would give way
+    const weak=(p:typeof s.potions[number],frame:string)=>{
+      const w=(Object.keys(WEATHER_LABEL) as (keyof typeof WEATHER_LABEL)[]).filter(x=>!lampTest(s,p,frame,{...cond,weather:x})).map(x=>WEATHER_LABEL[x]);
+      const m=(Object.keys(MOON_LABEL) as (keyof typeof MOON_LABEL)[]).filter(x=>!lampTest(s,p,frame,{...cond,moon:x})).map(x=>MOON_LABEL[x]);
+      const all=[...w.map(x=>x==="klar"?"klarem Himmel":x),...m.map(x=>x==="zunehmend"?"zunehmendem Mond":x==="abnehmend"?"abnehmendem Mond":x)];
+      return all.length?`Bei ${all.join(", ")} hielte sie nicht.`:"Hält bei jedem Wetter und Mond.";
+    };
     const rows=rated.map(({p,frame,why,rank})=>h("li","lamp-fuel "+(rank===0?"holds":rank===1?"almost":"no"),
-      h("div","lamp-fuel-text",h("strong","",p.name),h("span","dim small"," · "+potionReading(s,p)),h("p",rank===0?"success":rank===1?"notice":"dim small",rank===0?`✦ Hält heute Nacht (im ${frameName(frame)}-Gestell).`:why!),rank===0?null:(()=>{const z=zettelHinweis(s,p.exp);return z?h("p","small zettel-hinweis",z):null;})()),
+      h("div","lamp-fuel-text",h("strong","",p.name),h("span","dim small"," · "+potionReading(s,p)),h("p",rank===0?"success":rank===1?"notice":"dim small",rank===0?`✦ Hält heute Nacht (im ${frameName(frame)}-Gestell). ${weak(p,frame)}`:why!),rank===0?null:(()=>{const z=zettelHinweis(s,p.exp);return z?h("p","small zettel-hinweis",z):null;})()),
       button(rank===0?"Anzünden":"Trotzdem",()=>{const r=lightLamp(s,p.id,frame);v.changed(r.text,r.ok?"win":"fog");},{cls:rank===0?"primary":"",key:"light-"+p.id,title:`Im ${frameName(frame)}-Gestell anzünden`})));
     const holds=rated.filter(r=>r.rank===0).length;
     return card(h("h3","","Laterne anzünden"),
