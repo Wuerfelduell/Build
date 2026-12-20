@@ -1,1 +1,41 @@
 {"id":"hint.hope.unsure.00004","occasion":"hint","feeling":"hope","stance":"unsure","text":"Vielleicht hilft's dir: {Hinweis} Oder es war umgekehrt. Ich weiß es nicht mehr genau."}
+{"id":"hint.hope.sure.00044","occasion":"hint","feeling":"hope","stance":"sure","text":"Jetzt hab ich's beisammen. {Hinweis}"}
+{"id":"hint.hope.sure.00045","occasion":"hint","feeling":"hope","stance":"sure","text":"{Hinweis} Damit kannst du anfangen."}
+{"id":"hint.hope.sure.00046","occasion":"hint","feeling":"hope","stance":"sure","text":"Ich weiß, wo du weiterkommst. {Hinweis}"}
+{"id":"hint.hope.sure.00047","occasion":"hint","feeling":"hope","stance":"sure","text":"Probier den Gedanken morgen bei Licht. {Hinweis}"}
+{"id":"hint.hope.sure.00048","occasion":"hint","feeling":"hope","stance":"sure","text":"{Hinweis} Schreib's auf die freie Seite."}
+{"id":"hint.hope.sure.00049","occasion":"hint","feeling":"hope","stance":"sure","text":"Vielleicht macht dir das Mut. {Hinweis}"}
+{"id":"hint.hope.sure.00050","occasion":"hint","feeling":"hope","stance":"sure","text":"{Hinweis} Ich seh schon, du hast eine Idee."}
+{"id":"hint.hope.sure.00051","occasion":"hint","feeling":"hope","stance":"sure","text":"Wir haben noch was in der Hand. {Hinweis}"}
+{"id":"hint.hope.sure.00052","occasion":"hint","feeling":"hope","stance":"sure","text":"Seit ich's weiß, wart ich gern auf den Morgen. {Hinweis}"}
+{"id":"hint.hope.sure.00053","occasion":"hint","feeling":"hope","stance":"sure","text":"{Hinweis} Den Rest findest du selber."}
+{"id":"hint.hope.sure.00054","occasion":"hint","feeling":"hope","stance":"sure","text":"Was mir damals weiterhalf, geb ich dir mit. {Hinweis}"}
+{"id":"hint.hope.sure.00055","occasion":"hint","feeling":"hope","stance":"sure","text":"Ein Anfang ist gemacht. {Hinweis}"}
+{"id":"hint.hope.sure.00056","occasion":"hint","feeling":"hope","stance":"sure","text":"{Hinweis} Hast du jetzt ein Bild davon?"}
+{"id":"hint.hope.sure.00057","occasion":"hint","feeling":"hope","stance":"sure","text":"Das hab ich lang für einen guten Tag aufgehoben. {Hinweis}"}
+{"id":"hint.hope.sure.00058","occasion":"hint","feeling":"hope","stance":"sure","text":"{Hinweis} Da lohnt sich das Wachbleiben.","tags":["money"]}
+{"id":"hint.hope.sure.00059","occasion":"hint","feeling":"hope","stance":"sure","text":"Nimm das mit in die Werkstatt. {Hinweis}","tags":["workshop"]}
+{"id":"hint.hope.sure.00060","occasion":"hint","feeling":"hope","stance":"sure","text":"{Hinweis} Wenn uns was weiterbringt, dann das."}
+{"id":"hint.hope.sure.00061","occasion":"hint","feeling":"hope","stance":"sure","text":"Ich pass schon lange auf, wenn du arbeitest. {Hinweis}"}
+{"id":"hint.hope.sure.00062","occasion":"hint","feeling":"hope","stance":"sure","text":"Hab endlich Worte dafür. {Hinweis}"}
+{"id":"hint.hope.sure.00063","occasion":"hint","feeling":"hope","stance":"sure","text":"{Hinweis} Bald kannst du's andern zeigen."}
+{"id":"hint.hope.sure.00064","occasion":"hint","feeling":"hope","stance":"sure","text":"Es geht doch weiter. {Hinweis}"}
+{"id":"hint.hope.sure.00065","occasion":"hint","feeling":"hope","stance":"sure","text":"{Hinweis} Hörst du, was da für uns drinsteckt?"}
+{"id":"hint.hope.sure.00066","occasion":"hint","feeling":"hope","stance":"sure","text":"Merken wir's uns beide. {Hinweis}"}
+{"id":"hint.hope.sure.00067","occasion":"hint","feeling":"hope","stance":"sure","text":"Da hab ich mich zum ersten Mal wieder gefreut. {Hinweis}"}
+{"id":"hint.hope.sure.00068","occasion":"hint","feeling":"hope","stance":"sure","text":"{Hinweis} Mach ein ordentliches Zeichen daneben."}
+{"id":"hint.hope.sure.00069","occasion":"hint","feeling":"hope","stance":"sure","text":"Für den nächsten Anlauf weiß ich was. {Hinweis}"}
+{"id":"hint.hope.sure.00070","occasion":"hint","feeling":"hope","stance":"sure","text":"{Hinweis} Jetzt gibst du doch nicht auf?"}
+{"id":"hint.hope.sure.00071","occasion":"hint","feeling":"hope","stance":"sure","text":"Bis hierher komm ich schon allein. {Hinweis}"}
+{"id":"hint.hope.sure.00072","occasion":"hint","feeling":"hope","stance":"sure","text":"Ich freu mich drauf, was du daraus machst. {Hinweis}"}
+{"id":"hint.hope.sure.00073","occasion":"hint","feeling":"hope","stance":"sure","text":"{Hinweis} Das wollt ich dir als Erstes erzählen."}
+{"id":"hint.hope.sure.00074","occasion":"hint","feeling":"hope","stance":"sure","text":"Halt deinen Platz im Buch fest. {Hinweis}"}
+{"id":"hint.hope.sure.00075","occasion":"hint","feeling":"hope","stance":"sure","text":"{Hinweis} Vielleicht sind wir morgen klüger als gestern."}
+{"id":"hint.hope.sure.00076","occasion":"hint","feeling":"hope","stance":"sure","text":"So hab ich den Dreh gefunden. {Hinweis}"}
+{"id":"hint.hope.sure.00077","occasion":"hint","feeling":"hope","stance":"sure","text":"Jetzt fehlt dir ein Stück weniger. {Hinweis}"}
+{"id":"hint.hope.sure.00078","occasion":"hint","feeling":"hope","stance":"sure","text":"{Hinweis} Dein Blick wird schon heller.","tags":["money"]}
+{"id":"hint.hope.sure.00079","occasion":"hint","feeling":"hope","stance":"sure","text":"Rück die Lampe her, ich zeig's dir gleich. {Hinweis}"}
+{"id":"hint.hope.sure.00080","occasion":"hint","feeling":"hope","stance":"sure","text":"{Hinweis} Wenn du's weitergibst, lern ich den Rest dazu."}
+{"id":"hint.hope.sure.00081","occasion":"hint","feeling":"hope","stance":"sure","text":"Ausgerechnet ich kann dir dabei helfen. {Hinweis}"}
+{"id":"hint.hope.sure.00082","occasion":"hint","feeling":"hope","stance":"sure","text":"Einmal richtig aufgepasst und schon hab ich was für dich. {Hinweis}"}
+{"id":"hint.hope.sure.00083","occasion":"hint","feeling":"hope","stance":"sure","text":"{Hinweis} Das wird dir noch zugutekommen."}
