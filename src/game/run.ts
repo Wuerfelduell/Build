@@ -17,7 +17,7 @@ import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./kno
 import { zaehle } from "./statistik.ts";
 import { STATIONEN } from "./stationen.ts";
 import { gatherMinutesOf, lampNightsExtra, sourceMaxOf, sourceRefillOf } from "./ausbau.ts";
-import { lerneAusFehlschlag, meistersErbe, zettelErgaenzen, type NachtBericht, type Zettel } from "./einstieg.ts";
+import { lerneAusFehlschlag, meistersErbe, ringZettel, zettelErgaenzen, type NachtBericht, type Zettel } from "./einstieg.ts";
 import { blockiert, grenzeNacht, grenzeRuft, lampHoldsTonight, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
 
 export const SAVE_VERSION = 5;
@@ -880,6 +880,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
       if (teileNeu.length) log(s, `Ring ${s.ring}: ${teileNeu.join(" ")}`, "win");
     }
     if (c) settle(s, c);
+    ringZettel(s, c?.villagers.find((v) => v.ring === s.ring)?.name ?? null);
     const gift = BALANCE.ringGiftCoins[s.ring] ?? 0;
     if (gift) { s.coins += gift; log(s, `Die Leute legen zusammen, damit du dir neues Werkzeug kaufen kannst (${gift} Münzen).`, "win"); }
     s.achievements.push("ring");

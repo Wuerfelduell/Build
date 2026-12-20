@@ -108,6 +108,11 @@ describe("Zettel-Bot", () => {
       expect(r.ringDay!, seed).toBeLessThanOrEqual(5);
     }
   }, 120000);
+  it("each new ring's settler leaves a note whose fuel holds, so Ring 2 opens within the first week", () => {
+    const r = zettelBot("EIN-0", content, 2, 10);
+    expect(r.ringDays.length, r.why).toBe(2);
+    expect(r.ringDays[1]!).toBeLessThanOrEqual(8);
+  }, 240000);
 });
 
 import { zettelHinweis } from "../src/game/einstieg.ts";
