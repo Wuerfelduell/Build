@@ -50,7 +50,7 @@ export class Books {
       if(active&&focus===ar.villager)node.classList.add("focus");
       return node;
     };
-    const open=s.requests.filter(r=>r.status==="open").sort((a,b)=>Number(b.villager===focus)-Number(a.villager===focus));
+    const open=s.requests.filter(r=>r.status==="open").sort((a,b)=>Number(b.villager===focus)-Number(a.villager===focus)||(a.deadline??1e9)-(b.deadline??1e9));
     if(only){const mine=open.filter(r=>r.villager===focus);return h("section","requests",h("h3","",mine.length?"Anliegen":"Kein Anliegen"),...mine.map(ar=>requestCard(ar,true)),mine.length?null:h("p","small dim",(villagerOf(c,focus!)?.name.split(" ")[0]??"")+" will gerade nichts von dir. Rede trotzdem: Vertrauen wächst auch so."));}
     const root=h("section","requests",heading("Anliegen"),focus&&!open.some(r=>r.villager===focus)?h("p","notice",(villagerOf(c,focus)?.name??"Diese Person")+" hat gerade kein Anliegen an dich."):null,...open.map(ar=>requestCard(ar,true)),open.length?null:empty("Gerade bittet dich niemand um etwas. Morgen früh kommt wer."));
     for(const [status,label] of [["done","Erledigt"],["failed","Gescheitert"],["expired","Verfallen"]] as const){
