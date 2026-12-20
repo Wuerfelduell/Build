@@ -25,6 +25,9 @@ export class Bench {
   probe = false;
   last: BrewResult | null = null;
   private animate = false;
+  /** Looks only (juice.css): the step just added, and the ingredient it came from, pop once on the next render. */
+  private neuSchritt = -1;
+  private neuZutat = "";
 
   render(v: View) {
     const { g } = v, s = g.s, here = g.where === "werkstatt";
@@ -40,6 +43,8 @@ export class Bench {
     const add = (id: string, process: Process = "none") => {
       if (!enabled || this.steps.length >= max || amount(id, process) < 1 || !items.some(m => m.id === id && m.process === process)) return;
       this.steps.push({ material: id, dose: 1, process });
+      this.neuSchritt = this.steps.length - 1;
+      this.neuZutat = process === "none" ? id : id + "|" + process;
       v.refresh();
     };
     const move = (from: number, to: number) => {
@@ -48,7 +53,7 @@ export class Bench {
     };
     const ingredients = h("div", "ingredient-grid", ...items.map(m => {
       const key = m.process === "none" ? m.id : m.id + "|" + m.process;
-      const b = button("", () => add(m.id, m.process), { cls: "ingredient", disabled: !enabled || amount(m.id, m.process) < 1 || this.steps.length >= max, key: "mat-" + key });
+      const b = button("", () => add(m.id, m.process), { cls: "ingredient" + (key === this.neuZutat ? " genommen" : ""), disabled: !enabled || amount(m.id, m.process) < 1 || this.steps.length >= max, key: "mat-" + key });
       b.append(art("mat:"+m.id, "flask", m.name), h("strong", "", m.name), h("span", "quantity", String(have(s, m.id, m.process))), h("span", "small dim tags", m.tags.join(" · ")));
       b.draggable = !b.disabled;
       b.addEventListener("dragstart", e => e.dataTransfer?.setData("text/material", key));
@@ -66,7 +71,7 @@ export class Bench {
       const grab=h("span","drag-handle","⠿");
       grab.title="Schritt "+(i+1)+" ziehen";
       grab.setAttribute("aria-hidden","true");grab.draggable=enabled;
-      const li = h("li", "step", h("div","step-head",grab,h("strong", "", matName(s, st.material) + (st.process === "none" ? "" : ", " + PROCESS_LABEL[st.process]))), row(dose,
+      const li = h("li", "step" + (i === this.neuSchritt ? " neu" : ""), h("div","step-head",grab,h("strong", "", matName(s, st.material) + (st.process === "none" ? "" : ", " + PROCESS_LABEL[st.process]))), row(dose,
         button("↑", () => move(i,i-1), { disabled: i === 0, title: "Schritt nach oben", key: "up-" + i }),
         button("↓", () => move(i,i+1), { disabled: i === this.steps.length-1, title: "Schritt nach unten", key: "down-" + i }),
         button("Entfernen", () => { this.steps.splice(i,1); v.refresh(); }, {key:"rm-"+i})));
@@ -78,6 +83,7 @@ export class Bench {
       steps.append(li);
     });
     vessel.append(steps);
+    this.neuSchritt = -1; this.neuZutat = "";
     const probe = h("input"); probe.type = "checkbox"; probe.checked = this.probe; probe.dataset.control = "probe";
     probe.addEventListener("change", () => { this.probe = probe.checked; v.refresh(); });
     const lack = this.steps.some(st => amount(st.material, st.process) < 0);
@@ -110,8 +116,9 @@ export class Bench {
         // Codex brewing signs (public/art/effekte/brau_<channel>_<pos|neg>_0n.png): one per reading that showed, at most three
         const shown = obs.readings.filter(x => !x.masked && x.sign).slice(0, 3);
         const mark = h("div", `brew-mark ${tone} ${this.animate ? "steam" : ""}`, ...(shown.length ? shown.map(x => brauZeichen(x.channel, x.sign > 0)) : [icon("flask")]));
+        const frisch = this.animate;
         this.animate = false;
-        root.append(h("article", `result ${obs.backfire ? "bad" : ""}`, mark, h("h3","","Versuch " + (Math.max(0, s.facts.findIndex(f => f.id === r.fact.id)) + 1) + (obs.backfire ? " · Rückschlag" : "")),
+        root.append(h("article", `result ${obs.backfire ? "bad" : ""}${frisch ? " frisch" : ""}`, mark, h("h3","","Versuch " + (Math.max(0, s.facts.findIndex(f => f.id === r.fact.id)) + 1) + (obs.backfire ? " · Rückschlag" : "")),
           h("p", "observation" + (obs.backfire || obs.warning ? " danger" : ""),describeObservation(obs)),
           obs.backfire && obs.warning ? h("p","danger", "Vorsicht: " + obs.warning) : null,
           obs.backfire && obs.signs.length ? h("p","dim", "Zeichen: " + obs.signs.join(" · ")) : null,

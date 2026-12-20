@@ -16,7 +16,7 @@ import type { Recipe } from "./rezepte.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
 import { zaehle } from "./statistik.ts";
 import { STATIONEN } from "./stationen.ts";
-import { lerneAusFehlschlag, meistersErbe, type NachtBericht, type Zettel } from "./einstieg.ts";
+import { lerneAusFehlschlag, meistersErbe, zettelErgaenzen, type NachtBericht, type Zettel } from "./einstieg.ts";
 import { blockiert, grenzeNacht, grenzeRuft, lampHoldsTonight, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
 
 export const SAVE_VERSION = 5;
@@ -111,6 +111,8 @@ export type RunState = {
   usedLines: string[];
   /** Secrets the keeper has learned through story requests ("bewohner:<slug>#<secret>"). Optional: older saves lack it. */
   secretsKnown?: string[];
+  /** What the keeper knows about each person from talking (gespraech.ts). Optional for older saves. */
+  leute?: Record<string, import("./gespraech.ts").LeuteStand>;
   /** Rings whose boss (src/combat/wesen.ts) the keeper has beaten in this run. Optional for older saves. */
   bossesBeaten?: number[];
   /** The old master's note: the fuel of his lamp without the amounts (einstieg.ts). Optional for older saves. */
@@ -298,13 +300,13 @@ function feelingFor(v: Villager, occasion: Occasion): Feeling {
   return v.temperament === "cold" ? "indifference" : "distrust";
 }
 
-export function speak(s: RunState, c: GameContent, v: Villager, occasion: Occasion, facts: Facts, stance = "*", fresh = false): string | null {
+export function speak(s: RunState, c: GameContent, v: Villager, occasion: Occasion, facts: Facts, stance = "*", fresh = false, feeling?: Feeling): string | null {
   const rng = stream(s.seed, `voice-${s.nextId++}`);
   const used = new Set(s.usedLines);
   const before = new Set(used);
   const settlement = c.settlement?.name ?? "Letzthof";
   const f = { Siedlung: settlement, ...facts };
-  const b = pickBlock(c.blocks, { occasion, feeling: feelingFor(v, occasion), stance }, v, f, used, () => rng.next());
+  const b = pickBlock(c.blocks, { occasion, feeling: feeling ?? feelingFor(v, occasion), stance }, v, f, used, () => rng.next());
   if (!b || (fresh && before.has(b.id))) return null;
   s.usedLines = [...used].slice(-5000); // per run: a block should not repeat within a run
   return render(b, v, f, () => rng.next());
@@ -481,6 +483,7 @@ function revealSecrets(s: RunState, c: GameContent, r: Request): void {
     if (!v || !sec) continue;
     s.secretsKnown.push(key);
     log(s, `Jetzt weißt du es, über ${v.name}: ${sec.text}`, "voice");
+    s.achievements.push("geheimnis");
   }
 }
 
@@ -678,7 +681,8 @@ export function lightLamp(s: RunState, potionId: number, frame: string): { ok: b
   s.lamps.push(lamp);
   const ok = lampTest(s, p, frame);
   log(s, ok ? "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht." : "Die Laterne flackert. Ob sie die Nacht übersteht?", ok ? "win" : "fog");
-  return { ok, text: ok ? "Die Laterne hält den Nebel." : "Die Laterne wird den Nebel heute Nacht nicht halten." };
+  const zettel = ok ? zettelErgaenzen(s, p.exp) : null;
+  return { ok, text: (ok ? "Die Laterne hält den Nebel." : "Die Laterne wird den Nebel heute Nacht nicht halten.") + (zettel ? ` ${zettel}` : "") };
 }
 
 // ---------- Time ----------

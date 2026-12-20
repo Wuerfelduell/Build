@@ -14,8 +14,8 @@
 import { CHANNEL_WORDS, activeLaws, brew, makeRng, stream, templateOf, type Conditions, type EffectId, type Experiment, type Rng, type World } from "../magic/index.ts";
 import type { BrewState } from "../magic/templates/index.ts";
 import { experimentSpace } from "../magic/engine/space.ts";
-import { BEUTE, BOT, GRADE_MULT, KAMPF, QTE, WINDOW, type Grade } from "./werte.ts";
-import { BESTIARY, CURSE_TEXT, INTENT_SHORT, INTENT_TEXT, TRAITS, TRAIT_CHANCE, bossOfRing, kindById, kindsForRing, traitName, type Behaviour, type Curse, type KindDef, type PhaseDef, type Trait } from "./wesen.ts";
+import { BEUTE, BOT, GRADE_MULT, KAMPF, QTE, RHYTHMS, RING_CURVES, RING_CURVES_SANFT, WINDOW, type Grade } from "./werte.ts";
+import { ATTACK_NAME, BESTIARY, CURSE_TEXT, INTENT_SHORT, INTENT_TEXT, TRAITS, TRAIT_CHANCE, bossOfRing, kindById, kindsForRing, traitName, type Behaviour, type Curse, type KindDef, type PhaseDef, type Trait } from "./wesen.ts";
 
 /** Statuses a creature can carry (rounds left). Most come from a thrown potion's effect. */
 export type CStatus = "calm" | "bind" | "repel" | "silence" | "seal" | "reveal" | "open" | "anchor" | "lure" | "quick";
@@ -57,6 +57,8 @@ export type Creature = {
   readonly veiled: boolean;
   /** Spielart (wesen.ts TRAITS), or null. */
   readonly trait: string | null;
+  /** Name of its ordinary attack (wesen.ts `strike`). */
+  readonly strike?: string;
 };
 
 /** Options for spawning at the Nebelgrenze. */
@@ -100,23 +102,39 @@ export type Fight = {
   /** The creature's essence when it stepped out of the fog (spoils follow it, not what is left of it). */
   readonly startC: readonly number[];
   rng: Rng;
+  /** Seed of this round's blows (which axis, ring curve, rhythm): rolled with the announcement, so the telegraph can show them. */
+  aim: number;
+  /** Blows and parries of the round so far: every blow parried earns a counter-strike (Gegenschlag). */
+  turn: { blows: number; parried: number };
+  /** For the result screen and the notebook. */
+  readonly stats: FightStats;
 };
 
+export type FightStats = { taken: number; dealt: number; parries: number; dodges: number; precise: number; ripostes: number; rounds: number };
+
 export type AttackKind = "normal" | "heavy" | "echo" | "curse";
-export type Attack = { readonly axis: number; readonly sign: 1 | -1; readonly dmg: number; readonly lead: number; readonly kind: AttackKind; readonly drain: boolean };
+/**
+ * One blow. lead = ms the ring is visible before impact, gap = extra pause before the ring appears, curve = how the ring
+ * closes (werte.ts RING_CURVES). The heavy blow can't be parried, only dodged (Nebelakten: "nicht parierbar, ausweichen!").
+ */
+export type Attack = {
+  readonly axis: number; readonly sign: 1 | -1; readonly dmg: number; readonly lead: number; readonly kind: AttackKind; readonly drain: boolean;
+  readonly curve: string; readonly gap: number; readonly unparryable: boolean;
+};
 export type Defense = "parry" | "dodge" | "miss";
 type Eff = { readonly id: EffectId; readonly potency: number };
 
 // ---------- Timing (copied from Nebelakten kampfWerte.js) ----------
 
 export type Zone = { readonly center: number; readonly perfect: number; readonly good: number };
-export function makeZone(rng: () => number): Zone {
-  return { center: QTE.centerMin + rng() * QTE.centerSpan, perfect: QTE.perfect, good: QTE.good };
+export function makeZone(rng: () => number): Zone & { readonly meister: number } {
+  return { center: QTE.centerMin + rng() * QTE.centerSpan, perfect: QTE.perfect, good: QTE.good, meister: QTE.perfect * QTE.meister };
 }
 /** pos 0..1 on the bar, null = never pressed. */
-export function judgeTiming(pos: number | null, zone: Zone): Grade {
+export function judgeTiming(pos: number | null, zone: Zone & { readonly meister?: number }): Grade {
   if (pos === null) return "miss";
   const d = Math.abs(pos - zone.center);
+  if (zone.meister && d <= zone.meister) return "meister";
   if (d <= zone.perfect) return "perfect";
   if (d <= zone.good) return "good";
   return "miss";
@@ -207,6 +225,7 @@ function makeCreature(w: World, ring: number, kind: KindDef, rng: Rng, cond: Con
     envChanged: C.some((v, i) => i !== w.fog.axis && v !== C0[i]),
     veiled: ring >= 4 && !opts.kompass,
     trait: (kind as KindDef & { trait?: string }).trait ?? null,
+    strike: kind.strike,
   };
 }
 
@@ -382,11 +401,33 @@ function fogTell(w: World, c: Creature): string[] {
 
 const fill = (t: string, c: Creature) => t.replaceAll("{Name}", cap(c.name)).replaceAll("{name}", c.name);
 
+export type Telegraph = {
+  behaviour: Behaviour; short: string; text: string;
+  /** The attack's name and its blows as they stand right now (statuses and your drunk essence included). */
+  attack: string;
+  blows: { type: string; dmg: number; note: "" | "fängt" | "doppelt"; kind: AttackKind }[];
+  /** Warnings like Nebelakten's: "nicht parierbar, ausweichen!", "setzt nach!" */
+  tags: string[];
+};
+
 /** The telegraph for the next round, or null while Taub hides it. */
-export function intentOf(f: Fight): { behaviour: Behaviour; short: string; text: string } | null {
+export function intentOf(f: Fight): Telegraph | null {
   if (f.keeper.curses.taub || f.outcome) return null;
-  const b = f.creature.intent;
-  return { behaviour: b, short: INTENT_SHORT[b], text: fill(INTENT_TEXT[b], f.creature) };
+  const c = f.creature, b = c.intent;
+  const { attacks, calls } = plannedBlows(f);
+  const blows = attacks.map((a) => ({ type: blowType(f, a), ...blowPreview(f, a), kind: a.kind }));
+  const tags: string[] = [];
+  const stopped = stoppedBy(c);
+  if (stopped) tags.push(`${cap(stopped)}.`);
+  if (attacks.some((a) => a.unparryable)) tags.push("⚠ nicht parierbar, ausweichen!");
+  if (b === "sammeln" && !stopped) tags.push("⚡ nächste Runde kommt der schwere Schlag");
+  if (calls) tags.push("ruft ein Echo");
+  if (attacks.some((a) => a.kind === "curse")) tags.push("Treffer hinterlässt einen Fluch");
+  if (attacks.some((a) => a.drain)) tags.push("Treffer heilen es");
+  const own = attacks.filter((a) => a.kind !== "echo").length;
+  const expected = Math.max(1, c.attacks + (c.phases[c.phase]?.attacks ?? 0) + (c.status.quick ? 1 : 0) - (c.status.bind ? 1 : 0));
+  if (c.boss && own > expected && (b === "schlag" || b === "saugen")) tags.push("in Rage: setzt nach!");
+  return { behaviour: b, short: INTENT_SHORT[b], text: fill(INTENT_TEXT[b], c), attack: attackName(c, b), blows, tags };
 }
 
 /** Status chips for the UI: creature and keeper. */
@@ -407,7 +448,8 @@ export function startFight(w: World, ring: number, creature: Creature, keeperHp 
     world: w, ring, creature: cloneCreature(creature),
     keeper: { hp: keeperHp, hpMax: KAMPF.keeperHp, K: w.axes.map(() => 0), kTurns: 0, ap: KAMPF.apStart, curses: {}, guard: 0 },
     salve: null, smoke: null, ward: null, round: 1, log: [], outcome: null, fleeTries: 0, spent: [], facts: [], startC: [...creature.C],
-    rng: makeRng(stream(seed, "kampf").next),
+    rng: makeRng(stream(seed, "kampf").next), aim: 0, turn: { blows: 0, parried: 0 },
+    stats: { taken: 0, dealt: 0, parries: 0, dodges: 0, precise: 0, ripostes: 0, rounds: 0 },
   };
   const base = kindById(creature.id), trait = TRAITS.find((t) => t.id === creature.trait);
   const intro = base ? (trait ? `${base.intro} ${trait.text}` : base.intro) : undefined;
@@ -437,6 +479,7 @@ function damageCreature(f: Fight, net: number): number {
   const floor = phaseFloor(c);
   const before = c.hp;
   c.hp = Math.max(floor, c.hp - net);
+  f.stats.dealt += before - c.hp;
   if (c.hp <= 0) { c.hp = 0; f.outcome = "won"; say(f, `${cap(c.name)} ist fort. Nur Nebel, wo es stand.`, "win"); }
   else if (c.hp <= floor && floor > 0) enterPhase(f, c.phase + 1);
   return before - c.hp;
@@ -522,7 +565,9 @@ function hitCreature(f: Fight, D: readonly number[], wucht: number, mult: number
   if (total > c.capacity) {
     const splash = c.C.map((v) => Math.trunc(v * KAMPF.burstSplash));
     const back = resolveHit(f.world, f.ring, splash, f.keeper.K);
-    f.keeper.hp = Math.max(0, f.keeper.hp - Math.max(0, back.damage - back.heal));
+    const splashed = Math.min(f.keeper.hp, Math.max(0, back.damage - back.heal));
+    f.keeper.hp -= splashed;
+    f.stats.taken += splashed;
     if (last) { say(f, `${cap(what)} ist zu viel für ${c.name}. Es zerfällt, und ein Teil davon spritzt auf dich (${back.damage}).`, "win"); damageCreature(f, c.hp); }
     else { say(f, `${cap(what)} ist zu viel für ${c.name}. Es reißt auf, ein Teil spritzt auf dich (${back.damage}), aber es fügt sich neu zusammen.`, "you"); damageCreature(f, c.hp); }
     if (f.keeper.hp <= 0 && f.outcome !== "won") { f.outcome = "lost"; say(f, "Der Nebel schließt sich über dir.", "danger"); }
@@ -575,7 +620,9 @@ export function playerAct(f: Fight, a: Action): void {
   if (why) { say(f, why); return; }
   const k = f.keeper;
   if (a.kind === "strike") {
-    if (!k.curses.klamm) k.ap = Math.min(KAMPF.apMax, k.ap + KAMPF.apPerStrike);
+    const precise = a.grade === "perfect" || a.grade === "meister";
+    if (precise) f.stats.precise++;
+    if (!k.curses.klamm) k.ap = Math.min(KAMPF.apMax, k.ap + (precise ? KAMPF.apPerPerfect : KAMPF.apPerStrike));
     const mult = GRADE_MULT[a.grade];
     if (f.salve) {
       const eff = f.salve.effect;
@@ -608,46 +655,116 @@ export function playerAct(f: Fight, a: Action): void {
   }
 }
 
-function blow(f: Fight, dmg: number, kind: AttackKind, drain: boolean): Attack {
-  const c = f.creature;
-  const axes = c.C.map((v, i) => [v, i] as const).filter(([v]) => v !== 0);
-  const lead = KAMPF.impactLead + (c.status.lure ? KAMPF.lureLead : 0) + Math.round((f.rng.next() * 2 - 1) * KAMPF.jitter);
-  if (!axes.length) return { axis: -1, sign: 1, dmg, lead, kind, drain };
-  const [v, axis] = kind === "heavy" ? [c.C[strongestAxis(c.C)]!, strongestAxis(c.C)] as const : f.rng.pick(axes);
-  return { axis, sign: v > 0 ? 1 : -1, dmg: Math.max(1, Math.round(dmg * Math.min(1.5, Math.abs(v) / 3))), lead, kind, drain };
+/** This round's own randomness (axis, curve, rhythm), from the seed rolled with the announcement; never touches f.rng. */
+function aimRng(f: Fight): Rng {
+  let a = Math.floor(f.aim * 4294967296) | 0;
+  return makeRng(() => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  });
+}
+
+/** Why the creature does nothing this round, or null. */
+function stoppedBy(c: Creature): string | null {
+  return c.status.calm ? "ist besänftigt und rührt sich nicht" : c.status.repel ? "kommt nicht an dich heran" : null;
 }
 
 /**
- * The creature's blows this round, from its announced intent: each carries its own essence on one axis (it attacks
- * with what it is). Gathering and calling happen here, so call this exactly once per round.
+ * The blows the creature will strike this round, from its announced intent and its current state. Pure: the UI calls
+ * it for the telegraph (attack, blows, damage per blow, damage type), enemyPlan calls it to attack. Each blow carries
+ * the creature's essence on one axis (it attacks with what it is). Bosses strike in changing rhythms with every ring
+ * curve and, in their last form, now and then add a blow; ordinary creatures use the gentle curves (Nebelakten
+ * prepareAttack).
+ */
+export function plannedBlows(f: Fight): { attacks: Attack[]; calls: boolean } {
+  const c = f.creature;
+  if (f.outcome || stoppedBy(c)) return { attacks: [], calls: false };
+  const r = aimRng(f);
+  const axes = c.C.map((v, i) => [v, i] as const).filter(([v]) => v !== 0);
+  const curves = c.boss ? Object.keys(RING_CURVES) : RING_CURVES_SANFT;
+  const one = (dmg: number, kind: AttackKind, drain: boolean) => {
+    const pick = r.next(), curve = curves[Math.floor(r.next() * curves.length)]!;
+    const lead = KAMPF.ringLeadFirst[0] + r.next() * (KAMPF.ringLeadFirst[1] - KAMPF.ringLeadFirst[0]);
+    const follow = KAMPF.ringLeadFollow[0] + r.next() * (KAMPF.ringLeadFollow[1] - KAMPF.ringLeadFollow[0]);
+    if (!axes.length) return { axis: -1, sign: 1 as const, dmg: Math.max(1, Math.round(dmg)), kind, drain, curve, lead, follow };
+    const [v, axis] = kind === "heavy" ? ([c.C[strongestAxis(c.C)]!, strongestAxis(c.C)] as const) : axes[Math.floor(pick * axes.length)]!;
+    return { axis, sign: (v > 0 ? 1 : -1) as 1 | -1, dmg: Math.max(1, Math.round(dmg * Math.min(1.5, Math.abs(v) / 3))), kind, drain, curve, lead, follow };
+  };
+  const phaseAttacks = c.phases[c.phase]?.attacks ?? 0;
+  const n = Math.max(1, c.attacks + phaseAttacks + (c.status.quick ? 1 : 0) - (c.status.bind ? 1 : 0));
+  const raw: ReturnType<typeof one>[] = [];
+  let calls = false;
+  switch (c.intent) {
+    case "sammeln": break;
+    case "schwer": raw.push(one(c.dmg * KAMPF.heavyMult, "heavy", false)); break;
+    case "schwinden": raw.push(one(c.dmg, "normal", false)); break;
+    case "fluch": raw.push(one(c.dmg, c.curse && !c.status.silence ? "curse" : "normal", false)); break;
+    case "ruf":
+      calls = !c.status.silence && c.echoes < KAMPF.echoMax;
+      for (let i = 0; i < n - 1; i++) raw.push(one(c.dmg, "normal", false));
+      break;
+    case "saugen": for (let i = 0; i < n; i++) raw.push(one(c.dmg, "normal", !c.status.seal)); break;
+    default: for (let i = 0; i < n; i++) raw.push(one(c.dmg, "normal", false));
+  }
+  if (c.boss && c.phase === c.phases.length - 1 && (c.intent === "schlag" || c.intent === "saugen") && r.next() < KAMPF.followupChance) raw.push(one(c.dmg, "normal", c.intent === "saugen" && !c.status.seal));
+  const echoes = c.status.silence ? 0 : c.echoes + (calls ? 1 : 0);
+  for (let i = 0; i < echoes; i++) raw.push(one(Math.max(1, Math.round(c.dmg * KAMPF.echoMult)), "echo", false));
+  const names = Object.keys(RHYTHMS);
+  const rhythm = c.boss && raw.length > 1 ? names[Math.floor(r.next() * names.length)]! : "gleich";
+  const slow = c.status.lure ? KAMPF.lureLead : 0;
+  const attacks = raw.map((b, i): Attack => {
+    const beat = RHYTHMS[rhythm]!(i, raw.length);
+    const heavy = b.kind === "heavy";
+    const lead = heavy ? KAMPF.heavyLead : Math.max(KAMPF.ringLeadMin, Math.round((i ? b.follow : b.lead) * beat.lead));
+    return { axis: b.axis, sign: b.sign, dmg: b.dmg, kind: b.kind, drain: b.drain, curve: heavy ? "linear" : b.curve, lead: lead + slow, gap: beat.gap, unparryable: heavy };
+  });
+  return { attacks, calls };
+}
+
+/**
+ * The creature's blows this round, from its announced intent. Gathering and calling happen here, so call this exactly
+ * once per round.
  */
 export function enemyPlan(f: Fight): Attack[] {
   if (f.outcome) return [];
   const c = f.creature;
-  const stopped = c.status.calm ? "ist besänftigt und rührt sich nicht" : c.status.repel ? "kommt nicht an dich heran" : null;
+  const stopped = stoppedBy(c);
   if (stopped) {
     if (c.intent === "schwer" || c.charged) { c.charged = false; say(f, `${cap(c.name)} ${stopped}. Die gesammelte Kraft verläuft im Nebel.`, "you"); }
     else say(f, `${cap(c.name)} ${stopped}.`, "you");
     return [];
   }
-  const phaseAttacks = c.phases[c.phase]?.attacks ?? 0;
-  const n = Math.max(1, c.attacks + phaseAttacks + (c.status.quick ? 1 : 0) - (c.status.bind ? 1 : 0));
-  const out: Attack[] = [];
-  switch (c.intent) {
-    case "sammeln": c.charged = true; say(f, `${cap(c.name)} sammelt sich und schlägt nicht zu.`, "danger"); break;
-    case "schwer": c.charged = false; out.push(blow(f, c.dmg * KAMPF.heavyMult, "heavy", false)); break;
-    case "schwinden": out.push(blow(f, c.dmg, "normal", false)); break;
-    case "fluch": out.push(blow(f, c.dmg, c.curse && !c.status.silence ? "curse" : "normal", false)); break;
-    case "ruf":
-      if (c.status.silence) say(f, `${cap(c.name)} ruft, aber kein Laut kommt heraus.`, "you");
-      else if (c.echoes < KAMPF.echoMax) { c.echoes++; say(f, `Aus dem Nebel antwortet etwas. Ein Echo steht neben ${c.name}.`, "danger"); }
-      for (let i = 0; i < n - 1; i++) out.push(blow(f, c.dmg, "normal", false));
-      break;
-    case "saugen": for (let i = 0; i < n; i++) out.push(blow(f, c.dmg, "normal", !c.status.seal)); break;
-    default: for (let i = 0; i < n; i++) out.push(blow(f, c.dmg, "normal", false));
+  const { attacks, calls } = plannedBlows(f);
+  if (c.intent === "sammeln") { c.charged = true; say(f, `${cap(c.name)} sammelt sich und schlägt nicht zu.`, "danger"); }
+  if (c.intent === "schwer") c.charged = false;
+  if (c.intent === "ruf") {
+    if (c.status.silence) say(f, `${cap(c.name)} ruft, aber kein Laut kommt heraus.`, "you");
+    else if (calls) { c.echoes++; say(f, `Aus dem Nebel antwortet etwas. Ein Echo steht neben ${c.name}.`, "danger"); }
   }
-  if (!c.status.silence) for (let i = 0; i < c.echoes; i++) out.push(blow(f, Math.max(1, Math.round(c.dmg * KAMPF.echoMult)), "echo", false));
-  return out;
+  return attacks;
+}
+
+/** The name of the attack it announces (Nebelakten: "Gegner: Attacke"). */
+export function attackName(c: Creature, b: Behaviour = c.intent): string {
+  return b === "schlag" && c.strike ? c.strike : ATTACK_NAME[b];
+}
+
+/** Damage type of a blow as the keeper names it: the pole, or Wucht, or Nebel while veiled. */
+export function blowType(f: Fight, a: Attack): string {
+  return a.axis < 0 ? "Wucht" : a.axis === f.world.fog.axis && f.creature.veiled ? "Nebel" : f.world.axes[a.axis]!.poles[a.sign > 0 ? 1 : 0]!;
+}
+
+/** What a blow would do to the keeper as things stand: wounds, and whether the drunk essence takes it in or makes it worse. */
+export function blowPreview(f: Fight, a: Attack): { dmg: number; note: "" | "fängt" | "doppelt" } {
+  const k = f.keeper, w = f.world;
+  if (a.axis < 0 || a.axis === w.fog.axis) return { dmg: a.dmg, note: "" };
+  const kv = k.K[a.axis] ?? 0;
+  const D = w.axes.map(() => 0); D[a.axis] = a.sign * a.dmg;
+  const r = resolveHit(w, f.ring, D, k.K);
+  const dmg = Math.max(0, Math.round(r.damage - r.heal));
+  return { dmg, note: !kv ? "" : Math.sign(kv) === a.sign ? "fängt" : "doppelt" };
 }
 
 /** Ward rule from the lamp test: the creature can't reach you while the ward opposes each of its strong axes at least as strongly. */
@@ -661,9 +778,13 @@ export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
   if (f.outcome) return;
   const w = f.world, c = f.creature, k = f.keeper;
   const who = a.kind === "echo" ? "Ein Echo" : cap(c.name);
-  const typ = a.axis < 0 ? "Wucht" : a.axis === w.fog.axis && c.veiled ? "Nebel" : w.axes[a.axis]!.poles[a.sign > 0 ? 1 : 0];
-  if (wardHolds(f)) { say(f, `${who} stößt gegen den Bann und weicht zurück.`, "info"); return; }
+  const typ = blowType(f, a);
+  f.turn.blows++;
+  if (wardHolds(f)) { f.turn.parried++; say(f, `${who} stößt gegen den Bann und weicht zurück.`, "info"); return; }
+  if (d === "parry" && a.unparryable) { d = "miss"; say(f, "Zu schwer zum Parieren. Der Stock wird dir aus der Hand geschlagen.", "danger"); }
   if (d === "parry") {
+    f.turn.parried++;
+    f.stats.parries++;
     k.ap = Math.min(KAMPF.apMax, k.ap + KAMPF.apPerParry);
     if (a.kind === "echo") { say(f, `Pariert (${typ}).`, "you"); return; }
     const counter = Math.max(1, Math.round(KAMPF.strikeBase * KAMPF.counterMult * 2));
@@ -671,7 +792,7 @@ export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
     say(f, `Pariert (${typ}).${done ? ` Konter: ${done}.` : ""}`, "you");
     return;
   }
-  if (d === "dodge") { say(f, `Ausgewichen (${typ}).`, "you"); return; }
+  if (d === "dodge") { f.stats.dodges++; say(f, `Ausgewichen (${typ}).`, "you"); return; }
   const D = w.axes.map(() => 0);
   if (a.axis >= 0) D[a.axis] = a.sign * a.dmg;
   const r = resolveHit(w, f.ring, D, k.K, a.axis < 0 ? a.dmg / KAMPF.wuchtMult : 0);
@@ -679,6 +800,7 @@ export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
   // Keeper defence (18.5): neutral K takes the hit ×1; shared sign absorbs; opposed sign doubles.
   const taken = a.axis < 0 || a.axis === w.fog.axis ? a.dmg : Math.max(0, net);
   k.hp = Math.max(0, Math.min(k.hpMax, k.hp - taken));
+  f.stats.taken += Math.max(0, taken);
   const heavy = a.kind === "heavy" ? " mit aller Kraft" : "";
   if (net < 0) say(f, `${who} trifft${heavy} mit ${typ}, aber es fließt in dich hinein, ohne zu schaden.`, "info");
   else say(f, `${who} trifft${heavy} mit ${typ}: ${taken}.`, "foe");
@@ -690,9 +812,11 @@ export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
   if (k.hp <= 0) { f.outcome = "lost"; say(f, "Der Nebel schließt sich über dir.", "danger"); }
 }
 
-/** Picks and announces the creature's next move (telegraph). */
+/** Picks and announces the creature's next move (telegraph), and rolls the seed of its blows so they can be shown. */
 function nextIntent(f: Fight) {
   const c = f.creature;
+  f.aim = f.rng.next();
+  f.turn = { blows: 0, parried: 0 };
   if (c.charged) { c.intent = "schwer"; }
   else {
     const ph = c.phases[c.phase] ?? c.phases[0]!;
@@ -709,15 +833,23 @@ function nextIntent(f: Fight) {
 export function endRound(f: Fight): void {
   if (f.outcome) return;
   const k = f.keeper, c = f.creature;
+  // Every blow of the round parried: Gegenschlag (Nebelakten riposte), with the salve if the stick is coated
+  if (f.turn.blows > 0 && f.turn.parried === f.turn.blows && !isVanished(c)) {
+    f.stats.ripostes++;
+    say(f, "Alles pariert. Du setzt nach.", "you");
+    hitCreature(f, f.salve?.D ?? [], KAMPF.strikeBase, KAMPF.riposteMult, "dein Gegenschlag");
+    if (f.outcome) return;
+  }
   if (f.smoke) { hitCreature(f, f.smoke.D, 0, 1, "der Rauch", { smoke: true }); if (f.smoke && --f.smoke.turns <= 0) f.smoke = null; }
   if (f.outcome) return;
-  if (k.curses.faeule) { k.hp = Math.max(0, k.hp - KAMPF.faeuleDmg); say(f, `Die Fäule frisst an dir (${KAMPF.faeuleDmg}).`, "foe"); if (k.hp <= 0) { f.outcome = "lost"; say(f, "Der Nebel schließt sich über dir.", "danger"); return; } }
+  if (k.curses.faeule) { k.hp = Math.max(0, k.hp - KAMPF.faeuleDmg); f.stats.taken += KAMPF.faeuleDmg; say(f, `Die Fäule frisst an dir (${KAMPF.faeuleDmg}).`, "foe"); if (k.hp <= 0) { f.outcome = "lost"; say(f, "Der Nebel schließt sich über dir.", "danger"); return; } }
   for (const key of Object.keys(k.curses) as Curse[]) if (k.curses[key] && --k.curses[key]! <= 0) { delete k.curses[key]; say(f, `${CURSE_TEXT[key].name} lässt nach.`); }
   if (k.guard) k.guard--;
   for (const key of Object.keys(c.status) as CStatus[]) if (c.status[key] && --c.status[key]! <= 0) { delete c.status[key]; say(f, `${cap(c.name)}: ${STATUS_NAME[key]} lässt nach.`); }
   if (k.kTurns > 0 && --k.kTurns === 0) { k.K = f.world.axes.map(() => 0); say(f, "Die Wirkung des Tranks lässt nach."); }
   if (f.ward && --f.ward.turns <= 0) { f.ward = null; say(f, "Der Bann ist verbraucht."); }
   f.round++;
+  f.stats.rounds = f.round - 1;
   if (!k.curses.taub) say(f, cap(tells(f.world, f.ring, c.C, !!c.status.reveal).join(", ")) + ".", "info");
   nextIntent(f);
 }

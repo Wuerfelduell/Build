@@ -30,3 +30,23 @@
 .ortsbanner::before, .ortsbanner::after { content: ""; width: 120px; height: 1px; background: linear-gradient(90deg, transparent, #8ea595, transparent); }
 .ortsbanner.zeigen { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .ortsbanner { transition: none } .bildrand.biss::after { animation: none } }
+
+/* Gains rise over the keeper's head */
+.fundflug {
+  position: fixed; z-index: 15; pointer-events: none; transform: translate(-50%, -100%);
+  display: flex; align-items: center; gap: 5px; white-space: nowrap;
+  font-size: .9rem; color: #dfe9d8; text-shadow: 0 1px 0 #000, 0 0 6px #000;
+  animation: fundflug 1.7s ease-out forwards;
+}
+.fundflug .icon { width: 22px; height: 22px; image-rendering: pixelated; filter: drop-shadow(0 1px 0 #000); }
+.fundflug.muenze span { color: #e6cf6e; }
+.fundflug.trank span { color: #9fd8c4; }
+@keyframes fundflug {
+  0% { opacity: 0; transform: translate(-50%, -60%) scale(.6); }
+  15% { opacity: 1; transform: translate(-50%, -110%) scale(1.08); }
+  30% { transform: translate(-50%, -120%) scale(1); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -260%); }
+}
+@media (prefers-reduced-motion: reduce) { .fundflug { animation: fundflug-ruhig 1.7s linear forwards; } }
+@keyframes fundflug-ruhig { 0%, 80% { opacity: 1; transform: translate(-50%, -120%); } 100% { opacity: 0; transform: translate(-50%, -120%); } }

@@ -6,6 +6,7 @@ import { KAMPF } from "../combat/werte.ts";
 import { GRENZE_ID, afterFight, arrive, bossAt, endJourney, find, startGrenze, startJourney } from "../game/journey.ts";
 import { merkmalSehen, nebelOf } from "../game/nebel.ts";
 import { conditions, speak, toCombatPotion, villagerOf } from "../game/run.ts";
+import { begegnung, gruss } from "../game/gespraech.ts";
 import { station, usable } from "../game/stationen.ts";
 import type { App, Game } from "../ui/app.ts";
 import { runFightUi } from "../ui/kampf.ts";
@@ -67,9 +68,11 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
         const v = s.villagers.find((x) => x.house === sp.index);
         const def = v && villagerOf(g.c, v.id);
         if (!v || !def || v.lost) { g.toast("Die Tür ist zu. Dahinter ist es still.", "fog"); break; }
-        const line = speak(s, g.c, def, "greeting", {});
-        if (line) g.toast(`${def.name}: ${line}`, "voice");
-        app.talkTo(v.id);
+        const line = gruss(s, g.c, v.id);
+        const nah = !!scene!.nearNpc && scene!.nearNpc.id === v.id;
+        const auftakt = begegnung(s, g.c, v.id, nah);
+        app.talkTo(v.id, (nah && scene!.npcTile()) || sp, [...(line ? [{ zeilen: [`„${line}“`], kind: "voice" as const }] : []), ...auftakt]);
+        g.save();
         break;
       }
       case "tor":
@@ -133,16 +136,18 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
     const s = g.s;
     const f = startFight(s.world, c.ring, c, keeperHp, `${s.seed}:${s.time}`);
     const potions = s.potions.map((p) => toCombatPotion(s, p));
+    let booked = false;
+    const book = (done: Fight) => { if (booked) return []; booked = true; return afterFight(s, done); };
     runFightUi(f, potions, (done) => {
       fighting = false;
       keeperHp = Math.max(1, done.keeper.hp);
-      afterFight(s, done);
+      book(done);
       after(done);
       if (done.outcome === "lost") { keeperHp = KAMPF.keeperHp; scene!.showDorf(); const tor = scene!.karte.spots.find((x) => x.kind === "tor"); if (tor) scene!.showDorf({ x: tor.x, y: tor.y - 1 }); }
       app.renderHud();
       app.render();
       g.save();
-    });
+    }, book);
   };
 
   const onFogStep = (tile: { x: number; y: number }, n: 1 | 2) => {
@@ -173,6 +178,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   });
   game.events.once("ready", () => {
     scene = game.scene.getScene("welt") as WeltSzene;
+    if (import.meta.env.DEV) (window as unknown as { szene: WeltSzene }).szene = scene; // Playwright checks
     if (import.meta.env.DEV) (window as unknown as { szene: WeltSzene }).szene = scene; // Playwright checks
     // Dev only: ?pfadvorschau=<ring> shows a fog path right away, ?wetter=rain|storm|frost|mist sets today's weather, to look at the art (npm run dev)
     const vorschau = import.meta.env.DEV ? new URLSearchParams(location.search).get("pfadvorschau") : null;

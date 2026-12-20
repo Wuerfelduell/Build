@@ -99,7 +99,7 @@ export const meisterBrennt = (s: RunState) => s.lamps.some((l) => l.fuel.name ==
 
 // ---------- Erste Schritte ----------
 
-export type ErsterSchritt = { readonly id: string; readonly text: string; readonly done: (s: RunState) => boolean };
+export type ErsterSchritt = { readonly id: string; readonly text: string; readonly done: (s: RunState) => boolean; /** Only in worlds where it can be done. */ readonly geht?: (s: RunState) => boolean };
 
 /** In order of a typical first hour. Each one, the first time it is true, pays BALANCE.einstieg.lohn coins. */
 export const ERSTE_SCHRITTE: readonly ErsterSchritt[] = [
@@ -108,21 +108,23 @@ export const ERSTE_SCHRITTE: readonly ErsterSchritt[] = [
   { id: "nachfragen", text: "Bei jemandem nachfragen (Q)", done: (s) => s.requests.some((r) => (r.told ?? 0) > 0) },
   { id: "anliegen", text: "Ein Anliegen erfüllen", done: (s) => s.requests.some((r) => r.status === "done") },
   { id: "rezept", text: "Ein Gebräu ins Rezeptbuch schreiben", done: (s) => s.recipes.length > 0 },
-  { id: "beet", text: "Im Garten ein Beet säen", done: (s) => s.beds.some((b) => !!b.material) },
+  { id: "beet", text: "Im Garten ein Beet säen", done: (s) => s.beds.some((b) => !!b.material), geht: (s) => s.world.materials.some((m) => m.plant && m.ring <= s.ring) },
   { id: "laterne", text: "Selbst eine Laterne entzünden", done: (s) => (zaehlerOf(s).lampsLit ?? 0) > 0 },
   { id: "nacht", text: "Die erste Nacht überstehen", done: (s) => day(s) >= 2 },
   { id: "halten", text: "Eine eigene Laterne hält eine Nacht", done: (s) => s.lampNights.some((n) => n.held && n.fuelName !== "Des Meisters Licht") },
 ];
 
 export const schritteErledigt = (s: RunState): readonly string[] => s.ersteSchritte ?? [];
-export const schritteFertig = (s: RunState) => schritteErledigt(s).length >= ERSTE_SCHRITTE.length;
+/** The steps this world allows (a world without ring-0 plants has no garden step). */
+export const schritteFuer = (s: RunState) => ERSTE_SCHRITTE.filter((st) => !st.geht || st.geht(s) || schritteErledigt(s).includes(st.id));
+export const schritteFertig = (s: RunState) => schritteFuer(s).every((st) => schritteErledigt(s).includes(st.id));
 
 /** Ticks off every step that has become true, pays its reward and returns the new ones (for a toast each). */
 export function pruefeSchritte(s: RunState): { schritt: ErsterSchritt; lohn: number; alle: boolean }[] {
   if (s.lost) return [];
   s.ersteSchritte ??= [];
   const out: { schritt: ErsterSchritt; lohn: number; alle: boolean }[] = [];
-  for (const st of ERSTE_SCHRITTE) {
+  for (const st of schritteFuer(s)) {
     if (s.ersteSchritte.includes(st.id) || !st.done(s)) continue;
     s.ersteSchritte.push(st.id);
     let lohn = BALANCE.einstieg.lohn;
@@ -208,4 +210,29 @@ export function zettelBot(seed: string, content: GameContent): { ringDay: number
     while (day(s) === d && !s.lost) advance(s, 60, content);
   }
   return { ringDay: s.ring >= 1 ? day(s) : null, lit, why: s.lost ? "verloren" : `Ring ${s.ring} an Tag ${day(s)}` };
+}
+
+/** At the lamp post: a bottle brewed from the note's ingredients that does not hold gets a pointer at the smudged amount. */
+export function zettelHinweis(s: RunState, exp: Experiment): string | null {
+  const z = s.zettel;
+  if (!z || s.ring !== 0) return null;
+  if (exp.steps.length !== z.materials.length || exp.steps.some((st, j) => st.material !== z.materials[j])) return null;
+  const off = exp.steps.map((st, j) => ({ name: matName(s, st.material), want: z.doses?.[j] ?? null, dose: st.dose }));
+  const wrongKnown = off.filter((o) => o.want != null && o.want !== o.dose);
+  if (wrongKnown.length) return `Zettel des Meisters: Bei ${wrongKnown.map((o) => o.name).join(" und ")} steht eine andere Menge (${wrongKnown.map((o) => `${o.want} Löffel`).join(", ")}).`;
+  const open = off.filter((o) => o.want == null);
+  if (!open.length) return null;
+  return `Die Zutaten vom Zettel stimmen. Ändere nur die verwischte Menge (${open.map((o) => `${o.name}, jetzt ${o.dose} Löffel`).join("; ")}) und brau noch einmal.`;
+}
+
+/** A lamp lit from the note's ingredients holds: the smudged amounts are found, the note is whole again. */
+export function zettelErgaenzen(s: RunState, exp: Experiment): string | null {
+  const z = s.zettel;
+  if (!z || !z.doses?.some((d) => d == null)) return null;
+  if (exp.steps.length !== z.materials.length || exp.steps.some((st, j) => st.material !== z.materials[j] || (z.doses![j] != null && z.doses![j] !== st.dose))) return null;
+  const found = exp.steps.map((st, j) => (z.doses![j] == null ? `${st.dose} Löffel ${matName(s, st.material)}` : null)).filter(Boolean);
+  s.zettel = { ...z, doses: exp.steps.map((st) => st.dose) };
+  const text = `Du trägst die verwischte Menge auf dem Zettel nach: ${found.join(", ")}. Jetzt kannst du das Licht des Meisters nachbrauen, so oft du willst.`;
+  log(s, text, "win");
+  return text;
 }

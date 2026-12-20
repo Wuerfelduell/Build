@@ -1,1 +1,6 @@
 {"id":"fog_fear.indifference.any.00002","occasion":"fog_fear","feeling":"indifference","stance":"*","text":"Der Nebel nimmt, was er will. Ich lass einfach nichts draußen liegen.","fog":["denies","knows"]}
+{"id": "fog_fear.indifference.any.00200", "occasion": "fog_fear", "feeling": "indifference", "stance": "*", "text": "Nebel. Ja. Wie jede Nacht.", "tags": ["fog"]}
+{"id": "fog_fear.indifference.any.00201", "occasion": "fog_fear", "feeling": "indifference", "stance": "*", "text": "Kommt er, kommt er. Ich geh schlafen.", "tags": ["fog"]}
+{"id": "fog_fear.indifference.any.00202", "occasion": "fog_fear", "feeling": "indifference", "stance": "*", "text": "Angst macht ihn nicht dünner.", "tags": ["fog"]}
+{"id": "fog_fear.indifference.any.00203", "occasion": "fog_fear", "feeling": "indifference", "stance": "*", "text": "Mach die Lampe an oder lass es. Er nimmt, wen er will.", "tags": ["fog"]}
+{"id": "fog_fear.indifference.any.00204", "occasion": "fog_fear", "feeling": "indifference", "stance": "*", "text": "Ich hab schon zu viele Nächte gezählt, um noch zu zählen.", "tags": ["fog"]}
