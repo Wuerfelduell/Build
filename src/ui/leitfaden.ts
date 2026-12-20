@@ -143,7 +143,8 @@ export function hilfe(g: Game) {
   if (document.querySelector(".hilfe")) { document.querySelector(".hilfe")!.remove(); return; }
   seite(g, "Hilfe", [
     "Gehen: WASD oder Pfeiltasten, oder hinklicken. Benutzen: E (oder auf den Ort klicken).",
-    "Bücher: N Notizbuch · Q Anliegen · I Inventar · P Protokoll · Esc schließt.",
+    "Bücher: N Notizbuch · Q Anliegen · L Leute · I Inventar · P Protokoll · Esc schließt.",
+    "Leute: E bei jemandem öffnet ein Gespräch. Rede jeden Tag, hilf ihnen, und sieh hin, was sie zu welcher Stunde tun (? über dem Kopf). Wer dir vertraut, erzählt mehr und bringt dir etwas (+).",
     "Zeit: Umschalt+Leertaste Pause · T Zeit schneller (1×, 2×, 4×). Ein Tag dauert 10 Minuten.",
     "Brauen: an der Werkbank Zutaten anklicken (Reihenfolge zählt), Gefäß wählen, Brauen. Nur ein Fläschchen mit Zeichen wirkt.",
     "Zeichen lernen: Gib ein Fläschchen mit Zeichen einer Person, deren Leiden passen könnte. Wirkt es, weißt du, was das Zeichen bedeutet.",
