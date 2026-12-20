@@ -886,6 +886,8 @@ export class WeltSzene extends Phaser.Scene {
       if (key !== "__MISSING") {
         n.sprite.setTexture(key).setScale(SCALE);
         if (walking && Math.abs(dx) < Math.abs(dy)) n.sprite.setFlipX(false);
+        // Walking away there is only one back view: a small bob carries the step
+        if (walking && name.endsWith("_oben")) n.sprite.setScale(SCALE, SCALE * (1 + 0.04 * Math.abs(Math.sin((n.step ?? 0) * Math.PI))));
         return;
       }
       n.sprite.setTexture(tex(this, { a: "fig", f: n.fig }));
@@ -895,7 +897,6 @@ export class WeltSzene extends Phaser.Scene {
     else n.sprite.setScale(SCALE);
   }
 
-  /** Lamp posts: one per lit lamp, in slot order; burning ones light the fog edge. */
   /** A house the fog took tonight: its window light gutters out, dark smoke rises, the screen edge bites. */
   private updateHaeuser() {
     const s = this.g.s, jetzt = new Set(s.villagers.filter((v) => v.lost).map((v) => v.id));
@@ -914,6 +915,7 @@ export class WeltSzene extends Phaser.Scene {
     }
   }
 
+  /** Lamp posts: one per lit lamp, in slot order; burning ones light the fog edge. */
   private updateLamps() {
     const s = this.g.s;
     const state = s.lamps.map((l) => `${l.id}:${l.nightsLeft}:${l.lastNight}`).join(",");
