@@ -38,12 +38,16 @@ const affordable = (e: any) => {
 const prepare = (e: any) => { for (const st of e.steps) if (st.process !== "none") { const short = st.dose - have(s, st.material, st.process); if (short > 0) processMaterial(s, st.material, st.process, short); } };
 const rawOnly = (e: any) => e.steps.every((st: any) => st.process === "none");
 const stats = { brews: 0, lamps: 0, delivered: 0, failedFind: 0, noFuel: 0, journeys: 0, ringDays: [] as number[], vesselsBought: [] as string[] };
+const wanted = new Map<string, number>();
 function lampFor(target: number) {
   const front = frontFor(s, target);
   const truth3 = { ...s.world, laws: s.world.laws.filter((l) => l.ring <= 3) };
   const cands = (target >= 4 ? experimentSpace(s.world, 3).filter((e) => e.cond.phase === "night" && brew(truth3, { ...e, cond: { ...e.cond, weather: "clear", moon: "new" } }, { ring: 3 }).effect?.id === "ward") : lampCandidates(s.world, Math.min(target, s.ring))).filter(PROC ? () => true : rawOnly);
   if (target >= 4 && !(globalThis as any).told) { (globalThis as any).told = 1; note(`Grenz-Kandidaten ${cands.length}, davon roh ${cands.filter(rawOnly).length}, haltend jetzt ${cands.filter((e) => s.vessels.some((v) => R.lampTest(s, R.potionLike(s, brew(s.world, { ...e, vessel: v, cond: R.conditions(s) }, { ring: s.ring }), { ...e, vessel: v }), v))).length}, Stärke ${nebelOf(s).grenzStaerke}`); }
   const tests = cands.map((e) => ({ e, ok: (v: string) => R.lampTest(s, R.potionLike(s, brew(s.world, { ...e, vessel: v, cond: R.conditions(s) }, { ring: s.ring }), { ...e, vessel: v }), v) }));
+  // remember which garden plants the holding fuels need, so the morning sowing grows them (a keeper plans the beds)
+  wanted.clear();
+  for (const t of tests) if (VESSELS.some((v) => v.ring <= s.ring && t.ok(v.id))) for (const st of t.e.steps) { const m = s.world.materials.find((x) => x.id === st.material); if (m?.plant) wanted.set(m.id, (wanted.get(m.id) ?? 0) + st.dose); }
   // owned vessel, affordable stock
   const safeNow = (e: any, v: string) => !brew(s.world, { ...e, vessel: v, heat: s.ring >= 1 ? e.heat : "none", cond: R.conditions(s) }, { ring: s.ring }).backfire;
   for (const t of tests) for (const v of s.vessels) if (affordable(t.e) && t.ok(v)) for (const bv of s.vessels) if (safeNow(t.e, bv)) return { e: { ...t.e, vessel: bv }, frame: v };
@@ -61,7 +65,13 @@ while (R.day(s) <= maxDays && !s.lost && !nebelOf(s).erinnert) {
   // garden: keep every open plant around (seeds from the Krämer), sow the newest and scarcest first
   for (const m of R.seedsForSale(s)) if ((s.stock[m.id] ?? 0) < 2 && !s.beds.some((b) => b.material === m.id) && s.coins >= 20 + R.seedPrice(s, m.id)) R.buySeed(s, m.id);
   const sowable = () => s.world.materials.filter((m) => m.plant && (s.stock[m.id] ?? 0) >= 1 && m.ring <= s.ring).sort((a, b) => b.ring - a.ring || (s.stock[a.id] ?? 0) - (s.stock[b.id] ?? 0));
-  s.beds.forEach((b, i) => { const seedM = sowable().find((m) => !s.beds.some((x) => x.material === m.id)) ?? sowable()[0]; if (seedM) R.plant(s, i, seedM.id); });
+  for (const id of wanted.keys()) if ((s.stock[id] ?? 0) < 1 && s.coins >= 10 + R.seedPrice(s, id)) R.buySeed(s, id);
+  const bedNeed = (id: string) => (wanted.get(id) ?? 0) / (1 + s.beds.filter((x) => x.material === id).length);
+  s.beds.forEach((b, i) => {
+    const w = sowable().filter((m) => wanted.has(m.id)).sort((a, b2) => bedNeed(b2.id) - bedNeed(a.id))[0];
+    const seedM = w ?? sowable().find((m) => !s.beds.some((x) => x.material === m.id)) ?? sowable()[0];
+    if (seedM) R.plant(s, i, seedM.id);
+  });
   if (nebelOf(s).grenze === "offen") { note("Grenze: Kompass"); kompassFinden(s); }
   else if (nebelOf(s).grenze === "kompass") kompassFinden(s); // daily visit to the fog wall
   // lamps
