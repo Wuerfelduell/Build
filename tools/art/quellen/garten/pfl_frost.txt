@@ -1,0 +1,17 @@
+# pfl_frost 16x16
+................
+........k.......
+.......kwk..k...
+...k..kwCk.kwk..
+..kwk.kwCkkwCk..
+..kwCkkFCkwFCk..
+..kwFCkFCkwCk.k.
+.k.kwCCFCFCkkkwk
+kwk.kCCFCCkkwwCk
+kwwkkwCFCCkwFCCk
+.kwFFkCFCCFCCkk.
+..kCCFCFCFCkkwwk
+...kkCCFCkCFFCk.
+.....kkFCCkkkk..
+......kCCk......
+.......kk.......

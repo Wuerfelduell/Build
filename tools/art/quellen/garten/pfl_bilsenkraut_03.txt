@@ -1,0 +1,17 @@
+# pfl_bilsenkraut_03 16x16
+.......kk.......
+....kkkMMk......
+...khhhkMmk.....
+..khhhhhkMmkkk..
+..khVVVhkmkkhhk.
+..khVkVhkmkhhhhk
+.k.kk.kkkmhhVVhk
+kMkMkkMkmmhVkVhk
+.kMMMmkmkmkk.kk.
+kMMmmmmkMmkMkkMk
+.kkmmmMMmkMMMmk.
+.kMMMmkmmMmmmmk.
+.kmmkkmmkmmmmMk.
+..kkMmkmkkkmkk..
+....kkkmk..k....
+.......k........

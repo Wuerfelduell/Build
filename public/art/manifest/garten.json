@@ -1,0 +1,352 @@
+[
+  {
+    "datei": "pfl_aschenmoos_01.png",
+    "schluessel": "pfl:aschenmoos_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_aschenmoos_02.png",
+    "schluessel": "pfl:aschenmoos_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_aschenmoos_03.png",
+    "schluessel": "pfl:aschenmoos_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_aschenwurz_01.png",
+    "schluessel": "pfl:aschenwurz_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_aschenwurz_02.png",
+    "schluessel": "pfl:aschenwurz_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_aschenwurz_03.png",
+    "schluessel": "pfl:aschenwurz_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_bilsenkraut_01.png",
+    "schluessel": "pfl:bilsenkraut_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_bilsenkraut_02.png",
+    "schluessel": "pfl:bilsenkraut_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_bilsenkraut_03.png",
+    "schluessel": "pfl:bilsenkraut_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_bleicher-pilz_01.png",
+    "schluessel": "pfl:bleicher-pilz_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_bleicher-pilz_02.png",
+    "schluessel": "pfl:bleicher-pilz_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_bleicher-pilz_03.png",
+    "schluessel": "pfl:bleicher-pilz_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_brennnessel_01.png",
+    "schluessel": "pfl:brennnessel_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_brennnessel_02.png",
+    "schluessel": "pfl:brennnessel_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_brennnessel_03.png",
+    "schluessel": "pfl:brennnessel_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_frost.png",
+    "schluessel": "pfl:frost",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_grabmoos_01.png",
+    "schluessel": "pfl:grabmoos_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_grabmoos_02.png",
+    "schluessel": "pfl:grabmoos_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_grabmoos_03.png",
+    "schluessel": "pfl:grabmoos_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_hagebutte_01.png",
+    "schluessel": "pfl:hagebutte_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_hagebutte_02.png",
+    "schluessel": "pfl:hagebutte_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_hagebutte_03.png",
+    "schluessel": "pfl:hagebutte_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_holunder_01.png",
+    "schluessel": "pfl:holunder_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_holunder_02.png",
+    "schluessel": "pfl:holunder_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_holunder_03.png",
+    "schluessel": "pfl:holunder_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_hopfen_01.png",
+    "schluessel": "pfl:hopfen_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_hopfen_02.png",
+    "schluessel": "pfl:hopfen_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_hopfen_03.png",
+    "schluessel": "pfl:hopfen_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_mohnsaft_01.png",
+    "schluessel": "pfl:mohnsaft_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_mohnsaft_02.png",
+    "schluessel": "pfl:mohnsaft_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_mohnsaft_03.png",
+    "schluessel": "pfl:mohnsaft_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_reifbeere_01.png",
+    "schluessel": "pfl:reifbeere_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_reifbeere_02.png",
+    "schluessel": "pfl:reifbeere_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_reifbeere_03.png",
+    "schluessel": "pfl:reifbeere_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_salzkraut_01.png",
+    "schluessel": "pfl:salzkraut_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_salzkraut_02.png",
+    "schluessel": "pfl:salzkraut_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_salzkraut_03.png",
+    "schluessel": "pfl:salzkraut_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_schierling_01.png",
+    "schluessel": "pfl:schierling_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_schierling_02.png",
+    "schluessel": "pfl:schierling_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_schierling_03.png",
+    "schluessel": "pfl:schierling_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_tollkirsche_01.png",
+    "schluessel": "pfl:tollkirsche_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_tollkirsche_02.png",
+    "schluessel": "pfl:tollkirsche_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_tollkirsche_03.png",
+    "schluessel": "pfl:tollkirsche_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_weidenrinde_01.png",
+    "schluessel": "pfl:weidenrinde_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_weidenrinde_02.png",
+    "schluessel": "pfl:weidenrinde_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_weidenrinde_03.png",
+    "schluessel": "pfl:weidenrinde_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_welk.png",
+    "schluessel": "pfl:welk",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_wermut_01.png",
+    "schluessel": "pfl:wermut_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_wermut_02.png",
+    "schluessel": "pfl:wermut_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  },
+  {
+    "datei": "pfl_wermut_03.png",
+    "schluessel": "pfl:wermut_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/garten"
+  }
+]

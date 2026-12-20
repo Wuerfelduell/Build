@@ -1,0 +1,17 @@
+# pfl_weidenrinde_03 16x16
+..........kkk...
+.....kk..kgMMk..
+....kgMkkBkkkMk.
+...kMkkBBkkkkMk.
+..kMkkBkBkgMkMk.
+..kMkkBkBBkkMk..
+..kMkkBkOk.kMk..
+.kgMMkBkOkkBMkk.
+kMkkBkBkOkBBkgMk
+kMk.kBkOOkBkMkMk
+kMk.kBkOOBBkkkMk
+.k...kBOOkOOBkk.
+.....kBOBkBkOk..
+......kBBkOOk...
+......kBBkkk....
+.......kk.......
