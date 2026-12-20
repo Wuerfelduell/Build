@@ -147,6 +147,10 @@ export function themen(s: RunState, c: GameContent, villagerId: string): Thema[]
     const ok = vs.trust >= G.meisterAb;
     t.push({ id: "meister", label: "Nach dem alten Meister fragen", offen: ok && !used("meister"), ...(!ok ? { warum: `Erzählt ${braucht(G.meisterAb)}.` } : used("meister") ? { warum: "Heute nicht mehr." } : {}) });
   }
+  {
+    const junk = s.potions.some((p) => !p.effect);
+    t.push({ id: "schenken", label: "Ein Fläschchen ohne Zeichen schenken", offen: junk && !used("schenken"), ...(!junk ? { warum: "Du hast kein Fläschchen ohne Zeichen dabei." } : used("schenken") ? { warum: "Heute schon etwas geschenkt." } : {}) });
+  }
   for (const sec of st.spuren ?? []) {
     if (known(s, v.id, sec)) continue;
     const id = `gesehen:${sec}`;
@@ -175,6 +179,15 @@ const RING_SAETZE = [
   "Die Hühner gehen wieder bis an den Rand. Die wissen was, die Viecher.",
   "Ich hab einen Weg gesehen, wo gestern keiner war. Geh da nicht allein hin.",
   "Es ist heller. Und trotzdem schlaf ich schlechter. Erklär mir das.",
+];
+
+const SCHENKEN = [
+  "Wirkt nicht, sagst du? Dann stell ich's ans Fenster. Da sieht's nach was aus.",
+  "Für mich? Einfach so? Das hat hier lang keiner gemacht.",
+  "Riecht komisch. Danke trotzdem.",
+  "Ich heb's auf. Man weiß nie.",
+  "Hm. Na gut. Ich hab's nicht gesehen, dass du's mir gegeben hast.",
+  "Das stell ich zu den anderen Sachen, die keiner braucht. Da ist es gut aufgehoben.",
 ];
 
 export type Antwort = { readonly zeilen: readonly string[]; readonly kind: "voice" | "win" | "danger" | "info" };
@@ -263,6 +276,16 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
     if (text) z.push(text);
     addTrust(vs, 3);
     return { zeilen: z, kind: "win" };
+  }
+
+  if (themaId === "schenken") {
+    const p = s.potions.find((x) => !x.effect)!;
+    s.potions = s.potions.filter((x) => x !== p);
+    addTrust(vs, G.schenkenPlus, G.schenkenBis);
+    const want = v.price.favourite;
+    const z = [`${name} nimmt ${p.name} und hält es gegen das Licht. „${SCHENKEN[Math.floor(rng.next() * SCHENKEN.length)]}“`];
+    if (!(st.gehoert ??= []).includes("wunsch")) { st.gehoert.push("wunsch"); z.push(`(Was ${name} sich eigentlich wünscht: ${want}.)`); }
+    return { zeilen: z, kind: "voice" };
   }
 
   if (themaId === "meister") {

@@ -156,6 +156,17 @@ describe("Gespräche", () => {
     expect(stand(s, AMBROS).ganz).toBe(true);
     expect(begegnung(s, content, AMBROS, false).some((x) => x.zeilen.join(" ").includes("ganz erzählt"))).toBe(false);
   });
+  it("a failed brew can be given away for a little trust, once a day", () => {
+    const s = fresh();
+    expect(themen(s, content, AMBROS).find((t) => t.id === "schenken")!.offen).toBe(false);
+    const m = world.materials.find((x) => x.ring === 0)!.id;
+    s.potions.push({ id: 999, name: "Trübes Gebräu", exp: { steps: [{ material: m, dose: 1, process: "none" }], vessel: "clay" } as never, effect: null, potency: 0, form: "tincture", sides: [], tags: [], sign: null, day: 0 });
+    trust(s, AMBROS, 0);
+    const a = reden(s, content, AMBROS, "schenken");
+    expect(a.zeilen.join(" ")).toContain("wünscht");
+    expect(s.potions.length).toBe(0);
+    expect(s.villagers.find((v) => v.id === AMBROS)!.trust).toBe(BALANCE.leute.schenkenPlus);
+  });
   it("story progress counts only people who live here", () => {
     const s = fresh();
     const g = geheimnisStand(s, content);
