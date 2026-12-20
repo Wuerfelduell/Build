@@ -327,6 +327,13 @@ export class WeltSzene extends Phaser.Scene {
       this.label(open ? name : `${name} (ab Ring ${station(sp.station).fromRing})`, sp.x, back ? sp.y - 1.15 : sp.y - 0.2, open, !open, 3, 6);
     }
     this.decke.weg();
+    // Daylight falls through the windows in pale shafts (Codex licht_kegel), gone at night
+    if (this.kunst) for (const x of [6, 11]) if (tileAt(k, x, 1) === T.mauer) {
+      const kegel = this.add.image((x + 0.5) * TILE, 1.6 * TILE, tex(this, { a: "fx", f: "licht_kegel" })).setOrigin(0.5, 0).setScale(0.5, 0.6).setBlendMode(Phaser.BlendModes.ADD).setTint(0xcfe0d8).setDepth(DEPTH.glow);
+      this.props.push(kegel);
+      this.anim.push({ img: kegel, frames: [], ms: 0 });
+      this.lighting.add({ x: (x + 0.5) * TILE, y: 3.2 * TILE, radius: 26, intensity: 0.35, color: 0xcfe0d8, glowAlpha: 0, flicker: 0, active: () => this.lighting.lage.grad < 0.6 });
+    }
     this.makePlayers(k.start);
     this.fitZoom();
     this.rand?.ort("Die Werkstatt");
@@ -473,7 +480,10 @@ export class WeltSzene extends Phaser.Scene {
     // On the path it is always dusk-dark, but never so black that the way is lost (0.55..0.8)
     if (this.mode === "pfad") this.lighting.lage = { ...this.lighting.lage, alpha: Math.min(0.8, Math.max(0.55, this.lighting.lage.alpha)) };
     this.lighting.update(time);
-    for (const a of this.anim) a.img.setTexture(a.frames[Math.floor(time / a.ms) % a.frames.length]!);
+    for (const a of this.anim) {
+      if (!a.frames.length) { a.img.setAlpha(0.22 * (1 - this.lighting.lage.grad) * (0.9 + 0.1 * Math.sin(time * 0.0009))); continue; }
+      a.img.setTexture(a.frames[Math.floor(time / a.ms) % a.frames.length]!);
+    }
     this.wetter?.update(this.mode === "werkstatt" ? "clear" : s.weather, dt, time);
     this.stimmung(time, dt);
     if (this.mode === "dorf") this.leben.update(time, dt, this.players[0] ? { x: this.players[0].sprite.x, y: this.players[0].sprite.y } : null, this.lighting.lage.grad);
@@ -712,7 +722,8 @@ export class WeltSzene extends Phaser.Scene {
     if (this.mode === "pfad") dicke = 0.4 + Math.min(4, this.pfadRing) * 0.07;
     else if (this.mode === "dorf") dicke = s.weather === "mist" || s.fog >= 5 ? Math.min(0.35, s.fog * 0.025 + (s.weather === "mist" ? 0.2 : 0)) : 0;
     this.dunst.update(time, dicke);
-    this.irr.update(time, dt, this.mode === "werkstatt" ? "keine" : this.mode, nacht, p ? { x: p.sprite.x, y: p.sprite.y } : undefined);
+    this.irr.feld = this.mode === "werkstatt" ? new Phaser.Geom.Rectangle(TILE, 2 * TILE, (this.karte.w - 2) * TILE, (this.karte.h - 3) * TILE) : null;
+    this.irr.update(time, dt, this.mode, nacht, p ? { x: p.sprite.x, y: p.sprite.y } : undefined);
     const sp = p && !this.hooks.blocking() ? this.nearSpot(p) : null;
     this.hinweis.zeige(sp ? (this.nearNpc ? { x: this.nearNpc.sprite.x, y: this.nearNpc.sprite.y } : { x: (sp.x + 0.5) * TILE, y: (sp.y + 0.85) * TILE }) : null, time);
     let nah = 0;
