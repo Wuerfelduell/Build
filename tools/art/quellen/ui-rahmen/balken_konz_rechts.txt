@@ -1,0 +1,9 @@
+# balken_konz_rechts 4x8
+lC..
+CCC.
+nnnC
+nnnC
+nnnC
+nnnC
+ddC.
+lC..

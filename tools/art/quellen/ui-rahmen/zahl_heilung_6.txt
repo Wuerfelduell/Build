@@ -1,0 +1,13 @@
+# zahl_heilung_6 8x12
+........
+..kkkk..
+.kkggk..
+kkgkkk..
+kgkkkk..
+kggggkk.
+kgkkkgk.
+kgkkkgk.
+kkMMMkk.
+.kkkkk..
+........
+........

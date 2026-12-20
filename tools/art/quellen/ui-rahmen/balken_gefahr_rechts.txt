@@ -1,0 +1,9 @@
+# balken_gefahr_rechts 4x8
+lR..
+RRR.
+nnnR
+nnnR
+nnnR
+nnnR
+ddR.
+lR..

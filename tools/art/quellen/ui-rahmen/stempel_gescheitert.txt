@@ -1,0 +1,17 @@
+# stempel_gescheitert 32x16
+.......................kkkkkkk..
+................kkkkkkkkRRRRRk..
+.........kkkkkkkkRRRRRRRkkkkRk..
+..kkkkkkkkRRRRRRRkkkkkkkk..kRk..
+..kRRRRRRRkkkkkkkpppk......kRk..
+..kRkkkkkkkpppkkkppkk......kRk..
+..kRk.....kkpppkppkk.......kRk..
+..kRk......kkppppkk........kRk..
+..kRk.......kkppppkk.......kRk..
+..kRk......kkppppppkk......kRk..
+..kRk.....kkpppkppppk..kkkkkRk..
+..kRk.....kpppkkkkkkkkkkRRRRRk..
+..kRk....kkkkkkkkRRRRRRRkkkkkk..
+..kRkkkkkkRRRRRRRkkkkkkkk.......
+..kRRRRRRRkkkkkkkk..............
+..kkkkkkkkk.....................

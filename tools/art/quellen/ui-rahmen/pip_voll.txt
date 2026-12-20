@@ -1,0 +1,9 @@
+# pip_voll 8x8
+........
+..MMMM..
+.MggggM.
+.MggggM.
+.MggggM.
+.MggggM.
+..MMMM..
+........

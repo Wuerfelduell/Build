@@ -1,0 +1,110 @@
+{
+  "knp_gefahr_gedrueckt.png": {
+    "rand": 4
+  },
+  "knp_gefahr_gesperrt.png": {
+    "rand": 4
+  },
+  "knp_gefahr_hover.png": {
+    "rand": 4
+  },
+  "knp_gefahr_normal.png": {
+    "rand": 4
+  },
+  "knp_gold_gedrueckt.png": {
+    "rand": 4
+  },
+  "knp_gold_gesperrt.png": {
+    "rand": 4
+  },
+  "knp_gold_hover.png": {
+    "rand": 4
+  },
+  "knp_gold_normal.png": {
+    "rand": 4
+  },
+  "knp_haupt_gedrueckt.png": {
+    "rand": 4
+  },
+  "knp_haupt_gesperrt.png": {
+    "rand": 4
+  },
+  "knp_haupt_hover.png": {
+    "rand": 4
+  },
+  "knp_haupt_normal.png": {
+    "rand": 4
+  },
+  "knp_neben_gedrueckt.png": {
+    "rand": 4
+  },
+  "knp_neben_gesperrt.png": {
+    "rand": 4
+  },
+  "knp_neben_hover.png": {
+    "rand": 4
+  },
+  "knp_neben_normal.png": {
+    "rand": 4
+  },
+  "rah_buch-links.png": {
+    "rand": 8
+  },
+  "rah_buch-rechts.png": {
+    "rand": 8
+  },
+  "rah_dialog.png": {
+    "rand": 8
+  },
+  "rah_feld.png": {
+    "rand": 8
+  },
+  "rah_fenster-titel.png": {
+    "rand": 8
+  },
+  "rah_fenster.png": {
+    "rand": 8
+  },
+  "rah_inventarfeld-gewaehlt.png": {
+    "rand": 8
+  },
+  "rah_inventarfeld.png": {
+    "rand": 8
+  },
+  "rah_kampfkasten.png": {
+    "rand": 8
+  },
+  "rah_karte-gefahr.png": {
+    "rand": 8
+  },
+  "rah_karte-gesperrt.png": {
+    "rand": 8
+  },
+  "rah_karte-gewaehlt.png": {
+    "rand": 8
+  },
+  "rah_karte-gold.png": {
+    "rand": 8
+  },
+  "rah_karte-hover.png": {
+    "rand": 8
+  },
+  "rah_karte.png": {
+    "rand": 8
+  },
+  "rah_nebelrand.png": {
+    "rand": 8
+  },
+  "rah_notiz-zettel.png": {
+    "rand": 8
+  },
+  "rah_protokoll-zeile.png": {
+    "rand": 8
+  },
+  "rah_sprechblase.png": {
+    "rand": 8
+  },
+  "rah_tooltip.png": {
+    "rand": 8
+  }
+}
