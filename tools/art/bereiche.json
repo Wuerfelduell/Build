@@ -1,0 +1,10 @@
+{
+  "zutaten": {
+    "ziel": "public/icons/letzthof",
+    "ziele": {"pfl_": "public/art/garten"},
+    "umriss": true,
+    "rand": true,
+    "alpha": false,
+    "praefixe": {"pfl_": {"rand": false}}
+  }
+}
