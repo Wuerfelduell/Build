@@ -171,10 +171,13 @@ export function hilfe(g: Game) {
     "Brauen: an der Werkbank Zutaten anklicken (Reihenfolge zählt), Gefäß wählen, Brauen. Nur ein Fläschchen mit Zeichen wirkt. Was einmal gelang, legst du im Notizbuch (Befund markieren) wieder auf die Werkbank.",
     "Notizbuch: Unter Übersicht stehen alle Zeichen und Zutaten. Markierst du zwei Befunde, die sich nur in Tageszeit oder Gefäß unterscheiden, schlägt der Vergleich Theorien vor.",
     "Vorrat: Am Brunnen sammelst du alles auf einmal. Der Krämer kauft Fläschchen, die du nicht brauchst, und verkauft Saatgut für jede Pflanze, die du schon kennst.",
+    "Krämer: Gefäße, Instrumente, Saatgut und der Ausbau der Werkstatt (mehr Vorrat am Brunnen, Laternen, die länger brennen, ein größerer Kessel).",
+    "Laternenpfahl (E am Rand): oben steht, woraus die Nebelfront ist, darunter für jedes Fläschchen, ob es heute Nacht hält und ob es morgen bei anderem Wetter flackert.",
+    "Draußen: Ein Anliegen mit Weg schickt dich durchs Tor. Bleib auf den Steinen, daneben wartet ein Kampf. Im Kampf wirfst du Fläschchen, Leertaste weicht aus, F pariert. Fliehen klappt spätestens beim zweiten Versuch.",
     "Zeichen lernen: Gib ein Fläschchen mit Zeichen einer Person, deren Leiden passen könnte. Wirkt es, weißt du, was das Zeichen bedeutet.",
     "Nebel: steigt jede Nacht um 1, mehr für abgelaufene Anliegen. Jede Laterne, die nachts hält, senkt ihn um 1. Halten genug, öffnet sich der nächste Ring.",
     "Der Leitfaden oben links sagt dir immer den nächsten sinnvollen Schritt. G klappt ihn ein.",
-  ], "hilfe");
+  ], "hilfe", "Schließen");
 }
 
 function seite(g: Game, title: string, lines: (string | Node)[], cls = "", okText = "Los geht's", after?: () => void) {
