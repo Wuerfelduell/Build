@@ -61,7 +61,7 @@ export class Notebook {
       const selected = this.selected.includes(f.id);
       const b = button("",()=>{this.selected=selected?this.selected.filter(id=>id!==f.id):[...this.selected,f.id].slice(-2);v.refresh();},{cls:"fact "+(selected?"sel":""),key:"fact-"+f.id});
       b.setAttribute("aria-pressed",String(selected));
-      b.append(h("span","fact-top",h("strong","","#"+f.id),h("span","small dim", selected ? "✓ Markiert" : "Vergleichen")),h("span","small dim",`Tag ${f.day} · ${PHASE_LABEL[f.exp.cond.phase]} · ${vesselById(f.exp.vessel).name}${f.exp.probe?" · Probe":""} · ${HEAT_LABEL[f.exp.heat]}`),h("span","recipe",stepText(s,f)),h("span","observation",describeObservation(f.obs)));
+      b.append(h("span","fact-top",h("strong","","Versuch "+(s.facts.indexOf(f)+1)),h("span","small dim", selected ? "✓ Markiert" : "Vergleichen")),h("span","small dim",`Tag ${f.day} · ${PHASE_LABEL[f.exp.cond.phase]} · ${vesselById(f.exp.vessel).name}${f.exp.probe?" · Probe":""} · ${HEAT_LABEL[f.exp.heat]}`),h("span","recipe",stepText(s,f)),h("span","observation",describeObservation(f.obs)));
       const an = anomalie(s,f), kw = kompassWert(s,f.exp);
       if (an) b.append(h("span",an.wert===null?"small danger":"small success",an.text));
       else if (kw !== null) b.append(h("span","small dim",kompassText(kw)));
@@ -82,7 +82,7 @@ export class Notebook {
     const chs = new Set([...a.obs.readings,...b.obs.readings].map(r=>r.channel));
     for (const ch of chs) entries.push([CHANNEL_LABEL[ch], readingText(a.obs.readings.find(r=>r.channel===ch)),readingText(b.obs.readings.find(r=>r.channel===ch))]);
     entries.push(["Weitere Zeichen",a.obs.signs.join(" · ")||"–",b.obs.signs.join(" · ")||"–"],["Warnung",a.obs.warning??"–",b.obs.warning??"–"],["Rückschlag",a.obs.backfire??"–",b.obs.backfire??"–"]);
-    const table=h("table","comparison",h("caption","","Vergleich"),h("thead","",h("tr","",h("th","","Merkmal"),h("th","","#"+a.id),h("th","","#"+b.id))));
+    const table=h("table","comparison",h("caption","","Vergleich"),h("thead","",h("tr","",h("th","","Merkmal"),h("th","","Versuch "+(s.facts.indexOf(a)+1)),h("th","","Versuch "+(s.facts.indexOf(b)+1)))));
     table.append(h("tbody","",...entries.map(([label,left,right])=>h("tr",left!==right?"different":"",h("th","",label),h("td","",left),h("td","",right)))));
     return h("div","compare-wrap",table,h("p","small dim","Gold hinterlegt: unterschiedlich."));
   }
