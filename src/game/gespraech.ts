@@ -163,6 +163,10 @@ export function themen(s: RunState, c: GameContent, villagerId: string): Thema[]
     const ok = vs.trust >= G.folgeAb;
     t.push({ id: `folge:${f.secret}`, label: f.label, offen: ok, ...(ok ? {} : { warum: `Darüber redet ${first(v.name)} erst ${braucht(G.folgeAb)}.` }) });
   }
+  // After the great reveal (Fäden: urteil): you can call Ambros by the name on the court's copy, once
+  if (v.id === "bewohner:ambros-zehnder" && (s.faeden ?? []).includes("urteil") && !(st.gehoert ?? []).includes("taufname")) {
+    t.push({ id: "taufname", label: "Ambros bei seinem Taufnamen nennen", offen: true });
+  }
   const tx = texteOf(v.id);
   const lie = v.standingLie;
   if (tx && lie && !st.beichte) {
@@ -289,6 +293,19 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
     return { zeilen: z, kind: "voice" };
   }
 
+  if (themaId === "taufname") {
+    (st.gehoert ??= []).push("taufname");
+    addTrust(vs, G.taufnamePlus);
+    const z = [
+      "Du sagst den Namen, der auf der zweiten Abschrift steht. Ambros hört auf zu zählen. Zum ersten Mal ist es ganz still in der Kapelle.",
+      "„So hat mich meine Mutter gerufen. Und der Richter. Sonst keiner.“ Er setzt sich auf die Stufe vor dem Altar. „Ich hab nur gesagt, was ich gesehen hab. Lichter im Moor. Leute, die nachts Namen sagen. Ich dachte, das ist Ordnung.“",
+      "„Wenn es ein Urteil ist, kann man es aufheben. Das hat der alte Meister gesagt. Ich hab's nicht geglaubt, weil ich es nicht lesen konnte.“ Er sieht dich an. „Lies du es. Und dann tu, was drinsteht.“",
+    ];
+    log(s, z[0]!, "win");
+    s.achievements.push("taufname");
+    return { zeilen: z, kind: "win" };
+  }
+
   if (themaId === "meister") {
     const told = (st.hinweise ??= []);
     const h = geruecht(s, v, told, `${day(s)}-${told.length}`);
@@ -340,6 +357,11 @@ export function begegnung(s: RunState, c: GameContent, villagerId: string, nah: 
   const vs = vsOf(s, villagerId);
   if (!v || !vs || vs.lost) return [];
   const out: Antwort[] = [];
+  // The very first talk of a run: one line on how talking works
+  if (!Object.values(s.leute ?? {}).some((x) => x.tag !== undefined || (x.gehoert ?? []).includes("tipp"))) {
+    (stand(s, v.id).gehoert ??= []).push("tipp");
+    out.push({ zeilen: ["(Rede jeden Tag ein wenig mit den Leuten. Wer dir vertraut, erzählt mehr. Und sieh hin, was sie zu welcher Stunde tun: Im Buch Leute (L) steht, was du weißt.)"], kind: "info" });
+  }
   // Seen up close, or (for what happens indoors) through the door you knock on
   const sp = nah || whereAt(v, PHASE_TO_TIME[phase(s)]!).at === "haus" ? verdaechtig(s, v) : null;
   if (sp) {
@@ -546,6 +568,16 @@ export function geheimnisWege(c: GameContent): { villager: string; secret: strin
 
 // ---------- Zurufe: what people say in passing (speech bubbles in the village) ----------
 
+/** What people say in passing once the great reveal is known (the fog is a sentence, and sentences can be lifted). */
+const NACH_URTEIL = [
+  "Ein Urteil, sagen sie. Dann hat's auch einer unterschrieben.",
+  "Der Mesner ruft keine Stunden mehr. Es ist so still ohne ihn.",
+  "Wenn man's aufheben kann, warum hat's keiner getan?",
+  "Ich hab heut Nacht von einem Gericht geträumt. Ich saß auf der Anklagebank. Du auch.",
+  "Man sagt, du kannst lesen, was der Meister wollte. Stimmt das?",
+  "(sieht zur Kapelle hinüber und spuckt nicht aus, wie sonst)",
+];
+
 type Zurufe = { kalt: string[]; lau: string[]; warm: string[]; nacht: string[]; vergessen: string[] };
 const ZURUFE = (TEXTE as unknown as { _zurufe: Zurufe })._zurufe;
 
@@ -559,6 +591,7 @@ export function zuruf(s: RunState, c: GameContent, villagerId: string, rnd: () =
   if (!v || !vs || vs.lost) return null;
   const pick = <T,>(a: readonly T[]) => a[Math.floor(rnd() * a.length)] ?? null;
   if (phase(s) === "night") return pick(ZURUFE.nacht);
+  if ((s.faeden ?? []).includes("urteil") && rnd() < 0.25) return pick(NACH_URTEIL);
   if (s.villagers.some((x) => x.lost) && rnd() < 0.2) return pick(ZURUFE.vergessen);
   if (rnd() < 0.3) return pick(v.voice.sampleLines);
   return pick(vs.trust < 0 ? ZURUFE.kalt : vs.trust < G.stufen[1]! ? ZURUFE.lau : ZURUFE.warm);

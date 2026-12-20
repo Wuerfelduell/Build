@@ -88,6 +88,8 @@ export const BALANCE = {
     /** Giving a potion without sign (a failed brew): trust, once a day, and how far gifts alone can carry it. */
     schenkenPlus: 3, schenkenBis: 45,
     /** Story threads (Fäden): fog relief when one comes together, more for the great reveal; chance per night of a night sign. */
+    /** Calling Ambros by his baptismal name after the great reveal. */
+    taufnamePlus: 20,
     fadenNebel: 1, fadenGrossNebel: 3, zeichenChance: 0.7,
     besuchChance: 0.5, besuchAb: 25, besuchNebel: 6, siegelNebel: 2, muenzenKrug: 12,
   },
