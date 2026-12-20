@@ -34,6 +34,10 @@
     {
       "text": "Lässt niemanden ihre Laterne anfassen, und wer es versucht, dem zeigt sie die Zähne wie ein Hund.",
       "behaviour": "Wenn die Laterne je angezündet wird, kommt in der Nacht darauf etwas aus dem zweiten Ring bis an die Werkstatt."
+    },
+    {
+      "text": "Steckt den kleinen Finger durch die Lücke zwischen zwei Zaunlatten und kneift ein Auge zu. Manchmal zieht sie den Finger sehr schnell wieder ein.",
+      "behaviour": "Folgt man ihrem Blick durch die Lücke, sieht man, an welchem Pfahl hinter dem Zaun sich etwas bewegt. Solange sie die Faust geschlossen hält, bleibt man besser diesseits."
     }
   ],
   "voice": {
@@ -43,7 +47,19 @@
     "sampleLines": [
       "Die am Nordweg geht heut Nacht aus. Kurz nach zwei.",
       "Bei uns hatten wir vierzehn. Ihr habt zu wenig.",
-      "Fass sie nicht an."
+      "Fass sie nicht an.",
+      "Zwei Scheiben blind. Ein Bügel locker. Sonst geht's.",
+      "Kaspar kann mit dem Grashalm einen Knoten machen. Sogar mit einer Hand.",
+      "Lass die Tür einen Spalt auf. So breit. Mehr muss nicht.",
+      "Bei Wind wackeln die Schatten mit. Der da hat's eilig.",
+      "Guck von unten. Da hat der alte Meister für jede Stunde einen Strich gemacht.",
+      "Oben im Glockenstuhl schnarcht keiner. Unten einer für drei.",
+      "Dein Schemel ist zu kurz. Zum Draufstehen geht er.",
+      "Der Regen kommt heut quer. Am Westweg sind die Lichter zuerst aus.",
+      "Da liegt ein Käfer auf dem Rücken. Hilf ihm doch.",
+      "Vom Dach bis zum Boden neun Sprossen. Die dritte zählt nicht.",
+      "Wart noch. Hinterm Zaun ist grad ein Gesicht vorbeigegangen. Ganz unten.",
+      "Jetzt kannst du heim. Bis zur Werkstatt ist alles hell."
     ]
   },
   "voiceRules": {
@@ -78,13 +94,31 @@
       "to": "bewohner:agnes-ruoff",
       "kind": "complicity",
       "strength": 3,
-      "note": "Sie erkennen sich: beide die Letzten von irgendwo. Sie reden nie darüber. Sie gehen beide nicht an den Brunnen."
+      "note": "Agnes nimmt auf der Schwelle genau eine Handbreit Abstand von der Laterne. Die anderen langen alle gleich hin. Für Agnes rückt das Mädchen zur Seite."
     },
     {
       "to": "bewohner:ambros-zehnder",
       "kind": "owes",
       "strength": 2,
       "note": "Der Mesner lässt sie im Glockenstuhl schlafen und fragt nichts. Er hört nachts mit ihr zusammen nach dem Brunnen."
+    },
+    {
+      "to": "bewohner:kaspar-imhof",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Kaspar dreht den Käfer auf der Schwelle jedes Mal um. Beim dritten Mal bleibt er gleich sitzen und baut ihm aus zwei Halmen einen Zaun."
+    },
+    {
+      "to": "bewohner:leonhard-eisele",
+      "kind": "loyalty",
+      "strength": 2,
+      "note": "Leonhard klopft erst gegen den Pfahl und dann gegen sein Ohr. Zeigt Mechthild mit dem Finger auf die lockere Stelle, trifft er sie auf Anhieb."
+    },
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Gerlinde zählt die hellen Fenster. Das kleine neben der Backstube übersieht sie leicht. Ein Winken von oben, dann zählt sie noch mal."
     }
   ],
   "trust": -20,

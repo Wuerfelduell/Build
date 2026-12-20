@@ -36,6 +36,10 @@
     {
       "text": "Verkauft nie das letzte Stück von etwas. Das letzte gehört dem, der es zuletzt besessen hat.",
       "behaviour": "Ein Gefäß oder eine Ware, die nur einmal da ist, kann man bei ihr nicht kaufen, nur erbitten: mit einem Gefallen für die Toten."
+    },
+    {
+      "text": "Schneidet aus jeder ausgedienten Preistafel einen schmalen Span und steckt ihn mit der beschrifteten Seite zur Wand in den Türrahmen.",
+      "behaviour": "Zieht man zwei Späne nebeneinander heraus, kann man den alten Preis mit dem neuen vergleichen. Doppelte Kerben markieren die Tage, an denen sie noch vor dem Öffnen teurer wurde."
     }
   ],
   "voice": {
@@ -45,7 +49,19 @@
     "sampleLines": [
       "Drei Lot. Das ist kein Preis, das ist ein Gewicht. Gewicht lügt nicht.",
       "Von wem das ist? Von jemandem, der es nicht mehr braucht.",
-      "Schreib ich an. Ich schreib alles an. Auch das, was du vergisst."
+      "Schreib ich an. Ich schreib alles an. Auch das, was du vergisst.",
+      "Die Knie gehen noch, Meister. Drei Sprossen hinauf, vier hinunter. Die unterste brauch ich zweimal.",
+      "Zwei Ellen für die Schürze, eine dritte für die Taschen. Du glaubst gar nicht, was da hineingeht.",
+      "Bei Regen wart ich mit dem Wiegen, bis du den Hut abgenommen hast.",
+      "Der alte Meister hat mir dreißig Jahre lang am Ersten die Gewichte gebracht. Einmal hat er mich mitwiegen lassen.",
+      "Eine Nadel fehlt. Bleib bitte stehen. Barfuß find ich sie geschwinder.",
+      "Sechs Eier zum Preis von fünf. Beim sechsten hat's drin gepiept, das verkauf ich ungern als Ei.",
+      "Einen Augenblick. Die Schale schwingt noch, und seit gestern dauert das einen Augenblick länger.",
+      "Du hast gut reden. Wenn ein Haus fehlt, hab ich am Morgen eine ganze Stube voller Schulden ohne Schuldner.",
+      "Für den Zehnder reicht ein halber Sack. Trägt er zwei halbe, ist er stolz auf sich.",
+      "Heut hab ich ein Paar Schuhe beisammen. Beides linke, aber schau, genau dieselbe Größe.",
+      "Nachts hör ich's oben im Regal rücken. Das schwere Stück steht jetzt vorn. Ich steig nimmer hinauf.",
+      "Dein Gewicht weiß ich aufs Lot. Sag mir noch einmal deinen Namen, Meister. Nur zur Sicherheit."
     ]
   },
   "voiceRules": {
@@ -80,7 +96,7 @@
       "to": "bewohner:gerlinde-haas",
       "kind": "complicity",
       "strength": 4,
-      "note": "Weiß, was ihr Mann der Wirtin verkauft hat. Die Wirtin weiß nicht, dass sie es weiß. Noch nicht."
+      "note": "Die Wirtin bringt jede leere Flasche gegen Pfand zurück. Nur um die eine vom Herbst feilscht sie nicht. Ottilie zieht ihr das Pfand seitdem bei jedem Einkauf aufs Neue ab."
     },
     {
       "to": "bewohner:wendelin-faehr",
@@ -93,6 +109,36 @@
       "kind": "owed",
       "strength": 4,
       "note": "Die Bäckerin bekommt ihr Mehl nur von ihr und ist mit drei Säcken im Rückstand."
+    },
+    {
+      "to": "bewohner:ambros-zehnder",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Zehnder trägt die Säcke bis in die Kammer und lehnt selbst den Hocker ab. Beim Knien vor dem Altar hält er es länger aus als beim Sitzen unter ihren Augen."
+    },
+    {
+      "to": "bewohner:hieronymus-strobl",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Strobl bringt bei Ladenschluss bisweilen zu einem Vornamen zwei Zunamen. Den zweiten lässt sie sich ein zweites Mal vorsagen. Ein Verschreiber hat sie schon einmal einen ganzen Hausrat gekostet."
+    },
+    {
+      "to": "bewohner:jost-imhof",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Der Holzfäller erkennt die kleine Axt neben dem Betrag, selbst wenn er vor seinem eigenen Namen steht wie vor einer fremden Tür. Seitdem zahlt er auf den Heller genau."
+    },
+    {
+      "to": "bewohner:kaspar-imhof",
+      "kind": "owed",
+      "strength": 1,
+      "note": "Der kleine Imhof hat für sechs Knöpfe schon achtmal gemeckert. Zwei Rufe waren doppelt. Ottilie hat ihm den Bock trotzdem zweimal abgenommen."
+    },
+    {
+      "to": "bewohner:walburga-imhof",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Frau Imhof nennt beim Abliefern der Rüben zu jeder einen Namen. Einmal hat die Krämerin eine schon gewogene noch dreimal auflegen müssen, bis sie den Namen wieder schreiben konnte."
     }
   ],
   "trust": 5,

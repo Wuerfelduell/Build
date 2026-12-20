@@ -3,7 +3,7 @@ import { loadContent } from "../src/dorf/load.ts";
 import { newRun, phase } from "../src/game/run.ts";
 import { BALANCE } from "../src/game/balance.ts";
 import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
-import { besuch, begegnung, chronik, geheimnisStand, geheimnisWege, reden, stand, themen } from "../src/game/gespraech.ts";
+import { faeden, pruefeFaeden, nachtZeichen, besuch, begegnung, chronik, geheimnisStand, geheimnisWege, reden, stand, themen } from "../src/game/gespraech.ts";
 import TEXTE from "../content/dorf/gespraeche.json" with { type: "json" };
 
 const content = loadContent();
@@ -166,6 +166,32 @@ describe("Gespräche", () => {
     expect(a.zeilen.join(" ")).toContain("wünscht");
     expect(s.potions.length).toBe(0);
     expect(s.villagers.find((v) => v.id === AMBROS)!.trust).toBe(BALANCE.leute.schenkenPlus);
+  });
+  it("threads and night signs name only real secrets, every secret has a night sign, the great reveal exists", () => {
+    const T = TEXTE as unknown as { _faeden: Record<string, { teile?: string[]; gross?: boolean }>; _nachtzeichen: Record<string, string> };
+    const all = new Set(content.villagers.flatMap((v) => v.secrets.map((x) => `${v.id}#${x.id}`)));
+    for (const [id, f] of Object.entries(T._faeden)) if (typeof f === "object") for (const x of f.teile!) expect(all.has(x), `${id}: ${x}`).toBe(true);
+    for (const k of Object.keys(T._nachtzeichen)) if (k !== "_info") expect(all.has(k), k).toBe(true);
+    for (const k of all) expect(T._nachtzeichen[k], k).toBeTruthy();
+    expect(Object.values(T._faeden).some((f) => typeof f === "object" && f.gross)).toBe(true);
+  });
+  it("a thread comes together once all its secrets are known: conclusion once, fog relief", () => {
+    const s = fresh();
+    s.fog = 6;
+    s.secretsKnown = ["bewohner:gerlinde-haas#das-wasser", "bewohner:ambros-zehnder#die-glocke"];
+    expect(pruefeFaeden(s, content)).toEqual([]);
+    expect(faeden(s, content).find((f) => f.id === "brunnen")!.known).toBe(2);
+    s.secretsKnown.push("bewohner:ottilie-brandauer#der-gruene-wagen");
+    expect(pruefeFaeden(s, content).length).toBe(1);
+    expect(s.fog).toBe(6 - BALANCE.leute.fadenNebel);
+    expect(pruefeFaeden(s, content)).toEqual([]);
+    expect(faeden(s, content).find((f) => f.id === "brunnen")!.erkenntnis).toBeTruthy();
+  });
+  it("night signs: at most one per night, only for hidden secrets", () => {
+    const s = fresh();
+    let n = 0;
+    for (let d = 0; d < 10; d++) { at(s, 0.8); const z = nachtZeichen(s, content); if (z) n++; expect(nachtZeichen(s, content)).toBeNull(); s.time += BALANCE.daySeconds; }
+    expect(n).toBeGreaterThan(0);
   });
   it("story progress counts only people who live here", () => {
     const s = fresh();

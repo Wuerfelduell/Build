@@ -1,7 +1,7 @@
 // Gespräch screen (at a villager, E) and the Chronik book (L): the HTML side of src/game/gespraech.ts.
 import "./gespraech.css";
 import { BALANCE } from "../game/balance.ts";
-import { braucht, chronik, geheimnisStand, reden, themen, vertrauenWort, type Antwort } from "../game/gespraech.ts";
+import { braucht, chronik, faeden, geheimnisStand, reden, themen, vertrauenWort, type Antwort } from "../game/gespraech.ts";
 import { whereAt } from "../dorf/routine.ts";
 import { phase, villagerOf } from "../game/run.ts";
 import { button, card, details, empty, h, heading, meter } from "./dom.ts";
@@ -58,6 +58,14 @@ export function chronikBuch(v: View): HTMLElement {
   const leute = chronik(s, c);
   const L = BALANCE.leute;
   return h("section", "chronik", heading("Leute", `Geheimnisse: ${stand.known} von ${stand.total}. Hilf den Leuten, rede jeden Tag mit ihnen, und sieh hin, was sie zu welcher Stunde tun.`),
+    (() => {
+      const fs = faeden(s, c);
+      const ganz = fs.filter((f) => f.ganz).length;
+      return card(h("h3", "", `Fäden ${ganz}/${fs.length}`), h("p", "small dim", "Manche Geheimnisse gehören zusammen. Kennst du alle Teile, fügt sich ein Faden."),
+        ...fs.map((f) => f.ganz
+          ? h("div", "faden ganz", h("strong", "", (f.gross ? "★ " : "") + f.name), h("p", "small geheimnis", f.erkenntnis ?? ""))
+          : h("p", "small " + (f.known ? "spur" : "dim"), f.known ? `${f.name}: ${f.known} von ${f.total} Teilen (${f.wer.join(", ")} …)` : `Ein Faden, ${f.total} Teile. Noch kennst du keinen.`)));
+    })(),
     ...leute.map((e) => {
       const node = card(
         h("div", "person-head", icon(e.lost ? "lock" : "hand"), h("div", "", h("h3", "", e.name), h("span", "dim", e.lost ? "vergessen" : e.trade)),

@@ -74,6 +74,7 @@ export function lerneGeheimnis(s: RunState, c: GameContent, villager: string, se
   s.secretsKnown.push(key);
   log(s, `Jetzt weißt du es, über ${v.name}: ${sec.text}`, "voice");
   s.achievements.push("geheimnis");
+  pruefeFaeden(s, c);
   return `Jetzt weißt du es, über ${v.name}: ${sec.text}`;
 }
 
@@ -597,5 +598,60 @@ export function besuch(s: RunState, c: GameContent): string | null {
     }
   }
   log(s, text, "voice");
+  return text;
+}
+
+// ---------- Fäden: secrets of several people that belong together ----------
+
+type FadenDef = { name: string; teile: string[]; erkenntnis: string; gross?: boolean };
+const FAEDEN: [string, FadenDef][] = Object.entries((TEXTE as unknown as { _faeden: Record<string, FadenDef | string> })._faeden).filter((e): e is [string, FadenDef] => typeof e[1] === "object");
+
+export type Faden = { readonly id: string; readonly name: string; readonly known: number; readonly total: number; readonly ganz: boolean; readonly gross: boolean; readonly wer: readonly string[]; readonly erkenntnis: string | null };
+
+/** All story threads with progress. Who is involved shows only for parts already known. */
+export function faeden(s: RunState, c: GameContent): Faden[] {
+  const done = s.faeden ?? [];
+  return FAEDEN.map(([id, f]) => {
+    const k = f.teile.filter((x) => (s.secretsKnown ?? []).includes(x));
+    const wer = [...new Set(k.map((x) => c.villagers.find((v) => v.id === x.split("#")[0])?.name.split(" ")[0] ?? ""))].filter(Boolean);
+    return { id, name: f.name, known: k.length, total: f.teile.length, ganz: done.includes(id), gross: !!f.gross, wer, erkenntnis: done.includes(id) ? f.erkenntnis : null };
+  });
+}
+
+/** A thread whose secrets are now all known: the keeper's conclusion, once, and the fog draws back a little. */
+export function pruefeFaeden(s: RunState, c: GameContent): string[] {
+  const out: string[] = [];
+  for (const [id, f] of FAEDEN) {
+    if ((s.faeden ?? []).includes(id) || !f.teile.every((x) => (s.secretsKnown ?? []).includes(x))) continue;
+    (s.faeden ??= []).push(id);
+    const before = s.fog;
+    s.fog = Math.max(0, s.fog - (f.gross ? G.fadenGrossNebel : G.fadenNebel));
+    s.achievements.push("faden");
+    const text = `${f.gross ? "Die ganze Wahrheit" : "Ein Faden fügt sich"}: ${f.name}. ${f.erkenntnis}${before > s.fog ? ` (Nebel −${before - s.fog})` : ""}`;
+    log(s, text, "win");
+    out.push(text);
+  }
+  void c;
+  return out;
+}
+
+// ---------- Nachtzeichen: the village at night points at what is still hidden ----------
+
+/**
+ * Once a night, a sign in the village that points at a secret still hidden from the keeper (content
+ * `_nachtzeichen` per secret): where to look, at which hour. Logged as "fog" (the browser shows it). Call every tick.
+ */
+export function nachtZeichen(s: RunState, c: GameContent): string | null {
+  if (phase(s) !== "night" || s.zeichenTag === day(s) || s.lost) return null;
+  s.zeichenTag = day(s);
+  const Z = (TEXTE as unknown as { _nachtzeichen?: Record<string, string> })._nachtzeichen ?? {};
+  const here = s.villagers.filter((x) => !x.lost).map((x) => x.id);
+  const open = Object.keys(Z).filter((k) => k !== "_info" && here.includes(k.split("#")[0]!) && !(s.secretsKnown ?? []).includes(k));
+  if (!open.length) return null;
+  const rng = stream(s.seed, `nachtzeichen-${day(s)}`);
+  if (!rng.chance(G.zeichenChance)) return null;
+  const text = Z[rng.pick(open)]!;
+  log(s, text, "fog");
+  void c;
   return text;
 }
