@@ -1,1 +1,22 @@
 {"id":"describe_symptom.anger.lying.00004","occasion":"describe_symptom","feeling":"anger","stance":"lying","text":"{Detail} So, jetzt weißt du alles. Fast alles."}
+{"id":"describe_symptom.anger.any.00345","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"{Detail} Soll ich's dir vortanzen?"}
+{"id":"describe_symptom.anger.any.00346","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"Zum Henker mit der Fragerei. {Detail}"}
+{"id":"describe_symptom.anger.any.00347","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"{Detail} Da krieg ich schon wieder einen roten Hals."}
+{"id":"describe_symptom.anger.any.00348","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"Hörst diesmal bis hinten zu? {Detail}"}
+{"id":"describe_symptom.anger.any.00349","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"{Detail} Und dafür lauf ich mir die Hacken ab."}
+{"id":"describe_symptom.anger.any.00350","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"Was reibst du dir das Kinn? {Detail}"}
+{"id":"describe_symptom.anger.any.00351","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"{Detail} Das reicht mir für eine Woche Fluchen."}
+{"id":"describe_symptom.anger.any.00352","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"Schreib schneller. {Detail}"}
+{"id":"describe_symptom.anger.any.00353","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"{Detail} Du hättest mich gleich danach fragen können."}
+{"id":"describe_symptom.anger.any.00354","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"Das ist doch zum Auswachsen. {Detail}"}
+{"id":"describe_symptom.anger.any.00355","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"{Detail} Leg jetzt bloß nicht den Kopf so schief."}
+{"id":"describe_symptom.anger.any.00356","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"Ja, verdammt. {Detail}"}
+{"id":"describe_symptom.anger.any.00357","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"{Detail} Ich könnt in die Tischkante beißen."}
+{"id":"describe_symptom.anger.any.00358","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"Raus mit den Fingern aus den Ohren. {Detail}"}
+{"id":"describe_symptom.anger.any.00359","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"{Detail} Soll das etwa meine Sorge allein sein?"}
+{"id":"describe_symptom.anger.any.00360","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"Du willst's bis auf den letzten Krümel. {Detail}"}
+{"id":"describe_symptom.anger.any.00361","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"{Detail} Das nennst du eine Kleinigkeit?"}
+{"id":"describe_symptom.anger.any.00362","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"Himmeldonner, wie oft muss ich noch ansetzen? {Detail}"}
+{"id":"describe_symptom.anger.any.00363","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"{Detail} Soweit hätt's nie kommen dürfen."}
+{"id":"describe_symptom.anger.any.00364","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"Mich juckt die Faust, wenn ich dran denk. {Detail}","tags":["threat"]}
+{"id":"describe_symptom.anger.any.00490","occasion":"describe_symptom","feeling":"anger","stance":"*","text":"{Detail} Soll ich die Frage gleich mitbeantworten, die dir auf der Zunge brennt?"}

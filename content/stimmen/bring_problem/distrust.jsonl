@@ -1,1 +1,21 @@
 {"id":"bring_problem.distrust.lying.00002","occasion":"bring_problem","feeling":"distrust","stance":"lying","text":"{Symptom} Und bevor du fragst: Nein, ich hab nichts damit zu tun."}
+{"id":"bring_problem.distrust.any.00429","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"Wer ist da im Nebenraum? {Symptom}"}
+{"id":"bring_problem.distrust.any.00430","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"{Symptom} Lass meine Sache nicht im Dorf herumgehen."}
+{"id":"bring_problem.distrust.any.00431","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"Einen Grund hab ich, dass ich's dir zweimal überlegen lass. {Symptom}"}
+{"id":"bring_problem.distrust.any.00432","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"{Symptom} Was hast du jetzt so rasch zugedeckt?"}
+{"id":"bring_problem.distrust.any.00433","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"Zeig mir erst, wo du meine Worte aufbewahrst. {Symptom}"}
+{"id":"bring_problem.distrust.any.00434","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"{Symptom} Hast du's damit schon einmal versucht oder bin ich die Probe?"}
+{"id":"bring_problem.distrust.any.00435","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"Ich weiß nicht, ob ich an der richtigen Tür kratz. {Symptom}"}
+{"id":"bring_problem.distrust.any.00436","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"{Symptom} Wieso schaust du, als hättest du's gewusst?"}
+{"id":"bring_problem.distrust.any.00437","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"Mach mir keine großen Augen vor, hör zu. {Symptom}"}
+{"id":"bring_problem.distrust.any.00438","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"{Symptom} Gib mir dein Wort, ehe du die Hände dranlegst."}
+{"id":"bring_problem.distrust.any.00439","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"Nur weil mir die Wahl so klein geworden ist. {Symptom}"}
+{"id":"bring_problem.distrust.any.00440","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"{Symptom} Wer kriegt nach mir davon zu hören?"}
+{"id":"bring_problem.distrust.any.00441","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"Wie hältst du's mit anvertrauten Dingen? {Symptom}"}
+{"id":"bring_problem.distrust.any.00442","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"{Symptom} Ich werd dir beim Arbeiten zusehen."}
+{"id":"bring_problem.distrust.any.00443","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"Die Leute loben dich fast gar zu sehr. {Symptom}"}
+{"id":"bring_problem.distrust.any.00444","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"{Symptom} Schreib mir hin, dass du dafür gradstehst."}
+{"id":"bring_problem.distrust.any.00445","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"Wollen wir die Tür weit offen lassen? {Symptom}"}
+{"id":"bring_problem.distrust.any.00446","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"{Symptom} Wie leicht dir das Nicken fällt."}
+{"id":"bring_problem.distrust.any.00447","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"Ich hab lieber einen Zeugen dabei. {Symptom}"}
+{"id":"bring_problem.distrust.any.00448","occasion":"bring_problem","feeling":"distrust","stance":"*","text":"{Symptom} Woran erkenn ich, dass du mir nicht schadest?"}

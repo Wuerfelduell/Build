@@ -36,6 +36,10 @@
     {
       "text": "Nennt den Nebel nie beim Namen. Sagt „das Wetter“.",
       "behaviour": "Wer in ihrer Schänke „Nebel“ sagt, zahlt doppelt."
+    },
+    {
+      "text": "Dreht den Krug eines Gastes am Henkel langsam zum Fenster, während der redet. Hat sie genug gehört, zeigt er zur Tür.",
+      "behaviour": "Solange der Henkel zum Fenster zeigt, nimmt sie noch Klatsch als Zeche. Zeigt er zur Tür, will sie Münzen sehen."
     }
   ],
   "voice": {
@@ -45,7 +49,19 @@
     "sampleLines": [
       "Schätzchen, wer zahlt, hat recht. Wer nicht zahlt, hat Durst.",
       "Das Wetter ist heut dick. Trink was, dann sieht man's nicht.",
-      "Ich schreib nichts auf. Ich merk mir nur gut."
+      "Ich schreib nichts auf. Ich merk mir nur gut.",
+      "Wie's mir geht? Bis zum Ellenbogen im Spülzuber, Schätzchen. Den andern Arm kannst du fürs Zahlen nehmen.",
+      "Rück ein Stück, du sitzt auf meinem Fetzen. Na, jetzt ist die Bank auch gewischt.",
+      "Wer hat dir denn den Krug mit dem Sprung gegeben? Ach, ich. Trink von der andern Seite.",
+      "Bei Regen kommen alle durch die Vordertür. Hinten hört man bloß die Stiefel abtreten.",
+      "Der alte Meister hat für zwei bestellt und allein gegessen. Brav beide Teller blank.",
+      "Hunger? Heut gibt's das Dicke aus der Suppe. Das Dünne ist mir durch den Boden gelaufen.",
+      "Lass den Hocker am Fenster frei, Schätzchen. Von da seh ich bis zum letzten Dach.",
+      "Was der Ambros wieder brüllt! Eine Runde geht sich noch aus.",
+      "Hab ich dir schon erzählt, wer gestern hier war? Gut, dann erzähl du's mir. Ich komm nicht drauf.",
+      "Die Tür klemmt nur bei dickem Wetter. Drück mit der Schulter. Von draußen drückt's ja auch.",
+      "Einen Kuss auf die Wange hat mir einer fürs Nachtmahl geboten. Schau her, so dünn sind meine Wangen schon.",
+      "Weißt du, was mir fehlt? Einer, der am Abend sagt, jetzt geh heim, Gerlinde. Und fegt."
     ]
   },
   "voiceRules": {
@@ -97,6 +113,48 @@
       "kind": "complicity",
       "strength": 2,
       "note": "Kauft bei der Krämerin Hopfen und Flaschen und hat ihr nie erzählt, wem der grüne Wagen gehörte. Sie hält das für ihr Geheimnis."
+    },
+    {
+      "to": "bewohner:hieronymus-strobl",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Der Schreiber bestellt das Frühstück auf einem Zettel, den er unter der Kammertür durchschiebt. Seit Gerlinde ihm einmal die Rechnung auf die Rückseite gesetzt hat, schneidet er ihn haargenau um jedes Wort aus."
+    },
+    {
+      "to": "bewohner:ambros-zehnder",
+      "kind": "feud",
+      "strength": 2,
+      "note": "Ambros ruft die letzte Stunde immer früher aus. Seit Gerlinde mit dem Löffel dagegenhält, schaffen die Gäste wenigstens noch den Rest im Krug."
+    },
+    {
+      "to": "bewohner:jost-imhof",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Jost hat die Bank am Ofen geflickt. Zum Lohn will er jeden Tag genau auf dem Brett essen, auf dem die Kerbe von seinem Löffel ist. Das spart ihr einen Teller."
+    },
+    {
+      "to": "bewohner:kunigunde-pfister",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Kunigunde bringt die schiefen Laibe durch die Küche und geht vorn mit einem vollen Napf hinaus. An der Schanktür schimpft sie jedes Mal laut über den Preis. Gut macht sie das."
+    },
+    {
+      "to": "bewohner:leonhard-eisele",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Leonhard trinkt aus dem einzigen Krug ohne Henkel. Seit er weiß, wie oft Gerlinde ihn schon wegwerfen wollte, behauptet er, die Hand passe in keinen anderen."
+    },
+    {
+      "to": "bewohner:walburga-imhof",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Walburga stellt sich abends vor die eigene Tür und ruft dreimal nach dem Buben. Beim dritten Ruf bringt Gerlinde die ganze Schänke zum Schweigen, bis die Antwort kommt."
+    },
+    {
+      "to": "bewohner:mechthild-raitz",
+      "kind": "loyalty",
+      "strength": 2,
+      "note": "Mechthild winkt hoch oben am Kapellenfenster mit dem Ärmel, wenn unten an der Schanktür ein Strich fehlt. Das Mädel hat bessere Augen als die ganze Zechstube zusammen."
     }
   ],
   "trust": 15,

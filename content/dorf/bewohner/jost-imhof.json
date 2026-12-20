@@ -36,6 +36,10 @@
     {
       "text": "Bleibt stocksteif stehen, wenn jemand hinter ihm seinen Namen sagt, als horche er auf eine zweite Antwort.",
       "behaviour": "Wer ihn mit Namen ruft, während er draußen ist, hält ihn auf. Wer es nicht tut, verliert ihn vielleicht."
+    },
+    {
+      "text": "Dreht jedes Brett vor dem Spalten um und fährt mit der Nase über die Schmalseite. Bei manchen nimmt er die Mütze ab.",
+      "behaviour": "Bretter, an denen er so lange riecht, lässt er ganz. Wer nach dem Haus fragt, solange er die Mütze in der Hand hält, bekommt den Weg dorthin beschrieben."
     }
   ],
   "voice": {
@@ -45,7 +49,19 @@
     "sampleLines": [
       "Meister. Meister. Ja. Wir kennen uns, sagt sie.",
       "Bis zum dritten Stein, dann links, wo es nach Kupfer riecht. Nicht stehen bleiben.",
-      "Ich schlaf gut. Ich träum vom Holz. Im Holz ist es ruhig."
+      "Ich schlaf gut. Ich träum vom Holz. Im Holz ist es ruhig.",
+      "Geht. Geht wieder. Der Daumen bleibt manchmal an der Narbe stehen.",
+      "Die Frau hat mir ein Hemd hingelegt. Es passt auch … hier. Am Hals.",
+      "Vom Tor aus links am Zaun entlang, beim schiefen Pfosten durch die Lücke. Dann bist du vor unserer Küche.",
+      "Regen. Ja. Im Wald kam er zweimal. Einmal vom Himmel und später von den Ästen.",
+      "An manchen Brettern ist noch die Klinke. Da klopf ich erst.",
+      "Der Junge pfeift beim … Warten. Das kann ich auch. Nur das Lied weiß ich nimmer.",
+      "Du heißt wie … Gestern wusst ich's bis zum Abend.",
+      "Wo der Weg sich teilt, nimm die linke Spur bis zur hohlen Weide. Rechts kommst du an dieselbe Gabelung von hinten.",
+      "Dem alten Meister hab ich mal einen Stiel gemacht. Für … er hat gezeigt, wie lang.",
+      "Heut ist mir beim Spalten ein Löffel vor die Füße gefallen. Aus einem Tischbein.",
+      "Müd. Müd bin ich hier. Die Beine würden noch.",
+      "Bleib da, bis ich die Axt … Bis ich mich umgedreht hab."
     ]
   },
   "voiceRules": {
@@ -91,6 +107,36 @@
       "kind": "complicity",
       "strength": 3,
       "note": "Die Hebamme war auch draußen und ist auch wiedergekommen. Sie reden nicht darüber. Sie nicken sich zu."
+    },
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "owed",
+      "strength": 1,
+      "note": "Die Wirtin stellt ihm den Napf immer auf dieselbe Kerbe in der Bank. Steht er dort, weiß Jost auch ohne die Frau, wo er hingehört."
+    },
+    {
+      "to": "bewohner:kunigunde-pfister",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Die Bäckerin zieht aus seinem Bündel jedes Brett mit Strichen am Türpfostenende. Sie stellt sie im Hof nebeneinander, die kleinsten Striche nach unten. Da sieht er wieder, wie hoch der Junge war."
+    },
+    {
+      "to": "bewohner:leonhard-eisele",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Der Schmied legt die Zange links auf den Hauklotz. Seit Jost ihm die krummen Nägel in den Griff hängt, findet er die Zange auch im Dunkeln."
+    },
+    {
+      "to": "bewohner:ottilie-brandauer",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Die Frau mit der Waage zeichnet ihm eine kleine Axt neben die Schuld. Das Zeichen kennt er am andern Morgen noch. Von seinem Namen kann er das nicht sagen."
+    },
+    {
+      "to": "bewohner:wendelin-faehr",
+      "kind": "loyalty",
+      "strength": 5,
+      "note": "Der Alte am Brunnen lässt sich den Heimweg beschreiben. Dann sagt er ihn verkehrt herum auf, bis zum Tor zurück. Jost hört erst auf zu zittern, wenn der Alte wieder am Tor ist."
     }
   ],
   "trust": 10,

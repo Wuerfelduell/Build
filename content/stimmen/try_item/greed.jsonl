@@ -1,1 +1,41 @@
 {"id":"try_item.greed.any.00004","occasion":"try_item","feeling":"greed","stance":"*","text":"Das ist alles? Für das Geld hätte ich mehr Glas erwartet.","tags":["money"]}
+{"id":"try_item.greed.any.00205","occasion":"try_item","feeling":"greed","stance":"*","text":"Was kostet ein zweiter Versuch?","tags":["money"]}
+{"id":"try_item.greed.any.00206","occasion":"try_item","feeling":"greed","stance":"*","text":"Gib mir {Ding} bis auf den letzten Rest."}
+{"id":"try_item.greed.any.00207","occasion":"try_item","feeling":"greed","stance":"*","text":"Nicht das Geringste soll daneben."}
+{"id":"try_item.greed.any.00208","occasion":"try_item","feeling":"greed","stance":"*","text":"Ist noch was übrig von deiner Arbeit?"}
+{"id":"try_item.greed.any.00209","occasion":"try_item","feeling":"greed","stance":"*","text":"Ich will erst sehen, wofür ich zahl."}
+{"id":"try_item.greed.any.00210","occasion":"try_item","feeling":"greed","stance":"*","text":"Wie weit komm ich damit, wenn ich spar?"}
+{"id":"try_item.greed.any.00211","occasion":"try_item","feeling":"greed","stance":"*","text":"Legst du die Anleitung oben drauf?"}
+{"id":"try_item.greed.any.00212","occasion":"try_item","feeling":"greed","stance":"*","text":"Darf ich {Ding} mit jemandem teilen?"}
+{"id":"try_item.greed.any.00213","occasion":"try_item","feeling":"greed","stance":"*","text":"Ein teurer Geruch für meine arme Nase."}
+{"id":"try_item.greed.any.00214","occasion":"try_item","feeling":"greed","stance":"*","text":"Wer trägt den Verlust, falls ich patze?"}
+{"id":"try_item.greed.any.00215","occasion":"try_item","feeling":"greed","stance":"*","text":"Zeig mir, wie ich nichts vergeude."}
+{"id":"try_item.greed.any.00216","occasion":"try_item","feeling":"greed","stance":"*","text":"Ich kenn da wen, der für {Ding} gut zahlen würd."}
+{"id":"try_item.greed.any.00217","occasion":"try_item","feeling":"greed","stance":"*","text":"Soviel Platz in meiner Hand bleibt frei?"}
+{"id":"try_item.greed.any.00218","occasion":"try_item","feeling":"greed","stance":"*","text":"Hast du nicht ein größeres Maß?"}
+{"id":"try_item.greed.any.00219","occasion":"try_item","feeling":"greed","stance":"*","text":"Riechen ist noch umsonst?"}
+{"id":"try_item.greed.any.00220","occasion":"try_item","feeling":"greed","stance":"*","text":"Davon hätt ich gern ein wenig für später."}
+{"id":"try_item.greed.any.00221","occasion":"try_item","feeling":"greed","stance":"*","text":"Sag, wie oft hast du daran verdient?"}
+{"id":"try_item.greed.any.00222","occasion":"try_item","feeling":"greed","stance":"*","text":"Darf ich's auch selber machen, wenn ich gut zuseh?"}
+{"id":"try_item.greed.any.00223","occasion":"try_item","feeling":"greed","stance":"*","text":"Der Versuch geht auf deine Rechnung."}
+{"id":"try_item.greed.any.00224","occasion":"try_item","feeling":"greed","stance":"*","text":"Warte, ich fang auf, was daneben geht."}
+{"id":"try_item.greed.any.00225","occasion":"try_item","feeling":"greed","stance":"*","text":"Für den Preis will ich {Ding} aus deiner besten Hand.","tags":["money"]}
+{"id":"try_item.greed.any.00226","occasion":"try_item","feeling":"greed","stance":"*","text":"Lass die Finger auseinander, damit ich alles seh."}
+{"id":"try_item.greed.any.00227","occasion":"try_item","feeling":"greed","stance":"*","text":"Wird mir das angerechnet, wenn ich wenig brauch?"}
+{"id":"try_item.greed.any.00228","occasion":"try_item","feeling":"greed","stance":"*","text":"Du wirst doch nicht am Falschen gespart haben."}
+{"id":"try_item.greed.any.00229","occasion":"try_item","feeling":"greed","stance":"*","text":"Wem gehört, was ich nicht nehm?"}
+{"id":"try_item.greed.any.00230","occasion":"try_item","feeling":"greed","stance":"*","text":"Die Hälfte jetzt und dann nach Bedarf, ja?"}
+{"id":"try_item.greed.any.00231","occasion":"try_item","feeling":"greed","stance":"*","text":"So fein riecht's, da findet sich ein Käufer."}
+{"id":"try_item.greed.any.00232","occasion":"try_item","feeling":"greed","stance":"*","text":"Muss ich für {Ding} mein letztes Hemd lassen?"}
+{"id":"try_item.greed.any.00233","occasion":"try_item","feeling":"greed","stance":"*","text":"Zeig mir den teuren Teil."}
+{"id":"try_item.greed.any.00234","occasion":"try_item","feeling":"greed","stance":"*","text":"Was leg ich dir dafür hin, wenn ich selber zugreif?"}
+{"id":"try_item.greed.any.00235","occasion":"try_item","feeling":"greed","stance":"*","text":"Ein guter Handel, falls es lang reicht."}
+{"id":"try_item.greed.any.00236","occasion":"try_item","feeling":"greed","stance":"*","text":"Ich merk mir jeden Griff. Für schlechtere Zeiten."}
+{"id":"try_item.greed.any.00237","occasion":"try_item","feeling":"greed","stance":"*","text":"Kann ich statt Geld auch meine Nase herhalten?","tags":["money"]}
+{"id":"try_item.greed.any.00238","occasion":"try_item","feeling":"greed","stance":"*","text":"Macht das hier viel Arbeit für so wenig?"}
+{"id":"try_item.greed.any.00239","occasion":"try_item","feeling":"greed","stance":"*","text":"Halb leere Hände zahl ich halb."}
+{"id":"try_item.greed.any.00240","occasion":"try_item","feeling":"greed","stance":"*","text":"Was würde man mir für {Ding} bieten?"}
+{"id":"try_item.greed.any.00241","occasion":"try_item","feeling":"greed","stance":"*","text":"Nichts abstreifen, das gehört schon mir."}
+{"id":"try_item.greed.any.00242","occasion":"try_item","feeling":"greed","stance":"*","text":"Gibt's ein Maß für gute Nachbarn?"}
+{"id":"try_item.greed.any.00243","occasion":"try_item","feeling":"greed","stance":"*","text":"Den Lohn besprechen wir nach dem Versuch.","tags":["money"]}
+{"id":"try_item.greed.any.00244","occasion":"try_item","feeling":"greed","stance":"*","text":"Ich nehm's, wenn du mir auch den Rest versprichst."}

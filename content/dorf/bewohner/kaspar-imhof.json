@@ -32,6 +32,14 @@
     {
       "text": "Zählt Ziegen, wenn er lügt, halblaut, und verzählt sich immer an derselben Stelle.",
       "behaviour": "Wer genau zuhört, merkt, bei welcher Frage er zu zählen anfängt."
+    },
+    {
+      "text": "Klemmt den Grashalm hinters Ohr, sobald ihm etwas mehr als die Ziegen gefällt. Beim Schmied stecken manchmal schon drei.",
+      "behaviour": "An den Halmen sieht man, was er unbedingt haben möchte, auch wenn er sich vor der Mutter nicht zu fragen traut."
+    },
+    {
+      "text": "Gibt jeder Ziege eine andere Stimme und trägt den ganzen Streit im Stall allein aus. Die Graue kriegt immer das letzte Wort.",
+      "behaviour": "Mit der Stimme der Grauen sagt er, wovor er selber Angst hat. Wer vor der Stalltür wartet, hört mehr als beim Ausfragen."
     }
   ],
   "voice": {
@@ -41,7 +49,19 @@
     "sampleLines": [
       "Also, eigentlich darf ich das nicht sagen. Aber.",
       "Die Graue hat heut wieder nicht gebockt. Das macht sie nur, wenn wer zuguckt.",
-      "Riecht's hier immer so? Nach nassem Hund und Kupfer?"
+      "Riecht's hier immer so? Nach nassem Hund und Kupfer?",
+      "Also, wenn eine Ziege dein Hemd frisst, musst du's ausziehen. Ziehst du dran, spielt sie mit.",
+      "Mir geht's gut. Bloß der eine Zahn wackelt, schau. Mit der Zunge kann ich ihn ganz schief … Au.",
+      "Bei Regen stehen alle unterm Vordach. Ich auch. Eigentlich steh ich weiter vorn, wo's tropft.",
+      "Kannst du mit zwei Fingern pfeifen? Mit einem? Ganz ohne? Ja, das kann ja jeder.",
+      "Mama sagt, die Kiste beim Schmied ist zu hoch. Seit gestern komm ich mit den Fersen runter.",
+      "Der alte Meister hat mich mal durch so ein rundes Glas schauen lassen. Mein Daumen war so dick wie dein Kopf.",
+      "Heut hat der Vater meinen Pfiff nachgemacht. Falsch. Aber die Graue ist hingelaufen.",
+      "Ich wollt dich was fragen wegen … Isst du den Kanten noch?",
+      "An die Stalltür hat's gekratzt. Ich hab zurückgekratzt. Jetzt weiß ich nimmer, wer angefangen hat.",
+      "Also, eigentlich hab ich gar keine Angst im Dunkeln. Nur bis es ganz dunkel ist.",
+      "Wenn du die Augen zumachst, kennst du jede am Kauen. Probier's. Nein, du musst die Augen richtig zumachen.",
+      "Weißt du, was blöd ist? Wenn man was weiß und die Großen fragen gleich, wo man war."
     ]
   },
   "voiceRules": {
@@ -89,13 +109,43 @@
       "to": "bewohner:walburga-imhof",
       "kind": "family",
       "strength": 4,
-      "note": "Seine Mutter. Sie hat Angst um ihn, und er hat Angst, dass sie es merkt, wenn er wieder am Rand war."
+      "note": "Seine Mutter ruft ihn abends dreimal. Er könnte beim ersten Mal antworten. Beim zweiten klingt sie aber schon so, als hätte sie ihn den ganzen Winter vermisst."
     },
     {
       "to": "bewohner:leonhard-eisele",
       "kind": "loyalty",
       "strength": 3,
       "note": "Sitzt beim Schmied und sieht zu. Weiß, dass unter dem Amboss etwas für ihn liegt, und fragt nie danach."
+    },
+    {
+      "to": "bewohner:jost-imhof",
+      "kind": "family",
+      "strength": 5,
+      "note": "Wenn der Vater ihn am Tor nicht gleich erkennt, pfeift Kaspar die ersten drei Töne. Heut hat der Vater den vierten gewusst. Schief gilt auch."
+    },
+    {
+      "to": "bewohner:ambros-zehnder",
+      "kind": "complicity",
+      "strength": 2,
+      "note": "Ambros braucht beide Hände zum Dirigieren und Kaspars Finger zum Zählen. Die Strophe mit den ganzen Vätern haben sie schon dreimal ausgelassen."
+    },
+    {
+      "to": "bewohner:kunigunde-pfister",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Kunigunde backt ihm aus Teigresten Ziegen. Die mit vier Beinen verkauft sie, die mit fünf darf er behalten. In letzter Zeit verzählt sie sich oft."
+    },
+    {
+      "to": "bewohner:ottilie-brandauer",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Ottilie hat ihm eine Handvoll Knöpfe geborgt. Für jeden muss er ihr einen anderen Ziegenruf vormachen. Zwei fehlen noch, und den vom Bock kennt sie schon."
+    },
+    {
+      "to": "bewohner:mechthild-raitz",
+      "kind": "loyalty",
+      "strength": 2,
+      "note": "Mechthild hat auf der Werkstattschwelle einen Käfer auf den Rücken gelegt, damit Kaspar ihn mit einem Halm retten konnte. Beim zweiten Mal hat er gemerkt, dass sie ihn bloß dabehalten wollte."
     }
   ],
   "trust": 30,
