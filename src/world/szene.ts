@@ -660,7 +660,7 @@ export class WeltSzene extends Phaser.Scene {
     }
     let dicke = 0;
     if (this.mode === "pfad") dicke = 0.4 + Math.min(4, this.pfadRing) * 0.07;
-    else if (this.mode === "dorf") dicke = Math.min(0.35, s.fog * 0.025 + (s.weather === "mist" ? 0.2 : 0));
+    else if (this.mode === "dorf") dicke = s.weather === "mist" || s.fog >= 5 ? Math.min(0.35, s.fog * 0.025 + (s.weather === "mist" ? 0.2 : 0)) : 0;
     this.dunst.update(time, dicke);
     this.irr.update(time, dt, this.mode === "werkstatt" ? "keine" : this.mode, nacht, p ? { x: p.sprite.x, y: p.sprite.y } : undefined);
     const sp = p && !this.hooks.blocking() ? this.nearSpot(p) : null;
