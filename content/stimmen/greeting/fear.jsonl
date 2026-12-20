@@ -7,3 +7,34 @@
 {"id": "greeting.fear.any.00105", "occasion": "greeting", "feeling": "fear", "stance": "*", "text": "Ich mach nicht auf. Red durch die Tür.", "tags": ["fog"]}
 {"id": "greeting.fear.any.00106", "occasion": "greeting", "feeling": "fear", "stance": "*", "text": "Hast du unterwegs jemanden gesehen? Jemanden, der nicht hergehört?", "tags": ["fog"]}
 {"id": "greeting.fear.any.00107", "occasion": "greeting", "feeling": "fear", "stance": "*", "text": "Komm, aber dreh dich nicht um.", "tags": ["fog"]}
+{"id":"greeting.fear.any.00255","occasion":"greeting","feeling":"fear","stance":"*","text":"Sag rasch was. Am Gesicht allein kenn ich dich heut nicht."}
+{"id":"greeting.fear.any.00256","occasion":"greeting","feeling":"fear","stance":"*","text":"Hast du nasse Sohlen? Dann waren's deine Tritte."}
+{"id":"greeting.fear.any.00257","occasion":"greeting","feeling":"fear","stance":"*","text":"Deine Lampe, halt sie tiefer. Ich will die Füße sehen."}
+{"id":"greeting.fear.any.00258","occasion":"greeting","feeling":"fear","stance":"*","text":"Dich hab ich erwartet. Wer pfeift denn da noch?"}
+{"id":"greeting.fear.any.00259","occasion":"greeting","feeling":"fear","stance":"*","text":"Komm an meine linke Seite. Rechts kann ich nicht aufpassen."}
+{"id":"greeting.fear.any.00260","occasion":"greeting","feeling":"fear","stance":"*","text":"Um die Stunde läuft man doch nicht allein."}
+{"id":"greeting.fear.any.00261","occasion":"greeting","feeling":"fear","stance":"*","text":"Halt. Erst husten. So. Jetzt glaub ich dir."}
+{"id":"greeting.fear.any.00262","occasion":"greeting","feeling":"fear","stance":"*","text":"Mach keinen Schatten auf den Laden, bitte."}
+{"id":"greeting.fear.any.00263","occasion":"greeting","feeling":"fear","stance":"*","text":"Mir fällt dein Name nicht ein. Hilf mir schnell."}
+{"id":"greeting.fear.any.00264","occasion":"greeting","feeling":"fear","stance":"*","text":"Tritt auf meinen Schuh. Ich muss dich spüren."}
+{"id":"greeting.fear.any.00265","occasion":"greeting","feeling":"fear","stance":"*","text":"Grad hab ich mich getraut zu blinzeln, da stehst du da."}
+{"id":"greeting.fear.any.00266","occasion":"greeting","feeling":"fear","stance":"*","text":"Hat er dich bis hierher begleitet?","tags":["fog"]}
+{"id":"greeting.fear.any.00267","occasion":"greeting","feeling":"fear","stance":"*","text":"Leis, Meister. Mir schlägt's schon bis in die Ohren."}
+{"id":"greeting.fear.any.00268","occasion":"greeting","feeling":"fear","stance":"*","text":"Du kennst mich noch, gelt?"}
+{"id":"greeting.fear.any.00269","occasion":"greeting","feeling":"fear","stance":"*","text":"Guck nicht in die finstere Ecke, wenn du mich grüßt."}
+{"id":"greeting.fear.any.00270","occasion":"greeting","feeling":"fear","stance":"*","text":"Die Hand, gib mir die Hand. Reden kann ich gleich."}
+{"id":"greeting.fear.any.00271","occasion":"greeting","feeling":"fear","stance":"*","text":"Wie spät ist's? Ich trau mich nicht ans Fenster."}
+{"id":"greeting.fear.any.00272","occasion":"greeting","feeling":"fear","stance":"*","text":"War das dein Atem in meinem Nacken?"}
+{"id":"greeting.fear.any.00273","occasion":"greeting","feeling":"fear","stance":"*","text":"Nimm die Kapuze ab, eh ich schrei."}
+{"id":"greeting.fear.any.00274","occasion":"greeting","feeling":"fear","stance":"*","text":"He, nicht an mir vorbei. Nimm mich ein Stück mit."}
+{"id":"greeting.fear.any.00275","occasion":"greeting","feeling":"fear","stance":"*","text":"Kannst du noch das kurze Gebet? Sag's mit mir.","tags":["religious"]}
+{"id":"greeting.fear.any.00276","occasion":"greeting","feeling":"fear","stance":"*","text":"Wen hast du eben gegrüßt? Ich steh doch hier."}
+{"id":"greeting.fear.any.00277","occasion":"greeting","feeling":"fear","stance":"*","text":"Zum Glück knarrt dein Schuh. Barfuß wär ich davongelaufen."}
+{"id":"greeting.fear.any.00278","occasion":"greeting","feeling":"fear","stance":"*","text":"Steh still. Dein Ärmel hat grad nach mir gegriffen."}
+{"id":"greeting.fear.any.00279","occasion":"greeting","feeling":"fear","stance":"*","text":"Hoffentlich kommst du, um zu bleiben."}
+{"id":"greeting.fear.any.00280","occasion":"greeting","feeling":"fear","stance":"*","text":"Weg vom Brunnenrand, dann grüß ich zurück."}
+{"id":"greeting.fear.any.00281","occasion":"greeting","feeling":"fear","stance":"*","text":"Warst du vorhin auch schon so blass?"}
+{"id":"greeting.fear.any.00282","occasion":"greeting","feeling":"fear","stance":"*","text":"Gib acht beim Eintreten. Ich hab einen Strick gespannt."}
+{"id":"greeting.fear.any.00283","occasion":"greeting","feeling":"fear","stance":"*","text":"Klopf das nächste Mal mit dem Fingerknöchel. Kratzen halt ich nimmer aus."}
+{"id":"greeting.fear.any.00284","occasion":"greeting","feeling":"fear","stance":"*","text":"Noch ein paar Worte, bitte. Solang du redest, hör ich's nicht."}
+{"id":"greeting.fear.any.00285","occasion":"greeting","feeling":"fear","stance":"*","text":"Bist's wirklich? Schau mich dabei an."}

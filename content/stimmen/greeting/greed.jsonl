@@ -1,1 +1,40 @@
 {"id":"greeting.greed.any.00005","occasion":"greeting","feeling":"greed","stance":"*","text":"Ich hab gehört, du zahlst für Asche. Stimmt das, {Anrede}?","tags":["money"]}
+{"id":"greeting.greed.any.00357","occasion":"greeting","feeling":"greed","stance":"*","text":"Klingelt's bei dir oder hab ich mir das gewünscht?","tags":["money"]}
+{"id":"greeting.greed.any.00358","occasion":"greeting","feeling":"greed","stance":"*","text":"Was hast mir mitgebracht? Außer den Stiefeln voll Dreck."}
+{"id":"greeting.greed.any.00359","occasion":"greeting","feeling":"greed","stance":"*","text":"Für einen Gruß reicht's. Was legst du drauf?"}
+{"id":"greeting.greed.any.00360","occasion":"greeting","feeling":"greed","stance":"*","text":"Komm auf die gute Seite. Da sieht man deinen Beutel besser."}
+{"id":"greeting.greed.any.00361","occasion":"greeting","feeling":"greed","stance":"*","text":"An einem Meister soll man sich halten, heißt's. Ich halt mich fest."}
+{"id":"greeting.greed.any.00362","occasion":"greeting","feeling":"greed","stance":"*","text":"Reden wir gleich übers Geld, dann sind wir noch freundlich dabei.","tags":["money"]}
+{"id":"greeting.greed.any.00363","occasion":"greeting","feeling":"greed","stance":"*","text":"Geht sich ein kleiner Gefallen aus, eh du fragst?"}
+{"id":"greeting.greed.any.00364","occasion":"greeting","feeling":"greed","stance":"*","text":"Dein Kommen spart mir den Weg. Jetzt fehlt nur noch der Lohn."}
+{"id":"greeting.greed.any.00365","occasion":"greeting","feeling":"greed","stance":"*","text":"Lass sehen, was heut von der Arbeit übrig ist."}
+{"id":"greeting.greed.any.00366","occasion":"greeting","feeling":"greed","stance":"*","text":"Schöner Knopf. Hängt locker. Brauchst du den?"}
+{"id":"greeting.greed.any.00367","occasion":"greeting","feeling":"greed","stance":"*","text":"Ist dir der Gruß einen Heller wert?","tags":["money"]}
+{"id":"greeting.greed.any.00368","occasion":"greeting","feeling":"greed","stance":"*","text":"Wer so leicht geht wie du, hat wohl schon ausgeladen. Wo denn?"}
+{"id":"greeting.greed.any.00369","occasion":"greeting","feeling":"greed","stance":"*","text":"Komm, ein gutes Wort tausch ich immer."}
+{"id":"greeting.greed.any.00370","occasion":"greeting","feeling":"greed","stance":"*","text":"Falls du zum Essen rufst, hab ich Zeit.","tags":["food"]}
+{"id":"greeting.greed.any.00371","occasion":"greeting","feeling":"greed","stance":"*","text":"Mir scheint, du könntest ein zweites Paar Hände brauchen."}
+{"id":"greeting.greed.any.00372","occasion":"greeting","feeling":"greed","stance":"*","text":"Geh noch nicht weiter. Ich hätte da was abzutreten."}
+{"id":"greeting.greed.any.00373","occasion":"greeting","feeling":"greed","stance":"*","text":"Erst den Sack abstellen. Am liebsten gleich bei mir."}
+{"id":"greeting.greed.any.00374","occasion":"greeting","feeling":"greed","stance":"*","text":"Dich grüß ich auch auf Borg.","tags":["money"]}
+{"id":"greeting.greed.any.00375","occasion":"greeting","feeling":"greed","stance":"*","text":"Guter Tag zum Tauschen, meinst nicht?"}
+{"id":"greeting.greed.any.00376","occasion":"greeting","feeling":"greed","stance":"*","text":"Was springt für mich heraus, wenn ich dir zuhör?"}
+{"id":"greeting.greed.any.00377","occasion":"greeting","feeling":"greed","stance":"*","text":"Du da, mit den brauchbaren Schuhen. Wie groß sind deine Füße?"}
+{"id":"greeting.greed.any.00378","occasion":"greeting","feeling":"greed","stance":"*","text":"Einen schönen Gruß und einen Wunsch hätt ich auch gleich."}
+{"id":"greeting.greed.any.00379","occasion":"greeting","feeling":"greed","stance":"*","text":"Bringst du Neuigkeiten, die man noch verkaufen kann?","tags":["gossip"]}
+{"id":"greeting.greed.any.00380","occasion":"greeting","feeling":"greed","stance":"*","text":"So eilig? Dann wird's teuer."}
+{"id":"greeting.greed.any.00381","occasion":"greeting","feeling":"greed","stance":"*","text":"Magst nicht weiterreden, während du mir das hier trägst?"}
+{"id":"greeting.greed.any.00382","occasion":"greeting","feeling":"greed","stance":"*","text":"Lass die Krümel am Rock. Die hol ich mir.","tags":["food"]}
+{"id":"greeting.greed.any.00383","occasion":"greeting","feeling":"greed","stance":"*","text":"Hab schon auf dich gewartet. Die Finger können vor lauter Rechnen nimmer stillhalten.","tags":["money"]}
+{"id":"greeting.greed.any.00384","occasion":"greeting","feeling":"greed","stance":"*","text":"Bleib hier, eh dich wer abfängt und mir zuvorkommt."}
+{"id":"greeting.greed.any.00385","occasion":"greeting","feeling":"greed","stance":"*","text":"Wie viel Zeit hast du zu verschenken?"}
+{"id":"greeting.greed.any.00386","occasion":"greeting","feeling":"greed","stance":"*","text":"Riech ich da was Essbares an dir?","tags":["food"]}
+{"id":"greeting.greed.any.00387","occasion":"greeting","feeling":"greed","stance":"*","text":"Na, wer von uns beiden braucht heut wen nötiger?"}
+{"id":"greeting.greed.any.00388","occasion":"greeting","feeling":"greed","stance":"*","text":"Stell dich näher, sonst hat der halbe Platz was davon."}
+{"id":"greeting.greed.any.00389","occasion":"greeting","feeling":"greed","stance":"*","text":"Meister, ein Wort. Vielleicht auch zwei, wenn's einträgt."}
+{"id":"greeting.greed.any.00390","occasion":"greeting","feeling":"greed","stance":"*","text":"Bück dich mal. Ich will sehen, was dir da aus der Tasche schaut."}
+{"id":"greeting.greed.any.00391","occasion":"greeting","feeling":"greed","stance":"*","text":"Umsonst bist du den Weg zu mir wohl kaum gegangen."}
+{"id":"greeting.greed.any.00392","occasion":"greeting","feeling":"greed","stance":"*","text":"Dein Mantel würd mir auch passen, wenn er dir mal leid ist."}
+{"id":"greeting.greed.any.00393","occasion":"greeting","feeling":"greed","stance":"*","text":"Heute seh ich dich besonders gern. Ich könnt was brauchen."}
+{"id":"greeting.greed.any.00394","occasion":"greeting","feeling":"greed","stance":"*","text":"Zahlst du in bar, darfst du mich beim Vornamen nennen.","tags":["money"]}
+{"id":"greeting.greed.any.00395","occasion":"greeting","feeling":"greed","stance":"*","text":"Grüß dich. Sag, bevor du fragst, wie viel dir an der Antwort liegt."}
