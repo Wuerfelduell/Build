@@ -70,7 +70,9 @@ export const BALANCE = {
     gesehenAb: 25, wissenAb: 50, beichteAb: 50, beichtePlus: 10, abwehrMinus: -5,
     gabeZutaten: 2, gabeMuenzen: 8, wacheNebel: 1,
     /** Secrets that hide a thing (gespraech.ts FOLGEN): trust to ask for it, fog the court's seal pushes back, coins from the ferryman's jars. */
-    folgeAb: 25, siegelNebel: 2, muenzenKrug: 12,
+    folgeAb: 25,
+    /** Trust to hear what someone knows of the old master's magic (geruechte.ts), once a day. */
+    meisterAb: 0, siegelNebel: 2, muenzenKrug: 12,
   },
   /** Codex: clarity (fog relief) per confirmed law. */
   codexRelief: 1,
