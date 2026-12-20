@@ -838,6 +838,8 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   if (backfiresBefore) teile.push({ text: "Fehlschläge an der Werkbank", n: backfiresBefore * BALANCE.fogPerBackfire });
   if (tongues) teile.push({ text: "Nebelzungen", n: tongues });
   if (working) teile.push({ text: `${working === 1 ? "Eine Laterne hielt" : `${working} Laternen hielten`}`, n: working * BALANCE.fogPerLamp });
+  // After the win nothing pushes the fog any more: the report says so instead of listing a creep that does not happen
+  if (nebelRuhig(s)) teile.splice(0, teile.length);
   const bericht = (): NachtBericht => ({
     day: d, fogBefore, fogAfter: s.fog, teile, lampsHeld: working, lampsFlickered: s.lampNights.filter((n) => n.day === d - 1 && !n.held).length,
     burnedOut, lost: lostNames, ringOpened, expired: overdue.length,
