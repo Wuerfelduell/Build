@@ -81,8 +81,9 @@ export class Books {
       node.append(h("p","",matName(s,b.material)),left?h("p","dim",`Wächst · noch ${left} ${left===1?"Tag":"Tage"}`):h("p","success","Reif"),
         button("Ernten",()=>{const n=harvest(s,i);v.changed(n?`${n} geerntet.`:"Noch nicht reif.");},{disabled:!!left,key:"harvest-"+i}));
     }else{
-      const sel=this.selection("bed-"+i,"Saatgut für Beet "+(i+1),plants);
-      node.append(h("p","dim","Das Beet liegt leer."),field("Saatgut",sel),button("Pflanzen",()=>{const ok=plant(s,i,sel.value);v.changed(ok?"Gesät.":"Das lässt sich nicht säen.",ok?"info":"danger");},{disabled:!plants.length,key:"plant-"+i}));
+      if(!plants.length)node.append(h("p","dim","Das Beet liegt leer."),empty("Du trägst nichts bei dir, das sich säen lässt."));
+      else{const sel=this.selection("bed-"+i,"Saatgut für Beet "+(i+1),plants);
+      node.append(h("p","dim","Das Beet liegt leer."),field("Saatgut",sel),button("Pflanzen",()=>{const ok=plant(s,i,sel.value);v.changed(ok?"Gesät.":"Das lässt sich nicht säen.",ok?"info":"danger");},{key:"plant-"+i}));}
     }
     const n=nebelOrtTeile(v,"beet:"+i);
     return h("section","stores",heading("Beet "+(i+1)),n.oben,node,n.unten);

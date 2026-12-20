@@ -408,8 +408,9 @@ export class WeltSzene extends Phaser.Scene {
     this.fogPuffs = [];
     const rnd = new Phaser.Math.RandomDataGenerator([seed]);
     for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
-      if (tileAt(k, x, y) !== T.nebel || !rnd.frac() || rnd.frac() > 0.35) continue;
-      const img = this.add.image((x + 0.5) * TILE, (y + 0.5) * TILE, this.schwade(rnd.frac() < 0.5 ? "nebel-a" : "nebel-b", Math.floor(rnd.frac() * 4))).setScale(0.5 + rnd.frac() * 0.4).setAlpha(0.5).setDepth(DEPTH.fog);
+      // A few loose wisps on the soft blanket (more read as wallpaper, and each costs fill rate)
+      if (tileAt(k, x, y) !== T.nebel || !rnd.frac() || rnd.frac() > 0.14) continue;
+      const img = this.add.image((x + 0.5) * TILE, (y + 0.5) * TILE, this.schwade(rnd.frac() < 0.5 ? "nebel-a" : "nebel-b", Math.floor(rnd.frac() * 4))).setScale(0.5 + rnd.frac() * 0.4).setAlpha(0.3).setDepth(DEPTH.fog);
       img.setData("ox", img.x).setData("ph", rnd.frac() * 6);
       this.fogPuffs.push(img);
     }
