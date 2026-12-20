@@ -75,6 +75,7 @@ export class App {
   private worldControls:WorldControls;
 
   constructor(private g:Game){
+    this.wireRebrew();
     this.run=g.s;
     this.worldControls=new WorldControls({move:(dx,dy)=>g.move(dx,dy),use:()=>g.use()});
     this.booksButton=button("Bücher",()=>this.isOpen()?this.close():this.open(isBook(this.tab)?this.tab:"notizbuch"),{cls:"books-button",key:"books"});
@@ -136,10 +137,17 @@ export class App {
     this.close();
     this.g.debugAdvance(left);
   }
+  /** Notebook -> bench: lay a fact's recipe on the bench (the keeper still walks there and brews). */
+  private wireRebrew(){
+    this.notebook.onRebrew=f=>{
+      this.bench.steps=f.exp.steps.map(st=>({...st}));this.bench.vessel=f.exp.vessel;this.bench.heat=f.exp.heat;this.bench.probe=false;
+      this.notify(`Versuch ${this.s.facts.indexOf(f)+1} liegt auf der Werkbank bereit. Geh hin und brau.`,"info");
+    };
+  }
   private faster(){const steps=[1,2,4];this.g.speed=steps[(steps.indexOf(this.g.speed)+1)%steps.length]!;this.renderHud();if(this.g.speed>1)this.notify(`Die Zeit läuft ${this.g.speed}× so schnell.`);}
   private syncRun(){
     if(this.run===this.s)return;
-    this.run=this.s;this.bench=new Bench();this.notebook=new Notebook();this.books=new Books();this.archiveOpen.clear();this.lastContext="";
+    this.run=this.s;this.bench=new Bench();this.notebook=new Notebook();this.wireRebrew();this.books=new Books();this.archiveOpen.clear();this.lastContext="";
     this.close();this.tab="notizbuch";
   }
   /** Talking to someone: their requests on top, marked. */

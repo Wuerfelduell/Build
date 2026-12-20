@@ -50,3 +50,11 @@ button:not(:disabled):active {transform: translateY(1px) scale(.97); filter: bri
 .item-head > .dim {grid-column:2}
 /* What you cannot afford or do yet reads as such */
 button:disabled {filter: saturate(.35) brightness(.72); cursor: not-allowed}
+
+/* A page (welcome, help, first fight) stands alone: banner, toasts, guide and the E prompt step back behind it */
+body:has(.seite) :is(.ortsbanner, #toast, .leitfaden, #prompt) {opacity:0; transition: opacity .3s}
+.seite {animation: seite-dunkel .35s ease-out}
+.seite-page {animation: seite-auf .45s cubic-bezier(.2,1.2,.4,1)}
+@keyframes seite-dunkel {from {background: transparent}}
+@keyframes seite-auf {from {opacity:0; transform: translateY(10px) scale(.985)}}
+@media (prefers-reduced-motion: reduce) {.seite, .seite-page {animation:none}}

@@ -609,8 +609,8 @@ const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 
 // ---------- Gathering, garden, shop ----------
 
-/** In-game minutes one gathering takes. */
-export const GATHER_MINUTES = 15;
+/** In-game minutes one gathering takes (BALANCE.gatherMinutes). */
+export const GATHER_MINUTES = BALANCE.gatherMinutes;
 
 export function gather(s: RunState, material: string): number {
   if (blockiert(s, "brunnen")) return 0;
