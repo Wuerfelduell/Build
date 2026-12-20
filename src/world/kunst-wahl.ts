@@ -288,7 +288,8 @@ export const FIGUR: Record<string, string> = {
 const ANDERE_F = ["magd", "weberin", "waescherin", "toepferin", "schaeferin", "muellerin", "jaegerin", "gaensehirtin"];
 const ANDERE_M = ["knecht", "zimmermann", "kuefer", "seiler", "gerber", "koehler", "imker", "fischer"];
 export function figurOf(id: string, def?: { sex?: string; age?: number }): string {
-  if (FIGUR[id]) return `leute_${FIGUR[id]}`;
+  const slug = id.replace(/^bewohner:/, ""); // villager ids carry the content prefix, FIGUR is keyed by slug
+  if (FIGUR[slug]) return `leute_${FIGUR[slug]}`;
   const r = hash(id.length, [...id].reduce((s, c) => s + c.charCodeAt(0), 0));
   const f = def?.sex === "f" || def?.sex === "w";
   const age = def?.age ?? 40;

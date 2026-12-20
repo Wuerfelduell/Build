@@ -6,6 +6,7 @@ import { whereAt } from "../dorf/routine.ts";
 import { phase, villagerOf } from "../game/run.ts";
 import { button, card, details, empty, h, heading, meter } from "./dom.ts";
 import { icon } from "./icons.ts";
+import { figurOf } from "../world/kunst-wahl.ts";
 import type { View } from "./views.ts";
 
 const TIME = { dawn: "dawn", day: "day", dusk: "dusk", night: "night" } as const;
@@ -32,7 +33,7 @@ export class Gespraech {
     if (!def || !vs || vs.lost) return h("section", "gespraech", heading("Gespräch"), empty("Hier ist niemand mehr."));
     const does = gerufen(s, def.id) ? "schläft im Gehen, auf dem Weg zum Nebelrand" : whereAt(def, TIME[phase(s)]).does;
     const kopf = card(
-      h("div", "person-head", icon("hand"), h("div", "", h("h3", "", def.name), h("span", "dim", def.trade)),
+      h("div", "person-head", bildnis(def.id, def as { sex?: string; age?: number }), h("div", "", h("h3", "", def.name), h("span", "dim", def.trade)),
         h("span", "small vertrauen", vertrauenWort(vs.trust))),
       meter(vs.trust + 100, 200, "trust-meter", "Vertrauen"),
       does ? h("p", "small dim", "Gerade: " + does) : null,
@@ -92,4 +93,14 @@ export function chronikBuch(v: View): HTMLElement {
       return node;
     }),
     leute.length ? null : empty("Niemand. Nur Nebel."));
+}
+
+/** The person's own figure from the village (Codex order 08), standing in a small lit niche at the head of the talk. */
+function bildnis(id: string, def: { sex?: string; age?: number }) {
+  const img = document.createElement("img");
+  img.className = "bildnis";
+  img.alt = "";
+  img.src = `${import.meta.env.BASE_URL}art/figuren/${figurOf(id, def)}.png`;
+  img.onerror = () => img.replaceWith(icon("hand"));
+  return h("span", "bildnis-rahmen", img);
 }
