@@ -1,0 +1,17 @@
+# moebel_truhe-offen 16x16
+................
+.....kkkkkk.....
+....kBBBBBBk....
+...kBBBBBBBBk...
+..kBBBBBBBBBBk..
+.kBeeeeeeeeeeBk.
+.kBeeeeeeeeeeBk.
+.koeeeeeeeeeeek.
+.keeeeeooeeeeek.
+.kBBBBBooBBBBek.
+.kBBBBBooBBBBek.
+.kBBBBBBBBBBBek.
+.kBBBBBBBBBBBek.
+.keeeeeeeeeeeek.
+..kkkkkkkkkkkk..
+nnnnnnnnnnnnnnnn

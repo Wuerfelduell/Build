@@ -1,0 +1,17 @@
+# moebel_buch 16x16
+................
+................
+...kkkkkkkkkk...
+..kooeooooooek..
+..kBBeBBBBBBek..
+..kBBeBBBBBBek..
+..kBBeBBBBBBek..
+..kBBeBBBBBBek..
+..kBBeBBBBBBek..
+..kBBeBBBBBBek..
+..kBBeBBBBBBek..
+..kBBooooooook..
+..kBBooooooook..
+..keeeeeeeeeek..
+...kkkkkkkkkk...
+nnnnnnnnnnnnnnnn

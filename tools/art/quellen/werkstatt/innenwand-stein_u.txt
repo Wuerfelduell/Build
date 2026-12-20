@@ -1,0 +1,17 @@
+# innenwand-stein_u 16x16
+SSSsTTTTSSSSSSSS
+SSSsSSSSSSSSSSSS
+SSSsSSSSSSSSSSSS
+ssssssssssssssss
+SSSSSSSsTTTTSSSS
+SSSSSSSsSSSSSSSS
+SSSSSSSsSSSSSSSS
+ssssssssssssssss
+SSSsTTTTSSSSSSSS
+SSSsSSSSSSSSSSSS
+SSSsSSSSSSSSSSSS
+SSSSSSSSSSSSSSSS
+ssssssssssssssss
+ssssssssssssssss
+ssssssssssssssss
+nnnnnnnnnnnnnnnn
