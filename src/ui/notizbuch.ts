@@ -25,6 +25,7 @@ export class Notebook {
     const s = v.g.s;
     const sections = [
       ["befunde","Befunde", this.facts(v)],
+      ["uebersicht","Übersicht",this.overview(s)],
       ["theorien","Theorien",this.theories(v)],
       ["kodex","Kodex",this.codex(s)]
     ] as const;
@@ -37,6 +38,27 @@ export class Notebook {
     const pages = h("div","notebook-pages", ...sections.map(([id,,node])=>h("section","notebook-page "+(id===this.page?"current":""),node)));
     const comparison=this.compare(s);
     return h("section","notebook",heading("Notizbuch"),tabs,comparison?h("section","notebook-comparison "+(this.page==="befunde"?"current":""),comparison):null,pages);
+  }
+  /** What the keeper has seen so far, gathered: every sign and what it means, every ingredient and how it behaved alone.
+   * Only bookkeeping of the facts (nothing the keeper has not observed), so the deduction stays theirs. */
+  private overview(s: RunState) {
+    const signs = new Map<string, number>();
+    for (const f of s.facts) if (f.obs.effectSign) signs.set(f.obs.effectSign, (signs.get(f.obs.effectSign) ?? 0) + 1);
+    const signRows = [...signs].map(([sign, n]) => {
+      const eff = s.world.effects.find((x) => x.signText === sign && s.knownEffects.includes(x.effect));
+      return h("li", eff ? "known" : "", h("strong", "", `„${sign}“`), " · ", eff ? h("span", "success", EFFECTS[eff.effect].name) : h("span", "dim", "Bedeutung noch unbekannt"), h("span", "small dim", ` · ${n}× gesehen`));
+    });
+    const mats = [...new Set([...Object.keys(s.stock).filter((id) => (s.stock[id] ?? 0) > 0), ...s.facts.flatMap((f) => f.exp.steps.map((st) => st.material))])];
+    const triesOf = (id: string) => s.facts.filter((f) => f.exp.steps.some((st) => st.material === id)).length;
+    const matRows = mats.sort((a, b) => triesOf(b) - triesOf(a)).map((id) => {
+      const tries = s.facts.filter((f) => f.exp.steps.some((st) => st.material === id));
+      const alone = [...tries].reverse().find((f) => f.exp.steps.length === 1 && f.exp.steps[0]!.process === "none" && !f.obs.backfire);
+      return h("li", "", h("strong", "", matName(s, id)), h("span", "small dim", ` · in ${tries.length} ${tries.length === 1 ? "Versuch" : "Versuchen"}`),
+        h("p", alone ? "" : "dim small", alone ? `Allein (${alone.exp.steps[0]!.dose} Löffel, ${PHASE_LABEL[alone.exp.cond.phase]}): ${describeObservation(alone.obs)}` : "Noch nie allein gebraut. Ein Versuch mit nur dieser Zutat zeigt, was sie selbst mitbringt."));
+    });
+    return h("div", "overview",
+      h("h3", "", "Zeichen"), signRows.length ? h("ul", "overview-list", ...signRows) : empty("Noch kein Gebräu trug ein Zeichen."),
+      h("h3", "", "Zutaten"), matRows.length ? h("ul", "overview-list", ...matRows) : empty("Noch keine Zutaten."));
   }
   private facts(v: View) {
     const s = v.g.s;
