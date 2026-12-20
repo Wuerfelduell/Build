@@ -363,8 +363,11 @@ export function grenzeNacht(s: RunState, working: number): void {
       s.fog = 0;
       s.achievements.push("erinnert");
       log(s, T.grenze.sieg, "win");
-    } else log(s, T.grenze.haelt, "win");
-  } else n.grenzeNaechte = 0;
+    } else log(s, `${T.grenze.haelt} Nacht ${n.grenzeNaechte} von ${NEBEL.grenzeNaechte} in Folge.`, "win");
+  } else {
+    if (n.grenzeNaechte > 0) log(s, `An der Grenze hielten nur ${working} von ${lampenNoetig(4)} Laternen. Die Reihe beginnt von vorn.`, "danger");
+    n.grenzeNaechte = 0;
+  }
 }
 
 /** After the win the fog stays quiet: it no longer creeps in (resolveNight keeps only what pushes it back). */

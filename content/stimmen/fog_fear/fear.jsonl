@@ -7,3 +7,34 @@
 {"id": "fog_fear.fear.any.00205", "occasion": "fog_fear", "feeling": "fear", "stance": "*", "text": "Geh heim, solange du den Weg noch weißt.", "tags": ["fog"]}
 {"id": "fog_fear.fear.any.00206", "occasion": "fog_fear", "feeling": "fear", "stance": "*", "text": "Sag meinen Namen, bevor du gehst. Damit ihn heute einer gesagt hat.", "tags": ["fog"]}
 {"id": "fog_fear.fear.any.00207", "occasion": "fog_fear", "feeling": "fear", "stance": "*", "text": "Hinter dem letzten Haus ist es heute so still. Zu still.", "tags": ["fog"]}
+{"id":"fog_fear.fear.any.00208","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Lass den Docht lang. Ich mag die Ecken nicht verlieren.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00209","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Da draußen schabt wer die Schuhe ab. Schon seit einer Stunde.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00210","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Guck durch den Spalt. Ich will wissen, ob ich mir die Stirn da einbild.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00211","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Mein Hemd klebt am Rücken, seit der Hund so leise bellt.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00212","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Am Brunnen quietscht die Winde abwärts. Herauf hör ich sie nie.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00213","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Wer hat den Laden eingehängt? Ich hab beide Haken in der Hand.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00214","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Zähl nur die hellen Fenster. Bei den andern verzähl ich mich immer.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00215","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Wenn ich die Knie anzieh, reicht die Decke bis übern Kopf.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00216","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Da pfeift einer nach mir, wie man nach Vieh pfeift.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00217","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Mir wär lieber, du würdest schnarchen. So weiß ich nie, ob noch wer da ist.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00218","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Von meinem Namen ist bloß die erste Silbe zu hören. Die kommt immer näher.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00219","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Ein nasser Streif unterm Riegel. Fühl doch.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00220","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Darf ich deinen Ärmel halten, bis wir die nächste Lampe sehen?","tags":["fog"]}
+{"id":"fog_fear.fear.any.00221","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Heut trau ich mich zum ersten Mal nicht, den Eimer anzufassen.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00222","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Hast du auch gehört, wie das Klopfen oben am Dachfirst angefangen hat?","tags":["fog"]}
+{"id":"fog_fear.fear.any.00223","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Der Wind hat gedreht. Die weißen Fetzen kommen immer noch auf uns zu.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00224","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Vorn seh ich keinen Schritt weit und hinten seh ich mein Bett im Fenster. Ich geh zurück.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00225","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Komm, wir reden über irgendwas. Ganz leise.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00226","occasion":"fog_fear","feeling":"fear","stance":"*","text":"So finster, dass ich zum Heimfinden an den Wänden riech.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00227","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Bitte keinen Namen rufen. Mir hat grad schon einer geantwortet.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00228","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Ich zähl die Atemzüge zwischen den Tritten. Es werden weniger.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00229","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Kannst du bis zum ersten Hahnenschrei wach bleiben?","tags":["fog"]}
+{"id":"fog_fear.fear.any.00230","occasion":"fog_fear","feeling":"fear","stance":"*","text":"An der Scheibe ist ein rundes Fleckerl klar. Genau auf Augenhöhe.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00231","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Die Hühner drängen alle in dieselbe Ecke. Ich würd mich am liebsten dazustellen.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00232","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Noch einen Fingerbreit, dann ist der untere Fensterrahmen weg.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00233","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Mach die Lampe höher. Da hat grad ein Schuh aus dem Weiß geschaut.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00234","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Unten am Türblatt sitzt was und zieht Luft durch den Spalt.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00235","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Seit das Licht im Nachbarfenster aus ist, muss ich dauernd schlucken.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00236","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Wieso geht der Schatten nach rechts, wenn ich die Lampe nach rechts trag?","tags":["fog"]}
+{"id":"fog_fear.fear.any.00237","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Nimm die Schnur zwischen die Zähne, wenn du beide Hände brauchst. Nur nicht loslassen.","tags":["fog"]}
+{"id":"fog_fear.fear.any.00238","occasion":"fog_fear","feeling":"fear","stance":"*","text":"Vor lauter Horchen tut mir der Kiefer weh.","tags":["fog"]}

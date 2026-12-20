@@ -4,6 +4,7 @@ import { BALANCE } from "./balance.ts";
 import { conditions, day, lampTest, phase, villagerOf, type RunState } from "./run.ts";
 import type { GameContent } from "./content.ts";
 import { lampenNoetig, lampenRing, nebelOf, nebelRuhig } from "./nebel.ts";
+import { GRENZE_ID } from "./journey.ts";
 import { NEBEL } from "./nebel-werte.ts";
 import { meisterBrennt, zettelText } from "./einstieg.ts";
 import { zaehlerOf } from "./statistik.ts";
@@ -53,6 +54,15 @@ export function naechsterSchritt(s: RunState, c: GameContent | null, where: "wer
   if (s.lost) return { id: "verloren", ziel: z, tipp: "Letzthof ist verloren. Das Lehrbuch bleibt für die nächste Welt." };
   if (!s.facts.length && where !== "werkstatt") return { id: "werkstatt", ziel: z, tipp: "Geh in die Werkstatt: die Tür in der Mitte des Platzes, dort E drücken (oder hinklicken)." };
   if (!s.facts.length) return { id: "brauen", ziel: z, tipp: "Geh an die Werkbank (hinten an der Wand) und drück E. Klick zwei, drei Zutaten an, dann Brauen." };
+  if (s.journey) {
+    const ar = s.requests.find((r) => r.id === s.journey!.requestId);
+    const rq = ar && c?.requests.find((x) => x.id === ar.request);
+    const ziel = s.journey.requestId === GRENZE_ID ? "zur Nebelgrenze" : rq?.journey?.nameTo ?? "zum Ziel";
+    const done = !!ar?.journeyDone || (s.journey.requestId === GRENZE_ID && nebelOf(s).grenze === "kompass");
+    return { id: "unterwegs", ziel: z, tipp: done
+      ? "Am Ziel warst du. Zurück geht es über die Steine zum Tor (E am Tor)."
+      : `Du bist unterwegs ${ziel}. Bleib auf den Steinen: Daneben wartet der Nebel. Was am Wegrand liegt, hebst du mit E auf. Am Ziel drückst du E.` };
+  }
   const urgent = open.find((r) => r.deadline !== null && r.deadline <= d);
   if (urgent) {
     const who = (c && villagerOf(c, urgent.villager)?.name) ?? "Jemand";

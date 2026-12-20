@@ -1,6 +1,8 @@
 // Leitfaden box (top left, under the HUD): the goal, the next step, tonight's fog. Plus the welcome page on the very
 // first start and the help page (H). Rules come from src/game/leitfaden.ts; this only draws them.
 import { naechsterSchritt, nachtVorschau } from "../game/leitfaden.ts";
+import { wetterMorgen } from "../game/run.ts";
+import { WEATHER_LABEL } from "../magic/index.ts";
 import { BALANCE } from "../game/balance.ts";
 import { STATIONEN } from "../game/stationen.ts";
 import { schritteErledigt, schritteFertig, schritteFuer, type NachtBericht } from "../game/einstieg.ts";
@@ -51,12 +53,12 @@ export class Leitfaden {
     const sign = v.delta > 0 ? `+${v.delta}` : String(v.delta);
     const now = performance.now();
     for (const [id, until] of this.neu) if (until < now) { this.neu.delete(id); this.last = ""; }
-    const key = [this.folded, schritteErledigt(s).length, meisterErledigt(s).length, this.neu.size, step.id, step.ziel, step.tipp, v.delta, v.zungen, v.hausFaellt, s.fog, v.teile.join()].join("|");
+    const key = [this.folded, wetterMorgen(s), schritteErledigt(s).length, meisterErledigt(s).length, this.neu.size, step.id, step.ziel, step.tipp, v.delta, v.zungen, v.hausFaellt, s.fog, v.teile.join()].join("|");
     if (key === this.last) return;
     this.last = key;
     const danger = s.fog + Math.max(0, v.delta) >= BALANCE.fogLossLevel - 2;
     const night = h("p", `lf-nacht ${v.delta > 0 ? (danger ? "danger" : "rise") : "fall"}`,
-      h("strong", "", v.delta === 0 ? "Heute Nacht: der Nebel steht still" : `Heute Nacht: Nebel ${sign}`), v.zungen ? " (und Nebelzungen)" : "", v.hausFaellt ? h("span", "danger", " · ein Haus am Rand fällt") : null);
+      h("strong", "", v.delta === 0 ? "Heute Nacht: der Nebel steht still" : `Heute Nacht: Nebel ${sign}`), v.zungen ? " (und Nebelzungen)" : "", v.hausFaellt ? h("span", "danger", " · ein Haus am Rand fällt") : null, h("span", "dim small", ` · morgen ${WEATHER_LABEL[wetterMorgen(s)]}`));
     night.title = v.teile.join("\n");
     const fold = button(this.folded ? "Leitfaden ▸" : "▾", () => this.toggle(), { cls: "lf-fold", title: "Leitfaden ein- und ausklappen (G)" });
     if (this.folded) { this.box.replaceChildren(h("div", "lf-head", fold, night)); return; }

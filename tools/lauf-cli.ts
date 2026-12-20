@@ -101,4 +101,4 @@ while (R.day(s) <= maxDays && !s.lost && !nebelOf(s).erinnert) {
 }
 note(nebelOf(s).erinnert ? "GEWONNEN" : s.lost ? "VERLOREN" : "Zeit um");
 console.log(out.filter((l) => !l.includes("kein Brennstoff") || true).slice(-40).join("\n"));
-console.log(JSON.stringify({ seed, ...stats, housesLost: s.housesLost, coins: s.coins, vessels: s.vessels, grenze: nebelOf(s).grenze }));
+console.log(JSON.stringify({ seed, ...stats, expired: s.requests.filter((r) => r.status === "expired").length, failed: s.requests.filter((r) => r.status === "failed").length, housesLost: s.housesLost, coins: s.coins, vessels: s.vessels, grenze: nebelOf(s).grenze }));

@@ -3,7 +3,7 @@ import { loadContent } from "../src/dorf/load.ts";
 import { newRun, phase } from "../src/game/run.ts";
 import { BALANCE } from "../src/game/balance.ts";
 import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
-import { besuch, begegnung, chronik, geheimnisStand, geheimnisWege, reden, stand, themen } from "../src/game/gespraech.ts";
+import { faeden, pruefeFaeden, nachtZeichen, besuch, begegnung, chronik, geheimnisStand, geheimnisWege, reden, stand, themen } from "../src/game/gespraech.ts";
 import TEXTE from "../content/dorf/gespraeche.json" with { type: "json" };
 
 const content = loadContent();
@@ -48,7 +48,7 @@ describe("Gespräche", () => {
     expect(phase(s)).toBe("dusk");
     trust(s, AMBROS, 0);
     const out = begegnung(s, content, AMBROS, true);
-    expect(out[0]!.zeilen[0]).toContain("Dir fällt etwas auf");
+    expect(out.some((a) => a.zeilen[0]!.includes("Dir fällt etwas auf"))).toBe(true);
     expect(stand(s, AMBROS).spuren).toEqual(["die-seiten"]);
     const t = themen(s, content, AMBROS).find((x) => x.id === "gesehen:die-seiten")!;
     expect(t.offen).toBe(false);
@@ -95,7 +95,7 @@ describe("Gespräche", () => {
     s.fog = 5;
     trust(s, AMBROS, 80);
     const out = begegnung(s, content, AMBROS, false);
-    expect(out.length).toBe(3);
+    expect(out.filter((a) => a.kind === "win").length).toBe(3);
     expect(Object.values(s.stock).reduce((a, b) => a + b, 0)).toBe(stock + BALANCE.leute.gabeZutaten);
     expect(s.coins).toBe(coins + BALANCE.leute.gabeMuenzen);
     expect(s.fog).toBe(5 - BALANCE.leute.wacheNebel);
@@ -166,6 +166,39 @@ describe("Gespräche", () => {
     expect(a.zeilen.join(" ")).toContain("wünscht");
     expect(s.potions.length).toBe(0);
     expect(s.villagers.find((v) => v.id === AMBROS)!.trust).toBe(BALANCE.leute.schenkenPlus);
+  });
+  it("threads and night signs name only real secrets, every secret has a night sign, the great reveal exists", () => {
+    const T = TEXTE as unknown as { _faeden: Record<string, { teile?: string[]; gross?: boolean }>; _nachtzeichen: Record<string, string | string[]> };
+    const all = new Set(content.villagers.flatMap((v) => v.secrets.map((x) => `${v.id}#${x.id}`)));
+    for (const [id, f] of Object.entries(T._faeden)) if (typeof f === "object") for (const x of f.teile!) expect(all.has(x), `${id}: ${x}`).toBe(true);
+    for (const k of Object.keys(T._nachtzeichen)) if (k !== "_info") expect(all.has(k), k).toBe(true);
+    for (const k of all) expect(T._nachtzeichen[k], k).toBeTruthy();
+    expect(Object.values(T._faeden).some((f) => typeof f === "object" && f.gross)).toBe(true);
+  });
+  it("a thread comes together once all its secrets are known: conclusion once, fog relief", () => {
+    const s = fresh();
+    s.fog = 6;
+    s.secretsKnown = ["bewohner:gerlinde-haas#das-wasser", "bewohner:ambros-zehnder#die-glocke"];
+    expect(pruefeFaeden(s, content)).toEqual([]);
+    expect(faeden(s, content).find((f) => f.id === "brunnen")!.known).toBe(2);
+    s.secretsKnown.push("bewohner:ottilie-brandauer#der-gruene-wagen");
+    expect(pruefeFaeden(s, content).length).toBe(1);
+    expect(s.fog).toBe(6 - BALANCE.leute.fadenNebel);
+    expect(pruefeFaeden(s, content)).toEqual([]);
+    expect(faeden(s, content).find((f) => f.id === "brunnen")!.erkenntnis).toBeTruthy();
+  });
+  it("after the great reveal Ambros can be called by his baptismal name, once", () => {
+    const s = fresh();
+    expect(themen(s, content, AMBROS).some((t) => t.id === "taufname")).toBe(false);
+    s.faeden = ["urteil"];
+    expect(reden(s, content, AMBROS, "taufname").kind).toBe("win");
+    expect(themen(s, content, AMBROS).some((t) => t.id === "taufname")).toBe(false);
+  });
+  it("night signs: at most one per night, only for hidden secrets", () => {
+    const s = fresh();
+    let n = 0;
+    for (let d = 0; d < 10; d++) { at(s, 0.8); const z = nachtZeichen(s, content); if (z) n++; expect(nachtZeichen(s, content)).toBeNull(); s.time += BALANCE.daySeconds; }
+    expect(n).toBeGreaterThan(0);
   });
   it("story progress counts only people who live here", () => {
     const s = fresh();

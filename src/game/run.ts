@@ -2,7 +2,7 @@
 // The browser (src/ui, src/world) calls these and renders the state; tests call them directly.
 import {
   ARCHETYPES, EFFECTS, PHASE_LABEL, PROCESS_LABEL, brew, describeLaw, describeObservation, observe, obsKey, stream, vesselById,
-  type Channel, type EffectId, type Experiment, type Outcome, type Phase, type Process, type Step, type World,
+  type Channel, type EffectId, type Experiment, type Weather, type Outcome, type Phase, type Process, type Step, type World,
 } from "../magic/index.ts";
 import { experimentSpace } from "../magic/engine/space.ts";
 import { generateCheckedWorld } from "../magic/solver/identify.ts";
@@ -116,6 +116,10 @@ export type RunState = {
   secretsKnown?: string[];
   /** What the keeper knows about each person from talking (gespraech.ts). Optional for older saves. */
   leute?: Record<string, import("./gespraech.ts").LeuteStand>;
+  /** Story threads whose secrets are all known (gespraech.ts faeden). */
+  faeden?: string[];
+  /** Day of the last night sign (gespraech.ts nachtZeichen). */
+  zeichenTag?: number;
   /** Day of the last evening visit check (gespraech.ts besuch). */
   besuchTag?: number;
   /** Rings whose boss (src/combat/wesen.ts) the keeper has beaten in this run. Optional for older saves. */
@@ -599,6 +603,23 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
   return { ok: res.ok, text: lines.join(" ") };
 }
 
+/** What a request pays, in the keeper's words (same numbers as applyReward). */
+export function rewardText(r: Request): string {
+  const amt = r.reward.amount;
+  if (r.reward.kind === "coin") return `${amt} Münzen`;
+  if (r.reward.kind === "goods") return `ein Korb mit ${Math.max(2, amt)} Zutaten`;
+  if (r.reward.kind === "clarity") { const n = Math.max(1, Math.round(amt / 2)); return `der Nebel weicht um ${n} ${n === 1 ? "Stufe" : "Stufen"}`; }
+  const n = Math.max(1, Math.round(amt / 2));
+  return `ein Gefallen (${n} ${n === 1 ? "Münze" : "Münzen"})`;
+}
+
+/** The weather of day d (set at its dawn). Its own stream, so the keeper can be told tomorrow's weather today. */
+export function wetterAm(s: RunState, d: number): Weather {
+  return stream(s.seed, `wetter-${d}`).pick(["clear", "clear", "rain", "mist", "frost", "storm"] as const);
+}
+/** Tomorrow's weather: what the lamps lit today will face in their second night. */
+export const wetterMorgen = (s: RunState): Weather => wetterAm(s, day(s) + 1);
+
 function applyReward(s: RunState, r: Request) {
   const amt = r.reward.amount;
   if (r.reward.kind === "coin") s.coins += amt;
@@ -746,7 +767,6 @@ export function settle(s: RunState, c: GameContent): void {
 export function resolveNight(s: RunState, c: GameContent | null): void {
   const d = day(s);
   digUp(s);
-  const rng = stream(s.seed, `night-${d}`);
   const fogBefore = s.fog, callsBefore = s.fogCalls, backfiresBefore = s.backfires;
   const lostNames: string[] = [];
   let ringOpened: number | null = null;
@@ -852,7 +872,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   for (const m of s.world.materials.filter((x) => x.plant && x.ring <= s.ring)) {
     if ((s.stock[m.id] ?? 0) === 0 && !s.beds.some((b) => b.material === m.id)) { s.stock[m.id] = 1; log(s, `Am Zaun wächst ein Schössling: ${m.name}.`, "info"); }
   }
-  s.weather = rng.pick(["clear", "clear", "rain", "mist", "frost", "storm"] as const);
+  s.weather = wetterAm(s, d);
   if (c) for (let i = 0; i < BALANCE.requestsPerDawn; i++) offerRequest(s, c);
   s.nacht = bericht();
   log(s, `Tag ${d}. ${({ clear: "Klarer Himmel.", rain: "Es regnet.", mist: "Dunst liegt über den Feldern.", frost: "Frost auf den Fenstern.", storm: "Sturm." } as const)[s.weather]}`, "info");

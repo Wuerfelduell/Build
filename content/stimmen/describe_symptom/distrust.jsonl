@@ -1,1 +1,21 @@
 {"id":"describe_symptom.distrust.hiding.00002","occasion":"describe_symptom","feeling":"distrust","stance":"hiding","text":"Warum willst du das so genau wissen? {Detail} Mehr kriegst du nicht."}
+{"id":"describe_symptom.distrust.any.00425","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"{Detail} Und was fängst du damit an?"}
+{"id":"describe_symptom.distrust.any.00426","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"Wer liest in deinem Buch? {Detail}"}
+{"id":"describe_symptom.distrust.any.00427","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"{Detail} Du stellst die Frage aber geschickt."}
+{"id":"describe_symptom.distrust.any.00428","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"Bevor ich mich verplapper, hör genau. {Detail}"}
+{"id":"describe_symptom.distrust.any.00429","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"{Detail} Hat dir das wer anders beigebracht, so zu bohren?"}
+{"id":"describe_symptom.distrust.any.00430","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"Du wirst mich dran festnageln. {Detail}"}
+{"id":"describe_symptom.distrust.any.00431","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"{Detail} An wen denkst du grad?"}
+{"id":"describe_symptom.distrust.any.00432","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"Weshalb schaust du zur Tür? {Detail}"}
+{"id":"describe_symptom.distrust.any.00433","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"{Detail} Das schreibst du besser ohne meinen Namen hin."}
+{"id":"describe_symptom.distrust.any.00434","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"Dein Gesicht verrät mir zu wenig. {Detail}"}
+{"id":"describe_symptom.distrust.any.00435","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"{Detail} Merkst du dir jedes Wort gegen mich?"}
+{"id":"describe_symptom.distrust.any.00436","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"Das sagst du nachher keinem weiter. {Detail}"}
+{"id":"describe_symptom.distrust.any.00437","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"{Detail} Wer hat dich gerade danach fragen lassen?"}
+{"id":"describe_symptom.distrust.any.00438","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"Erst, wenn du die Feder hinlegst. Gut. {Detail}"}
+{"id":"describe_symptom.distrust.any.00439","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"{Detail} Auf die Frage warst du vorbereitet."}
+{"id":"describe_symptom.distrust.any.00440","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"Steckt in dem Fragen eine Falle? {Detail}"}
+{"id":"describe_symptom.distrust.any.00441","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"{Detail} Und du? Was weißt du längst?"}
+{"id":"describe_symptom.distrust.any.00442","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"Rück dein Buch ein Stück, dass ich mitlesen kann. {Detail}"}
+{"id":"describe_symptom.distrust.any.00443","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"{Detail} Nimm's mir nicht krumm, ich trau dem Nicken nicht."}
+{"id":"describe_symptom.distrust.any.00444","occasion":"describe_symptom","feeling":"distrust","stance":"*","text":"Ob ich dir darauf antworten sollt? {Detail}"}

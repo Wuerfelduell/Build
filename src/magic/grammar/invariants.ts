@@ -1,5 +1,5 @@
 // Fixed grammar and tuning numbers (MAGIC.md 20.3, 23). Seb balances: all knobs live here.
-export const GENERATOR_VERSION = 7; // 7: gleiche Welt in jedem Browser und in Node (kein Zufalls-Vergleicher beim Sortieren); 5: Gesetzessätze ohne Laterne/Wirkung übersprungen, Front aus haltendem Brennstoff; 6: Front zur Not auf der Bannachse
+export const GENERATOR_VERSION = 8; // 8: mindestens zwei Laternen-Brennstoffe auch in Ring 2 und 3; 7: gleiche Welt in jedem Browser und in Node (kein Zufalls-Vergleicher beim Sortieren); 5: Gesetzessätze ohne Laterne/Wirkung übersprungen, Front aus haltendem Brennstoff; 6: Front zur Not auf der Bannachse
 
 export const STAGES = ["prepare", "mix", "interact", "environment", "catalyse", "stability", "resolve", "manifest"] as const;
 export type Stage = (typeof STAGES)[number];
@@ -52,5 +52,5 @@ export const TUNING = {
   rerolls: 40,
   /** Fun check: distinct lamp fuels (vessel + steps) per ring that hold the front; ring 0 also needs one of at most two
    * steps. A world with a single needle-in-the-haystack fuel is rerolled (first-time keepers must find a ward in time). */
-  lampFuelsMin: [5, 2, 1, 1] as readonly number[],
+  lampFuelsMin: [5, 2, 2, 2] as readonly number[],
 } as const;

@@ -11,3 +11,31 @@
 {"id": "greeting.hope.any.00109", "occasion": "greeting", "feeling": "hope", "stance": "*", "text": "Die Leute sagen, du hältst Wort. Stimmt das?"}
 {"id": "greeting.hope.any.00110", "occasion": "greeting", "feeling": "hope", "stance": "*", "text": "Steh nicht in der Tür, da zieht's."}
 {"id": "greeting.hope.any.00111", "occasion": "greeting", "feeling": "hope", "stance": "*", "text": "Du schon wieder. Ich hab nichts dagegen."}
+{"id":"greeting.hope.any.00200","occasion":"greeting","feeling":"hope","stance":"*","text":"Heut lass ich den Riegel oben."}
+{"id":"greeting.hope.any.00201","occasion":"greeting","feeling":"hope","stance":"*","text":"Nun komm schon, eh mich der Mut reut."}
+{"id":"greeting.hope.any.00202","occasion":"greeting","feeling":"hope","stance":"*","text":"Dein Gesicht ist mir langsam lieber als dein Rücken."}
+{"id":"greeting.hope.any.00203","occasion":"greeting","feeling":"hope","stance":"*","text":"Rück die Bank ein Stück. Vielleicht bleibst du ja.","tags":["sitting"]}
+{"id":"greeting.hope.any.00204","occasion":"greeting","feeling":"hope","stance":"*","text":"Bei dir möcht ich einmal den Anfang machen. Grüß dich."}
+{"id":"greeting.hope.any.00205","occasion":"greeting","feeling":"hope","stance":"*","text":"Ich hab mir überlegt, wie ich dich anred. Jetzt fällt's mir nicht ein."}
+{"id":"greeting.hope.any.00206","occasion":"greeting","feeling":"hope","stance":"*","text":"Wollen wir's noch einmal miteinander versuchen?"}
+{"id":"greeting.hope.any.00207","occasion":"greeting","feeling":"hope","stance":"*","text":"Wenn du ein Weilchen hast, geh ich ein Stück mit."}
+{"id":"greeting.hope.any.00208","occasion":"greeting","feeling":"hope","stance":"*","text":"He, {Anrede}. Diesmal hab ich zuerst gegrüßt."}
+{"id":"greeting.hope.any.00209","occasion":"greeting","feeling":"hope","stance":"*","text":"Wär schön, du kämst auch mal ohne Grund."}
+{"id":"greeting.hope.any.00210","occasion":"greeting","feeling":"hope","stance":"*","text":"Man gewöhnt sich an deinen Schritt. Fehlt fast, wenn er ausbleibt."}
+{"id":"greeting.hope.any.00211","occasion":"greeting","feeling":"hope","stance":"*","text":"Zeig her, sind die Hände wieder warm?"}
+{"id":"greeting.hope.any.00212","occasion":"greeting","feeling":"hope","stance":"*","text":"Sollen sie ruhig sehen, dass wir miteinander reden.","tags":["gossip"]}
+{"id":"greeting.hope.any.00213","occasion":"greeting","feeling":"hope","stance":"*","text":"Mein Fenster geht schwer auf. Für dich hab ich's versucht."}
+{"id":"greeting.hope.any.00214","occasion":"greeting","feeling":"hope","stance":"*","text":"Dich wollt ich gerade suchen. Das spart Schuhsohlen."}
+{"id":"greeting.hope.any.00215","occasion":"greeting","feeling":"hope","stance":"*","text":"Hast du heut ein gutes Wort übrig?"}
+{"id":"greeting.hope.any.00216","occasion":"greeting","feeling":"hope","stance":"*","text":"Brot ist knapp. Ein Eck ging noch ab.","tags":["food"]}
+{"id":"greeting.hope.any.00217","occasion":"greeting","feeling":"hope","stance":"*","text":"Schau, ich leg die Arbeit weg. Kommt selten vor."}
+{"id":"greeting.hope.any.00218","occasion":"greeting","feeling":"hope","stance":"*","text":"Grüß dich, Meister. Geht mir schon leichter von der Zunge."}
+{"id":"greeting.hope.any.00219","occasion":"greeting","feeling":"hope","stance":"*","text":"Keiner hinter dir? Gut, dann trau ich mich."}
+{"id":"greeting.hope.any.00220","occasion":"greeting","feeling":"hope","stance":"*","text":"Steig über die lose Diele. Sonst gönn ich jedem das Stolpern."}
+{"id":"greeting.hope.any.00221","occasion":"greeting","feeling":"hope","stance":"*","text":"Nur herein mit der Nase. Den Rest holst du nach, wenn's dir gefällt."}
+{"id":"greeting.hope.any.00222","occasion":"greeting","feeling":"hope","stance":"*","text":"Seit wann seh ich denn nach dir aus? Na, jetzt bist da."}
+{"id":"greeting.hope.any.00223","occasion":"greeting","feeling":"hope","stance":"*","text":"Wir könnten einander nützlich sein, du und ich."}
+{"id":"greeting.hope.any.00224","occasion":"greeting","feeling":"hope","stance":"*","text":"Hab die Hand schon halb oben gehabt und doch gewinkt."}
+{"id":"greeting.hope.any.00225","occasion":"greeting","feeling":"hope","stance":"*","text":"Heb den Kopf, heut schau ich nicht weg."}
+{"id":"greeting.hope.any.00226","occasion":"greeting","feeling":"hope","stance":"*","text":"Trockene Füße wünsch ich dir. Das mein ich so."}
+{"id":"greeting.hope.any.00400","occasion":"greeting","feeling":"hope","stance":"*","text":"Wenn ich heut den ersten Schritt auf dich zu mach, tust du den zweiten?"}
