@@ -128,7 +128,8 @@ export class Dunst {
   private lagen: Phaser.GameObjects.TileSprite[] = [];
 
   constructor(private scene: Phaser.Scene) {
-    for (const [i, a] of [[0, 1], [1, 0.7]] as const) {
+    // One layer: a full-screen layer costs fill rate on weak graphics chips
+    for (const [i, a] of [[0, 1]] as const) {
       const t = scene.add.tileSprite(0, 0, 64, 64, "dunst").setOrigin(0).setDepth(DEPTH.fog + 1 + i).setTint(NEBEL_FARBE).setAlpha(0);
       t.setData("k", a);
       this.lagen.push(t);
@@ -244,6 +245,7 @@ export class Bildrand {
     this.rand.dataset.ort = ort;
     this.rand.style.setProperty("--nacht", nacht.toFixed(2));
     this.rand.style.setProperty("--nebelnah", nebelnah.toFixed(2));
+    this.rand.classList.toggle("nah", nebelnah > 0.02 || ort === "pfad");
   }
 
   biss() {

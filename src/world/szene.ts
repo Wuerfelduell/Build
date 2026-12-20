@@ -518,6 +518,8 @@ export class WeltSzene extends Phaser.Scene {
    * (sowing at the beds, lighting at a lamp, drawing water, working at a station). Looks only. */
   private geste(p: Player, sp: Spot) {
     this.tweens.add({ targets: p.sprite, scaleY: SCALE * 0.9, scaleX: SCALE * 1.06, duration: 70, yoyo: true, ease: "Quad.easeOut", onComplete: () => p.sprite.setScale(SCALE) });
+    // Reaching a destination or reading a waymark on the path: a pale shimmer
+    if (sp.kind === "ziel" || sp.kind === "merkmal") funken(this, (sp.x + 0.5) * TILE, (sp.y + 0.2) * TILE, 0xc8e8d8, 16);
     if (!this.kunst || p.n !== 1) return;
     const art = sp.kind === "beet" ? "saeen" : sp.kind === "laterne" ? "anzuenden" : sp.kind === "brunnen" || sp.kind === "fund" ? "sammeln" : sp.kind === "station" && sp.station && usable(sp.station, this.g.s.ring) ? "brauen" : null;
     if (!art) return;
@@ -660,7 +662,7 @@ export class WeltSzene extends Phaser.Scene {
     }
     let dicke = 0;
     if (this.mode === "pfad") dicke = 0.4 + Math.min(4, this.pfadRing) * 0.07;
-    else if (this.mode === "dorf") dicke = Math.min(0.35, s.fog * 0.025 + (s.weather === "mist" ? 0.2 : 0));
+    else if (this.mode === "dorf") dicke = s.weather === "mist" || s.fog >= 5 ? Math.min(0.35, s.fog * 0.025 + (s.weather === "mist" ? 0.2 : 0)) : 0;
     this.dunst.update(time, dicke);
     this.irr.update(time, dt, this.mode === "werkstatt" ? "keine" : this.mode, nacht, p ? { x: p.sprite.x, y: p.sprite.y } : undefined);
     const sp = p && !this.hooks.blocking() ? this.nearSpot(p) : null;
