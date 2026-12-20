@@ -6,6 +6,7 @@ import Phaser from "phaser";
 import type { Game } from "../ui/app.ts";
 import type { App } from "../ui/app.ts";
 import { day, matName, phase, type RunState } from "../game/run.ts";
+import { BALANCE } from "../game/balance.ts";
 import { art } from "../ui/icons.ts";
 import { nebelOf } from "../game/nebel.ts";
 import { DEPTH, Lighting, lichtLage, type Light } from "./licht.ts";
@@ -80,6 +81,8 @@ export class WeltSzene extends Phaser.Scene {
   private kept = new Set<number>();
   /** How many villagers the village map was built for (a settler moving in rebuilds it). */
   private builtFor = 0;
+  /** Each bed's look when last drawn ("-" empty, "0"/"1" growing, "r" ripe); reset on rebuild. */
+  private beetStand: string[] | null = null;
   /** Villagers already lost when last looked (null: look again after a rebuild, without effects). */
   private verloren: Set<string> | null = null;
   /** On-screen pad for player 1 (Game.move), added to the keys. */
@@ -286,6 +289,7 @@ export class WeltSzene extends Phaser.Scene {
     const k = makeLetzthof(s.seed, s.villagers.length, s.beds.length);
     this.builtFor = s.villagers.length;
     this.verloren = null;
+    this.beetStand = null;
     this.build(k, this.kunst ? bühneDorf(k, s.seed) : undefined);
     this.kept = freieWege(k);
     for (const sp of k.spots) {
@@ -500,6 +504,7 @@ export class WeltSzene extends Phaser.Scene {
       this.updateNpcs(dt);
       this.updateLamps();
       this.updateHaeuser();
+      this.updateBeete();
       const k = this.karte, r = fogRadius(s.fog);
       for (const img of this.fogPuffs) {
         const a = img.getData("a") + time * 0.00002, rr = (r + 1 + img.getData("r") * 4) * TILE;
@@ -895,6 +900,39 @@ export class WeltSzene extends Phaser.Scene {
     // A little bounce in the step while walking (one picture per villager)
     if (walking) n.sprite.setScale(SCALE * (1 - 0.03 * Math.abs(Math.sin(this.time.now * 0.012 + n.house))), SCALE * (1 + 0.05 * Math.abs(Math.sin(this.time.now * 0.012 + n.house))));
     else n.sprite.setScale(SCALE);
+  }
+
+  /** The beds show what grows in them: sown earth, sprouts, and a glint when it is ripe. */
+  private updateBeete() {
+    if (!this.kunst) return;
+    const s = this.g.s, heute = day(s);
+    const stand = s.beds.map((b) => !b.material ? "-" : heute - b.planted >= BALANCE.growDays ? "r" : heute - b.planted >= 1 ? "1" : "0");
+    const alt = this.beetStand;
+    const spots = this.karte.spots.filter((sp) => sp.kind === "beet");
+    if (!alt || stand.join() !== alt.join()) {
+      this.beetStand = stand;
+      for (const o of this.spotSprites.filter((o) => (o as Phaser.GameObjects.Image).getData?.("beet") !== undefined)) o.destroy();
+      this.spotSprites = this.spotSprites.filter((o) => o.active);
+      spots.forEach((sp) => {
+        const st = stand[sp.index ?? 0] ?? "-", was = alt?.[sp.index ?? 0];
+        const x0 = sp.x * TILE, y0 = (sp.y + 1) * TILE;
+        if (st !== "-") for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) {
+          const put = (f: string, depth: number) => { const img = this.add.image(x0 + dx * TILE, y0 + dy * TILE, tex(this, { a: "dorf", f })).setOrigin(0).setScale(SCALE).setDepth(depth); img.setData("beet", sp.index); this.spotSprites.push(img); return img; };
+          put("beet_besaet", 0.5);
+          if (st !== "0") { const sprout = put("garten_sprossen", y0 + dy * TILE + TILE); if (st === "1") sprout.setScale(SCALE * 0.75).setPosition(x0 + dx * TILE + TILE * 0.125, y0 + dy * TILE + TILE * 0.25); }
+        }
+        if (!alt || was === st) return;
+        const cx = x0 + TILE, cy = y0 + TILE;
+        if (was === "-" && st !== "-") for (let i = 0; i < 4; i++) staub(this, cx + Phaser.Math.Between(-10, 10), cy + Phaser.Math.Between(-8, 8), false);
+        if (st === "r") funken(this, cx, cy - 4, 0xd9c56a, 12);
+      });
+    }
+    // Ripe beds glint now and then, so the keeper sees from afar that there is something to harvest
+    if (Math.random() < 0.02) {
+      const reif = spots.filter((sp) => stand[sp.index ?? 0] === "r");
+      const sp = reif[Math.floor(Math.random() * reif.length)];
+      if (sp) funken(this, sp.x * TILE + Phaser.Math.Between(2, 30), (sp.y + 1) * TILE + Phaser.Math.Between(2, 28), 0xe6d27a, 3);
+    }
   }
 
   /** A house the fog took tonight: its window light gutters out, dark smoke rises, the screen edge bites. */
