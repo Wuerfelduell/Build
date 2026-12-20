@@ -655,6 +655,23 @@ export function buyInstrument(s: RunState, ch: Channel): boolean {
   return true;
 }
 
+/** What the Krämer pays for a bottle. */
+export const sellPrice = (p: Potion): number => (p.effect ? BALANCE.sellSigned : BALANCE.sellPlain);
+
+/** Sell bottles to the Krämer (clears out the shelf of failed tries; a few coins). Returns the coins earned. */
+export function sellPotions(s: RunState, ids: readonly number[]): number {
+  if (blockiert(s, "kraemer")) return 0;
+  let coins = 0;
+  for (const id of ids) {
+    const i = s.potions.findIndex((p) => p.id === id);
+    if (i < 0) continue;
+    coins += sellPrice(s.potions[i]!);
+    s.potions.splice(i, 1);
+  }
+  s.coins += coins;
+  return coins;
+}
+
 export function buyVessel(s: RunState, id: string): boolean {
   if (blockiert(s, "kraemer")) return false;
   const v = vesselById(id);

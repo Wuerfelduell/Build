@@ -211,3 +211,15 @@ describe("plain requests come back", () => {
     expect(def.reveals?.length ?? 0).toBe(0);
   });
 });
+
+describe("selling bottles", () => {
+  it("the Krämer pays per bottle and takes it off the shelf", async () => {
+    const { sellPotions, sellPrice } = await import("../src/game/run.ts");
+    const s = newRun("TEST-1", content, { world });
+    for (const m of world.materials.filter((x) => x.ring === 0).slice(0, 4)) { s.stock[m.id] = 5; doBrew(s, { steps: [{ material: m.id, dose: 1, process: "none" }], vessel: "clay" }); }
+    const ids = s.potions.map((p) => p.id), expected = s.potions.reduce((n, p) => n + sellPrice(p), 0), coins = s.coins;
+    expect(sellPotions(s, [...ids, 99999])).toBe(expected);
+    expect(s.coins).toBe(coins + expected);
+    expect(s.potions.length).toBe(0);
+  });
+});
