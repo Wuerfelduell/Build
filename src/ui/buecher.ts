@@ -19,7 +19,7 @@ export class Books {
     this.choices.set(key,sel.value);
     return sel;
   }
-  requests(v: View, focus: string|null = null) {
+  requests(v: View, focus: string|null = null, only = false) {
     const {g}=v,s=g.s,c=g.c;
     const requestCard=(ar:ActiveRequest,active:boolean)=>{
       const person=villagerOf(c,ar.villager),req=c.requests.find(r=>r.id===ar.request);
@@ -27,6 +27,8 @@ export class Books {
       const node=card(h("div","person-head",icon("hand"),h("div","",h("h3","",person?.name??"Unbekannt"),h("span","dim",person?.trade??"")),h("span",left!==null&&left<=1&&active?"danger small":"small dim",active ? left===null?"Ohne Frist":left<=0?"Frist: heute Nacht":`Noch ${left} ${left===1?"Tag":"Tage"}`:status)),
         h("p","symptom",ar.symptom),h("div","speech",...ar.lines.map(line=>h("blockquote","","„"+line+"“"))));
       const need=requestOf(c,ar)?.needs;
+      // Story steps (reveals / chains): a hint that there is more behind it (gespraech.ts, Leute book)
+      if(req&&(req.reveals?.length||req.after?.length))node.append(h("p","small spur-hinweis",ar.status==="done"&&req.reveals?.length?"Dahinter steckte mehr. Steht jetzt im Buch Leute (L).":"Das hängt mit etwas zusammen, das hier keiner ausspricht."));
       if(active&&need){
         // What could help, in plain words: the effects (not their signs: which sign is which stays the puzzle)
         const names=need.anyOf.map(e=>EFFECTS[e as EffectId]?.name??e);
@@ -44,6 +46,7 @@ export class Books {
       return node;
     };
     const open=s.requests.filter(r=>r.status==="open").sort((a,b)=>Number(b.villager===focus)-Number(a.villager===focus));
+    if(only){const mine=open.filter(r=>r.villager===focus);return h("section","requests",h("h3","",mine.length?"Anliegen":"Kein Anliegen"),...mine.map(ar=>requestCard(ar,true)),mine.length?null:h("p","small dim",(villagerOf(c,focus!)?.name.split(" ")[0]??"")+" will gerade nichts von dir. Rede trotzdem: Vertrauen wächst auch so."));}
     const root=h("section","requests",heading("Anliegen"),focus&&!open.some(r=>r.villager===focus)?h("p","notice",(villagerOf(c,focus)?.name??"Diese Person")+" hat gerade kein Anliegen an dich."):null,...open.map(ar=>requestCard(ar,true)),open.length?null:empty("Gerade bittet dich niemand um etwas. Morgen früh kommt wer."));
     for(const [status,label] of [["done","Erledigt"],["failed","Gescheitert"],["expired","Verfallen"]] as const){
       const list=s.requests.filter(r=>r.status===status).reverse();

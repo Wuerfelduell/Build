@@ -1,0 +1,17 @@
+/* Gespräch (talk screen) and Chronik (Leute book), src/ui/gespraech.ts */
+.vertrauen {color:var(--proven);font-style:italic}
+.meter.trust-meter {margin:6px 0 2px}
+.meter.trust-meter .meter-fill {background:linear-gradient(90deg,var(--danger),var(--proven) 50%,var(--accent))}
+.gespraech-verlauf {max-height:46vh;overflow-y:auto;padding-right:4px}
+.gespraech-verlauf .erzaehlt {margin:0;color:var(--dim);font-style:italic}
+.gespraech-verlauf .k-win {color:var(--accent-strong)}
+.gespraech-verlauf .k-danger {color:var(--danger)}
+.gespraech-verlauf p.k-info:first-child, .gespraech-verlauf p.k-info {color:var(--fog)}
+.themen {display:flex;flex-direction:column;gap:6px;margin:8px 0 14px}
+.thema {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.thema button {text-align:left}
+.chronik h4 {margin:10px 0 4px;font-size:.95rem;color:var(--dim)}
+.chronik .geheimnis {border-left:2px solid var(--proven);padding-left:8px;margin:4px 0}
+.chronik .spur {border-left:2px dashed var(--fog);padding-left:8px;margin:4px 0;color:var(--fog)}
+.chronik .vergessen {opacity:.55;filter:blur(.3px)}
+.spur-hinweis {color:var(--fog);font-style:italic;border-left:2px dashed var(--fog);padding-left:8px}
