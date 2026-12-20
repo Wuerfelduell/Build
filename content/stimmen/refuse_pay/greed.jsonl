@@ -1,1 +1,40 @@
 {"id":"refuse_pay.greed.any.00002","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Ich zahl, wenn es eine Woche hält. Eine Woche, {Anrede}. Dann reden wir.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00202","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Halb so viel, dann vielleicht.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00203","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Ich hab's gern beisammen.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00204","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Wart ich länger, sinkt der Preis.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00205","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Für den Lohn muss noch was dazu.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00206","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Und wenn ich gleich zwei nehm?","tags":["money"]}
+{"id":"refuse_pay.greed.any.00207","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Ein Geschenk wär doch billiger.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00208","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Zieh mir den weiten Gang hierher ab.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00209","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Wie viel weniger fürs Barzahlen?","tags":["money"]}
+{"id":"refuse_pay.greed.any.00210","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Mein Beutel geht nur nach innen auf.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00211","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Leg was drauf, dann schau ich mal.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00212","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Bei den andern krieg ich mehr dafür.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00213","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Drei Dienste zum Preis von einem?","tags":["money"]}
+{"id":"refuse_pay.greed.any.00214","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Verlang morgen noch mal. Vielleicht bist du dann hungriger.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00215","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Die erste Kostprobe geht auf dich.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00216","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Ich kauf nicht die Katze samt Sack.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00217","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Abzüglich meiner guten Worte über dich bleibt nichts.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00218","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Nimm die kleinste Zahl, an die du denkst, und halbier sie.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00219","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Ich zahl erst, wenn ich Gewinn seh.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00220","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Der Preis muss noch ein Stück fallen.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00221","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Lässt sich über die Zugabe reden?","tags":["money"]}
+{"id":"refuse_pay.greed.any.00222","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Was verdien ich dran, dich pünktlich zu bezahlen?","tags":["money"]}
+{"id":"refuse_pay.greed.any.00223","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Die Schuld liegt gut bei dir.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00224","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Heut ist mir das Aufheben lieber.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00225","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Hast du keinen Preis für alte Kundschaft?","tags":["money"]}
+{"id":"refuse_pay.greed.any.00226","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Das krieg ich billiger, wenn ich nur lang genug schweig.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00227","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Wenn du mir's schenkst, bring ich Kundschaft.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00228","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Fürs Anschauen zahl ich nie.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00229","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Du könntest mir was schulden statt umgekehrt.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00230","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Was ziehst du für kleine Fehler ab?","tags":["money"]}
+{"id":"refuse_pay.greed.any.00231","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Bei dem Handel behalt ich lieber beides.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00232","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Eine Handvoll weniger und ich überleg's mir.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00233","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Ich hab noch nicht alle Preise gehört.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00234","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Schreib's auf die nächste Rechnung. Die hat Zeit.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00235","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Warum zahlen, wenn's keiner merkt?","tags":["money"]}
+{"id":"refuse_pay.greed.any.00236","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Da fehlt mir ein Vorteil.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00237","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Ich zahl fürs Gelingen, nicht fürs Schwitzen.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00238","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Deinen Lohn könnt ich dir gegen Zins borgen.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00239","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Den Nachlass verdoppelst du noch.","tags":["money"]}
+{"id":"refuse_pay.greed.any.00240","occasion":"refuse_pay","feeling":"greed","stance":"*","text":"Wozu hast du zwei Preise, wenn ich den hohen zahlen soll?","tags":["money"]}
