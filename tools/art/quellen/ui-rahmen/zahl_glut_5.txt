@@ -1,0 +1,13 @@
+# zahl_glut_5 8x12
+........
+kkkkkkk.
+kAAAAAk.
+kAkkkkk.
+kAkkkk..
+kAAAAkk.
+kkkkkAk.
+kAkkkAk.
+kkaaakk.
+.kkkkk..
+........
+........

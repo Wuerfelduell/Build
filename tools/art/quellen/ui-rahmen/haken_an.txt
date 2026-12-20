@@ -1,0 +1,13 @@
+# haken_an 12x12
+.gggggggggg.
+gnnnnnnnnnng
+gnnnnnnnngng
+gnnnnnnnggng
+gnnnnnnggnng
+gngnnnggnnng
+gnggnggnnnng
+gnngggnnnnng
+gnnngnnnnnng
+gnnnnnnnnnng
+gnnnnnnnnnng
+.gggggggggg.

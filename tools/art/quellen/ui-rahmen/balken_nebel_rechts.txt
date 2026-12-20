@@ -1,0 +1,9 @@
+# balken_nebel_rechts 4x8
+lf..
+fff.
+nnnf
+nnnf
+nnnf
+nnnf
+ddf.
+lf..

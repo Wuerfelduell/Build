@@ -1,0 +1,13 @@
+# timing_links 8x12
+..mmmmmm
+.mdddddd
+mmnnnnnn
+mmnnnnnn
+mmnnnnnn
+mmnnnnnn
+mmnnnnnn
+mmnnnnnn
+mmnnnnnn
+mmnnnnnn
+.mdddddd
+..mmmmmm

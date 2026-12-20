@@ -1,0 +1,17 @@
+# knp_haupt_hover 24x16
+..GGGGGGGGGGGGGGGGGGGG..
+.GGGGGGGGGGGGGGGGGGGGGG.
+GGmmmmmmmmmmmmmmmmmmmmnG
+GGmmmmmmmmmmmmmmmmmmmmnG
+GGmmmmmmmmmmmmmmmmmmmmnG
+GGmmmmmmmmmmmmmmmmmmmmnG
+GGmmmmmmmmmmmmmmmmmmmmnG
+GGmmmmmmmmmmmmmmmmmmmmnG
+GGmmmmmmmmmmmmmmmmmmmmnG
+GGmmmmmmmmmmmmmmmmmmmmnG
+GGmmmmmmmmmmmmmmmmmmmmnG
+GGmmmmmmmmmmmmmmmmmmmmnG
+GGmmmmmmmmmmmmmmmmmmmmnG
+GGmmmmmmmmmmmmmmmmmmmmnG
+.GnnnnnnnnnnnnnnnnnnnnG.
+..GGGGGGGGGGGGGGGGGGGG..

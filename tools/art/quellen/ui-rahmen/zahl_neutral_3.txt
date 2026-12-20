@@ -1,0 +1,13 @@
+# zahl_neutral_3 8x12
+........
+kkkkkk..
+kwwwwkk.
+kkkkkwk.
+.kkkkwk.
+.kwwwkk.
+.kkkkwk.
+kkkkkwk.
+kFFFFkk.
+kkkkkk..
+........
+........
