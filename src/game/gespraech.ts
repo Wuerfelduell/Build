@@ -645,7 +645,7 @@ export function besuch(s: RunState, c: GameContent): string | null {
 type FadenDef = { name: string; teile: string[]; erkenntnis: string; gross?: boolean };
 const FAEDEN: [string, FadenDef][] = Object.entries((TEXTE as unknown as { _faeden: Record<string, FadenDef | string> })._faeden).filter((e): e is [string, FadenDef] => typeof e[1] === "object");
 
-export type Faden = { readonly id: string; readonly name: string; readonly known: number; readonly total: number; readonly ganz: boolean; readonly gross: boolean; readonly wer: readonly string[]; readonly erkenntnis: string | null };
+export type Faden = { readonly id: string; readonly name: string; readonly known: number; readonly total: number; readonly ganz: boolean; readonly gross: boolean; readonly wer: readonly string[]; readonly erkenntnis: string | null; readonly naechst: string | null };
 
 /** All story threads with progress. Who is involved shows only for parts already known. */
 export function faeden(s: RunState, c: GameContent): Faden[] {
@@ -653,7 +653,11 @@ export function faeden(s: RunState, c: GameContent): Faden[] {
   return FAEDEN.map(([id, f]) => {
     const k = f.teile.filter((x) => (s.secretsKnown ?? []).includes(x));
     const wer = [...new Set(k.map((x) => c.villagers.find((v) => v.id === x.split("#")[0])?.name.split(" ")[0] ?? ""))].filter(Boolean);
-    return { id, name: f.name, known: k.length, total: f.teile.length, ganz: done.includes(id), gross: !!f.gross, wer, erkenntnis: done.includes(id) ? f.erkenntnis : null };
+    // Once one part is known, the thread points at someone who holds a missing part (living people first)
+    const offen = f.teile.filter((x) => !(s.secretsKnown ?? []).includes(x)).map((x) => x.split("#")[0]!);
+    const nid = k.length ? (offen.find((x) => s.villagers.some((v) => v.id === x && !v.lost)) ?? null) : null;
+    const naechst = nid ? c.villagers.find((v) => v.id === nid)?.name.split(" ")[0] ?? null : null;
+    return { id, name: f.name, known: k.length, total: f.teile.length, ganz: done.includes(id), gross: !!f.gross, wer, erkenntnis: done.includes(id) ? f.erkenntnis : null, naechst };
   });
 }
 

@@ -64,7 +64,7 @@ export function chronikBuch(v: View): HTMLElement {
       return card(h("h3", "", `Fäden ${ganz}/${fs.length}`), h("p", "small dim", "Manche Geheimnisse gehören zusammen. Kennst du alle Teile, fügt sich ein Faden."),
         ...fs.map((f) => f.ganz
           ? h("div", "faden ganz", h("strong", "", (f.gross ? "★ " : "") + f.name), h("p", "small geheimnis", f.erkenntnis ?? ""))
-          : h("p", "small " + (f.known ? "spur" : "dim"), (f.gross ? "★ " : "") + (f.known ? `${f.name}: ${f.known} von ${f.total} Teilen (${f.wer.join(", ")} …)` : f.gross ? `Etwas Großes, ${f.total} Teile. Es hat mit dem Nebel selbst zu tun.` : `Ein Faden, ${f.total} Teile. Noch kennst du keinen.`))));
+          : h("p", "small " + (f.known ? "spur" : "dim"), (f.gross ? "★ " : "") + (f.known ? `${f.name}: ${f.known} von ${f.total} Teilen (${f.wer.join(", ")} …)${f.naechst ? ` Vielleicht weiß ${f.naechst} mehr.` : ""}` : f.gross ? `Etwas Großes, ${f.total} Teile. Es hat mit dem Nebel selbst zu tun.` : `Ein Faden, ${f.total} Teile. Noch kennst du keinen.`))));
     })(),
     ...leute.map((e) => {
       const node = card(

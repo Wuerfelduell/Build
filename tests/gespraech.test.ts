@@ -278,4 +278,13 @@ describe("Gerüchte über die Magie", () => {
     s2.fog = 9;
     for (let d = 0; d < BALANCE.leute.rufAbTag; d++) { s2.time = d * BALANCE.daySeconds; at(s2, 0.9); expect(nachtRuf(s2, content)).toBeNull(); }
   });
+  it("a thread with one known part points at someone who holds a missing one", () => {
+    const s = fresh();
+    expect(faeden(s, content).every((f) => f.naechst === null)).toBe(true);
+    const F = (TEXTE as unknown as { _faeden: Record<string, { teile: string[] } | string> })._faeden;
+    const [, f] = Object.entries(F).find(([, x]) => typeof x === "object" && x.teile.length > 1 && x.teile.slice(1).some((p) => s.villagers.some((v) => v.id === p.split("#")[0]))) as [string, { teile: string[] }];
+    (s.secretsKnown ??= []).push(f.teile[0]!);
+    const hit = faeden(s, content).find((x) => x.known === 1)!;
+    expect(hit.naechst).toBeTruthy();
+  });
 });
