@@ -12,6 +12,8 @@ export const BALANCE = {
   /** Materials regrow at their source each dawn (ring 0 village sources). */
   sourceRefill: 2,
   sourceMax: 6,
+  /** In-game minutes one gathering at the well takes (per kind; "Alles sammeln" pays it for each kind). */
+  gatherMinutes: 15,
   startCoins: 6,
   /** Garden: beds at the start, days until harvest, yield per harvest. */
   gardenBeds: 3,
