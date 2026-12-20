@@ -874,7 +874,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
       const teileNeu = [
         stationen.length ? `In der Werkstatt fällt das Tuch von: ${stationen.join(", ")}.` : "",
         quellen.length ? `Am Nebelrand beim Brunnen wächst jetzt: ${quellen.join(", ")}.` : "",
-        samen.length ? `Neues Saatgut für den Garten: ${samen.join(", ")}.` : "",
+        samen.length ? `Neues Saatgut für den Garten: ${samen.join(", ")}. Nachkaufen kannst du es beim Krämer.` : "",
         gefaesse.length ? `Beim Krämer gibt es neue Gefäße: ${gefaesse.join(", ")}.` : "",
       ].filter(Boolean);
       if (teileNeu.length) log(s, `Ring ${s.ring}: ${teileNeu.join(" ")}`, "win");
