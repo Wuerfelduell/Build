@@ -30,7 +30,6 @@ Deutsch, alte Dorfsprache, trocken, unheimlich, manchmal komisch. Jede Person kl
 
 ```
 node src/dorf/check-cli.ts bewohner
-npm test -- tests/gespraech.test.ts
 ```
 
 Ohne FEHLER. Nach jeder fertigen Person committen („Leute: Ambros vertieft“) und pushen. Fertig, wenn alle zwölf durch sind: Pull Request in `claude/project-thread-922mf8` mit einer Zählung (Sätze, Bindungen, Eigenheiten pro Person).
