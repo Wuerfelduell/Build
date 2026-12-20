@@ -25,7 +25,7 @@ export class Books {
       const person=villagerOf(c,ar.villager),req=c.requests.find(r=>r.id===ar.request);
       const left=ar.deadline===null?null:ar.deadline-day(s), status={open:"Offen",done:"Erledigt",failed:"Gescheitert",expired:"Verfallen"}[ar.status];
       const node=card(h("div","person-head",icon("hand"),h("div","",h("h3","",person?.name??"Unbekannt"),h("span","dim",person?.trade??"")),h("span",left!==null&&left<=1&&active?"danger small":"small dim",active ? left===null?"Ohne Frist":left<=0?"Frist: heute Nacht":`Noch ${left} ${left===1?"Tag":"Tage"}`:status)),
-        h("p","symptom",ar.symptom),h("div","speech",...ar.lines.map(line=>h("blockquote","","„"+line+"“"))));
+        ...(ar.lines.some(line=>line.startsWith(ar.symptom.trim()))?[]:[h("p","symptom",ar.symptom)]),h("div","speech",...ar.lines.map(line=>h("blockquote","","„"+line+"“"))));
       const need=requestOf(c,ar)?.needs;
       if(active&&need){
         // What could help, in plain words: the effects (not their signs: which sign is which stays the puzzle)

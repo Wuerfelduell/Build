@@ -21,6 +21,8 @@ export const BALANCE = {
   startRequests: 3,
   requestsPerDawn: 1,
   maxOpenRequests: 4,
+  /** Days before a plain request (no story, no path) can come again, once every fresh one has been taken. */
+  repeatAfterDays: 4,
   /** Nachfragen: how often per request and day a villager tells something new. */
   askPerDay: 2,
   /** Processing stations: in-game minutes per unit (bury: once, ready at the next dawn; moonlight only at night). */
