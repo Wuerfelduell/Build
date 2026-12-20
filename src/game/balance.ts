@@ -23,6 +23,8 @@ export const BALANCE = {
   startRequests: 3,
   requestsPerDawn: 1,
   maxOpenRequests: 4,
+  /** Meisterschritte (meisterschritte.ts): coins per milestone, after the Erste Schritte. */
+  meister: { lohn: 5 },
   /** Ausbau der Werkstatt (ausbau.ts): one-off buys at the Krämer. */
   ausbau: { price: { korb: 12, winde: 20, docht: 30, kessel: 25 }, windeExtra: 1, dochtNaechte: 1, kesselExtra: 2 },
   /** Krämer buys bottles: coins for one without a sign (träge) and one with a sign. */

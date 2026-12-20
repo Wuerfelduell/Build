@@ -140,3 +140,23 @@ describe("Zettel ergänzen", () => {
     }
   });
 });
+
+describe("Meisterschritte", () => {
+  it("come only after the Erste Schritte and pay once each", async () => {
+    const { pruefeMeister } = await import("../src/game/meisterschritte.ts");
+    const { ERSTE_SCHRITTE } = await import("../src/game/einstieg.ts");
+    const { newRun } = await import("../src/game/run.ts");
+    const { loadContent } = await import("../src/dorf/load.ts");
+    const { generateCheckedWorld } = await import("../src/magic/solver/identify.ts");
+    const { BALANCE } = await import("../src/game/balance.ts");
+    const s = newRun("TEST-1", loadContent(), { world: generateCheckedWorld("TEST-1").world });
+    s.ring = 1;
+    expect(pruefeMeister(s)).toEqual([]);
+    s.ersteSchritte = ERSTE_SCHRITTE.map((x) => x.id);
+    const coins = s.coins;
+    const got = pruefeMeister(s).map((x) => x.schritt.id);
+    expect(got).toContain("ring1");
+    expect(s.coins).toBe(coins + got.length * BALANCE.meister.lohn);
+    expect(pruefeMeister(s)).toEqual([]);
+  });
+});

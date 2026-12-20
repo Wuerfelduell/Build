@@ -4,6 +4,8 @@ import { naechsterSchritt, nachtVorschau } from "../game/leitfaden.ts";
 import { BALANCE } from "../game/balance.ts";
 import { STATIONEN } from "../game/stationen.ts";
 import { schritteErledigt, schritteFertig, schritteFuer, type NachtBericht } from "../game/einstieg.ts";
+import type { RunState } from "../game/run.ts";
+import { MEISTER_SCHRITTE, meisterErledigt, meisterFertig } from "../game/meisterschritte.ts";
 import { button, h } from "./dom.ts";
 import type { Game } from "./app.ts";
 
@@ -49,7 +51,7 @@ export class Leitfaden {
     const sign = v.delta > 0 ? `+${v.delta}` : String(v.delta);
     const now = performance.now();
     for (const [id, until] of this.neu) if (until < now) { this.neu.delete(id); this.last = ""; }
-    const key = [this.folded, schritteErledigt(s).length, this.neu.size, step.id, step.ziel, step.tipp, v.delta, v.zungen, v.hausFaellt, s.fog, v.teile.join()].join("|");
+    const key = [this.folded, schritteErledigt(s).length, meisterErledigt(s).length, this.neu.size, step.id, step.ziel, step.tipp, v.delta, v.zungen, v.hausFaellt, s.fog, v.teile.join()].join("|");
     if (key === this.last) return;
     this.last = key;
     const danger = s.fog + Math.max(0, v.delta) >= BALANCE.fogLossLevel - 2;
@@ -69,7 +71,7 @@ export class Leitfaden {
   /** Erste Schritte: the count, the ones just done, and the next three open ones. Gone once all are done. */
   private schritte(): HTMLElement | null {
     const s = this.g.s;
-    if (schritteFertig(s) && !this.neu.size) return null;
+    if (schritteFertig(s) && !ERSTE_NEU(this.neu, s)) return this.meister();
     const done = schritteErledigt(s);
     const alle = schritteFuer(s);
     const rows = alle.filter((st) => this.neu.has(st.id) || !done.includes(st.id)).slice(0, 3 + this.neu.size);
@@ -77,7 +79,18 @@ export class Leitfaden {
       ...rows.map((st) => h("li", this.neu.has(st.id) ? "neu" : "", (done.includes(st.id) ? "✓ " : "○ ") + st.text)));
     return list;
   }
+  /** Meisterschritte: the milestones of a run, shown once the Erste Schritte are done. Gone once all are done. */
+  private meister(): HTMLElement | null {
+    const s = this.g.s, done = meisterErledigt(s);
+    if (meisterFertig(s) && !MEISTER_SCHRITTE.some((st) => this.neu.has(st.id))) return null;
+    const rows = MEISTER_SCHRITTE.filter((st) => this.neu.has(st.id) || !done.includes(st.id)).slice(0, 3 + this.neu.size);
+    return h("ul", "lf-schritte", h("li", "dim", h("span", "lf-zahl", `${done.length}/${MEISTER_SCHRITTE.length}`), `Meisterschritte (je +${BALANCE.meister.lohn} Münzen)`),
+      ...rows.map((st) => h("li", this.neu.has(st.id) ? "neu" : "", (done.includes(st.id) ? "✓ " : "○ ") + st.text)));
+  }
 }
+
+/** Is one of the Erste Schritte still showing as just done? */
+const ERSTE_NEU = (neu: Map<string, number>, s: RunState) => schritteFuer(s).some((st) => neu.has(st.id));
 
 /** The morning after a night: what moved the fog, and why. */
 export function morgenBericht(g: Game, b: NachtBericht) {

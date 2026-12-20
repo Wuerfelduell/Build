@@ -124,6 +124,8 @@ export type RunState = {
   zettel?: Zettel;
   /** "Erste Schritte" already ticked off (einstieg.ts). */
   ersteSchritte?: string[];
+  /** Meisterschritte ticked off (meisterschritte.ts). */
+  meisterSchritte?: string[];
   /** What the last night did, for the morning report (einstieg.ts). */
   nacht?: NachtBericht;
   /** Per true effect of a sign: effects a failed delivery ruled out (einstieg.ts lerneAusFehlschlag). */
