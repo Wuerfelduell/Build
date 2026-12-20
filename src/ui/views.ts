@@ -1,3 +1,4 @@
+import { zeichenNicht } from "../game/einstieg.ts";
 import { CHANNEL_LABEL, EFFECTS, POTENCY_LABEL, VESSELS, type Channel } from "../magic/index.ts";
 import { FORM_NAME, type LogEntry, type Potion, type RunState } from "../game/run.ts";
 import type { Game } from "./app.ts";
@@ -8,7 +9,9 @@ export const channels = (s: RunState): Channel[] => s.world.axes.filter(a => a.c
 export const channelOptions = (s: RunState): Option[] => channels(s).map(c => [c, CHANNEL_LABEL[c]]);
 export const vesselOptions = (s: RunState): Option[] => s.vessels.map(id => [id, VESSELS.find(v => v.id === id)?.name ?? id]);
 export function potionReading(s: RunState, p: Potion) {
-  return p.effect && s.knownEffects.includes(p.effect) ? `${EFFECTS[p.effect].name} · ${POTENCY_LABEL[p.potency]}` : p.sign ?? "träge";
+  if (p.effect && s.knownEffects.includes(p.effect)) return `${EFFECTS[p.effect].name} · ${POTENCY_LABEL[p.potency]}`;
+  const nicht = p.effect ? zeichenNicht(s, p.effect) : [];
+  return (p.sign ?? "träge") + (nicht.length ? ` · nicht: ${nicht.map(e => EFFECTS[e].name).join(", ")}` : "");
 }
 export const potionLabel = (s: RunState, p: Potion) => `${p.name} · ${FORM_NAME[p.form] ?? p.form} · ${potionReading(s, p)}`;
 export const potionOptions = (s: RunState): Option[] => s.potions.map(p => [String(p.id), potionLabel(s, p)]);

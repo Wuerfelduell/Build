@@ -15,7 +15,7 @@ import type { GameContent, Request, Villager } from "./content.ts";
 import type { Recipe } from "./rezepte.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
 import { zaehle } from "./statistik.ts";
-import { meistersErbe, type NachtBericht, type Zettel } from "./einstieg.ts";
+import { lerneAusFehlschlag, meistersErbe, type NachtBericht, type Zettel } from "./einstieg.ts";
 import { blockiert, grenzeNacht, grenzeRuft, lampHoldsTonight, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
 
 export const SAVE_VERSION = 5;
@@ -118,6 +118,8 @@ export type RunState = {
   ersteSchritte?: string[];
   /** What the last night did, for the morning report (einstieg.ts). */
   nacht?: NachtBericht;
+  /** Per true effect of a sign: effects a failed delivery ruled out (einstieg.ts lerneAusFehlschlag). */
+  zeichenNicht?: Partial<Record<EffectId, EffectId[]>>;
 };
 
 /** Potion forms as the run stores them (and the request format uses them). The magic and combat use the German names. */
@@ -571,6 +573,7 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
     lines.push(speak(s, c, v, "failed", {}) ?? `Es hat nicht gewirkt (${res.why}).`);
     lines.push(`(${cap(res.why)}.)`);
     log(s, `${v.name}: ${lines.join(" ")}`, "danger");
+    if (res.why === "wirkt nicht") { const learnt = lerneAusFehlschlag(s, p.effect, p.sign, r.needs.anyOf as readonly EffectId[]); if (learnt) lines.push(learnt); }
   }
   ar.lines.push(...lines);
   return { ok: res.ok, text: lines.join(" ") };
