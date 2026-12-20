@@ -2,7 +2,7 @@
 // (gathers each morning, brews lamp fuel that holds tonight, serves requests at their hour, walks journeys without
 // fights, visits the fog wall after the compass). It measures pacing, not difficulty for a human: on which day each
 // ring opens, whether the border can be held, where fuel or coins run out.
-//   npm run lauf -- [seed=BOT-1] [maxDays=40]
+//   npm run lauf -- [seed=BOT-1] [maxDays=40] [roh]   (roh: brew raw ingredients only, no processing)
 // DUMPGRENZE=1 writes it once the border path opens. DUMP=<day> or DUMPRING=<ring> writes the run state to /tmp/lauf-state.json (load it as the save to look around).
 import { loadContent } from "../src/dorf/load.ts";
 import { kaufeAusbau, priceOf } from "../src/game/ausbau.ts";
@@ -17,7 +17,7 @@ import { startJourney, arrive, endJourney } from "../src/game/journey.ts";
 import { BALANCE } from "../src/game/balance.ts";
 
 const content = loadContent();
-const PROC = process.argv[4] === "proc";
+const PROC = process.argv[4] !== "roh"; // the keeper processes ingredients; "roh" = raw brews only
 const seed = process.argv[2] ?? "BOT-1";
 const maxDays = Number(process.argv[3] ?? 40);
 let cw = generateCheckedWorld(seed);
