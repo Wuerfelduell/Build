@@ -1,1 +1,21 @@
 {"id":"describe_symptom.indifference.honest.00003","occasion":"describe_symptom","feeling":"indifference","stance":"honest","text":"{Detail} Kann sein, dass ich mir das einbilde. Schreib's trotzdem auf."}
+{"id":"describe_symptom.indifference.any.00445","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"{Detail} Tu's zu den übrigen Sachen."}
+{"id":"describe_symptom.indifference.any.00446","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"Hätt ich jetzt weggelassen. {Detail}"}
+{"id":"describe_symptom.indifference.any.00447","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"{Detail} Sag du, ob's wichtig ist."}
+{"id":"describe_symptom.indifference.any.00448","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"Wenn du schon danach gräbst. {Detail}"}
+{"id":"describe_symptom.indifference.any.00449","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"{Detail} Ich seh keinen Unterschied."}
+{"id":"describe_symptom.indifference.any.00450","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"Der Vollständigkeit halber. {Detail}"}
+{"id":"describe_symptom.indifference.any.00451","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"{Detail} Daran gewöhnst du dich."}
+{"id":"describe_symptom.indifference.any.00452","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"Viel Aufhebens um das hier. {Detail}"}
+{"id":"describe_symptom.indifference.any.00453","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"{Detail} Schreib oder lass es bleiben."}
+{"id":"describe_symptom.indifference.any.00454","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"Meine Arbeit wartet. Also kurz. {Detail}"}
+{"id":"describe_symptom.indifference.any.00455","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"{Detail} Davon wird der Tag auch nicht länger."}
+{"id":"describe_symptom.indifference.any.00456","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"So genau nehm ich's selten. {Detail}"}
+{"id":"describe_symptom.indifference.any.00457","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"{Detail} Einen Strich mehr in deinem Buch."}
+{"id":"describe_symptom.indifference.any.00458","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"Falls es dich unterhält. {Detail}"}
+{"id":"describe_symptom.indifference.any.00459","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"{Detail} Mach ein Kreuz daneben, wenn du magst."}
+{"id":"describe_symptom.indifference.any.00460","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"Du fragst. Ich antworte. {Detail}"}
+{"id":"describe_symptom.indifference.any.00461","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"{Detail} Ich spar mir das Ach und Weh."}
+{"id":"describe_symptom.indifference.any.00462","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"Das geht in einem Atem. {Detail}"}
+{"id":"describe_symptom.indifference.any.00463","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"{Detail} Was weiß ich, wozu das gut sein soll."}
+{"id":"describe_symptom.indifference.any.00464","occasion":"describe_symptom","feeling":"indifference","stance":"*","text":"Auch recht, dann eben der Reihe nach. {Detail}"}
