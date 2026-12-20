@@ -38,6 +38,10 @@
     {
       "text": "Spricht mit den Rüben, wenn sie hackt, und nennt jede beim Namen eines Toten aus dem Dorf.",
       "behaviour": "Wer zuhört, erfährt Namen von Toten, die sonst keiner mehr nennt. Manche davon stehen in Ottilies Hauptbuch."
+    },
+    {
+      "text": "Steckt einen dürren Halm zwischen Tür und Pfosten, sobald sie den Stall verlässt. Den Riegel probiert sie erst danach.",
+      "behaviour": "Liegt der Halm morgens innen, hat einer die Tür zum Stall aufgedrückt. Steckt er noch, kann man sich die Suche nach Spuren an der Tür sparen."
     }
   ],
   "voice": {
@@ -47,7 +51,19 @@
     "sampleLines": [
       "Kein Eisen an mein Kind. Schluss.",
       "Jost, das ist der Meister. Meister, das ist Jost. Ja, schon wieder.",
-      "Die Rüben wachsen. Das ist das Einzige hier, was tut, was es soll."
+      "Die Rüben wachsen. Das ist das Einzige hier, was tut, was es soll.",
+      "Der Rücken tut weh. Hacken geht. Bücken machst heut du.",
+      "Stiefel aus! Den Acker hab ich gern vor dem Haus.",
+      "Wenn's noch länger regnet, zieh ich die Rüben am Zopf aus dem Dreck.",
+      "Kaspar wächst mir aus den Hosen. Oben passt noch alles. Unten fehlt ein ganzer Winter.",
+      "Den alten Meister hab ich einmal zum Hüten hingestellt. Am Abend war er heiser und die Ziegen im Kraut.",
+      "Mach das Gatter hinter dir zu. Ganz zu. Schluss mit dem Spalt.",
+      "Heut ist mir die Hacke mitten im Stiel gebrochen. Hab bis Mittag mit der kurzen Hälfte geschafft.",
+      "Kunigunde hat recht. Ich ess zu wenig. Sag ihr das bloß nicht.",
+      "Ruhe jetzt. Da hat's im Stall gerufen.",
+      "Du kriegst den Hocker. Ich bleib stehen. Sonst schlaf ich ein.",
+      "Auf dem Südweg liegt ein Schuh. Seit gestern liegt der zweite daneben. Lass sie.",
+      "Drei Teller auf den Tisch. Wer später kommt, isst kalt. Wer gar nicht kommt, dem heb ich's auf."
     ]
   },
   "voiceRules": {
@@ -86,7 +102,7 @@
       "to": "bewohner:jost-imhof",
       "kind": "family",
       "strength": 3,
-      "note": "Ihr Mann, oder der, der jetzt in seinem Bett schläft. Sie kocht für ihn. Sie dreht ihm nicht den Rücken zu."
+      "note": "Jost legt seinen Löffel nach dem Essen quer über den Teller. Walburga wartet das kleine Klappern ab, ehe sie sich nach dem Geschirr bückt."
     },
     {
       "to": "bewohner:leonhard-eisele",
@@ -99,6 +115,36 @@
       "kind": "owes",
       "strength": 3,
       "note": "Die Hebamme hat Jost untersucht und hinterher nur gesagt: „Sauber.“ Walburga hat seitdem nicht gefragt, was das heißt."
+    },
+    {
+      "to": "bewohner:kunigunde-pfister",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Kunigunde schneidet den Laib für sie schon in der Backstube entzwei. Seit der Sache am Grenzstein steckt sie Walburga noch ein Tuch zu. Ein frisches, jeden Morgen."
+    },
+    {
+      "to": "bewohner:ambros-zehnder",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Ambros geht beim Aufsagen der Toten am Ackerzaun auf und ab. Wenn sie mit der Hacke auf einen Stein schlägt, fängt er vorn an. Einmal hat es bis zum Mittag gedauert."
+    },
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Gerlinde kann mit einem Blick die ganze Schänke still kriegen. Wenn beim dritten Ruf der Lärm abreißt, hört Walburga den Buben sogar mit vollem Mund antworten."
+    },
+    {
+      "to": "bewohner:ottilie-brandauer",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Ottilie hat die eine krumme Rübe viermal gewogen. Jedes Mal wollte sie den Namen dazu hören. Bezahlt hat sie die Rübe freilich nur einmal."
+    },
+    {
+      "to": "bewohner:wendelin-faehr",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Wendelin schneidet die morschen Enden von seinen alten Tauen ab, ehe er sie an den Stall hängt. Saubere Enden kann der Bub selber flechten. Dafür darf der Alte die erste Milch haben."
     }
   ],
   "trust": 0,
