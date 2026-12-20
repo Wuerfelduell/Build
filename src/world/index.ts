@@ -113,11 +113,11 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   const resume = () => {
     const j = g.s.journey;
     if (!j) return;
-    if (j.requestId === GRENZE_ID) { scene!.showPfad(`${g.s.seed}:grenze`, 4, "grenze"); g.where = "dorf"; app.renderHud(); return; }
+    if (j.requestId === GRENZE_ID) { scene!.showPfad(`${g.s.seed}:grenze`, 4, "grenze", "shrine"); g.where = "dorf"; app.renderHud(); return; }
     const ar = g.s.requests.find((r) => r.id === j.requestId);
     const r = ar && g.c.requests.find((x) => x.id === ar.request);
     if (!ar || !r?.journey) { endJourney(g.s); return; }
-    scene!.showPfad(`${g.s.seed}:${ar.id}`, j.ring, r.journey.task);
+    scene!.showPfad(`${g.s.seed}:${ar.id}`, j.ring, r.journey.task, r.journey.destination);
     g.where = "dorf";
     app.renderHud();
   };
@@ -166,7 +166,12 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
     g, app,
     hooks: { onSpot, onFogStep, blocking: () => fighting },
   });
-  game.events.once("ready", () => { scene = game.scene.getScene("welt") as WeltSzene; });
+  game.events.once("ready", () => {
+    scene = game.scene.getScene("welt") as WeltSzene;
+    // Dev only: ?pfadvorschau=<ring> shows a fog path right away, to look at the art (npm run dev)
+    const vorschau = import.meta.env.DEV ? new URLSearchParams(location.search).get("pfadvorschau") : null;
+    if (vorschau !== null) setTimeout(() => scene!.showPfad(`${g.s.seed}:vorschau`, Number(vorschau) || 1, "witness", "bog"), 200);
+  });
   /** The scene once Phaser has created it (null for the first frames after start). */
   const sceneNow = () => (scene ??= (game.scene.getScene("welt") as WeltSzene | null) ?? null) as WeltSzene;
 

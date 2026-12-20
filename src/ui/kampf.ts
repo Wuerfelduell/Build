@@ -7,9 +7,21 @@ import { art, icon } from "./icons.ts";
 type PotionView = PotionLike & {readonly effect:string|null;readonly known:boolean};
 const cap=(s:string)=>s.charAt(0).toUpperCase()+s.slice(1);
 const gradeText:Record<Grade,string>={perfect:"Genau getroffen",good:"Gut getroffen",miss:"Daneben"};
+const BASE=import.meta.env.BASE_URL;
+/** Codex art (public/art/kampf): the stage behind the fight, by ring; the first boss stands at the well. */
+const BUEHNE=["dorfrand","moor","kraehenwald","spiegelsee","nebelgrenze"];
+export const buehneFuer=(c:{ring:number;id:string})=>c.id==="flutmutter"?"brunnen":BUEHNE[Math.max(0,Math.min(4,c.ring))]!;
+/** The creature's picture: lurking (two frames), hit, or falling apart at 0 life. */
+export const kreaturBild=(id:string,frame:number,hit:boolean,hp:number)=>`${BASE}art/kampf/kre_${id}_${hp<=0?"zerfall_03":hit?"getroffen":"lauern_0"+(frame%2+1)}.png`;
+const pix=(src:string,alt:string)=>{const i=document.createElement("img");i.src=src;i.alt=alt;i.className="pix kampf-bild";i.draggable=false;return i;};
 
 export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
   const root=h("div","kampf");
+  root.style.setProperty("--buehne",`url("${BASE}art/kampf/buehne_${buehneFuer(f.creature)}.png")`);
+  const foeImg=pix(kreaturBild(f.creature.id,0,false,f.creature.hp),f.creature.name);
+  const keeperImg=pix(`${BASE}art/figuren/hueter_unten_stand.png`,"Du");
+  let frame=0,lastHp=f.creature.hp,hitUntil=0;
+  const blink=setInterval(()=>{frame++;foeImg.src=kreaturBild(f.creature.id,frame,Date.now()<hitUntil,f.creature.hp);},520);
   root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","Kampf im Nebel");
   root.tabIndex=-1;
   const background=["hud","panel","spiel"].map(id=>document.getElementById(id)!).filter(Boolean);
@@ -32,14 +44,16 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
   window.addEventListener("keydown",keyHandler,true);
   const draw=()=>{
     const k=f.keeper,c=f.creature;
+    if(c.hp<lastHp){hitUntil=Date.now()+450;foeImg.src=kreaturBild(c.id,frame,true,c.hp);}
+    lastHp=c.hp;
     const concentration=h("div","concentration",...Array.from({length:KAMPF.apMax},(_,i)=>h("span",i<k.ap?"filled":"")));
     concentration.setAttribute("aria-label",`Sammlung ${k.ap} von ${KAMPF.apMax}`);
     const st=statusList(f),intent=intentOf(f);
     const status=[f.salve?`Gesalbter Stock · ${f.salve.strikes} Schläge`:"",f.smoke?`Rauch · ${f.smoke.turns} Runden`:"",f.ward?`Bann · ${f.ward.turns} Runden`:"",k.kTurns?`Trankwirkung · ${k.kTurns} Runden`:"",...st.keeper].filter(Boolean);
     const plan=h("p","intent"+(intent?.behaviour==="schwer"?" danger":""),intent?`Als Nächstes: ${intent.short}`:"Du weißt nicht, was es vorhat.");
     head.replaceChildren(h("div","fight-round",h("span","dim small","Abseits des Pfads"),h("strong","","Runde "+f.round)),
-      h("div","kopf",h("section","combatant foe"+(c.boss?" boss":""),h("h2","",cap(c.name)),h("div","creature-sign",icon("eye")),meter(c.hp,c.hpMax,"foe","Leben der Kreatur"),h("p","small dim",`${c.hp}/${c.hpMax} Leben`),plan,h("div","status-list",...st.creature.map(t=>h("span","chip",t))),h("ul","tells",...fightTells(f).map(t=>h("li","",cap(t))))),
-      h("section","combatant you",h("h2","","Du"),h("div","keeper-sign",icon("shield")),meter(k.hp,k.hpMax,"you","Dein Leben"),h("p","small dim",`${k.hp}/${k.hpMax} Leben`),h("span","small dim","Sammlung"),concentration,h("div","status-list",...status.map(t=>h("span","chip",t))))));
+      h("div","kopf",h("section","combatant foe"+(c.boss?" boss":""),h("h2","",cap(c.name)),h("div","creature-sign",foeImg),meter(c.hp,c.hpMax,"foe","Leben der Kreatur"),h("p","small dim",`${c.hp}/${c.hpMax} Leben`),plan,h("div","status-list",...st.creature.map(t=>h("span","chip",t))),h("ul","tells",...fightTells(f).map(t=>h("li","",cap(t))))),
+      h("section","combatant you",h("h2","","Du"),h("div","keeper-sign",keeperImg),meter(k.hp,k.hpMax,"you","Dein Leben"),h("p","small dim",`${k.hp}/${k.hpMax} Leben`),h("span","small dim","Sammlung"),concentration,h("div","status-list",...status.map(t=>h("span","chip",t))))));
     logs.replaceChildren(...f.log.slice(-7).map(l=>h("li",l.kind,l.text)));
   };
   const display=(...nodes:HTMLElement[])=>{stage.replaceChildren(...nodes);draw();};
@@ -47,7 +61,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
   const stopKey=(e:KeyboardEvent)=>{e.preventDefault();e.stopPropagation();};
   const close=()=>{
     if(closed)return;
-    closed=true;keys=null;cancelAnimationFrame(raf);if(delay!==undefined)clearTimeout(delay);
+    closed=true;keys=null;cancelAnimationFrame(raf);clearInterval(blink);if(delay!==undefined)clearTimeout(delay);
     window.removeEventListener("keydown",keyHandler,true);root.remove();for(const el of background)el.inert=false;
     done(f);
   };

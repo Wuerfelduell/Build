@@ -276,7 +276,7 @@ summary {cursor:pointer;color:var(--accent);min-height:30px}
 .stats dd {margin:0}
 .lost h2 {font-size:clamp(1.9rem,5vw,3rem);color:var(--fog)}
 @keyframes loss-fade {from{opacity:0}to{opacity:1}}
-.kampf {position:fixed;inset:0;z-index:35;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,var(--surface-2),var(--bg) 70%);padding:16px;overflow:auto;overscroll-behavior:contain}
+.kampf {position:fixed;inset:0;z-index:35;display:grid;place-items:center;background:linear-gradient(rgba(6,9,7,.45),rgba(6,9,7,.82)),var(--buehne,none) center/cover no-repeat,var(--bg);image-rendering:pixelated;padding:16px;overflow:auto;overscroll-behavior:contain}
 .kbox {width:min(780px,100%);max-height:100%;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:18px;box-shadow:0 0 55px var(--shadow);scrollbar-width:thin}
 .fight-round {display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
 .kopf {display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -439,3 +439,9 @@ body:has(.kampf,.lost,#laden:not([hidden])) .leitfaden {display:none}
 /* Talking to someone marks their request */
 .card.focus {border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .sign-yes {color:var(--proven)}
+
+/* Codex art in the fight: creature and keeper at three times their pixel size */
+.creature-sign,.keeper-sign {height:104px}
+.kampf-bild {width:96px;height:96px;object-fit:contain;image-rendering:pixelated}
+.keeper-sign .kampf-bild {width:48px}
+.kampf .kbox, .kampf .combatant {image-rendering:auto}

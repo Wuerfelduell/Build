@@ -52,6 +52,12 @@ def build(area):
                             b=image.width, h=image.height, ordner=folder))
     if not entries:
         raise ValueError('Keine Quellen')
+    # Pictures without a text source (the light masks from licht.py) stay in the manifest
+    if manifest(area).exists():
+        made = {e['datei'] for e in entries}
+        keep = [old for old in json.loads(manifest(area).read_text())
+                if old['datei'] not in made and (ROOT / old['ordner'] / old['datei']).exists()]
+        entries = keep + entries
     manifest(area).parent.mkdir(parents=True, exist_ok=True)
     manifest(area).write_text(json.dumps(entries, indent=2) + '\n')
     print(area, len(entries), 'Bilder')
