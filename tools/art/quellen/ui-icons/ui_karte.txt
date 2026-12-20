@@ -1,0 +1,17 @@
+# ui_karte 16x16
+................
+................
+....kkk.....kkk.
+..kkkwkkk.kkkwk.
+.kkwwwFFkkkwwwk.
+.kwwwwFFFFwwwwk.
+.kwwwwFFFFwwwwk.
+.kwwwwFFFFwwwwk.
+.kwwwwFFFFwwwwk.
+.kwwwwFFFFwwwwk.
+.kwwwwFFFFwwwwk.
+.kwwwwFFFFwwwkk.
+.kwwkkkFFFwkkk..
+.kkkk.kkFFkk....
+.......kkkk.....
+................
