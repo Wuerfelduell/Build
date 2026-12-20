@@ -140,9 +140,9 @@ export function ersterKampf(g: Game, weiter: () => void) {
   localStorage.setItem(KEY_KAMPF, "1");
   seite(g, "Etwas kommt aus dem Nebel", [
     "Ein Ding aus dem Nebel stellt sich dir in den Weg. Ihr seid abwechselnd dran.",
-    "Oben steht, was es als Nächstes vorhat. Lies es: Bei einem schweren Schlag lieber ausweichen oder parieren.",
-    "„Zuschlagen“ trifft besser, wenn du die Marke im hellen Feld stoppst (Leertaste). Sammlung (die Punkte unter deinem Leben) brauchst du für Fläschchen.",
-    "Fläschchen sind deine stärkste Waffe. Was ein Ding nährt, heilt es; was ihm widerspricht, zerlegt es. Probier aus und merk es dir.",
+    "Dein Zug: „Zuschlagen“ (Leertaste), dann läuft eine Marke. Stopp sie im hellen Feld (noch einmal Leertaste), dann trifft es fester. Dein Stock ist schwach.",
+    "Sein Zug: Oben steht, was es vorhat, wie viele Schläge es sind und wie viel jeder kostet. Wenn ein Schlag ankommt, drück im richtigen Moment Leertaste (ausweichen) oder F (parieren). Parieren gibt Sammlung, alles pariert gibt einen Gegenschlag. Ein schwerer Schlag (⚠) lässt sich nur ausweichen.",
+    "Fläschchen sind deine stärkste Waffe und kosten Sammlung (die Punkte unter deinem Leben). Was ein Ding nährt, heilt es; was ihm widerspricht, zerlegt es. Probier aus und merk es dir.",
     "„Zurück auf den Pfad“ beendet den Kampf jederzeit. Verlierst du, wachst du am Tor auf.",
   ], "erster-kampf", "Kämpfen", weiter);
 }
