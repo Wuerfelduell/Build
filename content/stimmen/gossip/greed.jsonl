@@ -1,0 +1,40 @@
+{"id":"gossip.greed.any.00124","occasion":"gossip","feeling":"greed","stance":"*","text":"Was zahlst du für ein gutes Stück über {Person}? {Geruecht}","tags":["gossip","money"]}
+{"id":"gossip.greed.any.00125","occasion":"gossip","feeling":"greed","stance":"*","text":"{Geruecht} Dafür schuldet mir {Person} eigentlich Schweigegeld.","tags":["gossip","money"]}
+{"id":"gossip.greed.any.00126","occasion":"gossip","feeling":"greed","stance":"*","text":"Von {Person} erzähl ich dir was, dann bist du dran. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.greed.any.00127","occasion":"gossip","feeling":"greed","stance":"*","text":"Soviel zum Anbeißen. {Geruecht} Der Name dazu ist {Person}.","tags":["gossip"]}
+{"id":"gossip.greed.any.00128","occasion":"gossip","feeling":"greed","stance":"*","text":"Mit {Person} lässt sich noch ein Handel machen. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.greed.any.00129","occasion":"gossip","feeling":"greed","stance":"*","text":"{Geruecht} Wem ist so was über {Person} einen Pfennig wert?","tags":["gossip","money"]}
+{"id":"gossip.greed.any.00130","occasion":"gossip","feeling":"greed","stance":"*","text":"Dir geb ich die Geschichte um {Person} zum halben Preis. {Geruecht}","tags":["gossip","money"]}
+{"id":"gossip.greed.any.00131","occasion":"gossip","feeling":"greed","stance":"*","text":"Hör her, wenn du dir {Person} verpflichten willst. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.greed.any.00132","occasion":"gossip","feeling":"greed","stance":"*","text":"Ob mir {Person} jetzt wohl einen Anteil lässt? {Geruecht}","tags":["gossip"]}
+{"id":"gossip.greed.any.00133","occasion":"gossip","feeling":"greed","stance":"*","text":"{Geruecht} Dafür hab ich {Person} lange belauschen müssen. Die Zeit zählt.","tags":["gossip"]}
+{"id":"gossip.greed.any.00134","occasion":"gossip","feeling":"greed","stance":"*","text":"Umsonst kriegst du den Namen. {Person}. {Geruecht} Über den Rest reden wir noch.","tags":["gossip"]}
+{"id":"gossip.greed.any.00135","occasion":"gossip","feeling":"greed","stance":"*","text":"Was bietet {Person} wohl dafür, dass ich das vergess? {Geruecht}","tags":["gossip"]}
+{"id":"gossip.greed.any.00136","occasion":"gossip","feeling":"greed","stance":"*","text":"{Geruecht} Und nun ein ebenso gutes Wort von dir über {Person}.","tags":["gossip"]}
+{"id":"gossip.greed.any.00137","occasion":"gossip","feeling":"greed","stance":"*","text":"Bleibt unter uns, bis wir wissen, ob {Person} dafür zahlt. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.greed.any.00138","occasion":"gossip","feeling":"greed","stance":"*","text":"Ein hübsches Unterpfand hätt ich gegen {Person}. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.greed.any.00139","occasion":"gossip","feeling":"greed","stance":"*","text":"{Geruecht} Wenn {Person} davon Wind kriegt, ist mein Vorteil dahin.","tags":["gossip"]}
+{"id":"gossip.greed.any.00140","occasion":"gossip","feeling":"greed","stance":"*","text":"An einem Ohr für {Person} soll's mir nicht fehlen, wenn der Lohn stimmt. {Geruecht}","tags":["gossip","money"]}
+{"id":"gossip.greed.any.00141","occasion":"gossip","feeling":"greed","stance":"*","text":"Teilen wir, was immer bei {Person} rauskommt. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.greed.any.00142","occasion":"gossip","feeling":"greed","stance":"*","text":"Für den nächsten Gefallen merk dir {Person}. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.greed.any.00143","occasion":"gossip","feeling":"greed","stance":"*","text":"{Geruecht} Damit kannst du bei {Person} die Tür aufkriegen.","tags":["gossip"]}
+{"id":"gossip.greed.any.00144","occasion":"gossip","feeling":"greed","stance":"*","text":"Hast du was Gleichwertiges zum Tauschen? Es betrifft {Person}. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.greed.any.00145","occasion":"gossip","feeling":"greed","stance":"*","text":"Von allen Namen in {Siedlung} bringt {Person} am meisten ein. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.greed.any.00146","occasion":"gossip","feeling":"greed","stance":"*","text":"{Geruecht} Es kostet mich Überwindung, das über {Person} zu sagen. Und dich eine Kleinigkeit.","tags":["gossip","money"]}
+{"id":"gossip.greed.any.00147","occasion":"gossip","feeling":"greed","stance":"*","text":"Wer braucht schon Münzen, wenn er das über {Person} weiß? {Geruecht}","tags":["gossip","money"]}
+{"id":"gossip.greed.any.00148","occasion":"gossip","feeling":"greed","stance":"*","text":"Ein Rat, falls du mit {Person} handeln willst. Fang hoch an. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.greed.any.00149","occasion":"gossip","feeling":"greed","stance":"*","text":"{Geruecht} Erinnere {Person} daran, wenn du was brauchst.","tags":["gossip"]}
+{"id":"gossip.greed.any.00150","occasion":"gossip","feeling":"greed","stance":"*","text":"Wüsstest du, wie man aus dem Gerede um {Person} Nutzen zieht? {Geruecht}","tags":["gossip"]}
+{"id":"gossip.greed.any.00151","occasion":"gossip","feeling":"greed","stance":"*","text":"Ich hab zwei Ohren für {Person} und eine offene Hand. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.greed.any.00152","occasion":"gossip","feeling":"greed","stance":"*","text":"{Geruecht} Mein Anteil ist fällig, sobald {Person} nachgibt.","tags":["gossip"]}
+{"id":"gossip.greed.any.00153","occasion":"gossip","feeling":"greed","stance":"*","text":"Alle wollen was von {Person} wissen. Stell dich an. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.greed.any.00154","occasion":"gossip","feeling":"greed","stance":"*","text":"Den nächsten guten Bissen verdank ich {Person}. {Geruecht}","tags":["gossip","food"]}
+{"id":"gossip.greed.any.00155","occasion":"gossip","feeling":"greed","stance":"*","text":"Ist {Person} dir die Mühe wert, mir einmal unter die Arme zu greifen? {Geruecht}","tags":["gossip"]}
+{"id":"gossip.greed.any.00156","occasion":"gossip","feeling":"greed","stance":"*","text":"{Geruecht} Das erzähl ich {Person} selbst, wenn du nicht mehr bietest.","tags":["gossip"]}
+{"id":"gossip.greed.any.00157","occasion":"gossip","feeling":"greed","stance":"*","text":"Einmal nur, eh das Gerücht um {Person} billig wird. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.greed.any.00158","occasion":"gossip","feeling":"greed","stance":"*","text":"Wenn du die Geschichte über {Person} weitererzählst, lass meinen Beutel nicht leer ausgehen. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.greed.any.00159","occasion":"gossip","feeling":"greed","stance":"*","text":"{Geruecht} Wer mir das über {Person} sagte, hat jetzt was gut bei mir.","tags":["gossip"]}
+{"id":"gossip.greed.any.00160","occasion":"gossip","feeling":"greed","stance":"*","text":"Mir wär lieber, du würdest mir die Sache um {Person} abkaufen. {Geruecht}","tags":["gossip","money"]}
+{"id":"gossip.greed.any.00161","occasion":"gossip","feeling":"greed","stance":"*","text":"Nimm's als Anzahlung auf deine Verschwiegenheit, es geht um {Person}. {Geruecht}","tags":["gossip","money"]}
+{"id":"gossip.greed.any.00162","occasion":"gossip","feeling":"greed","stance":"*","text":"{Geruecht} Hab ich zu viel für diese Nachricht über {Person} gegeben?","tags":["gossip"]}
+{"id":"gossip.greed.any.00163","occasion":"gossip","feeling":"greed","stance":"*","text":"Beim Handeln mit {Person} behalt das im Hinterkopf. {Geruecht}","tags":["gossip"]}
