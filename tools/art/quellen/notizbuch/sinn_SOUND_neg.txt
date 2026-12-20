@@ -5,9 +5,9 @@
 ................
 ....kk....kk....
 ...kFFk..kFFk...
-..kFFFCkkFFFCk..
-..kFkkCkkFkkCk..
-.kFCkkFCFCkkFCk.
+..kFkFFkkFkFFk..
+.kFFkkCkkFkkCk..
+.kFCkkCkFFkkFCk.
 .kFCk.kCCk.kFCk.
 .kCk..kCCk..kCk.
 .kCk...kk...kCk.
