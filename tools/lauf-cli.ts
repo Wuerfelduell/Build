@@ -3,7 +3,7 @@
 // fights, visits the fog wall after the compass). It measures pacing, not difficulty for a human: on which day each
 // ring opens, whether the border can be held, where fuel or coins run out.
 //   npm run lauf -- [seed=BOT-1] [maxDays=40]
-// DUMP=<day> or DUMPRING=<ring> writes the run state to /tmp/lauf-state.json (load it as the save to look around).
+// DUMPGRENZE=1 writes it once the border path opens. DUMP=<day> or DUMPRING=<ring> writes the run state to /tmp/lauf-state.json (load it as the save to look around).
 import { loadContent } from "../src/dorf/load.ts";
 import { generateCheckedWorld, solveRing } from "../src/magic/solver/identify.ts";
 import { brew, vesselById, VESSELS } from "../src/magic/index.ts";
@@ -45,6 +45,7 @@ function lampFor(target: number) {
 }
 let lastRing = 0;
 while (R.day(s) <= maxDays && !s.lost && !nebelOf(s).erinnert) {
+  if (process.env.DUMPGRENZE && nebelOf(s).grenze !== "zu") { (await import("node:fs")).writeFileSync("/tmp/lauf-state.json", JSON.stringify(s)); console.log("dumped border day", R.day(s)); break; }
   if (process.env.DUMP && (R.day(s) >= Number(process.env.DUMP) || (process.env.DUMPRING && s.ring >= Number(process.env.DUMPRING)))) { (await import("node:fs")).writeFileSync("/tmp/lauf-state.json", JSON.stringify(s)); console.log("dumped day", R.day(s), "ring", s.ring); break; }
   // morning chores
   for (const k of Object.keys(s.sources)) R.gather(s, k);

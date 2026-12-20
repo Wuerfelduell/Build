@@ -78,7 +78,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
       case "tor":
         if (scene!.mode === "pfad") { g.toast("Du gehst zurück nach Letzthof.", "info"); goHome(); break; }
         if (s.journey) { resume(); break; }
-        if (nebelOf(s).grenze !== "zu") { const r = startGrenze(s); g.toast(r.text, "fog"); keeperHp = KAMPF.keeperHp; resume(); g.save(); break; }
+        if (nebelOf(s).grenze !== "zu") { const r = startGrenze(s); g.toast(r.text + (s.potions.length ? "" : " Du trägst kein einziges Fläschchen. Am Ende des Pfads wärst du wehrlos."), "fog"); keeperHp = KAMPF.keeperHp; resume(); g.save(); break; }
         g.toast("Ohne Auftrag führt kein Pfad hinaus. Frag die Leute, was sie brauchen.", "fog");
         app.open("anliegen");
         break;
