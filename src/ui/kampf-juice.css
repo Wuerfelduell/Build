@@ -102,3 +102,14 @@
 @media (prefers-reduced-motion: reduce) {.qte .perfect {animation: none}}
 .ring-wrap.schwer .ring {border-width: 4px; box-shadow: 0 0 16px rgba(214,90,80,.85), inset 0 0 8px rgba(214,90,80,.5)}
 .ring-wrap.echo .ring {border-color: #9fb4c8; box-shadow: 0 0 10px rgba(159,180,200,.6)}
+
+/* Short screens (laptops at 760 px and below 820): the defense buttons must stay in view without scrolling the fight box */
+@media (max-height: 820px) {
+  .creature-sign {height: 76px}
+  .creature-sign .kampf-bild {width: 72px; height: 72px}
+  .combatant.boss .creature-sign .kampf-bild {width: 84px; height: 84px}
+  .fight-stage {padding: 4px 0 6px; min-height: 0}
+  .ring-wrap {height: 132px; margin: 6px 0}
+  .ring, .ring-core {top: 55%}
+  .fight-round {margin-bottom: 2px}
+}
