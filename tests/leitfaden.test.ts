@@ -18,14 +18,14 @@ describe("Leitfaden", () => {
     expect(["werkstatt", "brauen"]).not.toContain(naechsterSchritt(s, content, "werkstatt").id);
   });
   it("points at the lamps once night comes and no lamp burns", () => {
-    const s = newRun("TEST-1", content, { world });
+    const s = newRun("TEST-1", content, { world, ohneErbe: true });
     const m = world.materials.find((x) => x.ring === 0)!.id;
     doBrew(s, { steps: [{ material: m, dose: 1, process: "none" }], vessel: "clay" });
     advance(s, BALANCE.daySeconds * 0.6, null); // into dusk
     expect(naechsterSchritt(s, content, "werkstatt").id).toMatch(/^(laterne|laterne-brauen|frist)$/);
   });
   it("forecasts tonight's fog like resolveNight does (no lamps, no tongues)", () => {
-    const s = newRun("TEST-1", content, { world });
+    const s = newRun("TEST-1", content, { world, ohneErbe: true });
     const v = nachtVorschau(s);
     expect(v.delta).toBe(BALANCE.fogBase);
     const before = s.fog;

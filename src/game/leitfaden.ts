@@ -4,6 +4,8 @@ import { BALANCE } from "./balance.ts";
 import { conditions, day, lampTest, phase, villagerOf, type RunState } from "./run.ts";
 import type { GameContent } from "./content.ts";
 import { lampenNoetig, lampenRing, nebelOf, nebelRuhig } from "./nebel.ts";
+import { meisterBrennt, zettelText } from "./einstieg.ts";
+import { zaehlerOf } from "./statistik.ts";
 
 export type Schritt = { readonly ziel: string; readonly tipp: string; readonly id: string };
 
@@ -57,7 +59,14 @@ export function naechsterSchritt(s: RunState, c: GameContent | null, where: "wer
   }
   const night = phase(s) === "dusk" || phase(s) === "night";
   const needed = lampenNoetig(lampenRing(s));
-  if (!s.lamps.length && (night || d >= 2 || s.fog >= 3)) return s.potions.length
+  if (!done && signed.length && open.length && s.knownEffects.length === 0) return { id: "uebergeben", ziel: z, tipp: "Du hast ein Fläschchen mit Zeichen. Lies die Anliegen (Q) und gib es jemandem, dessen Leiden dazu passen könnte. Wirkt es, lernst du das Zeichen." };
+  const ownLit = (zaehlerOf(s).lampsLit ?? 0) > 0;
+  if (!ownLit && s.zettel && s.ring === 0) {
+    const left = s.lamps.find((l) => l.fuel.name === "Des Meisters Licht")?.nightsLeft ?? 0;
+    const brennt = meisterBrennt(s) ? ` Seine Laterne brennt noch ${left} ${left === 1 ? "Nacht" : "Nächte"}.` : "";
+    return { id: "zettel", ziel: z, tipp: `Zettel des Meisters: ${zettelText(s)} Brau es nach, probier die Mengen, und prüf die Fläschchen am Laternenpfahl (E).${brennt}` };
+  }
+  if (!s.lamps.some((l) => l.fuel.name !== "Des Meisters Licht") && !ownLit && (night || d >= 2 || s.fog >= 3)) return s.potions.length
     ? { id: "laterne", ziel: z, tipp: "Der Nebel steigt jede Nacht. Geh zu einem Laternenpfahl am Rand (E) und prüf deine Fläschchen: Dort steht, ob eins gegen die Nebelfront halten wird. Nur ein bannendes Fläschchen mit Zeichen hält." }
     : { id: "laterne-brauen", ziel: z, tipp: "Der Nebel steigt jede Nacht. Brau Fläschchen, bis welche ein Zeichen tragen, und prüf sie an einem Laternenpfahl am Rand (E). Nur ein bannendes Gebräu hält den Nebel." };
   if (!done && !signed.length && s.facts.length < 8) return { id: "probieren", ziel: z, tipp: "Brau weiter mit anderen Zutaten, Mengen und Reihenfolgen. Nur ein Fläschchen mit einem Zeichen wirkt bei den Leuten." };
