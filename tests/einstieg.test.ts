@@ -109,3 +109,16 @@ describe("Zettel-Bot", () => {
     }
   }, 120000);
 });
+
+import { zettelHinweis } from "../src/game/einstieg.ts";
+describe("Zettel-Hinweis am Laternenpfahl", () => {
+  it("points at the smudged amount for the note's ingredients, and at nothing else", () => {
+    const s = newRun("TEST-1", content, { world: generateCheckedWorld("TEST-1").world });
+    const exp = meisterRezept(s)!;
+    const z = s.zettel!;
+    const steps = exp.steps.map((st, j) => ({ ...st, dose: (z.doses?.[j] ?? 1) as 1 | 2 | 3 }));
+    const hint = zettelHinweis(s, { ...exp, steps });
+    if (z.doses?.some((d) => d == null)) expect(hint).toContain("verwischte");
+    expect(zettelHinweis(s, { ...exp, steps: [...steps].reverse() })).toBeNull();
+  });
+});

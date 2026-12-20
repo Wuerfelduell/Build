@@ -56,7 +56,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
     const plan=h("p","intent"+(intent?.behaviour==="schwer"?" danger":""),intent?`Als Nächstes: ${intent.short}`:"Du weißt nicht, was es vorhat.");
     head.replaceChildren(h("div","fight-round",h("span","dim small",c.boss?"Am Ziel":"Abseits des Pfads"),h("strong","","Runde "+f.round)),
       h("div","kopf",h("section","combatant foe"+(c.boss?" boss":""),h("h2","",cap(c.name)),h("div","creature-sign",foeImg),meter(c.hp,c.hpMax,"foe","Leben der Kreatur"),h("p","small dim",`${c.hp}/${c.hpMax} Leben`),plan,h("div","status-list",...st.creature.map(t=>h("span","chip",t))),h("ul","tells",...fightTells(f).map(t=>h("li","",cap(t))))),
-      h("section","combatant you",h("h2","","Du"),h("div","keeper-sign",keeperImg),meter(k.hp,k.hpMax,"you","Dein Leben"),h("p","small dim",`${k.hp}/${k.hpMax} Leben`),h("span","small dim","Sammlung"),concentration,h("div","status-list",...status.map(t=>h("span","chip",t))))));
+      h("section","combatant you"+(k.hp>0&&k.hp<=k.hpMax*0.3?" schwach":""),h("h2","","Du"),h("div","keeper-sign",keeperImg),meter(k.hp,k.hpMax,"you","Dein Leben"),h("p","small dim",`${k.hp}/${k.hpMax} Leben`),h("span","small dim","Sammlung"),concentration,h("div","status-list",...status.map(t=>h("span","chip",t))))));
     logs.replaceChildren(...f.log.slice(-7).map(l=>h("li",l.kind,l.text)));
   };
   /** The keeper acts out a move (Codex art: hueter_schlagen_01..03 and friends), then stands again. */
@@ -96,7 +96,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
     busy=true;
     const title=f.outcome==="won"?"Es ist fort.":f.outcome==="fled"?"Du bist zurück auf dem Pfad.":"Der Nebel hat dich.";
     const next=button("Weiter",close,{cls:"primary"});
-    display(h("div","fight-result",h("h2","",title),next));focus(next);
+    display(h("div","fight-result "+(f.outcome??""),h("h2","",title),next));focus(next);
     keys=e=>{if(e.key===" "){stopKey(e);close();}};
   }
   function choose(){
@@ -165,6 +165,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
     const ring=h("div","ring"),core=h("div","ring-core");
     const ringWrap=h("div","ring-wrap",h("div","ring-label",""+typ),ring,core);
     ringWrap.setAttribute("aria-label","Angriff: "+typ);
+    ringWrap.classList.toggle("schwer",attack.kind==="heavy");ringWrap.classList.toggle("echo",attack.kind==="echo");
     let pressed:{kind:"parry"|"dodge";offset:number}|null=null;
     let resolved=false;
     const parry=button("Parieren",()=>press("parry"),{cls:"defense-button"});parry.append(h("kbd","","Leertaste"));
@@ -179,6 +180,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
     // Pointerdown statt click: die Zeit des Aufsetzens zählt. click bleibt für Tastaturbedienung.
     parry.addEventListener("pointerdown",e=>{e.preventDefault();press("parry");});
     dodge.addEventListener("pointerdown",e=>{e.preventDefault();press("dodge");});
+    ruck(foeImg,attack.kind==="heavy"?"ansturm-schwer":"ansturm");
     display(h("h3","",`Abwehr · ${i+1}/${attacks.length}`),ringWrap,h("p","dim small",`Wenn der Ring den Kern berührt: parieren (±${WINDOW.parry} ms), ausweichen (±${WINDOW.dodge} ms).`),row(parry,dodge));
     focus(root);t0=performance.now();
     keys=e=>{if(e.key===" "){stopKey(e);press("parry");}else if(e.key==="Shift"){stopKey(e);press("dodge");}};

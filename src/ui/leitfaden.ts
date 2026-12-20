@@ -2,12 +2,13 @@
 // first start and the help page (H). Rules come from src/game/leitfaden.ts; this only draws them.
 import { naechsterSchritt, nachtVorschau } from "../game/leitfaden.ts";
 import { BALANCE } from "../game/balance.ts";
-import { ERSTE_SCHRITTE, schritteErledigt, schritteFertig, type NachtBericht } from "../game/einstieg.ts";
+import { schritteErledigt, schritteFertig, schritteFuer, type NachtBericht } from "../game/einstieg.ts";
 import { button, h } from "./dom.ts";
 import type { Game } from "./app.ts";
 
 const KEY_FOLDED = "lw-leitfaden-zu";
 const KEY_WELCOMED = "lw-willkommen";
+const KEY_KAMPF = "lw-erster-kampf";
 
 export class Leitfaden {
   private box = h("aside", "leitfaden");
@@ -69,8 +70,9 @@ export class Leitfaden {
     const s = this.g.s;
     if (schritteFertig(s) && !this.neu.size) return null;
     const done = schritteErledigt(s);
-    const rows = ERSTE_SCHRITTE.filter((st) => this.neu.has(st.id) || !done.includes(st.id)).slice(0, 3 + this.neu.size);
-    const list = h("ul", "lf-schritte", h("li", "dim", h("span", "lf-zahl", `${done.length}/${ERSTE_SCHRITTE.length}`), `Erste Schritte (je +${BALANCE.einstieg.lohn} Münzen)`),
+    const alle = schritteFuer(s);
+    const rows = alle.filter((st) => this.neu.has(st.id) || !done.includes(st.id)).slice(0, 3 + this.neu.size);
+    const list = h("ul", "lf-schritte", h("li", "dim", h("span", "lf-zahl", `${done.length}/${alle.length}`), `Erste Schritte (je +${BALANCE.einstieg.lohn} Münzen)`),
       ...rows.map((st) => h("li", this.neu.has(st.id) ? "neu" : "", (done.includes(st.id) ? "✓ " : "○ ") + st.text)));
     return list;
   }
@@ -94,6 +96,19 @@ export function morgenBericht(g: Game, b: NachtBericht) {
     lines.push(h("p", "dim small", `Bis zur Werkstatt: noch ${rest} ${rest === 1 ? "Stufe" : "Stufen"}. Jede Laterne, die hält, nimmt eine Stufe weg.`));
   }
   seite(g, `Morgen von Tag ${b.day}`, lines, "morgen", "Weiter");
+}
+
+/** Before the very first fight of a keeper (kept across runs): how a fight works, in five lines. Then `weiter`. */
+export function ersterKampf(g: Game, weiter: () => void) {
+  if (localStorage.getItem(KEY_KAMPF)) { weiter(); return; }
+  localStorage.setItem(KEY_KAMPF, "1");
+  seite(g, "Etwas kommt aus dem Nebel", [
+    "Ein Ding aus dem Nebel stellt sich dir in den Weg. Ihr seid abwechselnd dran.",
+    "Oben steht, was es als Nächstes vorhat. Lies es: Bei einem schweren Schlag lieber ausweichen oder parieren.",
+    "„Zuschlagen“ trifft besser, wenn du die Marke im hellen Feld stoppst (Leertaste). Sammlung (die Punkte unter deinem Leben) brauchst du für Fläschchen.",
+    "Fläschchen sind deine stärkste Waffe. Was ein Ding nährt, heilt es; was ihm widerspricht, zerlegt es. Probier aus und merk es dir.",
+    "„Zurück auf den Pfad“ beendet den Kampf jederzeit. Verlierst du, wachst du am Tor auf.",
+  ], "erster-kampf", "Kämpfen", weiter);
 }
 
 /** First start ever: who you are, what to do, how to move. */
@@ -121,11 +136,11 @@ export function hilfe(g: Game) {
   ], "hilfe");
 }
 
-function seite(g: Game, title: string, lines: (string | Node)[], cls = "", okText = "Los geht's") {
+function seite(g: Game, title: string, lines: (string | Node)[], cls = "", okText = "Los geht's", after?: () => void) {
   const wasPaused = g.paused;
   g.paused = true;
   const root = h("div", `seite ${cls}`);
-  const close = () => { root.remove(); g.paused = wasPaused; window.removeEventListener("keydown", esc, true); };
+  const close = () => { root.remove(); g.paused = wasPaused; window.removeEventListener("keydown", esc, true); after?.(); };
   const esc = (e: KeyboardEvent) => { if (e.key === "Escape" || e.key === "Enter") { e.preventDefault(); e.stopPropagation(); close(); } };
   window.addEventListener("keydown", esc, true);
   const ok = button(okText, close, { cls: "primary" });

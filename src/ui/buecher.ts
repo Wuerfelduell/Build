@@ -1,3 +1,4 @@
+import { zettelHinweis } from "../game/einstieg.ts";
 import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, POTENCY_LABEL, PROCESS_LABEL, TUNING, VESSELS, type EffectId } from "../magic/index.ts";
 import { station, type StationId } from "../game/stationen.ts";
 import { processMaterial, unkey } from "../game/verarbeiten.ts";
@@ -25,7 +26,7 @@ export class Books {
       const person=villagerOf(c,ar.villager),req=c.requests.find(r=>r.id===ar.request);
       const left=ar.deadline===null?null:ar.deadline-day(s), status={open:"Offen",done:"Erledigt",failed:"Gescheitert",expired:"Verfallen"}[ar.status];
       const node=card(h("div","person-head",icon("hand"),h("div","",h("h3","",person?.name??"Unbekannt"),h("span","dim",person?.trade??"")),h("span",left!==null&&left<=1&&active?"danger small":"small dim",active ? left===null?"Ohne Frist":left<=0?"Frist: heute Nacht":`Noch ${left} ${left===1?"Tag":"Tage"}`:status)),
-        h("p","symptom",ar.symptom),h("div","speech",...ar.lines.map(line=>h("blockquote","","„"+line+"“"))));
+        ...(ar.lines.some(line=>line.startsWith(ar.symptom.trim()))?[]:[h("p","symptom",ar.symptom)]),h("div","speech",...ar.lines.map(line=>h("blockquote","","„"+line+"“"))));
       const need=requestOf(c,ar)?.needs;
       // Story steps (reveals / chains): a hint that there is more behind it (gespraech.ts, Leute book)
       if(req&&(req.reveals?.length||req.after?.length))node.append(h("p","small spur-hinweis",ar.status==="done"&&req.reveals?.length?"Dahinter steckte mehr. Steht jetzt im Buch Leute (L).":"Das hängt mit etwas zusammen, das hier keiner ausspricht."));
@@ -165,7 +166,7 @@ export class Books {
     if(learnt)queueMicrotask(()=>v.changed(learnt,"win"));
     const frameName=(id:string)=>VESSELS.find(x=>x.id===id)?.name??id;
     const rows=rated.map(({p,frame,why,rank})=>h("li","lamp-fuel "+(rank===0?"holds":rank===1?"almost":"no"),
-      h("div","lamp-fuel-text",h("strong","",p.name),h("span","dim small"," · "+potionReading(s,p)),h("p",rank===0?"success":rank===1?"notice":"dim small",rank===0?`✦ Hält heute Nacht (im ${frameName(frame)}-Gestell).`:why!)),
+      h("div","lamp-fuel-text",h("strong","",p.name),h("span","dim small"," · "+potionReading(s,p)),h("p",rank===0?"success":rank===1?"notice":"dim small",rank===0?`✦ Hält heute Nacht (im ${frameName(frame)}-Gestell).`:why!),rank===0?null:(()=>{const z=zettelHinweis(s,p.exp);return z?h("p","small zettel-hinweis",z):null;})()),
       button(rank===0?"Anzünden":"Trotzdem",()=>{const r=lightLamp(s,p.id,frame);v.changed(r.text,r.ok?"win":"fog");},{cls:rank===0?"primary":"",key:"light-"+p.id,title:`Im ${frameName(frame)}-Gestell anzünden`})));
     const holds=rated.filter(r=>r.rank===0).length;
     return card(h("h3","","Laterne anzünden"),

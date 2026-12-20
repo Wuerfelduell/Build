@@ -475,3 +475,4 @@ body:has(.kampf,.lost,#laden:not([hidden])) .leitfaden {display:none}
 .overview-list li.known {border-left-color:var(--accent)}
 .overview-list li p {margin:3px 0 0}
 .potion-action .potion-seen {grid-column:2;font-style:italic}
+.zettel-hinweis {color:var(--accent-strong);font-style:italic;margin:2px 0 0}
