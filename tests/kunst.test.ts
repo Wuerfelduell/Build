@@ -25,10 +25,10 @@ describe("Codex-Kunst im Spiel", () => {
     expect(w.props.length).toBeGreaterThanOrEqual(12);
   });
   it("Atlanten passen zu den Manifesten", () => {
-    // An atlas may be part of another area's manifest (tools/art/atlas.py TEIL): garten = zutaten, files pfl_*
-    const TEIL: Record<string, [string, string]> = { garten: ["zutaten", "pfl_"] };
+    // Atlases cut from another area's manifest (tools/art/atlas.py TEIL): the garden plants come from zutaten
+    const teil: Record<string, [string, string]> = { garten: ["zutaten", "pfl_"] };
     for (const file of Object.values(ATLANTEN)) {
-      const [quelle, praefix] = TEIL[file] ?? [file, ""];
+      const [quelle, praefix] = teil[file] ?? [file, ""];
       const manifest = (JSON.parse(readFileSync(`public/art/manifest/${quelle}.json`, "utf8")) as { datei: string }[]).filter((e) => e.datei.startsWith(praefix));
       const frames = new Set(Object.keys(JSON.parse(readFileSync(`public/art/atlas/${file}.json`, "utf8")).frames));
       expect(manifest.map((e) => e.datei.replace(/\.png$/, "")).filter((n) => !frames.has(n))).toEqual([]);
