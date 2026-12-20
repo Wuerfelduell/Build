@@ -1,0 +1,17 @@
+# knp_neben_hover 24x16
+..mmmmmmmmmmmmmmmmmmmm..
+.mmmmmmmmmmmmmmmmmmmmmm.
+mmllllllllllllllllllllnm
+mmllllllllllllllllllllnm
+mmllllllllllllllllllllnm
+mmllllllllllllllllllllnm
+mmllllllllllllllllllllnm
+mmllllllllllllllllllllnm
+mmllllllllllllllllllllnm
+mmllllllllllllllllllllnm
+mmllllllllllllllllllllnm
+mmllllllllllllllllllllnm
+mmllllllllllllllllllllnm
+mmllllllllllllllllllllnm
+.mnnnnnnnnnnnnnnnnnnnnm.
+..mmmmmmmmmmmmmmmmmmmm..

@@ -1,0 +1,17 @@
+# holzwand_ur 16x16
+beBBeBBBBBeBebbe
+ebeBeBBBBBeBebbe
+eebeeBBBBBeBebbe
+oeebeBBBBBeBebbe
+oBeebeBBBBeBebbe
+oBBeebeBBBeBebbe
+oBBBeebeBBeoebbe
+oBBBeeebeBeoebbe
+oBBBeoeebeeoebbe
+BBBBeBBeebeoebbe
+BBBBeBBBeebeebbe
+BBBBeBBBBeebebbe
+oooooooooooooooo
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee

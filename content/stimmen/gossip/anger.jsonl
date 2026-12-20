@@ -1,1 +1,41 @@
 {"id":"gossip.anger.any.00003","occasion":"gossip","feeling":"anger","stance":"*","text":"{Person} soll mal still sein. {Geruecht} Das weiß ich genau.","tags":["gossip"]}
+{"id":"gossip.anger.any.00004","occasion":"gossip","feeling":"anger","stance":"*","text":"Von {Person} hab ich die Nase voll. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00005","occasion":"gossip","feeling":"anger","stance":"*","text":"{Geruecht} Und {Person} läuft herum, als wär nichts.","tags":["gossip"]}
+{"id":"gossip.anger.any.00006","occasion":"gossip","feeling":"anger","stance":"*","text":"Wenn mir {Person} vor die Füße kommt, hörst du's bis hierher. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00007","occasion":"gossip","feeling":"anger","stance":"*","text":"Warum ich bei {Person} das Maul verzieh? {Geruecht}","tags":["gossip","crude"]}
+{"id":"gossip.anger.any.00008","occasion":"gossip","feeling":"anger","stance":"*","text":"Hörst du den Namen {Person} noch gern, wenn du das weißt? {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00009","occasion":"gossip","feeling":"anger","stance":"*","text":"Wenn das stimmt, soll {Person} mir fernbleiben. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00010","occasion":"gossip","feeling":"anger","stance":"*","text":"{Geruecht} Frag {Person} einmal, wer jetzt den Dreck wegmacht.","tags":["gossip"]}
+{"id":"gossip.anger.any.00011","occasion":"gossip","feeling":"anger","stance":"*","text":"Ausgerechnet {Person} gibt mir gute Ratschläge. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00012","occasion":"gossip","feeling":"anger","stance":"*","text":"Ich hab mir bei {Person} die Zunge blutig gebissen. {Geruecht}","tags":["gossip","food"]}
+{"id":"gossip.anger.any.00013","occasion":"gossip","feeling":"anger","stance":"*","text":"Nimm {Person} nur weiter in Schutz. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00014","occasion":"gossip","feeling":"anger","stance":"*","text":"{Geruecht} Und ich soll neben {Person} die Kappe ziehen?","tags":["gossip"]}
+{"id":"gossip.anger.any.00015","occasion":"gossip","feeling":"anger","stance":"*","text":"Mit {Person} rechne ich noch ab. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00016","occasion":"gossip","feeling":"anger","stance":"*","text":"Dass du mir {Person} nicht auch noch lobst! {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00017","occasion":"gossip","feeling":"anger","stance":"*","text":"{Geruecht} Bei jedem Wort über {Person} wird mir heißer.","tags":["gossip"]}
+{"id":"gossip.anger.any.00018","occasion":"gossip","feeling":"anger","stance":"*","text":"Einen schönen Ruf hat {Person} sich da eingehandelt. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00019","occasion":"gossip","feeling":"anger","stance":"*","text":"Über {Person} kann ich nicht leise reden. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00020","occasion":"gossip","feeling":"anger","stance":"*","text":"{Geruecht} Wer jetzt noch für {Person} bürgt, ist selber schuld.","tags":["gossip"]}
+{"id":"gossip.anger.any.00021","occasion":"gossip","feeling":"anger","stance":"*","text":"{Person} braucht gar nicht erst an meine Tür. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00022","occasion":"gossip","feeling":"anger","stance":"*","text":"Mich wurmt, dass {Person} damit durchkommen könnt. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00023","occasion":"gossip","feeling":"anger","stance":"*","text":"So was sagt man {Person} nach. {Geruecht} Und du wunderst dich über mein Gesicht?","tags":["gossip"]}
+{"id":"gossip.anger.any.00024","occasion":"gossip","feeling":"anger","stance":"*","text":"{Geruecht} Schau, wie still es wird, wenn {Person} dazukommt.","tags":["gossip"]}
+{"id":"gossip.anger.any.00025","occasion":"gossip","feeling":"anger","stance":"*","text":"Ich wollt {Person} gradheraus darauf anreden. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00026","occasion":"gossip","feeling":"anger","stance":"*","text":"Sei froh, dass {Person} uns jetzt nicht hört. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00027","occasion":"gossip","feeling":"anger","stance":"*","text":"{Geruecht} Für {Person} leg ich keine Hand mehr ins Feuer.","tags":["gossip"]}
+{"id":"gossip.anger.any.00028","occasion":"gossip","feeling":"anger","stance":"*","text":"Vom Gerede über {Person} platzt mir bald der Schädel. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00029","occasion":"gossip","feeling":"anger","stance":"*","text":"Kein Wort zu {Person}? Von wegen. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00030","occasion":"gossip","feeling":"anger","stance":"*","text":"{Geruecht} Weshalb soll ich ausbaden, was man {Person} nachsagt?","tags":["gossip"]}
+{"id":"gossip.anger.any.00031","occasion":"gossip","feeling":"anger","stance":"*","text":"Mir langt schon, wenn einer {Person} ruft. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00032","occasion":"gossip","feeling":"anger","stance":"*","text":"{Person} hat Glück, dass ich erst bis zehn zähl. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00033","occasion":"gossip","feeling":"anger","stance":"*","text":"{Geruecht} Sag mir, wie ich {Person} jetzt grüßen soll.","tags":["gossip"]}
+{"id":"gossip.anger.any.00034","occasion":"gossip","feeling":"anger","stance":"*","text":"Den Spaß mit {Person} versteh ich nicht. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00035","occasion":"gossip","feeling":"anger","stance":"*","text":"Wer verteidigt {Person} denn noch? {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00036","occasion":"gossip","feeling":"anger","stance":"*","text":"Wenn's nach mir ging, müsste {Person} das vor allen erklären. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00037","occasion":"gossip","feeling":"anger","stance":"*","text":"{Geruecht} Ich will, dass {Person} weiß, wer's dir erzählt hat.","tags":["gossip"]}
+{"id":"gossip.anger.any.00038","occasion":"gossip","feeling":"anger","stance":"*","text":"Über jeden reißt man den Mund auf, bloß um {Person} geht man auf Zehenspitzen. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00039","occasion":"gossip","feeling":"anger","stance":"*","text":"Da möchte ich {Person} einmal ordentlich die Meinung sagen. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00040","occasion":"gossip","feeling":"anger","stance":"*","text":"{Geruecht} Halt mich auf, wenn ich zu {Person} hinübergeh.","tags":["gossip"]}
+{"id":"gossip.anger.any.00041","occasion":"gossip","feeling":"anger","stance":"*","text":"Jetzt willst du auch noch was von {Person} wissen. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00042","occasion":"gossip","feeling":"anger","stance":"*","text":"Mir reicht die halbe Geschichte über {Person}. {Geruecht}","tags":["gossip"]}
+{"id":"gossip.anger.any.00043","occasion":"gossip","feeling":"anger","stance":"*","text":"{Geruecht} Wär ich an der Stelle von {Person}, ich wüsst, wann ich den Mund halt.","tags":["gossip"]}

@@ -36,6 +36,10 @@
     {
       "text": "Schmiedet Kaspar seit einem Jahr ein Messer mit Horngriff und darf es ihm nicht geben.",
       "behaviour": "Das Messer liegt fertig unter dem Amboss. Wer es dem Jungen bringt, gewinnt Kaspar und verliert Walburga."
+    },
+    {
+      "text": "Hält den Hammerstiel beim Reden an den Kiefer und drückt den Kopf des Hammers auf den Amboss.",
+      "behaviour": "Wer auf den Amboss klopft, kann ihm auch in der lautesten Stunde ein Zeichen geben. Zwei kurze Schläge kennt er von Kaspar, dann legt er alles aus der Hand."
     }
   ],
   "voice": {
@@ -45,7 +49,19 @@
     "sampleLines": [
       "WAS? Lauter! Ich hab den Amboss im Ohr!",
       "Ein Nagel, der krumm geht, hält trotzdem. Wie die Leute hier.",
-      "Heut Nacht bleibst du drin, Meister. Ich hör ihn atmen."
+      "Heut Nacht bleibst du drin, Meister. Ich hör ihn atmen.",
+      "WIE? WIE BITTE? Ach, der Rücken! Krumm wie ein Zughaken!",
+      "Halt die Zange am langen Ende, Meister. Das kurze merkst du dir von selber!",
+      "Regen auf dem Dach! Klingt wie hundert Lehrbuben. Keiner trifft!",
+      "Der Eisele soll leiser schlagen, heißt's. Gut! Soll der Zehnder leiser beten!",
+      "Den kleinen Finger krieg ich nimmer auf. Für den Hammer passt's.",
+      "Dein alter Meister hat mir beim Reden die Hand auf den Amboss gelegt. Jedes Wort hab ich gespürt.",
+      "Was fehlt? Was FEHLT? Dem Blasebalg ein Flicken. Mir ein ruhiger Sonntag.",
+      "Kaspar trifft den Nagel schon. Mit dem Blick! Den Hammer behalt ich.",
+      "Schau mich an beim Reden! Mit deinem Hinterkopf kann ich nichts anfangen!",
+      "Heut früh war die Esse kalt. Hab die Hände trotzdem drübergehalten. Aus Gewohnheit.",
+      "Den schwarzen Strich? Welchen Strich? Das ist meine Stirn, Meister!",
+      "Hör hin. Jetzt. Sogar der Hund hat die Schnauze zu."
     ]
   },
   "voiceRules": {
@@ -94,6 +110,36 @@
       "kind": "loyalty",
       "strength": 3,
       "note": "Der Junge sitzt manchmal stundenlang in der Schmiede und sieht zu. Es ist das Einzige, was den Schmied ruhig macht."
+    },
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Die Wirtin stellt ihm den Krug ohne Henkel hin, mit der glatten Stelle gegen den steifen Finger. Kein Wort darüber. So gehört sich das."
+    },
+    {
+      "to": "bewohner:jost-imhof",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Der Holzfäller zieht die alten Nägel so krumm aus den Brettern, dass sie am Zangengriff hängen bleiben. Einmal hat der Schmied einen gerade geklopft. Da hat Jost ihn wieder umgebogen."
+    },
+    {
+      "to": "bewohner:kunigunde-pfister",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Die Bäckerin ruft wegen des Riegels nach ihm. Der geht federleicht. Er prüft ihn trotzdem jedes Mal von beiden Seiten, bis sie sich wieder an den Ofen traut."
+    },
+    {
+      "to": "bewohner:wendelin-faehr",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Der Fährmann hat ihm den losen Hammerkopf auf dem Stiel verkeilt. Hält seit neun Wintern. Für den Keil will der Alte einen Nagel, der im Kahn kein Loch macht."
+    },
+    {
+      "to": "bewohner:mechthild-raitz",
+      "kind": "loyalty",
+      "strength": 2,
+      "note": "Das Mädel wackelt früh an jedem Laternenpfahl. Bei einem lockeren schlägt es mit dem Handballen genau da an, wo der Schmied die Klammer setzen würde."
     }
   ],
   "trust": 10,

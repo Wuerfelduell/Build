@@ -1,0 +1,17 @@
+# nebel_crushing 16x16
+................
+...kkkkkk.......
+.kkkFFFFkkkkkkk.
+.kFFFFFFFFFFFFk.
+.kffffffFFFFFfk.
+.kffffwwwwffffk.
+.kffwwwffwwwffk.
+.kfwwwffffwwwfk.
+.kffwwwffwwwffk.
+.kffffwwwwffffk.
+.kffffffffffffk.
+.kffFFFFffffffk.
+.kFFFFFFFFFFFFk.
+.kkkkkkkFFFFFkk.
+.......kkkkkkk..
+................

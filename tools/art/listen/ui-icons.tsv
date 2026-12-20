@@ -1,0 +1,205 @@
+Datei	Größe	Beschreibung
+ui_notizbuch.png	16x16	Offenes Buch mit Stift
+ui_anliegen.png	16x16	Angehefteter Zettel
+ui_inventar.png	16x16	Umhängetasche
+ui_protokoll.png	16x16	Heft mit Linien
+ui_lehrbuch.png	16x16	Buch mit Auge
+ui_werkbank.png	16x16	Tisch mit Flasche
+ui_vorrat.png	16x16	Schöpfkelle über Topf
+ui_laternen.png	16x16	Laterne
+ui_karte.png	16x16	Faltkarte
+ui_garten.png	16x16	Spross
+ui_dorf.png	16x16	Zwei Giebel
+ui_kodex.png	16x16	Buch mit Goldsiegel
+ui_theorie.png	16x16	Fragezeichen über Kerze
+ui_versuch.png	16x16	Kolben und Blase
+ui_verlauf.png	16x16	Sanduhr und Rückpfeil
+ui_allgemeinwissen.png	16x16	Stern-Lesezeichen
+wis_offen.png	16x16	Leerer Kreis
+wis_vermutet.png	16x16	Kreis mit Fragezeichen
+wis_gestuetzt.png	16x16	Grüner Teilhaken
+wis_bewiesen.png	16x16	Goldsiegel mit Haken
+wis_widerlegt.png	16x16	Rot durchgestrichener Kreis
+wis_widerspruch.png	16x16	Gegenläufige Pfeile
+kan_COLOUR.png	16x16	Farbe – neutral
+kan_COLOUR_neg1.png	16x16	Farbe – schwach negativ
+kan_COLOUR_neg2.png	16x16	Farbe – stark negativ
+kan_COLOUR_pos1.png	16x16	Farbe – schwach positiv
+kan_COLOUR_pos2.png	16x16	Farbe – stark positiv
+kan_GLOW.png	16x16	Licht – neutral
+kan_GLOW_neg1.png	16x16	Licht – schwach negativ
+kan_GLOW_neg2.png	16x16	Licht – stark negativ
+kan_GLOW_pos1.png	16x16	Licht – schwach positiv
+kan_GLOW_pos2.png	16x16	Licht – stark positiv
+kan_SOUND.png	16x16	Klang – neutral
+kan_SOUND_neg1.png	16x16	Klang – schwach negativ
+kan_SOUND_neg2.png	16x16	Klang – stark negativ
+kan_SOUND_pos1.png	16x16	Klang – schwach positiv
+kan_SOUND_pos2.png	16x16	Klang – stark positiv
+kan_SMELL.png	16x16	Geruch – neutral
+kan_SMELL_neg1.png	16x16	Geruch – schwach negativ
+kan_SMELL_neg2.png	16x16	Geruch – stark negativ
+kan_SMELL_pos1.png	16x16	Geruch – schwach positiv
+kan_SMELL_pos2.png	16x16	Geruch – stark positiv
+kan_HEAT.png	16x16	Wärme – neutral
+kan_HEAT_neg1.png	16x16	Wärme – schwach negativ
+kan_HEAT_neg2.png	16x16	Wärme – stark negativ
+kan_HEAT_pos1.png	16x16	Wärme – schwach positiv
+kan_HEAT_pos2.png	16x16	Wärme – stark positiv
+kan_TEXTURE.png	16x16	Beschaffenheit – neutral
+kan_TEXTURE_neg1.png	16x16	Beschaffenheit – schwach negativ
+kan_TEXTURE_neg2.png	16x16	Beschaffenheit – stark negativ
+kan_TEXTURE_pos1.png	16x16	Beschaffenheit – schwach positiv
+kan_TEXTURE_pos2.png	16x16	Beschaffenheit – stark positiv
+kan_MOTION.png	16x16	Bewegung – neutral
+kan_MOTION_neg1.png	16x16	Bewegung – schwach negativ
+kan_MOTION_neg2.png	16x16	Bewegung – stark negativ
+kan_MOTION_pos1.png	16x16	Bewegung – schwach positiv
+kan_MOTION_pos2.png	16x16	Bewegung – stark positiv
+kan_SHADOW.png	16x16	Schatten – neutral
+kan_SHADOW_neg1.png	16x16	Schatten – schwach negativ
+kan_SHADOW_neg2.png	16x16	Schatten – stark negativ
+kan_SHADOW_pos1.png	16x16	Schatten – schwach positiv
+kan_SHADOW_pos2.png	16x16	Schatten – stark positiv
+zeit_dawn.png	16x16	Morgengrauen
+zeit_dusk.png	16x16	Abenddämmerung
+zeit_day.png	16x16	Sonne hinter Dunst
+zeit_night.png	16x16	Sternennacht
+wetter_clear.png	16x16	Ein klarer Stern
+wetter_rain.png	16x16	Regenwolke
+wetter_storm.png	16x16	Blitz und Schlagregen
+wetter_frost.png	16x16	Eiskristall
+wetter_mist.png	16x16	Drei Dunststreifen
+mond_new.png	16x16	Neumond
+mond_waxing.png	16x16	Zunehmend
+mond_full.png	16x16	Vollmond
+mond_waning.png	16x16	Abnehmend
+nebel_thin.png	16x16	Eine Schwade
+nebel_dense.png	16x16	Drei Schwaden
+nebel_crushing.png	16x16	Auge in der Nebelwand
+nebel_stufe-0.png	16x16	Laterne mit 0 von 5 Nebelbalken
+nebel_stufe-1.png	16x16	Laterne mit 1 von 5 Nebelbalken
+nebel_stufe-2.png	16x16	Laterne mit 2 von 5 Nebelbalken
+nebel_stufe-3.png	16x16	Laterne mit 3 von 5 Nebelbalken
+nebel_stufe-4.png	16x16	Laterne mit 4 von 5 Nebelbalken
+nebel_stufe-5.png	16x16	Laterne mit 5 von 5 Nebelbalken
+req_offen.png	16x16	Anliegen – Zettel
+req_frist.png	16x16	Anliegen – Sanduhr
+req_dringend.png	16x16	Anliegen – Ausrufezeichen
+req_erledigt.png	16x16	Anliegen – Haken
+req_gescheitert.png	16x16	Anliegen – Zerrissen
+req_ignoriert.png	16x16	Anliegen – Grauer Knick
+req_reise.png	16x16	Anliegen – Pfadpfeil
+kampf_gesalbt.png	16x16	Stab und Glanztropfen
+kampf_rauch.png	16x16	Rauchwolke
+kampf_bann.png	16x16	Bannrune im Kreis
+kampf_trank.png	16x16	Flasche und Aufwärtspfeil
+kampf_betaeubt.png	16x16	Sternenkreis
+kampf_verwundbar.png	16x16	Riss
+kampf_geheilt.png	16x16	Blattkreuz
+kampf_leben-voll.png	16x16	Moosherz voll
+kampf_leben-halb.png	16x16	Moosherz halb
+kampf_leben-leer.png	16x16	Moosherz leer
+kampf_konz-voll.png	16x16	Konzentration – Tropfen voll
+kampf_konz-leer.png	16x16	Konzentration – Tropfen leer
+kampf_parade.png	16x16	Gekreuzte Stäbe
+kampf_ausweichen.png	16x16	Fußspur unter Bogen
+kampf_zerfall.png	16x16	Platzender Ring
+kampf_flucht.png	16x16	Läufer mit Pfeil
+kampf_angriff.png	16x16	Stabschlag
+kampf_werfen.png	16x16	Flasche auf Flugbahn
+kampf_trinken.png	16x16	Flasche am Mund
+knopf_schliessen.png	16x16	Schließen
+knopf_zurueck.png	16x16	Pfeil nach Links
+knopf_weiter.png	16x16	Pfeil nach Rechts
+knopf_hoch.png	16x16	Pfeil nach Oben
+knopf_runter.png	16x16	Pfeil nach Unten
+knopf_ok.png	16x16	Bestätigen
+knopf_abbrechen.png	16x16	Abbrechen
+knopf_plus.png	16x16	Plus
+knopf_minus.png	16x16	Minus
+knopf_sortieren.png	16x16	Stufenbalken
+knopf_filter.png	16x16	Trichter
+knopf_suchen.png	16x16	Lupe
+knopf_speichern.png	16x16	Buch mit Lesezeichen
+knopf_laden.png	16x16	Buch mit Pfeil
+knopf_einstellungen.png	16x16	Holzzahnrad
+knopf_hilfe.png	16x16	Fragezeichen
+knopf_pause.png	16x16	Pause
+knopf_schnell.png	16x16	Doppelpfeil
+knopf_info.png	16x16	Information
+knopf_warnung.png	16x16	Warndreieck
+knopf_gesperrt.png	16x16	Gesperrt
+knopf_entsperrt.png	16x16	Entsperrt
+knopf_ton.png	16x16	Ton
+knopf_stumm.png	16x16	Stumm
+knopf_vergroessern.png	16x16	Lupe mit Plus
+knopf_verkleinern.png	16x16	Lupe mit Minus
+knopf_vollbild.png	16x16	Vollbild
+knopf_favorit.png	16x16	Favorit
+knopf_neu.png	16x16	Neustart
+knopf_merken.png	16x16	Stecknadel
+knopf_kopieren.png	16x16	Zwei Blätter
+knopf_loeschen.png	16x16	Papierkorb
+knopf_brauen.png	16x16	Gebräu mit Dampf
+knopf_nehmen.png	16x16	Greifhand
+knopf_tauschen.png	16x16	Tauschen
+knopf_verlassen.png	16x16	Tür mit Pfeil
+taste_a.png	16x16	Tastenkappe A
+taste_b.png	16x16	Tastenkappe B
+taste_c.png	16x16	Tastenkappe C
+taste_d.png	16x16	Tastenkappe D
+taste_e.png	16x16	Tastenkappe E
+taste_f.png	16x16	Tastenkappe F
+taste_g.png	16x16	Tastenkappe G
+taste_h.png	16x16	Tastenkappe H
+taste_i.png	16x16	Tastenkappe I
+taste_j.png	16x16	Tastenkappe J
+taste_k.png	16x16	Tastenkappe K
+taste_l.png	16x16	Tastenkappe L
+taste_m.png	16x16	Tastenkappe M
+taste_n.png	16x16	Tastenkappe N
+taste_p.png	16x16	Tastenkappe P
+taste_q.png	16x16	Tastenkappe Q
+taste_r.png	16x16	Tastenkappe R
+taste_s.png	16x16	Tastenkappe S
+taste_t.png	16x16	Tastenkappe T
+taste_v.png	16x16	Tastenkappe V
+taste_w.png	16x16	Tastenkappe W
+taste_0.png	16x16	Tastenkappe 0
+taste_1.png	16x16	Tastenkappe 1
+taste_2.png	16x16	Tastenkappe 2
+taste_3.png	16x16	Tastenkappe 3
+taste_4.png	16x16	Tastenkappe 4
+taste_5.png	16x16	Tastenkappe 5
+taste_6.png	16x16	Tastenkappe 6
+taste_7.png	16x16	Tastenkappe 7
+taste_8.png	16x16	Tastenkappe 8
+taste_9.png	16x16	Tastenkappe 9
+taste_rechts.png	16x16	Tastenkappe RECHTS
+taste_runter.png	16x16	Tastenkappe RUNTER
+taste_links.png	16x16	Tastenkappe LINKS
+taste_hoch.png	16x16	Tastenkappe HOCH
+taste_esc.png	16x16	Tastenkappe ESC
+taste_leer.png	16x16	Tastenkappe LEER
+taste_tab.png	16x16	Tastenkappe TAB
+taste_enter.png	16x16	Tastenkappe ENTER
+taste_shift.png	16x16	Tastenkappe SHIFT
+zeiger_normal.png	16x16	Mauspfeil
+zeiger_hand.png	16x16	Zeigehand
+zeiger_ziehen.png	16x16	Ziehen
+zeiger_ziel.png	16x16	Fadenkreuz
+zeiger_untersuchen.png	16x16	Untersuchen
+zeiger_warten.png	16x16	Sanduhr
+zeiger_verboten.png	16x16	Verboten
+zeiger_reden.png	16x16	Sprechblase
+zeiger_sammeln.png	16x16	Sammeln
+stimmung_anger.png	16x16	Bewohner – Wut
+stimmung_distrust.png	16x16	Bewohner – Misstrauen
+stimmung_fear.png	16x16	Bewohner – Angst
+stimmung_grief.png	16x16	Bewohner – Trauer
+stimmung_greed.png	16x16	Bewohner – Gier
+stimmung_hope.png	16x16	Bewohner – Hoffnung
+stimmung_indifference.png	16x16	Bewohner – Gleichgültigkeit
+stimmung_madness.png	16x16	Bewohner – Wahnsinn
+stimmung_gratitude.png	16x16	Bewohner – Dankbarkeit

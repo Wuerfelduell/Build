@@ -39,7 +39,7 @@ describe("Nebelzungen", () => {
     expect(nebelNacht(s, 99)).toBeGreaterThanOrEqual(want);
   });
   it("gnawing tongues take from their place, calling ones raise the fog more", () => {
-    const s = newRun("TEST-1", content, { world });
+    const s = newRun("TEST-1", content, { world, ohneErbe: true });
     s.coins = 5;
     s.sources = Object.fromEntries(Object.keys(s.sources).map((k) => [k, 4]));
     s.lamps.push({ id: 900, ring: 0, frame: "clay", fuel: {} as never, nightsLeft: 4, lastNight: null });

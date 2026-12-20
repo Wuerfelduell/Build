@@ -8,6 +8,7 @@ import { icon, art } from "./icons.ts";
 import { potionReading, type View } from "./views.ts";
 import { recipeBook } from "./rezeptbuch.ts";
 import { noteRecipe } from "../game/rezepte.ts";
+import { zettelAktiv, zettelText } from "../game/einstieg.ts";
 
 export class Bench {
   steps: Step[] = [];
@@ -15,12 +16,18 @@ export class Bench {
   heat: Heat = "none";
   /** The fire station: only the flame for the next brew. */
   fire(v: View) {
-    return h("section", "stores", h("h2", "", "Feuerstelle"), h("p", "dim", "Die Flamme gilt für das nächste Gebräu an der Werkbank."),
+    const base = `${import.meta.env.BASE_URL}art/stationen/feuerstelle_`;
+    const flame = this.heat === "none" ? bildFolge([`${base}aus.png`]) : bildFolge([1, 2, 3].map(i => `${base}${this.heat === "high" ? "gross" : "klein"}_0${i}.png`));
+    flame.classList.add("feuer-bild");
+    return h("section", "stores", h("h2", "", "Feuerstelle"), flame, h("p", "dim", "Die Flamme gilt für das nächste Gebräu an der Werkbank."),
       field("Flamme", select("Flamme", "heat", (["none","low","high"] as const).map(x => [x, HEAT_LABEL[x]]), this.heat, value => { this.heat = value as Heat; v.changed("Flamme: " + HEAT_LABEL[this.heat] + "."); })));
   }
   probe = false;
   last: BrewResult | null = null;
   private animate = false;
+  /** Looks only (juice.css): the step just added, and the ingredient it came from, pop once on the next render. */
+  private neuSchritt = -1;
+  private neuZutat = "";
 
   render(v: View) {
     const { g } = v, s = g.s, here = g.where === "werkstatt";
@@ -36,6 +43,8 @@ export class Bench {
     const add = (id: string, process: Process = "none") => {
       if (!enabled || this.steps.length >= max || amount(id, process) < 1 || !items.some(m => m.id === id && m.process === process)) return;
       this.steps.push({ material: id, dose: 1, process });
+      this.neuSchritt = this.steps.length - 1;
+      this.neuZutat = process === "none" ? id : id + "|" + process;
       v.refresh();
     };
     const move = (from: number, to: number) => {
@@ -44,7 +53,7 @@ export class Bench {
     };
     const ingredients = h("div", "ingredient-grid", ...items.map(m => {
       const key = m.process === "none" ? m.id : m.id + "|" + m.process;
-      const b = button("", () => add(m.id, m.process), { cls: "ingredient", disabled: !enabled || amount(m.id, m.process) < 1 || this.steps.length >= max, key: "mat-" + key });
+      const b = button("", () => add(m.id, m.process), { cls: "ingredient" + (key === this.neuZutat ? " genommen" : ""), disabled: !enabled || amount(m.id, m.process) < 1 || this.steps.length >= max, key: "mat-" + key });
       b.append(art("mat:"+m.id, "flask", m.name), h("strong", "", m.name), h("span", "quantity", String(have(s, m.id, m.process))), h("span", "small dim tags", m.tags.join(" · ")));
       b.draggable = !b.disabled;
       b.addEventListener("dragstart", e => e.dataTransfer?.setData("text/material", key));
@@ -62,7 +71,7 @@ export class Bench {
       const grab=h("span","drag-handle","⠿");
       grab.title="Schritt "+(i+1)+" ziehen";
       grab.setAttribute("aria-hidden","true");grab.draggable=enabled;
-      const li = h("li", "step", h("div","step-head",grab,h("strong", "", matName(s, st.material) + (st.process === "none" ? "" : ", " + PROCESS_LABEL[st.process]))), row(dose,
+      const li = h("li", "step" + (i === this.neuSchritt ? " neu" : ""), h("div","step-head",grab,h("strong", "", matName(s, st.material) + (st.process === "none" ? "" : ", " + PROCESS_LABEL[st.process]))), row(dose,
         button("↑", () => move(i,i-1), { disabled: i === 0, title: "Schritt nach oben", key: "up-" + i }),
         button("↓", () => move(i,i+1), { disabled: i === this.steps.length-1, title: "Schritt nach unten", key: "down-" + i }),
         button("Entfernen", () => { this.steps.splice(i,1); v.refresh(); }, {key:"rm-"+i})));
@@ -74,6 +83,7 @@ export class Bench {
       steps.append(li);
     });
     vessel.append(steps);
+    this.neuSchritt = -1; this.neuZutat = "";
     const probe = h("input"); probe.type = "checkbox"; probe.checked = this.probe; probe.dataset.control = "probe";
     probe.addEventListener("change", () => { this.probe = probe.checked; v.refresh(); });
     const lack = this.steps.some(st => amount(st.material, st.process) < 0);
@@ -92,19 +102,28 @@ export class Bench {
       row(brew, button("Leeren", () => { this.steps=[]; v.refresh(); }, {disabled: !this.steps.length, key:"clear"}), h("span","dim small",PHASE_LABEL[phase(s)])));
     const controls = h("fieldset", "bench-controls", h("legend", "sr-only", "Brauen"), h("h3", "", "Zutaten"), ingredients, vessel);
     controls.disabled = !enabled;
-    const root = h("section", "bench", heading("Werkbank"), here ? null : h("p","notice","Geh in die Werkstatt, um zu brauen."), controls);
+    // The old master's note (einstieg.ts): lays its ingredients out in order, one spoon each; the amounts are the puzzle
+    const z = zettelAktiv(s);
+    const zettel = z ? h("aside", "zettel", h("strong", "", z.von ? `Zettel von ${z.von}` : "Zettel des Meisters"), h("p", "", zettelText(s)),
+      button("Zettel auflegen", () => { this.steps = z.materials.map((material, j) => ({ material, dose: (z.doses?.[j] ?? 1) as Step["dose"], process: (z.processes?.[j] ?? "none") as Process })); if (s.vessels.includes(z.vessel)) this.vessel = z.vessel; if (z.heat) this.heat = z.heat; v.refresh(); },
+        { disabled: !enabled, key: "zettel", title: "Legt die Zutaten in dieser Reihenfolge ins Gefäß, mit den Mengen, die noch lesbar sind. Die verwischten musst du selbst finden." })) : null;
+    const root = h("section", "bench", heading("Werkbank"), here ? null : h("p","notice","Geh in die Werkstatt, um zu brauen."), zettel, controls);
     if (this.last) {
       const r = this.last;
       if (!r.ok) root.append(h("article","result danger",r.error));
       else {
         const obs = r.fact.obs, colour = obs.readings.find(x => x.channel === "COLOUR" && !x.masked && x.sign), heat = obs.readings.find(x => x.channel === "HEAT" && !x.masked && x.sign);
         const tone = colour?.sign ? (colour.sign > 0 ? "warm" : "cold") : heat?.sign ? (heat.sign > 0 ? "warm" : "cold") : "neutral";
-        const mark = h("div", `brew-mark ${tone} ${this.animate ? "steam" : ""}`, icon("flask"));
+        // Codex brewing signs (public/art/effekte/brau_<channel>_<pos|neg>_0n.png): one per reading that showed, at most three
+        const shown = obs.readings.filter(x => !x.masked && x.sign).slice(0, 3);
+        const mark = h("div", `brew-mark ${tone} ${this.animate ? "steam" : ""}`, ...(shown.length ? shown.map(x => brauZeichen(x.channel, x.sign > 0)) : [icon("flask")]));
+        const frisch = this.animate;
         this.animate = false;
-        root.append(h("article", `result ${obs.backfire ? "bad" : ""}`, mark, h("h3","","Versuch #" + r.fact.id + (obs.backfire ? " · Rückschlag" : "")),
+        root.append(h("article", `result ${obs.backfire ? "bad" : ""}${frisch ? " frisch" : ""}`, mark, h("h3","","Versuch " + (Math.max(0, s.facts.findIndex(f => f.id === r.fact.id)) + 1) + (obs.backfire ? " · Rückschlag" : "")),
           h("p", "observation" + (obs.backfire || obs.warning ? " danger" : ""),describeObservation(obs)),
           obs.backfire && obs.warning ? h("p","danger", "Vorsicht: " + obs.warning) : null,
           obs.backfire && obs.signs.length ? h("p","dim", "Zeichen: " + obs.signs.join(" · ")) : null,
+          r.potion ? (r.potion.sign ? h("p","sign-yes", `✦ Es trägt ein Zeichen: ${r.potion.sign}. Dieses Fläschchen wirkt auf etwas.`) : h("p","dim","Kein Zeichen. Dieses Fläschchen wirkt auf nichts, aber der Befund hilft beim Verstehen.")) : null,
           r.potion ? h("p","success", `Abgefüllt: ${r.potion.name} · ${FORM_NAME[r.potion.form] ?? r.potion.form}`) : !obs.backfire ? h("p","dim","Nur eine Probe. Nichts abgefüllt.") : null,
           r.potion && s.potions.some(p => p.id === r.potion!.id) ? row(button("Ins Rezeptbuch", () => { const n = noteRecipe(s, r.potion!.id); v.changed(n.text, n.ok ? "win" : "info"); }, { key: "note-recipe" })) : null));
       }
@@ -116,4 +135,22 @@ export class Bench {
     root.append(h("h3","","Fläschchen ("+s.potions.length+")"), s.potions.length ? h("div","bottle-strip", ...s.potions.map(p=>card(icon("flask"), h("strong","",p.name), h("span","dim small", FORM_NAME[p.form] ?? p.form), h("p","",potionReading(s,p))))) : empty("Noch kein Fläschchen abgefüllt."));
     return root;
   }
+}
+
+/** A brewing sign from the effects set, three frames cycling in CSS (.brau-anim in schlicht.css). */
+function brauZeichen(channel: string, pos: boolean): HTMLElement {
+  const span = bildFolge([1, 2, 3].map(i => `${import.meta.env.BASE_URL}art/effekte/brau_${channel}_${pos ? "pos" : "neg"}_0${i}.png`));
+  span.title = channel;
+  return span;
+}
+
+/** Up to three pictures shown one after the other (one picture stands still). */
+function bildFolge(srcs: string[]): HTMLElement {
+  const span = h("span", "brau-anim" + (srcs.length === 1 ? " still" : ""));
+  for (const src of srcs) {
+    const img = document.createElement("img");
+    img.src = src; img.alt = ""; img.className = "pix"; img.draggable = false;
+    span.append(img);
+  }
+  return span;
 }

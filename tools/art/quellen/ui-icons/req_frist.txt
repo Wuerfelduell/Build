@@ -1,0 +1,17 @@
+# req_frist 16x16
+................
+..kkkkkkkkkk....
+..kwwwwwwwFkk...
+..kwwwwwwwFFkk..
+..kwwwwwwwFFFk..
+..kwwoooooowFk..
+..kwwwowwowwFk..
+..kwwwoooowwFk..
+..kwwwwoowwwFk..
+..kwwwoooowwFk..
+..kwwwoAAowwFk..
+..kwwoooooowFk..
+..kwwwwwwwwwFk..
+..kFFFFFFFFFFk..
+..kkkkkkkkkkkk..
+................

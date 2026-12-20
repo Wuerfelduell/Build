@@ -1,0 +1,17 @@
+# req_ignoriert 16x16
+................
+..kkkkkkkkkk....
+..kTTTTTTTFkk...
+..kTTTTTTTFFkk..
+..kTTTTTTTFFFk..
+..kTTTTTTTwwFk..
+..kTTTTTTTwwFk..
+..kTTTTTTTwwFk..
+..kTTTTTTTwwFk..
+..kTTTTTTTwwFk..
+..kffffTTTwwFk..
+..kkfffTTTwwFk..
+...kkffTTTwwFk..
+....kkfTTTFFFk..
+.....kkkkkkkkk..
+................

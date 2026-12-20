@@ -1,0 +1,17 @@
+# kraemer_kraeuter 32x16
+...................k............
+..........kk......kMk.......k...
+..k......kMMk..k.kMMk......kMk..
+.kMk..k.kMMMMkkmkMMMMk..k.kMMk..
+.kMMkkmkMMMMMMMmMMMkMMkkmkMMMk..
+.kMMMMmMMMkkkMMMMkkkMMMMmMMMk...
+..kkMMMMkk...kkMk...kkMMMMkk....
+..kkkkMkkkkkkkkmkkkkkkkkMkkkkk..
+.koooomoooooooomoooooooomooooek.
+.kBBBBmBBBBBBBBBBBBBBBBBmBBBBek.
+.kBBBBBBBBBBBBBBBBBBBBBBBBBBBek.
+.kBBBBBBBBBBBBBBBBBBBBBBBBBBBek.
+.kBBBBBBBBBBBBBBBBBBBBBBBBBBBek.
+.keeeeeeeeeeeeeeeeeeeeeeeeeeeek.
+..kkkkkkkkkkkkkkkkkkkkkkkkkkkk..
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn

@@ -1,0 +1,17 @@
+# knopf_entsperrt 16x16
+................
+.......kkkkkk...
+......kkFFFFkk..
+.....kkFFkkFFkk.
+.....kFFkkkkFFk.
+.....kFFk..kFFk.
+..kkkkFFkkkkkkk.
+..kFFFFFFFFFFk..
+..kFFFFFFFFFFk..
+..kFFFFddFFFFk..
+..kFFFFddFFFFk..
+..kFFFFddFFFFk..
+..kFFFFFFFFFFk..
+..kFFFFFFFFFFk..
+..kkkkkkkkkkkk..
+................

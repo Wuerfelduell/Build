@@ -1,0 +1,17 @@
+# innenwand-stein_or 16x16
+SSSSSSSSSSSSsssd
+sssssssssssSsssd
+sssssssssssSsssd
+sssssssssssSsssd
+dddddddddddSsssd
+dddddddddddSsssd
+SSSSSSSsSSSSsssd
+sssssssssssSsssd
+SSSsTTTTSSSSsssd
+SSSsSSSSSSSSsssd
+SSSsSSSSSSSSsssd
+sssssssssssSsssd
+SSSSSSSsTTTSsssd
+SSSSSSSsSSSSsssd
+SSSSSSSsSSSSsssd
+sssssssssssSsssd

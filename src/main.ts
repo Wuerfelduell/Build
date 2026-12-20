@@ -9,6 +9,11 @@ import { App, lostScreen, type Game } from "./ui/app.ts";
 import { epilogScreen } from "./ui/nebel-ort.ts";
 import { nebelOf } from "./game/nebel.ts";
 import { startWorld, type WorldView } from "./world/index.ts";
+import { Leitfaden, morgenBericht, willkommen } from "./ui/leitfaden.ts";
+import { pruefeSchritte } from "./game/einstieg.ts";
+import { pruefeMeister } from "./game/meisterschritte.ts";
+import { titelbild } from "./ui/titel.ts";
+import { besuch, nachtRuf, nachtZeichen, pruefeFaeden, verlustStimme } from "./game/gespraech.ts";
 
 const loader = document.getElementById("laden")!;
 const toastBox = document.getElementById("toast")!;
@@ -17,6 +22,19 @@ function toast(text: string, kind: LogEntry["kind"] = "info") {
   const d = document.createElement("div");
   d.textContent = text;
   d.dataset.kind = kind;
+  // Codex event signs (public/art/effekte/ereignis_*): what kind of news this is, four frames cycling in CSS
+  const ereignis = ({ win: "erkenntnis", fog: "nebelstoss", danger: "verlust" } as Record<string, string>)[kind];
+  if (ereignis) {
+    const span = document.createElement("span");
+    span.className = "ereignis-anim";
+    for (let i = 1; i <= 4; i++) {
+      const img = document.createElement("img");
+      img.src = `${import.meta.env.BASE_URL}art/effekte/ereignis_${ereignis}_0${i}.png`;
+      img.alt = "";
+      span.append(img);
+    }
+    d.prepend(span);
+  }
   toastBox.appendChild(d);
   setTimeout(() => d.remove(), 4500);
 }
@@ -56,12 +74,14 @@ async function boot() {
 
   let view: WorldView | null = null;
   let lostShown = false;
+  let nachtGezeigt = s.nacht?.day ?? 0;
   const g: Game = {
     s,
     c: content,
     known: loadKnown(),
     where: "dorf",
     paused: false,
+    speed: 1,
     save: () => saveRun(g.s),
     toast,
     onJourney: (id) => view?.startJourney(id),
@@ -86,8 +106,12 @@ async function boot() {
     },
   };
   const app = new App(g);
+  const leitfaden = new Leitfaden(g);
   view = startWorld(document.getElementById("spiel")!, g, app);
   app.renderHud();
+  leitfaden.render();
+  // Title picture first; the welcome page (first start only) follows once it is gone
+  void titelbild(g, saved ? `Weiter in Welt ${s.seed} · Tag ${Math.floor(s.time / 600) + 1}` : `Neue Welt ${s.seed}`).then(() => willkommen(g));
   if (stale) toast("Der Spielstand stammt aus einer älteren Fassung der Welt. Eine neue Welt beginnt.", "fog");
   toast(saved ? `Weiter in Welt ${s.seed}, Tag ${Math.floor(s.time / 600) + 1}.` : `Welt ${s.seed}. Die Leute von Letzthof warten.`);
 
@@ -129,13 +153,33 @@ async function boot() {
     last = now;
     if (!g.paused && !g.s.lost && !view?.blocking()) {
       const logBefore = g.s.log.length;
-      advance(g.s, dt, content);
+      advance(g.s, dt * g.speed, content);
+      besuch(g.s, content); // at dusk someone may knock at the workshop (gespraech.ts)
+      nachtZeichen(g.s, content); // at night a sign points at a hidden secret
+      verlustStimme(g.s, content); // the morning after a house is lost, someone speaks of them
+      nachtRuf(g.s, content); // at high fog the forgotten may call a sleeper to the edge (wake them before dawn)
+      pruefeFaeden(g.s, content); // story requests may complete a thread too
       for (const e of g.s.log.slice(logBefore)) if (e.kind !== "info") toast(e.text, e.kind);
       if (g.s.log.length !== logBefore) app.render();
     }
+    for (const x of pruefeSchritte(g.s)) {
+      toast(`✓ ${x.schritt.text} (+${x.lohn} Münzen)${x.alle ? " · Alle ersten Schritte geschafft!" : ""}`, "win");
+      leitfaden.markNeu(x.schritt.id);
+      app.renderHud();
+    }
+    for (const x of pruefeMeister(g.s)) {
+      toast(`✦ Meisterschritt: ${x.schritt.text} (+${x.lohn} Münzen)`, "win");
+      leitfaden.markNeu(x.schritt.id);
+      app.renderHud();
+    }
+    // Morning report once per night, when nothing else is on screen (not during a fight or journey)
+    if (g.s.nacht && g.s.nacht.day !== nachtGezeigt && !g.s.lost && nebelOf(g.s).epilog !== "offen" && !view?.blocking() && !document.querySelector(".seite,.titel,.kampf,.lost")) {
+      nachtGezeigt = g.s.nacht.day;
+      morgenBericht(g, g.s.nacht);
+    }
     harvestAchievements();
     renderTimer += dt;
-    if (renderTimer > 1) { renderTimer = 0; app.renderHud(); }
+    if (renderTimer > 0.5) { renderTimer = 0; app.renderHud(); leitfaden.render(); }
     saveTimer += dt;
     if (saveTimer > 10) { saveTimer = 0; g.save(); }
     if (g.s.lost && !lostShown) { lostShown = true; g.save(); lostScreen(g); }
@@ -145,6 +189,7 @@ async function boot() {
   requestAnimationFrame(tick);
   window.addEventListener("beforeunload", () => g.save());
   (window as unknown as { spiel: Game }).spiel = g; // for debugging and Playwright checks
+  (window as unknown as { app: App }).app = app; // talk screen checks (Playwright)
 }
 
 boot().catch((e) => {

@@ -1,1 +1,42 @@
 {"id":"greeting.madness.any.00006","occasion":"greeting","feeling":"madness","stance":"*","text":"Ich hab heut Nacht deinen Namen rückwärts geträumt. Er klingt besser so.","temperament":["mad"]}
+{"id": "greeting.madness.any.00100", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Du bist zu früh. Oder ich bin zu spät. Einer von uns ist nicht da.", "tags": ["fog"]}
+{"id": "greeting.madness.any.00101", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Ich hab dich schon begrüßt. Vorhin. Da warst du anders.", "tags": ["fog"]}
+{"id": "greeting.madness.any.00102", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Hörst du, wie die Häuser atmen? Unseres atmet flach.", "tags": ["fog"]}
+{"id": "greeting.madness.any.00103", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Willkommen, willkommen. Zählen wir die Finger? Ich zähl sie jeden Abend.", "tags": ["fog"]}
+{"id": "greeting.madness.any.00104", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Der Nebel lässt grüßen. Er kennt dich schon.", "tags": ["fog"]}
+{"id": "greeting.madness.any.00105", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Komm rein. Die anderen sind auch schon da. Siehst du sie nicht?", "tags": ["fog"]}
+{"id": "greeting.madness.any.00106", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Ich hab deinen Namen geträumt. Er war länger.", "tags": ["fog"]}
+{"id": "greeting.madness.any.00107", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Schön, dass du dich noch an den Weg erinnerst.", "tags": ["fog"]}
+{"id":"greeting.madness.any.00286","occasion":"greeting","feeling":"madness","stance":"*","text":"Sei gegrüßt, du mit dem richtigen Mund."}
+{"id":"greeting.madness.any.00287","occasion":"greeting","feeling":"madness","stance":"*","text":"Kommst du von morgen? Wie ist das Wetter da?"}
+{"id":"greeting.madness.any.00288","occasion":"greeting","feeling":"madness","stance":"*","text":"Gib deinem Schatten die Hand. Meiner mag heut nicht."}
+{"id":"greeting.madness.any.00289","occasion":"greeting","feeling":"madness","stance":"*","text":"Ah, die obere Hälfte kenn ich."}
+{"id":"greeting.madness.any.00290","occasion":"greeting","feeling":"madness","stance":"*","text":"Wart, ich muss dir erst Platz in meinem Kopf machen."}
+{"id":"greeting.madness.any.00291","occasion":"greeting","feeling":"madness","stance":"*","text":"Du hast beim Kommen die Nacht eingeklemmt. Mach noch einmal auf."}
+{"id":"greeting.madness.any.00292","occasion":"greeting","feeling":"madness","stance":"*","text":"Für wie viele soll ich dich heut rechnen?"}
+{"id":"greeting.madness.any.00293","occasion":"greeting","feeling":"madness","stance":"*","text":"Guten Abend. Den schlechten hatte ich schon."}
+{"id":"greeting.madness.any.00294","occasion":"greeting","feeling":"madness","stance":"*","text":"He, Meister, bist du innen auch so dunkel?"}
+{"id":"greeting.madness.any.00295","occasion":"greeting","feeling":"madness","stance":"*","text":"Kannst du mich von dort aus sehen? Dann hab ich wohl gehalten."}
+{"id":"greeting.madness.any.00296","occasion":"greeting","feeling":"madness","stance":"*","text":"Mach den Mund auf. Ich hab den Gruß falsch eingeworfen."}
+{"id":"greeting.madness.any.00297","occasion":"greeting","feeling":"madness","stance":"*","text":"Seit du da stehst, passt das Fenster wieder ins Loch."}
+{"id":"greeting.madness.any.00298","occasion":"greeting","feeling":"madness","stance":"*","text":"Grüß mir das Gesicht, das du im Schlaf trägst."}
+{"id":"greeting.madness.any.00299","occasion":"greeting","feeling":"madness","stance":"*","text":"Schüttel dich erst. Da hängen noch lauter kleine Schritte an dir."}
+{"id":"greeting.madness.any.00300","occasion":"greeting","feeling":"madness","stance":"*","text":"Nimm den Schemel. Der hat mehr Beine als wir zwei zusammen.","tags":["sitting"]}
+{"id":"greeting.madness.any.00301","occasion":"greeting","feeling":"madness","stance":"*","text":"Die linke Hand, bitte. Mit der rechten hab ich Streit."}
+{"id":"greeting.madness.any.00302","occasion":"greeting","feeling":"madness","stance":"*","text":"Nur einer von uns darf wach sein. Hast du Eile?"}
+{"id":"greeting.madness.any.00303","occasion":"greeting","feeling":"madness","stance":"*","text":"Dreh dich langsam. Es dauert, bis ich rund um dich geschaut hab."}
+{"id":"greeting.madness.any.00304","occasion":"greeting","feeling":"madness","stance":"*","text":"Von unten kommst du mir größer vor. Grüß dich von unten."}
+{"id":"greeting.madness.any.00305","occasion":"greeting","feeling":"madness","stance":"*","text":"Sag dem Weg, er kann jetzt gehen."}
+{"id":"greeting.madness.any.00306","occasion":"greeting","feeling":"madness","stance":"*","text":"Was machst du auf der falschen Seite meiner Augen?"}
+{"id":"greeting.madness.any.00307","occasion":"greeting","feeling":"madness","stance":"*","text":"Dein Gruß schmeckt angebrannt. Hast noch einen?","tags":["food"]}
+{"id":"greeting.madness.any.00308","occasion":"greeting","feeling":"madness","stance":"*","text":"Mach hübsch leise, der Boden schläft zum ersten Mal."}
+{"id":"greeting.madness.any.00309","occasion":"greeting","feeling":"madness","stance":"*","text":"Meister, du hast mich unterbrochen. Jetzt muss ich wieder geboren werden."}
+{"id":"greeting.madness.any.00310","occasion":"greeting","feeling":"madness","stance":"*","text":"Klopf doch von innen, ich hör außen so schlecht."}
+{"id":"greeting.madness.any.00311","occasion":"greeting","feeling":"madness","stance":"*","text":"Wessen Ohren trägst du heute spazieren?"}
+{"id":"greeting.madness.any.00312","occasion":"greeting","feeling":"madness","stance":"*","text":"Da fehlt ein Stück Nacht, genau in deiner Größe."}
+{"id":"greeting.madness.any.00313","occasion":"greeting","feeling":"madness","stance":"*","text":"Tritt ein, solange ich das Haus bin."}
+{"id":"greeting.madness.any.00314","occasion":"greeting","feeling":"madness","stance":"*","text":"Willst du zu mir oder zu dem, der mir vorsagt?"}
+{"id":"greeting.madness.any.00315","occasion":"greeting","feeling":"madness","stance":"*","text":"Mein Mund begrüßt dich gleich. Der kommt die Stiege herauf."}
+{"id":"greeting.madness.any.00316","occasion":"greeting","feeling":"madness","stance":"*","text":"Hast du den Gruß im Ganzen mitgebracht? Ich hab nichts zum Nähen."}
+{"id":"greeting.madness.any.00405","occasion":"greeting","feeling":"madness","stance":"*","text":"Wart, ich hab dich noch am Ohr von gestern hängen."}
+{"id":"greeting.madness.any.00406","occasion":"greeting","feeling":"madness","stance":"*","text":"Schön, dass du heut auf der Erde gehst. Da seh ich dir besser ins Gesicht."}

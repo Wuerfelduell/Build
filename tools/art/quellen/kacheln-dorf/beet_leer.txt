@@ -1,0 +1,17 @@
+# beet_leer 16x16
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+bbbbBBBBBBbbbbbb
+bbbbbbbbbbbbbbbb
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+bbbbbBBBBBBbbbbb
+bbbbbbbbbbbbbbbb
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+bbBBBBBBbbbbbbbb
+bbbbbbbbbbbbbbbb
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee

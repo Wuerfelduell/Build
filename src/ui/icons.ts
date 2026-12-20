@@ -1,6 +1,8 @@
-// Icons: pixel art from Nebelakten where one fits (public/icons/nebelakten, see icon-map.ts), otherwise these
-// single-colour SVG signs. Everything goes through icon() and art(), so swapping art is one place.
+// Icons: the Codex pixel icons first (public/icons/letzthof, see icon-map-letzthof.ts), then Nebelakten's where one
+// fits (public/icons/nebelakten, icon-map.ts), otherwise these single-colour SVG signs. Everything goes through icon()
+// and art(), so swapping art is one place.
 import { PIXEL_ICONS } from "./icon-map.ts";
+import { LETZTHOF_ICONS } from "./icon-map-letzthof.ts";
 const paths = {
   flask: "M9 3h6 M10 3v7l-6 10q0 1 2 1h12q2 0 2-1l-6-10V3 M7 15h10 M10 18h1",
   lantern: "M9 5V3h6v2 M7 8h10l2 3v9H5v-9l2-3 M7 8l2-3h6l2 3 M8 11v9 M16 11v9 M12 12c-3 3-2 5 0 5s3-2 0-5Z",
@@ -14,9 +16,21 @@ const paths = {
   shield: "M12 2l9 4v7q-2 6-9 9-7-3-9-9V6Z",
 } as const;
 export type IconName = keyof typeof paths;
+/** UI signs and the Codex icon that stands for them. */
+const UI_LETZTHOF: Record<string, string> = {
+  "ui:flask": "ves:glass", "ui:lantern": "lan:an", "ui:book": "book:lehrbuch", "ui:eye": "zeiger:untersuchen", "ui:hand": "zeiger:reden",
+  "ui:sprout": "ui:garten", "ui:lock": "knopf:gesperrt", "ui:log": "ui:protokoll", "ui:moon": "mond:full", "ui:shield": "kampf:parade",
+  "ui:coin": "coin:beutel", "ui:bench": "ui:werkbank", "req:failed": "req:gescheitert", "req:done": "req:erledigt",
+};
+/** The Codex key for a key, if there is a Codex picture for it. */
+export function letzthofKey(key: string): string | null {
+  const k = UI_LETZTHOF[key] ?? key;
+  return LETZTHOF_ICONS.has(k) ? k : null;
+}
 const pixel = (key: string, label = "") => {
   const img = document.createElement("img");
-  img.src = `${import.meta.env.BASE_URL}icons/nebelakten/${key.replace(":", "_")}.png`;
+  const own = letzthofKey(key);
+  img.src = `${import.meta.env.BASE_URL}icons/${own ? "letzthof" : "nebelakten"}/${(own ?? key).replace(":", "_")}.png`;
   img.className = "icon pix";
   img.alt = label;
   if (!label) img.setAttribute("aria-hidden", "true");
@@ -26,12 +40,12 @@ const pixel = (key: string, label = "") => {
 
 /** A thing's picture: mat:<material id>, ves:<vessel id>, ins:<channel>, req:<state>. Falls back to the SVG sign. */
 export function art(key: string, fallback: IconName, label = ""): Element {
-  return PIXEL_ICONS.has(key) ? pixel(key, label) : svgIcon(fallback);
+  return letzthofKey(key) || PIXEL_ICONS.has(key) ? pixel(key, label) : svgIcon(fallback);
 }
 
 /** UI sign: the Nebelakten picture for ui:<name> if there is one, else the SVG. */
 export function icon(name: IconName): Element {
-  return PIXEL_ICONS.has(`ui:${name}`) ? pixel(`ui:${name}`) : svgIcon(name);
+  return letzthofKey(`ui:${name}`) || PIXEL_ICONS.has(`ui:${name}`) ? pixel(`ui:${name}`) : svgIcon(name);
 }
 
 function svgIcon(name: IconName) {

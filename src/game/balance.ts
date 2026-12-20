@@ -8,10 +8,12 @@ export const BALANCE = {
   brewMinutes: 20,
   probeMinutes: 10,
   /** Starting stock per ring-0 material. */
-  startStock: 4,
+  startStock: 6,
   /** Materials regrow at their source each dawn (ring 0 village sources). */
   sourceRefill: 2,
   sourceMax: 6,
+  /** In-game minutes one gathering at the well takes (per kind; "Alles sammeln" pays it for each kind). */
+  gatherMinutes: 15,
   startCoins: 6,
   /** Garden: beds at the start, days until harvest, yield per harvest. */
   gardenBeds: 3,
@@ -21,6 +23,17 @@ export const BALANCE = {
   startRequests: 3,
   requestsPerDawn: 1,
   maxOpenRequests: 4,
+  /** Meisterschritte (meisterschritte.ts): coins per milestone, after the Erste Schritte. */
+  meister: { lohn: 5 },
+  /** Ausbau der Werkstatt (ausbau.ts): one-off buys at the Krämer. */
+  ausbau: { price: { korb: 12, winde: 20, docht: 30, kessel: 25 }, windeExtra: 1, dochtNaechte: 1, kesselExtra: 2 },
+  /** Krämer buys bottles: coins for one without a sign (träge) and one with a sign. */
+  sellPlain: 1,
+  sellSigned: 2,
+  /** Seeds at the Krämer, by rarity (a plant brewed away can always be sown again). */
+  seedPrice: { common: 2, uncommon: 3, rare: 5 } as Record<"common" | "uncommon" | "rare", number>,
+  /** Days before a plain request (no story, no path) can come again, once every fresh one has been taken. */
+  repeatAfterDays: 4,
   /** Nachfragen: how often per request and day a villager tells something new. */
   askPerDay: 2,
   /** Processing stations: in-game minutes per unit (bury: once, ready at the next dawn; moonlight only at night). */
@@ -56,6 +69,39 @@ export const BALANCE = {
   trustSuccess: 15,
   trustFail: -10,
   trustOverdue: -20,
+  /** Gespräche (gespraech.ts): trust thresholds for gifts (ingredients, coins + lore, a night watch against the fog),
+   *  trust per daily talk and how far talking alone can carry it, the trust needed to hear gossip per bond strength (1-5),
+   *  to be told what you saw, to hear someone else's secret, and to make someone confess a lie.
+   *  Keep the thresholds on the trust words' borders (0, 25, 50, 75: gespraech.ts vertrauenWort), the UI names them by word.
+   *  redenBis >= gesehenAb: watching + daily talk alone reach every routine secret, in every world. */
+  leute: {
+    stufen: [25, 50, 75] as readonly number[],
+    redenPlus: 2, redenBis: 30,
+    tratschAb: [-30, 0, 0, 25, 50] as readonly number[],
+    gesehenAb: 25, wissenAb: 50, beichteAb: 50, beichtePlus: 10, abwehrMinus: -5,
+    gabeZutaten: 2, gabeMuenzen: 8, wacheNebel: 1,
+    /** Secrets that hide a thing (gespraech.ts FOLGEN): trust to ask for it, fog the court's seal pushes back, coins from the ferryman's jars. */
+    folgeAb: 25,
+    /** Trust to hear what someone knows of the old master's magic (geruechte.ts), once a day. */
+    meisterAb: 0,
+    /** Evening visits (gespraech.ts besuch): chance per day, trust needed, fog level from which they come to warn. */
+    /** Trust when someone's whole story is told (all secrets, the lie confessed). */
+    ganzPlus: 15,
+    /** Giving a potion without sign (a failed brew): trust, once a day, and how far gifts alone can carry it. */
+    schenkenPlus: 3, schenkenBis: 45,
+    /** Story threads (Fäden): fog relief when one comes together, more for the great reveal; chance per night of a night sign. */
+    /** Calling Ambros by his baptismal name after the great reveal. */
+    taufnamePlus: 20,
+    fadenNebel: 1, fadenGrossNebel: 3, zeichenChance: 0.7,
+    besuchChance: 0.5, besuchAb: 25, besuchNebel: 6, siegelNebel: 2, muenzenKrug: 12,
+    /** Der Ruf (gespraech.ts nachtRuf): from which day and fog level the fog calls a sleeper to the edge at night,
+     *  chance per night, trust for waking them in time, trust lost when nobody came before dawn. */
+    rufAbTag: 3, rufNebel: 4, rufChance: 0.35, rufPlus: 12, rufMinus: 10,
+  },
   /** Codex: clarity (fog relief) per confirmed law. */
   codexRelief: 1,
+  /** First days (einstieg.ts): nights the old master's lamp still burns at the start (0 = none), coins per
+   *  "Erster Schritt", extra coins when all are done, and per ring the share of amount guesses on a lamp note (the master's in ring 0, a settler's later) that must
+   *  hold a lamp (higher = more amounts written down, easier), and from which day the first path into the fog is offered first. */
+  einstieg: { meisterNaechte: 3, lohn: 2, lohnAlle: 5, zettelTreffer: [0.25, 0.2, 0.15, 0.12] as readonly number[], reiseAbTag: 2, ringZettel: true },
 } as const;

@@ -1,0 +1,17 @@
+# innen_tuer-zu 16x16
+bbbbbbbbbbbbbbeb
+bBeeeeeeeeeeeeeb
+bBeBBeBBeBBeeeeb
+bBeBBeBBeBBeeeeb
+bBebbbbbbbbbeeeb
+bBeBBeBBeBBeeeeb
+bBeBBeBBeBBeeeeb
+bBeBBeBBeBBeeeeb
+bBeBBeBBeBOOeeeb
+bBeBBeBBeBOOeeeb
+bBeBBeBBeBBeeeeb
+bBeBBeBBeBBeeeeb
+bBebbbbbbbbbeeeb
+bBeBBeBBeBBeeeeb
+bBeBBeBBeBBeeeeb
+beeeeeeeeeeeeeeb

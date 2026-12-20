@@ -1,0 +1,17 @@
+# book_lehrbuch 16x16
+................
+................
+...kkkk....kk...
+..khhhhk.kkhhk..
+.khhhhHhkhhhhHk.
+.khHHhhHhhhhHHk.
+.khhhhhHhHHhhHk.
+.khHHHhHhhhhHHk.
+.khhhhhHhHHhhHk.
+.khHHhhHhhhhHHk.
+.khhhhhHhhhhhHk.
+.kOOOOOHOOOOOOk.
+.kBBBBBBBBBBBBk.
+..kkkkkkkkkkkk..
+................
+................

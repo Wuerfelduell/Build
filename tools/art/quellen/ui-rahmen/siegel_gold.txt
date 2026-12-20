@@ -1,0 +1,17 @@
+# siegel_gold 16x16
+................
+....kkkkkkkk....
+...kkYYYYYYkk...
+..kkYYYYYYyykk..
+.kkYYyyyyyyyOkk.
+.kYYyyYYYYyyyOk.
+.kYyyYYyyYYyyOk.
+.kYyyYyyyyYyyOk.
+.kYyyYYyyYYyyOk.
+.kkyyYYYYyyyOkk.
+..kkyyyyyyOOkk..
+..kkOyOkkOyOkk..
+..kOyyOkkOyyOk..
+..kOOkkkkkkOOk..
+..kkkk....kkkk..
+................

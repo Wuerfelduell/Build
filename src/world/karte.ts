@@ -20,6 +20,8 @@ export type Spot = {
   readonly x: number; readonly y: number; // tile coordinates
   readonly index?: number;
   readonly label: string;
+  /** For kind "station": the tiles the station stands on (the art is drawn over them). */
+  readonly area?: { x: number; y: number; w: number; h: number };
 };
 
 export type Karte = {
@@ -126,7 +128,7 @@ export function makeWerkstatt(): Karte {
   k.spots.push({ kind: "ausgang", x: door.x, y: door.y - 1, label: "Hinaus nach Letzthof" });
   const put = (station: StationId, label: string, tile: number, tx: number, ty: number, sx: number, sy: number, tw = 1, th = 1) => {
     rect(k, tx, ty, tw, th, tile);
-    k.spots.push({ kind: "station", station, x: sx, y: sy, label });
+    k.spots.push({ kind: "station", station, x: sx, y: sy, label, area: { x: tx, y: ty, w: tw, h: th } });
   };
   // Back wall: fire, bench, mortar; right wall: shelf, still, ice chest; left wall: measuring table, fire bowl, soaking tub;
   // front corners: grave box and moon window
@@ -152,6 +154,27 @@ export function fogRadius(level: number): number {
 /** Distance from the centre on Letzthof's ellipse (wider than high), so houses at 15x11 and lamps at 19x14 sit on rings. */
 export function fogDist(k: Karte, x: number, y: number): number {
   return Math.hypot((x - k.center.x) / (19 / 14), y - k.center.y);
+}
+
+/**
+ * Tiles the village fog never swallows: a lane from the square to every lamp post and to the gate, and a little
+ * clearing around each. Without them, from fog level 5 on no lamp post could be reached (and the gate even sooner),
+ * so the one thing that pushes the fog back would be out of reach.
+ */
+export function freieWege(k: Karte): Set<number> {
+  const keep = new Set<number>();
+  const mark = (x: number, y: number, r: number) => {
+    for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      const nx = x + dx, ny = y + dy;
+      if (nx >= 0 && ny >= 0 && nx < k.w && ny < k.h) keep.add(ny * k.w + nx);
+    }
+  };
+  const passable = (t: number) => !SOLID.has(t);
+  for (const sp of k.spots.filter((x) => x.kind === "laterne" || x.kind === "tor")) {
+    for (const t of findPath(k, k.start, sp, passable)) mark(t.x, t.y, 1);
+    mark(sp.x, sp.y, 2);
+  }
+  return keep;
 }
 
 /** Breadth-first path on the grid (4 directions), from and to tile coordinates. Returns tiles excluding the start. */

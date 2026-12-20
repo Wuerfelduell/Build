@@ -1,0 +1,17 @@
+# nebel-dicht_02 16x16
+ffffffffffffffff
+ffffffffffffffff
+ffffffffffFfFfFf
+fffffffffFfFfFff
+ffffffFfFfFfFfFf
+fFfFfFfFfFFFFFFf
+ffFfFfFfFFFFFFFf
+fFfFfFFFFFfFfFff
+fFFFFFFFFfFfFfFf
+fFFFFFfFfFfFfFff
+ffFfFfFfFfffffff
+fFfFfFfFffffffff
+ffFfFfffffffffff
+ffffffffffffffff
+ffffffffffffffff
+ffffffffffffffff

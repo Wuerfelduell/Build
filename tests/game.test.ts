@@ -4,6 +4,7 @@ import { newRun, doBrew, advance, deliver, addTheory, theoryStatus, lightLamp, l
 import { brew, observe } from "../src/magic/index.ts";
 import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
 import { BALANCE } from "../src/game/balance.ts";
+import { lampCandidates } from "../src/magic/generate/fog.ts";
 
 const content = loadContent();
 const world = generateCheckedWorld("TEST-1").world;
@@ -59,9 +60,9 @@ describe("run", () => {
     // brute-force a lamp fuel from the stock with a little help
     for (const m of world.materials.filter((x) => x.ring === 0)) s.stock[m.id] = 50;
     let lit = false;
-    outer: for (const a of world.materials.filter((x) => x.ring === 0)) for (const b of world.materials.filter((x) => x.ring === 0)) {
-      const r = doBrew(s, { steps: [{ material: a.id, dose: 1, process: "none" }, { material: b.id, dose: 1, process: "none" }], vessel: "iron" });
-      if (r.ok && r.potion && r.potion.effect === "ward" && lampTest(s, r.potion, "iron", { ...conditions(s), phase: "night" })) { const l = lightLamp(s, r.potion.id, "iron"); if (l.ok) { lit = true; break outer; } }
+    for (const e of lampCandidates(world, 0)) {
+      const r = doBrew(s, { steps: [...e.steps], vessel: e.vessel });
+      if (r.ok && r.potion && lampTest(s, r.potion, e.vessel, { ...conditions(s), phase: "night" })) { const l = lightLamp(s, r.potion.id, e.vessel); if (l.ok) { lit = true; break; } }
     }
     expect(lit).toBe(true);
     // Fog tongues may still creep in, so compare with the same night without the lamp
@@ -82,11 +83,11 @@ describe("run", () => {
 
 describe("Nachfragen", () => {
   it("is limited per day, never repeats a detail and runs dry", async () => {
-    const { askMore, askState, offerRequest } = await import("../src/game/run.ts");
+    const { askMore, askState, offerRequest, requestOf } = await import("../src/game/run.ts");
     const c = content;
     const s = newRun("TEST-1", c, { world });
     const ar = s.requests[0] ?? offerRequest(s, c)!;
-    const r = c.requests.find((x) => x.id === ar.request)!;
+    const r = requestOf(c, ar)!; // as adapted to this world (dropped constraints tell nothing)
     const pool = new Set([...r.constraints.flatMap((k) => k.clues), ...r.details]);
     const heard: string[] = [];
     for (let guard = 0; guard < 40 && askState(s, c, ar) !== "empty"; guard++) {
@@ -189,6 +190,84 @@ describe("Geschichte immer lösbar", () => {
       const eff = requestOf(content, { request: r.id, ...(adapt ? { adapt } : {}) } as never)!;
       expect(solvable(s, eff), r.id).toBe(true);
       if (adapt?.add) expect(r.outcomeOther).toBeTruthy();
+    }
+  });
+});
+
+describe("plain requests come back", () => {
+  it("offers a plain request again once every fresh one is taken", async () => {
+    const { offerRequest } = await import("../src/game/run.ts");
+    const world = generateCheckedWorld("LOESBAR-0").world;
+    const s = newRun("LOESBAR-0", content, { world });
+    // Take every fresh request: mark all as handled long ago
+    for (let i = 0; i < 60; i++) { const ar = offerRequest(s, content); if (!ar) break; ar.status = "done"; }
+    const before = s.requests.length;
+    s.time += (BALANCE.repeatAfterDays + 1) * BALANCE.daySeconds;
+    const again = offerRequest(s, content);
+    expect(again).not.toBeNull();
+    expect(s.requests.length).toBe(before + 1);
+    expect(s.requests.slice(0, before).some((x) => x.request === again!.request)).toBe(true);
+    const def = content.requests.find((r) => r.id === again!.request)!;
+    expect(def.journey).toBeUndefined();
+    expect(def.reveals?.length ?? 0).toBe(0);
+  });
+});
+
+describe("selling bottles", () => {
+  it("the Krämer pays per bottle and takes it off the shelf", async () => {
+    const { sellPotions, sellPrice } = await import("../src/game/run.ts");
+    const s = newRun("TEST-1", content, { world });
+    for (const m of world.materials.filter((x) => x.ring === 0).slice(0, 4)) { s.stock[m.id] = 5; doBrew(s, { steps: [{ material: m.id, dose: 1, process: "none" }], vessel: "clay" }); }
+    const ids = s.potions.map((p) => p.id), expected = s.potions.reduce((n, p) => n + sellPrice(p), 0), coins = s.coins;
+    expect(sellPotions(s, [...ids, 99999])).toBe(expected);
+    expect(s.coins).toBe(coins + expected);
+    expect(s.potions.length).toBe(0);
+  });
+});
+
+describe("seeds at the Krämer", () => {
+  it("sells one seed of every open garden plant, never one of a closed ring", async () => {
+    const { seedsForSale, seedPrice, buySeed } = await import("../src/game/run.ts");
+    const s = newRun("TEST-1", content, { world });
+    const plants = seedsForSale(s);
+    expect(plants.length).toBeGreaterThan(0);
+    expect(plants.every((m) => m.plant && m.ring <= s.ring)).toBe(true);
+    const m = plants[0]!, before = s.stock[m.id] ?? 0;
+    s.coins = seedPrice(s, m.id);
+    expect(buySeed(s, m.id)).toBe(true);
+    expect(s.stock[m.id]).toBe(before + 1);
+    expect(s.coins).toBe(0);
+    expect(buySeed(s, m.id)).toBe(false); // no coins left
+    const closed = world.materials.find((x) => x.plant && x.ring > s.ring);
+    if (closed) { s.coins = 99; expect(buySeed(s, closed.id)).toBe(false); }
+  });
+});
+
+describe("Ausbau der Werkstatt", () => {
+  it("buys once, costs coins, and changes the numbers it names", async () => {
+    const A = await import("../src/game/ausbau.ts");
+    const s = newRun("TEST-1", content, { world });
+    s.coins = 100;
+    expect(A.gatherMinutesOf(s)).toBe(BALANCE.gatherMinutes);
+    expect(A.kaufeAusbau(s, "korb")).toBe(true);
+    expect(A.kaufeAusbau(s, "korb")).toBe(false);
+    expect(s.coins).toBe(100 - A.priceOf("korb"));
+    expect(A.gatherMinutesOf(s)).toBeLessThan(BALANCE.gatherMinutes);
+    expect(A.kaufeAusbau(s, "docht")).toBe(false); // ring 1 only
+    s.ring = 1;
+    expect(A.kaufeAusbau(s, "kessel")).toBe(true);
+    expect(A.maxBatchOf(s)).toBe(BALANCE.kettle.maxBatch + BALANCE.ausbau.kesselExtra);
+  });
+});
+
+describe("weather forecast", () => {
+  it("tomorrow's weather is what the next dawn brings", async () => {
+    const { wetterMorgen } = await import("../src/game/run.ts");
+    const s = newRun("TEST-1", content, { world });
+    for (let i = 0; i < 4; i++) {
+      const f = wetterMorgen(s), d = day(s);
+      while (day(s) === d) advance(s, 30, content);
+      expect(s.weather).toBe(f);
     }
   });
 });

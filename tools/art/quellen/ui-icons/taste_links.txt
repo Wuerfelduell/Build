@@ -1,0 +1,17 @@
+# taste_links 16x16
+................
+kkkkkkkkkkkkkkkk
+kFwwwwwwwwwwwwFk
+kFddddddddddddFk
+kFdddddwddddddFk
+kFddddwdddddddFk
+kFdddwddddddddFk
+kFddwwwwwwwwddFk
+kFdddwddddddddFk
+kFddddwdddddddFk
+kFdddddwddddddFk
+kFddddddddddddFk
+kFFFFFFFFFFFFFFk
+kffffffffffffffk
+kkkkkkkkkkkkkkkk
+................

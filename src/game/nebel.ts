@@ -244,6 +244,30 @@ export function lampHoldsTonight(s: RunState, ring: number, fuel: Potion, frame:
   return lampOK(o, frontFor(s, ring), ring >= 4 ? (nebelOf(s).grenzStaerke ?? NEBEL.grenzeMinStaerke) - 1 : r, vesselById(frame).capacity);
 }
 
+/** Why a lamp will not hold tonight, in the keeper's words (null: it holds). Same checks as lampOK, in its order. */
+export function lampGrund(s: RunState, ring: number, fuel: Potion, frame: string, cond: Experiment["cond"]): string | null {
+  if (lampHoldsTonight(s, ring, fuel, frame, cond)) return null;
+  const exp: Experiment = { ...fuel.exp, vessel: frame, cond: { ...cond, phase: "night" } };
+  const o = brew(s.world, exp, { ring: s.ring });
+  const need = ring >= 4 ? (nebelOf(s).grenzStaerke ?? NEBEL.grenzeMinStaerke) - 1 : Math.min(ring, 3);
+  if (o.backfire) return "In diesem Gestell schlägt das Gebräu zurück.";
+  if (!o.effect || o.effect.id !== "ward") return "Das ist kein Bann. Nur ein Fläschchen, vor dem der Nebel zurückweicht, kann eine Laterne speisen.";
+  if (o.effect.potency < need + 1) return "Ein Bann, aber zu schwach für diesen Ring.";
+  if (o.magnitude > vesselById(frame).capacity) return "Zu stark für dieses Gestell. Ein Rahmen, der mehr trägt, könnte gehen.";
+  return "Ein Bann, aber er stemmt sich nicht gegen diese Front. Vergleich ihn mit der Beschreibung des Nebels oben.";
+}
+
+/** A lamp tells a ward from other brews: the first ward shown at a post teaches its sign (like a working delivery does). */
+export function bannErkannt(s: RunState, potions: readonly Potion[]): string | null {
+  if (s.knownEffects.includes("ward")) return null;
+  const p = potions.find((x) => x.effect === "ward");
+  if (!p) return null;
+  s.knownEffects.push("ward");
+  const text = `Am Laternenpfahl erkennst du es: Das Zeichen „${p.sign ?? "?"}“ heißt Bannen. Vor solchem Gebräu weicht der Nebel.`;
+  log(s, text, "win");
+  return text;
+}
+
 /** Lamps needed to push on from a ring (4 = to win at the border, counted over grenzeNaechte nights). */
 export const lampenNoetig = (ring: number) => NEBEL.lampenFuerRing[Math.min(ring, NEBEL.lampenFuerRing.length - 1)] ?? 3;
 
@@ -311,7 +335,11 @@ export function nebelwand(s: RunState): string {
   const heute = Math.floor(s.time / BALANCE.daySeconds);
   if (n.wandTag === heute) return T.grenze.wandLeer;
   const fa = s.world.fog.axis;
-  const touched = s.world.materials.filter((m) => m.ring <= s.ring && m.vec[fa] !== 0).sort((a, b) => Math.abs(b.vec[fa]!) - Math.abs(a.vec[fa]!) || a.id.localeCompare(b.id));
+  // The wall gives first what pushes it back: fogtouched things whose fog sign opposes the border front (else any)
+  const want = -Math.sign(n.grenzFront?.[fa] ?? 0);
+  const all = s.world.materials.filter((m) => m.ring <= s.ring && m.vec[fa] !== 0);
+  const helps = want ? all.filter((m) => Math.sign(m.vec[fa]!) === want) : [];
+  const touched = (helps.length ? helps : all).sort((a, b) => Math.abs(b.vec[fa]!) - Math.abs(a.vec[fa]!) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   if (!touched.length) return T.grenze.wandLeer;
   n.wandTag = heute;
   const rng = stream(s.seed, `nebelwand-${heute}`);
@@ -335,8 +363,11 @@ export function grenzeNacht(s: RunState, working: number): void {
       s.fog = 0;
       s.achievements.push("erinnert");
       log(s, T.grenze.sieg, "win");
-    } else log(s, T.grenze.haelt, "win");
-  } else n.grenzeNaechte = 0;
+    } else log(s, `${T.grenze.haelt} Nacht ${n.grenzeNaechte} von ${NEBEL.grenzeNaechte} in Folge.`, "win");
+  } else {
+    if (n.grenzeNaechte > 0) log(s, `An der Grenze hielten nur ${working} von ${lampenNoetig(4)} Laternen. Die Reihe beginnt von vorn.`, "danger");
+    n.grenzeNaechte = 0;
+  }
 }
 
 /** After the win the fog stays quiet: it no longer creeps in (resolveNight keeps only what pushes it back). */

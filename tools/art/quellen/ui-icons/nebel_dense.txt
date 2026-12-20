@@ -1,0 +1,17 @@
+# nebel_dense 16x16
+................
+...kkkkkk.......
+.kkkFFFFkkkkkkk.
+.kFFFFFFFFFFFFk.
+.kkkkkkkFFFFFkk.
+.......kkkkkkk..
+.kkkkkkkFFFFkkk.
+.kFFFFFFFFFFFFk.
+.kkFFFFkkkkkkkk.
+..kkkkkkk.......
+.kkkFFFFkkkkkkk.
+.kFFFFFFFFFFFFk.
+.kkkkkkkFFFFFkk.
+.......kkkkkkk..
+................
+................

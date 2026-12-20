@@ -1,1 +1,40 @@
 {"id":"refuse_pay.anger.any.00001","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Bezahlen? Für das, was danach passiert ist? Du solltest mir was zahlen."}
+{"id":"refuse_pay.anger.any.00083","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Dafür keinen Heller!","tags":["money"]}
+{"id":"refuse_pay.anger.any.00084","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Scher dich fort mit deiner Rechnung.","tags":["money"]}
+{"id":"refuse_pay.anger.any.00085","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Ich hab dir überhaupt nichts zugesagt!","tags":["money"]}
+{"id":"refuse_pay.anger.any.00086","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Zahl dir's selber!","tags":["money"]}
+{"id":"refuse_pay.anger.any.00087","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Leg den Stift weg, oder er bricht.","tags":["money","threat"]}
+{"id":"refuse_pay.anger.any.00088","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Kratz die Forderung gleich wieder von der Tafel!","tags":["money"]}
+{"id":"refuse_pay.anger.any.00089","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Nicht mal den Dreck unterm Nagel kriegst du.","tags":["money"]}
+{"id":"refuse_pay.anger.any.00090","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Ich lass mich doch nicht ausnehmen!","tags":["money"]}
+{"id":"refuse_pay.anger.any.00091","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Such dir einen andern Narren.","tags":["money"]}
+{"id":"refuse_pay.anger.any.00092","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Für deinen Fehler halt ich nicht den Kopf hin.","tags":["money"]}
+{"id":"refuse_pay.anger.any.00093","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Was fällt dir ein, jetzt die Hand aufzuhalten?","tags":["money"]}
+{"id":"refuse_pay.anger.any.00094","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Steck dir den Zettel sonst wohin!","tags":["money","crude"]}
+{"id":"refuse_pay.anger.any.00095","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Da kannst du lange mahnen.","tags":["money"]}
+{"id":"refuse_pay.anger.any.00096","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Mach erst deinen Anteil fertig!","tags":["money"]}
+{"id":"refuse_pay.anger.any.00097","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Auf den Handel pfeif ich.","tags":["money"]}
+{"id":"refuse_pay.anger.any.00098","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Ich schaff nicht den ganzen Tag für dich allein!","tags":["money"]}
+{"id":"refuse_pay.anger.any.00099","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Du hättest den Mund früher aufmachen sollen.","tags":["money"]}
+{"id":"refuse_pay.anger.any.00100","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Nein! Und jetzt raus aus meinem Weg.","tags":["money"]}
+{"id":"refuse_pay.anger.any.00101","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Das zahl ich, wenn die Toten selber ackern.","tags":["money"]}
+{"id":"refuse_pay.anger.any.00102","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Du hast wohl zu viel an deinen Töpfen gerochen!","tags":["money","workshop"]}
+{"id":"refuse_pay.anger.any.00103","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"So haben wir nicht gewettet.","tags":["money"]}
+{"id":"refuse_pay.anger.any.00104","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Kein Handschlag bindet mich an diese Frechheit.","tags":["money"]}
+{"id":"refuse_pay.anger.any.00105","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Nimm die Zahl zurück!","tags":["money"]}
+{"id":"refuse_pay.anger.any.00106","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Soll ich deine ganze Sippe ernähren?","tags":["money","food"]}
+{"id":"refuse_pay.anger.any.00107","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Über deinen Wucher red ich draußen weiter.","tags":["money"]}
+{"id":"refuse_pay.anger.any.00108","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Mit dem Preis kannst du heimleuchten!","tags":["money"]}
+{"id":"refuse_pay.anger.any.00109","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Fordere das noch einmal!","tags":["money","threat"]}
+{"id":"refuse_pay.anger.any.00110","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Meinen letzten Bissen kriegst du sicher nicht.","tags":["money","food"]}
+{"id":"refuse_pay.anger.any.00111","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Ich schuld dir höchstens ein paar grobe Worte.","tags":["money"]}
+{"id":"refuse_pay.anger.any.00112","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Mach aus der Rechnung Kleinholz.","tags":["money"]}
+{"id":"refuse_pay.anger.any.00113","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Den Beutel lass ich zu, bis du wieder bei Verstand bist.","tags":["money"]}
+{"id":"refuse_pay.anger.any.00114","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Ich werf dir doch nicht den Lohn in den Rachen!","tags":["money"]}
+{"id":"refuse_pay.anger.any.00115","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Du kannst lange die Finger krumm machen!","tags":["money"]}
+{"id":"refuse_pay.anger.any.00116","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Von wegen fällig!","tags":["money"]}
+{"id":"refuse_pay.anger.any.00117","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Halt dir deine leere Hand vor die Augen.","tags":["money"]}
+{"id":"refuse_pay.anger.any.00118","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Erst schimpfen und jetzt kassieren?","tags":["money"]}
+{"id":"refuse_pay.anger.any.00119","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Mir langt das ewige Nachfordern!","tags":["money"]}
+{"id":"refuse_pay.anger.any.00120","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Hörst du schlecht? Ich geb nichts!","tags":["money"]}
+{"id":"refuse_pay.anger.any.00121","occasion":"refuse_pay","feeling":"anger","stance":"*","text":"Dein Anschrieb ist die Tinte nicht wert.","tags":["money"]}

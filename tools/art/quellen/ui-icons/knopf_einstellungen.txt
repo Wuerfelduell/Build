@@ -1,0 +1,17 @@
+# knopf_einstellungen 16x16
+................
+......kkkk......
+..kkkkkOOkkkkk..
+..kOOkkOOkkOOk..
+..kOOOOOOOOOOk..
+..kkOOOooOOOkk..
+.kkkOOokkoOOkkk.
+.kOOOokkkkoOOOk.
+.kOOOokkkkoOOOk.
+.kkkOOokkoOOkkk.
+..kkOOOooOOOkk..
+..kOOOOOOOOOOk..
+..kOOkkOOkkOOk..
+..kkkkkOOkkkkk..
+......kkkk......
+................

@@ -1,0 +1,115 @@
+/* Hit feedback in the fight (kampf.ts): jolts, flashes and floating numbers. Looks only. */
+.kampf {animation: kampf-auf .45s ease-out}
+.kampf .kbox {animation: kbox-auf .4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes kampf-auf {from {opacity:0; backdrop-filter:blur(6px)} to {opacity:1}}
+@keyframes kbox-auf {from {transform:scale(.92); opacity:0} to {transform:none; opacity:1}}
+
+.kampf-bild.zuck {animation: zuck .38s ease-out}
+@keyframes zuck {
+  0% {transform:translateX(0); filter:brightness(3) saturate(0)}
+  20% {transform:translateX(-6px)}
+  40% {transform:translateX(5px); filter:brightness(1.6)}
+  60% {transform:translateX(-3px)}
+  100% {transform:none; filter:none}
+}
+.kampf-bild.zerfall {animation: zerfall 1.1s ease-in forwards}
+@keyframes zerfall {
+  0% {filter:brightness(3) saturate(0); transform:none; opacity:1}
+  30% {filter:brightness(1.4) saturate(.3)}
+  100% {filter:blur(3px) brightness(.6); transform:translateY(8px) scale(1.15,.7); opacity:0}
+}
+.kbox.wackeln {animation: wackeln .35s ease-out}
+@keyframes wackeln {
+  0%,100% {transform:none}
+  20% {transform:translate(-7px,3px)}
+  40% {transform:translate(6px,-3px)}
+  60% {transform:translate(-4px,2px)}
+  80% {transform:translate(2px,-1px)}
+}
+.kbox.genau {animation: genau .45s ease-out}
+@keyframes genau {0% {filter:brightness(1.35) drop-shadow(0 0 14px #d9c56a)} 100% {filter:none}}
+.kampf::after {content:""; position:fixed; inset:0; pointer-events:none; opacity:0; background:radial-gradient(ellipse, transparent 40%, rgba(150,20,20,.65))}
+.kampf.rot::after {animation: rot .6s ease-out}
+@keyframes rot {0% {opacity:1} 100% {opacity:0}}
+
+.kampf-zahl {position:fixed; z-index:40; pointer-events:none; transform:translate(-50%,0); font-weight:bold; font-size:1.5rem;
+  text-shadow:0 2px 0 #000, 0 0 8px #000; animation: zahl 1s ease-out forwards}
+.kampf-zahl.schaden {color:#f2e6c0}
+.kampf-zahl.wunde {color:#e0705f; font-size:1.7rem}
+.kampf-zahl.heil {color:#8fd88a}
+@keyframes zahl {
+  0% {opacity:0; transform:translate(-50%,6px) scale(.6)}
+  15% {opacity:1; transform:translate(-50%,-6px) scale(1.25)}
+  30% {transform:translate(-50%,-10px) scale(1)}
+  100% {opacity:0; transform:translate(-50%,-46px)}
+}
+@media (prefers-reduced-motion: reduce) {
+  .kampf,.kampf .kbox,.kbox.wackeln,.kampf-bild.zuck {animation:none}
+}
+
+/* The creature breathes while it lurks; bosses loom a little larger */
+.creature-sign .kampf-bild:not(.zuck):not(.zerfall) {animation: lauern 2.6s ease-in-out infinite; transform-origin: 50% 100%}
+@keyframes lauern {0%,100% {transform: scale(1,1)} 50% {transform: scale(1.03,.97) translateY(1px)}}
+.combatant.boss .creature-sign .kampf-bild {width: 112px; height: 112px}
+/* Fog drifting across the fight's stage */
+.kampf::before {content:""; position:fixed; inset:-10% -50%; pointer-events:none; z-index:0;
+  background: radial-gradient(ellipse 20% 30% at 15% 70%, rgba(154,170,162,.22), transparent 70%), radial-gradient(ellipse 25% 25% at 50% 85%, rgba(154,170,162,.18), transparent 70%), radial-gradient(ellipse 18% 30% at 85% 75%, rgba(154,170,162,.2), transparent 70%);
+  animation: kampfnebel 40s linear infinite}
+@keyframes kampfnebel {from {transform: translateX(-8%)} to {transform: translateX(8%)}}
+.kampf .kbox {position: relative; z-index: 1}
+@media (prefers-reduced-motion: reduce) {.creature-sign .kampf-bild, .kampf::before {animation: none}}
+
+/* The creature lunges when it attacks (heavy blows wind up first) */
+.kampf-bild.ansturm {animation: ansturm .45s ease-in-out}
+.kampf-bild.ansturm-schwer {animation: ansturm-schwer .8s ease-in-out}
+@keyframes ansturm {0%,100% {transform:none} 40% {transform:translateX(14px) scale(1.12)} 60% {transform:translateX(10px) scale(1.08)}}
+@keyframes ansturm-schwer {0%,100% {transform:none; filter:none} 35% {transform:translateX(-8px) scale(.94); filter:brightness(.7)} 60% {transform:translateX(18px) scale(1.2); filter:brightness(1.2) drop-shadow(0 0 6px #e0705f)}}
+/* Results pop */
+.timing-result, .defense-result {animation: pop .35s cubic-bezier(.2,1.6,.4,1)}
+.timing-result.perfect {color:#d9c56a; text-shadow:0 0 14px rgba(217,197,106,.6); letter-spacing:.08em}
+.defense-result.success {text-shadow:0 0 12px rgba(143,216,138,.45)}
+.defense-result.danger {animation: pop .35s cubic-bezier(.2,1.6,.4,1), schuettel .3s .1s}
+@keyframes pop {from {transform:scale(.4); opacity:0} to {transform:none; opacity:1}}
+@keyframes schuettel {0%,100% {translate:0} 25% {translate:-5px} 75% {translate:5px}}
+/* The core breathes while the ring closes in */
+.ring-core {animation: kern 0.6s ease-in-out infinite alternate}
+@keyframes kern {from {box-shadow:0 0 0 0 rgba(121,199,133,.0)} to {box-shadow:0 0 10px 3px rgba(121,199,133,.45)}}
+/* Danger intent and low life pulse */
+.kampf .intent.danger {animation: warnen 1.1s ease-in-out infinite}
+@keyframes warnen {50% {opacity:.55}}
+.combatant.you.schwach {animation: schwach 1.3s ease-in-out infinite}
+@keyframes schwach {50% {box-shadow: inset 0 0 18px rgba(224,112,95,.45); border-color:#e0705f}}
+/* End of the fight */
+.fight-result h2 {animation: ende 1.2s ease-out}
+.fight-result.won h2 {color:#d6e3d4; text-shadow:0 0 18px rgba(214,227,212,.35)}
+.fight-result.lost h2 {color:#e0705f; animation: ende-dunkel 1.6s ease-out}
+@keyframes ende {from {opacity:0; letter-spacing:.4em; filter:blur(4px)} to {opacity:1; letter-spacing:normal; filter:none}}
+@keyframes ende-dunkel {from {opacity:0; transform:scale(1.2)} to {opacity:1; transform:none}}
+@media (prefers-reduced-motion: reduce) {
+  .kampf-bild.ansturm, .kampf-bild.ansturm-schwer, .ring-core, .kampf .intent.danger, .combatant.you.schwach, .fight-result h2, .timing-result, .defense-result {animation:none}
+}
+
+/* Timing bar: a lit groove, a glowing mark with a short trail, the bright middle breathing */
+.qte {background: linear-gradient(180deg, #050806, #0c120e 50%, #050806); box-shadow: inset 0 2px 6px rgba(0,0,0,.8)}
+.qte .good {background: linear-gradient(180deg, #1f3a28, #2a4c34 50%, #1f3a28)}
+.qte .perfect {background: linear-gradient(180deg, #8fd6a0, #c4f0c8 50%, #8fd6a0); box-shadow: 0 0 12px rgba(160,230,170,.55); animation: mitte 1.1s ease-in-out infinite}
+@keyframes mitte {0%,100% {filter: brightness(1)} 50% {filter: brightness(1.25)}}
+.qte .mark {width: 3px; background: #f4f1e0; box-shadow: 0 0 6px 1px rgba(244,241,224,.9), -14px 0 12px -4px rgba(244,241,224,.35); z-index: 2}
+/* Defense ring: the danger glows, a heavy blow comes thicker */
+.ring {box-shadow: 0 0 10px rgba(214,90,80,.65), inset 0 0 6px rgba(214,90,80,.4)}
+.ring-wrap {background: radial-gradient(circle at 50% 58%, rgba(214,90,80,.08), transparent 45%), radial-gradient(circle, var(--surface-2), var(--clear) 65%)}
+.ring-core {box-shadow: 0 0 10px rgba(217,197,106,.45)}
+@media (prefers-reduced-motion: reduce) {.qte .perfect {animation: none}}
+.ring-wrap.schwer .ring {border-width: 4px; box-shadow: 0 0 16px rgba(214,90,80,.85), inset 0 0 8px rgba(214,90,80,.5)}
+.ring-wrap.echo .ring {border-color: #9fb4c8; box-shadow: 0 0 10px rgba(159,180,200,.6)}
+
+/* Short screens (laptops at 760 px and below 820): the defense buttons must stay in view without scrolling the fight box */
+@media (max-height: 820px) {
+  .creature-sign {height: 76px}
+  .creature-sign .kampf-bild {width: 72px; height: 72px}
+  .combatant.boss .creature-sign .kampf-bild {width: 84px; height: 84px}
+  .fight-stage {padding: 4px 0 6px; min-height: 0}
+  .ring-wrap {height: 132px; margin: 6px 0}
+  .ring, .ring-core {top: 55%}
+  .fight-round {margin-bottom: 2px}
+}
