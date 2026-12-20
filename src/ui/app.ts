@@ -15,7 +15,7 @@ import { Books } from "./buecher.ts";
 import { WorldControls } from "./weltbedienung.ts";
 import type { View } from "./views.ts";
 import { Gespraech, chronikBuch } from "./gespraech.ts";
-import type { Antwort } from "../game/gespraech.ts";
+import { abschied, type Antwort } from "../game/gespraech.ts";
 
 /** Books are carried and open anywhere; every other screen belongs to one station and opens only there. */
 export type Book = "notizbuch" | "anliegen" | "leute" | "inventar" | "protokoll";
@@ -182,7 +182,12 @@ export class App {
   }
   /** Called every frame with the keeper's tile: walking away from the station closes its screen. */
   leftStation(tile:{x:number;y:number}){
-    if(this.station&&this.isOpen()&&Math.hypot(tile.x-this.station.x,tile.y-this.station.y)>2.5)this.close();
+    if(this.station&&this.isOpen()&&Math.hypot(tile.x-this.station.x,tile.y-this.station.y)>2.5){
+      // Walking away from a talk: sometimes a goodbye follows you (voice bank farewell)
+      const bye=this.station.id==="haus"&&this.gespraech.mit?abschied(this.s,this.g.c,this.gespraech.mit):null;
+      this.close();
+      if(bye)this.g.toast(bye,"voice");
+    }
   }
   close(){
     this.station=null;this.focus=null;

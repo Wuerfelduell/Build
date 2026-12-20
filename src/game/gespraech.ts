@@ -597,10 +597,46 @@ export function zuruf(s: RunState, c: GameContent, villagerId: string, rnd: () =
   if (!v || !vs || vs.lost) return null;
   const pick = <T,>(a: readonly T[]) => a[Math.floor(rnd() * a.length)] ?? null;
   if (phase(s) === "night") return pick(ZURUFE.nacht);
+  // Their request runs out tonight or tomorrow: they urge (voice bank `urge`, {Frist})
+  const r = s.requests.find((x) => x.villager === villagerId && x.status === "open" && x.deadline !== null && x.deadline - day(s) <= 1);
+  if (r && rnd() < 0.5) { const l = speak(s, c, v, "urge", { Frist: r.deadline! <= day(s) ? "bis heute Nacht" : "bis morgen früh" }); if (l) return l; }
+  // Who distrusts the keeper grumbles about the workshop (voice bank `complain`)
+  if (vs.trust < 0 && rnd() < 0.4) { const l = speak(s, c, v, "complain", {}); if (l) return l; }
   if ((s.faeden ?? []).includes("urteil") && rnd() < 0.25) return pick(NACH_URTEIL);
   if (s.villagers.some((x) => x.lost) && rnd() < 0.2) return pick(ZURUFE.vergessen);
   if (rnd() < 0.3) return pick(v.voice.sampleLines);
   return pick(vs.trust < 0 ? ZURUFE.kalt : vs.trust < G.stufen[1]! ? ZURUFE.lau : ZURUFE.warm);
+}
+
+/** A goodbye when the keeper walks away from a talk (voice bank `farewell`), or null at random so it does not nag. */
+export function abschied(s: RunState, c: GameContent, villagerId: string): string | null {
+  const v = c.villagers.find((x) => x.id === villagerId);
+  const vs = vsOf(s, villagerId);
+  if (!v || !vs || vs.lost || gerufen(s, villagerId)) return null;
+  if (!stream(s.seed, `abschied-${s.nextId}`).chance(0.6)) return null;
+  const l = speak(s, c, v, "farewell", {}, "*", false, grussGefuehl(s, v, vs.trust));
+  return l ? `${first(v.name)}: „${l}“` : null;
+}
+
+/**
+ * The morning after a house was swallowed: one of those left behind says something about the lost (voice bank
+ * `fog_loss`, {Person}), once per night. Logged as "voice". Call every tick.
+ */
+export function verlustStimme(s: RunState, c: GameContent): string | null {
+  const n = s.nacht;
+  if (!n || !n.lost.length || s.verlustTag === n.day || s.lost) return null;
+  s.verlustTag = n.day;
+  const here = s.villagers.filter((x) => !x.lost);
+  if (!here.length) return null;
+  const rng = stream(s.seed, `verlust-${n.day}`);
+  const vs = rng.pick(here);
+  const v = c.villagers.find((x) => x.id === vs.id);
+  if (!v) return null;
+  const l = speak(s, c, v, "fog_loss", { Person: first(rng.pick(n.lost)) });
+  if (!l) return null;
+  const text = `${first(v.name)}: „${l}“`;
+  log(s, text, "voice");
+  return text;
 }
 
 // ---------- Besuch: someone knocks at the workshop in the evening ----------

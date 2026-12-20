@@ -125,6 +125,8 @@ export type RunState = {
   /** Der Ruf: a sleeper walking to the fog edge tonight (gespraech.ts nachtRuf), and the day of the last check. */
   ruf?: { villager: string; tag: number };
   rufTag?: number;
+  /** Night whose losses a villager already spoke about (gespraech.ts verlustStimme). */
+  verlustTag?: number;
   /** Rings whose boss (src/combat/wesen.ts) the keeper has beaten in this run. Optional for older saves. */
   bossesBeaten?: number[];
   /** The old master's note: the fuel of his lamp without the amounts (einstieg.ts). Optional for older saves. */

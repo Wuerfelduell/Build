@@ -13,7 +13,7 @@ import { Leitfaden, morgenBericht, willkommen } from "./ui/leitfaden.ts";
 import { pruefeSchritte } from "./game/einstieg.ts";
 import { pruefeMeister } from "./game/meisterschritte.ts";
 import { titelbild } from "./ui/titel.ts";
-import { besuch, nachtRuf, nachtZeichen, pruefeFaeden } from "./game/gespraech.ts";
+import { besuch, nachtRuf, nachtZeichen, pruefeFaeden, verlustStimme } from "./game/gespraech.ts";
 
 const loader = document.getElementById("laden")!;
 const toastBox = document.getElementById("toast")!;
@@ -156,6 +156,7 @@ async function boot() {
       advance(g.s, dt * g.speed, content);
       besuch(g.s, content); // at dusk someone may knock at the workshop (gespraech.ts)
       nachtZeichen(g.s, content); // at night a sign points at a hidden secret
+      verlustStimme(g.s, content); // the morning after a house is lost, someone speaks of them
       nachtRuf(g.s, content); // at high fog the forgotten may call a sleeper to the edge (wake them before dawn)
       pruefeFaeden(g.s, content); // story requests may complete a thread too
       for (const e of g.s.log.slice(logBefore)) if (e.kind !== "info") toast(e.text, e.kind);

@@ -1,4 +1,4 @@
-# Auftrag 05: Der Ruf, Bezahlen und Klagen
+# Auftrag 05: Der Ruf
 
 Repo `Wuerfelduell/Build`. Zweig: `git fetch origin && git checkout -b codex/05-ruf origin/claude/project-thread-922mf8`. Pull Request am Ende **in `claude/project-thread-922mf8`**.
 
@@ -28,10 +28,6 @@ Füge bei **jeder** Person in `gespraeche.json` ein Objekt `ruf` hinzu:
 - `vergessen` (2 Sätze): der Morgen danach, aus Sicht des Spielers: wie diese Person ihn heute behandelt, woran man merkt, dass etwas fehlt. Nicht endgültig, eher kalt und fremd.
 - `{name}` darf vorkommen, muss aber nicht. Kein anderer Platzhalter.
 - Höchstens 260 Zeichen pro Satz, Präsens, du-Form zum Spieler, Stimmung: unheimlich, leise, nie albern.
-
-## 3. Textbank: `pay` und `complain`
-
-`node src/dorf/check-cli.ts stimmen` zeigt die dünnsten Zellen. Fülle alle Zellen von `pay` (mit `{Preis}`) bis jede mindestens 40 hat, danach `complain`, dann `refuse_pay`.
 
 ## Prüfen
 
