@@ -1,0 +1,17 @@
+# wetter_frost 16x16
+................
+.kkkk.kkkk.kkkk.
+.kFFkkkFFkkkFFk.
+.kkFFkkFFkkFFkk.
+..kkFFFFFFFFkk..
+...kFFFFFFFFk...
+.kkkkFFwwFFkkkk.
+.kFFFFwwwwFFFFk.
+.kFFFFFwwFFFFFk.
+.kkkkFFFFFFkkkk.
+...kFFFFFFFFk...
+..kkFFFFFFFFkk..
+.kkFFkkFFkkFFkk.
+.kFFkkkFFkkkFFk.
+.kkkk.kkkk.kkkk.
+................
