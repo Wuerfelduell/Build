@@ -644,13 +644,15 @@ export function pruefeFaeden(s: RunState, c: GameContent): string[] {
 export function nachtZeichen(s: RunState, c: GameContent): string | null {
   if (phase(s) !== "night" || s.zeichenTag === day(s) || s.lost) return null;
   s.zeichenTag = day(s);
-  const Z = (TEXTE as unknown as { _nachtzeichen?: Record<string, string> })._nachtzeichen ?? {};
+  // One sentence per secret, or a list of variants (one is picked)
+  const Z = (TEXTE as unknown as { _nachtzeichen?: Record<string, string | string[]> })._nachtzeichen ?? {};
   const here = s.villagers.filter((x) => !x.lost).map((x) => x.id);
   const open = Object.keys(Z).filter((k) => k !== "_info" && here.includes(k.split("#")[0]!) && !(s.secretsKnown ?? []).includes(k));
   if (!open.length) return null;
   const rng = stream(s.seed, `nachtzeichen-${day(s)}`);
   if (!rng.chance(G.zeichenChance)) return null;
-  const text = Z[rng.pick(open)]!;
+  const z = Z[rng.pick(open)]!;
+  const text = Array.isArray(z) ? rng.pick(z) : z;
   log(s, text, "fog");
   void c;
   return text;

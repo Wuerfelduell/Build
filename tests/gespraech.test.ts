@@ -168,7 +168,7 @@ describe("Gespräche", () => {
     expect(s.villagers.find((v) => v.id === AMBROS)!.trust).toBe(BALANCE.leute.schenkenPlus);
   });
   it("threads and night signs name only real secrets, every secret has a night sign, the great reveal exists", () => {
-    const T = TEXTE as unknown as { _faeden: Record<string, { teile?: string[]; gross?: boolean }>; _nachtzeichen: Record<string, string> };
+    const T = TEXTE as unknown as { _faeden: Record<string, { teile?: string[]; gross?: boolean }>; _nachtzeichen: Record<string, string | string[]> };
     const all = new Set(content.villagers.flatMap((v) => v.secrets.map((x) => `${v.id}#${x.id}`)));
     for (const [id, f] of Object.entries(T._faeden)) if (typeof f === "object") for (const x of f.teile!) expect(all.has(x), `${id}: ${x}`).toBe(true);
     for (const k of Object.keys(T._nachtzeichen)) if (k !== "_info") expect(all.has(k), k).toBe(true);
