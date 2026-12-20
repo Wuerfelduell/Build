@@ -5,12 +5,13 @@
 //   npm run lauf -- [seed=BOT-1] [maxDays=40]
 // DUMPGRENZE=1 writes it once the border path opens. DUMP=<day> or DUMPRING=<ring> writes the run state to /tmp/lauf-state.json (load it as the save to look around).
 import { loadContent } from "../src/dorf/load.ts";
+import { kaufeAusbau, priceOf } from "../src/game/ausbau.ts";
 import { generateCheckedWorld, solveRing } from "../src/magic/solver/identify.ts";
 import { brew, vesselById, VESSELS } from "../src/magic/index.ts";
 import { experimentSpace } from "../src/magic/engine/space.ts";
 import { lampCandidates } from "../src/magic/generate/fog.ts";
 import * as R from "../src/game/run.ts";
-import { have } from "../src/game/verarbeiten.ts";
+import { canProcess, have, processMaterial } from "../src/game/verarbeiten.ts";
 import { lampenNoetig, lampenRing, nebelOf, kompassFinden, frontFor } from "../src/game/nebel.ts";
 import { startJourney, arrive, endJourney } from "../src/game/journey.ts";
 import { BALANCE } from "../src/game/balance.ts";
@@ -28,8 +29,13 @@ const note = (t: string) => out.push(`D${R.day(s)} ${R.phase(s)} fog${s.fog} r${
 const affordable = (e: any) => {
   const need: Record<string, number> = {};
   for (const st of e.steps) need[st.material + "|" + st.process] = (need[st.material + "|" + st.process] ?? 0) + st.dose;
-  return Object.entries(need).every(([k, n]) => { const [m, p] = k.split("|"); return have(s, m!, p as any) >= n; });
+  // raw counts per material: processed needs can be met by processing raw stock first (same-day processes only)
+  const raw: Record<string, number> = {};
+  for (const [k, n] of Object.entries(need)) { const [m, p] = k.split("|"); const short = Math.max(0, n - have(s, m!, p as any)); if (short && (p === "none" || p === "bury" || p === "moonlight" || !canProcess(s, p as any))) return false; raw[m!] = (raw[m!] ?? 0) + (p === "none" ? n : short); }
+  return Object.entries(raw).every(([m, n]) => (s.stock[m] ?? 0) >= n);
 };
+/** Process what a brew needs from raw stock (the keeper at the station). */
+const prepare = (e: any) => { for (const st of e.steps) if (st.process !== "none") { const short = st.dose - have(s, st.material, st.process); if (short > 0) processMaterial(s, st.material, st.process, short); } };
 const rawOnly = (e: any) => e.steps.every((st: any) => st.process === "none");
 const stats = { brews: 0, lamps: 0, delivered: 0, failedFind: 0, noFuel: 0, journeys: 0, ringDays: [] as number[], vesselsBought: [] as string[] };
 function lampFor(target: number) {
@@ -41,7 +47,7 @@ function lampFor(target: number) {
   // owned vessel, affordable stock
   const safeNow = (e: any, v: string) => !brew(s.world, { ...e, vessel: v, heat: s.ring >= 1 ? e.heat : "none", cond: R.conditions(s) }, { ring: s.ring }).backfire;
   for (const t of tests) for (const v of s.vessels) if (affordable(t.e) && t.ok(v)) for (const bv of s.vessels) if (safeNow(t.e, bv)) return { e: { ...t.e, vessel: bv }, frame: v };
-  return { e: null, buy: tests.flatMap((t) => VESSELS.filter((v) => !s.vessels.includes(v.id) && t.ok(v.id)).map((v) => v.id)) };
+  return { e: null, buy: tests.filter((t) => affordable(t.e)).flatMap((t) => VESSELS.filter((v) => !s.vessels.includes(v.id) && t.ok(v.id)).map((v) => v.id)) };
 }
 let lastRing = 0;
 while (R.day(s) <= maxDays && !s.lost && !nebelOf(s).erinnert) {
@@ -50,7 +56,12 @@ while (R.day(s) <= maxDays && !s.lost && !nebelOf(s).erinnert) {
   // morning chores
   for (const k of Object.keys(s.sources)) R.gather(s, k);
   s.beds.forEach((b, i) => { R.harvest(s, i); });
-  s.beds.forEach((b, i) => { const seedM = s.world.materials.find((m) => m.plant && (s.stock[m.id] ?? 0) > 1 && m.ring <= s.ring); if (seedM) R.plant(s, i, seedM.id); });
+  // workshop upgrades a keeper buys once the coins are there (more from every source, more nights per lamp)
+  for (const id of ["winde", "docht", "korb"] as const) if (s.coins >= priceOf(id) + 15) kaufeAusbau(s, id);
+  // garden: keep every open plant around (seeds from the Krämer), sow the newest and scarcest first
+  for (const m of R.seedsForSale(s)) if ((s.stock[m.id] ?? 0) < 2 && !s.beds.some((b) => b.material === m.id) && s.coins >= 20 + R.seedPrice(s, m.id)) R.buySeed(s, m.id);
+  const sowable = () => s.world.materials.filter((m) => m.plant && (s.stock[m.id] ?? 0) >= 1 && m.ring <= s.ring).sort((a, b) => b.ring - a.ring || (s.stock[a.id] ?? 0) - (s.stock[b.id] ?? 0));
+  s.beds.forEach((b, i) => { const seedM = sowable().find((m) => !s.beds.some((x) => x.material === m.id)) ?? sowable()[0]; if (seedM) R.plant(s, i, seedM.id); });
   if (nebelOf(s).grenze === "offen") { note("Grenze: Kompass"); kompassFinden(s); }
   else if (nebelOf(s).grenze === "kompass") kompassFinden(s); // daily visit to the fog wall
   // lamps
@@ -67,8 +78,14 @@ while (R.day(s) <= maxDays && !s.lost && !nebelOf(s).erinnert) {
       if (buy && s.coins >= buy.price && R.buyVessel(s, buy.id)) { stats.vesselsBought.push(buy.id); note(`kauft ${buy.id}`); continue; }
       stats.noFuel++; note(`kein Brennstoff (Ring ${target}, halten ${holding}/${need}${buy ? `, Gefäß ${buy.id} kostet ${buy.price}` : ""})`); break;
     }
+    prepare(f.e);
+    { // processing takes time: the hour may have turned, so pick a vessel that is still safe now
+      const bv = [f.e.vessel, ...s.vessels].find((v) => s.vessels.includes(v) && !brew(s.world, { ...f.e, vessel: v, heat: s.ring >= 1 ? f.e.heat : "none", cond: R.conditions(s) }, { ring: s.ring }).backfire);
+      if (!bv) { note("nach dem Verarbeiten kein sicheres Gefäß"); break; }
+      f.e = { ...f.e, vessel: bv };
+    }
     const r = R.doBrew(s, { steps: [...f.e.steps], vessel: f.e.vessel, heat: s.ring >= 1 ? f.e.heat : "none" }); stats.brews++;
-    if (!r.ok || !r.potion) { note("Brauen schlug fehl " + (r.ok ? "Rückschlag" : r.error)); break; }
+    if (!r.ok || !r.potion) { note("Brauen schlug fehl " + (r.ok ? "Rückschlag" : r.error) + (process.env.WARUM ? ` ${JSON.stringify(f.e.steps)} ${f.e.vessel} ${f.e.heat} ${JSON.stringify(R.conditions(s))} ${R.phase(s)}` : "")); break; }
     const l = R.lightLamp(s, r.potion.id, f.frame); stats.lamps++;
     if (!l.ok) note("Laterne hält nicht?!");
   }

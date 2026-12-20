@@ -1,5 +1,5 @@
 // Fixed grammar and tuning numbers (MAGIC.md 20.3, 23). Seb balances: all knobs live here.
-export const GENERATOR_VERSION = 8; // 8: mindestens zwei Laternen-Brennstoffe auch in Ring 2 und 3; 7: gleiche Welt in jedem Browser und in Node (kein Zufalls-Vergleicher beim Sortieren); 5: Gesetzessätze ohne Laterne/Wirkung übersprungen, Front aus haltendem Brennstoff; 6: Front zur Not auf der Bannachse
+export const GENERATOR_VERSION = 9; // 9: jeder Ring hat einen Laternen-Brennstoff, der bei Tag braubar ist; 8: mindestens zwei Laternen-Brennstoffe auch in Ring 2 und 3; 7: gleiche Welt in jedem Browser und in Node (kein Zufalls-Vergleicher beim Sortieren); 5: Gesetzessätze ohne Laterne/Wirkung übersprungen, Front aus haltendem Brennstoff; 6: Front zur Not auf der Bannachse
 
 export const STAGES = ["prepare", "mix", "interact", "environment", "catalyse", "stability", "resolve", "manifest"] as const;
 export type Stage = (typeof STAGES)[number];
