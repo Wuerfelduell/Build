@@ -1,0 +1,33 @@
+. #00000000 transparent
+k #060907 Umriss
+n #0c120e Nacht
+d #18241c Dunkelgrün
+l #24352a Tiefmoos
+m #34503a Moos dunkel
+M #4f7a45 Moos
+g #79c785 Blattgrün
+G #a7e3a0 Hellgrün
+f #3c4a44 Nebel dunkel
+F #8aa89b Nebel
+w #d6e3d4 Knochenweiß
+e #2b2119 Torf
+b #4d4231 Erde
+B #6a4b2c Holz
+o #8a6a40 Ocker
+O #b89a62 Stroh
+y #8c7330 Altgold
+Y #d9c56a Gold
+s #3e3b37 Schiefer
+S #6b665e Stein
+T #9b958a Stein hell
+c #13252b Wasser tief
+C #3f6f7a Kaltblau
+r #4a2420 Rost dunkel
+R #a8483a Rostrot
+a #c8612a Glut
+A #e8a040 Flamme
+h #c9b79a Haut
+H #8f7a62 Haut Schatten
+v #4a3d56 Pflaume
+V #8c7a9c Flieder
+p #e0705f Gefahr

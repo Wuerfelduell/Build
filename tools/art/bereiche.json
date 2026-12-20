@@ -1,0 +1,6 @@
+{
+  "figuren": {
+    "ziel": "public/art/figuren", "umriss": true, "rand": false, "alpha": false,
+    "praefixe": {"portraet_": {"umriss": false}}
+  }
+}
