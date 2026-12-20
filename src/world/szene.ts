@@ -13,7 +13,7 @@ import { DEPTH, Lighting, lichtLage, mix, type Light } from "./licht.ts";
 import { moonOf } from "../game/clock.ts";
 import { station, usable } from "../game/stationen.ts";
 import { whereAt } from "../dorf/routine.ts";
-import { gabeWartet, verdaechtig } from "../game/gespraech.ts";
+import { gabeWartet, gerufen, verdaechtig } from "../game/gespraech.ts";
 import { Plausch } from "./plausch.ts";
 import type { Place } from "../dorf/vocab.ts";
 import { SOLID, T, TILE, findPath, fogDist, freieWege, fogRadius, makeLetzthof, makePfad, makeWerkstatt, tileAt, type Karte, type Spot } from "./karte.ts";
@@ -246,6 +246,9 @@ export class WeltSzene extends Phaser.Scene {
     // A trust gift waiting (gespraech.ts): a "+" over people without a request
     const asks = new Set(want.keys());
     for (const v of s.villagers) if (!asks.has(v.id) && gabeWartet(s, v.id)) want.set(v.id, false);
+    // Called by the fog: a pale "!" that matters more than anything else tonight
+    const ruf = s.ruf && gerufen(s, s.ruf.villager) ? s.ruf.villager : null;
+    if (ruf) want.set(ruf, true);
     // Something odd going on right now that the keeper has not noticed yet: a "?"
     const odd = new Set<string>();
     for (const n of this.npcs) {
@@ -269,7 +272,7 @@ export class WeltSzene extends Phaser.Scene {
         m = this.add.text(0, 0, "!", { fontFamily: "Georgia, serif", fontStyle: "bold", fontSize: "10px", color: "#d9c56a", stroke: "#060907", strokeThickness: 3, resolution: 4 }).setOrigin(0.5, 1).setDepth(DEPTH.ui);
         this.marks.set(n.id, m);
       }
-      m.setText(asks.has(n.id) ? "!" : odd.has(n.id) ? "?" : "+").setColor(urgent ? "#e0705f" : asks.has(n.id) ? "#d9c56a" : odd.has(n.id) ? "#8aa89b" : "#a7e3a0").setVisible(true);
+      m.setText(n.id === ruf ? "!" : asks.has(n.id) ? "!" : odd.has(n.id) ? "?" : "+").setColor(n.id === ruf ? "#b9c8ff" : urgent ? "#e0705f" : asks.has(n.id) ? "#d9c56a" : odd.has(n.id) ? "#8aa89b" : "#a7e3a0").setVisible(true);
       const bob = Math.sin(this.time.now / 300) * 1.2;
       if (n.sprite.visible) m.setPosition(n.sprite.x, n.sprite.y - n.sprite.displayHeight - 1 + bob);
       else m.setPosition((n.home.x + 0.5) * TILE, (n.home.y - 1) * TILE + bob);
@@ -871,7 +874,8 @@ export class WeltSzene extends Phaser.Scene {
       const v = s.villagers.find((x) => x.id === n.id);
       if (!v || v.lost) { n.sprite.setVisible(false); continue; }
       const def = this.g.c.villagers.find((x) => x.id === n.id);
-      const step = def ? whereAt(def, ph) : { at: "haus" as Place, does: "" };
+      // Called by the fog tonight (gespraech.ts nachtRuf): asleep on the way to a lamp post at the edge
+      const step = gerufen(s, n.id) ? { at: "rand" as Place, does: "schläft im Gehen" } : def ? whereAt(def, ph) : { at: "haus" as Place, does: "" };
       const target = this.placeTile(n, step.at);
       const goal = target ?? { x: n.home.x, y: n.home.y };
       if (!n.path.length) {
