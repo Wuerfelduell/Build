@@ -4,6 +4,7 @@ import { newRun, doBrew, advance, deliver, addTheory, theoryStatus, lightLamp, l
 import { brew, observe } from "../src/magic/index.ts";
 import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
 import { BALANCE } from "../src/game/balance.ts";
+import { lampCandidates } from "../src/magic/generate/fog.ts";
 
 const content = loadContent();
 const world = generateCheckedWorld("TEST-1").world;
@@ -59,9 +60,9 @@ describe("run", () => {
     // brute-force a lamp fuel from the stock with a little help
     for (const m of world.materials.filter((x) => x.ring === 0)) s.stock[m.id] = 50;
     let lit = false;
-    outer: for (const a of world.materials.filter((x) => x.ring === 0)) for (const b of world.materials.filter((x) => x.ring === 0)) {
-      const r = doBrew(s, { steps: [{ material: a.id, dose: 1, process: "none" }, { material: b.id, dose: 1, process: "none" }], vessel: "iron" });
-      if (r.ok && r.potion && r.potion.effect === "ward" && lampTest(s, r.potion, "iron", { ...conditions(s), phase: "night" })) { const l = lightLamp(s, r.potion.id, "iron"); if (l.ok) { lit = true; break outer; } }
+    for (const e of lampCandidates(world, 0)) {
+      const r = doBrew(s, { steps: [...e.steps], vessel: e.vessel });
+      if (r.ok && r.potion && lampTest(s, r.potion, e.vessel, { ...conditions(s), phase: "night" })) { const l = lightLamp(s, r.potion.id, e.vessel); if (l.ok) { lit = true; break; } }
     }
     expect(lit).toBe(true);
     // Fog tongues may still creep in, so compare with the same night without the lamp
@@ -221,6 +222,24 @@ describe("selling bottles", () => {
     expect(sellPotions(s, [...ids, 99999])).toBe(expected);
     expect(s.coins).toBe(coins + expected);
     expect(s.potions.length).toBe(0);
+  });
+});
+
+describe("seeds at the Krämer", () => {
+  it("sells one seed of every open garden plant, never one of a closed ring", async () => {
+    const { seedsForSale, seedPrice, buySeed } = await import("../src/game/run.ts");
+    const s = newRun("TEST-1", content, { world });
+    const plants = seedsForSale(s);
+    expect(plants.length).toBeGreaterThan(0);
+    expect(plants.every((m) => m.plant && m.ring <= s.ring)).toBe(true);
+    const m = plants[0]!, before = s.stock[m.id] ?? 0;
+    s.coins = seedPrice(s, m.id);
+    expect(buySeed(s, m.id)).toBe(true);
+    expect(s.stock[m.id]).toBe(before + 1);
+    expect(s.coins).toBe(0);
+    expect(buySeed(s, m.id)).toBe(false); // no coins left
+    const closed = world.materials.find((x) => x.plant && x.ring > s.ring);
+    if (closed) { s.coins = 99; expect(buySeed(s, closed.id)).toBe(false); }
   });
 });
 

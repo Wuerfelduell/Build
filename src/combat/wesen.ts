@@ -26,7 +26,13 @@ export type Behaviour =
   /** It thins out: your strikes and thrown potions pass through it this round, only smoke still clings. One blow. */
   | "schwinden"
   /** One blow that leaves a curse on you (the creature's `curse`). */
-  | "fluch";
+  | "fluch"
+  /** Shards turn towards you: a potion thrown this round flies back at you. Enthüllt sees through it. One blow. */
+  | "spiegeln"
+  /** Its blows drink your concentration: each one that lands takes KAMPF.zehrAp Sammlung. Verstummt stops it. */
+  | "zehren"
+  /** A flurry: KAMPF.wuetenExtra more blows at KAMPF.wuetenMult damage, quick rhythm. Parry them all for a counter-strike. Gebunden stops it. */
+  | "wueten";
 
 export type Shift = "none" | "flip" | "wake" | "grow" | "mimic";
 
@@ -81,18 +87,23 @@ export const INTENT_TEXT: Record<Behaviour, string> = {
   saugen: "{Name} öffnet sich. Es will von dir trinken.",
   schwinden: "{Name} wird dünn. Du siehst durch es hindurch.",
   fluch: "{Name} flüstert etwas, das wie dein Name klingt.",
+  spiegeln: "{Name} dreht sich, und plötzlich siehst du dich selbst darin. Was du jetzt wirfst, kommt zu dir zurück.",
+  zehren: "{Name} atmet ein, und du spürst, wie deine Gedanken zu ihm hinüberziehen.",
+  wueten: "{Name} zuckt und zittert. Gleich schlägt es wild um sich.",
 };
 
 /** Attack names per behaviour, shown when the creature attacks; "schlag" uses the kind's own `strike` if it has one. */
 export const ATTACK_NAME: Record<Behaviour, string> = {
   schlag: "Schlag", sammeln: "Holt aus", schwer: "Mit aller Kraft", haut: "Hieb aus der Kruste", ruf: "Ruf in den Nebel",
   saugen: "Trinkender Griff", schwinden: "Durchscheinender Hieb", fluch: "Flüsterhieb",
+  spiegeln: "Spiegelstoß", zehren: "Zehrender Griff", wueten: "Wüten",
 };
 
 /** Short form of the telegraph for the UI chip. */
 export const INTENT_SHORT: Record<Behaviour, string> = {
   schlag: "Angriff", sammeln: "Holt aus", schwer: "Schwerer Schlag", haut: "Kruste", ruf: "Ruft",
   saugen: "Saugt", schwinden: "Schwindet", fluch: "Fluch",
+  spiegeln: "Spiegelt", zehren: "Zehrt", wueten: "Wütet",
 };
 
 export const BESTIARY: readonly KindDef[] = [
@@ -127,14 +138,14 @@ export const BESTIARY: readonly KindDef[] = [
     intro: "Jedes Geräusch, das du machst, kommt einen Atemzug später von ihm zurück.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 2, ruf: 2 }, text: "" },
-      { at: 0.5, shift: "wake", behaviours: { schlag: 2, ruf: 1, fluch: 1 }, text: "{Name} spricht jetzt mit deiner Stimme." },
+      { at: 0.5, shift: "wake", behaviours: { schlag: 2, ruf: 1, fluch: 1, zehren: 1 }, text: "{Name} spricht jetzt mit deiner Stimme." },
     ],
   },
   {
     id: "lichtfresserin", name: "die Lichtfresserin", strike: "Dunkler Saum", rings: [1, 2], hp: 0.7, dmg: 1.2,
     intro: "Wo sie steht, wird es dunkel. Nur ihr Saum leuchtet, mit dem Licht, das sie gefressen hat.",
     phases: [
-      { at: 1, shift: "none", behaviours: { schlag: 2, schwinden: 2 }, text: "" },
+      { at: 1, shift: "none", behaviours: { schlag: 2, schwinden: 2, zehren: 1 }, text: "" },
       { at: 0.5, shift: "flip", behaviours: { schlag: 2, schwinden: 1, sammeln: 1 }, text: "{Name} spuckt das Licht wieder aus. Es hat jetzt eine andere Farbe." },
     ],
   },
@@ -144,7 +155,7 @@ export const BESTIARY: readonly KindDef[] = [
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 2, saugen: 2 }, text: "" },
       { at: 0.6, shift: "grow", behaviours: { saugen: 2, sammeln: 1 }, text: "{Name} wird größer, je mehr er frisst." },
-      { at: 0.25, shift: "none", behaviours: { schlag: 3, saugen: 1 }, attacks: 1, text: "{Name} ist verzweifelt. Er schlägt wild um sich." },
+      { at: 0.25, shift: "none", behaviours: { schlag: 2, saugen: 1, wueten: 2 }, text: "{Name} ist verzweifelt. Er schlägt wild um sich." },
     ],
   },
   // ---------- Ring 2: weather and moon change them, prepare per night ----------
@@ -162,7 +173,7 @@ export const BESTIARY: readonly KindDef[] = [
     intro: "Er dreht sich zu dir. Es dauert lange, bis du merkst, dass er kein Gesicht hat.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 2, schwinden: 1, fluch: 1 }, text: "" },
-      { at: 0.5, shift: "mimic", behaviours: { schlag: 2, sammeln: 1, haut: 1 }, text: "{Name} hat jetzt ein Gesicht. Es ist deins." },
+      { at: 0.5, shift: "mimic", behaviours: { schlag: 2, sammeln: 1, haut: 1, spiegeln: 1 }, text: "{Name} hat jetzt ein Gesicht. Es ist deins." },
     ],
   },
   {
@@ -170,7 +181,7 @@ export const BESTIARY: readonly KindDef[] = [
     intro: "Ein dürrer Mann mit zu vielen Fingern. Er zählt sie ab, immer wieder, und bei jeder Zahl kerbt er sich in den Arm.",
     phases: [
       { at: 1, shift: "none", behaviours: { sammeln: 2, schlag: 1, fluch: 1 }, text: "" },
-      { at: 0.5, shift: "grow", behaviours: { sammeln: 2, haut: 1, schlag: 1 }, text: "{Name} hat sich verzählt. Er fängt von vorn an, schneller." },
+      { at: 0.5, shift: "grow", behaviours: { sammeln: 2, haut: 1, schlag: 1, wueten: 1 }, text: "{Name} hat sich verzählt. Er fängt von vorn an, schneller." },
     ],
   },
   // ---------- Ring 3: exceptions, mimics, doubt your assumptions ----------
@@ -180,7 +191,7 @@ export const BESTIARY: readonly KindDef[] = [
     phases: [
       { at: 1, shift: "none", behaviours: { ruf: 2, schlag: 1, haut: 1 }, text: "" },
       { at: 0.6, shift: "grow", behaviours: { schlag: 2, sammeln: 1, ruf: 1 }, text: "Der Strick um {name} reißt. Was herausfällt, kriecht weiter." },
-      { at: 0.3, shift: "flip", behaviours: { schlag: 2, saugen: 1 }, text: "{Name} bricht sich selbst die Glieder und setzt sie falsch herum wieder ein." },
+      { at: 0.3, shift: "flip", behaviours: { schlag: 2, saugen: 1, wueten: 2 }, text: "{Name} bricht sich selbst die Glieder und setzt sie falsch herum wieder ein." },
     ],
   },
 
@@ -191,7 +202,7 @@ export const BESTIARY: readonly KindDef[] = [
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 2, saugen: 1 }, text: "" },
       { at: 0.66, shift: "grow", behaviours: { sammeln: 2, schlag: 1 }, text: "{Name} zieht den Brunnen hinter sich her. Das Wasser steigt dir bis an die Knöchel." },
-      { at: 0.33, shift: "flip", behaviours: { saugen: 2, schlag: 1, sammeln: 1 }, text: "Das Gesicht von {name} kehrt sich nach innen. Sie riecht jetzt nach etwas anderem." },
+      { at: 0.33, shift: "flip", behaviours: { saugen: 2, schlag: 1, sammeln: 1, wueten: 1 }, text: "Das Gesicht von {name} kehrt sich nach innen. Sie riecht jetzt nach etwas anderem." },
     ],
   },
   {
@@ -199,37 +210,37 @@ export const BESTIARY: readonly KindDef[] = [
     intro: "Ihr Mund steht weit offen, aber es kommt nichts heraus. Die Geräusche ringsum laufen in ihn hinein.",
     phases: [
       { at: 1, shift: "none", behaviours: { ruf: 2, schlag: 2 }, text: "" },
-      { at: 0.66, shift: "wake", behaviours: { fluch: 2, schlag: 1, ruf: 1 }, text: "{Name} hat deine Schritte geschluckt. Du hörst dich selbst nicht mehr gehen." },
+      { at: 0.66, shift: "wake", behaviours: { fluch: 2, schlag: 1, ruf: 1, zehren: 2 }, text: "{Name} hat deine Schritte geschluckt. Du hörst dich selbst nicht mehr gehen." },
       { at: 0.33, shift: "grow", behaviours: { sammeln: 2, schlag: 1 }, text: "{Name} schreit. Es ist der Schrei von allen, die sie geschluckt hat." },
     ],
   },
   {
-    id: "kraehenmutter", name: "die Krähenmutter", strike: "Krähenschwarm", rings: [2, 2], boss: true, hp: 2.4, dmg: 1.05, curse: "faeule",
+    id: "kraehenmutter", name: "die Krähenmutter", strike: "Krähenschwarm", rings: [2, 2], boss: true, hp: 2.4, dmg: 0.85, curse: "faeule",
     intro: "Erst die Krähen, hunderte, still. Dann sie, und alle drehen den Kopf zu dir.",
     phases: [
-      { at: 1, shift: "none", behaviours: { ruf: 2, schlag: 1, schwinden: 1 }, text: "" },
+      { at: 1, shift: "none", behaviours: { ruf: 2, schlag: 1, schwinden: 1, wueten: 1 }, text: "" },
       { at: 0.66, shift: "flip", behaviours: { haut: 1, schlag: 2, fluch: 1 }, text: "{Name} hüllt sich in ihre Federn. Darunter ist sie anders." },
       { at: 0.33, shift: "wake", behaviours: { sammeln: 1, saugen: 2, schlag: 1 }, text: "Die Krähen fallen tot vom Himmel. {Name} hat sie gefressen." },
     ],
   },
   {
-    id: "spiegelmann", name: "der Spiegelmann", strike: "Scherbenhieb", rings: [3, 3], boss: true, hp: 2.5, dmg: 1.05, curse: "taub",
+    id: "spiegelmann", name: "der Spiegelmann", strike: "Scherbenhieb", rings: [3, 3], boss: true, hp: 2.0, dmg: 0.8, curse: "taub",
     intro: "Eine Gestalt aus Spiegelscherben. In jeder Scherbe stehst du, nur ein bisschen falsch.",
     phases: [
-      { at: 1, shift: "none", behaviours: { fluch: 2, schwinden: 1, schlag: 1 }, text: "" },
+      { at: 1, shift: "none", behaviours: { fluch: 2, schwinden: 1, schlag: 1, spiegeln: 2 }, text: "" },
       { at: 0.66, shift: "mimic", behaviours: { schlag: 2, haut: 1, sammeln: 1 }, text: "Die Scherben von {name} drehen sich zu dir. Jetzt ist er wie du." },
-      { at: 0.33, shift: "flip", behaviours: { saugen: 1, sammeln: 1, schlag: 2 }, text: "{Name} zerspringt und setzt sich verkehrt herum wieder zusammen." },
+      { at: 0.33, shift: "flip", behaviours: { saugen: 1, sammeln: 1, schlag: 2, spiegeln: 1 }, text: "{Name} zerspringt und setzt sich verkehrt herum wieder zusammen." },
     ],
   },
   // Ring 4: the end of the fog (hidden axis revealed). Uses Ring 3 numbers until Ring 4 exists.
   {
-    id: "nebelkern", name: "der Nebelkern", strike: "Nebelfinger", rings: [4, 4], boss: true, hp: 2.3, dmg: 0.8, curse: "taub", axes: 1,
+    id: "nebelkern", name: "der Nebelkern", strike: "Nebelfinger", rings: [4, 4], boss: true, hp: 1.7, dmg: 0.6, curse: "taub", axes: 1,
     intro: "Eine Kugel aus Nebel mit einem dunklen Kern. Aus ihr tauchen Gesichter auf, und du kennst einige davon.",
     phases: [
       { at: 1, shift: "none", behaviours: { ruf: 2, schlag: 1, fluch: 1 }, text: "" },
       { at: 0.75, shift: "wake", behaviours: { schwinden: 1, haut: 1, schlag: 2 }, text: "Ein Gesicht aus Letzthof löst sich aus {name}. Es ruft deinen Namen." },
-      { at: 0.5, shift: "mimic", behaviours: { sammeln: 2, saugen: 1, schlag: 1 }, text: "{Name} hat sich gemerkt, was du getrunken hast." },
-      { at: 0.25, shift: "flip", behaviours: { schlag: 2, saugen: 1, sammeln: 1 }, text: "Der Kern bricht auf. Darin ist nichts. Es kämpft trotzdem weiter." },
+      { at: 0.5, shift: "mimic", behaviours: { sammeln: 2, saugen: 1, schlag: 1, spiegeln: 1 }, text: "{Name} hat sich gemerkt, was du getrunken hast." },
+      { at: 0.25, shift: "flip", behaviours: { schlag: 2, saugen: 1, sammeln: 1, wueten: 1 }, text: "Der Kern bricht auf. Darin ist nichts. Es kämpft trotzdem weiter." },
     ],
   },
 ];

@@ -30,6 +30,8 @@ export const BALANCE = {
   /** Krämer buys bottles: coins for one without a sign (träge) and one with a sign. */
   sellPlain: 1,
   sellSigned: 2,
+  /** Seeds at the Krämer, by rarity (a plant brewed away can always be sown again). */
+  seedPrice: { common: 2, uncommon: 3, rare: 5 } as Record<"common" | "uncommon" | "rare", number>,
   /** Days before a plain request (no story, no path) can come again, once every fresh one has been taken. */
   repeatAfterDays: 4,
   /** Nachfragen: how often per request and day a villager tells something new. */

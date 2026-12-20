@@ -43,3 +43,33 @@
 .stock-list {gap:6px}
 .stock-list .chip {padding:4px 10px 4px 5px; gap:4px}
 .stock-list .chip .icon.pix {width:28px; height:28px; margin-right:.15rem}
+
+/* ---- Codex order 12: notebook art (public/art/notizbuch) ---- */
+/* The page: a bound notebook frame around the ruled paper; the binding stays in the fixed corners */
+.notebook-page {border:16px solid transparent; border-image:url(/art/notizbuch/buch_seite.png) 16 / 16px / 0 stretch; border-radius:0; background-clip:padding-box; padding:6px 8px 10px 14px; image-rendering:pixelated}
+.notebook-comparison {position:relative}
+/* Section headings get a hand-drawn rule under them; the three rules take turns */
+.page-inner>h3, .overview>h3 {padding-bottom:12px; background:url(/art/notizbuch/buch_trenner_01.png) left bottom / auto 10px no-repeat; image-rendering:pixelated}
+.page-inner>h3:nth-of-type(2), .overview>h3:nth-of-type(2) {background-image:url(/art/notizbuch/buch_trenner_03.png)}
+.overview>h3:nth-of-type(3) {background-image:url(/art/notizbuch/buch_trenner_02.png)}
+/* Empty pages: an inkwell waiting */
+.notebook .empty {display:flex; align-items:center; gap:8px}
+.notebook .empty::before {content:""; flex:none; width:32px; height:32px; background:url(/art/notizbuch/buch_tintenfass.png) center / contain no-repeat; image-rendering:pixelated; opacity:.85}
+/* The open notebook page's tab wears the red bookmark */
+.notebook .subtabs button {position:relative}
+.notebook .subtabs button.on::after {content:""; position:absolute; top:-6px; right:6px; width:8px; height:18px; background:url(/art/notizbuch/buch_lesezeichen.png) center / contain no-repeat; image-rendering:pixelated; pointer-events:none}
+
+/* Sense marks under a finding and in the comparison */
+.sinne {display:flex; flex-wrap:wrap; gap:3px; margin-top:2px}
+img.sinn {width:24px; height:24px; image-rendering:pixelated; flex:none; opacity:.8}
+img.sinn.stark {opacity:1; filter:drop-shadow(0 0 3px rgba(240,220,150,.35))}
+.comparison td img.sinn {width:20px; height:20px; vertical-align:middle; margin-right:4px}
+
+/* Theory stamps: the ink stamp in front of the word */
+.stamp {display:inline-flex; align-items:center; gap:6px; border:0; padding:0 4px 0 0}
+.stamp::before {content:""; flex:none; width:32px; height:32px; background:center / contain no-repeat; image-rendering:pixelated; transform:rotate(-8deg)}
+.stamp.status-bewiesen::before {background-image:url(/art/notizbuch/stempel_bewiesen.png)}
+.stamp.status-widerlegt::before {background-image:url(/art/notizbuch/stempel_widerlegt.png)}
+.stamp.status-gestützt::before {background-image:url(/art/notizbuch/stempel_vermutet.png)}
+.stamp.status-ungeprüft::before {background-image:url(/art/notizbuch/stempel_offen.png)}
+.law .stamp::before {transform:rotate(6deg)}

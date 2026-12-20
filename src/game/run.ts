@@ -686,6 +686,25 @@ export function buyInstrument(s: RunState, ch: Channel): boolean {
 /** What the Krämer pays for a bottle. */
 export const sellPrice = (p: Potion): number => (p.effect ? BALANCE.sellSigned : BALANCE.sellPlain);
 
+/** The plants the Krämer has seeds of: every garden plant of the rings open so far. */
+export function seedsForSale(s: RunState) {
+  return s.world.materials.filter((m) => m.plant && m.ring <= s.ring);
+}
+export function seedPrice(s: RunState, id: string): number {
+  const m = s.world.materials.find((x) => x.id === id);
+  return m ? BALANCE.seedPrice[m.rarity] : Infinity;
+}
+/** Buy one seed (one unit of the plant, to sow). */
+export function buySeed(s: RunState, id: string): boolean {
+  if (blockiert(s, "kraemer")) return false;
+  if (!seedsForSale(s).some((m) => m.id === id)) return false;
+  const price = seedPrice(s, id);
+  if (s.coins < price) return false;
+  s.coins -= price;
+  s.stock[id] = (s.stock[id] ?? 0) + 1;
+  return true;
+}
+
 /** Sell bottles to the Krämer (clears out the shelf of failed tries; a few coins). Returns the coins earned. */
 export function sellPotions(s: RunState, ids: readonly number[]): number {
   if (blockiert(s, "kraemer")) return 0;

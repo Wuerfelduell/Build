@@ -1,8 +1,9 @@
 // Leitfaden box (top left, under the HUD): the goal, the next step, tonight's fog. Plus the welcome page on the very
 // first start and the help page (H). Rules come from src/game/leitfaden.ts; this only draws them.
 import { naechsterSchritt, nachtVorschau } from "../game/leitfaden.ts";
-import { wetterMorgen } from "../game/run.ts";
-import { WEATHER_LABEL } from "../magic/index.ts";
+import { day, wetterMorgen } from "../game/run.ts";
+import { MOON_LABEL, WEATHER_LABEL } from "../magic/index.ts";
+import { moonOf } from "../game/clock.ts";
 import { BALANCE } from "../game/balance.ts";
 import { STATIONEN } from "../game/stationen.ts";
 import { schritteErledigt, schritteFertig, schritteFuer, type NachtBericht } from "../game/einstieg.ts";
@@ -58,7 +59,7 @@ export class Leitfaden {
     this.last = key;
     const danger = s.fog + Math.max(0, v.delta) >= BALANCE.fogLossLevel - 2;
     const night = h("p", `lf-nacht ${v.delta > 0 ? (danger ? "danger" : "rise") : "fall"}`,
-      h("strong", "", v.delta === 0 ? "Heute Nacht: der Nebel steht still" : `Heute Nacht: Nebel ${sign}`), v.zungen ? " (und Nebelzungen)" : "", v.hausFaellt ? h("span", "danger", " · ein Haus am Rand fällt") : null, h("span", "dim small", ` · morgen ${WEATHER_LABEL[wetterMorgen(s)]}`));
+      h("strong", "", v.delta === 0 ? "Heute Nacht: der Nebel steht still" : `Heute Nacht: Nebel ${sign}`), v.zungen ? " (und Nebelzungen)" : "", v.hausFaellt ? h("span", "danger", " · ein Haus am Rand fällt") : null, h("span", "dim small", ` · morgen ${WEATHER_LABEL[wetterMorgen(s)]}${moonOf(day(s) + 1) !== moonOf(day(s)) ? ", " + MOON_LABEL[moonOf(day(s) + 1)] : ""}`));
     night.title = v.teile.join("\n");
     const fold = button(this.folded ? "Leitfaden ▸" : "▾", () => this.toggle(), { cls: "lf-fold", title: "Leitfaden ein- und ausklappen (G)" });
     if (this.folded) { this.box.replaceChildren(h("div", "lf-head", fold, night)); return; }

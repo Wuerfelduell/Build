@@ -399,29 +399,173 @@
   },
   "_nachtzeichen": {
     "_info": "Nachtzeichen: einmal pro Nacht zeigt das Dorf auf ein Geheimnis, das du noch nicht kennst. Ein Satz, unheimlich, zeigt auf Person, Ort oder Stunde, verrät nichts.",
-    "bewohner:agnes-ruoff#woher": "Am Nebelrand steht jemand und sieht hinaus, als suche er ein Dorf, das dort nicht mehr ist. Als du hinsiehst, ist es Agnes. Sie geht in der Abenddämmerung immer dorthin.",
-    "bewohner:agnes-ruoff#die-kinder": "Aus dem Haus der Hebamme hörst du leises Zählen. Bei elf hört es auf. Dann fängt es von vorn an.",
-    "bewohner:ambros-zehnder#die-glocke": "Von irgendwo unten, tief, schlägt etwas. Einmal. In der Kapelle geht ein Licht an.",
-    "bewohner:ambros-zehnder#die-seiten": "In der Kapelle kniet jemand in der Dämmerung vor dem Altar, immer an derselben Stelle. Der Stein dort ist blanker als die anderen.",
-    "bewohner:gerlinde-haas#das-wasser": "Im Morgengrauen kippt jemand den ersten Eimer aus dem Brunnen in die Gosse. Das Wasser dampft nicht. Es riecht nach Eisen.",
-    "bewohner:gerlinde-haas#das-schankbuch": "In der Schänke brennt die letzte Kerze. Jemand schreibt. Die Feder kratzt, bis die Kerze aus ist.",
-    "bewohner:hieronymus-strobl#das-urteil": "Aus der Schänke hörst du eine trockene Stimme, die nachts laut etwas vorliest. Aktenzeichen. Daten. Ein Urteil.",
-    "bewohner:hieronymus-strobl#die-zweite-abschrift": "Hieronymus geht im Schlaf über den Platz und murmelt Ortsnamen. Bei einem bleibt er stehen und schüttelt den Kopf.",
-    "bewohner:jost-imhof#die-karten": "Hinter dem Küchenfenster der Imhofs zeichnet ein Finger Linien in den Lehmboden. Langsam. Genau. Mit geschlossenen Augen.",
-    "bewohner:jost-imhof#der-andere": "Am Tor steht in der Dämmerung ein Mann und sieht in den Nebel. Im Nebel steht einer, genauso groß, und sieht zurück.",
-    "bewohner:kaspar-imhof#der-pfiff": "Im ersten Licht pfeift jemand am Nebelrand nach den Ziegen. Eine kommt aus dem Weißen zurück. Ihr Fell ist trocken.",
-    "bewohner:kaspar-imhof#der-schatten": "Bei den Beeten geht der Junge in der Dämmerung nach Hause. Sein Schatten bleibt noch einen Augenblick stehen.",
-    "bewohner:kunigunde-pfister#das-kleine-brot": "Aus der Backstube kommt im Morgengrauen ein Geräusch, wie wenn jemand eine Ofentür von innen verriegelt.",
-    "bewohner:kunigunde-pfister#das-mehl": "Vor dem Krämerladen riecht die Bäckerin in der Dämmerung an einem Mehlsack, lange, und bekreuzigt sich dann.",
-    "bewohner:leonhard-eisele#die-schwelle": "Aus der Schmiede kommt im Morgengrauen ein einzelner Hammerschlag. Jeden Morgen genau einer.",
-    "bewohner:leonhard-eisele#die-tueren": "Am Rand, bei einem Haus, das schief steht, schlägt in der Dämmerung jemand Nägel in eine Tür. Von außen.",
-    "bewohner:mechthild-raitz#der-docht": "Das Mädchen mit der Laterne sitzt in der Kapelle und sieht hinein. Die Laterne brennt nicht. Sie hat nie gebrannt.",
-    "bewohner:mechthild-raitz#ihr-dorf": "In der Kapelle zählt jemand nachts Lampen auf, die es hier nicht gibt. Bei einer stockt die Stimme.",
-    "bewohner:ottilie-brandauer#die-ware": "Im Morgengrauen geht die Krämerin mit einem leeren Korb an den Nebelrand. Später kommt sie mit einem vollen zurück.",
-    "bewohner:ottilie-brandauer#der-gruene-wagen": "Im Laden der Krämerin hängt ein Paar alte Handschuhe an einem Nagel. Grün verfärbt. Sie fasst sie nie an.",
-    "bewohner:walburga-imhof#der-mann": "Im Haus Imhof sitzt die Bäuerin nachts wach neben ihrem Mann und sieht auf seine Hände.",
-    "bewohner:walburga-imhof#das-halbe-brot": "Am Nebelrand liegt im Morgengrauen ein halbes Brot. Unberührt. Daneben stehen Fußspuren, die zum Dorf zurückführen.",
-    "bewohner:wendelin-faehr#der-letzte-fahrgast": "Im Haus des Fährmanns sind nachts zwei Stimmen zu hören. Eine davon antwortet nie.",
-    "bewohner:wendelin-faehr#die-muenzen": "Auf dem Friedhof kniet im ersten Licht der Fährmann zwischen den Gräbern und sammelt etwas auf, das klimpert."
+    "bewohner:agnes-ruoff#woher": [
+      "Am Nebelrand steht jemand und sieht hinaus, als suche er ein Dorf, das dort nicht mehr ist. Als du hinsiehst, ist es Agnes. Sie geht in der Abenddämmerung immer dorthin.",
+      "Bei Abend siehst du Agnes am Nebelrand die Hand heben, als grüße sie jemanden über einen Gartenzaun.",
+      "Wo Agnes in der Dämmerung am Rand steht, riechst du für einen Atemzug Herdrauch und hörst Geschirr klappern.",
+      "Wenn du dich abends hinter die Hebamme stellst, hörst du aus dem Weißen ein ganzes Dorf zu Bett gehen.",
+      "Am Rand siehst du im letzten Licht deine Atemwolke an Agnes vorbeiziehen und wartest vergebens auf ihre."
+    ],
+    "bewohner:agnes-ruoff#die-kinder": [
+      "Aus dem Haus der Hebamme hörst du leises Zählen. Bei elf hört es auf. Dann fängt es von vorn an.",
+      "Aus dem Haus der Hebamme hörst du am hellen Tag ein Wiegenlied, immer nur bis zur selben Stelle.",
+      "Mittags siehst du bei Agnes durchs Fenster, wie ihre Hand am Hals ein Stück weiterrückt, jedes Mal, wenn drinnen einer aufschreit.",
+      "Wenn du tagsüber bei der Hebamme anklopfst, zählt sie hinter der Tür erst leise zu Ende.",
+      "Bei Agnes im Haus hörst du am Tag zwischen zwei trockenen Knacken ein ganz leises „Du auch“."
+    ],
+    "bewohner:ambros-zehnder#die-glocke": [
+      "Von irgendwo unten, tief, schlägt etwas. Einmal. In der Kapelle geht ein Licht an.",
+      "Nachts spürst du die Bank in der Kapelle unter dir zittern, und Ambros hebt einen Finger.",
+      "Wenn du nachts unter dem leeren Glockenstuhl stehst, hörst du Ambros dem Brunnenplatz zugewandt „Noch einmal“ flüstern.",
+      "In der Kapelle siehst du nachts den Mesner mit beiden Händen die Ohren zuhalten, lange bevor du selbst etwas hörst.",
+      "Mitten in der Nacht klingt das Wasser in deinem Eimer, und drüben reißt Ambros die Kapellentür auf."
+    ],
+    "bewohner:ambros-zehnder#die-seiten": [
+      "In der Kapelle kniet jemand in der Dämmerung vor dem Altar, immer an derselben Stelle. Der Stein dort ist blanker als die anderen.",
+      "Beim letzten Licht hörst du es in der Kapelle unter der flachen Hand des Mesners rascheln.",
+      "Wenn du im Abendgrau zum Altar trittst, schiebt Ambros sein Knie über eine schmale helle Fuge.",
+      "Am Abend siehst du in der Kapelle einen dünnen Staubstreifen am Altar, der sich bei jedem Atemzug des Mesners hebt.",
+      "In der Dämmerung riechst du dort, wo Ambros vor dem Altar kniet, denselben Moder wie im Rücken deines Lehrbuchs."
+    ],
+    "bewohner:gerlinde-haas#das-wasser": [
+      "Im Morgengrauen kippt jemand den ersten Eimer aus dem Brunnen in die Gosse. Das Wasser dampft nicht. Es riecht nach Eisen.",
+      "Im Morgengrauen hörst du Gerlinde am Brunnen würgen, noch ehe der Eimer oben ist.",
+      "Wenn du früh zur Winde greifst, hat die Wirtin schon die Hand am Seil und den Blick auf der Gosse.",
+      "Beim ersten Hahnenschrei siehst du am Brunnen, wie Gerlinde den Rand des Eimers mit dem Ärmel blank reibt.",
+      "Im ersten Licht schmeckst du am Brunnen schon beim Einatmen den Rost, und Gerlinde hält sich die Nase zu."
+    ],
+    "bewohner:gerlinde-haas#das-schankbuch": [
+      "In der Schänke brennt die letzte Kerze. Jemand schreibt. Die Feder kratzt, bis die Kerze aus ist.",
+      "Wenn du nachts vor der Schänke husten musst, hört drinnen die Feder auf zu kratzen.",
+      "Im letzten Kerzenschein der Schänke siehst du die Wirtin lautlos deinen Mund beim Reden nachmachen.",
+      "Nachts hörst du in der leeren Schänke Gerlinde denselben halben Satz mit drei verschiedenen Stimmen vorsagen.",
+      "Durch den Spalt im Laden der Schänke siehst du nachts, wie Gerlinde eine Seite mit der Hand verdeckt, sobald ein Brett knarrt."
+    ],
+    "bewohner:hieronymus-strobl#das-urteil": [
+      "Aus der Schänke hörst du eine trockene Stimme, die nachts laut etwas vorliest. Aktenzeichen. Daten. Ein Urteil.",
+      "Wenn du nachts ans Hinterzimmer der Schänke trittst, riechst du heißes Wachs und hörst den Schreiber um Ruhe bitten.",
+      "Im Kerzenschein siehst du nachts hinter der Schänke einen schmalen trockenen Fleck am sonst ganz beschlagenen Fenster des Schreibers.",
+      "Nachts hörst du Hieronymus im Hinterzimmer der Schänke Blatt um Blatt wenden und jedes Mal eine Handvoll Leute aufstehen.",
+      "Beim Blick ins Hinterzimmer der Schänke siehst du nachts den Schreiber die Kerze hinter ein einziges Blatt halten."
+    ],
+    "bewohner:hieronymus-strobl#die-zweite-abschrift": [
+      "Hieronymus geht im Schlaf über den Platz und murmelt Ortsnamen. Bei einem bleibt er stehen und schüttelt den Kopf.",
+      "Wenn du in der Abenddämmerung am Krämerladen lauschst, hörst du Hieronymus einen Namen buchstabieren, den du täglich aussprichst.",
+      "Bei Ladenschluss siehst du den Schreiber neben Ottilie mit je einem Finger in zwei Büchern dieselbe Stelle suchen.",
+      "Am Krämerfenster hörst du abends zwischen lauter Namen den Schreiber dreimal „Schreibfehler“ sagen.",
+      "Früh im Hinterzimmer der Schänke siehst du, wie Hieronymus zwei Blätter gegen das Fenster legt und bei der letzten Zeile erbleicht."
+    ],
+    "bewohner:jost-imhof#die-karten": [
+      "Hinter dem Küchenfenster der Imhofs zeichnet ein Finger Linien in den Lehmboden. Langsam. Genau. Mit geschlossenen Augen.",
+      "Im ersten Licht siehst du durch das Küchenfenster der Imhofs, wie Jost auf den Knien rückwärts zur Tür rutscht.",
+      "Wenn du im Morgengrauen bei den Imhofs eintrittst, riecht die Küche nach frisch umgegrabenem Weg.",
+      "Noch vor dem Frühstück hörst du Jost in der Küche bei jedem Wisch mit dem Ärmel eine andere Entfernung murmeln.",
+      "Am Morgen erkennst du zu Josts Füßen im Küchenboden die Biegung, an der du dich draußen beinahe verläufst."
+    ],
+    "bewohner:jost-imhof#der-andere": [
+      "Am Tor steht in der Dämmerung ein Mann und sieht in den Nebel. Im Nebel steht einer, genauso groß, und sieht zurück.",
+      "Wenn du Jost bei Abend am Tor grüßt, dreht er sich erst beim zweiten Gruß um, und der kommt von draußen.",
+      "In der Dämmerung hörst du vor dem Tor eine Axt ins Holz fahren, während Jost seine schon schultert.",
+      "Am Tor siehst du Jost im letzten Licht die Mütze ziehen und lange warten, ehe er sie wieder aufsetzt.",
+      "Beim Einnachten hörst du Jost am Tor ganz leise „Noch nicht“ sagen und einen Schritt zurücktreten."
+    ],
+    "bewohner:kaspar-imhof#der-pfiff": [
+      "Im ersten Licht pfeift jemand am Nebelrand nach den Ziegen. Eine kommt aus dem Weißen zurück. Ihr Fell ist trocken.",
+      "Im ersten Grau hörst du draußen am Rand ein helles Glöckchen, und Kaspar hält den übrigen Ziegen die Schellen still.",
+      "Wenn du bei Tagesanbruch am Nebelrand die Herde zählst, presst Kaspar zwei Finger an die Lippen.",
+      "Noch ehe du morgens am Rand die Ziegen siehst, hörst du Kaspar einen einzigen Ton immer leiser wiederholen.",
+      "Wo der Tau am Nebelrand noch steht, siehst du früh den Hirtenbuben mit der hohlen Hand am Ohr ins Weiße lauschen."
+    ],
+    "bewohner:kaspar-imhof#der-schatten": [
+      "Bei den Beeten geht der Junge in der Dämmerung nach Hause. Sein Schatten bleibt noch einen Augenblick stehen.",
+      "Im letzten Licht bei den Beeten siehst du Kaspar im Laufen immer wieder nach seinen Fersen sehen.",
+      "Wenn du abends am Beet stehen bleibst, hörst du Kaspar „Jetzt komm schon“ zum leeren Weg sagen.",
+      "Bei den Rüben siehst du in der Dämmerung, wie der Junge am Boden etwas mit dem Fuß anzuschieben versucht.",
+      "Beim Heimlaufen durch die Beete springt Kaspar abends über einen dunklen Fleck, der eben noch hinter ihm liegt."
+    ],
+    "bewohner:kunigunde-pfister#das-kleine-brot": [
+      "Aus der Backstube kommt im Morgengrauen ein Geräusch, wie wenn jemand eine Ofentür von innen verriegelt.",
+      "Wenn du früh vor der Backstube wartest, hörst du es hinter der Ofentür knuspern, ehe das erste Feuer brennt.",
+      "Im Morgengrauen siehst du Kunigunde vor dem kalten Ofen mit der hohlen Hand ein paar Krümel auffangen.",
+      "Noch vor dem Anheizen hörst du die Bäckerin mit der Wange an der Ofentür „Satt?“ fragen.",
+      "Beim ersten Licht zieht dir aus dem kalten Backofen ein warmer Hauch übers Gesicht, als seufze drinnen jemand."
+    ],
+    "bewohner:kunigunde-pfister#das-mehl": [
+      "Vor dem Krämerladen riecht die Bäckerin in der Dämmerung an einem Mehlsack, lange, und bekreuzigt sich dann.",
+      "Vor dem Krämerladen hörst du abends etwas Hartes über das Sieb der Bäckerin hüpfen.",
+      "Wenn Kunigunde bei Ladenschluss in den Sack greift, riechst du mitten auf der Straße nasse Graberde.",
+      "Beim letzten Licht siehst du vor Ottilies Laden, wie die Bäckerin nach jeder Handvoll ihre Finger spreizt und nachzählt.",
+      "In der Dämmerung hörst du am Krämerfenster ein feines Scharren aus dem Sack, den Kunigunde eben zubindet."
+    ],
+    "bewohner:leonhard-eisele#die-schwelle": [
+      "Aus der Schmiede kommt im Morgengrauen ein einzelner Hammerschlag. Jeden Morgen genau einer.",
+      "Im Morgengrauen siehst du Leonhard vor der Schmiede knien und mit der Fingerspitze von einem blanken Punkt zum nächsten hüpfen.",
+      "Wenn du früh in die Schmiede willst, hebt Leonhard deinen Fuß an und zählt darunter weiter.",
+      "Bei Tagesanbruch hörst du am Eingang der Schmiede ein leises Ticken, das aussetzt, sobald der Schmied den Finger hebt.",
+      "Im ersten Licht blitzt dir aus dem Türholz der Schmiede ein einzelner heller Kopf unter lauter schwarzen entgegen."
+    ],
+    "bewohner:leonhard-eisele#die-tueren": [
+      "Am Rand, bei einem Haus, das schief steht, schlägt in der Dämmerung jemand Nägel in eine Tür. Von außen.",
+      "Wenn du dem Schmied abends bis an den Rand folgst, hörst du es in seinem Beutel klimpern, auf dem Heimweg nicht mehr.",
+      "Am letzten Haus siehst du in der Dämmerung Leonhard das Ohr ans Holz legen und lange den Atem anhalten.",
+      "Bevor es dunkel wird, hörst du draußen am Rand den Hammer und in der Pause dazwischen eine Klinke gehen.",
+      "Beim letzten Licht siehst du den Schmied am schiefen Haus die Stiefel ausziehen, bevor er sich der Tür nähert."
+    ],
+    "bewohner:mechthild-raitz#der-docht": [
+      "Das Mädchen mit der Laterne sitzt in der Kapelle und sieht hinein. Die Laterne brennt nicht. Sie hat nie gebrannt.",
+      "Wenn du abends zur Kapelle hinaufschaust, schiebt sich Mechthild jedes Mal zwischen ihre Laterne und das Fenster.",
+      "Von der Leiter zum Glockenstuhl hörst du beim Eindunkeln etwas Hartes in der Laterne des Mädchens anschlagen.",
+      "Im letzten Licht siehst du oben in der Kapelle am Glas von Mechthilds Laterne einen kurzen weißen Strich.",
+      "Als du in der Dämmerung mit deinem Licht an die Kapellentür kommst, klappt Mechthild oben hastig den Mantel zu."
+    ],
+    "bewohner:mechthild-raitz#ihr-dorf": [
+      "In der Kapelle zählt jemand nachts Lampen auf, die es hier nicht gibt. Bei einer stockt die Stimme.",
+      "Nachts hörst du über den Balken der Kapelle ein Mädchen zählen, und bei der Pause hältst du selber die Luft an.",
+      "Wenn du nachts vom Glockenstuhl auf die Lichter schaust, zeigt Mechthild zum Schluss noch auf ein Stück blanken Nebel.",
+      "Oben in der Kapelle hörst du Mechthild nachts ein verschlafenes „Gleich“ sagen und erschrocken von vorn anfangen.",
+      "Nachts hörst du aus dem Glockenstuhl nach der Dreizehn nur noch ein gepresstes „Morgen“."
+    ],
+    "bewohner:ottilie-brandauer#die-ware": [
+      "Im Morgengrauen geht die Krämerin mit einem leeren Korb an den Nebelrand. Später kommt sie mit einem vollen zurück.",
+      "Früh am Nebelrand hörst du in Ottilies Korb Geschirr klirren, das du am Klang zu kennen glaubst.",
+      "Wenn du dich bei Tagesanbruch an den Rand stellst, siehst du die Krämerin über eine Schwelle steigen, wo nur Gras wächst.",
+      "Im ersten Grau hörst du die Krämerin am Rand anklopfen und gleich darauf das Knarren ihres Korbhenkels.",
+      "Beim Heimweg der Krämerin vom Nebelrand erkennst du im Morgenlicht an ihrem Ärmel einen Fetzen von einem vertrauten Vorhang."
+    ],
+    "bewohner:ottilie-brandauer#der-gruene-wagen": [
+      "Im Laden der Krämerin hängt ein Paar alte Handschuhe an einem Nagel. Grün verfärbt. Sie fasst sie nie an.",
+      "Bei Ladenschluss hörst du draußen ein Rad quietschen, und Ottilie fährt mit dem Lineal quer über die ganze Seite.",
+      "Wenn du tagsüber bei der Krämerin an der Waage stehst, siehst du, dass sie um einen einzigen alten Nagel herum Staub wischt.",
+      "Abends hörst du im Laden der Krämerin zwischen zwei Namen ein leises Schnalzen, wie man es für Pferde macht.",
+      "Noch lange nach Ladenschluss siehst du hinter dem Kammerfenster der Krämerin an der Wand den Schatten einer viel zu großen Hand."
+    ],
+    "bewohner:walburga-imhof#der-mann": [
+      "Im Haus Imhof sitzt die Bäuerin nachts wach neben ihrem Mann und sieht auf seine Hände.",
+      "Wenn du nachts am Haus der Imhofs vorbeigehst, hörst du Walburga ganz leise einen Namen üben.",
+      "Im Nachtlicht der Imhofs siehst du die Bäuerin auf der Bettkante die eigene Hand über eine schlafende halten.",
+      "Nachts hörst du bei den Imhofs einen Axtstiel an die Bettstatt stoßen, sooft der Schläfer sich rührt.",
+      "Durch den Fensterladen siehst du Walburga nachts im vollen Arbeitszeug dasitzen und auf einen ganz bestimmten Atemzug warten."
+    ],
+    "bewohner:walburga-imhof#das-halbe-brot": [
+      "Am Nebelrand liegt im Morgengrauen ein halbes Brot. Unberührt. Daneben stehen Fußspuren, die zum Dorf zurückführen.",
+      "Wenn du morgens am Grenzstein vorbeikommst, riechst du frische Kruste, und Walburga schüttelt ein Tuch aus.",
+      "Im ersten Licht siehst du die Bäuerin am Nebelrand ein Bündel ablegen und ein gleich großes wieder einwickeln.",
+      "Im Morgengrauen hörst du Walburga am Grenzstein mit der Zunge schnalzen, als locke sie etwas zum Fressen an.",
+      "Noch vor Sonnenaufgang siehst du am Rand die Bäuerin mit dem Daumen eine alte Schnittfläche prüfen."
+    ],
+    "bewohner:wendelin-faehr#der-letzte-fahrgast": [
+      "Im Haus des Fährmanns sind nachts zwei Stimmen zu hören. Eine davon antwortet nie.",
+      "Wenn du nachts an Wendelins Kahn klopfst, knarrt es hinten, lange bevor vorn das Schnarchen aussetzt.",
+      "Am Nordrand hörst du nachts den Fährmann im Schlaf um ein Stück Platz auf der Bank bitten.",
+      "Im Schein deiner Lampe siehst du nachts unter Wendelins Kahn am hinteren Ende das Gras ganz langsam flach werden.",
+      "Nachts riechst du am Kahn des Fährmanns nasse Kleider und hörst ein langsames Tropfen auf Holz."
+    ],
+    "bewohner:wendelin-faehr#die-muenzen": [
+      "Auf dem Friedhof kniet im ersten Licht der Fährmann zwischen den Gräbern und sammelt etwas auf, das klimpert.",
+      "Sobald es hell wird, siehst du auf dem Friedhof den Fährmann jedem kurzen Blinken mit den Augen folgen.",
+      "Wenn du im Morgengrauen bei den Gräbern stehst, hörst du den Alten etwas mit dem Daumennagel sauber kratzen.",
+      "Im ersten Grau hörst du Wendelin zwischen den Gräbern immer paarweise zählen.",
+      "Früh auf dem Friedhof siehst du im Tau neben jedem Knieabdruck des Fährmanns zwei kleine trockene Kreise."
+    ]
   }
 }

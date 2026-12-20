@@ -70,6 +70,13 @@ export const KAMPF = {
   /** Echoes called by "ruf": at most this many, each a blow of dmg × echoMult every round. */
   echoMax: 2,
   echoMult: 0.5,
+  /** Zehren: each blow that lands takes this much Sammlung. */
+  zehrAp: 2,
+  /** Wüten: this many blows more than usual, each at this share of its damage. */
+  wuetenExtra: 2,
+  wuetenMult: 0.5,
+  /** Spiegeln: a potion thrown into the mirror comes back at this share of its essence. */
+  mirrorMult: 1,
   /** Curses on the keeper: rounds, and Fäule damage per round. */
   curseTurns: 3,
   faeuleDmg: 1,
@@ -110,6 +117,8 @@ export const BEUTE = {
   bossKinds: 2,
   /** A clean win (not a single wound taken) leaves this many more units of the first material. */
   cleanBonus: 1,
+  /** Finishing with style (a master hit, a counter-strike or a parry's counter) leaves this many more of the last material. */
+  styleBonus: 1,
 };
 
 /**

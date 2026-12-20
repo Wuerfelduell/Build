@@ -21,9 +21,18 @@ Der Ablauf folgt Nebelakten (`src/core/Combat.js`, `CombatGegner.js`, `kampfWert
 - **Der schwere Schlag** (nach „holt aus“) kommt als langer, gerader, goldener Ring (`heavyLead`) und ist **nicht parierbar**: nur Ausweichen, Besänftigen/Abwehren/Vergessen vorher, oder einstecken.
 - **Gegenschlag:** Alle Schläge einer Runde pariert (auch vom Bann abgehalten) → am Rundenende ein voller Schlag (`riposteMult`), mit Salbe, wenn der Stock gesalbt ist.
 - **Bosse in ihrer letzten Gestalt** hängen manchmal einen Schlag an (`followupChance`, Ansage „in Rage: setzt nach!“).
+- **Stil:** Fällt das Wesen durch einen Meistertreffer, einen Gegenschlag oder einen Konter beim Parieren, liegt `BEUTE.styleBonus` mehr von der letzten Zutat da.
 - **Ergebnis:** Nach dem Kampf stehen Runden, ausgeteilter und eingesteckter Schaden, Paraden, Gegenschläge und die Beute. Ein **sauberer Sieg** (kein Schaden eingesteckt) lässt `BEUTE.cleanBonus` mehr von der ersten Zutat liegen.
 
 Attackennamen: `strike` je Wesen in `wesen.ts`, sonst `ATTACK_NAME` je Absicht.
+
+## Wer was kann (neue Bewegungen, 2026-12-20)
+
+Ring 0 bleibt zum Lernen schlicht (nur die Flutmutter wütet in ihrer letzten Gestalt). Ring 1 zehrt (Nachhallding, Lichtfresserin, Stimmlose), der Hunger wütet in seiner letzten Gestalt statt eines Extraschlags. Ring 2: der Zählende und die Krähenmutter wüten. Ring 3 spiegelt (Gesichtsloser in Gestalt 2, Spiegelmann oft), das Gliederbündel wütet zuletzt. Der Nebelkern spiegelt in Gestalt 3 und wütet in Gestalt 4.
+
+## Boss-Balance (2026-12-20)
+
+Die Bosse in Ring 2 bis 4 töteten den Bot fast immer in drei Treffern (24 Leben gegen bis zu 8 je Schlag) und wurden deshalb fast immer automatisch geschwächt. Geändert in `wesen.ts`: Krähenmutter Schaden 1.05 → 0.85; Spiegelmann Leben 2.5 → 2.0, Schaden 1.05 → 0.8; Nebelkern Leben 2.3 → 1.7, Schaden 0.8 → 0.6. Ungeschwächt schlägt der Bot sie jetzt (10 Welten × 5 Wetter): Krähenmutter 45/50, Spiegelmann 50/50, Nebelkern 45/50 (vorher etwa 30/50, 15/50, 5/50). Die automatische Schwächung bleibt als Sicherheitsnetz.
 
 ## Phasen (gegen One-Shots)
 
@@ -54,6 +63,9 @@ Am Ende jeder Runde sagt das Wesen an, was es als Nächstes tut (`intentOf(f)`, 
 | `saugen` | seine Schläge heilen es | Versiegeln, gut abwehren |
 | `schwinden` | Schläge und Würfe gehen durch es durch, nur Rauch hält | Sammlung holen, Rauch, Enthüllen/Binden/Versiegeln |
 | `fluch` | ein Schlag, der einen Fluch hinterlässt | Bewahren trinken, Läutern trinken |
+| `spiegeln` | ein Schlag; ein Wurf in dieser Runde fliegt zu dir zurück (× `mirrorMult`) | nicht werfen (zuschlagen, trinken, salben), oder vorher Enthüllen: dann siehst du durch die Spiegel |
+| `zehren` | seine Schläge nehmen dir je `zehrAp` Sammlung, wenn sie treffen | Sammlung vorher ausgeben, abwehren, Verstummen |
+| `wueten` | `wuetenExtra` Schläge mehr zu je × `wuetenMult`, schnelle Salve | alle parieren = Gegenschlag; Binden macht daraus normale Schläge |
 
 Flüche auf dir (`KAMPF.curseTurns` Runden): **Fäule** (Leben pro Runde), **Klamm** (Schläge bringen keine Sammlung), **Taub** (du kannst das Wesen und seine Absicht nicht lesen).
 

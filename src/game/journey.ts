@@ -101,6 +101,7 @@ export function afterFight(s: RunState, f: Fight): string[] {
   if (f.outcome === "won") {
     const drop = spoils(s.world, f.creature, `${s.seed}:${s.time}:${f.creature.id}`, f.startC);
     if (drop.length && f.stats.taken === 0) drop[0] = [drop[0]![0], drop[0]![1] + BEUTE.cleanBonus];
+    if (drop.length && f.stats.finish) { const i = drop.length - 1; drop[i] = [drop[i]![0], drop[i]![1] + BEUTE.styleBonus]; }
     for (const [id, n] of drop) s.stock[id] = (s.stock[id] ?? 0) + n;
     if (drop.length) log(s, `Wo es stand, liegt etwas im Matsch: ${drop.map(([id, n]) => `${matName(s, id)} (${n})`).join(", ")}. Es war daraus gemacht.`, "win");
     lines = drop.map(([id, n]) => `${matName(s, id)} × ${n}`);
