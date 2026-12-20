@@ -62,10 +62,10 @@ export function rezeptFuer(s: RunState, ring: number): Experiment | null {
     () => true,
   ];
   let pool: Experiment[] = [];
-  // From ring 1 on, a whole night's lamps are needed at once: prefer fuels whose ingredients refill at a source every dawn
+  // A whole night's lamps are needed at once, and guessing smudged doses costs stock: prefer fuels whose ingredients refill at a source every dawn
   // over ones that only grow in the garden (a few seeds, two days per harvest)
   const plantIds = new Set(w.materials.filter((m) => m.plant).map((m) => m.id));
-  const nachschub = (e: Experiment) => ring === 0 || e.steps.every((st) => !plantIds.has(st.material));
+  const nachschub = (e: Experiment) => e.steps.every((st) => !plantIds.has(st.material));
   for (const tier of tiers) {
     pool = all.filter((e) => tier(e) && safe(e) && nachschub(e));
     if (!pool.length) pool = all.filter((e) => tier(e) && safe(e));
@@ -285,7 +285,13 @@ export function zettelBot(seed: string, content: GameContent, bisRing = 1, maxTa
     // plants: sow every free bed with what the note needs for a whole night's lamps (a player who reads the guide does this)
     const genug = (m: string) => (s.stock[m] ?? 0) >= rawNeed(m) * NEBEL.lampenFuerRing[Math.min(ring, NEBEL.lampenFuerRing.length - 1)]!;
     for (const m of new Set([...need.values()].map((e) => e.m))) {
-      while (!genug(m) && (s.stock[m] ?? 0) > 0) { const free = s.beds.findIndex((b) => !b.material); if (free < 0 || !plant(s, free, m)) break; }
+      // keep one brew's worth; with less than that, sow one so the garden starts
+      const keep = (s.stock[m] ?? 0) < rawNeed(m) ? 0 : rawNeed(m);
+      while (!genug(m) && (s.stock[m] ?? 0) > keep) {
+        const free = s.beds.findIndex((b) => !b.material);
+        if (free < 0 || !plant(s, free, m)) break;
+        if (keep === 0) break;
+      }
     }
     for (const e of need.values()) {
       const d = missing(e);
