@@ -73,3 +73,4 @@
 {"id":"fog_fear.any.any.00378","occasion":"fog_fear","feeling":"*","stance":"*","text":"Einmal ziehen heißt warten. Das mach ich mit jedem aus, der nachts mitgeht.","fog":["knows"],"tags":["fog"]}
 {"id":"fog_fear.any.any.00379","occasion":"fog_fear","feeling":"*","stance":"*","text":"Frag mich morgen nach dem dritten Fenster. Heut schaut noch wer heraus.","fog":["knows"],"tags":["fog"]}
 {"id":"fog_fear.any.any.00380","occasion":"fog_fear","feeling":"*","stance":"*","text":"An den Sohlen siehst du, von wo einer gekommen ist. Wenn er Sohlen hat.","fog":["knows"],"tags":["fog"]}
+{"id":"fog_fear.any.any.00384","occasion":"fog_fear","feeling":"*","stance":"*","text":"Die Klinke fällt so laut zurück. Ich leg schon den ganzen Abend den Daumen drunter.","fog":["afraid"],"tags":["fog"]}
