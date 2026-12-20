@@ -9,6 +9,12 @@ import { potionLabel, type View } from "./views.ts";
 
 const chosen = new Map<string, string>();
 
+/** A blocking tongue belongs on top of a station's screen; the quiet offer to set a ward goes below its own work. */
+export function nebelOrtTeile(v: View, ort: OrtId): { oben: HTMLElement | null; unten: HTMLElement | null } {
+  const el = nebelOrt(v, ort);
+  return ortStatus(v.g.s, ort).zunge ? { oben: el, unten: null } : { oben: null, unten: el };
+}
+
 export function nebelOrt(v: View, ort: OrtId): HTMLElement | null {
   const s = v.g.s;
   const st = ortStatus(s, ort);

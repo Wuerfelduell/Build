@@ -44,7 +44,7 @@ export class Leitfaden {
     this.last = key;
     const danger = s.fog + Math.max(0, v.delta) >= BALANCE.fogLossLevel - 2;
     const night = h("p", `lf-nacht ${v.delta > 0 ? (danger ? "danger" : "rise") : "fall"}`,
-      h("strong", "", `Heute Nacht: Nebel ${sign}`), v.zungen ? " (und Nebelzungen)" : "", v.hausFaellt ? h("span", "danger", " · ein Haus am Rand fällt") : null);
+      h("strong", "", v.delta === 0 ? (v.teile[0] === "die ersten Nächte sind still" ? "Heute Nacht bleibt der Nebel noch still" : "Heute Nacht: der Nebel steht still") : `Heute Nacht: Nebel ${sign}`), v.zungen ? " (und Nebelzungen)" : "", v.hausFaellt ? h("span", "danger", " · ein Haus am Rand fällt") : null);
     night.title = v.teile.join("\n");
     const fold = button(this.folded ? "Leitfaden ▸" : "▾", () => this.toggle(), { cls: "lf-fold", title: "Leitfaden ein- und ausklappen (G)" });
     if (this.folded) { this.box.replaceChildren(h("div", "lf-head", fold, night)); return; }

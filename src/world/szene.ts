@@ -81,10 +81,22 @@ export class WeltSzene extends Phaser.Scene {
     makeTextures(this);
     this.kunst = kunstDa(this);
     this.lighting = new Lighting(this, { width: this.scale.width, height: this.scale.height });
-    this.scale.on("resize", (s: Phaser.Structs.Size) => { this.lighting.resize(s.width, s.height); this.cameras.main.setSize(s.width, s.height); });
+    this.scale.on("resize", (s: Phaser.Structs.Size) => { this.lighting.resize(s.width, s.height); this.cameras.main.setSize(s.width, s.height); this.fitZoom(); });
     this.cameras.main.setZoom(2.5).setBackgroundColor("#121614");
     this.input.on("pointerdown", (p: Phaser.Input.Pointer) => this.tap(p));
     this.showDorf();
+  }
+
+  /** The village and the paths keep the walking zoom; the workshop room fills the screen (with room for the HUD). */
+  private fitZoom() {
+    const cam = this.cameras.main;
+    if (this.mode !== "werkstatt" || !this.karte) { cam.setZoom(2.5); return; }
+    const z = Math.min((this.scale.width - 40) / ((this.karte.w + 1) * TILE), (this.scale.height - 190) / ((this.karte.h + 1) * TILE));
+    cam.setZoom(Math.max(2.5, Math.min(5, Math.floor(z * 4) / 4)));
+    // The whole room fits: hold it still in the middle (a little below centre, clear of the HUD), else follow the keeper
+    const fits = (this.karte.w * TILE * cam.zoom <= this.scale.width) && (this.karte.h * TILE * cam.zoom <= this.scale.height - 120);
+    if (fits) { cam.stopFollow(); cam.centerOn((this.karte.w / 2) * TILE, (this.karte.h / 2) * TILE - 20 / cam.zoom); }
+    else if (this.players[0]) cam.startFollow(this.players[0].sprite, true, 0.15, 0.15);
   }
 
   // ---------- Building a map ----------
@@ -125,6 +137,7 @@ export class WeltSzene extends Phaser.Scene {
     }
     this.ground = this.add.image(0, 0, key).setOrigin(0).setScale(SCALE).setDepth(0);
     this.cameras.main.setBounds(-TILE * 4, -TILE * 4, (k.w + 8) * TILE, (k.h + 8) * TILE);
+    this.fitZoom();
   }
 
   private label(text: string, x: number, y: number, always = false, dim = false, reach = 9, size = 7) {
@@ -257,6 +270,7 @@ export class WeltSzene extends Phaser.Scene {
       this.label(open ? name : `${name} (ab Ring ${station(sp.station).fromRing})`, sp.x, back ? sp.y - 1.15 : sp.y - 0.2, open, !open, 3, 6);
     }
     this.makePlayers(k.start);
+    this.fitZoom();
     this.g.where = "werkstatt";
     this.app.renderHud();
   }
@@ -275,14 +289,26 @@ export class WeltSzene extends Phaser.Scene {
     for (let y = 0; y < k.h; y += 1) for (let x = 0; x < k.w; x++) {
       if (tileAt(k, x, y) === T.pfad && (x * 7 + y * 13) % 5 === 0) this.lighting.add({ x: (x + 0.5) * TILE, y: (y + 0.5) * TILE, radius: 18, intensity: 0.55, color: 0x9fb8a8, glowAlpha: 0.12, flicker: 0.2 });
     }
+    // Mute the fog tiles' dither so the path reads first: a flat veil over every fog tile, darker away from the path
+    {
+      const S = TILE / SCALE, cv = this.ground!.texture.getSourceImage() as HTMLCanvasElement, ctx = cv.getContext("2d")!;
+      for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
+        if (tileAt(k, x, y) !== T.nebel) continue;
+        let near = 9;
+        for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) if (tileAt(k, x + dx, y + dy) !== T.nebel) near = Math.min(near, Math.max(Math.abs(dx), Math.abs(dy)));
+        ctx.fillStyle = `rgba(16,22,19,${Math.min(0.82, 0.38 + near * 0.12)})`;
+        ctx.fillRect(x * S, y * S, S, S);
+      }
+      (this.ground!.texture as Phaser.Textures.CanvasTexture).refresh?.();
+    }
     // Fog over every fog tile, thick
     this.fogGfx?.destroy();
     for (const p of this.fogPuffs) p.destroy();
     this.fogPuffs = [];
     const rnd = new Phaser.Math.RandomDataGenerator([seed]);
     for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
-      if (tileAt(k, x, y) !== T.nebel || !rnd.frac() || rnd.frac() > 0.35) continue;
-      const img = this.add.image((x + 0.5) * TILE, (y + 0.5) * TILE, rnd.frac() < 0.5 ? "nebel-a" : "nebel-b").setScale(0.5 + rnd.frac() * 0.4).setAlpha(0.5).setDepth(DEPTH.fog);
+      if (tileAt(k, x, y) !== T.nebel || !rnd.frac() || rnd.frac() > 0.3) continue;
+      const img = this.add.image((x + 0.5) * TILE, (y + 0.5) * TILE, rnd.frac() < 0.5 ? "nebel-a" : "nebel-b").setScale(0.7 + rnd.frac() * 0.6).setAlpha(0.32 + rnd.frac() * 0.2).setDepth(DEPTH.fog);
       img.setData("ox", img.x).setData("ph", rnd.frac() * 6);
       this.fogPuffs.push(img);
     }

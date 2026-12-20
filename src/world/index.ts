@@ -168,6 +168,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   });
   game.events.once("ready", () => {
     scene = game.scene.getScene("welt") as WeltSzene;
+    if (import.meta.env.DEV) (window as unknown as { szene: WeltSzene }).szene = scene; // Playwright checks
     // Dev only: ?pfadvorschau=<ring> shows a fog path right away, to look at the art (npm run dev)
     const vorschau = import.meta.env.DEV ? new URLSearchParams(location.search).get("pfadvorschau") : null;
     if (vorschau !== null) setTimeout(() => scene!.showPfad(`${g.s.seed}:vorschau`, Number(vorschau) || 1, "witness", "bog"), 200);

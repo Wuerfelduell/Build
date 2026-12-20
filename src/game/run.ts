@@ -675,6 +675,9 @@ export function settle(s: RunState, c: GameContent): void {
   }
 }
 
+/** The base creep for the night of day n (the first BALANCE.calmNights nights are calm). */
+export const grundNebel = (nightOfDay: number): number => (nightOfDay <= BALANCE.calmNights ? 0 : BALANCE.fogBase);
+
 export function resolveNight(s: RunState, c: GameContent | null): void {
   const d = day(s);
   digUp(s);
@@ -702,7 +705,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   if (out.length) log(s, `${out.length === 1 ? "Eine Laterne ist" : `${out.length} Laternen sind`} heruntergebrannt.`, "fog");
   s.lamps = s.lamps.filter((l) => l.nightsLeft > 0);
   const tongues = nebelNacht(s, d);
-  const creep = tongues + BALANCE.fogBase + overdue.length * BALANCE.fogPerOverdue + s.fogCalls * BALANCE.fogPerCall + s.backfires * BALANCE.fogPerBackfire + working * BALANCE.fogPerLamp;
+  const creep = tongues + grundNebel(d - 1) + overdue.length * BALANCE.fogPerOverdue + s.fogCalls * BALANCE.fogPerCall + s.backfires * BALANCE.fogPerBackfire + working * BALANCE.fogPerLamp;
   // After the win the fog stays quiet (Seb: epilogue, then play on if you like)
   const delta = nebelRuhig(s) ? Math.min(0, creep) : creep;
   s.fog = Math.max(0, Math.min(BALANCE.fogLossLevel, s.fog + delta));

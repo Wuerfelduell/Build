@@ -257,6 +257,17 @@ export function lampGrund(s: RunState, ring: number, fuel: Potion, frame: string
   return "Ein Bann, aber er stemmt sich nicht gegen diese Front. Vergleich ihn mit der Beschreibung des Nebels oben.";
 }
 
+/** A lamp tells a ward from other brews: the first ward shown at a post teaches its sign (like a working delivery does). */
+export function bannErkannt(s: RunState, potions: readonly Potion[]): string | null {
+  if (s.knownEffects.includes("ward")) return null;
+  const p = potions.find((x) => x.effect === "ward");
+  if (!p) return null;
+  s.knownEffects.push("ward");
+  const text = `Am Laternenpfahl erkennst du es: Das Zeichen „${p.sign ?? "?"}“ heißt Bannen. Vor solchem Gebräu weicht der Nebel.`;
+  log(s, text, "win");
+  return text;
+}
+
 /** Lamps needed to push on from a ring (4 = to win at the border, counted over grenzeNaechte nights). */
 export const lampenNoetig = (ring: number) => NEBEL.lampenFuerRing[Math.min(ring, NEBEL.lampenFuerRing.length - 1)] ?? 3;
 

@@ -1,7 +1,7 @@
 // Leitfaden: what the keeper should do next, and what tonight will do to the fog. Pure, derived from the run state
 // only (no DOM), so it never gets out of step with the rules. Shown in the HUD (src/ui/leitfaden.ts).
 import { BALANCE } from "./balance.ts";
-import { conditions, day, lampTest, phase, villagerOf, type RunState } from "./run.ts";
+import { conditions, day, grundNebel, lampTest, phase, villagerOf, type RunState } from "./run.ts";
 import type { GameContent } from "./content.ts";
 import { lampenNoetig, lampenRing, nebelOf, nebelRuhig } from "./nebel.ts";
 
@@ -12,8 +12,9 @@ export type Vorschau = { readonly delta: number; readonly teile: readonly string
 
 export function nachtVorschau(s: RunState): Vorschau {
   const d = day(s);
-  const teile: string[] = [`+${BALANCE.fogBase} jede Nacht`];
-  let delta: number = BALANCE.fogBase;
+  const base = grundNebel(d);
+  const teile: string[] = [base ? `+${base} jede Nacht` : "die ersten Nächte sind still"];
+  let delta: number = base;
   const overdue = s.requests.filter((r) => r.status === "open" && r.deadline !== null && r.deadline <= d).length;
   if (overdue) { delta += overdue * BALANCE.fogPerOverdue; teile.push(`+${overdue * BALANCE.fogPerOverdue} unerledigte Anliegen mit Frist heute`); }
   const calls = s.fogCalls * BALANCE.fogPerCall + s.backfires * BALANCE.fogPerBackfire;

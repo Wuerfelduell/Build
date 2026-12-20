@@ -35,6 +35,8 @@ export const BALANCE = {
   fogLossLevel: 10,
   /** Per night: base creep, per overdue request, per fog-calling brew, per working lamp (negative). */
   fogBase: 1,
+  /** The first nights are calm: the base creep starts after this many nights (a first-time keeper needs time to find a ward). */
+  calmNights: 2,
   fogPerOverdue: 1,
   fogPerCall: 1,
   fogPerLamp: -1,

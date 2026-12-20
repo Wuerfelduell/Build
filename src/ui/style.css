@@ -445,3 +445,13 @@ body:has(.kampf,.lost,#laden:not([hidden])) .leitfaden {display:none}
 .kampf-bild {width:96px;height:96px;object-fit:contain;image-rendering:pixelated}
 .keeper-sign .kampf-bild {width:48px}
 .kampf .kbox, .kampf .combatant {image-rendering:auto}
+
+/* Laternenpfahl: jedes Fläschchen mit seinem Urteil für heute Nacht */
+.lamp-fuels {list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.lamp-fuel {display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);background:var(--paper)}
+.lamp-fuel.holds {border-color:var(--accent);background:color-mix(in srgb, var(--accent) 10%, var(--paper))}
+.lamp-fuel.almost {border-color:color-mix(in srgb, var(--proven) 50%, var(--line))}
+.lamp-fuel.no {opacity:.78}
+.lamp-fuel-text {flex:1;min-width:0}
+.lamp-fuel-text p {margin:2px 0 0}
+.lamp-fuel-text .notice {padding:0;margin:2px 0 0;background:none;border:0;color:var(--proven)}

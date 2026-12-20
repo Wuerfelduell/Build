@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { loadContent } from "../src/dorf/load.ts";
-import { newRun, doBrew, advance, resolveNight } from "../src/game/run.ts";
+import { newRun, doBrew, advance, resolveNight, grundNebel } from "../src/game/run.ts";
 import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
 import { naechsterSchritt, nachtVorschau } from "../src/game/leitfaden.ts";
 import { BALANCE } from "../src/game/balance.ts";
@@ -27,7 +27,7 @@ describe("Leitfaden", () => {
   it("forecasts tonight's fog like resolveNight does (no lamps, no tongues)", () => {
     const s = newRun("TEST-1", content, { world });
     const v = nachtVorschau(s);
-    expect(v.delta).toBe(BALANCE.fogBase);
+    expect(v.delta).toBe(grundNebel(1));
     const before = s.fog;
     resolveNight(s, null);
     expect(s.fog - before).toBe(v.delta);
