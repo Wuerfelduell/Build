@@ -247,7 +247,7 @@ export function bühneWerkstatt(k: Karte, usable: (id: StationId) => boolean, in
       const edge = y === 0 ? "o" : y === 1 || y === k.h - 1 ? "u" : "";
       ground.push({ ...b("werk", `innenwand-holz_${edge + side || "m"}`), x, y });
       if (tile === T.tuer) late.push({ ...b("werk", "innen_tuer-zu"), x, y });
-    } else ground.push({ ...b("werk", r < 0.08 ? pick(["dielen-alt_01", "dielen-alt_02"], r / 0.08) : pick(["dielen_01", "dielen_02", "dielen_03", "dielen_04"], r / 0.92)), x, y });
+    } else ground.push({ ...b("werk", pick(["dielen_01", "dielen_02", "dielen_03", "dielen_04"], r)) /* the grey dielen-alt clash with the warm planks */, x, y });
   }
   // The rug under the kettle, two fog windows and herbs on the beam in the back wall
   const kessel = k.spots.find((s) => s.station === "braukessel")?.area;
