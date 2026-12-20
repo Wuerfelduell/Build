@@ -94,6 +94,9 @@ export const BALANCE = {
     taufnamePlus: 20,
     fadenNebel: 1, fadenGrossNebel: 3, zeichenChance: 0.7,
     besuchChance: 0.5, besuchAb: 25, besuchNebel: 6, siegelNebel: 2, muenzenKrug: 12,
+    /** Der Ruf (gespraech.ts nachtRuf): from which day and fog level the fog calls a sleeper to the edge at night,
+     *  chance per night, trust for waking them in time, trust lost when nobody came before dawn. */
+    rufAbTag: 3, rufNebel: 4, rufChance: 0.35, rufPlus: 12, rufMinus: 10,
   },
   /** Codex: clarity (fog relief) per confirmed law. */
   codexRelief: 1,
