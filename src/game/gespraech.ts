@@ -112,6 +112,18 @@ export function gruss(s: RunState, c: GameContent, villagerId: string): string |
   return speak(s, c, v, "greeting", {}, "*", false, grussGefuehl(s, v, vs.trust));
 }
 
+const ORT: Record<string, string> = {
+  haus: "irgendwo im Haus", werkstatt: "vor deiner Werkstatt", brunnen: "am Brunnen", kapelle: "bei der Kapelle", kraemer: "beim Krämer",
+  schaenke: "in der Schänke", beet: "bei den Beeten", tor: "am Tor", rand: "draußen am Nebelrand", schmiede: "in der Schmiede",
+  backstube: "in der Backstube", friedhof: "auf dem Friedhof", unterwegs: "irgendwo unterwegs",
+};
+
+/** Knocking at the door of someone who is out: where their routine has them now. */
+export function nichtDaheim(s: RunState, v: Villager): string {
+  const st = whereAt(v, PHASE_TO_TIME[phase(s)]!);
+  return `Niemand macht auf. ${first(v.name)} ist um diese Zeit ${ORT[st.at] ?? "unterwegs"}.${st.reveals ? " Was dort geschieht, musst du selbst sehen." : st.does ? ` Man sagt: ${st.does}` : ""}`;
+}
+
 export type Thema = { readonly id: string; readonly label: string; readonly offen: boolean; readonly warum?: string };
 
 function neuerTag(s: RunState, st: LeuteStand) {
