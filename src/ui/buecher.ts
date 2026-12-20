@@ -92,7 +92,7 @@ export class Books {
       node.append(h("p","dim","Das Beet liegt leer."),field("Saatgut",sel),button("Pflanzen",()=>{const ok=plant(s,i,sel.value);v.changed(ok?"Gesät.":"Das lässt sich nicht säen.",ok?"info":"danger");},{key:"plant-"+i}));}
     }
     const n=nebelOrtTeile(v,"beet:"+i);
-    return h("section","stores",heading("Beet "+(i+1)),n.oben,node,n.unten);
+    return h("section","stores",heading("Beet "+(i+1)),n.oben,beetBild(s,b),node,n.unten);
   }
   /** Well and wayside: gathering, only there. */
   gather(v:View) {
@@ -217,4 +217,24 @@ export class Books {
     for(const e of [...v.g.s.log].reverse()){const list=groups.get(e.day)??[];list.push(e);groups.set(e.day,list);}
     return h("section","log",heading("Protokoll"),...Array.from(groups,([d,items])=>h("section","log-day",h("h3","","Tag "+d),...items.map(l=>h("div","log-line "+l.kind,h("time","",l.time),h("span","",l.text))))),groups.size?null:empty("Noch nichts geschehen."));
   }
+}
+
+/** The bed as a picture: soil (Codex order 05) with the plant at its stage (order 01, pfl_<material>_01..05), as the village draws it. */
+function beetBild(s: Parameters<typeof day>[0], b: { material?: string | null; planted: number }) {
+  const base = `${import.meta.env.BASE_URL}art/`;
+  const box = h("div", "beet-bild");
+  const boden = b.material ? "beet_besaet" : "beet_gehackt";
+  box.style.backgroundImage = `url(${base}kacheln/dorf/${boden}.png)`;
+  if (b.material) {
+    const heute = day(s);
+    const alter = s.time / 600 + 1 - b.planted;
+    const stufe = heute - b.planted >= BALANCE.growDays ? 5 : Math.max(1, Math.min(4, 1 + Math.floor((alter / BALANCE.growDays) * 4)));
+    for (let k = 0; k < 3; k++) {
+      const img = document.createElement("img");
+      img.src = `${base}garten/pfl_${b.material}_0${stufe}.png`; img.alt = ""; img.className = "pflanze" + (stufe === 5 ? " reif" : "");
+      img.onerror = () => img.remove();
+      box.append(img);
+    }
+  }
+  return box;
 }
