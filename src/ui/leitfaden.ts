@@ -118,8 +118,10 @@ export function morgenBericht(g: Game, b: NachtBericht) {
     if (settlers.length) neu.push(h("li", "", `Aus dem Nebel gekommen: ${settlers.map((v) => `${v.name} (${v.trade})`).join(", ")}.`));
     const woke = s.world.axes.filter((a) => !a.hidden && a.wakesAtRing === r).length;
     if (woke) neu.push(h("li", "", "Die Dinge haben eine Eigenschaft mehr. Alles Bewiesene bleibt wahr, aber manches Rezept wirkt jetzt anders."));
-    if (s.zettel && (s.zettel.ring ?? 0) === r && s.zettel.von) neu.push(h("li", "", `${s.zettel.von} hat dir aufgeschrieben, womit man draußen Licht gemacht hat. Der Zettel liegt an der Werkbank.`));
-    if (r < 3) neu.push(h("li", "", `Für Ring ${r + 1} brauchst du ein neues Licht: Der Nebel an der neuen Front ist anders. Am Laternenpfahl steht, wie.`));
+    const notiz = s.zettel && (s.zettel.ring ?? 0) === r && s.zettel.von ? s.zettel.von : null;
+    if (r < 3) neu.push(h("li", "", notiz
+      ? `Für Ring ${r + 1} brauchst du ein neues Licht, der Nebel an der neuen Front ist anders. ${notiz} hat aufgeschrieben, womit man draußen Licht gemacht hat: Der Zettel liegt an der Werkbank.`
+      : `Für Ring ${r + 1} brauchst du ein neues Licht: Der Nebel an der neuen Front ist anders. Am Laternenpfahl steht, wie.`));
     lines.push(h("ul", "neu-ring", ...neu));
   }
   else if (!b.lost.length && b.fogAfter < BALANCE.fogLossLevel) {

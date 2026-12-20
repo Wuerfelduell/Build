@@ -5,6 +5,7 @@
 // the stock runs out (npm run einstieg). The legacy gives a first lamp that holds and a written lead to the next ones;
 // the steps give a small visible win every few minutes; the report says what the night did and why.
 import { BALANCE } from "./balance.ts";
+import { NEBEL } from "./nebel-werte.ts";
 import { brew } from "../magic/engine/brew.ts";
 import { lampCandidates } from "../magic/generate/fog.ts";
 import { lampHolds, lampNights } from "../magic/engine/lamp.ts";
@@ -61,7 +62,15 @@ export function rezeptFuer(s: RunState, ring: number): Experiment | null {
     () => true,
   ];
   let pool: Experiment[] = [];
-  for (const tier of tiers) { pool = all.filter((e) => tier(e) && safe(e)); if (pool.length) break; }
+  // From ring 1 on, a whole night's lamps are needed at once: prefer fuels whose ingredients refill at a source every dawn
+  // over ones that only grow in the garden (a few seeds, two days per harvest)
+  const plantIds = new Set(w.materials.filter((m) => m.plant).map((m) => m.id));
+  const nachschub = (e: Experiment) => ring === 0 || e.steps.every((st) => !plantIds.has(st.material));
+  for (const tier of tiers) {
+    pool = all.filter((e) => tier(e) && safe(e) && nachschub(e));
+    if (!pool.length) pool = all.filter((e) => tier(e) && safe(e));
+    if (pool.length) break;
+  }
   if (!pool.length) { const most = Math.max(...all.map(safeHours)); pool = all.filter((e) => safeHours(e) === most); }
   // Two or three ingredients make the best puzzle; one ingredient only leaves the amount to find
   const best = Math.min(...pool.map((e) => Math.abs(e.steps.length - 2.5)));
@@ -152,7 +161,7 @@ export function zettelText(s: RunState): string {
   const v = vesselById(z.vessel);
   const fire = (z.heat ? ` Flamme: ${HEAT_LABEL[z.heat]}.` : "") + (z.stunden?.length ? ` Nur ${z.stunden.map((p) => STUNDE[p]).join(" oder ")} brauen, sonst platzt es.` : "");
   const buy = s.vessels.includes(z.vessel) ? "" : ` (${v.name}: beim Krämer, ${v.price} Münzen)`;
-  return `„Laternenlicht: ${list}. In der ${v.name}.${fire}“${buy}${tail}`;
+  return `„Laternenlicht: ${list}. ${/(schale|phiole)$/.test(v.name) ? "In der" : "Im"} ${v.name}.${fire}“${buy}${tail}`;
 }
 
 /** True while the master's own lamp still burns. */
@@ -273,7 +282,11 @@ export function zettelBot(seed: string, content: GameContent, bisRing = 1, maxTa
     const rawShort = () => [...new Set([...need.values()].map((e) => e.m))].filter((m) => (s.stock[m] ?? 0) < rawNeed(m));
     for (const m of rawShort()) gather(s, m);
     s.beds.forEach((_, i) => harvest(s, i));
-    for (const m of rawShort()) { const free = s.beds.findIndex((b) => !b.material); if (free >= 0) plant(s, free, m); }
+    // plants: sow every free bed with what the note needs for a whole night's lamps (a player who reads the guide does this)
+    const genug = (m: string) => (s.stock[m] ?? 0) >= rawNeed(m) * NEBEL.lampenFuerRing[Math.min(ring, NEBEL.lampenFuerRing.length - 1)]!;
+    for (const m of new Set([...need.values()].map((e) => e.m))) {
+      while (!genug(m) && (s.stock[m] ?? 0) > 0) { const free = s.beds.findIndex((b) => !b.material); if (free < 0 || !plant(s, free, m)) break; }
+    }
     for (const e of need.values()) {
       const d = missing(e);
       if (e.p !== "none" && d > 0 && (s.stock[e.m] ?? 0) >= d) processMaterial(s, e.m, e.p, d);
