@@ -91,6 +91,24 @@ export function verdaechtig(s: RunState, v: Villager): { secret: string; does: s
   return { secret: st.reveals, does: st.does };
 }
 
+/** The greeting's feeling follows trust (and the night): the text bank's greeting cells by feeling. */
+export function grussGefuehl(s: RunState, v: Villager, trust: number): import("../dorf/vocab.ts").Feeling {
+  if (phase(s) === "night") return v.fog === "drawn" || v.temperament === "mad" ? "madness" : "fear";
+  if (trust < -30) return "anger";
+  if (trust < 0) return v.temperament === "cold" ? "indifference" : "distrust";
+  if (trust < G.stufen[0]!) return v.temperament === "cold" || v.temperament === "hard" ? "indifference" : "distrust";
+  if (trust < G.stufen[1]!) return "hope";
+  return "gratitude";
+}
+
+/** What someone says when the keeper comes to them. */
+export function gruss(s: RunState, c: GameContent, villagerId: string): string | null {
+  const v = c.villagers.find((x) => x.id === villagerId);
+  const vs = vsOf(s, villagerId);
+  if (!v || !vs) return null;
+  return speak(s, c, v, "greeting", {}, "*", false, grussGefuehl(s, v, vs.trust));
+}
+
 export type Thema = { readonly id: string; readonly label: string; readonly offen: boolean; readonly warum?: string };
 
 function neuerTag(s: RunState, st: LeuteStand) {
@@ -148,7 +166,7 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
       const lines = v.voice.sampleLines;
       const i = (st.saetze ?? 0);
       if (i < lines.length) { z.push(`„${lines[i]}“`); st.saetze = i + 1; }
-      else z.push(`„${speak(s, c, v, "greeting", {}) ?? "Geht schon."}“`);
+      else z.push(`„${gruss(s, c, v.id) ?? "Geht schon."}“`);
     }
     // Something you notice about them, once: their quirk
     const q = v.quirks[(st.saetze ?? 0) % Math.max(1, v.quirks.length)];
