@@ -15,6 +15,7 @@ import type { GameContent, Request, Villager } from "./content.ts";
 import type { Recipe } from "./rezepte.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
 import { zaehle } from "./statistik.ts";
+import { meistersErbe, type NachtBericht, type Zettel } from "./einstieg.ts";
 import { blockiert, grenzeNacht, grenzeRuft, lampHoldsTonight, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
 
 export const SAVE_VERSION = 5;
@@ -111,6 +112,12 @@ export type RunState = {
   secretsKnown?: string[];
   /** Rings whose boss (src/combat/wesen.ts) the keeper has beaten in this run. Optional for older saves. */
   bossesBeaten?: number[];
+  /** The old master's note: the fuel of his lamp without the amounts (einstieg.ts). Optional for older saves. */
+  zettel?: Zettel;
+  /** "Erste Schritte" already ticked off (einstieg.ts). */
+  ersteSchritte?: string[];
+  /** What the last night did, for the morning report (einstieg.ts). */
+  nacht?: NachtBericht;
 };
 
 /** Potion forms as the run stores them (and the request format uses them). The magic and combat use the German names. */
@@ -141,7 +148,7 @@ export const villagerOf = (c: GameContent, id: string) => c.villagers.find((v) =
 
 // ---------- New run ----------
 
-export function newRun(seed: string, content: GameContent, opts: { world?: World } = {}): RunState {
+export function newRun(seed: string, content: GameContent, opts: { world?: World; ohneErbe?: boolean } = {}): RunState {
   const world = opts.world ?? generateCheckedWorld(seed).world;
   const start = world.materials.filter((m) => m.ring === 0);
   const s: RunState = {
@@ -182,6 +189,7 @@ export function newRun(seed: string, content: GameContent, opts: { world?: World
   };
   log(s, `${content.settlement?.name ?? "Letzthof"}. Der alte Meister ist fort, die Werkstatt ist jetzt deine. Ringsum Nebel.`, "info");
   for (let i = 0; i < BALANCE.startRequests; i++) offerRequest(s, content);
+  if (!opts.ohneErbe) meistersErbe(s);
   return s;
 }
 
@@ -679,6 +687,9 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   const d = day(s);
   digUp(s);
   const rng = stream(s.seed, `night-${d}`);
+  const fogBefore = s.fog, callsBefore = s.fogCalls, backfiresBefore = s.backfires;
+  const lostNames: string[] = [];
+  let ringOpened: number | null = null;
   const overdue = s.requests.filter((r) => r.status === "open" && r.deadline !== null && r.deadline < d);
   for (const r of overdue) {
     r.status = "expired";
@@ -701,6 +712,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   const out = s.lamps.filter((l) => l.nightsLeft <= 0);
   if (out.length) log(s, `${out.length === 1 ? "Eine Laterne ist" : `${out.length} Laternen sind`} heruntergebrannt.`, "fog");
   s.lamps = s.lamps.filter((l) => l.nightsLeft > 0);
+  const burnedOut = out.length;
   const tongues = nebelNacht(s, d);
   const creep = tongues + BALANCE.fogBase + overdue.length * BALANCE.fogPerOverdue + s.fogCalls * BALANCE.fogPerCall + s.backfires * BALANCE.fogPerBackfire + working * BALANCE.fogPerLamp;
   // After the win the fog stays quiet (Seb: epilogue, then play on if you like)
@@ -716,10 +728,22 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     for (const v of s.villagers.filter((x) => x.house === house && !x.lost)) {
       v.lost = true;
       const name = c?.villagers.find((x) => x.id === v.id)?.name ?? "Jemand";
+      lostNames.push(name);
       log(s, `Das Haus am Rand ist im Nebel. ${name} ist fort, und schon jetzt fällt dir der Name schwer.`, "danger");
     }
     s.housesLost++;
   }
+  const teile: { text: string; n: number }[] = [{ text: "Der Nebel kriecht jede Nacht", n: BALANCE.fogBase }];
+  if (overdue.length) teile.push({ text: `${overdue.length === 1 ? "Ein Anliegen ist" : `${overdue.length} Anliegen sind`} abgelaufen`, n: overdue.length * BALANCE.fogPerOverdue });
+  if (callsBefore) teile.push({ text: "Gebräu, das der Nebel gehört hat", n: callsBefore * BALANCE.fogPerCall });
+  if (backfiresBefore) teile.push({ text: "Fehlschläge an der Werkbank", n: backfiresBefore * BALANCE.fogPerBackfire });
+  if (tongues) teile.push({ text: "Nebelzungen", n: tongues });
+  if (working) teile.push({ text: `${working === 1 ? "Eine Laterne hielt" : `${working} Laternen hielten`}`, n: working * BALANCE.fogPerLamp });
+  const bericht = (): NachtBericht => ({
+    day: d, fogBefore, fogAfter: s.fog, teile, lampsHeld: working, lampsFlickered: s.lampNights.filter((n) => n.day === d - 1 && !n.held).length,
+    burnedOut, lost: lostNames, ringOpened, expired: overdue.length,
+  });
+  s.nacht = bericht();
   if (s.fog >= BALANCE.fogLossLevel) {
     s.lost = true;
     log(s, "Der Nebel steht vor der Werkstatt. Dann ist er drinnen. Letzthof hat dich vergessen.", "danger");
@@ -732,6 +756,8 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     log(s, "Die Laternen halten. Hinter dem Nebel ist noch nichts zu erkennen. Morgen vielleicht.", "fog");
   } else if (enough && s.ring < 3) {
     s.ring++;
+    ringOpened = s.ring;
+    teile.push({ text: `Ring ${s.ring} öffnet sich`, n: -Math.min(s.fog, BALANCE.ringOpenRelief) });
     s.fog = Math.max(0, s.fog - BALANCE.ringOpenRelief);
     const woke = s.world.axes.filter((a) => !a.hidden && a.wakesAtRing === s.ring);
     log(s, `Die Laternen halten. Der Nebel weicht bis zum nächsten Ring zurück. ${ringOeffnet(s.ring)}${woke.length ? " In der Werkstatt riecht etwas anders als gestern: Die Dinge haben eine Eigenschaft mehr." : ""}`, "win");
@@ -754,6 +780,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   }
   s.weather = rng.pick(["clear", "clear", "rain", "mist", "frost", "storm"] as const);
   if (c) for (let i = 0; i < BALANCE.requestsPerDawn; i++) offerRequest(s, c);
+  s.nacht = bericht();
   log(s, `Tag ${d}. ${({ clear: "Klarer Himmel.", rain: "Es regnet.", mist: "Dunst liegt über den Feldern.", frost: "Frost auf den Fenstern.", storm: "Sturm." } as const)[s.weather]}`, "info");
 }
 

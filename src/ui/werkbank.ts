@@ -8,6 +8,7 @@ import { icon, art } from "./icons.ts";
 import { potionReading, type View } from "./views.ts";
 import { recipeBook } from "./rezeptbuch.ts";
 import { noteRecipe } from "../game/rezepte.ts";
+import { zettelText } from "../game/einstieg.ts";
 
 export class Bench {
   steps: Step[] = [];
@@ -92,7 +93,11 @@ export class Bench {
       row(brew, button("Leeren", () => { this.steps=[]; v.refresh(); }, {disabled: !this.steps.length, key:"clear"}), h("span","dim small",PHASE_LABEL[phase(s)])));
     const controls = h("fieldset", "bench-controls", h("legend", "sr-only", "Brauen"), h("h3", "", "Zutaten"), ingredients, vessel);
     controls.disabled = !enabled;
-    const root = h("section", "bench", heading("Werkbank"), here ? null : h("p","notice","Geh in die Werkstatt, um zu brauen."), controls);
+    // The old master's note (einstieg.ts): lays its ingredients out in order, one spoon each; the amounts are the puzzle
+    const zettel = s.zettel && s.ring === 0 ? h("aside", "zettel", h("strong", "", "Zettel des Meisters"), h("p", "", zettelText(s)),
+      button("Zettel auflegen", () => { this.steps = s.zettel!.materials.map((material, j) => ({ material, dose: (s.zettel!.doses?.[j] ?? 1) as Step["dose"], process: "none" as Process })); this.vessel = s.zettel!.vessel; v.refresh(); },
+        { disabled: !enabled, key: "zettel", title: "Legt die Zutaten in dieser Reihenfolge ins Gefäß, mit den Mengen, die noch lesbar sind. Die verwischten musst du selbst finden." })) : null;
+    const root = h("section", "bench", heading("Werkbank"), here ? null : h("p","notice","Geh in die Werkstatt, um zu brauen."), zettel, controls);
     if (this.last) {
       const r = this.last;
       if (!r.ok) root.append(h("article","result danger",r.error));
