@@ -2,7 +2,7 @@ import { zeichenNicht } from "../game/einstieg.ts";
 import { anomalie, kompassText, kompassWert } from "../game/nebel.ts";
 import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, HEAT_LABEL, MOON_LABEL, PHASE_LABEL, PROCESS_LABEL, TAG_LABEL, WEATHER_LABEL, describeLaw, describeObservation, vesselById, type Channel, type Phase, type Reading } from "../magic/index.ts";
 import { LAW_TAGS } from "../magic/grammar/tags.ts";
-import { describeTheory, type Fact, type Theory } from "../game/knowledge.ts";
+import { describeTheory, ideasFrom, type Fact, type Theory } from "../game/knowledge.ts";
 import { addTheory, matName, theoryStatus, writeCodex, type RunState, type TheoryInput, removeTheory } from "../game/run.ts";
 import { button, card, empty, field, h, heading, row, select, type Option } from "./dom.ts";
 import { channelOptions, vesselOptions, type View } from "./views.ts";
@@ -37,7 +37,7 @@ export class Notebook {
       b.setAttribute("aria-pressed", String(id===this.page)); tabs.append(b);
     }
     const pages = h("div","notebook-pages", ...sections.map(([id,,node])=>h("section","notebook-page "+(id===this.page?"current":""),node)));
-    const comparison=this.compare(s);
+    const comparison=this.compare(s,v);
     return h("section","notebook",heading("Notizbuch"),tabs,comparison?h("section","notebook-comparison "+(this.page==="befunde"?"current":""),comparison):null,pages);
   }
   /** What the keeper has seen so far, gathered: every sign and what it means, every ingredient and how it behaved alone.
@@ -93,7 +93,7 @@ export class Notebook {
     return h("div","page-inner", h("h3","","Befunde ("+s.facts.length+")"), s.facts.length ? filters : null, s.facts.length ? h("p","small dim",`Zwei Befunde markieren · ${this.selected.length}/2`) : null,
       filtered.length ? list : empty(s.facts.length ? "Kein Befund passt zu diesen Filtern." : "Noch keine Befunde. Brau etwas."));
   }
-  compare(s: RunState) {
+  compare(s: RunState, v?: View) {
     const [a,b] = this.selected.map(id => s.facts.find(f=>f.id===id));
     if (!a || !b) return null;
     const entries: [string,string,string][] = [
@@ -107,8 +107,12 @@ export class Notebook {
     entries.push(["Weitere Zeichen",a.obs.signs.join(" · ")||"–",b.obs.signs.join(" · ")||"–"],["Warnung",a.obs.warning??"–",b.obs.warning??"–"],["Rückschlag",a.obs.backfire??"–",b.obs.backfire??"–"]);
     const table=h("table","comparison",h("caption","","Vergleich"),h("thead","",h("tr","",h("th","","Merkmal"),h("th","","Versuch "+(s.facts.indexOf(a)+1)),h("th","","Versuch "+(s.facts.indexOf(b)+1)))));
     table.append(h("tbody","",...entries.map(([label,left,right])=>h("tr",left!==right?"different":"",h("th","",label),h("td","",left),h("td","",right)))));
-    return h("div","compare-wrap",table,h("p","small dim","Gold hinterlegt: unterschiedlich."));
+    const ideas = v ? ideasFrom(a, b, s.theories, (t) => theoryStatus(s, { ...t, id: -1 } as Theory).status !== "widerlegt") : [];
+    const ideaBox = ideas.length ? h("div","compare-ideas",h("p","small","Nur eins ist anders. Daraus ließe sich vermuten:"),
+      ...ideas.map(t=>button(describeTheory(t as Theory,s.world,ch=>CHANNEL_LABEL[ch],id=>matName(s,id)),()=>{addTheory(s,t);this.page="theorien";v!.changed("Als Theorie angepinnt. Unter Theorien siehst du, ob die Befunde sie stützen.","info");},{cls:"quiet small",key:"idea-"+JSON.stringify(t)}))) : null;
+    return h("div","compare-wrap",table,h("p","small dim","Gold hinterlegt: unterschiedlich."),ideaBox);
   }
+
   private theories(v: View) {
     const s = v.g.s;
     const items = s.theories.map(t=>{
