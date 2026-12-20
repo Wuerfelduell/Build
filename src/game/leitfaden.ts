@@ -64,7 +64,7 @@ export function naechsterSchritt(s: RunState, c: GameContent | null, where: "wer
   }
   const night = phase(s) === "dusk" || phase(s) === "night";
   const needed = lampenNoetig(lampenRing(s));
-  if (!done && signed.length && open.length && s.knownEffects.length === 0) return { id: "uebergeben", ziel: z, tipp: "Du hast ein Fläschchen mit Zeichen. Lies die Anliegen (Q) und gib es jemandem, dessen Leiden dazu passen könnte. Wirkt es, lernst du das Zeichen." };
+  if (!done && signed.length && open.length && s.knownEffects.length === 0) return { id: "uebergeben", ziel: z, tipp: "Du hast ein Fläschchen mit Zeichen. Lies die Anliegen (Q) und gib es jemandem, dessen Leiden dazu passen könnte: Wirkt es, lernst du das Zeichen. Oder zeig es an einem Laternenpfahl am Rand (E): Ein Bann gibt sich dort zu erkennen." };
   const ownLit = (zaehlerOf(s).lampsLit ?? 0) > 0;
   if (!ownLit && s.zettel && s.ring === 0) {
     const left = s.lamps.find((l) => l.fuel.name === "Des Meisters Licht")?.nightsLeft ?? 0;
