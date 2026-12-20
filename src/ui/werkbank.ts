@@ -15,7 +15,10 @@ export class Bench {
   heat: Heat = "none";
   /** The fire station: only the flame for the next brew. */
   fire(v: View) {
-    return h("section", "stores", h("h2", "", "Feuerstelle"), h("p", "dim", "Die Flamme gilt für das nächste Gebräu an der Werkbank."),
+    const base = `${import.meta.env.BASE_URL}art/stationen/feuerstelle_`;
+    const flame = this.heat === "none" ? bildFolge([`${base}aus.png`]) : bildFolge([1, 2, 3].map(i => `${base}${this.heat === "high" ? "gross" : "klein"}_0${i}.png`));
+    flame.classList.add("feuer-bild");
+    return h("section", "stores", h("h2", "", "Feuerstelle"), flame, h("p", "dim", "Die Flamme gilt für das nächste Gebräu an der Werkbank."),
       field("Flamme", select("Flamme", "heat", (["none","low","high"] as const).map(x => [x, HEAT_LABEL[x]]), this.heat, value => { this.heat = value as Heat; v.changed("Flamme: " + HEAT_LABEL[this.heat] + "."); })));
   }
   probe = false;
@@ -121,14 +124,19 @@ export class Bench {
   }
 }
 
-/** A brewing sign from the effects set, three frames cycling in CSS (.brau-anim in style.css). */
+/** A brewing sign from the effects set, three frames cycling in CSS (.brau-anim in schlicht.css). */
 function brauZeichen(channel: string, pos: boolean): HTMLElement {
-  const span = h("span", "brau-anim");
+  const span = bildFolge([1, 2, 3].map(i => `${import.meta.env.BASE_URL}art/effekte/brau_${channel}_${pos ? "pos" : "neg"}_0${i}.png`));
   span.title = channel;
-  for (let i = 1; i <= 3; i++) {
+  return span;
+}
+
+/** Up to three pictures shown one after the other (one picture stands still). */
+function bildFolge(srcs: string[]): HTMLElement {
+  const span = h("span", "brau-anim" + (srcs.length === 1 ? " still" : ""));
+  for (const src of srcs) {
     const img = document.createElement("img");
-    img.src = `${import.meta.env.BASE_URL}art/effekte/brau_${channel}_${pos ? "pos" : "neg"}_0${i}.png`;
-    img.alt = ""; img.className = "pix"; img.draggable = false;
+    img.src = src; img.alt = ""; img.className = "pix"; img.draggable = false;
     span.append(img);
   }
   return span;
