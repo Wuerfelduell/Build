@@ -1,5 +1,5 @@
 {"id":"hint.madness.sure.00323","occasion":"hint","feeling":"madness","stance":"sure","text":"Hör auf den Zahn hinten links. {Hinweis}"}
-{"id":"hint.madness.sure.00324","occasion":"hint","feeling":"madness","stance":"sure","text":"{Hinweis} Der hat's mir in die Zunge gebissen.","tags":["food"]}
+{"id":"hint.madness.sure.00324","occasion":"hint","feeling":"madness","stance":"sure","text":"{Hinweis} Der letzte Zahn hat mir die Lehre in die Zunge gebissen.","tags":["food"]}
 {"id":"hint.madness.sure.00325","occasion":"hint","feeling":"madness","stance":"sure","text":"Die Wand schreibt mit, wie sich's gehört. {Hinweis}"}
 {"id":"hint.madness.sure.00326","occasion":"hint","feeling":"madness","stance":"sure","text":"{Hinweis} Meine Knie können den Satz schon tanzen."}
 {"id":"hint.madness.sure.00327","occasion":"hint","feeling":"madness","stance":"sure","text":"Halt das Ohr schräg, damit nichts rausfällt. {Hinweis}"}
@@ -38,3 +38,43 @@
 {"id":"hint.madness.sure.00360","occasion":"hint","feeling":"madness","stance":"sure","text":"Das murmelt der Tisch, wenn ich ihm das Bein halte. {Hinweis}"}
 {"id":"hint.madness.sure.00361","occasion":"hint","feeling":"madness","stance":"sure","text":"{Hinweis} Gib mir meine Stimme wieder, wenn du fertig bist."}
 {"id":"hint.madness.sure.00362","occasion":"hint","feeling":"madness","stance":"sure","text":"Meine Ohren haben miteinander geschworen. {Hinweis}"}
+{"id":"hint.madness.unsure.00681","occasion":"hint","feeling":"madness","stance":"unsure","text":"Der rechte Schuh munkelt was. {Hinweis}"}
+{"id":"hint.madness.unsure.00682","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Mein linkes Ohr versteht den Spruch jedes Mal anders."}
+{"id":"hint.madness.unsure.00683","occasion":"hint","feeling":"madness","stance":"unsure","text":"Mein Traum will's im Vorbeigehen gehört haben. {Hinweis}"}
+{"id":"hint.madness.unsure.00684","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Oder hat der Wind bloß den Mund bewegt?"}
+{"id":"hint.madness.unsure.00685","occasion":"hint","feeling":"madness","stance":"unsure","text":"Die Maus in der Wand hat eine Tante, die sagt das. {Hinweis}"}
+{"id":"hint.madness.unsure.00686","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Ich weiß nie, welche Stimme zu mir gehört."}
+{"id":"hint.madness.unsure.00687","occasion":"hint","feeling":"madness","stance":"unsure","text":"Der Löffel biegt sich beim Erzählen. {Hinweis}","tags":["food"]}
+{"id":"hint.madness.unsure.00688","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Die letzten Silben hat mein Kissen gefressen."}
+{"id":"hint.madness.unsure.00689","occasion":"hint","feeling":"madness","stance":"unsure","text":"Man hat mir das beim Rückwärtsschlafen zugesteckt. {Hinweis}"}
+{"id":"hint.madness.unsure.00690","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Könnt auch der Anfang vom Schnarchen sein."}
+{"id":"hint.madness.unsure.00691","occasion":"hint","feeling":"madness","stance":"unsure","text":"Eine Fliege kennt wen, der dabei war. {Hinweis}"}
+{"id":"hint.madness.unsure.00692","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Ich glaub, der Satz hat unterwegs die Haut gewechselt."}
+{"id":"hint.madness.unsure.00693","occasion":"hint","feeling":"madness","stance":"unsure","text":"Das klappert nachts in den leeren Schuhen. {Hinweis}"}
+{"id":"hint.madness.unsure.00694","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Hab's aus dem falschen Ohr gezogen."}
+{"id":"hint.madness.unsure.00695","occasion":"hint","feeling":"madness","stance":"unsure","text":"Meine Zähne wissen einen Spruch. Ich rat die Lücken. {Hinweis}"}
+{"id":"hint.madness.unsure.00696","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} So sagt's die Decke, wenn ich drunterkriech."}
+{"id":"hint.madness.unsure.00697","occasion":"hint","feeling":"madness","stance":"unsure","text":"Ob ich's geträumt hab oder der Nachbar? {Hinweis}"}
+{"id":"hint.madness.unsure.00698","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Die Wand sagt immer nur die Hälfte."}
+{"id":"hint.madness.unsure.00699","occasion":"hint","feeling":"madness","stance":"unsure","text":"Ein Schatten hat mir einen Zettel ohne Schrift gezeigt. {Hinweis}"}
+{"id":"hint.madness.unsure.00700","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Bloß der Finger, der's geschrieben hat, lässt sich nicht mehr finden."}
+{"id":"hint.madness.unsure.00701","occasion":"hint","feeling":"madness","stance":"unsure","text":"Die Ritzen im Boden pfeifen so was. {Hinweis}"}
+{"id":"hint.madness.unsure.00702","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Meine andere Zunge hat einen Einwand."}
+{"id":"hint.madness.unsure.00703","occasion":"hint","feeling":"madness","stance":"unsure","text":"Hab die Wörter aus dem Husten gesiebt. {Hinweis}"}
+{"id":"hint.madness.unsure.00704","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Der Hahn hat in die Mitte reingekräht."}
+{"id":"hint.madness.unsure.00705","occasion":"hint","feeling":"madness","stance":"unsure","text":"Mein kleiner Zeh erzählt das seit Tagen. {Hinweis}"}
+{"id":"hint.madness.unsure.00706","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} So lese ich das Zucken meiner Augenbraue."}
+{"id":"hint.madness.unsure.00707","occasion":"hint","feeling":"madness","stance":"unsure","text":"Das Gekritzel auf meinem Rücken les ich im Spiegel so. {Hinweis}"}
+{"id":"hint.madness.unsure.00708","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Der Mund dazu hing lose in der Luft."}
+{"id":"hint.madness.unsure.00709","occasion":"hint","feeling":"madness","stance":"unsure","text":"Mein Atem raunt mir das zu, wenn ich ihn lasse. {Hinweis}"}
+{"id":"hint.madness.unsure.00710","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Hoffentlich hab ich keinen Buchstaben verschluckt.","tags":["food"]}
+{"id":"hint.madness.unsure.00711","occasion":"hint","feeling":"madness","stance":"unsure","text":"Ein Käfer hat mir's in die Hand gelaufen. {Hinweis}"}
+{"id":"hint.madness.unsure.00712","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Oder war die Zeile auf dem Bauch zu lesen?"}
+{"id":"hint.madness.unsure.00713","occasion":"hint","feeling":"madness","stance":"unsure","text":"Das hab ich beim Aufräumen die leeren Stühle tuscheln hören. {Hinweis}"}
+{"id":"hint.madness.unsure.00714","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Wenn nur der Kopf zum Erinnern hier wär."}
+{"id":"hint.madness.unsure.00715","occasion":"hint","feeling":"madness","stance":"unsure","text":"Einmal hab ich im Regen lauter Worte gehört. {Hinweis}"}
+{"id":"hint.madness.unsure.00716","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Frag meinen Hut, der saß näher dran."}
+{"id":"hint.madness.unsure.00717","occasion":"hint","feeling":"madness","stance":"unsure","text":"Die Schatten sprechen durch die Nase. Ich versteh das so. {Hinweis}"}
+{"id":"hint.madness.unsure.00718","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Im zweiten Traum war die Geschichte kürzer."}
+{"id":"hint.madness.unsure.00719","occasion":"hint","feeling":"madness","stance":"unsure","text":"Vom Niesen her kenn ich den Anfang. {Hinweis}"}
+{"id":"hint.madness.unsure.00720","occasion":"hint","feeling":"madness","stance":"unsure","text":"{Hinweis} Womöglich hat mir der Schlaf nur was vorgemacht."}

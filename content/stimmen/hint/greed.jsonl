@@ -38,3 +38,43 @@
 {"id":"hint.greed.sure.00241","occasion":"hint","feeling":"greed","stance":"sure","text":"{Hinweis} So wird aus Zuhören ein Verdienst."}
 {"id":"hint.greed.sure.00242","occasion":"hint","feeling":"greed","stance":"sure","text":"Hier ist mein Einsatz. {Hinweis}"}
 {"id":"hint.greed.sure.00243","occasion":"hint","feeling":"greed","stance":"sure","text":"{Hinweis} Den Satz geb ich dir auf Borg."}
+{"id":"hint.greed.unsure.00562","occasion":"hint","feeling":"greed","stance":"unsure","text":"Für ein Gerücht ist das billig. {Hinweis}","tags":["money"]}
+{"id":"hint.greed.unsure.00563","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Für die Quelle verlang ich mehr."}
+{"id":"hint.greed.unsure.00564","occasion":"hint","feeling":"greed","stance":"unsure","text":"Hab's zum halben Preis gehört. {Hinweis}","tags":["money"]}
+{"id":"hint.greed.unsure.00565","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Der Bote will seinen Lohn, auch wenn er sich verhört hat.","tags":["money"]}
+{"id":"hint.greed.unsure.00566","occasion":"hint","feeling":"greed","stance":"unsure","text":"Zahlst du auch für Vermutungen? {Hinweis}","tags":["money"]}
+{"id":"hint.greed.unsure.00567","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Ich hab den Spruch selbst nur geborgt."}
+{"id":"hint.greed.unsure.00568","occasion":"hint","feeling":"greed","stance":"unsure","text":"Ein Händler hat mir das als Zugabe gelassen. {Hinweis}"}
+{"id":"hint.greed.unsure.00569","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Wenn's was einbringt, war der Tipp von mir."}
+{"id":"hint.greed.unsure.00570","occasion":"hint","feeling":"greed","stance":"unsure","text":"Vielleicht weiß ich was, das dir den Weg spart. {Hinweis}"}
+{"id":"hint.greed.unsure.00571","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Ob ich's belegen kann, hängt von deinem Angebot ab."}
+{"id":"hint.greed.unsure.00572","occasion":"hint","feeling":"greed","stance":"unsure","text":"Die Geschichte geht grad von Hand zu Hand. {Hinweis}"}
+{"id":"hint.greed.unsure.00573","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Den Rest kostet mich noch einen Gefallen.","tags":["money"]}
+{"id":"hint.greed.unsure.00574","occasion":"hint","feeling":"greed","stance":"unsure","text":"Für einen Hungerlohn krieg ich nur halbe Antworten. {Hinweis}","tags":["money","food"]}
+{"id":"hint.greed.unsure.00575","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Ich setz einen Knopf darauf, mehr nicht."}
+{"id":"hint.greed.unsure.00576","occasion":"hint","feeling":"greed","stance":"unsure","text":"Du bekommst, was ich durch die Bretter gehört hab. {Hinweis}"}
+{"id":"hint.greed.unsure.00577","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Ist das schon was wert?"}
+{"id":"hint.greed.unsure.00578","occasion":"hint","feeling":"greed","stance":"unsure","text":"Der Verkäufer hat mich beim Erzählen nicht angesehen. {Hinweis}"}
+{"id":"hint.greed.unsure.00579","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Nimm's auf Probe und zahl später.","tags":["money"]}
+{"id":"hint.greed.unsure.00580","occasion":"hint","feeling":"greed","stance":"unsure","text":"Dieses Gerede schenk ich dir, wenn du mir sonst entgegenkommst. {Hinweis}"}
+{"id":"hint.greed.unsure.00581","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Die zweite Fassung wär teurer."}
+{"id":"hint.greed.unsure.00582","occasion":"hint","feeling":"greed","stance":"unsure","text":"Meinem Ohr ist beim Feilschen das hier zugefallen. {Hinweis}","tags":["money"]}
+{"id":"hint.greed.unsure.00583","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Die Auflösung haben sie extra berechnet."}
+{"id":"hint.greed.unsure.00584","occasion":"hint","feeling":"greed","stance":"unsure","text":"Ich hätt einen halben Spruch zum Tauschen. {Hinweis}"}
+{"id":"hint.greed.unsure.00585","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Ich hab kein Geld drauf verwettet. Noch nicht.","tags":["money"]}
+{"id":"hint.greed.unsure.00586","occasion":"hint","feeling":"greed","stance":"unsure","text":"Der, der's mir erzählt hat, schuldet mir noch was. {Hinweis}"}
+{"id":"hint.greed.unsure.00587","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Was bietest du für die saubere Abschrift?"}
+{"id":"hint.greed.unsure.00588","occasion":"hint","feeling":"greed","stance":"unsure","text":"Man munkelt, damit ließe sich was verdienen. {Hinweis}"}
+{"id":"hint.greed.unsure.00589","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Wer's glaubt, gibt mir einen aus.","tags":["drink"]}
+{"id":"hint.greed.unsure.00590","occasion":"hint","feeling":"greed","stance":"unsure","text":"Eine billige Auskunft klingt ungefähr so. {Hinweis}","tags":["money"]}
+{"id":"hint.greed.unsure.00591","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Mach ein Angebot, dann hör ich mich weiter um."}
+{"id":"hint.greed.unsure.00592","occasion":"hint","feeling":"greed","stance":"unsure","text":"Ich hab den Boten nur bis zur Hälfte bezahlt. {Hinweis}","tags":["money"]}
+{"id":"hint.greed.unsure.00593","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Den genauen Wortlaut kauf ich mir erst, wenn du mitzahlst.","tags":["money"]}
+{"id":"hint.greed.unsure.00594","occasion":"hint","feeling":"greed","stance":"unsure","text":"Mehr als ein Gerücht war heute nicht zu holen. {Hinweis}"}
+{"id":"hint.greed.unsure.00595","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Das war der Teil, den man umsonst hören konnte.","tags":["money"]}
+{"id":"hint.greed.unsure.00596","occasion":"hint","feeling":"greed","stance":"unsure","text":"Wenn die Leute recht behalten, teil ich gern mit dir. {Hinweis}"}
+{"id":"hint.greed.unsure.00597","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Jetzt sag mir, ob ich zu viel dafür gegeben hab."}
+{"id":"hint.greed.unsure.00598","occasion":"hint","feeling":"greed","stance":"unsure","text":"Ein wandernder Krämer raunt mir das zu. {Hinweis}"}
+{"id":"hint.greed.unsure.00599","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Ich hab's heimlich mitgenommen. Worte wiegen nichts."}
+{"id":"hint.greed.unsure.00600","occasion":"hint","feeling":"greed","stance":"unsure","text":"Man sagt so manches, wenn der Preis stimmt. {Hinweis}","tags":["money"]}
+{"id":"hint.greed.unsure.00601","occasion":"hint","feeling":"greed","stance":"unsure","text":"{Hinweis} Würdest du für so was noch einen zweiten Zeugen bezahlen?","tags":["money"]}

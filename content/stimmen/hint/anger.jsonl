@@ -38,3 +38,43 @@
 {"id":"hint.anger.sure.00121","occasion":"hint","feeling":"anger","stance":"sure","text":"Mir reißt gleich die letzte Naht am Kragen! {Hinweis}"}
 {"id":"hint.anger.sure.00122","occasion":"hint","feeling":"anger","stance":"sure","text":"{Hinweis} Den Satz merkst du dir jetzt, bei allem, was mir lieb ist."}
 {"id":"hint.anger.sure.00123","occasion":"hint","feeling":"anger","stance":"sure","text":"Hätt ich gleich den Mund aufgemacht! {Hinweis}"}
+{"id":"hint.anger.unsure.00442","occasion":"hint","feeling":"anger","stance":"unsure","text":"Mich brüllen sie mit dem Spruch an. {Hinweis}"}
+{"id":"hint.anger.unsure.00443","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Und jeder erzählt's anders!"}
+{"id":"hint.anger.unsure.00444","occasion":"hint","feeling":"anger","stance":"unsure","text":"Woher soll ich mehr wissen als das Geschwätz? {Hinweis}"}
+{"id":"hint.anger.unsure.00445","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Frag den, der's verbreitet, wenn du dich traust.","tags":["food"]}
+{"id":"hint.anger.unsure.00446","occasion":"hint","feeling":"anger","stance":"unsure","text":"Die haben geredet, bis mir der Kopf weh tat. {Hinweis}"}
+{"id":"hint.anger.unsure.00447","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Für fremde Zungen steh ich nicht gerade!"}
+{"id":"hint.anger.unsure.00448","occasion":"hint","feeling":"anger","stance":"unsure","text":"Ein Halbkluger hat mir das hinterhergerufen. {Hinweis}"}
+{"id":"hint.anger.unsure.00449","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Wie soll ich bei deinem Lärm ein Wort verstehen?"}
+{"id":"hint.anger.unsure.00450","occasion":"hint","feeling":"anger","stance":"unsure","text":"Ich wiederhol nur, was man mir vorgekaut hat. {Hinweis}"}
+{"id":"hint.anger.unsure.00451","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Ob das so gehört, frag gefälligst die andern."}
+{"id":"hint.anger.unsure.00452","occasion":"hint","feeling":"anger","stance":"unsure","text":"Aus dem Gekrakel les ich höchstens das. {Hinweis}"}
+{"id":"hint.anger.unsure.00453","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Den Anfang hast du mir aus dem Kopf geredet!"}
+{"id":"hint.anger.unsure.00454","occasion":"hint","feeling":"anger","stance":"unsure","text":"So behaupten sie's jedenfalls. {Hinweis}"}
+{"id":"hint.anger.unsure.00455","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Verlang doch nicht, dass ich das Gefasel auswendig lern!"}
+{"id":"hint.anger.unsure.00456","occasion":"hint","feeling":"anger","stance":"unsure","text":"Zwei Kerle brüllen sich an, und das hier schnapp ich auf. {Hinweis}"}
+{"id":"hint.anger.unsure.00457","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Wegen deinem Dazwischenreden weiß ich den Schluss nimmer!"}
+{"id":"hint.anger.unsure.00458","occasion":"hint","feeling":"anger","stance":"unsure","text":"Mir haben sie das ins Ohr gesetzt. {Hinweis}"}
+{"id":"hint.anger.unsure.00459","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Wer's geschrieben hat, konnte kaum die Feder halten."}
+{"id":"hint.anger.unsure.00460","occasion":"hint","feeling":"anger","stance":"unsure","text":"Ich soll für einen fremden Spruch büßen? {Hinweis}"}
+{"id":"hint.anger.unsure.00461","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Toll, jetzt weiß ich nicht mehr, wie's weiterging."}
+{"id":"hint.anger.unsure.00462","occasion":"hint","feeling":"anger","stance":"unsure","text":"Da hat wer groß getan mit seinem Wissen. {Hinweis}"}
+{"id":"hint.anger.unsure.00463","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Nicht mein Wort, also spar dir den Blick!"}
+{"id":"hint.anger.unsure.00464","occasion":"hint","feeling":"anger","stance":"unsure","text":"Was man mir nach drei Stunden Betteln hinwirft? Das hier. {Hinweis}"}
+{"id":"hint.anger.unsure.00465","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Vom Nachplappern wird man auch nicht klüger."}
+{"id":"hint.anger.unsure.00466","occasion":"hint","feeling":"anger","stance":"unsure","text":"Zwischen zwei Flüchen hab ich's gehört. {Hinweis}"}
+{"id":"hint.anger.unsure.00467","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Warum muss ausgerechnet ich den Rest erraten?"}
+{"id":"hint.anger.unsure.00468","occasion":"hint","feeling":"anger","stance":"unsure","text":"Diese ewigen Schwätzer haben mir das eingeredet. {Hinweis}"}
+{"id":"hint.anger.unsure.00469","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Und mir hat keiner gezeigt, wie sie drauf kommen!"}
+{"id":"hint.anger.unsure.00470","occasion":"hint","feeling":"anger","stance":"unsure","text":"Alles, was ich hinter der blöden Tür mitkrieg, ist das. {Hinweis}"}
+{"id":"hint.anger.unsure.00471","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Dann hat man mich rausgeschickt."}
+{"id":"hint.anger.unsure.00472","occasion":"hint","feeling":"anger","stance":"unsure","text":"Reden lassen sollt man die Leute! So weit war's. {Hinweis}"}
+{"id":"hint.anger.unsure.00473","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Wie soll ich mich an jedes Wort von damals erinnern?"}
+{"id":"hint.anger.unsure.00474","occasion":"hint","feeling":"anger","stance":"unsure","text":"Ein Prahler schuldet mir noch die Erklärung dazu. {Hinweis}"}
+{"id":"hint.anger.unsure.00475","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Hättest selber lauschen können!"}
+{"id":"hint.anger.unsure.00476","occasion":"hint","feeling":"anger","stance":"unsure","text":"Dieses Gerücht hängt mir zum Hals raus. {Hinweis}"}
+{"id":"hint.anger.unsure.00477","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Behaupten lässt sich viel bei vollem Bauch."}
+{"id":"hint.anger.unsure.00478","occasion":"hint","feeling":"anger","stance":"unsure","text":"Die feinen Leute murmeln, wir sollen's verstehen. {Hinweis}"}
+{"id":"hint.anger.unsure.00479","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Mir hat man das zwischen Tür und Angel hingeknallt."}
+{"id":"hint.anger.unsure.00480","occasion":"hint","feeling":"anger","stance":"unsure","text":"Ich rat jetzt einfach, sonst lässt du mich ja nicht gehen. {Hinweis}"}
+{"id":"hint.anger.unsure.00481","occasion":"hint","feeling":"anger","stance":"unsure","text":"{Hinweis} Und dann war die verdammte Seite zu Ende!"}

@@ -38,3 +38,43 @@
 {"id":"hint.fear.sure.00041","occasion":"hint","feeling":"fear","stance":"sure","text":"{Hinweis} Damit ist mein Teil getan. Lass die Tür auf."}
 {"id":"hint.fear.sure.00042","occasion":"hint","feeling":"fear","stance":"sure","text":"Hör bis zum Ende zu, auch wenn's klopft. {Hinweis}"}
 {"id":"hint.fear.sure.00043","occasion":"hint","feeling":"fear","stance":"sure","text":"{Hinweis} So lang hab ich gebraucht, bis ich das aussprechen konnte."}
+{"id":"hint.fear.unsure.00363","occasion":"hint","feeling":"fear","stance":"unsure","text":"Mir hat wer im Dunkeln zugeflüstert. {Hinweis}"}
+{"id":"hint.fear.unsure.00364","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Ich hab vor Schreck nur die Hälfte gehört."}
+{"id":"hint.fear.unsure.00365","occasion":"hint","feeling":"fear","stance":"unsure","text":"Sprich mich nicht drauf an, wenn die andern kommen. So heißt's. {Hinweis}"}
+{"id":"hint.fear.unsure.00366","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Die Stimme dazu kenn ich nicht."}
+{"id":"hint.fear.unsure.00367","occasion":"hint","feeling":"fear","stance":"unsure","text":"Durch die Ritze hab ich das aufgeschnappt. {Hinweis}"}
+{"id":"hint.fear.unsure.00368","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Frag mich bloß nicht, ob ich dabeistand."}
+{"id":"hint.fear.unsure.00369","occasion":"hint","feeling":"fear","stance":"unsure","text":"Einer hat's im Schlaf gerufen. {Hinweis}"}
+{"id":"hint.fear.unsure.00370","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Beim Nachfragen ist es gleich still geworden."}
+{"id":"hint.fear.unsure.00371","occasion":"hint","feeling":"fear","stance":"unsure","text":"Ich trau mich kaum, das Gerede zu wiederholen. {Hinweis}"}
+{"id":"hint.fear.unsure.00372","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Die letzten Worte sind im Knall untergegangen."}
+{"id":"hint.fear.unsure.00373","occasion":"hint","feeling":"fear","stance":"unsure","text":"Wenn ich mich im Finstern nicht verhört hab, ging's so. {Hinweis}"}
+{"id":"hint.fear.unsure.00374","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Ich hab mich versteckt und mitgehört."}
+{"id":"hint.fear.unsure.00375","occasion":"hint","feeling":"fear","stance":"unsure","text":"An meinen Laden hat wer das hier gekritzelt. {Hinweis}"}
+{"id":"hint.fear.unsure.00376","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Vorher war da noch ein Wort, glaub ich."}
+{"id":"hint.fear.unsure.00377","occasion":"hint","feeling":"fear","stance":"unsure","text":"Vom Wachliegen hab ich den Spruch. {Hinweis}"}
+{"id":"hint.fear.unsure.00378","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Hat man den Satz früher auch so beendet?"}
+{"id":"hint.fear.unsure.00379","occasion":"hint","feeling":"fear","stance":"unsure","text":"Da war ein Murmeln ganz dicht an der Wand. {Hinweis}"}
+{"id":"hint.fear.unsure.00380","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Ob ich's richtig behalten hab? Ich bin gleich weggerannt."}
+{"id":"hint.fear.unsure.00381","occasion":"hint","feeling":"fear","stance":"unsure","text":"Eine kalte Hand am Ärmel, dann das. {Hinweis}"}
+{"id":"hint.fear.unsure.00382","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Mehr hab ich vor Herzklopfen nicht verstanden."}
+{"id":"hint.fear.unsure.00383","occasion":"hint","feeling":"fear","stance":"unsure","text":"Nimm mich nicht beim Wort, ich hatt die Augen zu. {Hinweis}"}
+{"id":"hint.fear.unsure.00384","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Mir droht noch Unheil für das Lauschen."}
+{"id":"hint.fear.unsure.00385","occasion":"hint","feeling":"fear","stance":"unsure","text":"Als ich Licht gemacht hab, war keiner da. Vorher hör ich noch das. {Hinweis}"}
+{"id":"hint.fear.unsure.00386","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Ich kenn's nur vom Flüstern nach der letzten Wache."}
+{"id":"hint.fear.unsure.00387","occasion":"hint","feeling":"fear","stance":"unsure","text":"Jemand hat's draußen aufgesagt. {Hinweis}"}
+{"id":"hint.fear.unsure.00388","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Die Zähne haben so geklappert, ich musste zweimal hinhören."}
+{"id":"hint.fear.unsure.00389","occasion":"hint","feeling":"fear","stance":"unsure","text":"An der Tür fiel ein Satz, so ungefähr. {Hinweis}"}
+{"id":"hint.fear.unsure.00390","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Es war zu dunkel, um den Mund zu erkennen."}
+{"id":"hint.fear.unsure.00391","occasion":"hint","feeling":"fear","stance":"unsure","text":"Das soll einer beim Weglaufen gesagt haben. {Hinweis}"}
+{"id":"hint.fear.unsure.00392","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Ich weiß nicht mehr, ob ich da schon wach war."}
+{"id":"hint.fear.unsure.00393","occasion":"hint","feeling":"fear","stance":"unsure","text":"Die Hand zittert mir noch vom Abschreiben. {Hinweis}"}
+{"id":"hint.fear.unsure.00394","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Der Wind hat mir den Rest verschluckt.","tags":["food"]}
+{"id":"hint.fear.unsure.00395","occasion":"hint","feeling":"fear","stance":"unsure","text":"Hör nur, was sie sich heimlich erzählen. {Hinweis}"}
+{"id":"hint.fear.unsure.00396","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Was, wenn ich bei dem Geschrei was verdreht hab?"}
+{"id":"hint.fear.unsure.00397","occasion":"hint","feeling":"fear","stance":"unsure","text":"Ein müder Wächter hat mich gewarnt. {Hinweis}"}
+{"id":"hint.fear.unsure.00398","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Die Quelle nenn ich nicht, die hört mit."}
+{"id":"hint.fear.unsure.00399","occasion":"hint","feeling":"fear","stance":"unsure","text":"Ob der Zettel an mich gerichtet war? {Hinweis}"}
+{"id":"hint.fear.unsure.00400","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Trau mich nicht, noch mal nachzulesen."}
+{"id":"hint.fear.unsure.00401","occasion":"hint","feeling":"fear","stance":"unsure","text":"Ich kenn bloß die Fassung, vor der sie uns warnen. {Hinweis}"}
+{"id":"hint.fear.unsure.00402","occasion":"hint","feeling":"fear","stance":"unsure","text":"{Hinweis} Mehr ist von dem Geflüster nicht geblieben."}

@@ -39,3 +39,42 @@
 {"id":"hint.indifference.sure.00320","occasion":"hint","feeling":"indifference","stance":"sure","text":"Du hättest mich beim Fegen fragen können. {Hinweis}"}
 {"id":"hint.indifference.sure.00321","occasion":"hint","feeling":"indifference","stance":"sure","text":"{Hinweis} Einfach weitersagen."}
 {"id":"hint.indifference.sure.00322","occasion":"hint","feeling":"indifference","stance":"sure","text":"Kein Geheimnis für mich. {Hinweis}"}
+{"id":"hint.indifference.unsure.00642","occasion":"hint","feeling":"indifference","stance":"unsure","text":"Irgendwer meinte das neulich. {Hinweis}"}
+{"id":"hint.indifference.unsure.00643","occasion":"hint","feeling":"indifference","stance":"unsure","text":"{Hinweis} So in der Art."}
+{"id":"hint.indifference.unsure.00644","occasion":"hint","feeling":"indifference","stance":"unsure","text":"Vom Hörensagen kenn ich's. {Hinweis}"}
+{"id":"hint.indifference.unsure.00645","occasion":"hint","feeling":"indifference","stance":"unsure","text":"{Hinweis} Ob noch was dazugehört, weiß ich nicht."}
+{"id":"hint.indifference.unsure.00646","occasion":"hint","feeling":"indifference","stance":"unsure","text":"In einem alten Heft steht wohl so was. {Hinweis}"}
+{"id":"hint.indifference.unsure.00647","occasion":"hint","feeling":"indifference","stance":"unsure","text":"{Hinweis} Hab nur mit einem Ohr zugehört."}
+{"id":"hint.indifference.unsure.00648","occasion":"hint","feeling":"indifference","stance":"unsure","text":"Wenn's mir recht ist, hieß es so. {Hinweis}"}
+{"id":"hint.indifference.unsure.00649","occasion":"hint","feeling":"indifference","stance":"unsure","text":"{Hinweis} Den Rest hab ich verschlafen."}
+{"id":"hint.indifference.unsure.00650","occasion":"hint","feeling":"indifference","stance":"unsure","text":"Hat wer beim Fegen erzählt. {Hinweis}"}
+{"id":"hint.indifference.unsure.00651","occasion":"hint","feeling":"indifference","stance":"unsure","text":"{Hinweis} Die reden viel, wenn der Tag lang ist."}
+{"id":"hint.indifference.unsure.00652","occasion":"hint","feeling":"indifference","stance":"unsure","text":"Die kurze Fassung geht ungefähr so. {Hinweis}"}
+{"id":"hint.indifference.unsure.00653","occasion":"hint","feeling":"indifference","stance":"unsure","text":"{Hinweis} Mehr hab ich mir nicht gemerkt."}
+{"id":"hint.indifference.unsure.00654","occasion":"hint","feeling":"indifference","stance":"unsure","text":"Mir kam da mal was zu Ohren. {Hinweis}"}
+{"id":"hint.indifference.unsure.00655","occasion":"hint","feeling":"indifference","stance":"unsure","text":"{Hinweis} Ich war nicht dabei."}
+{"id":"hint.indifference.unsure.00656","occasion":"hint","feeling":"indifference","stance":"unsure","text":"Vom Fenster aus verstand ich das. {Hinweis}"}
+{"id":"hint.indifference.unsure.00657","occasion":"hint","feeling":"indifference","stance":"unsure","text":"{Hinweis} Kann auch ein alter Spruch sein."}
+{"id":"hint.indifference.unsure.00658","occasion":"hint","feeling":"indifference","stance":"unsure","text":"Das hab ich nebenbei aufgelesen. {Hinweis}"}
+{"id":"hint.indifference.unsure.00659","occasion":"hint","feeling":"indifference","stance":"unsure","text":"{Hinweis} Frag wen, der's gesehen hat."}
+{"id":"hint.indifference.unsure.00660","occasion":"hint","feeling":"indifference","stance":"unsure","text":"Viel weiß ich davon nicht. {Hinweis}"}
+{"id":"hint.indifference.unsure.00661","occasion":"hint","feeling":"indifference","stance":"unsure","text":"{Hinweis} Irgendwo stand das mal."}
+{"id":"hint.indifference.unsure.00662","occasion":"hint","feeling":"indifference","stance":"unsure","text":"Nach der Erzählung ging's so. {Hinweis}"}
+{"id":"hint.indifference.unsure.00663","occasion":"hint","feeling":"indifference","stance":"unsure","text":"{Hinweis} Keine Ahnung, wer damit anfing."}
+{"id":"hint.indifference.unsure.00664","occasion":"hint","feeling":"indifference","stance":"unsure","text":"Das soll schon lange bekannt sein. {Hinweis}"}
+{"id":"hint.indifference.unsure.00665","occasion":"hint","feeling":"indifference","stance":"unsure","text":"{Hinweis} Dem bin ich nie nachgegangen."}
+{"id":"hint.indifference.unsure.00666","occasion":"hint","feeling":"indifference","stance":"unsure","text":"Ungefähr den Satz hab ich gehört. {Hinweis}"}
+{"id":"hint.indifference.unsure.00667","occasion":"hint","feeling":"indifference","stance":"unsure","text":"{Hinweis} Die älteren Leute erzählen sich das beim Warten."}
+{"id":"hint.indifference.unsure.00668","occasion":"hint","feeling":"indifference","stance":"unsure","text":"Ich geb dir die Fassung, die ich kenne. {Hinweis}"}
+{"id":"hint.indifference.unsure.00669","occasion":"hint","feeling":"indifference","stance":"unsure","text":"{Hinweis} Wie's genau heißt, müsst ich nachschlagen."}
+{"id":"hint.indifference.unsure.00670","occasion":"hint","feeling":"indifference","stance":"unsure","text":"Das kam in einem Gespräch vor. {Hinweis}"}
+{"id":"hint.indifference.unsure.00671","occasion":"hint","feeling":"indifference","stance":"unsure","text":"{Hinweis} Gelesen hab ich's selbst nie."}
+{"id":"hint.indifference.unsure.00672","occasion":"hint","feeling":"indifference","stance":"unsure","text":"Gut möglich, dass sie das meinen. {Hinweis}"}
+{"id":"hint.indifference.unsure.00673","occasion":"hint","feeling":"indifference","stance":"unsure","text":"{Hinweis} Ich hab den Namen vom Boten vergessen."}
+{"id":"hint.indifference.unsure.00674","occasion":"hint","feeling":"indifference","stance":"unsure","text":"Einen Satz weiß ich noch aus der Geschichte. {Hinweis}"}
+{"id":"hint.indifference.unsure.00675","occasion":"hint","feeling":"indifference","stance":"unsure","text":"{Hinweis} War bloß so ein Einfall."}
+{"id":"hint.indifference.unsure.00676","occasion":"hint","feeling":"indifference","stance":"unsure","text":"Wurde mir mal gesagt. {Hinweis}"}
+{"id":"hint.indifference.unsure.00677","occasion":"hint","feeling":"indifference","stance":"unsure","text":"{Hinweis} Ich bring die Reihenfolge oft durcheinander."}
+{"id":"hint.indifference.unsure.00678","occasion":"hint","feeling":"indifference","stance":"unsure","text":"Dazu fällt mir ein Stück vom alten Reim ein. {Hinweis}"}
+{"id":"hint.indifference.unsure.00679","occasion":"hint","feeling":"indifference","stance":"unsure","text":"{Hinweis} Kannst ja nachfragen, wenn's dich kümmert."}
+{"id":"hint.indifference.unsure.00680","occasion":"hint","feeling":"indifference","stance":"unsure","text":"Irgend so ein Durchreisender hat's erzählt. {Hinweis}"}

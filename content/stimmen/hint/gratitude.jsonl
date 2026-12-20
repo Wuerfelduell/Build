@@ -38,3 +38,43 @@
 {"id":"hint.gratitude.sure.00201","occasion":"hint","feeling":"gratitude","stance":"sure","text":"{Hinweis} Es freut mich, wenn der Satz bei dir weiterlebt."}
 {"id":"hint.gratitude.sure.00202","occasion":"hint","feeling":"gratitude","stance":"sure","text":"Deine Hilfe hat mir Zeit zum Hinsehen gelassen. {Hinweis}"}
 {"id":"hint.gratitude.sure.00203","occasion":"hint","feeling":"gratitude","stance":"sure","text":"{Hinweis} Jetzt darf ich dir auch einmal den Rücken stärken."}
+{"id":"hint.gratitude.unsure.00522","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"Als kleinen Dank ein Wort vom Hörensagen. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00523","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} Du hast mir geholfen, vielleicht hilft dir das Gerücht."}
+{"id":"hint.gratitude.unsure.00524","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"Ich hab mich für dich umgehört. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00525","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} Mehr hab ich trotz aller Fragerei nicht herausgebracht."}
+{"id":"hint.gratitude.unsure.00526","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"Für deine Geduld wenigstens eine Vermutung. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00527","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} Ich bring dir's so, wie ich's gehört hab."}
+{"id":"hint.gratitude.unsure.00528","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"So ähnlich hat man mir den Spruch auf meine Bitte hin vorgesagt. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00529","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} Bin froh, dir die Kunde überbringen zu können."}
+{"id":"hint.gratitude.unsure.00530","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"Viel kann ich dir nicht bieten außer einer alten Erzählung. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00531","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} Wenn's nützt, dank ich dem Boten für uns beide."}
+{"id":"hint.gratitude.unsure.00532","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"Du sollst auch an dem teilhaben, was man mir erzählt. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00533","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} So viel hab ich dem Geschwätz für dich abgewonnen."}
+{"id":"hint.gratitude.unsure.00534","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"Als sie davon sprachen, fiel mir deine Güte ein. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00535","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} Du hast ein besseres Ohr dafür als ich."}
+{"id":"hint.gratitude.unsure.00536","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"Nimm für deine Mühe die zwei Worte, die ich noch weiß. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00537","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} Ich geh auch gern noch mal nachfragen."}
+{"id":"hint.gratitude.unsure.00538","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"Weil du mich nicht fortgeschickt hast, sag ich dir meinen Verdacht. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00539","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} So stand's wohl in dem Buch, das du mir damals gezeigt hast."}
+{"id":"hint.gratitude.unsure.00540","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"Ein alter Rat aus zweiter Hand, dir zuliebe. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00541","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} Ich bin nur der Überbringer, aber gern."}
+{"id":"hint.gratitude.unsure.00542","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"Da du mir die Zeit gelassen hast, konnt ich das aufschnappen. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00543","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} Hoffentlich taugt die Nachricht als Gegendienst."}
+{"id":"hint.gratitude.unsure.00544","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"Den Wortlaut kann ich dir nicht schenken, bloß den Sinn. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00545","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} Danke, dass du auch mein Raten gelten lässt."}
+{"id":"hint.gratitude.unsure.00546","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"Für dich hab ich in den alten Zetteln gesucht. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00547","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} Gib Bescheid, ob ich genauer hinhören soll."}
+{"id":"hint.gratitude.unsure.00548","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"Bei deinem nächsten Gang frag ruhig, ob man's auch so kennt. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00549","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} Ich wünschte, ich könnte dir die Hand drauf geben."}
+{"id":"hint.gratitude.unsure.00550","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"So gut ich mich entsinne, lautete die Antwort so. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00551","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} Das wollt ich dir als Dank mitbringen. Hoffentlich ist's ganz."}
+{"id":"hint.gratitude.unsure.00552","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"Andere hätten mich ausgelacht. Dir trau ich die halbe Geschichte an. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00553","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} Ich schuld dir noch den Namen dazu."}
+{"id":"hint.gratitude.unsure.00554","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"Das hab ich für dich erfragt, so gut es ging. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00555","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} Meine Ohren sind schlecht, mein Wille ist gut."}
+{"id":"hint.gratitude.unsure.00556","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"Für deinen guten Rat einen unsicheren zurück. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00557","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} Ich schau dir auch noch nach dem fehlenden Blatt."}
+{"id":"hint.gratitude.unsure.00558","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"Das hat man mir aufgetragen, falls du mir hilfst. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00559","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} Schön, dass du einem alten Gerücht noch zuhörst."}
+{"id":"hint.gratitude.unsure.00560","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"Nimm's als Zeichen guten Willens, ich war selbst nicht dabei. {Hinweis}"}
+{"id":"hint.gratitude.unsure.00561","occasion":"hint","feeling":"gratitude","stance":"unsure","text":"{Hinweis} Für dich setz ich mich morgen noch mal zu den Schwätzern.","tags":["gossip"]}
