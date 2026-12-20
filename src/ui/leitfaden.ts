@@ -8,6 +8,7 @@ import type { Game } from "./app.ts";
 
 const KEY_FOLDED = "lw-leitfaden-zu";
 const KEY_WELCOMED = "lw-willkommen";
+const KEY_KAMPF = "lw-erster-kampf";
 
 export class Leitfaden {
   private box = h("aside", "leitfaden");
@@ -96,6 +97,19 @@ export function morgenBericht(g: Game, b: NachtBericht) {
   seite(g, `Morgen von Tag ${b.day}`, lines, "morgen", "Weiter");
 }
 
+/** Before the very first fight of a keeper (kept across runs): how a fight works, in five lines. Then `weiter`. */
+export function ersterKampf(g: Game, weiter: () => void) {
+  if (localStorage.getItem(KEY_KAMPF)) { weiter(); return; }
+  localStorage.setItem(KEY_KAMPF, "1");
+  seite(g, "Etwas kommt aus dem Nebel", [
+    "Ein Ding aus dem Nebel stellt sich dir in den Weg. Ihr seid abwechselnd dran.",
+    "Oben steht, was es als Nächstes vorhat. Lies es: Bei einem schweren Schlag lieber ausweichen oder parieren.",
+    "„Zuschlagen“ trifft besser, wenn du die Marke im hellen Feld stoppst (Leertaste). Sammlung (die Punkte unter deinem Leben) brauchst du für Fläschchen.",
+    "Fläschchen sind deine stärkste Waffe. Was ein Ding nährt, heilt es; was ihm widerspricht, zerlegt es. Probier aus und merk es dir.",
+    "„Zurück auf den Pfad“ beendet den Kampf jederzeit. Verlierst du, wachst du am Tor auf.",
+  ], "erster-kampf", "Kämpfen", weiter);
+}
+
 /** First start ever: who you are, what to do, how to move. */
 export function willkommen(g: Game) {
   if (localStorage.getItem(KEY_WELCOMED)) return;
@@ -121,11 +135,11 @@ export function hilfe(g: Game) {
   ], "hilfe");
 }
 
-function seite(g: Game, title: string, lines: (string | Node)[], cls = "", okText = "Los geht's") {
+function seite(g: Game, title: string, lines: (string | Node)[], cls = "", okText = "Los geht's", after?: () => void) {
   const wasPaused = g.paused;
   g.paused = true;
   const root = h("div", `seite ${cls}`);
-  const close = () => { root.remove(); g.paused = wasPaused; window.removeEventListener("keydown", esc, true); };
+  const close = () => { root.remove(); g.paused = wasPaused; window.removeEventListener("keydown", esc, true); after?.(); };
   const esc = (e: KeyboardEvent) => { if (e.key === "Escape" || e.key === "Enter") { e.preventDefault(); e.stopPropagation(); close(); } };
   window.addEventListener("keydown", esc, true);
   const ok = button(okText, close, { cls: "primary" });
