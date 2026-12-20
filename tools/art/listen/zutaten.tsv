@@ -92,3 +92,135 @@ mat_baerlappsporen.png	16x16	Tütchen mit gelben Sporen
 mat_birkensaft.png	16x16	Flasche mit hellem Saft und Rindenstopfen
 mat_eisenhut.png	16x16	Violette Helmblüten
 mat_knotengras.png	16x16	Zwei verknotete Grashalme
+samen_aschenmoos.png	16x16	Saatgut oder Sporen – aschenmoos
+samen_reifbeere.png	16x16	Saatgut oder Sporen – reifbeere
+samen_bilsenkraut.png	16x16	Saatgut oder Sporen – bilsenkraut
+samen_brennnessel.png	16x16	Saatgut oder Sporen – brennnessel
+samen_hagebutte.png	16x16	Saatgut oder Sporen – hagebutte
+samen_holunder.png	16x16	Saatgut oder Sporen – holunder
+samen_grabmoos.png	16x16	Saatgut oder Sporen – grabmoos
+samen_wermut.png	16x16	Saatgut oder Sporen – wermut
+samen_mohnsaft.png	16x16	Saatgut oder Sporen – mohnsaft
+samen_weidenrinde.png	16x16	Saatgut oder Sporen – weidenrinde
+samen_tollkirsche.png	16x16	Saatgut oder Sporen – tollkirsche
+samen_bleicher-pilz.png	16x16	Saatgut oder Sporen – bleicher-pilz
+samen_aschenwurz.png	16x16	Saatgut oder Sporen – aschenwurz
+samen_schierling.png	16x16	Saatgut oder Sporen – schierling
+samen_salzkraut.png	16x16	Saatgut oder Sporen – salzkraut
+samen_hopfen.png	16x16	Saatgut oder Sporen – hopfen
+samen_sumpfdotter.png	16x16	Saatgut oder Sporen – sumpfdotter
+samen_hexenei.png	16x16	Saatgut oder Sporen – hexenei
+samen_torfmoos.png	16x16	Saatgut oder Sporen – torfmoos
+samen_baerlappsporen.png	16x16	Saatgut oder Sporen – baerlappsporen
+samen_eisenhut.png	16x16	Saatgut oder Sporen – eisenhut
+samen_knotengras.png	16x16	Saatgut oder Sporen – knotengras
+pfl_aschenmoos_01.png	16x16	Wachstumsstufe 1 – aschenmoos
+pfl_aschenmoos_02.png	16x16	Wachstumsstufe 2 – aschenmoos
+pfl_aschenmoos_03.png	16x16	Wachstumsstufe 3 – aschenmoos
+pfl_aschenmoos_04.png	16x16	Wachstumsstufe 4 – aschenmoos
+pfl_aschenmoos_05.png	16x16	Wachstumsstufe 5 – aschenmoos
+pfl_reifbeere_01.png	16x16	Wachstumsstufe 1 – reifbeere
+pfl_reifbeere_02.png	16x16	Wachstumsstufe 2 – reifbeere
+pfl_reifbeere_03.png	16x16	Wachstumsstufe 3 – reifbeere
+pfl_reifbeere_04.png	16x16	Wachstumsstufe 4 – reifbeere
+pfl_reifbeere_05.png	16x16	Wachstumsstufe 5 – reifbeere
+pfl_bilsenkraut_01.png	16x16	Wachstumsstufe 1 – bilsenkraut
+pfl_bilsenkraut_02.png	16x16	Wachstumsstufe 2 – bilsenkraut
+pfl_bilsenkraut_03.png	16x16	Wachstumsstufe 3 – bilsenkraut
+pfl_bilsenkraut_04.png	16x16	Wachstumsstufe 4 – bilsenkraut
+pfl_bilsenkraut_05.png	16x16	Wachstumsstufe 5 – bilsenkraut
+pfl_brennnessel_01.png	16x16	Wachstumsstufe 1 – brennnessel
+pfl_brennnessel_02.png	16x16	Wachstumsstufe 2 – brennnessel
+pfl_brennnessel_03.png	16x16	Wachstumsstufe 3 – brennnessel
+pfl_brennnessel_04.png	16x16	Wachstumsstufe 4 – brennnessel
+pfl_brennnessel_05.png	16x16	Wachstumsstufe 5 – brennnessel
+pfl_hagebutte_01.png	16x16	Wachstumsstufe 1 – hagebutte
+pfl_hagebutte_02.png	16x16	Wachstumsstufe 2 – hagebutte
+pfl_hagebutte_03.png	16x16	Wachstumsstufe 3 – hagebutte
+pfl_hagebutte_04.png	16x16	Wachstumsstufe 4 – hagebutte
+pfl_hagebutte_05.png	16x16	Wachstumsstufe 5 – hagebutte
+pfl_holunder_01.png	16x16	Wachstumsstufe 1 – holunder
+pfl_holunder_02.png	16x16	Wachstumsstufe 2 – holunder
+pfl_holunder_03.png	16x16	Wachstumsstufe 3 – holunder
+pfl_holunder_04.png	16x16	Wachstumsstufe 4 – holunder
+pfl_holunder_05.png	16x16	Wachstumsstufe 5 – holunder
+pfl_grabmoos_01.png	16x16	Wachstumsstufe 1 – grabmoos
+pfl_grabmoos_02.png	16x16	Wachstumsstufe 2 – grabmoos
+pfl_grabmoos_03.png	16x16	Wachstumsstufe 3 – grabmoos
+pfl_grabmoos_04.png	16x16	Wachstumsstufe 4 – grabmoos
+pfl_grabmoos_05.png	16x16	Wachstumsstufe 5 – grabmoos
+pfl_wermut_01.png	16x16	Wachstumsstufe 1 – wermut
+pfl_wermut_02.png	16x16	Wachstumsstufe 2 – wermut
+pfl_wermut_03.png	16x16	Wachstumsstufe 3 – wermut
+pfl_wermut_04.png	16x16	Wachstumsstufe 4 – wermut
+pfl_wermut_05.png	16x16	Wachstumsstufe 5 – wermut
+pfl_mohnsaft_01.png	16x16	Wachstumsstufe 1 – mohnsaft
+pfl_mohnsaft_02.png	16x16	Wachstumsstufe 2 – mohnsaft
+pfl_mohnsaft_03.png	16x16	Wachstumsstufe 3 – mohnsaft
+pfl_mohnsaft_04.png	16x16	Wachstumsstufe 4 – mohnsaft
+pfl_mohnsaft_05.png	16x16	Wachstumsstufe 5 – mohnsaft
+pfl_weidenrinde_01.png	16x16	Wachstumsstufe 1 – weidenrinde
+pfl_weidenrinde_02.png	16x16	Wachstumsstufe 2 – weidenrinde
+pfl_weidenrinde_03.png	16x16	Wachstumsstufe 3 – weidenrinde
+pfl_weidenrinde_04.png	16x16	Wachstumsstufe 4 – weidenrinde
+pfl_weidenrinde_05.png	16x16	Wachstumsstufe 5 – weidenrinde
+pfl_tollkirsche_01.png	16x16	Wachstumsstufe 1 – tollkirsche
+pfl_tollkirsche_02.png	16x16	Wachstumsstufe 2 – tollkirsche
+pfl_tollkirsche_03.png	16x16	Wachstumsstufe 3 – tollkirsche
+pfl_tollkirsche_04.png	16x16	Wachstumsstufe 4 – tollkirsche
+pfl_tollkirsche_05.png	16x16	Wachstumsstufe 5 – tollkirsche
+pfl_bleicher-pilz_01.png	16x16	Wachstumsstufe 1 – bleicher-pilz
+pfl_bleicher-pilz_02.png	16x16	Wachstumsstufe 2 – bleicher-pilz
+pfl_bleicher-pilz_03.png	16x16	Wachstumsstufe 3 – bleicher-pilz
+pfl_bleicher-pilz_04.png	16x16	Wachstumsstufe 4 – bleicher-pilz
+pfl_bleicher-pilz_05.png	16x16	Wachstumsstufe 5 – bleicher-pilz
+pfl_aschenwurz_01.png	16x16	Wachstumsstufe 1 – aschenwurz
+pfl_aschenwurz_02.png	16x16	Wachstumsstufe 2 – aschenwurz
+pfl_aschenwurz_03.png	16x16	Wachstumsstufe 3 – aschenwurz
+pfl_aschenwurz_04.png	16x16	Wachstumsstufe 4 – aschenwurz
+pfl_aschenwurz_05.png	16x16	Wachstumsstufe 5 – aschenwurz
+pfl_schierling_01.png	16x16	Wachstumsstufe 1 – schierling
+pfl_schierling_02.png	16x16	Wachstumsstufe 2 – schierling
+pfl_schierling_03.png	16x16	Wachstumsstufe 3 – schierling
+pfl_schierling_04.png	16x16	Wachstumsstufe 4 – schierling
+pfl_schierling_05.png	16x16	Wachstumsstufe 5 – schierling
+pfl_salzkraut_01.png	16x16	Wachstumsstufe 1 – salzkraut
+pfl_salzkraut_02.png	16x16	Wachstumsstufe 2 – salzkraut
+pfl_salzkraut_03.png	16x16	Wachstumsstufe 3 – salzkraut
+pfl_salzkraut_04.png	16x16	Wachstumsstufe 4 – salzkraut
+pfl_salzkraut_05.png	16x16	Wachstumsstufe 5 – salzkraut
+pfl_hopfen_01.png	16x16	Wachstumsstufe 1 – hopfen
+pfl_hopfen_02.png	16x16	Wachstumsstufe 2 – hopfen
+pfl_hopfen_03.png	16x16	Wachstumsstufe 3 – hopfen
+pfl_hopfen_04.png	16x16	Wachstumsstufe 4 – hopfen
+pfl_hopfen_05.png	16x16	Wachstumsstufe 5 – hopfen
+pfl_sumpfdotter_01.png	16x16	Wachstumsstufe 1 – sumpfdotter
+pfl_sumpfdotter_02.png	16x16	Wachstumsstufe 2 – sumpfdotter
+pfl_sumpfdotter_03.png	16x16	Wachstumsstufe 3 – sumpfdotter
+pfl_sumpfdotter_04.png	16x16	Wachstumsstufe 4 – sumpfdotter
+pfl_sumpfdotter_05.png	16x16	Wachstumsstufe 5 – sumpfdotter
+pfl_hexenei_01.png	16x16	Wachstumsstufe 1 – hexenei
+pfl_hexenei_02.png	16x16	Wachstumsstufe 2 – hexenei
+pfl_hexenei_03.png	16x16	Wachstumsstufe 3 – hexenei
+pfl_hexenei_04.png	16x16	Wachstumsstufe 4 – hexenei
+pfl_hexenei_05.png	16x16	Wachstumsstufe 5 – hexenei
+pfl_torfmoos_01.png	16x16	Wachstumsstufe 1 – torfmoos
+pfl_torfmoos_02.png	16x16	Wachstumsstufe 2 – torfmoos
+pfl_torfmoos_03.png	16x16	Wachstumsstufe 3 – torfmoos
+pfl_torfmoos_04.png	16x16	Wachstumsstufe 4 – torfmoos
+pfl_torfmoos_05.png	16x16	Wachstumsstufe 5 – torfmoos
+pfl_baerlappsporen_01.png	16x16	Wachstumsstufe 1 – baerlappsporen
+pfl_baerlappsporen_02.png	16x16	Wachstumsstufe 2 – baerlappsporen
+pfl_baerlappsporen_03.png	16x16	Wachstumsstufe 3 – baerlappsporen
+pfl_baerlappsporen_04.png	16x16	Wachstumsstufe 4 – baerlappsporen
+pfl_baerlappsporen_05.png	16x16	Wachstumsstufe 5 – baerlappsporen
+pfl_eisenhut_01.png	16x16	Wachstumsstufe 1 – eisenhut
+pfl_eisenhut_02.png	16x16	Wachstumsstufe 2 – eisenhut
+pfl_eisenhut_03.png	16x16	Wachstumsstufe 3 – eisenhut
+pfl_eisenhut_04.png	16x16	Wachstumsstufe 4 – eisenhut
+pfl_eisenhut_05.png	16x16	Wachstumsstufe 5 – eisenhut
+pfl_knotengras_01.png	16x16	Wachstumsstufe 1 – knotengras
+pfl_knotengras_02.png	16x16	Wachstumsstufe 2 – knotengras
+pfl_knotengras_03.png	16x16	Wachstumsstufe 3 – knotengras
+pfl_knotengras_04.png	16x16	Wachstumsstufe 4 – knotengras
+pfl_knotengras_05.png	16x16	Wachstumsstufe 5 – knotengras
