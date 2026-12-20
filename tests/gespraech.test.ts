@@ -187,6 +187,13 @@ describe("Gespräche", () => {
     expect(pruefeFaeden(s, content)).toEqual([]);
     expect(faeden(s, content).find((f) => f.id === "brunnen")!.erkenntnis).toBeTruthy();
   });
+  it("after the great reveal Ambros can be called by his baptismal name, once", () => {
+    const s = fresh();
+    expect(themen(s, content, AMBROS).some((t) => t.id === "taufname")).toBe(false);
+    s.faeden = ["urteil"];
+    expect(reden(s, content, AMBROS, "taufname").kind).toBe("win");
+    expect(themen(s, content, AMBROS).some((t) => t.id === "taufname")).toBe(false);
+  });
   it("night signs: at most one per night, only for hidden secrets", () => {
     const s = fresh();
     let n = 0;
