@@ -784,8 +784,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_baecker_oben.png",
+    "schluessel": "leute:baecker_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_baecker_rechts_geh_01.png",
+    "schluessel": "leute:baecker_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_baecker_rechts_geh_02.png",
+    "schluessel": "leute:baecker_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_baecker_unten_geh_01.png",
+    "schluessel": "leute:baecker_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_baecker_unten_geh_02.png",
+    "schluessel": "leute:baecker_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_baeuerin-jung.png",
     "schluessel": "leute:baeuerin-jung",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_baeuerin-jung_oben.png",
+    "schluessel": "leute:baeuerin-jung_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_baeuerin-jung_rechts_geh_01.png",
+    "schluessel": "leute:baeuerin-jung_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_baeuerin-jung_rechts_geh_02.png",
+    "schluessel": "leute:baeuerin-jung_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_baeuerin-jung_unten_geh_01.png",
+    "schluessel": "leute:baeuerin-jung_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_baeuerin-jung_unten_geh_02.png",
+    "schluessel": "leute:baeuerin-jung_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -798,8 +868,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_bauer-alt_oben.png",
+    "schluessel": "leute:bauer-alt_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_bauer-alt_rechts_geh_01.png",
+    "schluessel": "leute:bauer-alt_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_bauer-alt_rechts_geh_02.png",
+    "schluessel": "leute:bauer-alt_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_bauer-alt_unten_geh_01.png",
+    "schluessel": "leute:bauer-alt_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_bauer-alt_unten_geh_02.png",
+    "schluessel": "leute:bauer-alt_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_bettler.png",
     "schluessel": "leute:bettler",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_bettler_oben.png",
+    "schluessel": "leute:bettler_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_bettler_rechts_geh_01.png",
+    "schluessel": "leute:bettler_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_bettler_rechts_geh_02.png",
+    "schluessel": "leute:bettler_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_bettler_unten_geh_01.png",
+    "schluessel": "leute:bettler_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_bettler_unten_geh_02.png",
+    "schluessel": "leute:bettler_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -812,8 +952,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_blinder_oben.png",
+    "schluessel": "leute:blinder_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_blinder_rechts_geh_01.png",
+    "schluessel": "leute:blinder_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_blinder_rechts_geh_02.png",
+    "schluessel": "leute:blinder_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_blinder_unten_geh_01.png",
+    "schluessel": "leute:blinder_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_blinder_unten_geh_02.png",
+    "schluessel": "leute:blinder_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_brunnenmeisterin.png",
     "schluessel": "leute:brunnenmeisterin",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_brunnenmeisterin_oben.png",
+    "schluessel": "leute:brunnenmeisterin_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_brunnenmeisterin_rechts_geh_01.png",
+    "schluessel": "leute:brunnenmeisterin_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_brunnenmeisterin_rechts_geh_02.png",
+    "schluessel": "leute:brunnenmeisterin_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_brunnenmeisterin_unten_geh_01.png",
+    "schluessel": "leute:brunnenmeisterin_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_brunnenmeisterin_unten_geh_02.png",
+    "schluessel": "leute:brunnenmeisterin_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -826,8 +1036,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_faehrmann_oben.png",
+    "schluessel": "leute:faehrmann_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_faehrmann_rechts_geh_01.png",
+    "schluessel": "leute:faehrmann_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_faehrmann_rechts_geh_02.png",
+    "schluessel": "leute:faehrmann_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_faehrmann_unten_geh_01.png",
+    "schluessel": "leute:faehrmann_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_faehrmann_unten_geh_02.png",
+    "schluessel": "leute:faehrmann_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_fischer.png",
     "schluessel": "leute:fischer",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_fischer_oben.png",
+    "schluessel": "leute:fischer_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_fischer_rechts_geh_01.png",
+    "schluessel": "leute:fischer_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_fischer_rechts_geh_02.png",
+    "schluessel": "leute:fischer_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_fischer_unten_geh_01.png",
+    "schluessel": "leute:fischer_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_fischer_unten_geh_02.png",
+    "schluessel": "leute:fischer_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -840,8 +1120,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_gaensehirtin_oben.png",
+    "schluessel": "leute:gaensehirtin_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_gaensehirtin_rechts_geh_01.png",
+    "schluessel": "leute:gaensehirtin_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_gaensehirtin_rechts_geh_02.png",
+    "schluessel": "leute:gaensehirtin_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_gaensehirtin_unten_geh_01.png",
+    "schluessel": "leute:gaensehirtin_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_gaensehirtin_unten_geh_02.png",
+    "schluessel": "leute:gaensehirtin_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_gerber.png",
     "schluessel": "leute:gerber",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_gerber_oben.png",
+    "schluessel": "leute:gerber_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_gerber_rechts_geh_01.png",
+    "schluessel": "leute:gerber_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_gerber_rechts_geh_02.png",
+    "schluessel": "leute:gerber_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_gerber_unten_geh_01.png",
+    "schluessel": "leute:gerber_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_gerber_unten_geh_02.png",
+    "schluessel": "leute:gerber_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -854,8 +1204,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_hebamme_oben.png",
+    "schluessel": "leute:hebamme_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_hebamme_rechts_geh_01.png",
+    "schluessel": "leute:hebamme_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_hebamme_rechts_geh_02.png",
+    "schluessel": "leute:hebamme_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_hebamme_unten_geh_01.png",
+    "schluessel": "leute:hebamme_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_hebamme_unten_geh_02.png",
+    "schluessel": "leute:hebamme_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_holzfaeller.png",
     "schluessel": "leute:holzfaeller",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_holzfaeller_oben.png",
+    "schluessel": "leute:holzfaeller_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_holzfaeller_rechts_geh_01.png",
+    "schluessel": "leute:holzfaeller_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_holzfaeller_rechts_geh_02.png",
+    "schluessel": "leute:holzfaeller_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_holzfaeller_unten_geh_01.png",
+    "schluessel": "leute:holzfaeller_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_holzfaeller_unten_geh_02.png",
+    "schluessel": "leute:holzfaeller_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -868,8 +1288,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_imker_oben.png",
+    "schluessel": "leute:imker_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_imker_rechts_geh_01.png",
+    "schluessel": "leute:imker_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_imker_rechts_geh_02.png",
+    "schluessel": "leute:imker_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_imker_unten_geh_01.png",
+    "schluessel": "leute:imker_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_imker_unten_geh_02.png",
+    "schluessel": "leute:imker_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_jaegerin.png",
     "schluessel": "leute:jaegerin",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_jaegerin_oben.png",
+    "schluessel": "leute:jaegerin_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_jaegerin_rechts_geh_01.png",
+    "schluessel": "leute:jaegerin_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_jaegerin_rechts_geh_02.png",
+    "schluessel": "leute:jaegerin_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_jaegerin_unten_geh_01.png",
+    "schluessel": "leute:jaegerin_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_jaegerin_unten_geh_02.png",
+    "schluessel": "leute:jaegerin_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -882,8 +1372,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_junge_oben.png",
+    "schluessel": "leute:junge_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_junge_rechts_geh_01.png",
+    "schluessel": "leute:junge_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_junge_rechts_geh_02.png",
+    "schluessel": "leute:junge_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_junge_unten_geh_01.png",
+    "schluessel": "leute:junge_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_junge_unten_geh_02.png",
+    "schluessel": "leute:junge_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_knecht.png",
     "schluessel": "leute:knecht",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_knecht_oben.png",
+    "schluessel": "leute:knecht_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_knecht_rechts_geh_01.png",
+    "schluessel": "leute:knecht_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_knecht_rechts_geh_02.png",
+    "schluessel": "leute:knecht_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_knecht_unten_geh_01.png",
+    "schluessel": "leute:knecht_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_knecht_unten_geh_02.png",
+    "schluessel": "leute:knecht_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -896,8 +1456,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_koehler_oben.png",
+    "schluessel": "leute:koehler_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_koehler_rechts_geh_01.png",
+    "schluessel": "leute:koehler_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_koehler_rechts_geh_02.png",
+    "schluessel": "leute:koehler_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_koehler_unten_geh_01.png",
+    "schluessel": "leute:koehler_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_koehler_unten_geh_02.png",
+    "schluessel": "leute:koehler_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_kraemerin.png",
     "schluessel": "leute:kraemerin",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kraemerin_oben.png",
+    "schluessel": "leute:kraemerin_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kraemerin_rechts_geh_01.png",
+    "schluessel": "leute:kraemerin_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kraemerin_rechts_geh_02.png",
+    "schluessel": "leute:kraemerin_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kraemerin_unten_geh_01.png",
+    "schluessel": "leute:kraemerin_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kraemerin_unten_geh_02.png",
+    "schluessel": "leute:kraemerin_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -910,8 +1540,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_kraeuterfrau_oben.png",
+    "schluessel": "leute:kraeuterfrau_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kraeuterfrau_rechts_geh_01.png",
+    "schluessel": "leute:kraeuterfrau_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kraeuterfrau_rechts_geh_02.png",
+    "schluessel": "leute:kraeuterfrau_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kraeuterfrau_unten_geh_01.png",
+    "schluessel": "leute:kraeuterfrau_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kraeuterfrau_unten_geh_02.png",
+    "schluessel": "leute:kraeuterfrau_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_kranke.png",
     "schluessel": "leute:kranke",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kranke_oben.png",
+    "schluessel": "leute:kranke_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kranke_rechts_geh_01.png",
+    "schluessel": "leute:kranke_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kranke_rechts_geh_02.png",
+    "schluessel": "leute:kranke_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kranke_unten_geh_01.png",
+    "schluessel": "leute:kranke_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kranke_unten_geh_02.png",
+    "schluessel": "leute:kranke_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -924,8 +1624,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_kuefer_oben.png",
+    "schluessel": "leute:kuefer_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kuefer_rechts_geh_01.png",
+    "schluessel": "leute:kuefer_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kuefer_rechts_geh_02.png",
+    "schluessel": "leute:kuefer_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kuefer_unten_geh_01.png",
+    "schluessel": "leute:kuefer_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kuefer_unten_geh_02.png",
+    "schluessel": "leute:kuefer_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_kuesterin.png",
     "schluessel": "leute:kuesterin",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kuesterin_oben.png",
+    "schluessel": "leute:kuesterin_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kuesterin_rechts_geh_01.png",
+    "schluessel": "leute:kuesterin_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kuesterin_rechts_geh_02.png",
+    "schluessel": "leute:kuesterin_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kuesterin_unten_geh_01.png",
+    "schluessel": "leute:kuesterin_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_kuesterin_unten_geh_02.png",
+    "schluessel": "leute:kuesterin_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -938,8 +1708,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_maedchen_oben.png",
+    "schluessel": "leute:maedchen_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_maedchen_rechts_geh_01.png",
+    "schluessel": "leute:maedchen_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_maedchen_rechts_geh_02.png",
+    "schluessel": "leute:maedchen_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_maedchen_unten_geh_01.png",
+    "schluessel": "leute:maedchen_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_maedchen_unten_geh_02.png",
+    "schluessel": "leute:maedchen_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_magd.png",
     "schluessel": "leute:magd",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_magd_oben.png",
+    "schluessel": "leute:magd_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_magd_rechts_geh_01.png",
+    "schluessel": "leute:magd_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_magd_rechts_geh_02.png",
+    "schluessel": "leute:magd_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_magd_unten_geh_01.png",
+    "schluessel": "leute:magd_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_magd_unten_geh_02.png",
+    "schluessel": "leute:magd_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -952,8 +1792,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_mesner_oben.png",
+    "schluessel": "leute:mesner_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_mesner_rechts_geh_01.png",
+    "schluessel": "leute:mesner_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_mesner_rechts_geh_02.png",
+    "schluessel": "leute:mesner_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_mesner_unten_geh_01.png",
+    "schluessel": "leute:mesner_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_mesner_unten_geh_02.png",
+    "schluessel": "leute:mesner_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_muellerin.png",
     "schluessel": "leute:muellerin",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_muellerin_oben.png",
+    "schluessel": "leute:muellerin_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_muellerin_rechts_geh_01.png",
+    "schluessel": "leute:muellerin_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_muellerin_rechts_geh_02.png",
+    "schluessel": "leute:muellerin_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_muellerin_unten_geh_01.png",
+    "schluessel": "leute:muellerin_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_muellerin_unten_geh_02.png",
+    "schluessel": "leute:muellerin_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -966,8 +1876,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_mutter_oben.png",
+    "schluessel": "leute:mutter_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_mutter_rechts_geh_01.png",
+    "schluessel": "leute:mutter_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_mutter_rechts_geh_02.png",
+    "schluessel": "leute:mutter_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_mutter_unten_geh_01.png",
+    "schluessel": "leute:mutter_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_mutter_unten_geh_02.png",
+    "schluessel": "leute:mutter_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_nachtwaechter.png",
     "schluessel": "leute:nachtwaechter",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_nachtwaechter_oben.png",
+    "schluessel": "leute:nachtwaechter_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_nachtwaechter_rechts_geh_01.png",
+    "schluessel": "leute:nachtwaechter_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_nachtwaechter_rechts_geh_02.png",
+    "schluessel": "leute:nachtwaechter_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_nachtwaechter_unten_geh_01.png",
+    "schluessel": "leute:nachtwaechter_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_nachtwaechter_unten_geh_02.png",
+    "schluessel": "leute:nachtwaechter_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -980,8 +1960,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_schaeferin_oben.png",
+    "schluessel": "leute:schaeferin_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schaeferin_rechts_geh_01.png",
+    "schluessel": "leute:schaeferin_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schaeferin_rechts_geh_02.png",
+    "schluessel": "leute:schaeferin_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schaeferin_unten_geh_01.png",
+    "schluessel": "leute:schaeferin_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schaeferin_unten_geh_02.png",
+    "schluessel": "leute:schaeferin_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_schankwirtin.png",
     "schluessel": "leute:schankwirtin",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schankwirtin_oben.png",
+    "schluessel": "leute:schankwirtin_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schankwirtin_rechts_geh_01.png",
+    "schluessel": "leute:schankwirtin_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schankwirtin_rechts_geh_02.png",
+    "schluessel": "leute:schankwirtin_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schankwirtin_unten_geh_01.png",
+    "schluessel": "leute:schankwirtin_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schankwirtin_unten_geh_02.png",
+    "schluessel": "leute:schankwirtin_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -994,8 +2044,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_schlachter_oben.png",
+    "schluessel": "leute:schlachter_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schlachter_rechts_geh_01.png",
+    "schluessel": "leute:schlachter_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schlachter_rechts_geh_02.png",
+    "schluessel": "leute:schlachter_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schlachter_unten_geh_01.png",
+    "schluessel": "leute:schlachter_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schlachter_unten_geh_02.png",
+    "schluessel": "leute:schlachter_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_schmied.png",
     "schluessel": "leute:schmied",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schmied_oben.png",
+    "schluessel": "leute:schmied_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schmied_rechts_geh_01.png",
+    "schluessel": "leute:schmied_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schmied_rechts_geh_02.png",
+    "schluessel": "leute:schmied_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schmied_unten_geh_01.png",
+    "schluessel": "leute:schmied_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schmied_unten_geh_02.png",
+    "schluessel": "leute:schmied_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -1008,8 +2128,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_schneider_oben.png",
+    "schluessel": "leute:schneider_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schneider_rechts_geh_01.png",
+    "schluessel": "leute:schneider_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schneider_rechts_geh_02.png",
+    "schluessel": "leute:schneider_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schneider_unten_geh_01.png",
+    "schluessel": "leute:schneider_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schneider_unten_geh_02.png",
+    "schluessel": "leute:schneider_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_schreiberin.png",
     "schluessel": "leute:schreiberin",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schreiberin_oben.png",
+    "schluessel": "leute:schreiberin_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schreiberin_rechts_geh_01.png",
+    "schluessel": "leute:schreiberin_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schreiberin_rechts_geh_02.png",
+    "schluessel": "leute:schreiberin_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schreiberin_unten_geh_01.png",
+    "schluessel": "leute:schreiberin_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schreiberin_unten_geh_02.png",
+    "schluessel": "leute:schreiberin_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -1022,8 +2212,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_schulmeister_oben.png",
+    "schluessel": "leute:schulmeister_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schulmeister_rechts_geh_01.png",
+    "schluessel": "leute:schulmeister_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schulmeister_rechts_geh_02.png",
+    "schluessel": "leute:schulmeister_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schulmeister_unten_geh_01.png",
+    "schluessel": "leute:schulmeister_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_schulmeister_unten_geh_02.png",
+    "schluessel": "leute:schulmeister_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_seiler.png",
     "schluessel": "leute:seiler",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_seiler_oben.png",
+    "schluessel": "leute:seiler_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_seiler_rechts_geh_01.png",
+    "schluessel": "leute:seiler_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_seiler_rechts_geh_02.png",
+    "schluessel": "leute:seiler_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_seiler_unten_geh_01.png",
+    "schluessel": "leute:seiler_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_seiler_unten_geh_02.png",
+    "schluessel": "leute:seiler_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -1036,8 +2296,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_toepferin_oben.png",
+    "schluessel": "leute:toepferin_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_toepferin_rechts_geh_01.png",
+    "schluessel": "leute:toepferin_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_toepferin_rechts_geh_02.png",
+    "schluessel": "leute:toepferin_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_toepferin_unten_geh_01.png",
+    "schluessel": "leute:toepferin_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_toepferin_unten_geh_02.png",
+    "schluessel": "leute:toepferin_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_totengraeber.png",
     "schluessel": "leute:totengraeber",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_totengraeber_oben.png",
+    "schluessel": "leute:totengraeber_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_totengraeber_rechts_geh_01.png",
+    "schluessel": "leute:totengraeber_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_totengraeber_rechts_geh_02.png",
+    "schluessel": "leute:totengraeber_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_totengraeber_unten_geh_01.png",
+    "schluessel": "leute:totengraeber_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_totengraeber_unten_geh_02.png",
+    "schluessel": "leute:totengraeber_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -1050,8 +2380,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_waescherin_oben.png",
+    "schluessel": "leute:waescherin_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_waescherin_rechts_geh_01.png",
+    "schluessel": "leute:waescherin_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_waescherin_rechts_geh_02.png",
+    "schluessel": "leute:waescherin_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_waescherin_unten_geh_01.png",
+    "schluessel": "leute:waescherin_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_waescherin_unten_geh_02.png",
+    "schluessel": "leute:waescherin_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_waise.png",
     "schluessel": "leute:waise",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_waise_oben.png",
+    "schluessel": "leute:waise_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_waise_rechts_geh_01.png",
+    "schluessel": "leute:waise_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_waise_rechts_geh_02.png",
+    "schluessel": "leute:waise_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_waise_unten_geh_01.png",
+    "schluessel": "leute:waise_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_waise_unten_geh_02.png",
+    "schluessel": "leute:waise_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -1064,8 +2464,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_weberin_oben.png",
+    "schluessel": "leute:weberin_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_weberin_rechts_geh_01.png",
+    "schluessel": "leute:weberin_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_weberin_rechts_geh_02.png",
+    "schluessel": "leute:weberin_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_weberin_unten_geh_01.png",
+    "schluessel": "leute:weberin_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_weberin_unten_geh_02.png",
+    "schluessel": "leute:weberin_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_witwe.png",
     "schluessel": "leute:witwe",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_witwe_oben.png",
+    "schluessel": "leute:witwe_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_witwe_rechts_geh_01.png",
+    "schluessel": "leute:witwe_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_witwe_rechts_geh_02.png",
+    "schluessel": "leute:witwe_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_witwe_unten_geh_01.png",
+    "schluessel": "leute:witwe_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_witwe_unten_geh_02.png",
+    "schluessel": "leute:witwe_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
@@ -1078,8 +2548,78 @@
     "ordner": "public/art/figuren"
   },
   {
+    "datei": "leute_witwer_oben.png",
+    "schluessel": "leute:witwer_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_witwer_rechts_geh_01.png",
+    "schluessel": "leute:witwer_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_witwer_rechts_geh_02.png",
+    "schluessel": "leute:witwer_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_witwer_unten_geh_01.png",
+    "schluessel": "leute:witwer_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_witwer_unten_geh_02.png",
+    "schluessel": "leute:witwer_unten_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
     "datei": "leute_zimmermann.png",
     "schluessel": "leute:zimmermann",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_zimmermann_oben.png",
+    "schluessel": "leute:zimmermann_oben",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_zimmermann_rechts_geh_01.png",
+    "schluessel": "leute:zimmermann_rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_zimmermann_rechts_geh_02.png",
+    "schluessel": "leute:zimmermann_rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_zimmermann_unten_geh_01.png",
+    "schluessel": "leute:zimmermann_unten_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "leute_zimmermann_unten_geh_02.png",
+    "schluessel": "leute:zimmermann_unten_geh_02",
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
