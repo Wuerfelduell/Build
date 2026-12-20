@@ -1,7 +1,7 @@
 // Gespräch screen (at a villager, E) and the Chronik book (L): the HTML side of src/game/gespraech.ts.
 import "./gespraech.css";
 import { BALANCE } from "../game/balance.ts";
-import { braucht, chronik, faeden, geheimnisStand, reden, themen, vertrauenWort, type Antwort } from "../game/gespraech.ts";
+import { braucht, chronik, faeden, gerufen, geheimnisStand, reden, themen, vertrauenWort, type Antwort } from "../game/gespraech.ts";
 import { whereAt } from "../dorf/routine.ts";
 import { phase, villagerOf } from "../game/run.ts";
 import { button, card, details, empty, h, heading, meter } from "./dom.ts";
@@ -28,7 +28,7 @@ export class Gespraech {
     const def = this.wer ? villagerOf(c, this.wer) : undefined;
     const vs = this.wer ? s.villagers.find((x) => x.id === this.wer) : undefined;
     if (!def || !vs || vs.lost) return h("section", "gespraech", heading("Gespräch"), empty("Hier ist niemand mehr."));
-    const does = whereAt(def, TIME[phase(s)]).does;
+    const does = gerufen(s, def.id) ? "schläft im Gehen, auf dem Weg zum Nebelrand" : whereAt(def, TIME[phase(s)]).does;
     const kopf = card(
       h("div", "person-head", icon("hand"), h("div", "", h("h3", "", def.name), h("span", "dim", def.trade)),
         h("span", "small vertrauen", vertrauenWort(vs.trust))),
