@@ -131,7 +131,9 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     const strike=button("Zuschlagen",()=>act({kind:"strike",grade:"miss"}),{cls:"primary"});strike.append(h("kbd","","Leertaste"));
     strike.title=`Ein Schlag im Takt. +${KAMPF.apPerStrike} Sammlung, +${KAMPF.apPerPerfect} bei genauem Treffer.`;
     const flee=button("Zurück auf den Pfad",()=>act({kind:"flee"}));
-    const usable=potions.filter(p=>!f.spent.includes(p.id));
+    // Known effects first, then bottles with a sign, the träge ones last
+    const rank=(p:PotionView)=>p.known&&p.effect?0:p.effect?1:2;
+    const usable=potions.filter(p=>!f.spent.includes(p.id)).sort((a,b)=>rank(a)-rank(b));
     const choices=h("div","fight-potions");
     for(const p of usable){
       const potion=p; // toCombatPotion already gives the German form name the fight rules use

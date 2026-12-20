@@ -4,7 +4,7 @@ import { station, type StationId } from "../game/stationen.ts";
 import { processMaterial, unkey } from "../game/verarbeiten.ts";
 import { BALANCE } from "../game/balance.ts";
 import { GK_POOL } from "../game/knowledge-general.ts";
-import { INSTRUMENT_FOR, conditions, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
+import { GATHER_MINUTES, INSTRUMENT_FOR, conditions, sellPotions, sellPrice, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
 import { icon, art } from "./icons.ts";
 import { forRecipes } from "./rezeptbuch.ts";
@@ -92,7 +92,12 @@ export class Books {
     const s=v.g.s;
     const sources=Object.entries(s.sources).map(([m,n])=>card(h("div","item-head",art("mat:"+m,"flask"),h("strong","",matName(s,m)),h("span","dim small",n+" bereit")),button("Sammeln",()=>{const count=gather(s,m);v.changed(count?`${count}× ${matName(s,m)} gesammelt.`:"Hier ist nichts mehr.");},{disabled:!n,key:"gather-"+m})));
     const n=nebelOrtTeile(v,"brunnen");
-    return h("section","stores",heading("Brunnen und Wegrand"),n.oben,sources.length?h("div","item-grid",...sources):empty("Hier wächst gerade nichts."),n.unten);
+    const ready=Object.entries(s.sources).filter(([,k])=>k>0);
+    const all=ready.length>1?button(`Alles sammeln (${ready.length} Sorten, etwa ${Math.max(1,Math.round(ready.length*GATHER_MINUTES/60))} Std.)`,()=>{
+      const got=ready.map(([m])=>[m,gather(s,m)] as const).filter(([,k])=>k>0);
+      v.changed(got.length?"Gesammelt: "+got.map(([m,k])=>`${k}× ${matName(s,m)}`).join(", ")+".":"Hier ist nichts mehr.");
+    },{cls:"primary",key:"gather-all"}):null;
+    return h("section","stores",heading("Brunnen und Wegrand"),n.oben,all,sources.length?h("div","item-grid",...sources):empty("Hier wächst gerade nichts."),n.unten);
   }
   /** The shopkeeper's stall: buying, only there. */
   shop(v:View) {
@@ -101,7 +106,15 @@ export class Books {
     const instruments=channels(s).map(ch=>buy(INSTRUMENT_FOR[ch].name,"Zeigt "+CHANNEL_LABEL[ch]+" genau.",INSTRUMENT_FOR[ch].price,s.instruments.includes(ch),()=>{if(buyInstrument(s,ch))v.changed("Neues Instrument: "+INSTRUMENT_FOR[ch].name+". Es steht jetzt auf dem Messtisch.","win");},"instrument-"+ch,art("ins:"+ch,"eye")));
     const vessels=VESSELS.filter(x=>x.ring<=s.ring&&s.world.vessels.includes(x.id)).map(x=>buy(x.name,"Gefäß für die Werkbank",x.price,s.vessels.includes(x.id),()=>{if(buyVessel(s,x.id))v.changed("Neues Gefäß: "+x.name+".","win");},"buy-"+x.id,art("ves:"+x.id,"flask")));
     const n=nebelOrtTeile(v,"kraemer");
-    return h("section","stores",heading("Krämerstand · "+s.coins+" Münzen"),n.oben,h("h3","","Instrumente"),h("div","item-grid",...instruments),h("h3","","Gefäße"),h("div","item-grid",...vessels),n.unten);
+    // Selling: the Krämer takes bottles off the shelf. Träge ones (no sign) first, all of them in one go.
+    const plain=s.potions.filter(p=>!p.sign);
+    const sell=(ids:number[],what:string)=>{const coins=sellPotions(s,ids);v.changed(coins?`${what} verkauft: +${coins} ${coins===1?"Münze":"Münzen"}.`:"Der Krämer winkt ab.",coins?"info":"danger");};
+    const sales=s.potions.length?h("div","",
+      plain.length?row(button(`Alle ohne Zeichen verkaufen (${plain.length}× · +${plain.length*BALANCE.sellPlain})`,()=>sell(plain.map(p=>p.id),plain.length===1?"Ein Fläschchen":plain.length+" Fläschchen"),{key:"sell-plain"})):null,
+      h("details","sell-list",h("summary","small","Einzeln verkaufen ("+s.potions.length+")"),
+        h("div","item-grid",...s.potions.map(p=>card(h("div","item-head",art("ves:"+p.exp.vessel,"flask"),h("strong","",p.name),h("span","dim small",p.sign?"„"+p.sign+"“":"ohne Zeichen")),button(`Verkaufen · +${sellPrice(p)}`,()=>sell([p.id],p.name),{cls:"quiet small",key:"sell-"+p.id}))))))
+      :empty("Du trägst keine Fläschchen, die du verkaufen könntest.");
+    return h("section","stores",heading("Krämerstand · "+s.coins+" Münzen"),n.oben,h("h3","","Instrumente"),h("div","item-grid",...instruments),h("h3","","Gefäße"),h("div","item-grid",...vessels),h("h3","","Fläschchen verkaufen"),sales,n.unten);
   }
   /** A processing station: turn raw ingredients into processed ones (verarbeiten.ts). Only at that station. */
   processing(v:View, id:StationId) {
