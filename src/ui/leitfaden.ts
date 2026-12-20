@@ -2,6 +2,7 @@
 // first start and the help page (H). Rules come from src/game/leitfaden.ts; this only draws them.
 import { naechsterSchritt, nachtVorschau } from "../game/leitfaden.ts";
 import { BALANCE } from "../game/balance.ts";
+import { STATIONEN } from "../game/stationen.ts";
 import { schritteErledigt, schritteFertig, schritteFuer, type NachtBericht } from "../game/einstieg.ts";
 import { button, h } from "./dom.ts";
 import type { Game } from "./app.ts";
@@ -90,7 +91,21 @@ export function morgenBericht(g: Game, b: NachtBericht) {
   if (b.burnedOut) lines.push(`${b.burnedOut === 1 ? "Eine Laterne ist" : `${b.burnedOut} Laternen sind`} heruntergebrannt.`);
   if (b.expired) lines.push("Wer zu lange wartet, verliert das Vertrauen. Achte auf die roten Ausrufezeichen.");
   if (b.lost.length) lines.push(h("p", "danger", `Fort im Nebel: ${b.lost.join(", ")}.`));
-  if (b.ringOpened !== null) lines.push(h("p", "success", `Ring ${b.ringOpened} ist offen. Neue Zutaten wachsen am Nebelrand, und jemand kommt aus dem Nebel.`));
+  if (b.ringOpened !== null) {
+    const r = b.ringOpened, s = g.s;
+    lines.push(h("p", "success", `Ring ${r} ist offen. Der Nebel weicht zurück.`));
+    const neu: (string | Node)[] = [];
+    const mats = s.world.materials.filter((m) => m.ring === r);
+    if (mats.length) neu.push(h("li", "", `Neue Zutaten: ${mats.map((m) => m.name + (m.plant ? " (Saat für den Garten)" : "")).join(", ")}. Was keine Pflanze ist, liegt am Brunnen bereit.`));
+    const stations = STATIONEN.filter((st) => st.fromRing === r);
+    if (stations.length) neu.push(h("li", "", `In der Werkstatt ist das Tuch herunter: ${stations.map((st) => st.name).join(", ")}.`));
+    const settlers = g.c.villagers.filter((v) => v.ring === r);
+    if (settlers.length) neu.push(h("li", "", `Aus dem Nebel gekommen: ${settlers.map((v) => `${v.name} (${v.trade})`).join(", ")}.`));
+    const woke = s.world.axes.filter((a) => !a.hidden && a.wakesAtRing === r).length;
+    if (woke) neu.push(h("li", "", "Die Dinge haben eine Eigenschaft mehr. Alles Bewiesene bleibt wahr, aber manches Rezept wirkt jetzt anders."));
+    if (r < 3) neu.push(h("li", "", `Für Ring ${r + 1} brauchst du ein neues Licht: Der Nebel an der neuen Front ist anders. Am Laternenpfahl steht, wie.`));
+    lines.push(h("ul", "neu-ring", ...neu));
+  }
   else if (!b.lost.length && b.fogAfter < BALANCE.fogLossLevel) {
     const rest = BALANCE.fogLossLevel - b.fogAfter;
     lines.push(h("p", "dim small", `Bis zur Werkstatt: noch ${rest} ${rest === 1 ? "Stufe" : "Stufen"}. Jede Laterne, die hält, nimmt eine Stufe weg.`));
