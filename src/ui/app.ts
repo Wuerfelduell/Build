@@ -69,11 +69,13 @@ export class App {
   private booksButton:HTMLButtonElement;
   private pauseButton:HTMLButtonElement;
   private speedButton:HTMLButtonElement;
+  private waitButton:HTMLButtonElement;
   private lastContext="";
   private archiveOpen=new Set<string>();
   private worldControls:WorldControls;
 
   constructor(private g:Game){
+    this.wireRebrew();
     this.run=g.s;
     this.worldControls=new WorldControls({move:(dx,dy)=>g.move(dx,dy),use:()=>g.use()});
     this.booksButton=button("Bücher",()=>this.isOpen()?this.close():this.open(isBook(this.tab)?this.tab:"notizbuch"),{cls:"books-button",key:"books"});
@@ -83,7 +85,8 @@ export class App {
     this.pauseButton=button("Pause",()=>this.pause(),{cls:"pause-button",title:"Umschalt+Leertaste",key:"pause"});
     this.speedButton=button("1×",()=>this.faster(),{cls:"pause-button speed-button",title:"Zeit schneller (T)",key:"speed"});
     this.stats.tabIndex=0;this.stats.setAttribute("aria-label","Tagesdaten und Nebelstufe");
-    this.hud.append(this.stats,this.mobileFog,this.speedButton,this.pauseButton,this.booksButton);
+    this.waitButton=button("Bis zum Morgen",()=>this.untilDawn(),{cls:"pause-button wait-button",title:"Die Nacht abwarten (Z)",key:"wait"});
+    this.hud.append(this.stats,this.mobileFog,this.waitButton,this.speedButton,this.pauseButton,this.booksButton);
     this.nav.setAttribute("aria-label","Bücher");
     for(const [tab,label,key,symbol] of TABS){
       const b=button("",()=>this.open(tab),{key:"tab-"+tab,title:label+" ("+key+")"});
@@ -110,6 +113,7 @@ export class App {
       if(e.key===" "&&e.shiftKey&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();this.pause();return;}
       if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||(e.target instanceof HTMLElement && (e.target.closest("input,textarea,select,[contenteditable=true]"))))return;
       if(e.key.toLowerCase()==="t"){e.preventDefault();this.faster();return;}
+      if(e.key.toLowerCase()==="z"){e.preventDefault();this.untilDawn();return;}
       const t=TABS.find(([, ,key])=>key.toLowerCase()===e.key.toLowerCase())??(e.key.toLowerCase()==="v"?TABS[2]:undefined);
       if(t){e.preventDefault();this.open(t[0]);}
     });
@@ -125,10 +129,25 @@ export class App {
   get s(){return this.g.s;}
   isOpen(){return !this.panel.hidden;}
   private pause(){this.g.paused=!this.g.paused;this.g.save();this.renderHud();}
+  /** Dusk and night in the village: wait for dawn in one go (the night resolves as usual). Not on a path. */
+  private canWait(){const ph=phase(this.s);return (ph==="dusk"||ph==="night")&&!this.s.journey&&!this.s.lost&&!document.querySelector(".kampf");}
+  private untilDawn(){
+    if(!this.canWait())return;
+    const left=BALANCE.daySeconds-(this.s.time%BALANCE.daySeconds)+1;
+    this.close();
+    this.g.debugAdvance(left);
+  }
+  /** Notebook -> bench: lay a fact's recipe on the bench (the keeper still walks there and brews). */
+  private wireRebrew(){
+    this.notebook.onRebrew=f=>{
+      this.bench.steps=f.exp.steps.map(st=>({...st}));this.bench.vessel=f.exp.vessel;this.bench.heat=f.exp.heat;this.bench.probe=false;
+      this.notify(`Versuch ${this.s.facts.indexOf(f)+1} liegt auf der Werkbank bereit. Geh hin und brau.`,"info");
+    };
+  }
   private faster(){const steps=[1,2,4];this.g.speed=steps[(steps.indexOf(this.g.speed)+1)%steps.length]!;this.renderHud();if(this.g.speed>1)this.notify(`Die Zeit läuft ${this.g.speed}× so schnell.`);}
   private syncRun(){
     if(this.run===this.s)return;
-    this.run=this.s;this.bench=new Bench();this.notebook=new Notebook();this.books=new Books();this.archiveOpen.clear();this.lastContext="";
+    this.run=this.s;this.bench=new Bench();this.notebook=new Notebook();this.wireRebrew();this.books=new Books();this.archiveOpen.clear();this.lastContext="";
     this.close();this.tab="notizbuch";
   }
   /** Talking to someone: their requests on top, marked. */
@@ -191,6 +210,7 @@ export class App {
     );
     this.mobileFog.replaceChildren(h("span","hud-label","Nebel "+s.fog+"/"+BALANCE.fogLossLevel),fog());
     this.pauseButton.textContent=this.g.paused?"Fortsetzen":"Pause";
+    this.waitButton.hidden=!this.canWait();
     this.speedButton.textContent=this.g.speed+"×";this.speedButton.classList.toggle("on",this.g.speed>1);
     this.pauseButton.setAttribute("aria-pressed",String(this.g.paused));
     if(this.isOpen() && this.lastContext!==this.context())this.render();

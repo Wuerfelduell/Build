@@ -19,6 +19,8 @@ const effectText = (s: RunState, f: Fact) => {
 
 export class Notebook {
   private selected: number[] = [];
+  /** Set by the app: lays a fact's recipe onto the bench (same ingredients, doses, order, vessel, flame). */
+  onRebrew: ((f: Fact) => void) | null = null;
   private page = "befunde";
   private filters = { material: "", vessel: "", phase: "", effect: "" };
   private draft: Record<string,string> = {kind: "prop", sign: "1", sign2: "1", mode: "stronger", phase: "dawn"};
@@ -90,7 +92,9 @@ export class Notebook {
       else if (kw !== null) b.append(h("span","small dim",kompassText(kw)));
       list.append(b);
     }
-    return h("div","page-inner", h("h3","","Befunde ("+s.facts.length+")"), s.facts.length ? filters : null, s.facts.length ? h("p","small dim",`Zwei Befunde markieren · ${this.selected.length}/2`) : null,
+    const marked = s.facts.find(f=>f.id===this.selected.at(-1));
+    const rebrew = marked && this.onRebrew ? row(button(`Versuch ${s.facts.indexOf(marked)+1} auf die Werkbank legen`,()=>this.onRebrew!(marked),{cls:"quiet small",key:"rebrew",title:"Gleiche Zutaten, Mengen, Reihenfolge, Gefäß und Flamme. Brauen musst du an der Werkbank."})) : null;
+    return h("div","page-inner", h("h3","","Befunde ("+s.facts.length+")"), s.facts.length ? filters : null, s.facts.length ? h("p","small dim",`Zwei Befunde markieren · ${this.selected.length}/2`) : null, rebrew,
       filtered.length ? list : empty(s.facts.length ? "Kein Befund passt zu diesen Filtern." : "Noch keine Befunde. Brau etwas."));
   }
   compare(s: RunState, v?: View) {
