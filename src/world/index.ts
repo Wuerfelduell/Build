@@ -136,16 +136,18 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
     const s = g.s;
     const f = startFight(s.world, c.ring, c, keeperHp, `${s.seed}:${s.time}`);
     const potions = s.potions.map((p) => toCombatPotion(s, p));
+    let booked = false;
+    const book = (done: Fight) => { if (booked) return []; booked = true; return afterFight(s, done); };
     runFightUi(f, potions, (done) => {
       fighting = false;
       keeperHp = Math.max(1, done.keeper.hp);
-      afterFight(s, done);
+      book(done);
       after(done);
       if (done.outcome === "lost") { keeperHp = KAMPF.keeperHp; scene!.showDorf(); const tor = scene!.karte.spots.find((x) => x.kind === "tor"); if (tor) scene!.showDorf({ x: tor.x, y: tor.y - 1 }); }
       app.renderHud();
       app.render();
       g.save();
-    });
+    }, book);
   };
 
   const onFogStep = (tile: { x: number; y: number }, n: 1 | 2) => {
