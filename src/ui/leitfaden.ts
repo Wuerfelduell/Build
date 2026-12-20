@@ -143,9 +143,11 @@ export function hilfe(g: Game) {
   if (document.querySelector(".hilfe")) { document.querySelector(".hilfe")!.remove(); return; }
   seite(g, "Hilfe", [
     "Gehen: WASD oder Pfeiltasten, oder hinklicken. Benutzen: E (oder auf den Ort klicken).",
-    "Bücher: N Notizbuch · Q Anliegen · I Inventar · P Protokoll · Esc schließt.",
+    "Bücher: N Notizbuch · Q Anliegen · L Leute · I Inventar · P Protokoll · Esc schließt.",
     "Zeit: Umschalt+Leertaste Pause · T Zeit schneller (1×, 2×, 4×) · Z ab der Dämmerung bis zum Morgen warten. Ein Tag dauert 10 Minuten.",
-    "Brauen: an der Werkbank Zutaten anklicken (Reihenfolge zählt), Gefäß wählen, Brauen. Nur ein Fläschchen mit Zeichen wirkt.",
+    "Brauen: an der Werkbank Zutaten anklicken (Reihenfolge zählt), Gefäß wählen, Brauen. Nur ein Fläschchen mit Zeichen wirkt. Was einmal gelang, legst du im Notizbuch (Befund markieren) wieder auf die Werkbank.",
+    "Notizbuch: Unter Übersicht stehen alle Zeichen und Zutaten. Markierst du zwei Befunde, die sich nur in Tageszeit oder Gefäß unterscheiden, schlägt der Vergleich Theorien vor.",
+    "Vorrat: Am Brunnen sammelst du alles auf einmal. Der Krämer kauft Fläschchen, die du nicht brauchst.",
     "Zeichen lernen: Gib ein Fläschchen mit Zeichen einer Person, deren Leiden passen könnte. Wirkt es, weißt du, was das Zeichen bedeutet.",
     "Nebel: steigt jede Nacht um 1, mehr für abgelaufene Anliegen. Jede Laterne, die nachts hält, senkt ihn um 1. Halten genug, öffnet sich der nächste Ring.",
     "Der Leitfaden oben links sagt dir immer den nächsten sinnvollen Schritt. G klappt ihn ein.",
