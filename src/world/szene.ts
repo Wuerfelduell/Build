@@ -73,6 +73,8 @@ export class WeltSzene extends Phaser.Scene {
   nearNpc: Npc | null = null;
   private plausch = new Plausch(this);
   /** Tile of the villager the keeper stands next to (the talk screen closes when the keeper walks away from there). */
+  /** Whether this villager is out on the map (visible), not at home behind the door. */
+  draussen(id: string): boolean { return !!this.npcs.find((n) => n.id === id)?.sprite.visible; }
   npcTile(): { x: number; y: number } | null { const n = this.nearNpc; return n ? { x: Math.floor(n.sprite.x / TILE), y: Math.floor((n.sprite.y - 3) / TILE) } : null; }
   /** Place names floating over the map (fade with distance in the village, always on in the workshop). */
   private labels: { text: Phaser.GameObjects.Text; x: number; y: number; always: boolean; reach: number }[] = [];
@@ -244,6 +246,14 @@ export class WeltSzene extends Phaser.Scene {
     // A trust gift waiting (gespraech.ts): a "+" over people without a request
     const asks = new Set(want.keys());
     for (const v of s.villagers) if (!asks.has(v.id) && gabeWartet(s, v.id)) want.set(v.id, false);
+    // Something odd going on right now that the keeper has not noticed yet: a "?"
+    const odd = new Set<string>();
+    for (const n of this.npcs) {
+      if (want.has(n.id)) continue;
+      const def = this.g.c.villagers.find((x) => x.id === n.id);
+      // Out on the map, or at home doing it (then the "?" sits over the door: knock to see)
+      if (def && verdaechtig(s, def) && (n.sprite.visible || whereAt(def, phase(s)).at === "haus")) { odd.add(n.id); want.set(n.id, false); }
+    }
     for (const [id, m] of this.marks) if (!want.has(id)) {
       // A request settled: the mark bursts into a few golden sparks instead of just vanishing
       if (m.visible) funken(this, m.x, m.y - 4, 0xd9c56a, 10);
@@ -259,7 +269,7 @@ export class WeltSzene extends Phaser.Scene {
         m = this.add.text(0, 0, "!", { fontFamily: "Georgia, serif", fontStyle: "bold", fontSize: "10px", color: "#d9c56a", stroke: "#060907", strokeThickness: 3, resolution: 4 }).setOrigin(0.5, 1).setDepth(DEPTH.ui);
         this.marks.set(n.id, m);
       }
-      m.setText(asks.has(n.id) ? "!" : "+").setColor(urgent ? "#e0705f" : asks.has(n.id) ? "#d9c56a" : "#a7e3a0").setVisible(true);
+      m.setText(asks.has(n.id) ? "!" : odd.has(n.id) ? "?" : "+").setColor(urgent ? "#e0705f" : asks.has(n.id) ? "#d9c56a" : odd.has(n.id) ? "#8aa89b" : "#a7e3a0").setVisible(true);
       const bob = Math.sin(this.time.now / 300) * 1.2;
       if (n.sprite.visible) m.setPosition(n.sprite.x, n.sprite.y - n.sprite.displayHeight - 1 + bob);
       else m.setPosition((n.home.x + 0.5) * TILE, (n.home.y - 1) * TILE + bob);
@@ -570,6 +580,8 @@ export class WeltSzene extends Phaser.Scene {
     this.gesteBis = 0;
     p.step = walking ? p.step + dt * 7 : 0;
     p.sprite.setTexture(tex(this, { a: "fig", f: hüterBild(p.n, p.dir, walking ? Math.floor(p.step) : null) }));
+    // Standing still the keeper breathes (a hair taller and back, feet stay put)
+    p.sprite.setScale(SCALE, walking ? SCALE : SCALE * (1 + 0.018 * Math.max(0, Math.sin(this.time.now * 0.0021 + p.n))));
   }
 
   private tryMove(p: Player, vx: number, vy: number) {
@@ -897,7 +909,7 @@ export class WeltSzene extends Phaser.Scene {
       const name = !walking ? n.fig : Math.abs(dx) >= Math.abs(dy) ? `${n.fig}_rechts_geh_0${k}` : dy > 0 ? `${n.fig}_unten_geh_0${k}` : `${n.fig}_oben`;
       const key = tex(this, { a: "fig", f: name });
       if (key !== "__MISSING") {
-        n.sprite.setTexture(key).setScale(SCALE);
+        n.sprite.setTexture(key).setScale(SCALE, walking ? SCALE : SCALE * (1 + 0.015 * Math.max(0, Math.sin(this.time.now * 0.0019 + n.house * 1.7))));
         if (walking && Math.abs(dx) < Math.abs(dy)) n.sprite.setFlipX(false);
         // Walking away there is only one back view: a small bob carries the step
         if (walking && name.endsWith("_oben")) n.sprite.setScale(SCALE, SCALE * (1 + 0.04 * Math.abs(Math.sin((n.step ?? 0) * Math.PI))));
