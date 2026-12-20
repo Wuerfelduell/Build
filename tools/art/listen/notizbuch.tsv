@@ -1,0 +1,31 @@
+Datei	Größe	Beschreibung
+sinn_COLOUR_neg.png	16x16	Farbe – blauer, tropfender Farbklecks
+sinn_COLOUR_pos.png	16x16	Farbe – rostroter, sternförmig gespritzter Farbklecks
+sinn_GLOW_neg.png	16x16	Licht – kalter, langstrahliger Stern
+sinn_GLOW_pos.png	16x16	Licht – warmer Stern mit acht Strahlen
+sinn_SOUND_neg.png	16x16	Klang – tiefer Ton in zwei breiten Bögen
+sinn_SOUND_pos.png	16x16	Klang – hoher Ton in drei engen Bögen
+sinn_SMELL_neg.png	16x16	Geruch – beißend, eckige Rauchfahne
+sinn_SMELL_pos.png	16x16	Geruch – süßlich, weich eingerollte Duftspur
+sinn_HEAT_neg.png	16x16	Wärme – Kälte, sechszackiger Eiskristall
+sinn_HEAT_pos.png	16x16	Wärme – Hitze, aufsteigende Flamme
+sinn_TEXTURE_neg.png	16x16	Beschaffenheit – körnig wie grober Sand
+sinn_TEXTURE_pos.png	16x16	Beschaffenheit – glatt wie ein Öltropfen
+sinn_MOTION_neg.png	16x16	Bewegung – sinkend, Pfeil zu abgesetztem Bodensatz
+sinn_MOTION_pos.png	16x16	Bewegung – steigend, Pfeil mit aufsteigenden Blasen
+sinn_SHADOW_neg.png	16x16	Schatten – kurzer, blaugrauer Schatten am Fuß eines Pfahls
+sinn_SHADOW_pos.png	16x16	Schatten – langer, violetter Schatten eines Pfahls
+stempel_ungeprueft.png	32x32	Holzstempel – Fragezeichen im offenen, grauen Rund
+stempel_gestuetzt.png	32x32	Holzstempel – grüner Haken auf einem Sockel im eckigen Rahmen
+stempel_widerlegt.png	32x32	Holzstempel – rotes Kreuz im abgeschrägten Achteck
+stempel_bewiesen.png	32x32	Holzstempel – goldenes Siegel mit doppeltem Haken und Strahlenrand
+buch_seite.png	48x48	Arbeitsbuchseite mit Garnbindung und umgelegter Ecke, 16 px Schnitt und nahtloser Mitte
+buch_linie.png	16x4	Feiner, waagrecht wiederholbarer Tintenstrich
+buch_trenner.png	48x8	Kapiteltrenner mit Ähren und einer Raute aus Tinte
+buch_ecke-ol.png	16x16	Blattornament oben links
+buch_ecke-or.png	16x16	Blattornament oben rechts
+buch_ecke-ul.png	16x16	Blattornament unten links
+buch_ecke-ur.png	16x16	Blattornament unten rechts
+buch_feder.png	16x16	Angeschnittene Schreibfeder mit einem auslaufenden Tintenstrich
+buch_tintenklecks.png	16x16	Verlaufene Tinte mit zwei abgesetzten Tropfen
+buch_lesezeichen.png	16x32	Rostrotes, gegabeltes Leseband mit gesticktem Zweig
