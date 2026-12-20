@@ -3,6 +3,7 @@ import type { StationId } from "../game/stationen.ts";
 import { MOON_LABEL, PHASE_LABEL, WEATHER_LABEL } from "../magic/index.ts";
 import { BALANCE } from "../game/balance.ts";
 import { nebelOf } from "../game/nebel.ts";
+import { GRENZE_ID } from "../game/journey.ts";
 import { clockText, moonOf } from "../game/clock.ts";
 import type { GameContent } from "../game/content.ts";
 import { day, phase, type LogEntry, type RunState } from "../game/run.ts";
@@ -192,12 +193,12 @@ export class App {
   notify(text:string,kind?:LogEntry["kind"]){this.g.toast(text,kind);}
   private context(){
     const s=this.s;
-    return [day(s),phase(s),s.weather,s.ring,this.g.where,this.g.known.join(","),s.lost].join("|");
+    return [day(s),phase(s),s.weather,s.ring,this.g.where,s.journey?.requestId??"",this.g.known.join(","),s.lost].join("|");
   }
   renderHud(){
     this.syncRun();
     this.worldControls.showExpedition(!!this.s.journey);
-    const s=this.s,location={werkstatt:"Werkstatt",garten:"Garten",dorf:"Letzthof"}[this.g.where];
+    const s=this.s,location=s.journey?(s.journey.requestId===GRENZE_ID?"Grenzpfad":"Pfad im Nebel"):{werkstatt:"Werkstatt",garten:"Garten",dorf:"Letzthof"}[this.g.where];
     const fog=()=>meter(s.fog,BALANCE.fogLossLevel,s.fog>=7?"high-fog":"fog-meter","Nebelstufe");
     const stat=(label:string,value:string|number)=>h("span","hud-stat",h("span","hud-label",label),h("strong","",value));
     const coins=stat("Münzen",s.coins);
