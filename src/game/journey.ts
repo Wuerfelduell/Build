@@ -2,7 +2,7 @@
 // assignment. Stepping into the fog off the path starts a fight. Pure rules; src/world draws the path.
 import { stream } from "../magic/index.ts";
 import { spoils, type Fight } from "../combat/fight.ts";
-import { KAMPF } from "../combat/werte.ts";
+import { BEUTE, KAMPF } from "../combat/werte.ts";
 import type { GameContent } from "./content.ts";
 import { log, matName, type RunState } from "./run.ts";
 import { zaehle } from "./statistik.ts";
@@ -84,8 +84,12 @@ export function bossAt(s: RunState): number | null {
   return (s.bossesBeaten ?? []).includes(ring) ? null : ring;
 }
 
-/** After a fight: spent potions are gone; a loss sends you home and the fog rises. */
-export function afterFight(s: RunState, f: Fight): void {
+/**
+ * After a fight: spent potions are gone; a loss sends you home and the fog rises. A win leaves spoils, a clean win
+ * (no wound taken) one more (BEUTE.cleanBonus). Returns the spoils as lines for the result screen.
+ */
+export function afterFight(s: RunState, f: Fight): string[] {
+  let lines: string[] = [];
   s.potions = s.potions.filter((p) => !f.spent.includes(p.id));
   zaehle(s, "potionsUsed", f.spent.length);
   zaehle(s, f.outcome === "won" ? "fightsWon" : f.outcome === "fled" ? "fightsFled" : "fightsLost");
@@ -96,12 +100,15 @@ export function afterFight(s: RunState, f: Fight): void {
   } else if (f.outcome === "won") { s.achievements.push("fight"); log(s, `Du hast ${f.creature.name} im Nebel vertrieben.`, "win"); }
   if (f.outcome === "won") {
     const drop = spoils(s.world, f.creature, `${s.seed}:${s.time}:${f.creature.id}`, f.startC);
+    if (drop.length && f.stats.taken === 0) drop[0] = [drop[0]![0], drop[0]![1] + BEUTE.cleanBonus];
     for (const [id, n] of drop) s.stock[id] = (s.stock[id] ?? 0) + n;
     if (drop.length) log(s, `Wo es stand, liegt etwas im Matsch: ${drop.map(([id, n]) => `${matName(s, id)} (${n})`).join(", ")}. Es war daraus gemacht.`, "win");
+    lines = drop.map(([id, n]) => `${matName(s, id)} × ${n}`);
   }
   if (f.outcome === "lost") {
     s.fog = Math.min(10, s.fog + KAMPF.fogOnDefeat);
     s.journey = null;
     log(s, "Jemand findet dich am Tor, nass bis auf die Knochen. Du weißt nicht, wie du zurückgekommen bist. Der Nebel ist näher.", "danger");
   }
+  return lines;
 }

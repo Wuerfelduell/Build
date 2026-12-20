@@ -58,6 +58,8 @@ export type KindDef = {
   /** Extra blows per round on top of the ring's default. */
   readonly attacks?: number;
   readonly curse?: Curse;
+  /** Name of its ordinary attack, shown in the announcement (Nebelakten: "Gegner: Attacke (2 Schläge)"). */
+  readonly strike?: string;
   /** First line when it steps out of the fog. */
   readonly intro: string;
   readonly phases: readonly PhaseDef[];
@@ -81,6 +83,12 @@ export const INTENT_TEXT: Record<Behaviour, string> = {
   fluch: "{Name} flüstert etwas, das wie dein Name klingt.",
 };
 
+/** Attack names per behaviour, shown when the creature attacks; "schlag" uses the kind's own `strike` if it has one. */
+export const ATTACK_NAME: Record<Behaviour, string> = {
+  schlag: "Schlag", sammeln: "Holt aus", schwer: "Mit aller Kraft", haut: "Hieb aus der Kruste", ruf: "Ruf in den Nebel",
+  saugen: "Trinkender Griff", schwinden: "Durchscheinender Hieb", fluch: "Flüsterhieb",
+};
+
 /** Short form of the telegraph for the UI chip. */
 export const INTENT_SHORT: Record<Behaviour, string> = {
   schlag: "Angriff", sammeln: "Holt aus", schwer: "Schwerer Schlag", haut: "Kruste", ruf: "Ruft",
@@ -90,7 +98,7 @@ export const INTENT_SHORT: Record<Behaviour, string> = {
 export const BESTIARY: readonly KindDef[] = [
   // ---------- Ring 0: read the tell, pick the opposing pole, don't feed it ----------
   {
-    id: "ertrunkene", name: "die Ertrunkene", rings: [0, 1], hp: 1, dmg: 1,
+    id: "ertrunkene", name: "die Ertrunkene", strike: "Nasser Griff", rings: [0, 1], hp: 1, dmg: 1,
     intro: "Wasser tropft aus ihren Haaren, obwohl es nicht regnet.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 3, saugen: 1 }, text: "" },
@@ -98,7 +106,7 @@ export const BESTIARY: readonly KindDef[] = [
     ],
   },
   {
-    id: "hohle", name: "der Hohle", rings: [0, 1], hp: 1.1, dmg: 0.9,
+    id: "hohle", name: "der Hohle", strike: "Hohler Hieb", rings: [0, 1], hp: 1.1, dmg: 0.9,
     intro: "Wo sein Bauch sein sollte, pfeift der Wind hindurch.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 3, haut: 1 }, text: "" },
@@ -106,7 +114,7 @@ export const BESTIARY: readonly KindDef[] = [
     ],
   },
   {
-    id: "wollkind", name: "das Wollkind", rings: [0, 2], hp: 0.8, dmg: 0.9, curse: "klamm",
+    id: "wollkind", name: "das Wollkind", strike: "Kratzen", rings: [0, 2], hp: 0.8, dmg: 0.9, curse: "klamm",
     intro: "Es ist klein und aus nasser grauer Wolle, und es kichert.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 3, schwinden: 1, fluch: 1 }, text: "" },
@@ -115,7 +123,7 @@ export const BESTIARY: readonly KindDef[] = [
   },
   // ---------- Ring 1: packs, forms and areas ----------
   {
-    id: "nachhallding", name: "das Nachhallding", rings: [1, 4], hp: 0.9, dmg: 0.8, curse: "taub",
+    id: "nachhallding", name: "das Nachhallding", strike: "Widerhall", rings: [1, 4], hp: 0.9, dmg: 0.8, curse: "taub",
     intro: "Jedes Geräusch, das du machst, kommt einen Atemzug später von ihm zurück.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 2, ruf: 2 }, text: "" },
@@ -123,7 +131,7 @@ export const BESTIARY: readonly KindDef[] = [
     ],
   },
   {
-    id: "lichtfresserin", name: "die Lichtfresserin", rings: [1, 2], hp: 0.7, dmg: 1.2,
+    id: "lichtfresserin", name: "die Lichtfresserin", strike: "Dunkler Saum", rings: [1, 2], hp: 0.7, dmg: 1.2,
     intro: "Wo sie steht, wird es dunkel. Nur ihr Saum leuchtet, mit dem Licht, das sie gefressen hat.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 2, schwinden: 2 }, text: "" },
@@ -131,7 +139,7 @@ export const BESTIARY: readonly KindDef[] = [
     ],
   },
   {
-    id: "hunger", name: "der Hunger", rings: [1, 3], hp: 1.2, dmg: 1,
+    id: "hunger", name: "der Hunger", strike: "Kauen", rings: [1, 3], hp: 1.2, dmg: 1,
     intro: "Er hat keinen Mund. Du hörst ihn trotzdem kauen.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 2, saugen: 2 }, text: "" },
@@ -141,7 +149,7 @@ export const BESTIARY: readonly KindDef[] = [
   },
   // ---------- Ring 2: weather and moon change them, prepare per night ----------
   {
-    id: "vergessene", name: "eine Vergessene", rings: [2, 4], hp: 1.1, dmg: 1, curse: "faeule",
+    id: "vergessene", name: "eine Vergessene", strike: "Kalte Hand", rings: [2, 4], hp: 1.1, dmg: 1, curse: "faeule",
     intro: "Sie trägt ein Kleid aus Letzthof. Niemand weiß mehr ihren Namen.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 2, haut: 1, fluch: 1 }, text: "" },
@@ -150,7 +158,7 @@ export const BESTIARY: readonly KindDef[] = [
     ],
   },
   {
-    id: "gesichtslos", name: "der Gesichtslose", rings: [2, 4], hp: 1, dmg: 1.1, curse: "taub",
+    id: "gesichtslos", name: "der Gesichtslose", strike: "Gesichtsloser Stoß", rings: [2, 4], hp: 1, dmg: 1.1, curse: "taub",
     intro: "Er dreht sich zu dir. Es dauert lange, bis du merkst, dass er kein Gesicht hat.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 2, schwinden: 1, fluch: 1 }, text: "" },
@@ -158,7 +166,7 @@ export const BESTIARY: readonly KindDef[] = [
     ],
   },
   {
-    id: "zaehlende", name: "der Zählende", rings: [2, 3], hp: 1, dmg: 1.1, curse: "klamm",
+    id: "zaehlende", name: "der Zählende", strike: "Kerbe", rings: [2, 3], hp: 1, dmg: 1.1, curse: "klamm",
     intro: "Ein dürrer Mann mit zu vielen Fingern. Er zählt sie ab, immer wieder, und bei jeder Zahl kerbt er sich in den Arm.",
     phases: [
       { at: 1, shift: "none", behaviours: { sammeln: 2, schlag: 1, fluch: 1 }, text: "" },
@@ -167,7 +175,7 @@ export const BESTIARY: readonly KindDef[] = [
   },
   // ---------- Ring 3: exceptions, mimics, doubt your assumptions ----------
   {
-    id: "gliederbuendel", name: "das Gliederbündel", rings: [3, 4], hp: 1.2, dmg: 1,
+    id: "gliederbuendel", name: "das Gliederbündel", strike: "Klappernde Glieder", rings: [3, 4], hp: 1.2, dmg: 1,
     intro: "Knochen und Äste, mit nassem Strick zusammengeschnürt. Es kriecht, und es klappert.",
     phases: [
       { at: 1, shift: "none", behaviours: { ruf: 2, schlag: 1, haut: 1 }, text: "" },
@@ -178,7 +186,7 @@ export const BESTIARY: readonly KindDef[] = [
 
   // ---------- Bosses: one per ring, three phases each ----------
   {
-    id: "flutmutter", name: "die Flutmutter", rings: [0, 0], boss: true, hp: 2.2, dmg: 1.1,
+    id: "flutmutter", name: "die Flutmutter", strike: "Schlammwelle", rings: [0, 0], boss: true, hp: 2.2, dmg: 1.1,
     intro: "Der alte Brunnen am Weg ist übergelaufen. Was herausgestiegen ist, ist aus Schlamm und Wasser und schwappt bei jedem Schritt.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 2, saugen: 1 }, text: "" },
@@ -187,7 +195,7 @@ export const BESTIARY: readonly KindDef[] = [
     ],
   },
   {
-    id: "stimmlose", name: "die Stimmlose", rings: [1, 1], boss: true, hp: 2.3, dmg: 1.05, curse: "taub",
+    id: "stimmlose", name: "die Stimmlose", strike: "Stummer Schrei", rings: [1, 1], boss: true, hp: 2.3, dmg: 1.05, curse: "taub",
     intro: "Ihr Mund steht weit offen, aber es kommt nichts heraus. Die Geräusche ringsum laufen in ihn hinein.",
     phases: [
       { at: 1, shift: "none", behaviours: { ruf: 2, schlag: 2 }, text: "" },
@@ -196,7 +204,7 @@ export const BESTIARY: readonly KindDef[] = [
     ],
   },
   {
-    id: "kraehenmutter", name: "die Krähenmutter", rings: [2, 2], boss: true, hp: 2.4, dmg: 1.05, curse: "faeule",
+    id: "kraehenmutter", name: "die Krähenmutter", strike: "Krähenschwarm", rings: [2, 2], boss: true, hp: 2.4, dmg: 1.05, curse: "faeule",
     intro: "Erst die Krähen, hunderte, still. Dann sie, und alle drehen den Kopf zu dir.",
     phases: [
       { at: 1, shift: "none", behaviours: { ruf: 2, schlag: 1, schwinden: 1 }, text: "" },
@@ -205,7 +213,7 @@ export const BESTIARY: readonly KindDef[] = [
     ],
   },
   {
-    id: "spiegelmann", name: "der Spiegelmann", rings: [3, 3], boss: true, hp: 2.5, dmg: 1.05, curse: "taub",
+    id: "spiegelmann", name: "der Spiegelmann", strike: "Scherbenhieb", rings: [3, 3], boss: true, hp: 2.5, dmg: 1.05, curse: "taub",
     intro: "Eine Gestalt aus Spiegelscherben. In jeder Scherbe stehst du, nur ein bisschen falsch.",
     phases: [
       { at: 1, shift: "none", behaviours: { fluch: 2, schwinden: 1, schlag: 1 }, text: "" },
@@ -215,7 +223,7 @@ export const BESTIARY: readonly KindDef[] = [
   },
   // Ring 4: the end of the fog (hidden axis revealed). Uses Ring 3 numbers until Ring 4 exists.
   {
-    id: "nebelkern", name: "der Nebelkern", rings: [4, 4], boss: true, hp: 2.3, dmg: 0.8, curse: "taub", axes: 1,
+    id: "nebelkern", name: "der Nebelkern", strike: "Nebelfinger", rings: [4, 4], boss: true, hp: 2.3, dmg: 0.8, curse: "taub", axes: 1,
     intro: "Eine Kugel aus Nebel mit einem dunklen Kern. Aus ihr tauchen Gesichter auf, und du kennst einige davon.",
     phases: [
       { at: 1, shift: "none", behaviours: { ruf: 2, schlag: 1, fluch: 1 }, text: "" },
