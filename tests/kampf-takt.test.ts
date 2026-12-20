@@ -1,7 +1,7 @@
 // Nebelakten-style turn: announced attacks with their blows, heavy blows that can't be parried, the counter-strike.
 import { describe, expect, it } from "vitest";
 import { generateWorld } from "../src/magic/index.ts";
-import { endRound, enemyPlan, enemyResolve, intentOf, judgeTiming, makeZone, plannedBlows, rollCreature, startFight, type Creature } from "../src/combat/fight.ts";
+import { endRound, enemyPlan, enemyResolve, intentOf, judgeTiming, makeZone, plannedBlows, playerAct, reachableWeapons, rollCreature, startFight, type Creature } from "../src/combat/fight.ts";
 import { BESTIARY } from "../src/combat/wesen.ts";
 import { KAMPF, RING_CURVES, RING_CURVES_SANFT } from "../src/combat/werte.ts";
 
@@ -63,5 +63,47 @@ describe("Ansage wie in Nebelakten", () => {
     const z = makeZone(() => 0.5);
     expect(judgeTiming(z.center, z)).toBe("meister");
     expect(judgeTiming(z.center + z.perfect * 0.9, z)).toBe("perfect");
+  });
+});
+
+describe("neue Bewegungen", () => {
+  it("Wüten: more, weaker blows in a quick salvo; Gebunden stops it", () => {
+    const f = startFight(w, 0, creature("hunger", C3()), 24, "wut");
+    f.creature.intent = "schlag";
+    const plain = plannedBlows(f).attacks;
+    f.creature.intent = "wueten";
+    const wut = plannedBlows(f).attacks;
+    expect(wut.length).toBe(plain.length + KAMPF.wuetenExtra);
+    expect(Math.max(...wut.map((a) => a.dmg))).toBeLessThanOrEqual(Math.max(...plain.map((a) => a.dmg)));
+    f.creature.status.bind = 2;
+    expect(plannedBlows(f).attacks.length).toBeLessThan(wut.length);
+  });
+  it("Zehren: a blow that lands takes Sammlung; Verstummt stops it", () => {
+    const f = startFight(w, 0, creature("nachhallding", C3()), 24, "zehr");
+    f.creature.intent = "zehren"; f.keeper.ap = 5;
+    expect(intentOf(f)!.tags.join(" ")).toContain("Sammlung");
+    for (const a of enemyPlan(f)) enemyResolve(f, a, "miss");
+    expect(f.keeper.ap).toBeLessThan(5);
+    f.creature.status.silence = 2;
+    expect(plannedBlows(f).attacks.every((a) => !a.steal)).toBe(true);
+  });
+  it("Spiegeln: a thrown potion flies back and leaves the creature whole; Enthüllt sees through it", () => {
+    const wp = reachableWeapons(w, 0).find((x) => x.form === "Pulver");
+    if (!wp) return;
+    const f = startFight(w, 0, creature("spiegelmann", C3()), 24, "spiegel");
+    f.creature.intent = "spiegeln"; f.keeper.ap = 6;
+    const hp = f.creature.hp;
+    playerAct(f, { kind: "throw", potion: { id: 1, name: "Trank", form: wp.form, exp: wp.exp }, grade: "good" });
+    expect(f.creature.hp).toBe(hp);
+    expect(f.log.at(-1)!.text).toContain("zurück");
+    f.creature.status.reveal = 2;
+    expect(intentOf(f)!.tags.join(" ")).not.toContain("zurück");
+  });
+  it("a fight ended by a parry's counter counts as style", () => {
+    const f = startFight(w, 0, creature("ertrunkene", C3()), 24, "stil");
+    f.creature.phase = f.creature.phases.length - 1; f.creature.hp = 1; f.creature.intent = "schlag";
+    for (const a of enemyPlan(f)) enemyResolve(f, a, "parry");
+    expect(f.outcome).toBe("won");
+    expect(f.stats.finish).toBe("konter");
   });
 });
