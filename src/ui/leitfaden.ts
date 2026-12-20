@@ -177,7 +177,14 @@ export function hilfe(g: Game) {
     "Zeichen lernen: Gib ein Fläschchen mit Zeichen einer Person, deren Leiden passen könnte. Wirkt es, weißt du, was das Zeichen bedeutet.",
     "Nebel: steigt jede Nacht um 1, mehr für abgelaufene Anliegen. Jede Laterne, die nachts hält, senkt ihn um 1. Halten genug, öffnet sich der nächste Ring.",
     "Der Leitfaden oben links sagt dir immer den nächsten sinnvollen Schritt. G klappt ihn ein.",
-  ], "hilfe", "Schließen");
+  ].map(stichwort), "hilfe", "Schließen");
+}
+
+/** Help lines read as a list: the short word before the first colon becomes a heading in the margin. */
+function stichwort(line: string): string | Node {
+  const i = line.indexOf(": ");
+  if (i < 1 || i > 28) return line;
+  return h("p", "stichwort", h("strong", "", line.slice(0, i)), h("span", "", line.slice(i + 2)));
 }
 
 function seite(g: Game, title: string, lines: (string | Node)[], cls = "", okText = "Los geht's", after?: () => void) {
@@ -193,5 +200,5 @@ function seite(g: Game, title: string, lines: (string | Node)[], cls = "", okTex
   root.setAttribute("aria-modal", "true");
   root.addEventListener("click", (e) => { if (e.target === root) close(); });
   document.body.append(root);
-  ok.focus();
+  ok.focus({ preventScroll: true });
 }
