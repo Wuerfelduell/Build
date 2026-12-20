@@ -268,7 +268,9 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
     if (next && vs.trust >= bandAb(next.strength)) {
       heard.push(`bond:${next.to}`);
       const o = c.villagers.find((x) => x.id === next.to)!;
-      z.push(`Über ${o.name}: ${next.note}`);
+      // In their own words when the voice bank has a fitting line (gossip: {Person}, {Geruecht})
+      const g = speak(s, c, v, "gossip", { Person: first(o.name), Geruecht: next.note });
+      z.push(g ? `„${g}“` : `Über ${o.name}: ${next.note}`);
       addTrust(vs, 1, G.redenBis);
     } else if (next) {
       z.push(`„Über ${first(c.villagers.find((x) => x.id === next.to)!.name)}? Nicht mit dir. Noch nicht.“ (Erzählt ${braucht(bandAb(next.strength))}.)`);
