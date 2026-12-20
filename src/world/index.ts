@@ -6,7 +6,7 @@ import { KAMPF } from "../combat/werte.ts";
 import { GRENZE_ID, afterFight, arrive, bossAt, endJourney, find, startGrenze, startJourney } from "../game/journey.ts";
 import { merkmalSehen, nebelOf } from "../game/nebel.ts";
 import { conditions, speak, toCombatPotion, villagerOf } from "../game/run.ts";
-import { begegnung } from "../game/gespraech.ts";
+import { begegnung, gruss } from "../game/gespraech.ts";
 import { station, usable } from "../game/stationen.ts";
 import type { App, Game } from "../ui/app.ts";
 import { runFightUi } from "../ui/kampf.ts";
@@ -68,7 +68,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
         const v = s.villagers.find((x) => x.house === sp.index);
         const def = v && villagerOf(g.c, v.id);
         if (!v || !def || v.lost) { g.toast("Die Tür ist zu. Dahinter ist es still.", "fog"); break; }
-        const line = speak(s, g.c, def, "greeting", {});
+        const line = gruss(s, g.c, v.id);
         const nah = !!scene!.nearNpc && scene!.nearNpc.id === v.id;
         const auftakt = begegnung(s, g.c, v.id, nah);
         app.talkTo(v.id, (nah && scene!.npcTile()) || sp, [...(line ? [{ zeilen: [`„${line}“`], kind: "voice" as const }] : []), ...auftakt]);

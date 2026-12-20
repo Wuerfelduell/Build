@@ -1,1 +1,11 @@
 {"id":"greeting.distrust.any.00001","occasion":"greeting","feeling":"distrust","stance":"*","text":"Du riechst nach deiner Werkstatt. Nach angebranntem Haar und Pfennigen.","tags":["workshop"]}
+{"id": "greeting.distrust.any.00100", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Was ist."}
+{"id": "greeting.distrust.any.00101", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Hm. Du."}
+{"id": "greeting.distrust.any.00102", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Ich hab dich kommen sehen. Schon von Weitem."}
+{"id": "greeting.distrust.any.00103", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Wer hat dich geschickt?"}
+{"id": "greeting.distrust.any.00104", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Mach schnell. Ich hab zu tun."}
+{"id": "greeting.distrust.any.00105", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Sag, was du willst, und dann geh wieder."}
+{"id": "greeting.distrust.any.00106", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Du bist noch da? Hätt ich nicht gedacht."}
+{"id": "greeting.distrust.any.00107", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Bleib draußen. Reden geht auch so."}
+{"id": "greeting.distrust.any.00108", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Der alte Meister hat auch immer so freundlich geguckt."}
+{"id": "greeting.distrust.any.00109", "occasion": "greeting", "feeling": "distrust", "stance": "*", "text": "Was hast du in den Händen? Zeig her."}
