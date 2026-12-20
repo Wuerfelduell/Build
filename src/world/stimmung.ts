@@ -15,6 +15,30 @@ const RAND = 8;
 
 let nextKey = 0;
 
+/**
+ * Graphics level. "voll" = everything; "einfach" = no drifting mist, fewer motes, no screen rim, no footstep dust,
+ * slower grass. Chosen by the player (F) or, until they choose, by measuring the frame rate in the first seconds.
+ */
+export const GRAFIK = {
+  stufe: ((): "voll" | "einfach" => {
+    const url = new URLSearchParams(location.search).get("grafik");
+    if (url === "einfach" || url === "voll") return url;
+    const s = localStorage.getItem("lw-grafik");
+    return s === "einfach" ? "einfach" : "voll";
+  })(),
+  /** The player chose (or the URL did): no automatic switching. */
+  fest: new URLSearchParams(location.search).has("grafik") || localStorage.getItem("lw-grafik") !== null,
+  get einfach() { return this.stufe === "einfach"; },
+  setze(stufe: "voll" | "einfach", fest: boolean) {
+    this.stufe = stufe;
+    if (fest) { this.fest = true; localStorage.setItem("lw-grafik", stufe); }
+  },
+};
+
+/** Live short-lived particles (sparks, dust): capped so a burst never piles up. */
+let teilchen = 0;
+const MAX_TEILCHEN = 90;
+
 /** Small textures made once per scene: a tileable mist, a dust speck, a spark. */
 export function stimmungsTexturen(scene: Phaser.Scene) {
   if (!scene.textures.exists("dunst")) {
@@ -79,8 +103,8 @@ function rauschen(size: number, seed: number): HTMLCanvasElement {
  * outside the map it is `aussen`. Rebuilt whenever the fog moves (village level, a cleared path tile).
  */
 export class NebelDecke {
-  private img?: Phaser.GameObjects.Image;
-  private key = "";
+  private img?: Phaser.GameObjects.Container;
+  private keys: string[] = [];
 
   constructor(private scene: Phaser.Scene) {}
 
@@ -105,15 +129,18 @@ export class NebelDecke {
     ctx.imageSmoothingEnabled = true;
     ctx.filter = `blur(${PRO_KACHEL * 0.9}px)`;
     ctx.drawImage(roh, 0, 0, w, h);
-    const alt = this.img, altKey = this.key;
-    this.key = `nebeldecke-${nextKey++}`;
-    this.scene.textures.addCanvas(this.key, c)!.setFilter(Phaser.Textures.FilterMode.LINEAR);
-    this.img = this.scene.add.image(-RAND * TILE, -RAND * TILE, this.key).setOrigin(0).setDepth(DEPTH.fog - 1).setScale(TILE / PRO_KACHEL);
-    const fort = () => { alt?.destroy(); if (altKey && this.scene.textures.exists(altKey)) this.scene.textures.remove(altKey); };
+    const alt = this.img, altKeys = this.keys;
+    const key = `nebeldecke-${nextKey++}`;
+    this.keys = [key];
+    this.scene.textures.addCanvas(key, c)!.setFilter(Phaser.Textures.FilterMode.LINEAR);
+    // One image (cut into pieces, the linear filter shows seams); in a container so the cross-fade has one target
+    const grp = this.scene.add.container(-RAND * TILE, -RAND * TILE, [this.scene.add.image(0, 0, key).setOrigin(0).setScale(TILE / PRO_KACHEL)]).setDepth(DEPTH.fog - 1);
+    this.img = grp;
+    const fort = () => { alt?.destroy(); for (const k of altKeys) if (this.scene.textures.exists(k)) this.scene.textures.remove(k); };
     // The fog creeps: the new blanket fades in over the old one (dauer 0 = at once, e.g. a new map)
     if (alt?.visible && dauer > 0) {
-      this.img.setAlpha(0);
-      this.scene.tweens.add({ targets: this.img, alpha: 1, duration: dauer, ease: "Sine.easeInOut", onComplete: fort });
+      grp.setAlpha(0);
+      this.scene.tweens.add({ targets: grp, alpha: 1, duration: dauer, ease: "Sine.easeInOut", onComplete: fort });
     } else fort();
   }
 
@@ -139,7 +166,7 @@ export class Dunst {
   update(time: number, dicke: number) {
     const v = this.scene.cameras.main.worldView;
     this.lagen.forEach((t, i) => {
-      if (dicke <= 0.01 || !v.width) { t.setVisible(false); return; }
+      if (dicke <= 0.01 || !v.width || GRAFIK.einfach) { t.setVisible(false); return; }
       t.setVisible(true).setPosition(v.x - 2, v.y - 2).setSize(v.width + 4, v.height + 4);
       const sc = i ? 0.75 : 1.25; // the far layer is larger and slower
       t.setTileScale(sc);
@@ -156,19 +183,20 @@ type Teil = { img: Phaser.GameObjects.Image; x: number; y: number; ph: number; s
 /** Night motes: fireflies in Letzthof, pale will-o'-wisps on the fog path. */
 export class Irrlichter {
   private teile: Teil[] = [];
-  private art = "";
+  private art: string = "";
   /** Where motes may be seen (the workshop room); null = anywhere. */
   feld: Phaser.Geom.Rectangle | null = null;
 
   constructor(private scene: Phaser.Scene) {}
 
   update(time: number, dt: number, art: "dorf" | "pfad" | "werkstatt" | "keine", nacht: number, ziel?: { x: number; y: number }) {
-    if (art !== this.art) {
-      this.art = art;
+    const key = art + GRAFIK.stufe;
+    if (key !== this.art) {
+      this.art = key;
       for (const t of this.teile) t.img.destroy();
       this.teile = [];
       if (art === "keine") return;
-      const n = art === "pfad" ? 9 : art === "werkstatt" ? 12 : 16;
+      const n = Math.ceil((art === "pfad" ? 9 : art === "werkstatt" ? 12 : 16) / (GRAFIK.einfach ? 3 : 1));
       const v = this.scene.cameras.main.worldView;
       for (let i = 0; i < n; i++) {
         const img = this.scene.add.image(0, 0, "staub").setBlendMode(Phaser.BlendModes.ADD).setDepth(DEPTH.dark + 1).setTint(art === "pfad" ? 0xc8e8d8 : art === "werkstatt" ? 0xf0e0c0 : 0xd8e070);
@@ -204,16 +232,21 @@ export class Irrlichter {
 
 /** A small dust puff at the feet (walking), pale fog curls on the path. */
 export function staub(scene: Phaser.Scene, x: number, y: number, nebel: boolean) {
+  if (GRAFIK.einfach || teilchen >= MAX_TEILCHEN) return;
+  teilchen++;
   const img = scene.add.image(x + Phaser.Math.Between(-2, 2), y - 1, "staub").setDepth(y - 1).setTint(nebel ? 0xb8c8c0 : 0x8a7a62).setAlpha(nebel ? 0.45 : 0.35).setScale(0.5);
-  scene.tweens.add({ targets: img, y: y - 5, scale: nebel ? 1.6 : 1.1, alpha: 0, duration: nebel ? 700 : 420, ease: "Quad.easeOut", onComplete: () => img.destroy() });
+  scene.tweens.add({ targets: img, y: y - 5, scale: nebel ? 1.6 : 1.1, alpha: 0, duration: nebel ? 700 : 420, ease: "Quad.easeOut", onComplete: () => { img.destroy(); teilchen--; } });
 }
 
 /** A burst of sparks (a find picked up, a lamp catching fire). */
 export function funken(scene: Phaser.Scene, x: number, y: number, farbe: number, n = 10) {
+  if (GRAFIK.einfach) n = Math.ceil(n / 2);
+  n = Math.min(n, MAX_TEILCHEN - teilchen);
   for (let i = 0; i < n; i++) {
+    teilchen++;
     const a = (i / n) * Math.PI * 2 + Math.random() * 0.5, r = 8 + Math.random() * 10;
     const img = scene.add.image(x, y, "funke").setDepth(DEPTH.dark + 3).setTint(farbe).setBlendMode(Phaser.BlendModes.ADD);
-    scene.tweens.add({ targets: img, x: x + Math.cos(a) * r, y: y + Math.sin(a) * r - 6, alpha: 0, duration: 450 + Math.random() * 300, ease: "Cubic.easeOut", onComplete: () => img.destroy() });
+    scene.tweens.add({ targets: img, x: x + Math.cos(a) * r, y: y + Math.sin(a) * r - 6, alpha: 0, duration: 450 + Math.random() * 300, ease: "Cubic.easeOut", onComplete: () => { img.destroy(); teilchen--; } });
   }
 }
 
@@ -249,6 +282,7 @@ export class Bildrand {
 
   /** "dorf" | "werkstatt" | "pfad", plus how dark it is and how close the fog is (0..1). */
   lage(ort: string, nacht: number, nebelnah: number) {
+    this.rand.hidden = GRAFIK.einfach;
     this.rand.dataset.ort = ort;
     this.rand.style.setProperty("--nacht", nacht.toFixed(2));
     this.rand.style.setProperty("--nebelnah", nebelnah.toFixed(2));

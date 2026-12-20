@@ -16,7 +16,7 @@ import { LEUTE_FARBEN, SCALE, makeTextures } from "./platzhalter.ts";
 import { kunstDa, malen, preloadKunst, tex } from "./kunst.ts";
 import { Wetter } from "./wetter.ts";
 import { Leben } from "./leben.ts";
-import { Augen, Bildrand, Dunst, Hinweis, Irrlichter, NebelDecke, funken, staub, stimmungsTexturen } from "./stimmung.ts";
+import { Augen, Bildrand, Dunst, GRAFIK, Hinweis, Irrlichter, NebelDecke, funken, staub, stimmungsTexturen } from "./stimmung.ts";
 import { STATION_BILD, bühneDorf, bühnePfad, bühneWerkstatt, figurOf, fundBild, hüterBild, merkmalBild, pfadKachel, type Bild, type Bühne, type Richtung } from "./kunst-wahl.ts";
 
 const SPEED = 64; // world units per second
@@ -52,6 +52,8 @@ export class WeltSzene extends Phaser.Scene {
   private lampLights: Light[] = [];
   private lastFog = -1;
   private lastOrt = "";
+  /** Frame-rate sampling for the automatic graphics level. */
+  private messung = { t: 0, sum: 0, n: 0 };
   /** Ring last seen (-1 before the first frame), to celebrate an opening. */
   private lastRing = -1;
   /** Fog level, tongues and wards the village blanket was drawn for. */
@@ -122,6 +124,12 @@ export class WeltSzene extends Phaser.Scene {
     this.scale.on("resize", (s: Phaser.Structs.Size) => { this.lighting.resize(s.width, s.height); this.cameras.main.setSize(s.width, s.height); this.fitZoom(); });
     this.cameras.main.setZoom(2.5).setBackgroundColor("#121614");
     this.input.on("pointerdown", (p: Phaser.Input.Pointer) => this.tap(p));
+    // F: graphics full / simple (stimmung.ts GRAFIK); the choice is kept
+    this.input.keyboard?.on("keydown-F", () => {
+      if (this.hooks.blocking() || document.querySelector("#panel:not([hidden]), .seite, .titel")) return;
+      GRAFIK.setze(GRAFIK.einfach ? "voll" : "einfach", true);
+      this.g.toast(GRAFIK.einfach ? "Grafik: einfach (weniger Dunst und Funken). F schaltet um." : "Grafik: voll. F schaltet um.", "info");
+    });
     this.showDorf();
   }
 
@@ -640,7 +648,7 @@ export class WeltSzene extends Phaser.Scene {
     if (this.kunst) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) malen(this, tex.getContext("2d")!, pfadKachel(k, tile.x + dx, tile.y + dy, this.pfadRing), S);
     else tex.getContext("2d")!.drawImage(this.textures.get(`kachel-${T.pfad}`).getSourceImage() as HTMLCanvasElement, tile.x * S, tile.y * S);
     (this.ground!.texture as Phaser.Textures.CanvasTexture).refresh?.();
-    for (const img of this.fogPuffs) if (Math.abs(img.getData("ox") - (tile.x + 0.5) * TILE) < TILE && Math.abs(img.y - (tile.y + 0.5) * TILE) < TILE) img.setVisible(false);
+    for (const img of this.fogPuffs) if (Math.abs(img.getData("ox") - (tile.x + 0.5) * TILE) < TILE && Math.abs(img.y - (tile.y + 0.5) * TILE) < TILE) img.setVisible(false).setData("weg", true);
     this.pfadNebel(600);
     funken(this, (tile.x + 0.5) * TILE, (tile.y + 0.5) * TILE, 0xc8e8d8, 14);
   }
@@ -711,6 +719,16 @@ export class WeltSzene extends Phaser.Scene {
   /** Mist, motes, the ground mark and the screen rim, every frame. */
   private stimmung(time: number, dt: number) {
     const s = this.g.s, nacht = this.lighting.lage.grad, p = this.players[0];
+    // Until the player chooses: measure the frame rate a while, and go simple once if it stays low
+    if (!GRAFIK.fest && !GRAFIK.einfach && !this.g.paused && !this.hooks.blocking()) {
+      this.messung.t += dt;
+      if (this.messung.t > 3) { this.messung.sum += this.game.loop.actualFps; this.messung.n++; }
+      if (this.messung.t > 8 && this.messung.n > 0) {
+        const fps = this.messung.sum / this.messung.n;
+        this.messung = { t: -1e9, sum: 0, n: 0 };
+        if (fps < 36) { GRAFIK.setze("einfach", false); this.g.toast("Grafik vereinfacht, damit es flüssig läuft. F schaltet um.", "info"); }
+      }
+    }
     // The camera looks a little ahead where the keeper walks (not in the small workshop)
     if (p) {
       const walking = p.step > 0 && this.mode !== "werkstatt";
@@ -722,6 +740,8 @@ export class WeltSzene extends Phaser.Scene {
     if (this.mode === "pfad") dicke = 0.4 + Math.min(4, this.pfadRing) * 0.07;
     else if (this.mode === "dorf") dicke = s.weather === "mist" || s.fog >= 5 ? Math.min(0.35, s.fog * 0.025 + (s.weather === "mist" ? 0.2 : 0)) : 0;
     this.dunst.update(time, dicke);
+    // Simple graphics: no fog wisps (the blanket still carries the fog)
+    for (const img of this.fogPuffs) img.setVisible(!GRAFIK.einfach && !img.getData("weg"));
     this.irr.feld = this.mode === "werkstatt" ? new Phaser.Geom.Rectangle(TILE, 2 * TILE, (this.karte.w - 2) * TILE, (this.karte.h - 3) * TILE) : null;
     this.irr.update(time, dt, this.mode, nacht, p ? { x: p.sprite.x, y: p.sprite.y } : undefined);
     const sp = p && !this.hooks.blocking() ? this.nearSpot(p) : null;
