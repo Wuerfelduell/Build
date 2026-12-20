@@ -134,6 +134,7 @@ export function willkommen(g: Game) {
     "Du bist die Hüterin oder der Hüter der letzten Werkstatt von Letzthof. Draußen steht der Nebel, das Vergessene. Er kommt jede Nacht ein Stück näher.",
     "Die Magie dieser Welt folgt Gesetzen, die niemand kennt. Du findest sie durch Versuche an der Werkbank heraus: Was du siehst, riechst und hörst, kommt ins Notizbuch.",
     "Die Leute bringen dir ihre Leiden. Ein passendes Fläschchen hilft ihnen. Laternen mit dem richtigen Gebräu drängen den Nebel zurück.",
+    "Der alte Meister ist fort. Eine seiner Laternen brennt noch ein paar Nächte, und auf der Werkbank liegt sein Zettel: Brau sein Licht nach, bevor es erlischt.",
     "Erreicht der Nebel die Werkstatt, ist die Welt verloren. Was du im Lehrbuch gelernt hast, bleibt.",
   ]);
 }
