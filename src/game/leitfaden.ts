@@ -95,6 +95,7 @@ export function naechsterSchritt(s: RunState, c: GameContent | null, where: "wer
     return { id: "grenze-halten", ziel: z, tipp: `Die Grenzlaternen halten (${n} von ${NEBEL.grenzeNaechte} Nächten in Folge). Reißt die Reihe, beginnt sie von vorn.${soon ? ` ${soon === 1 ? "Eine Laterne erlischt" : `${soon} Laternen erlöschen`} nach dieser Nacht: brenn rechtzeitig nach.` : ""}` };
   }
   if (front(s) < needed && s.lamps.length && night) return { id: "mehr-laternen", ziel: z, tipp: `Erst ${front(s)} von ${needed} Laternen brennen an der Front. Am Pfahl siehst du, welches Fläschchen halten wird; was einmal hält, kannst du nachbrauen.` };
+  if (nebelOf(s).grenze === "offen" && !s.journey) return { id: "grenze-weg", ziel: z, tipp: "Hinter dem Tor beginnt der Grenzpfad. An seinem Ende wacht der Nebelkern über den Nebelkompass. Nimm starke Fläschchen mit, am besten welche mit bekannter Wirkung; fliehen kannst du jederzeit." };
   const seeds = s.world.materials.filter((m) => m.plant && (s.stock[m.id] ?? 0) > 0);
   if (seeds.length && s.beds.some((b) => !b.material)) return { id: "garten", ziel: z, tipp: "Im Garten (südlich vom Platz) liegt ein Beet leer. Säen bringt Nachschub an Zutaten." };
   if (!s.theories.length && s.facts.length >= 5) return { id: "theorie", ziel: z, tipp: "Schreib im Notizbuch (N) unter Theorien eine Vermutung auf. Bewiesene Gesetze im Kodex drängen den Nebel zurück." };
