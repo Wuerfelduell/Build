@@ -6,6 +6,7 @@ import Phaser from "phaser";
 import type { Game } from "../ui/app.ts";
 import type { App } from "../ui/app.ts";
 import { day, phase } from "../game/run.ts";
+import { nebelOf } from "../game/nebel.ts";
 import { DEPTH, Lighting, lichtLage, type Light } from "./licht.ts";
 import { station, usable } from "../game/stationen.ts";
 import { whereAt } from "../dorf/routine.ts";
@@ -51,6 +52,11 @@ export class WeltSzene extends Phaser.Scene {
   private lampLights: Light[] = [];
   private lastFog = -1;
   private lastOrt = "";
+  /** Ring last seen (-1 before the first frame), to celebrate an opening. */
+  private lastRing = -1;
+  /** Fog level, tongues and wards the village blanket was drawn for. */
+  private lastZungen = "";
+  private bannLichter: Light[] = [];
   /** Until when a gesture (sowing, lighting, gathering) holds the keeper's picture. */
   private gesteBis = 0;
   private lastLamps = "";
@@ -172,6 +178,8 @@ export class WeltSzene extends Phaser.Scene {
     this.cameras.main.resetFX();
     this.decke.neu();
     this.deckeFog = -1;
+    this.lastZungen = "";
+    this.bannLichter = [];
     this.leben.abbauen();
     this.augen.weg();
     this.cameras.main.fadeIn(this.mode === "pfad" ? 1100 : 450, 4, 8, 6);
@@ -207,7 +215,11 @@ export class WeltSzene extends Phaser.Scene {
     const s = this.g.s, today = day(s);
     const want = new Map<string, boolean>();
     for (const r of s.requests) if (r.status === "open") want.set(r.villager, (want.get(r.villager) ?? false) || (r.deadline !== null && r.deadline <= today));
-    for (const [id, m] of this.marks) if (!want.has(id)) { m.destroy(); this.marks.delete(id); }
+    for (const [id, m] of this.marks) if (!want.has(id)) {
+      // A request settled: the mark bursts into a few golden sparks instead of just vanishing
+      if (m.visible) funken(this, m.x, m.y - 4, 0xd9c56a, 10);
+      m.destroy(); this.marks.delete(id);
+    }
     for (const n of this.npcs) {
       const urgent = want.get(n.id);
       if (urgent === undefined) continue;
@@ -379,17 +391,53 @@ export class WeltSzene extends Phaser.Scene {
 
   private drawFog() {
     const lvl = this.g.s.fog;
-    if (lvl === this.lastFog || this.mode !== "dorf") return;
+    if (this.mode !== "dorf") return;
+    const nb = nebelOf(this.g.s);
+    const zk = `${lvl}|${nb.zungen.map((z) => z.ort).join(",")}|${nb.banne.filter((b) => b.naechte > 0).map((b) => b.ort).join(",")}`;
+    if (zk === this.lastZungen) return;
+    this.lastZungen = zk;
     this.lastFog = lvl;
     const k = this.karte, r = fogRadius(lvl);
+    // Fog tongues (nebel.ts): a thick patch on the place and a thin tongue from the rim to it, so you see why it is blocked
+    const zungen = nb.zungen.map((z) => this.ortSpot(z.ort)).filter((sp): sp is Spot => !!sp).map((sp) => {
+      const cx = k.center.x + 0.5, cy = k.center.y + 0.5, px = sp.x + 0.5, py = sp.y + 0.5;
+      const len = Math.hypot((px - cx) / (19 / 14), py - cy) || 1;
+      const f = r / len; // where the line from the centre through the place meets the rim
+      return { px, py, rx: cx + (px - cx) * Math.max(1, f), ry: cy + (py - cy) * Math.max(1, f) };
+    });
+    const zunge = (x: number, y: number) => {
+      let best = 0;
+      for (const z of zungen) {
+        const dp = Math.hypot(x - z.px, y - z.py);
+        best = Math.max(best, Math.max(0, 0.55 - Math.max(0, dp - 1) * 0.3));
+        // distance to the segment place -> rim
+        const vx = z.rx - z.px, vy = z.ry - z.py, l2 = vx * vx + vy * vy || 1;
+        const t = Math.max(0, Math.min(1, ((x - z.px) * vx + (y - z.py) * vy) / l2));
+        const ds = Math.hypot(x - (z.px + vx * t), y - (z.py + vy * t));
+        best = Math.max(best, Math.max(0, 0.4 - ds * 0.35));
+      }
+      return best;
+    };
     // Soft blanket instead of square blocks: thin at the rim, thick further out; the kept lanes stay a light haze
     this.decke.zeichne(k, (x, y) => {
       const d = fogDist(k, x + 0.5, y + 0.5) - r;
-      if (d < -0.5) return 0;
-      if (this.kept.has(y * k.w + x)) return d > 0 ? 0.2 : 0;
-      return Math.min(0.88, 0.3 + Math.max(0, d) * 0.13);
+      const zg = zungen.length ? zunge(x + 0.5, y + 0.5) : 0;
+      if (d < -0.5) return zg;
+      if (this.kept.has(y * k.w + x)) return Math.max(zg, d > 0 ? 0.2 : 0);
+      return Math.max(zg, Math.min(0.88, 0.3 + Math.max(0, d) * 0.13));
     }, 0.9, this.deckeFog < 0 ? 0 : 3500);
     this.deckeFog = lvl;
+    // Wards (Bannzeichen): a faint golden glow on the guarded place
+    for (const l of this.bannLichter) this.lighting.remove(l);
+    this.bannLichter = nb.banne.filter((b) => b.naechte > 0).map((b) => this.ortSpot(b.ort)).filter((sp): sp is Spot => !!sp)
+      .map((sp) => this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y + 0.5) * TILE, radius: 24, intensity: 0.5, color: 0xd9c56a, glowAlpha: 0.22, flicker: 0.25 }));
+  }
+
+  /** The map spot of a fog place id ("beet:2", "brunnen", "kraemer", "laterne"). */
+  private ortSpot(ort: string): Spot | undefined {
+    const [kind, n] = ort.split(":");
+    const spots = this.karte.spots.filter((sp) => sp.kind === kind);
+    return n === undefined ? spots[0] : spots.find((sp) => sp.index === Number(n)) ?? spots[0];
   }
 
   private inVillageFog(x: number, y: number) {
@@ -680,6 +728,15 @@ export class WeltSzene extends Phaser.Scene {
       const f = funde[Math.floor(Math.random() * funde.length)];
       if (f) funken(this, f.x + Phaser.Math.Between(-3, 3), f.y - 2, 0xf0e0a0, 4);
     }
+    // A ring opened: the moment of the run. Gold flash, sparks on every burning lamp, the banner.
+    if (this.lastRing >= 0 && s.ring > this.lastRing) {
+      this.cameras.main.flash(600, 217, 197, 106);
+      this.rand?.ort(`Ring ${s.ring} ist offen`, "Der Nebel weicht ein Stück zurück.");
+      for (const l of this.lampLights) funken(this, l.x, l.y, 0xd9c56a, 18);
+      const pp = this.players[0];
+      if (pp) funken(this, pp.sprite.x, pp.sprite.y - 16, 0xd9c56a, 20);
+    }
+    this.lastRing = s.ring;
     // A new time of day: its name, quietly (not on the path, where it would hide the way)
     const ph = phase(s);
     if (ph !== this.lastPhase) {

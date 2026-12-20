@@ -233,7 +233,8 @@ export function doBrew(s: RunState, input: { steps: Step[]; vessel: string; heat
     const tags = [...new Set(input.steps.flatMap((st) => s.world.materials.find((m) => m.id === st.material)?.tags ?? []))];
     potion = {
       id: s.nextId++,
-      name: `${outcome.form} Nr. ${s.potions.length + 1}`,
+      // Numbered by brews so far, so two bottles never share a name once some are used up
+      name: `${outcome.form} Nr. ${s.facts.filter((f) => !f.exp.probe).length}`,
       exp,
       effect: outcome.effect?.id ?? null,
       potency: outcome.effect?.potency ?? 0,

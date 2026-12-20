@@ -48,7 +48,7 @@ export const NEBEL = {
   anomalieStark: 2,
   /** The fog wall at the border (after the compass, once a day): kinds of fogtouched material and how many of each. */
   wandSorten: 2,
-  wandMenge: 2,
+  wandMenge: 3,
   /** Fog relief once the Nebelkompass is found. */
   kompassRelief: 2,
 } as const;

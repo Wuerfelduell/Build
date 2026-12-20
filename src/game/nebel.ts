@@ -335,7 +335,11 @@ export function nebelwand(s: RunState): string {
   const heute = Math.floor(s.time / BALANCE.daySeconds);
   if (n.wandTag === heute) return T.grenze.wandLeer;
   const fa = s.world.fog.axis;
-  const touched = s.world.materials.filter((m) => m.ring <= s.ring && m.vec[fa] !== 0).sort((a, b) => Math.abs(b.vec[fa]!) - Math.abs(a.vec[fa]!) || a.id.localeCompare(b.id));
+  // The wall gives first what pushes it back: fogtouched things whose fog sign opposes the border front (else any)
+  const want = -Math.sign(n.grenzFront?.[fa] ?? 0);
+  const all = s.world.materials.filter((m) => m.ring <= s.ring && m.vec[fa] !== 0);
+  const helps = want ? all.filter((m) => Math.sign(m.vec[fa]!) === want) : [];
+  const touched = (helps.length ? helps : all).sort((a, b) => Math.abs(b.vec[fa]!) - Math.abs(a.vec[fa]!) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   if (!touched.length) return T.grenze.wandLeer;
   n.wandTag = heute;
   const rng = stream(s.seed, `nebelwand-${heute}`);

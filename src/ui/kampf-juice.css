@@ -46,3 +46,15 @@
 @media (prefers-reduced-motion: reduce) {
   .kampf,.kampf .kbox,.kbox.wackeln,.kampf-bild.zuck {animation:none}
 }
+
+/* The creature breathes while it lurks; bosses loom a little larger */
+.creature-sign .kampf-bild:not(.zuck):not(.zerfall) {animation: lauern 2.6s ease-in-out infinite; transform-origin: 50% 100%}
+@keyframes lauern {0%,100% {transform: scale(1,1)} 50% {transform: scale(1.03,.97) translateY(1px)}}
+.combatant.boss .creature-sign .kampf-bild {width: 112px; height: 112px}
+/* Fog drifting across the fight's stage */
+.kampf::before {content:""; position:fixed; inset:-10% -50%; pointer-events:none; z-index:0;
+  background: radial-gradient(ellipse 20% 30% at 15% 70%, rgba(154,170,162,.22), transparent 70%), radial-gradient(ellipse 25% 25% at 50% 85%, rgba(154,170,162,.18), transparent 70%), radial-gradient(ellipse 18% 30% at 85% 75%, rgba(154,170,162,.2), transparent 70%);
+  animation: kampfnebel 40s linear infinite}
+@keyframes kampfnebel {from {transform: translateX(-8%)} to {transform: translateX(8%)}}
+.kampf .kbox {position: relative; z-index: 1}
+@media (prefers-reduced-motion: reduce) {.creature-sign .kampf-bild, .kampf::before {animation: none}}

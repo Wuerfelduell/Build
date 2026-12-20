@@ -54,11 +54,24 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
     const st=statusList(f),intent=intentOf(f);
     const status=[f.salve?`Gesalbter Stock · ${f.salve.strikes} Schläge`:"",f.smoke?`Rauch · ${f.smoke.turns} Runden`:"",f.ward?`Bann · ${f.ward.turns} Runden`:"",k.kTurns?`Trankwirkung · ${k.kTurns} Runden`:"",...st.keeper].filter(Boolean);
     const plan=h("p","intent"+(intent?.behaviour==="schwer"?" danger":""),intent?`Als Nächstes: ${intent.short}`:"Du weißt nicht, was es vorhat.");
-    head.replaceChildren(h("div","fight-round",h("span","dim small","Abseits des Pfads"),h("strong","","Runde "+f.round)),
+    head.replaceChildren(h("div","fight-round",h("span","dim small",c.boss?"Am Ziel":"Abseits des Pfads"),h("strong","","Runde "+f.round)),
       h("div","kopf",h("section","combatant foe"+(c.boss?" boss":""),h("h2","",cap(c.name)),h("div","creature-sign",foeImg),meter(c.hp,c.hpMax,"foe","Leben der Kreatur"),h("p","small dim",`${c.hp}/${c.hpMax} Leben`),plan,h("div","status-list",...st.creature.map(t=>h("span","chip",t))),h("ul","tells",...fightTells(f).map(t=>h("li","",cap(t))))),
       h("section","combatant you",h("h2","","Du"),h("div","keeper-sign",keeperImg),meter(k.hp,k.hpMax,"you","Dein Leben"),h("p","small dim",`${k.hp}/${k.hpMax} Leben`),h("span","small dim","Sammlung"),concentration,h("div","status-list",...status.map(t=>h("span","chip",t))))));
     logs.replaceChildren(...f.log.slice(-7).map(l=>h("li",l.kind,l.text)));
   };
+  /** The keeper acts out a move (Codex art: hueter_schlagen_01..03 and friends), then stands again. */
+  let poseTimer:number|undefined;
+  function pose(name:string,n:number,ms=110){
+    clearTimeout(poseTimer);
+    let i=1;
+    const step=()=>{
+      if(closed)return;
+      if(i>n){keeperImg.src=f.keeper.hp<=0?`${BASE}art/figuren/hueter_fallen_03.png`:`${BASE}art/figuren/hueter_unten_stand.png`;return;}
+      keeperImg.src=`${BASE}art/figuren/hueter_${name}_0${i++}.png`;
+      poseTimer=window.setTimeout(step,ms);
+    };
+    step();
+  }
   /** Restarts a one-shot CSS animation class (kampf-juice.css). */
   function ruck(el:HTMLElement,cls:string){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);el.addEventListener("animationend",()=>{if(cls!=="zerfall")el.classList.remove(cls);},{once:true});}
   /** A number that floats up from a picture: damage dealt, wounds taken, life back. */
@@ -178,6 +191,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
         resolved=true;keys=null;
         const d=pressed?judgeDefense(pressed.kind,pressed.offset):judgeDefense(null,offset);
         enemyResolve(f,attack,d);
+        if(d==="parry")pose("parade",2,140);else if(d==="dodge")pose("ausweichen",2,140);else if(f.keeper.hp<=0)pose("fallen",3,180);else pose("getroffen",2,150);
         if(d==="parry")ruck(box,"genau");
         display(h("p","defense-result "+(d==="miss"?"danger":"success"),d==="parry"?"Pariert":d==="dodge"?"Ausgewichen":"Nicht abgewehrt"));
         delay=window.setTimeout(()=>defend(attacks,i+1),220);
@@ -193,6 +207,8 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
     const go=(action:Action)=>{
       if(closed)return;
       playerAct(f,action);
+      const drink=action.kind==="use"&&action.potion.form!=="Salbe"&&action.potion.form!=="Bannding";
+      if(action.kind==="strike")pose("schlagen",3);else if(action.kind==="throw")pose("werfen",3);else if(drink)pose("trinken",3,150);
       if(f.outcome){finish();return;}
       defend(enemyPlan(f),0);
     };
