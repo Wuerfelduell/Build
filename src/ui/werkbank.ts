@@ -15,7 +15,10 @@ export class Bench {
   heat: Heat = "none";
   /** The fire station: only the flame for the next brew. */
   fire(v: View) {
-    return h("section", "stores", h("h2", "", "Feuerstelle"), h("p", "dim", "Die Flamme gilt für das nächste Gebräu an der Werkbank."),
+    const base = `${import.meta.env.BASE_URL}art/stationen/feuerstelle_`;
+    const flame = this.heat === "none" ? bildFolge([`${base}aus.png`]) : bildFolge([1, 2, 3].map(i => `${base}${this.heat === "high" ? "gross" : "klein"}_0${i}.png`));
+    flame.classList.add("feuer-bild");
+    return h("section", "stores", h("h2", "", "Feuerstelle"), flame, h("p", "dim", "Die Flamme gilt für das nächste Gebräu an der Werkbank."),
       field("Flamme", select("Flamme", "heat", (["none","low","high"] as const).map(x => [x, HEAT_LABEL[x]]), this.heat, value => { this.heat = value as Heat; v.changed("Flamme: " + HEAT_LABEL[this.heat] + "."); })));
   }
   probe = false;
@@ -99,7 +102,9 @@ export class Bench {
       else {
         const obs = r.fact.obs, colour = obs.readings.find(x => x.channel === "COLOUR" && !x.masked && x.sign), heat = obs.readings.find(x => x.channel === "HEAT" && !x.masked && x.sign);
         const tone = colour?.sign ? (colour.sign > 0 ? "warm" : "cold") : heat?.sign ? (heat.sign > 0 ? "warm" : "cold") : "neutral";
-        const mark = h("div", `brew-mark ${tone} ${this.animate ? "steam" : ""}`, icon("flask"));
+        // Codex brewing signs (public/art/effekte/brau_<channel>_<pos|neg>_0n.png): one per reading that showed, at most three
+        const shown = obs.readings.filter(x => !x.masked && x.sign).slice(0, 3);
+        const mark = h("div", `brew-mark ${tone} ${this.animate ? "steam" : ""}`, ...(shown.length ? shown.map(x => brauZeichen(x.channel, x.sign > 0)) : [icon("flask")]));
         this.animate = false;
         root.append(h("article", `result ${obs.backfire ? "bad" : ""}`, mark, h("h3","","Versuch " + (Math.max(0, s.facts.findIndex(f => f.id === r.fact.id)) + 1) + (obs.backfire ? " · Rückschlag" : "")),
           h("p", "observation" + (obs.backfire || obs.warning ? " danger" : ""),describeObservation(obs)),
@@ -117,4 +122,22 @@ export class Bench {
     root.append(h("h3","","Fläschchen ("+s.potions.length+")"), s.potions.length ? h("div","bottle-strip", ...s.potions.map(p=>card(icon("flask"), h("strong","",p.name), h("span","dim small", FORM_NAME[p.form] ?? p.form), h("p","",potionReading(s,p))))) : empty("Noch kein Fläschchen abgefüllt."));
     return root;
   }
+}
+
+/** A brewing sign from the effects set, three frames cycling in CSS (.brau-anim in schlicht.css). */
+function brauZeichen(channel: string, pos: boolean): HTMLElement {
+  const span = bildFolge([1, 2, 3].map(i => `${import.meta.env.BASE_URL}art/effekte/brau_${channel}_${pos ? "pos" : "neg"}_0${i}.png`));
+  span.title = channel;
+  return span;
+}
+
+/** Up to three pictures shown one after the other (one picture stands still). */
+function bildFolge(srcs: string[]): HTMLElement {
+  const span = h("span", "brau-anim" + (srcs.length === 1 ? " still" : ""));
+  for (const src of srcs) {
+    const img = document.createElement("img");
+    img.src = src; img.alt = ""; img.className = "pix"; img.draggable = false;
+    span.append(img);
+  }
+  return span;
 }
