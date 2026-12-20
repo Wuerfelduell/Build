@@ -7,7 +7,9 @@ import { GK_POOL } from "../game/knowledge-general.ts";
 import { AUSBAU, gatherMinutesOf, hatAusbau, kaufeAusbau, priceOf } from "../game/ausbau.ts";
 import { INSTRUMENT_FOR, conditions, sellPotions, sellPrice, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
-import { icon, art } from "./icons.ts";
+import { icon, art, letzthofKey } from "./icons.ts";
+/** A seed's picture: its own seed drawing (Codex order 01: samen_<id>) where there is one, else the plant itself. */
+const samenBild=(id:string)=>art(letzthofKey("samen:"+id)?"samen:"+id:"mat:"+id,"sprout");
 import { forRecipes } from "./rezeptbuch.ts";
 import { nebelOrtTeile } from "./nebel-ort.ts";
 import { bannErkannt, frontFor, kompassText, lampGrund, lampenNoetig, lampenRing, nebelOf, ringName } from "../game/nebel.ts";
@@ -67,7 +69,7 @@ export class Books {
       h("h3","","Zutaten"),stock.length?h("div","stock-list",...stock.map(([m,n])=>h("span","chip",art("mat:"+m,"flask"),matName(s,m)+" ×"+n))):empty("Keine Zutaten dabei."),
       ...(()=>{const pr=Object.entries(s.processed).filter(([,n])=>n>0);return pr.length?[h("h3","","Verarbeitet"),h("div","stock-list",...pr.map(([k,n])=>{const u=unkey(k);return h("span","chip",art("mat:"+u.material,"flask"),matName(s,u.material)+", "+PROCESS_LABEL[u.process]+" ×"+n);}))]:[];})(),
       h("h3","","Fläschchen ("+s.potions.length+")"),s.potions.length?h("div","stock-list",...s.potions.map(p=>h("span","chip",icon("flask"),p.name))):empty("Kein Fläschchen abgefüllt."),
-      h("h3","","Saatgut"),seeds.length?h("div","stock-list",...seeds.map(m=>h("span","chip",art("mat:"+m.id,"sprout"),m.name))):empty("Kein Saatgut."),
+      h("h3","","Saatgut"),seeds.length?h("div","stock-list",...seeds.map(m=>h("span","chip",samenBild(m.id),m.name))):empty("Kein Saatgut."),
       h("h3","","Gefäße"),h("div","stock-list",...s.vessels.map(id=>h("span","chip",art("ves:"+id,"flask"),VESSELS.find(x=>x.id===id)?.name??id))),
       h("h3","","Instrumente"),s.instruments.length?h("div","stock-list",...s.instruments.map(ch=>h("span","chip",art("ins:"+ch,"eye"),INSTRUMENT_FOR[ch].name))):empty("Noch keine Instrumente."));
   }
