@@ -84,7 +84,7 @@ export class WeltSzene extends Phaser.Scene {
   private kept = new Set<number>();
   /** How many villagers the village map was built for (a settler moving in rebuilds it). */
   private builtFor = 0;
-  /** Each bed's look when last drawn ("-" empty, "0"/"1" growing, "r" ripe); reset on rebuild. */
+  /** Each bed's look when last drawn ("-" empty, else "<material>:<stage 1..5>"); reset on rebuild. */
   private beetStand: string[] | null = null;
   /** Villagers already lost when last looked (null: look again after a rebuild, without effects). */
   private verloren: Set<string> | null = null;
@@ -926,7 +926,13 @@ export class WeltSzene extends Phaser.Scene {
   private updateBeete() {
     if (!this.kunst) return;
     const s = this.g.s, heute = day(s);
-    const stand = s.beds.map((b) => !b.material ? "-" : heute - b.planted >= BALANCE.growDays ? "r" : heute - b.planted >= 1 ? "1" : "0");
+    // Each bed: "-" empty, else "<material>:<stage>" with stage 1..4 while it grows (by the hour) and 5 when ripe
+    const stand = s.beds.map((b) => {
+      if (!b.material) return "-";
+      if (heute - b.planted >= BALANCE.growDays) return `${b.material}:5`;
+      const alter = s.time / 600 + 1 - b.planted;
+      return `${b.material}:${Math.max(1, Math.min(4, 1 + Math.floor((alter / BALANCE.growDays) * 4)))}`;
+    });
     const alt = this.beetStand;
     const spots = this.karte.spots.filter((sp) => sp.kind === "beet");
     if (!alt || stand.join() !== alt.join()) {
@@ -939,17 +945,21 @@ export class WeltSzene extends Phaser.Scene {
         if (st !== "-") for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) {
           const put = (f: string, depth: number) => { const img = this.add.image(x0 + dx * TILE, y0 + dy * TILE, tex(this, { a: "dorf", f })).setOrigin(0).setScale(SCALE).setDepth(depth); img.setData("beet", sp.index); this.spotSprites.push(img); return img; };
           put("beet_besaet", 0.5);
-          if (st !== "0") { const sprout = put("garten_sprossen", y0 + dy * TILE + TILE); if (st === "1") sprout.setScale(SCALE * 0.75).setPosition(x0 + dx * TILE + TILE * 0.125, y0 + dy * TILE + TILE * 0.25); }
+          // The plant itself (Codex order 01: pfl_<material>_01..05), else the generic sprouts
+          const [mat, stufe] = st.split(":") as [string, string];
+          const pflanze = tex(this, { a: "garten", f: `pfl_${mat}_0${stufe}` });
+          if (pflanze !== "__MISSING") { const img = this.add.image(x0 + dx * TILE, y0 + dy * TILE, pflanze).setOrigin(0).setScale(SCALE).setDepth(y0 + dy * TILE + TILE); img.setData("beet", sp.index); this.spotSprites.push(img); }
+          else if (stufe !== "1") { const sprout = put("garten_sprossen", y0 + dy * TILE + TILE); if (stufe !== "5") sprout.setScale(SCALE * 0.75).setPosition(x0 + dx * TILE + TILE * 0.125, y0 + dy * TILE + TILE * 0.25); }
         }
         if (!alt || was === st) return;
         const cx = x0 + TILE, cy = y0 + TILE;
         if (was === "-" && st !== "-") for (let i = 0; i < 4; i++) staub(this, cx + Phaser.Math.Between(-10, 10), cy + Phaser.Math.Between(-8, 8), false);
-        if (st === "r") funken(this, cx, cy - 4, 0xd9c56a, 12);
+        if (st.endsWith(":5")) funken(this, cx, cy - 4, 0xd9c56a, 12);
       });
     }
     // Ripe beds glint now and then, so the keeper sees from afar that there is something to harvest
     if (Math.random() < 0.02) {
-      const reif = spots.filter((sp) => stand[sp.index ?? 0] === "r");
+      const reif = spots.filter((sp) => stand[sp.index ?? 0]?.endsWith(":5"));
       const sp = reif[Math.floor(Math.random() * reif.length)];
       if (sp) funken(this, sp.x * TILE + Phaser.Math.Between(2, 30), (sp.y + 1) * TILE + Phaser.Math.Between(2, 28), 0xe6d27a, 3);
     }

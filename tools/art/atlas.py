@@ -11,12 +11,16 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-WELT = ["kacheln-dorf", "kacheln-nebel", "werkstatt", "figuren", "effekte"]
+WELT = ["kacheln-dorf", "kacheln-nebel", "werkstatt", "figuren", "effekte", "garten"]
+# Atlases cut from another area's manifest: atlas name -> (area, file name prefix). The garden plants (pfl_) are
+# drawn in the zutaten area (Codex order 01) but live in the world, so they get their own small atlas.
+TEIL = {"garten": ("zutaten", "pfl_")}
 BREITE = 1024
 
 
 def pack(area):
-    manifest = json.loads((ROOT / "public/art/manifest" / f"{area}.json").read_text(encoding="utf8"))
+    quelle, praefix = TEIL.get(area, (area, ""))
+    manifest = [e for e in json.loads((ROOT / "public/art/manifest" / f"{quelle}.json").read_text(encoding="utf8")) if e["datei"].startswith(praefix)]
     images = []
     for e in manifest:
         img = Image.open(ROOT / e["ordner"] / e["datei"]).convert("RGBA")
