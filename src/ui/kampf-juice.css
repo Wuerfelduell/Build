@@ -88,3 +88,17 @@
 @media (prefers-reduced-motion: reduce) {
   .kampf-bild.ansturm, .kampf-bild.ansturm-schwer, .ring-core, .kampf .intent.danger, .combatant.you.schwach, .fight-result h2, .timing-result, .defense-result {animation:none}
 }
+
+/* Timing bar: a lit groove, a glowing mark with a short trail, the bright middle breathing */
+.qte {background: linear-gradient(180deg, #050806, #0c120e 50%, #050806); box-shadow: inset 0 2px 6px rgba(0,0,0,.8)}
+.qte .good {background: linear-gradient(180deg, #1f3a28, #2a4c34 50%, #1f3a28)}
+.qte .perfect {background: linear-gradient(180deg, #8fd6a0, #c4f0c8 50%, #8fd6a0); box-shadow: 0 0 12px rgba(160,230,170,.55); animation: mitte 1.1s ease-in-out infinite}
+@keyframes mitte {0%,100% {filter: brightness(1)} 50% {filter: brightness(1.25)}}
+.qte .mark {width: 3px; background: #f4f1e0; box-shadow: 0 0 6px 1px rgba(244,241,224,.9), -14px 0 12px -4px rgba(244,241,224,.35); z-index: 2}
+/* Defense ring: the danger glows, a heavy blow comes thicker */
+.ring {box-shadow: 0 0 10px rgba(214,90,80,.65), inset 0 0 6px rgba(214,90,80,.4)}
+.ring-wrap {background: radial-gradient(circle at 50% 58%, rgba(214,90,80,.08), transparent 45%), radial-gradient(circle, var(--surface-2), var(--clear) 65%)}
+.ring-core {box-shadow: 0 0 10px rgba(217,197,106,.45)}
+@media (prefers-reduced-motion: reduce) {.qte .perfect {animation: none}}
+.ring-wrap.schwer .ring {border-width: 4px; box-shadow: 0 0 16px rgba(214,90,80,.85), inset 0 0 8px rgba(214,90,80,.5)}
+.ring-wrap.echo .ring {border-color: #9fb4c8; box-shadow: 0 0 10px rgba(159,180,200,.6)}
