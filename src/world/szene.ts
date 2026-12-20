@@ -27,7 +27,7 @@ const P1_KOOP: Controls = { up: ["W"], down: ["S"], left: ["A"], right: ["D"], u
 const P2_KEYS: Controls = { up: ["UP"], down: ["DOWN"], left: ["LEFT"], right: ["RIGHT"], use: ["ENTER"] };
 
 type Player = { n: 1 | 2; sprite: Phaser.GameObjects.Image; dir: Richtung; step: number; keys: Record<keyof Controls, Phaser.Input.Keyboard.Key[]>; path: { x: number; y: number }[]; lastSafe: { x: number; y: number } };
-type Npc = { id: string; house: number; sprite: Phaser.GameObjects.Image; path: { x: number; y: number }[]; wait: number; home: Spot; does?: string };
+type Npc = { id: string; house: number; sprite: Phaser.GameObjects.Image; path: { x: number; y: number }[]; wait: number; home: Spot; does?: string; fig?: string; step?: number };
 
 export type SceneHooks = {
   onSpot(spot: Spot, player: 1 | 2): void;
@@ -250,7 +250,7 @@ export class WeltSzene extends Phaser.Scene {
       if (!home) return;
       const def = this.g.c.villagers.find((x) => x.id === v.id) as { sex?: string; age?: number } | undefined;
       const sprite = this.add.image((home.x + 0.5) * TILE, (home.y + 0.9) * TILE, this.bild({ a: "fig", f: figurOf(v.id, def) }, `leute-${i % LEUTE_FARBEN.length}`)).setOrigin(0.5, 1).setScale(SCALE);
-      this.npcs.push({ id: v.id, house: v.house, sprite, path: [], wait: 2 + i, home });
+      this.npcs.push({ id: v.id, house: v.house, sprite, path: [], wait: 2 + i, home, fig: this.kunst ? figurOf(v.id, def) : undefined, step: 0 });
     });
     for (const sp of k.spots) {
       if (sp.kind === "werkstatt") this.label("Werkstatt", sp.x, sp.y - 2.2);
@@ -344,7 +344,7 @@ export class WeltSzene extends Phaser.Scene {
   /** The fog blanket over the path: thick on every fog tile, thicker in the outer rings, solid past the edge. */
   private pfadNebel(dauer = 0) {
     const k = this.karte, dicht = 0.55 + Math.min(4, this.pfadRing) * 0.08;
-    this.decke.zeichne(k, (x, y) => (tileAt(k, x, y) === T.nebel ? dicht : 0), 0.95, dauer);
+    this.decke.zeichne(k, (x, y) => (tileAt(k, x, y) === T.nebel ? dicht : 0), 1, dauer);
   }
 
   /** Village fog: everything beyond fogRadius(level) on the ellipse is veiled; houses inside it are gone. */
@@ -711,15 +711,36 @@ export class WeltSzene extends Phaser.Scene {
         if (d < 1.5) n.path.shift();
         else { n.sprite.x += (ddx / d) * SPEED * 0.6 * dt; n.sprite.y += (ddy / d) * SPEED * 0.6 * dt; n.sprite.setFlipX(ddx < 0); }
       }
-      // A little bounce in the step while walking (the villagers have one picture each)
-      if (n.path.length) n.sprite.setScale(SCALE * (1 - 0.03 * Math.abs(Math.sin(this.time.now * 0.012 + n.house))), SCALE * (1 + 0.05 * Math.abs(Math.sin(this.time.now * 0.012 + n.house))));
-      else n.sprite.setScale(SCALE);
+      this.npcGang(n, dt);
       n.does = step.does;
       const atHome = Math.hypot(n.sprite.x - (n.home.x + 0.5) * TILE, n.sprite.y - (n.home.y + 0.8) * TILE) < 3;
       // At home or out of sight ("unterwegs"): indoors, not on the map
       n.sprite.setVisible(!(atHome && (step.at === "haus" || step.at === "unterwegs")));
       n.sprite.setDepth(n.sprite.y);
     }
+  }
+
+  /** Villagers walking: their own walk frames where Codex order 11 drew them (leute_<typ>_rechts_geh_01 …),
+   * otherwise their one picture with a little bounce in the step. */
+  private npcGang(n: Npc, dt: number) {
+    const walking = n.path.length > 0;
+    if (n.fig) {
+      const wp = n.path[0];
+      const dx = wp ? (wp.x + 0.5) * TILE - n.sprite.x : 0, dy = wp ? (wp.y + 0.8) * TILE - n.sprite.y : 0;
+      n.step = walking ? (n.step ?? 0) + dt * 5 : 0;
+      const k = Math.floor(n.step ?? 0) % 2 + 1;
+      const name = !walking ? n.fig : Math.abs(dx) >= Math.abs(dy) ? `${n.fig}_rechts_geh_0${k}` : dy > 0 ? `${n.fig}_unten_geh_0${k}` : `${n.fig}_oben`;
+      const key = tex(this, { a: "fig", f: name });
+      if (key !== "__MISSING") {
+        n.sprite.setTexture(key).setScale(SCALE);
+        if (walking && Math.abs(dx) < Math.abs(dy)) n.sprite.setFlipX(false);
+        return;
+      }
+      n.sprite.setTexture(tex(this, { a: "fig", f: n.fig }));
+    }
+    // A little bounce in the step while walking (one picture per villager)
+    if (walking) n.sprite.setScale(SCALE * (1 - 0.03 * Math.abs(Math.sin(this.time.now * 0.012 + n.house))), SCALE * (1 + 0.05 * Math.abs(Math.sin(this.time.now * 0.012 + n.house))));
+    else n.sprite.setScale(SCALE);
   }
 
   /** Lamp posts: one per lit lamp, in slot order; burning ones light the fog edge. */
