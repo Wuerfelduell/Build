@@ -54,7 +54,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
     const st=statusList(f),intent=intentOf(f);
     const status=[f.salve?`Gesalbter Stock · ${f.salve.strikes} Schläge`:"",f.smoke?`Rauch · ${f.smoke.turns} Runden`:"",f.ward?`Bann · ${f.ward.turns} Runden`:"",k.kTurns?`Trankwirkung · ${k.kTurns} Runden`:"",...st.keeper].filter(Boolean);
     const plan=h("p","intent"+(intent?.behaviour==="schwer"?" danger":""),intent?`Als Nächstes: ${intent.short}`:"Du weißt nicht, was es vorhat.");
-    head.replaceChildren(h("div","fight-round",h("span","dim small","Abseits des Pfads"),h("strong","","Runde "+f.round)),
+    head.replaceChildren(h("div","fight-round",h("span","dim small",c.boss?"Am Ziel":"Abseits des Pfads"),h("strong","","Runde "+f.round)),
       h("div","kopf",h("section","combatant foe"+(c.boss?" boss":""),h("h2","",cap(c.name)),h("div","creature-sign",foeImg),meter(c.hp,c.hpMax,"foe","Leben der Kreatur"),h("p","small dim",`${c.hp}/${c.hpMax} Leben`),plan,h("div","status-list",...st.creature.map(t=>h("span","chip",t))),h("ul","tells",...fightTells(f).map(t=>h("li","",cap(t))))),
       h("section","combatant you",h("h2","","Du"),h("div","keeper-sign",keeperImg),meter(k.hp,k.hpMax,"you","Dein Leben"),h("p","small dim",`${k.hp}/${k.hpMax} Leben`),h("span","small dim","Sammlung"),concentration,h("div","status-list",...status.map(t=>h("span","chip",t))))));
     logs.replaceChildren(...f.log.slice(-7).map(l=>h("li",l.kind,l.text)));
