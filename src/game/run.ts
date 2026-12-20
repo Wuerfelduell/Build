@@ -376,6 +376,12 @@ export function offerRequest(s: RunState, c: GameContent): ActiveRequest | null 
   if (day(s) >= BALANCE.einstieg.reiseAbTag && !s.requests.some((x) => c.requests.find((r) => r.id === x.request)?.journey)) {
     candidates = [...candidates.filter((r) => r.journey), ...candidates.filter((r) => !r.journey)];
   }
+  // Plain requests come back once every fresh one is taken, so a slow keeper never runs out of work (no story, no paths)
+  const chained = new Set(c.requests.flatMap((r) => r.after ?? []));
+  const lastDay = (id: string) => Math.max(...s.requests.filter((x) => x.request === id).map((x) => x.day));
+  const again = candidates.length ? [] : rng.shuffle(c.requests.filter((r) => r.ring <= s.ring && taken.has(r.id) && !r.journey && !r.reveals?.length && !r.after?.length && !chained.has(r.id)
+    && !s.requests.some((x) => x.request === r.id && x.status === "open") && day(s) - lastDay(r.id) >= BALANCE.repeatAfterDays && solvable(s, r)));
+  if (!candidates.length) candidates = again;
   for (const r of candidates) {
     const askers = alive.filter((v) => fits(r, v));
     const v = askers.length ? rng.pick(askers) : alive.find((x) => x.domains.includes(r.domain)) ?? (alive.length ? rng.pick(alive) : null);
