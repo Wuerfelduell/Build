@@ -192,3 +192,22 @@ describe("Geschichte immer lösbar", () => {
     }
   });
 });
+
+describe("plain requests come back", () => {
+  it("offers a plain request again once every fresh one is taken", async () => {
+    const { offerRequest } = await import("../src/game/run.ts");
+    const world = generateCheckedWorld("LOESBAR-0").world;
+    const s = newRun("LOESBAR-0", content, { world });
+    // Take every fresh request: mark all as handled long ago
+    for (let i = 0; i < 60; i++) { const ar = offerRequest(s, content); if (!ar) break; ar.status = "done"; }
+    const before = s.requests.length;
+    s.time += (BALANCE.repeatAfterDays + 1) * BALANCE.daySeconds;
+    const again = offerRequest(s, content);
+    expect(again).not.toBeNull();
+    expect(s.requests.length).toBe(before + 1);
+    expect(s.requests.slice(0, before).some((x) => x.request === again!.request)).toBe(true);
+    const def = content.requests.find((r) => r.id === again!.request)!;
+    expect(def.journey).toBeUndefined();
+    expect(def.reveals?.length ?? 0).toBe(0);
+  });
+});
