@@ -65,13 +65,14 @@ export function chronikBuch(v: View): HTMLElement {
       const fs = faeden(s, c);
       const ganz = fs.filter((f) => f.ganz).length;
       return card(h("h3", "", `Fäden ${ganz}/${fs.length}`), h("p", "small dim", "Manche Geheimnisse gehören zusammen. Kennst du alle Teile, fügt sich ein Faden."),
-        ...fs.map((f) => f.ganz
+        ...(() => { const n = fs.filter((f) => !f.ganz && !f.known && !f.gross).length; return n > 1 ? [h("p", "small dim", `${n} Fäden, von denen du noch keinen Teil kennst.`)] : []; })(),
+        ...fs.filter((f) => f.ganz || f.known || f.gross || fs.filter((g) => !g.ganz && !g.known && !g.gross).length <= 1).map((f) => f.ganz
           ? h("div", "faden ganz", h("strong", "", (f.gross ? "★ " : "") + f.name), h("p", "small geheimnis", f.erkenntnis ?? ""))
           : h("p", "small " + (f.known ? "spur" : "dim"), (f.gross ? "★ " : "") + (f.known ? `${f.name}: ${f.known} von ${f.total} Teilen (${f.wer.join(", ")} …)${f.naechst ? ` Vielleicht weiß ${f.naechst} mehr.` : ""}` : f.gross ? `Etwas Großes, ${f.total} Teile. Es hat mit dem Nebel selbst zu tun.` : `Ein Faden, ${f.total} Teile. Noch kennst du keinen.`))));
     })(),
     ...leute.map((e) => {
       const node = card(
-        h("div", "person-head", icon(e.lost ? "lock" : "hand"), h("div", "", h("h3", "", e.name), h("span", "dim", e.lost ? "vergessen" : e.trade)),
+        h("div", "person-head", e.lost ? icon("lock") : bildnis(e.id, c.villagers.find((x) => x.id === e.id) as { sex?: string; age?: number } | undefined), h("div", "", h("h3", "", e.name), h("span", "dim", e.lost ? "vergessen" : e.trade)),
           e.lost ? null : h("span", "small vertrauen", e.wort)),
         e.lost ? h("p", "small dim", "Der Nebel hat dieses Haus genommen. Du weißt nicht mehr genau, wer hier gewohnt hat.") : meter(e.trust + 100, 200, "trust-meter", "Vertrauen"),
       );
@@ -96,7 +97,7 @@ export function chronikBuch(v: View): HTMLElement {
 }
 
 /** The person's own figure from the village (Codex order 08), standing in a small lit niche at the head of the talk. */
-function bildnis(id: string, def: { sex?: string; age?: number }) {
+export function bildnis(id: string, def?: { sex?: string; age?: number }) {
   const img = document.createElement("img");
   img.className = "bildnis";
   img.alt = "";

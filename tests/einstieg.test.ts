@@ -33,12 +33,13 @@ describe("Meisters Erbe", () => {
     const world = generateCheckedWorld("TEST-1").world;
     const s = newRun("TEST-1", content, { world });
     const exp = meisterRezept(s)!;
+    s.requests = []; // nothing urgent or deliverable
     const r = doBrew(s, { steps: [...exp.steps], vessel: exp.vessel, heat: exp.heat });
     if (!r.ok) throw new Error(r.error);
-    s.requests = []; // nothing urgent or deliverable, so the note is the next step
-    expect(naechsterSchritt(s, content, "werkstatt").id).toBe("zettel");
+    // a bottle from the note goes to the lamp post first, before anyone's request
+    expect(naechsterSchritt(s, content, "werkstatt").id).toBe("zettel-pfahl");
     expect(lightLamp(s, r.potion!.id, exp.vessel).ok).toBe(true);
-    expect(naechsterSchritt(s, content, "werkstatt").id).not.toBe("zettel");
+    expect(naechsterSchritt(s, content, "werkstatt").id).not.toMatch(/^zettel/);
     const fog = s.fog;
     resolveNight(s, content);
     expect(s.nacht?.lampsHeld).toBe(2);
@@ -101,13 +102,14 @@ describe("Fehlschlag lehrt", () => {
 
 import { zettelBot } from "../src/game/einstieg.ts";
 describe("Zettel-Bot", () => {
-  it("following the master's note (amounts found) opens Ring 1 within the first days", () => {
-    for (const seed of ["TEST-1", "EIN-7"]) {
+  // one test per seed: long synchronous runs in one test starve the test worker's messages
+  for (const seed of ["TEST-1", "EIN-7"]) {
+    it(`${seed}: following the master's note (amounts found) opens Ring 1 within the first days`, () => {
       const r = zettelBot(seed, content);
       expect(r.ringDay, `${seed}: ${r.why}`).not.toBeNull();
       expect(r.ringDay!, seed).toBeLessThanOrEqual(5);
-    }
-  }, 120000);
+    }, 120000);
+  }
 });
 
 import { zettelHinweis } from "../src/game/einstieg.ts";

@@ -8,6 +8,7 @@ import { GK_POOL } from "../game/knowledge-general.ts";
 import { AUSBAU, gatherMinutesOf, hatAusbau, kaufeAusbau, priceOf } from "../game/ausbau.ts";
 import { INSTRUMENT_FOR, rewardText, wetterMorgen, conditions, sellPotions, sellPrice, seedsForSale, seedPrice, buySeed, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
+import { bildnis } from "./gespraech.ts";
 import { icon, art, letzthofKey } from "./icons.ts";
 /** A seed's picture: its own seed drawing (Codex order 01: samen_<id>) where there is one, else the plant itself. */
 const samenBild=(id:string)=>art(letzthofKey("samen:"+id)?"samen:"+id:"mat:"+id,"sprout");
@@ -29,7 +30,7 @@ export class Books {
     const requestCard=(ar:ActiveRequest,active:boolean)=>{
       const person=villagerOf(c,ar.villager),req=c.requests.find(r=>r.id===ar.request);
       const left=ar.deadline===null?null:ar.deadline-day(s), status={open:"Offen",done:"Erledigt",failed:"Gescheitert",expired:"Verfallen"}[ar.status];
-      const node=card(h("div","person-head",icon("hand"),h("div","",h("h3","",person?.name??"Unbekannt"),h("span","dim",person?.trade??"")),h("span",left!==null&&left<=1&&active?"danger small":"small dim",active ? left===null?"Ohne Frist":left<=0?"Frist: heute Nacht":`Noch ${left} ${left===1?"Tag":"Tage"}`:status)),
+      const node=card(h("div","person-head",person?bildnis(person.id,person as {sex?:string;age?:number}):icon("hand"),h("div","",h("h3","",person?.name??"Unbekannt"),h("span","dim",person?.trade??"")),h("span",left!==null&&left<=1&&active?"danger small":"small dim",active ? left===null?"Ohne Frist":left<=0?"Frist: heute Nacht":`Noch ${left} ${left===1?"Tag":"Tage"}`:status)),
         ...(ar.lines.some(line=>line.startsWith(ar.symptom.trim()))?[]:[h("p","symptom",ar.symptom)]),h("div","speech",...ar.lines.map(line=>h("blockquote","","„"+line+"“"))));
       const need=requestOf(c,ar)?.needs;
       // Story steps (reveals / chains): a hint that there is more behind it (gespraech.ts, Leute book)
@@ -91,7 +92,7 @@ export class Books {
       node.append(h("p","dim","Das Beet liegt leer."),field("Saatgut",sel),button("Pflanzen",()=>{const ok=plant(s,i,sel.value);v.changed(ok?"Gesät.":"Das lässt sich nicht säen.",ok?"info":"danger");},{key:"plant-"+i}));}
     }
     const n=nebelOrtTeile(v,"beet:"+i);
-    return h("section","stores",heading("Beet "+(i+1)),n.oben,node,n.unten);
+    return h("section","stores",heading("Beet "+(i+1)),n.oben,beetBild(s,b),node,n.unten);
   }
   /** Well and wayside: gathering, only there. */
   gather(v:View) {
@@ -216,4 +217,24 @@ export class Books {
     for(const e of [...v.g.s.log].reverse()){const list=groups.get(e.day)??[];list.push(e);groups.set(e.day,list);}
     return h("section","log",heading("Protokoll"),...Array.from(groups,([d,items])=>h("section","log-day",h("h3","","Tag "+d),...items.map(l=>h("div","log-line "+l.kind,h("time","",l.time),h("span","",l.text))))),groups.size?null:empty("Noch nichts geschehen."));
   }
+}
+
+/** The bed as a picture: soil (Codex order 05) with the plant at its stage (order 01, pfl_<material>_01..05), as the village draws it. */
+function beetBild(s: Parameters<typeof day>[0], b: { material?: string | null; planted: number }) {
+  const base = `${import.meta.env.BASE_URL}art/`;
+  const box = h("div", "beet-bild");
+  const boden = b.material ? "beet_besaet" : "beet_gehackt";
+  box.style.backgroundImage = `url(${base}kacheln/dorf/${boden}.png)`;
+  if (b.material) {
+    const heute = day(s);
+    const alter = s.time / 600 + 1 - b.planted;
+    const stufe = heute - b.planted >= BALANCE.growDays ? 5 : Math.max(1, Math.min(4, 1 + Math.floor((alter / BALANCE.growDays) * 4)));
+    for (let k = 0; k < 3; k++) {
+      const img = document.createElement("img");
+      img.src = `${base}garten/pfl_${b.material}_0${stufe}.png`; img.alt = ""; img.className = "pflanze" + (stufe === 5 ? " reif" : "");
+      img.onerror = () => img.remove();
+      box.append(img);
+    }
+  }
+  return box;
 }

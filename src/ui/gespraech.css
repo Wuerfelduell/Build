@@ -18,5 +18,8 @@
 .chronik .faden.ganz {margin:8px 0}
 .chronik .faden.ganz strong {color:var(--proven)}
 /* Portrait: the villager's own figure, scaled 2x in a small lit niche */
-.bildnis-rahmen {flex:none; display:grid; place-items:end center; width:44px; height:66px; margin-right:4px; background:radial-gradient(ellipse at 50% 70%, rgba(240,220,150,.16), transparent 70%); border-bottom:1px solid var(--line)}
-img.bildnis {width:32px; height:64px; image-rendering:pixelated}
+.bildnis-rahmen {flex:none; display:grid; place-items:end center; width:32px; height:44px; margin-right:2px; overflow:hidden; background:radial-gradient(ellipse at 50% 70%, rgba(240,220,150,.14), transparent 70%); border-bottom:1px solid var(--line)}
+img.bildnis {width:24px; height:48px; image-rendering:pixelated; margin-bottom:-4px}
+/* The talk screen's head shows the whole figure larger */
+.gespraech > .card:first-of-type .bildnis-rahmen {width:44px; height:66px; margin-right:4px}
+.gespraech > .card:first-of-type img.bildnis {width:32px; height:64px; margin-bottom:0}
