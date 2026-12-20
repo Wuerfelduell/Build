@@ -165,6 +165,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void){
     const ring=h("div","ring"),core=h("div","ring-core");
     const ringWrap=h("div","ring-wrap",h("div","ring-label",""+typ),ring,core);
     ringWrap.setAttribute("aria-label","Angriff: "+typ);
+    ringWrap.classList.toggle("schwer",attack.kind==="heavy");ringWrap.classList.toggle("echo",attack.kind==="echo");
     let pressed:{kind:"parry"|"dodge";offset:number}|null=null;
     let resolved=false;
     const parry=button("Parieren",()=>press("parry"),{cls:"defense-button"});parry.append(h("kbd","","Leertaste"));
