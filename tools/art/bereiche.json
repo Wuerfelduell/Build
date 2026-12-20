@@ -1,0 +1,20 @@
+{
+  "kampf": {
+    "ziel": "public/art/kampf",
+    "umriss": true,
+    "rand": false,
+    "alpha": false,
+    "praefixe": {
+      "kre_*_getroffen": {"kontur": "w"},
+      "treffer_": {"umriss": false},
+      "heilung_": {"umriss": false},
+      "rauch_": {"umriss": false},
+      "bann_": {"umriss": false},
+      "parade_": {"umriss": false},
+      "ausweichen_": {"umriss": false},
+      "spritzer_": {"umriss": false},
+      "schatten_": {"umriss": false},
+      "buehne_": {"umriss": false, "farben": 12, "deckend": true}
+    }
+  }
+}
