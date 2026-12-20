@@ -42,3 +42,11 @@ button:not(:disabled):active {transform: translateY(1px) scale(.97); filter: bri
   button, .ingredient, .card {transition: none}
   .ingredient.genommen, .step.neu, .result.frisch, .result.frisch *, .sign-yes {animation: none}
 }
+
+/* Item cards: the name wraps at word breaks (hyphenated), the price sits under it instead of squeezing it */
+.item-head {display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:8px; row-gap:1px; align-items:center}
+.item-head > :first-child:is(img,svg) {grid-row:span 2}
+.item-head strong {overflow-wrap:normal; hyphens:auto; line-height:1.2}
+.item-head > .dim {grid-column:2}
+/* What you cannot afford or do yet reads as such */
+button:disabled {filter: saturate(.35) brightness(.72); cursor: not-allowed}
