@@ -27,7 +27,7 @@ for (let i = off; i < off + n; i++) {
       if (lampHolds(s.world, 0, { ...exp, steps }, s.world.fog.fronts[0]!)) holds++;
     }
     // Stock for two more lamps of the master's fuel
-    need = Math.max(...s.zettel.materials.map((m) => 2 * exp.steps.filter((st) => st.material === m).reduce((a, st) => a + st.dose, 0) / (s.stock[m] ?? 1)));
+    need = Math.max(...s.zettel.materials.map((m) => 3 * exp.steps.filter((st) => st.material === m).reduce((a, st) => a + st.dose, 0) / (s.stock[m] ?? 1)));
   } else bad++;
   // Naive keeper
   const R = stream(seed, "bot"); const rng = () => R.next();
@@ -46,8 +46,8 @@ for (let i = off; i < off + n; i++) {
     if (r.potion && firstLamp < 0 && s.vessels.some((v) => lampTest(s, r.potion!, v, { ...conditions(s), phase: "night" }))) firstLamp = brews;
   }
   rows.push([firstSign, firstLamp, holds, total, need]);
-  console.log(`${seed}: Zettel ${s.zettel?.materials.length ?? 0} Zutaten, ${holds}/${total} offene Mengen halten, Vorrat für 2 Laternen ${need <= 1 ? "reicht" : `fehlt (${need.toFixed(1)}x)`} · Zufall: Zeichen ab ${firstSign}, Laterne ab ${firstLamp}`);
+  console.log(`${seed}: Zettel ${s.zettel?.materials.length ?? 0} Zutaten, ${holds}/${total} offene Mengen halten, Vorrat für 3 Laternen ${need <= 1 ? "reicht" : `fehlt (${need.toFixed(1)}x)`} · Zufall: Zeichen ab ${firstSign}, Laterne ab ${firstLamp}`);
 }
 const med = (a: number[]) => { const b = a.filter((x) => x >= 0).sort((x, y) => x - y); return b.length ? b[Math.floor(b.length / 2)] : -1; };
-console.log(`\nOhne Zettel: ${bad}. Zufall: Zeichen Median ${med(rows.map((r) => r[0]!))}, Laterne nie in ${rows.filter((r) => r[1]! < 0).length}/${rows.length}. Zettel: Vorrat reicht in ${rows.filter((r) => r[4]! <= 1).length}/${rows.length}.`);
+console.log(`\nOhne Zettel: ${bad}. Zufall: Zeichen Median ${med(rows.map((r) => r[0]!))}, Laterne nie in ${rows.filter((r) => r[1]! < 0).length}/${rows.length}. Zettel: Vorrat für 3 Laternen reicht in ${rows.filter((r) => r[4]! <= 1).length}/${rows.length}.`);
 process.exit(bad ? 1 : 0);

@@ -35,8 +35,9 @@ export const NEBEL = {
   bannNaechteProStaerke: 1,
 
   // ---------- Lamps per ring ----------
-  /** Working lamps needed on a ring's front to push the fog to the next ring (index = ring; 4 = the fog's own front). */
-  lampenFuerRing: [3, 3, 3, 3, 3] as readonly number[],
+  /** Working lamps needed on a ring's front to push the fog to the next ring (index = ring; 4 = the fog's own front).
+   *  Ring 0 asks one more because the old master's lamp (BALANCE.einstieg) burns there for the first nights. */
+  lampenFuerRing: [4, 3, 3, 3, 3] as readonly number[],
 
   // ---------- Late game: Nebelgrenze and Nebelkompass ----------
   /** Highest potency a lamp at the fog border asks for (lower if no fuel of this world can reach it, see grenzFront). */
