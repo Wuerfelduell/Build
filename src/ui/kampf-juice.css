@@ -1,0 +1,48 @@
+/* Hit feedback in the fight (kampf.ts): jolts, flashes and floating numbers. Looks only. */
+.kampf {animation: kampf-auf .45s ease-out}
+.kampf .kbox {animation: kbox-auf .4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes kampf-auf {from {opacity:0; backdrop-filter:blur(6px)} to {opacity:1}}
+@keyframes kbox-auf {from {transform:scale(.92); opacity:0} to {transform:none; opacity:1}}
+
+.kampf-bild.zuck {animation: zuck .38s ease-out}
+@keyframes zuck {
+  0% {transform:translateX(0); filter:brightness(3) saturate(0)}
+  20% {transform:translateX(-6px)}
+  40% {transform:translateX(5px); filter:brightness(1.6)}
+  60% {transform:translateX(-3px)}
+  100% {transform:none; filter:none}
+}
+.kampf-bild.zerfall {animation: zerfall 1.1s ease-in forwards}
+@keyframes zerfall {
+  0% {filter:brightness(3) saturate(0); transform:none; opacity:1}
+  30% {filter:brightness(1.4) saturate(.3)}
+  100% {filter:blur(3px) brightness(.6); transform:translateY(8px) scale(1.15,.7); opacity:0}
+}
+.kbox.wackeln {animation: wackeln .35s ease-out}
+@keyframes wackeln {
+  0%,100% {transform:none}
+  20% {transform:translate(-7px,3px)}
+  40% {transform:translate(6px,-3px)}
+  60% {transform:translate(-4px,2px)}
+  80% {transform:translate(2px,-1px)}
+}
+.kbox.genau {animation: genau .45s ease-out}
+@keyframes genau {0% {filter:brightness(1.35) drop-shadow(0 0 14px #d9c56a)} 100% {filter:none}}
+.kampf::after {content:""; position:fixed; inset:0; pointer-events:none; opacity:0; background:radial-gradient(ellipse, transparent 40%, rgba(150,20,20,.65))}
+.kampf.rot::after {animation: rot .6s ease-out}
+@keyframes rot {0% {opacity:1} 100% {opacity:0}}
+
+.kampf-zahl {position:fixed; z-index:40; pointer-events:none; transform:translate(-50%,0); font-weight:bold; font-size:1.5rem;
+  text-shadow:0 2px 0 #000, 0 0 8px #000; animation: zahl 1s ease-out forwards}
+.kampf-zahl.schaden {color:#f2e6c0}
+.kampf-zahl.wunde {color:#e0705f; font-size:1.7rem}
+.kampf-zahl.heil {color:#8fd88a}
+@keyframes zahl {
+  0% {opacity:0; transform:translate(-50%,6px) scale(.6)}
+  15% {opacity:1; transform:translate(-50%,-6px) scale(1.25)}
+  30% {transform:translate(-50%,-10px) scale(1)}
+  100% {opacity:0; transform:translate(-50%,-46px)}
+}
+@media (prefers-reduced-motion: reduce) {
+  .kampf,.kampf .kbox,.kbox.wackeln,.kampf-bild.zuck {animation:none}
+}
