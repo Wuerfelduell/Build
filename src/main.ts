@@ -171,7 +171,7 @@ async function boot() {
       app.renderHud();
     }
     // Morning report once per night, when nothing else is on screen (not during a fight or journey)
-    if (g.s.nacht && g.s.nacht.day !== nachtGezeigt && !g.s.lost && !view?.blocking() && !document.querySelector(".seite,.titel,.kampf,.lost")) {
+    if (g.s.nacht && g.s.nacht.day !== nachtGezeigt && !g.s.lost && nebelOf(g.s).epilog !== "offen" && !view?.blocking() && !document.querySelector(".seite,.titel,.kampf,.lost")) {
       nachtGezeigt = g.s.nacht.day;
       morgenBericht(g, g.s.nacht);
     }
