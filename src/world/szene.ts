@@ -15,7 +15,7 @@ import { LEUTE_FARBEN, SCALE, makeTextures } from "./platzhalter.ts";
 import { kunstDa, malen, preloadKunst, tex } from "./kunst.ts";
 import { Wetter } from "./wetter.ts";
 import { Leben } from "./leben.ts";
-import { Bildrand, Dunst, Hinweis, Irrlichter, NebelDecke, funken, staub, stimmungsTexturen } from "./stimmung.ts";
+import { Augen, Bildrand, Dunst, Hinweis, Irrlichter, NebelDecke, funken, staub, stimmungsTexturen } from "./stimmung.ts";
 import { STATION_BILD, bühneDorf, bühnePfad, bühneWerkstatt, figurOf, fundBild, hüterBild, merkmalBild, pfadKachel, type Bild, type Bühne, type Richtung } from "./kunst-wahl.ts";
 
 const SPEED = 64; // world units per second
@@ -81,6 +81,9 @@ export class WeltSzene extends Phaser.Scene {
   private irr!: Irrlichter;
   private hinweis!: Hinweis;
   private leben!: Leben;
+  private augen!: Augen;
+  /** Phase of day last shown in the banner. */
+  private lastPhase = "";
   /** Fog level the blanket was last drawn for (-1: new map, draw at once). */
   private deckeFog = -1;
   private rand?: Bildrand;
@@ -106,6 +109,7 @@ export class WeltSzene extends Phaser.Scene {
     this.irr = new Irrlichter(this);
     this.hinweis = new Hinweis(this);
     this.leben = new Leben(this);
+    this.augen = new Augen(this);
     if (this.game.canvas.parentElement) this.rand = new Bildrand(this.game.canvas.parentElement);
     this.scale.on("resize", (s: Phaser.Structs.Size) => { this.lighting.resize(s.width, s.height); this.cameras.main.setSize(s.width, s.height); });
     this.cameras.main.setZoom(2.5).setBackgroundColor("#121614");
@@ -155,6 +159,7 @@ export class WeltSzene extends Phaser.Scene {
     this.decke.neu();
     this.deckeFog = -1;
     this.leben.abbauen();
+    this.augen.weg();
     this.cameras.main.fadeIn(this.mode === "pfad" ? 1100 : 450, 4, 8, 6);
     this.biss = false;
   }
@@ -314,7 +319,7 @@ export class WeltSzene extends Phaser.Scene {
     }
     // The path's stones glow faintly, so the way is visible in the dark (and the fog beside it is not)
     for (let y = 0; y < k.h; y += 1) for (let x = 0; x < k.w; x++) {
-      if (tileAt(k, x, y) === T.pfad && (x * 7 + y * 13) % 5 === 0) this.lighting.add({ x: (x + 0.5) * TILE, y: (y + 0.5) * TILE, radius: 18, intensity: 0.55, color: 0x9fb8a8, glowAlpha: 0.12, flicker: 0.2 });
+      if (tileAt(k, x, y) === T.pfad && (x * 7 + y * 13) % 5 === 0) this.lighting.add({ x: (x + 0.5) * TILE, y: (y + 0.5) * TILE, radius: 20, intensity: 0.7, color: 0x9fb8a8, glowAlpha: 0.16, flicker: 0.2 });
     }
     // Fog over every fog tile, thick
     this.fogGfx?.destroy();
@@ -401,7 +406,8 @@ export class WeltSzene extends Phaser.Scene {
       for (const img of this.fogPuffs) img.x = img.getData("ox") + Math.sin(time * 0.0006 + img.getData("ph")) * 6;
     }
     this.lighting.lage = lichtLage(s.time, s.weather, this.mode === "pfad" ? 8 : s.fog, this.mode === "werkstatt");
-    if (this.mode === "pfad") this.lighting.lage = { ...this.lighting.lage, alpha: Math.max(0.55, this.lighting.lage.alpha) };
+    // On the path it is always dusk-dark, but never so black that the way is lost (0.55..0.8)
+    if (this.mode === "pfad") this.lighting.lage = { ...this.lighting.lage, alpha: Math.min(0.8, Math.max(0.55, this.lighting.lage.alpha)) };
     this.lighting.update(time);
     for (const a of this.anim) a.img.setTexture(a.frames[Math.floor(time / a.ms) % a.frames.length]!);
     this.wetter?.update(this.mode === "werkstatt" ? "clear" : s.weather, dt, time);
@@ -633,6 +639,33 @@ export class WeltSzene extends Phaser.Scene {
       nah = Math.max(0, Math.min(1, 1 - (fogRadius(s.fog) - fogDist(k, f.x + 0.5, f.y + 0.5)) / 6));
     }
     this.rand?.lage(this.mode, nacht, nah);
+    this.augen.update(time, this.mode === "pfad" ? Math.max(0.6, nacht) : this.mode === "dorf" ? nacht : 0, () => this.augenOrt());
+    // Finds on the path glint now and then, so they are seen in the dark
+    if (this.mode === "pfad" && Math.random() < dt * 0.8) {
+      const funde = this.spotSprites.filter((o) => (o as Phaser.GameObjects.Image).getData?.("fund") !== undefined && !(o as Phaser.GameObjects.Image).getData("taken")) as Phaser.GameObjects.Image[];
+      const f = funde[Math.floor(Math.random() * funde.length)];
+      if (f) funken(this, f.x + Phaser.Math.Between(-3, 3), f.y - 2, 0xf0e0a0, 4);
+    }
+    // A new time of day: its name, quietly (not on the path, where it would hide the way)
+    const ph = phase(s);
+    if (ph !== this.lastPhase) {
+      const first = this.lastPhase === "";
+      this.lastPhase = ph;
+      const name = { dawn: ["Morgengrauen", `Tag ${day(s)}`], day: ["", ""], dusk: ["Dämmerung", "Der Nebel regt sich."], night: ["Nacht", "Halt die Laternen am Brennen."] }[ph] ?? ["", ""];
+      if (!first && name[0] && this.mode !== "pfad") this.rand?.ort(name[0], name[1]);
+    }
+  }
+
+  /** A spot in the fog just inside the view, for the eyes: on the village rim, or a fog tile near the keeper. */
+  private augenOrt(): { x: number; y: number } | null {
+    const v = this.cameras.main.worldView, k = this.karte;
+    for (let i = 0; i < 24; i++) {
+      const x = Math.floor((v.x + 12 + Math.random() * (v.width - 24)) / TILE), y = Math.floor((v.y + 12 + Math.random() * (v.height - 24)) / TILE);
+      const fog = this.mode === "dorf" ? this.inVillageFog(x, y) && fogDist(k, x + 0.5, y + 0.5) < fogRadius(this.g.s.fog) + 3 : tileAt(k, x, y) === T.nebel;
+      const p = this.players[0];
+      if (fog && (!p || Math.hypot((x + 0.5) * TILE - p.sprite.x, (y + 0.5) * TILE - p.sprite.y) > 40)) return { x: (x + 0.5) * TILE, y: (y + 0.5) * TILE };
+    }
+    return null;
   }
 
   /** Villagers follow their routine (content field `routine`): at each time of day they walk to their place. */
