@@ -6,7 +6,7 @@ import type { StationId } from "../game/stationen.ts";
 import { T, fogDist, tileAt, type Karte, type Spot } from "./karte.ts";
 
 /** Atlases in public/art/atlas (tools/art/atlas.py). */
-export const ATLANTEN = { dorf: "kacheln-dorf", nebel: "kacheln-nebel", werk: "werkstatt", fig: "figuren", fx: "effekte" } as const;
+export const ATLANTEN = { dorf: "kacheln-dorf", nebel: "kacheln-nebel", werk: "werkstatt", fig: "figuren", fx: "effekte", garten: "garten" } as const;
 export type Atlas = keyof typeof ATLANTEN;
 /** A picture: atlas and frame (the PNG's file name without .png). */
 export type Bild = { readonly a: Atlas; readonly f: string };
