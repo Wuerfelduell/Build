@@ -1,0 +1,23 @@
+{
+  "werkstatt": {
+    "ziel": "public/art/stationen",
+    "ziele": {
+      "dielen": "public/art/kacheln/werkstatt",
+      "steinboden": "public/art/kacheln/werkstatt",
+      "teppich_": "public/art/kacheln/werkstatt",
+      "innenwand": "public/art/kacheln/werkstatt",
+      "innen_": "public/art/kacheln/werkstatt"
+    },
+    "umriss": true,
+    "rand": false,
+    "alpha": false,
+    "praefixe": {
+      "dielen": {"umriss": false},
+      "steinboden": {"umriss": false},
+      "teppich_": {"umriss": false},
+      "innenwand": {"umriss": false},
+      "innen_": {"umriss": false},
+      "schaden_": {"umriss": false}
+    }
+  }
+}
