@@ -1,0 +1,25 @@
+# rah_tooltip 24x24
+.FFFFFFFFFFFFFFFFFFFFFF.
+FFnnnnnnnnnnnnnnnnnnnnFF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FnnnnnnnnnnnnnnnnnnnnnnF
+FFnnnnnnnnnnnnnnnnnnnnFF
+.FFFFFFFFFFFFFFFFFFFFFF.

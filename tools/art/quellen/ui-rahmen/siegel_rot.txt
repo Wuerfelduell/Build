@@ -1,0 +1,17 @@
+# siegel_rot 16x16
+................
+....kkkkkkkk....
+...kkppppppkk...
+..kkppppppRRkk..
+.kkppRRRRRRRrkk.
+.kppRRppppRRRrk.
+.kpRRppRRppRRrk.
+.kpRRpRRRRpRRrk.
+.kpRRppRRppRRrk.
+.kkRRppppRRRrkk.
+..kkRRRRRRrrkk..
+..kkrRrkkrRrkk..
+..krRRrkkrRRrk..
+..krrkkkkkkrrk..
+..kkkk....kkkk..
+................

@@ -1,0 +1,17 @@
+# knp_gefahr_normal 24x16
+..pppppppppppppppppppp..
+.prrrrrrrrrrrrrrrrrrrrp.
+prrrrrrrrrrrrrrrrrrrrrnp
+prrrrrrrrrrrrrrrrrrrrrnp
+prrrrrrrrrrrrrrrrrrrrrnp
+prrrrrrrrrrrrrrrrrrrrrnp
+prrrrrrrrrrrrrrrrrrrrrnp
+prrrrrrrrrrrrrrrrrrrrrnp
+prrrrrrrrrrrrrrrrrrrrrnp
+prrrrrrrrrrrrrrrrrrrrrnp
+prrrrrrrrrrrrrrrrrrrrrnp
+prrrrrrrrrrrrrrrrrrrrrnp
+prrrrrrrrrrrrrrrrrrrrrnp
+prrrrrrrrrrrrrrrrrrrrrnp
+.pnnnnnnnnnnnnnnnnnnnnp.
+..pppppppppppppppppppp..
