@@ -96,6 +96,7 @@ export function naechsterSchritt(s: RunState, c: GameContent | null, where: "wer
   }
   if (front(s) < needed && s.lamps.length && night) return { id: "mehr-laternen", ziel: z, tipp: `Erst ${front(s)} von ${needed} Laternen brennen an der Front. Am Pfahl siehst du, welches Fläschchen halten wird; was einmal hält, kannst du nachbrauen.` };
   if (nebelOf(s).grenze === "offen" && !s.journey) return { id: "grenze-weg", ziel: z, tipp: "Hinter dem Tor beginnt der Grenzpfad. An seinem Ende wacht der Nebelkern über den Nebelkompass. Nimm starke Fläschchen mit, am besten welche mit bekannter Wirkung; fliehen kannst du jederzeit." };
+  if (s.ring >= 1 && lampenRing(s) <= 3 && front(s) < needed && !s.lamps.some((l) => l.ring === lampenRing(s))) return { id: "neue-front", ziel: z, tipp: `An diesem Ring ist der Nebel anders. Was am letzten hielt, hält hier selten. Am Laternenpfahl (E) steht oben, woraus diese Front gemacht ist, und darunter für jedes deiner Fläschchen, ob es heute Nacht hält. Ein Bann muss genau dagegen stehen.` };
   const seeds = s.world.materials.filter((m) => m.plant && (s.stock[m.id] ?? 0) > 0);
   if (seeds.length && s.beds.some((b) => !b.material)) return { id: "garten", ziel: z, tipp: "Im Garten (südlich vom Platz) liegt ein Beet leer. Säen bringt Nachschub an Zutaten." };
   if (!s.theories.length && s.facts.length >= 5) return { id: "theorie", ziel: z, tipp: "Schreib im Notizbuch (N) unter Theorien eine Vermutung auf. Bewiesene Gesetze im Kodex drängen den Nebel zurück." };
