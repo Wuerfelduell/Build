@@ -15,3 +15,5 @@
 .chronik .spur {border-left:2px dashed var(--fog);padding-left:8px;margin:4px 0;color:var(--fog)}
 .chronik .vergessen {opacity:.55;filter:blur(.3px)}
 .spur-hinweis {color:var(--fog);font-style:italic;border-left:2px dashed var(--fog);padding-left:8px}
+.chronik .faden.ganz {margin:8px 0}
+.chronik .faden.ganz strong {color:var(--proven)}

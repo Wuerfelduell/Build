@@ -168,5 +168,96 @@
       "Komisch. Ich kenn das Haus. Ich kenn nur keinen, der drin war.",
       "Da fehlt was. Im Dorf. Wie ein Zahn."
     ]
+  },
+  "_faeden": {
+    "_info": "Fäden: Geheimnisse verschiedener Leute, die zusammengehören. Sind alle bekannt, schreibt der Meister seine Erkenntnis ins Buch Leute. teile = bewohner#geheimnis. Der letzte Faden (urteil) ist die große Enthüllung.",
+    "brunnen": {
+      "name": "Was im Brunnen liegt",
+      "teile": [
+        "bewohner:gerlinde-haas#das-wasser",
+        "bewohner:ambros-zehnder#die-glocke",
+        "bewohner:ottilie-brandauer#der-gruene-wagen"
+      ],
+      "erkenntnis": "Im Brunnen liegt eine Glocke, die Häuser fortgeläutet hat, und darauf das Zeug vom grünen Wagen, das Lorenz nur mit Handschuhen anfasste. Gerlinde hat es hineingekippt, um Bier zu verkaufen. Ambros hat die Glocke versenkt, um das Läuten zu beenden. Jeder hat den Brunnen benutzt, um etwas loszuwerden. Und jeder trinkt daraus."
+    },
+    "zurueck": {
+      "name": "Wer aus dem Nebel zurückkam",
+      "teile": [
+        "bewohner:jost-imhof#der-andere",
+        "bewohner:walburga-imhof#der-mann",
+        "bewohner:jost-imhof#die-karten",
+        "bewohner:kaspar-imhof#der-schatten"
+      ],
+      "erkenntnis": "Der Mann, der aus dem Holz kam, zeichnet nachts Wege durch den Nebel. Seine Frau erkennt seine Hände nicht. Und dem Jungen bleibt der Schatten stehen, seit der Vater zurück ist. Was draußen wartet, wartet nicht auf Jost. Es wartet darauf, dass im Haus Imhof einer Platz macht."
+    },
+    "brot": {
+      "name": "Wer nachts isst",
+      "teile": [
+        "bewohner:kunigunde-pfister#das-kleine-brot",
+        "bewohner:walburga-imhof#das-halbe-brot",
+        "bewohner:kaspar-imhof#der-pfiff",
+        "bewohner:agnes-ruoff#die-kinder"
+      ],
+      "erkenntnis": "Das kleine Brot im Ofen, das halbe Brot am Rand, die Ziege mit dem trockenen Fell, die elf Knoten. Letzthof füttert etwas, seit Generationen, und es nimmt sich die Kinder, wenn keiner es füttert. Seit Jost zurück ist, rührt es das halbe Brot nicht mehr an. Es hat jetzt etwas Besseres."
+    },
+    "vergessen": {
+      "name": "Die Vergessenen",
+      "teile": [
+        "bewohner:ottilie-brandauer#die-ware",
+        "bewohner:leonhard-eisele#die-tueren",
+        "bewohner:mechthild-raitz#ihr-dorf",
+        "bewohner:agnes-ruoff#woher"
+      ],
+      "erkenntnis": "Leonhard nagelt die Türen zu, Ottilie räumt die Häuser danach aus und schreibt die Namen auf. Mechthild und Agnes waren die Letzten ihrer Dörfer. Der Nebel nimmt nicht die Häuser. Er nimmt, an wen sich keiner mehr erinnert. Ottilies Hauptbuch ist das Einzige, was Letzthof noch zusammenhält."
+    },
+    "tote": {
+      "name": "Was den Toten gehört",
+      "teile": [
+        "bewohner:wendelin-faehr#die-muenzen",
+        "bewohner:wendelin-faehr#der-letzte-fahrgast",
+        "bewohner:leonhard-eisele#die-schwelle",
+        "bewohner:mechthild-raitz#der-docht",
+        "bewohner:kunigunde-pfister#das-mehl"
+      ],
+      "erkenntnis": "Augenmünzen in Krügen, ein Fahrgast, der nicht bezahlt hat, Nägel in der Schwelle gegen das Klopfen, ein Fingerknochen statt eines Dochts, ein Fingernagel im Mehl. In Letzthof liegen die Toten nicht still, weil keiner ihnen gibt, was ihnen gehört. Wendelin weiß das. Er wartet nur, wer zuerst zahlt."
+    },
+    "urteil": {
+      "name": "Das Urteil",
+      "teile": [
+        "bewohner:hieronymus-strobl#das-urteil",
+        "bewohner:hieronymus-strobl#die-zweite-abschrift",
+        "bewohner:ambros-zehnder#die-seiten",
+        "bewohner:gerlinde-haas#das-schankbuch"
+      ],
+      "gross": true,
+      "erkenntnis": "Ein Gericht hat diese Gegend zum Vergessen verurteilt. Auf der zweiten Abschrift steht Letzthof, und darunter, als Zeuge der Anklage, ein Taufname, den hier keiner mehr benutzt: der von Ambros. In Gerlindes Schankbuch steht, mit Datum, was er in jener Nacht betrunken erzählt hat. Und auf den Seiten, die er aus dem Lehrbuch geschnitten hat, steht, wie der alte Meister das Urteil aufheben wollte. Ambros kann nicht lesen. Er hat die Seiten versteckt, weil er Angst hatte, dass sie seinen Namen tragen. Der Nebel ist kein Wetter. Er ist eine Strafe. Und eine Strafe kann man aufheben."
+    }
+  },
+  "_nachtzeichen": {
+    "_info": "Nachtzeichen: einmal pro Nacht zeigt das Dorf auf ein Geheimnis, das du noch nicht kennst. Ein Satz, unheimlich, zeigt auf Person, Ort oder Stunde, verrät nichts.",
+    "bewohner:agnes-ruoff#woher": "Am Nebelrand steht jemand und sieht hinaus, als suche er ein Dorf, das dort nicht mehr ist. Als du hinsiehst, ist es Agnes. Sie geht in der Abenddämmerung immer dorthin.",
+    "bewohner:agnes-ruoff#die-kinder": "Aus dem Haus der Hebamme hörst du leises Zählen. Bei elf hört es auf. Dann fängt es von vorn an.",
+    "bewohner:ambros-zehnder#die-glocke": "Von irgendwo unten, tief, schlägt etwas. Einmal. In der Kapelle geht ein Licht an.",
+    "bewohner:ambros-zehnder#die-seiten": "In der Kapelle kniet jemand in der Dämmerung vor dem Altar, immer an derselben Stelle. Der Stein dort ist blanker als die anderen.",
+    "bewohner:gerlinde-haas#das-wasser": "Im Morgengrauen kippt jemand den ersten Eimer aus dem Brunnen in die Gosse. Das Wasser dampft nicht. Es riecht nach Eisen.",
+    "bewohner:gerlinde-haas#das-schankbuch": "In der Schänke brennt die letzte Kerze. Jemand schreibt. Die Feder kratzt, bis die Kerze aus ist.",
+    "bewohner:hieronymus-strobl#das-urteil": "Aus der Schänke hörst du eine trockene Stimme, die nachts laut etwas vorliest. Aktenzeichen. Daten. Ein Urteil.",
+    "bewohner:hieronymus-strobl#die-zweite-abschrift": "Hieronymus geht im Schlaf über den Platz und murmelt Ortsnamen. Bei einem bleibt er stehen und schüttelt den Kopf.",
+    "bewohner:jost-imhof#die-karten": "Hinter dem Küchenfenster der Imhofs zeichnet ein Finger Linien in den Lehmboden. Langsam. Genau. Mit geschlossenen Augen.",
+    "bewohner:jost-imhof#der-andere": "Am Tor steht in der Dämmerung ein Mann und sieht in den Nebel. Im Nebel steht einer, genauso groß, und sieht zurück.",
+    "bewohner:kaspar-imhof#der-pfiff": "Im ersten Licht pfeift jemand am Nebelrand nach den Ziegen. Eine kommt aus dem Weißen zurück. Ihr Fell ist trocken.",
+    "bewohner:kaspar-imhof#der-schatten": "Bei den Beeten geht der Junge in der Dämmerung nach Hause. Sein Schatten bleibt noch einen Augenblick stehen.",
+    "bewohner:kunigunde-pfister#das-kleine-brot": "Aus der Backstube kommt im Morgengrauen ein Geräusch, wie wenn jemand eine Ofentür von innen verriegelt.",
+    "bewohner:kunigunde-pfister#das-mehl": "Vor dem Krämerladen riecht die Bäckerin in der Dämmerung an einem Mehlsack, lange, und bekreuzigt sich dann.",
+    "bewohner:leonhard-eisele#die-schwelle": "Aus der Schmiede kommt im Morgengrauen ein einzelner Hammerschlag. Jeden Morgen genau einer.",
+    "bewohner:leonhard-eisele#die-tueren": "Am Rand, bei einem Haus, das schief steht, schlägt in der Dämmerung jemand Nägel in eine Tür. Von außen.",
+    "bewohner:mechthild-raitz#der-docht": "Das Mädchen mit der Laterne sitzt in der Kapelle und sieht hinein. Die Laterne brennt nicht. Sie hat nie gebrannt.",
+    "bewohner:mechthild-raitz#ihr-dorf": "In der Kapelle zählt jemand nachts Lampen auf, die es hier nicht gibt. Bei einer stockt die Stimme.",
+    "bewohner:ottilie-brandauer#die-ware": "Im Morgengrauen geht die Krämerin mit einem leeren Korb an den Nebelrand. Später kommt sie mit einem vollen zurück.",
+    "bewohner:ottilie-brandauer#der-gruene-wagen": "Im Laden der Krämerin hängt ein Paar alte Handschuhe an einem Nagel. Grün verfärbt. Sie fasst sie nie an.",
+    "bewohner:walburga-imhof#der-mann": "Im Haus Imhof sitzt die Bäuerin nachts wach neben ihrem Mann und sieht auf seine Hände.",
+    "bewohner:walburga-imhof#das-halbe-brot": "Am Nebelrand liegt im Morgengrauen ein halbes Brot. Unberührt. Daneben stehen Fußspuren, die zum Dorf zurückführen.",
+    "bewohner:wendelin-faehr#der-letzte-fahrgast": "Im Haus des Fährmanns sind nachts zwei Stimmen zu hören. Eine davon antwortet nie.",
+    "bewohner:wendelin-faehr#die-muenzen": "Auf dem Friedhof kniet im ersten Licht der Fährmann zwischen den Gräbern und sammelt etwas auf, das klimpert."
   }
 }

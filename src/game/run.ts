@@ -116,6 +116,10 @@ export type RunState = {
   secretsKnown?: string[];
   /** What the keeper knows about each person from talking (gespraech.ts). Optional for older saves. */
   leute?: Record<string, import("./gespraech.ts").LeuteStand>;
+  /** Story threads whose secrets are all known (gespraech.ts faeden). */
+  faeden?: string[];
+  /** Day of the last night sign (gespraech.ts nachtZeichen). */
+  zeichenTag?: number;
   /** Day of the last evening visit check (gespraech.ts besuch). */
   besuchTag?: number;
   /** Rings whose boss (src/combat/wesen.ts) the keeper has beaten in this run. Optional for older saves. */

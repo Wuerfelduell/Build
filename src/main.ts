@@ -13,7 +13,7 @@ import { Leitfaden, morgenBericht, willkommen } from "./ui/leitfaden.ts";
 import { pruefeSchritte } from "./game/einstieg.ts";
 import { pruefeMeister } from "./game/meisterschritte.ts";
 import { titelbild } from "./ui/titel.ts";
-import { besuch } from "./game/gespraech.ts";
+import { besuch, nachtZeichen, pruefeFaeden } from "./game/gespraech.ts";
 
 const loader = document.getElementById("laden")!;
 const toastBox = document.getElementById("toast")!;
@@ -155,6 +155,8 @@ async function boot() {
       const logBefore = g.s.log.length;
       advance(g.s, dt * g.speed, content);
       besuch(g.s, content); // at dusk someone may knock at the workshop (gespraech.ts)
+      nachtZeichen(g.s, content); // at night a sign points at a hidden secret
+      pruefeFaeden(g.s, content); // story requests may complete a thread too
       for (const e of g.s.log.slice(logBefore)) if (e.kind !== "info") toast(e.text, e.kind);
       if (g.s.log.length !== logBefore) app.render();
     }
