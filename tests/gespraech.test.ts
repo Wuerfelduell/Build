@@ -101,6 +101,36 @@ describe("Gespräche", () => {
     expect(s.fog).toBe(5 - BALANCE.leute.wacheNebel);
     expect(begegnung(s, content, AMBROS, false).length).toBe(0);
   });
+  it("a known secret that hides a thing can be asked for once, with a little trust", () => {
+    const s = fresh();
+    const HIE = "bewohner:hieronymus-strobl";
+    if (!s.villagers.some((v) => v.id === HIE)) s.villagers.push({ id: HIE, trust: 0, patience: 3, lost: false, house: s.villagers.length });
+    expect(themen(s, content, HIE).some((t) => t.id === "folge:das-urteil")).toBe(false);
+    s.secretsKnown = [`${HIE}#das-urteil`];
+    trust(s, HIE, 0);
+    expect(themen(s, content, HIE).find((t) => t.id === "folge:das-urteil")!.offen).toBe(false);
+    expect(chronik(s, content).find((e) => e.id === HIE)!.folgen.length).toBe(1);
+    trust(s, HIE, BALANCE.leute.folgeAb);
+    s.fog = 5;
+    expect(reden(s, content, HIE, "folge:das-urteil").kind).toBe("win");
+    expect(s.fog).toBe(5 - BALANCE.leute.siegelNebel);
+    expect(themen(s, content, HIE).some((t) => t.id === "folge:das-urteil")).toBe(false);
+  });
+  it("the master's cut pages show a law of this world that is not in the codex yet", () => {
+    const s = fresh();
+    s.secretsKnown = [`${AMBROS}#die-seiten`];
+    trust(s, AMBROS, BALANCE.leute.folgeAb);
+    const a = reden(s, content, AMBROS, "folge:die-seiten");
+    expect(a.zeilen.join(" ")).toContain("alten Meisters");
+  });
+  it("when the fog takes someone, those bound to them have forgotten who it was", () => {
+    const s = fresh();
+    const bond = content.villagers.find((v) => v.id === AMBROS)!.bonds.find((b) => s.villagers.some((x) => x.id === b.to))!;
+    s.villagers.find((x) => x.id === bond.to)!.lost = true;
+    const a = reden(s, content, AMBROS, "befinden");
+    expect(a.zeilen[0]).toContain("Wer soll das sein?");
+    expect(chronik(s, content).find((e) => e.id === bond.to)!.name).toContain("▒");
+  });
   it("story progress counts only people who live here", () => {
     const s = fresh();
     const g = geheimnisStand(s, content);

@@ -69,6 +69,8 @@ export const BALANCE = {
     tratschAb: [-30, 0, 0, 25, 50] as readonly number[],
     gesehenAb: 25, wissenAb: 50, beichteAb: 50, beichtePlus: 10, abwehrMinus: -5,
     gabeZutaten: 2, gabeMuenzen: 8, wacheNebel: 1,
+    /** Secrets that hide a thing (gespraech.ts FOLGEN): trust to ask for it, fog the court's seal pushes back, coins from the ferryman's jars. */
+    folgeAb: 25, siegelNebel: 2, muenzenKrug: 12,
   },
   /** Codex: clarity (fog relief) per confirmed law. */
   codexRelief: 1,
