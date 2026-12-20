@@ -2,6 +2,7 @@ import { statsListe } from "./nebel-ort.ts";
 import type { StationId } from "../game/stationen.ts";
 import { MOON_LABEL, PHASE_LABEL, WEATHER_LABEL } from "../magic/index.ts";
 import { BALANCE } from "../game/balance.ts";
+import { nebelOf } from "../game/nebel.ts";
 import { clockText, moonOf } from "../game/clock.ts";
 import type { GameContent } from "../game/content.ts";
 import { day, phase, type LogEntry, type RunState } from "../game/run.ts";
@@ -205,7 +206,7 @@ export class App {
       h("div","hud-group hud-clock",stat("Tag",day(s)),stat(clockText(s.time),PHASE_LABEL[phase(s)])),
       h("div","hud-group",stat("Wetter",WEATHER_LABEL[s.weather]),stat("Mond",MOON_LABEL[moonOf(day(s))])),
       h("span","hud-stat fog-stat",h("span","hud-label","Nebel "+s.fog+"/"+BALANCE.fogLossLevel),fog()),
-      h("div","hud-group",stat("Ring",s.ring),coins),
+      h("div","hud-group",stat("Ring",nebelOf(s).grenze==="kompass"?"Grenze":s.ring),coins),
       h("div","hud-group",stat("Ort",location))
     );
     this.mobileFog.replaceChildren(h("span","hud-label","Nebel "+s.fog+"/"+BALANCE.fogLossLevel),fog());
