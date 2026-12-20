@@ -518,6 +518,8 @@ export class WeltSzene extends Phaser.Scene {
    * (sowing at the beds, lighting at a lamp, drawing water, working at a station). Looks only. */
   private geste(p: Player, sp: Spot) {
     this.tweens.add({ targets: p.sprite, scaleY: SCALE * 0.9, scaleX: SCALE * 1.06, duration: 70, yoyo: true, ease: "Quad.easeOut", onComplete: () => p.sprite.setScale(SCALE) });
+    // Reaching a destination or reading a waymark on the path: a pale shimmer
+    if (sp.kind === "ziel" || sp.kind === "merkmal") funken(this, (sp.x + 0.5) * TILE, (sp.y + 0.2) * TILE, 0xc8e8d8, 16);
     if (!this.kunst || p.n !== 1) return;
     const art = sp.kind === "beet" ? "saeen" : sp.kind === "laterne" ? "anzuenden" : sp.kind === "brunnen" || sp.kind === "fund" ? "sammeln" : sp.kind === "station" && sp.station && usable(sp.station, this.g.s.ring) ? "brauen" : null;
     if (!art) return;
