@@ -209,3 +209,16 @@ export function zettelBot(seed: string, content: GameContent): { ringDay: number
   }
   return { ringDay: s.ring >= 1 ? day(s) : null, lit, why: s.lost ? "verloren" : `Ring ${s.ring} an Tag ${day(s)}` };
 }
+
+/** At the lamp post: a bottle brewed from the note's ingredients that does not hold gets a pointer at the smudged amount. */
+export function zettelHinweis(s: RunState, exp: Experiment): string | null {
+  const z = s.zettel;
+  if (!z || s.ring !== 0) return null;
+  if (exp.steps.length !== z.materials.length || exp.steps.some((st, j) => st.material !== z.materials[j])) return null;
+  const off = exp.steps.map((st, j) => ({ name: matName(s, st.material), want: z.doses?.[j] ?? null, dose: st.dose }));
+  const wrongKnown = off.filter((o) => o.want != null && o.want !== o.dose);
+  if (wrongKnown.length) return `Zettel des Meisters: Bei ${wrongKnown.map((o) => o.name).join(" und ")} steht eine andere Menge (${wrongKnown.map((o) => `${o.want} Löffel`).join(", ")}).`;
+  const open = off.filter((o) => o.want == null);
+  if (!open.length) return null;
+  return `Die Zutaten vom Zettel stimmen. Ändere nur die verwischte Menge (${open.map((o) => `${o.name}, jetzt ${o.dose} Löffel`).join("; ")}) und brau noch einmal.`;
+}
