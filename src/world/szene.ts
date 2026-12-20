@@ -113,10 +113,22 @@ export class WeltSzene extends Phaser.Scene {
     this.leben = new Leben(this);
     this.augen = new Augen(this);
     if (this.game.canvas.parentElement) this.rand = new Bildrand(this.game.canvas.parentElement);
-    this.scale.on("resize", (s: Phaser.Structs.Size) => { this.lighting.resize(s.width, s.height); this.cameras.main.setSize(s.width, s.height); });
+    this.scale.on("resize", (s: Phaser.Structs.Size) => { this.lighting.resize(s.width, s.height); this.cameras.main.setSize(s.width, s.height); this.fitZoom(); });
     this.cameras.main.setZoom(2.5).setBackgroundColor("#121614");
     this.input.on("pointerdown", (p: Phaser.Input.Pointer) => this.tap(p));
     this.showDorf();
+  }
+
+  /** The village and the paths keep the walking zoom; the workshop room fills the screen (with room for the HUD). */
+  private fitZoom() {
+    const cam = this.cameras.main;
+    if (this.mode !== "werkstatt" || !this.karte) { cam.setZoom(2.5); return; }
+    const z = Math.min((this.scale.width - 40) / ((this.karte.w + 1) * TILE), (this.scale.height - 190) / ((this.karte.h + 1) * TILE));
+    cam.setZoom(Math.max(2.5, Math.min(5, Math.floor(z * 4) / 4)));
+    // The whole room fits: hold it still in the middle (a little below centre, clear of the HUD), else follow the keeper
+    const fits = (this.karte.w * TILE * cam.zoom <= this.scale.width) && (this.karte.h * TILE * cam.zoom <= this.scale.height - 120);
+    if (fits) { cam.stopFollow(); cam.centerOn((this.karte.w / 2) * TILE, (this.karte.h / 2) * TILE - 20 / cam.zoom); }
+    else if (this.players[0]) cam.startFollow(this.players[0].sprite, true, 0.15, 0.15);
   }
 
   // ---------- Building a map ----------
@@ -164,6 +176,7 @@ export class WeltSzene extends Phaser.Scene {
     this.augen.weg();
     this.cameras.main.fadeIn(this.mode === "pfad" ? 1100 : 450, 4, 8, 6);
     this.biss = false;
+    this.fitZoom();
   }
 
   private label(text: string, x: number, y: number, always = false, dim = false, reach = 9, size = 7) {
@@ -303,6 +316,7 @@ export class WeltSzene extends Phaser.Scene {
     }
     this.decke.weg();
     this.makePlayers(k.start);
+    this.fitZoom();
     this.rand?.ort("Die Werkstatt");
     this.lastOrt = "werkstatt";
     this.g.where = "werkstatt";

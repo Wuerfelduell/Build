@@ -19,8 +19,12 @@ describe("Leitfaden", () => {
   });
   it("points at the lamps once night comes and no lamp burns", () => {
     const s = newRun("TEST-1", content, { world, ohneErbe: true });
-    const m = world.materials.find((x) => x.ring === 0)!.id;
-    doBrew(s, { steps: [{ material: m, dose: 1, process: "none" }], vessel: "clay" });
+    // A brew without a sign (a signed one would first point at the requests)
+    for (const m of world.materials.filter((x) => x.ring === 0)) {
+      const r = doBrew(s, { steps: [{ material: m.id, dose: 1, process: "none" }], vessel: "clay" });
+      if (r.ok && !r.potion?.sign) break;
+      s.potions = [];
+    }
     advance(s, BALANCE.daySeconds * 0.6, null); // into dusk
     expect(naechsterSchritt(s, content, "werkstatt").id).toMatch(/^(laterne|laterne-brauen|frist)$/);
   });
