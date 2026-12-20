@@ -60,7 +60,7 @@ export function naechsterSchritt(s: RunState, c: GameContent | null, where: "wer
   const pfad = open.find((r) => !r.journeyDone && c?.requests.find((x) => x.id === r.request)?.journey);
   if (pfad && (zaehlerOf(s).journeys ?? 0) === 0 && s.potions.some((p) => !!p.sign)) {
     const who = (c && villagerOf(c, pfad.villager)?.name) ?? "Jemand";
-    return { id: "pfad", ziel: z, tipp: `${who} schickt dich in den Nebel. Im Anliegen (Q) auf „Aufbrechen“, dann durchs Tor. Bleib auf den Steinen: Wer daneben tritt, muss kämpfen. Nimm Fläschchen mit Zeichen mit, sie sind deine Waffen.` };
+    return { id: "pfad", ziel: z, tipp: `${who} schickt dich in den Nebel. Im Anliegen (Q) auf „Aufbrechen“, dann durchs Tor. Bleib auf den Steinen: Wer daneben tritt, muss kämpfen. Nimm Fläschchen mit Zeichen mit, sie sind deine Waffen. Am Ziel wartet ein Wächter; du kannst jederzeit fliehen und wiederkommen.` };
   }
   const night = phase(s) === "dusk" || phase(s) === "night";
   const needed = lampenNoetig(lampenRing(s));
