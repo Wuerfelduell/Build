@@ -1,0 +1,17 @@
+# steg_waagrecht 16x16
+................
+................
+ooo.ooo.ooo.ooo.
+oooeoooeoooeoooe
+oBBeoBBeoBBeoBBe
+oBBeoBBeoBBeoBBe
+oBBeoBBeoBBeoBBe
+oBBeoBBeoBBeoBBe
+oBBeoBBeoBBeoBBe
+oBBeoBBeoBBeoBBe
+BBBeoBBeoBBeBBBe
+BBBeBBBeoBBeBBBe
+BBBeBBBeBBBeBBBe
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+................

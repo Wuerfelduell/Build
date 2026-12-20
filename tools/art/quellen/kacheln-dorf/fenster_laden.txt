@@ -1,0 +1,17 @@
+# fenster_laden 16x16
+................
+................
+................
+.oBBBBBeoBBBBBe.
+.oBBBBBeoBBBBBe.
+.oBBBBBeoBBBBoe.
+.ooBBBBeoBBBoBe.
+.oBoBBBeoBBoBBe.
+.oBBoBBeoBoBBBe.
+.oBBBoBeooBBBBe.
+.oBBBBoeoBBBBBe.
+.BBBBBBeBBBBBBe.
+oeeeeeeeeeeeeeeo
+oooooooooooooooo
+................
+................
