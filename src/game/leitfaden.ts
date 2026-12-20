@@ -67,6 +67,18 @@ export function naechsterSchritt(s: RunState, c: GameContent | null, where: "wer
   const needed = lampenNoetig(lampenRing(s));
   if (!done && signed.length && open.length && s.knownEffects.length === 0) return { id: "uebergeben", ziel: z, tipp: "Du hast ein Fläschchen mit Zeichen. Lies die Anliegen (Q) und gib es jemandem, dessen Leiden dazu passen könnte: Wirkt es, lernst du das Zeichen. Oder zeig es an einem Laternenpfahl am Rand (E): Ein Bann gibt sich dort zu erkennen." };
   const ownLit = (zaehlerOf(s).lampsLit ?? 0) > 0;
+  const fehlt = s.zettel && s.ring === 0 && front(s) < needed
+    ? s.zettel.materials.find((m, j) => (s.stock[m] ?? 0) < (s.zettel!.doses?.[j] ?? 1)) : undefined;
+  if (fehlt) {
+    const mat = s.world.materials.find((m) => m.id === fehlt);
+    const name = mat?.name ?? fehlt;
+    const growing = s.beds.some((b) => b.material === fehlt);
+    return { id: "zettel-fehlt", ziel: z, tipp: mat?.plant
+      ? (growing ? `Dir geht ${name} aus. Im Garten wächst schon welches nach; bis dahin hilft Nachfragen und Probieren.`
+        : (s.stock[fehlt] ?? 0) > 0 ? `Dir geht ${name} aus, und der Zettel braucht es. Säe den Rest im Garten (südlich vom Platz): Nach ${BALANCE.growDays} Tagen erntest du ${BALANCE.harvest}.`
+        : `${name} ist alle, und der Zettel braucht es. Morgen früh wächst am Zaun ein Schössling: Säe ihn im Garten (südlich vom Platz).`)
+      : `Dir geht ${name} aus, und der Zettel braucht es. Hol Nachschub am Brunnen (E): Jeden Morgen liegt dort neues bereit.` };
+  }
   if (!ownLit && s.zettel && s.ring === 0) {
     const left = s.lamps.find((l) => l.fuel.name === "Des Meisters Licht")?.nightsLeft ?? 0;
     const brennt = meisterBrennt(s) ? ` Seine Laterne brennt noch ${left} ${left === 1 ? "Nacht" : "Nächte"}.` : "";
