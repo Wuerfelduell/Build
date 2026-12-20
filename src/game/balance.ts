@@ -23,6 +23,8 @@ export const BALANCE = {
   startRequests: 3,
   requestsPerDawn: 1,
   maxOpenRequests: 4,
+  /** Ausbau der Werkstatt (ausbau.ts): one-off buys at the Krämer. */
+  ausbau: { price: { korb: 12, winde: 20, docht: 30, kessel: 25 }, windeExtra: 1, dochtNaechte: 1, kesselExtra: 2 },
   /** Krämer buys bottles: coins for one without a sign (träge) and one with a sign. */
   sellPlain: 1,
   sellSigned: 2,
@@ -81,6 +83,8 @@ export const BALANCE = {
     /** Evening visits (gespraech.ts besuch): chance per day, trust needed, fog level from which they come to warn. */
     /** Trust when someone's whole story is told (all secrets, the lie confessed). */
     ganzPlus: 15,
+    /** Giving a potion without sign (a failed brew): trust, once a day, and how far gifts alone can carry it. */
+    schenkenPlus: 3, schenkenBis: 45,
     besuchChance: 0.5, besuchAb: 25, besuchNebel: 6, siegelNebel: 2, muenzenKrug: 12,
   },
   /** Codex: clarity (fog relief) per confirmed law. */

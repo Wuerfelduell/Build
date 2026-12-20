@@ -223,3 +223,20 @@ describe("selling bottles", () => {
     expect(s.potions.length).toBe(0);
   });
 });
+
+describe("Ausbau der Werkstatt", () => {
+  it("buys once, costs coins, and changes the numbers it names", async () => {
+    const A = await import("../src/game/ausbau.ts");
+    const s = newRun("TEST-1", content, { world });
+    s.coins = 100;
+    expect(A.gatherMinutesOf(s)).toBe(BALANCE.gatherMinutes);
+    expect(A.kaufeAusbau(s, "korb")).toBe(true);
+    expect(A.kaufeAusbau(s, "korb")).toBe(false);
+    expect(s.coins).toBe(100 - A.priceOf("korb"));
+    expect(A.gatherMinutesOf(s)).toBeLessThan(BALANCE.gatherMinutes);
+    expect(A.kaufeAusbau(s, "docht")).toBe(false); // ring 1 only
+    s.ring = 1;
+    expect(A.kaufeAusbau(s, "kessel")).toBe(true);
+    expect(A.maxBatchOf(s)).toBe(BALANCE.kettle.maxBatch + BALANCE.ausbau.kesselExtra);
+  });
+});

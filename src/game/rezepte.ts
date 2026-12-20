@@ -3,6 +3,7 @@
 // recipe at once. The magic does not know recipes: a recipe is only the steps, vessel and flame. Brewed under other
 // conditions (hour, weather, moon) it can come out differently, so the book remembers when it was first made.
 import { MOON_LABEL, PHASE_LABEL, PROCESS_LABEL, WEATHER_LABEL, type Conditions, type EffectId, type Heat, type Process, type Step } from "../magic/index.ts";
+import { maxBatchOf } from "./ausbau.ts";
 import { BALANCE } from "./balance.ts";
 import { SECONDS_PER_MINUTE } from "./clock.ts";
 import { advance, conditions, doBrew, matName, type BrewResult, type PotionForm, type RunState } from "./run.ts";
@@ -79,7 +80,7 @@ export function conditionChanges(s: RunState, r: Recipe): string[] {
 export function batchBlocker(s: RunState, r: Recipe, n: number): string | null {
   if (s.lost) return "Die Werkstatt ist verloren.";
   if (n > 1 && !usable("braukessel", s.ring)) return "Der Braukessel ist noch kalt. Er kommt mit dem ersten Ring.";
-  if (n < 1 || n > BALANCE.kettle.maxBatch) return `Der Kessel fasst 1 bis ${BALANCE.kettle.maxBatch} Portionen.`;
+  if (n < 1 || n > maxBatchOf(s)) return `Der Kessel fasst 1 bis ${maxBatchOf(s)} Portionen.`;
   if (!s.vessels.includes(r.vessel)) return "Das Gefäß aus dem Rezept hast du nicht.";
   if (r.heat !== "none" && s.ring < 1) return "Für die Flamme fehlt dir noch die Feuerstelle.";
   const lack = recipeNeeds(s, r, n).find((x) => x.have < x.need);
