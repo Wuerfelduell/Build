@@ -38,3 +38,8 @@
 .lehr-page.locked .locked-message > span:not(.small) {display:none}
 .lehr-page.locked .locked-message .small {font-size:.68rem}
 .lehr-page.locked > .small {font-size:.7rem}
+
+/* Inventory: the Codex pictures are big enough to recognise a thing before reading its name */
+.stock-list {gap:6px}
+.stock-list .chip {padding:4px 10px 4px 5px; gap:4px}
+.stock-list .chip .icon.pix {width:28px; height:28px; margin-right:.15rem}
