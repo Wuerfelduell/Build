@@ -6,6 +6,7 @@ import { KAMPF } from "../combat/werte.ts";
 import { GRENZE_ID, afterFight, arrive, bossAt, endJourney, find, startGrenze, startJourney } from "../game/journey.ts";
 import { merkmalSehen, nebelOf } from "../game/nebel.ts";
 import { conditions, speak, toCombatPotion, villagerOf } from "../game/run.ts";
+import { begegnung } from "../game/gespraech.ts";
 import { station, usable } from "../game/stationen.ts";
 import type { App, Game } from "../ui/app.ts";
 import { runFightUi } from "../ui/kampf.ts";
@@ -68,8 +69,10 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
         const def = v && villagerOf(g.c, v.id);
         if (!v || !def || v.lost) { g.toast("Die Tür ist zu. Dahinter ist es still.", "fog"); break; }
         const line = speak(s, g.c, def, "greeting", {});
-        if (line) g.toast(`${def.name}: ${line}`, "voice");
-        app.talkTo(v.id);
+        const nah = !!scene!.nearNpc && scene!.nearNpc.id === v.id;
+        const auftakt = begegnung(s, g.c, v.id, nah);
+        app.talkTo(v.id, (nah && scene!.npcTile()) || sp, [...(line ? [{ zeilen: [`„${line}“`], kind: "voice" as const }] : []), ...auftakt]);
+        g.save();
         break;
       }
       case "tor":
@@ -173,6 +176,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   });
   game.events.once("ready", () => {
     scene = game.scene.getScene("welt") as WeltSzene;
+    if (import.meta.env.DEV) (window as unknown as { szene: WeltSzene }).szene = scene; // Playwright checks
     if (import.meta.env.DEV) (window as unknown as { szene: WeltSzene }).szene = scene; // Playwright checks
     // Dev only: ?pfadvorschau=<ring> shows a fog path right away, ?wetter=rain|storm|frost|mist sets today's weather, to look at the art (npm run dev)
     const vorschau = import.meta.env.DEV ? new URLSearchParams(location.search).get("pfadvorschau") : null;

@@ -111,6 +111,8 @@ export type RunState = {
   usedLines: string[];
   /** Secrets the keeper has learned through story requests ("bewohner:<slug>#<secret>"). Optional: older saves lack it. */
   secretsKnown?: string[];
+  /** What the keeper knows about each person from talking (gespraech.ts). Optional for older saves. */
+  leute?: Record<string, import("./gespraech.ts").LeuteStand>;
   /** Rings whose boss (src/combat/wesen.ts) the keeper has beaten in this run. Optional for older saves. */
   bossesBeaten?: number[];
   /** The old master's note: the fuel of his lamp without the amounts (einstieg.ts). Optional for older saves. */
@@ -481,6 +483,7 @@ function revealSecrets(s: RunState, c: GameContent, r: Request): void {
     if (!v || !sec) continue;
     s.secretsKnown.push(key);
     log(s, `Jetzt weißt du es, über ${v.name}: ${sec.text}`, "voice");
+    s.achievements.push("geheimnis");
   }
 }
 

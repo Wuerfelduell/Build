@@ -177,6 +177,7 @@ async function boot() {
   requestAnimationFrame(tick);
   window.addEventListener("beforeunload", () => g.save());
   (window as unknown as { spiel: Game }).spiel = g; // for debugging and Playwright checks
+  (window as unknown as { app: App }).app = app; // talk screen checks (Playwright)
 }
 
 boot().catch((e) => {
