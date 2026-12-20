@@ -6,7 +6,7 @@
 // Every secret stays reachable in every world: none of this depends on the magic, only on talking and time.
 // Nothing here gates a request, so solvability (npm run loesbar / anliegen) is untouched.
 import TEXTE from "../../content/dorf/gespraeche.json" with { type: "json" };
-import { stream } from "../magic/index.ts";
+import { describeLaw, stream } from "../magic/index.ts";
 import type { TimeOfDay } from "../dorf/vocab.ts";
 import { whereAt } from "../dorf/routine.ts";
 import { BALANCE } from "./balance.ts";
@@ -132,6 +132,11 @@ export function themen(s: RunState, c: GameContent, villagerId: string): Thema[]
     const ok = vs.trust >= G.gesehenAb;
     t.push({ id, label: "Fragen, was du gesehen hast", offen: ok && !used(id), ...(!ok ? { warum: `Das erzählt ${first(v.name)} dir erst ${braucht(G.gesehenAb)}.` } : used(id) ? { warum: "Heute nicht mehr." } : {}) });
   }
+  for (const f of FOLGEN) {
+    if (f.villager !== v.id || !known(s, v.id, f.secret) || (st.gehoert ?? []).includes(`folge:${f.secret}`)) continue;
+    const ok = vs.trust >= G.folgeAb;
+    t.push({ id: `folge:${f.secret}`, label: f.label, offen: ok, ...(ok ? {} : { warum: `Darüber redet ${first(v.name)} erst ${braucht(G.folgeAb)}.` }) });
+  }
   const tx = texteOf(v.id);
   const lie = v.standingLie;
   if (tx && lie && !st.beichte) {
@@ -142,6 +147,14 @@ export function themen(s: RunState, c: GameContent, villagerId: string): Thema[]
   }
   return t;
 }
+
+/** First talk after a ring opened: the village notices the fog drew back. */
+const RING_SAETZE = [
+  "Heut Morgen konnt ich den Zaun hinterm Feld sehen. Zum ersten Mal seit dem Winter. Er ist kleiner, als ich dachte.",
+  "Die Hühner gehen wieder bis an den Rand. Die wissen was, die Viecher.",
+  "Ich hab einen Weg gesehen, wo gestern keiner war. Geh da nicht allein hin.",
+  "Es ist heller. Und trotzdem schlaf ich schlechter. Erklär mir das.",
+];
 
 export type Antwort = { readonly zeilen: readonly string[]; readonly kind: "voice" | "win" | "danger" | "info" };
 
@@ -160,7 +173,18 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
     const z: string[] = [];
     const nacht = phase(s) === "night";
     const lost = s.villagers.find((x) => x.lost);
-    if (nacht) z.push(`„${speak(s, c, v, "fog_fear", {}) ?? "Nicht so laut. Er hört zu."}“`);
+    // Someone they were bound to was taken by the fog: they no longer remember who (fog = das Vergessene)
+    const weg = v.bonds.find((b) => vsOf(s, b.to)?.lost && !(st.gehoert ?? []).includes(`vergessen:${b.to}`));
+    const ringNeu = s.ring > 0 && !(st.gehoert ?? []).includes(`ring:${s.ring}`);
+    if (weg) {
+      (st.gehoert ??= []).push(`vergessen:${weg.to}`);
+      const o = c.villagers.find((x) => x.id === weg.to);
+      z.push(`Du fragst nach ${o?.name ?? "jemandem"}. „Wer soll das sein?“ ${name} sieht dich an, ehrlich ratlos. ${weg.kind === "family" || weg.kind === "love" ? "Auf dem Tisch stehen zwei Becher. Einer ist unbenutzt." : "Für einen Augenblick hast du den Namen selbst nicht mehr gewusst."}`);
+    } else if (ringNeu && !nacht) {
+      (st.gehoert ??= []).push(`ring:${s.ring}`);
+      z.push(`„${RING_SAETZE[(s.ring - 1) % RING_SAETZE.length]}“`);
+    } else if (nacht) z.push(`„${speak(s, c, v, "fog_fear", {}) ?? "Nicht so laut. Er hört zu."}“`);
+    else if (z.length) { /* said above */ }
     else if (lost && rng.chance(0.35)) z.push(`„Hat da drüben nicht mal wer gewohnt? Im Haus am Rand. Ich weiß nicht mehr, wer.“ ${name} sieht an dir vorbei.`);
     else {
       const lines = v.voice.sampleLines;
@@ -216,6 +240,14 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
     const text = lerneGeheimnis(s, c, v.id, secret);
     if (text) z.push(text);
     addTrust(vs, 3);
+    return { zeilen: z, kind: "win" };
+  }
+
+  if (themaId.startsWith("folge:")) {
+    const f = FOLGEN.find((x) => `folge:${x.secret}` === themaId)!;
+    (st.gehoert ??= []).push(themaId);
+    const z = [`„${f.sagt}“`, ...f.tun(s, c)];
+    for (const line of z.slice(1)) if (!line.startsWith("Jetzt weißt du")) log(s, line, "win");
     return { zeilen: z, kind: "win" };
   }
 
@@ -304,6 +336,59 @@ export function gabeWartet(s: RunState, villagerId: string): boolean {
   return G.stufen.some((ab) => vs.trust >= ab && !g.includes(ab));
 }
 
+// ---------- Folgen: what a known secret is good for ----------
+
+/**
+ * Some secrets hide a thing: once you know it and they trust you a little, you can ask for it. Each once per run.
+ * Only gifts (a law in the old master's hand, coins, goods, fog pushed back, another secret): nothing is needed to win.
+ */
+type Folge = { villager: string; secret: string; label: string; sagt: string; tun: (s: RunState, c: GameContent) => string[] };
+export const FOLGEN: readonly Folge[] = [
+  {
+    villager: "bewohner:ambros-zehnder", secret: "die-seiten", label: "Nach den Seiten unter dem Altarstein fragen",
+    sagt: "Nimm sie. Nimm sie mit. Ich will nicht mehr darauf knien.",
+    tun: (s) => {
+      const laws = s.world.laws.filter((l) => l.ring <= s.ring && !s.codex.includes(l.id));
+      const law = laws.length ? laws[Math.floor(stream(s.seed, "folge-seiten").next() * laws.length)]! : null;
+      return [law
+        ? `Auf der Seite steht, in der engen Schrift des alten Meisters: „${describeLaw(law, s.world)}“ Beweisen musst du es selbst, aber jetzt weißt du, wonach du suchst.`
+        : "Die Seiten sind leer bis auf Flecken. Was draufstand, hast du schon selbst herausgefunden."];
+    },
+  },
+  {
+    villager: "bewohner:hieronymus-strobl", secret: "das-urteil", label: "Um das Siegel bitten",
+    sagt: "Zu Protokoll: Das Siegel wird dem Meister zur Verwahrung übergeben. Ungebrochen. Brich es nicht.",
+    tun: (s) => { const b = s.fog; s.fog = Math.max(0, s.fog - G.siegelNebel); return [`Du legst das versiegelte Urteil auf die Werkstattschwelle. Der Nebel weicht vor dem Wachs zurück${b > s.fog ? ` (Nebel −${b - s.fog})` : ""}.`]; },
+  },
+  {
+    villager: "bewohner:wendelin-faehr", secret: "die-muenzen", label: "Nach den Augenmünzen fragen",
+    sagt: "Fährgeld. Für die Lebenden. Nimm.",
+    tun: (s) => { s.coins += G.muenzenKrug; return [`Wendelin hebt ein Bodenbrett und gibt dir eine Handvoll kalter Münzen: ${G.muenzenKrug} Münzen.`]; },
+  },
+  {
+    villager: "bewohner:ottilie-brandauer", secret: "die-ware", label: "Nach dem Hauptbuch fragen",
+    sagt: "Steht alles drin. Wem es gehört hat. Was es wiegt. Nimm, was du brauchst. Die Besitzer fragen nicht mehr.",
+    tun: (s) => {
+      const rng = stream(s.seed, "folge-ware");
+      const mats = rng.shuffle(s.world.materials.filter((m) => m.ring <= s.ring)).slice(0, 3);
+      for (const m of mats) s.stock[m.id] = (s.stock[m.id] ?? 0) + 2;
+      return [mats.length ? `Aus den Häusern am Rand: ${mats.map((m) => `2× ${matName(s, m.id)}`).join(", ")}.` : "Das Regal ist leer."];
+    },
+  },
+  {
+    villager: "bewohner:gerlinde-haas", secret: "das-schankbuch", label: "Im Schankbuch lesen",
+    sagt: "Eine Seite, Schätzchen. Eine. Und du hast sie nie gesehen.",
+    tun: (s, c) => {
+      const here = new Set(s.villagers.filter((x) => !x.lost).map((x) => x.id));
+      const open = c.villagers.filter((v) => here.has(v.id)).flatMap((v) => v.secrets.filter((x) => !known(s, v.id, x.id)).map((x) => [v.id, x.id] as const));
+      if (!open.length) return ["Auf der Seite steht nichts, was du nicht schon weißt."];
+      const [vid, sid] = open[Math.floor(stream(s.seed, `folge-schankbuch-${day(s)}`).next() * open.length)]!;
+      const text = lerneGeheimnis(s, c, vid, sid);
+      return [`Mit Datum, in Gerlindes runder Schrift, was jemand im Suff erzählt hat.`, ...(text ? [text] : [])];
+    },
+  },
+];
+
 // ---------- Chronik: the keeper's notes on the people ----------
 
 export type ChronikEintrag = {
@@ -319,6 +404,8 @@ export type ChronikEintrag = {
   readonly behauptung: { readonly text: string; readonly gelogen: boolean; readonly gestanden: boolean } | null;
   readonly gehoert: readonly string[];
   readonly gabe: boolean;
+  /** Known secrets that hide a thing not yet asked for (FOLGEN). */
+  readonly folgen: readonly string[];
 };
 
 /** A forgotten name: letters fade, as the fog takes them. */
@@ -350,6 +437,7 @@ export function chronik(s: RunState, c: GameContent): ChronikEintrag[] {
       spuren, ahnungen,
       behauptung: lie && st.luege ? { text: lie.claim, gelogen: known(s, v.id, lie.protects), gestanden: !!st.beichte } : null,
       gehoert, gabe: gabeWartet(s, v.id),
+      folgen: FOLGEN.filter((f) => f.villager === v.id && known(s, v.id, f.secret) && !(st.gehoert ?? []).includes(`folge:${f.secret}`)).map((f) => f.label),
     }];
   });
 }
