@@ -1,0 +1,14 @@
+{
+  "effekte": {
+    "ziel": "public/art/effekte",
+    "ziele": {"titel_": "public/art/titel", "wissen_": "public/icons/letzthof"},
+    "umriss": false, "rand": false, "alpha": false,
+    "praefixe": {
+      "licht_": {"alpha": true},
+      "marke_": {"umriss": true, "rand": true},
+      "wissen_": {"umriss": true, "rand": true},
+      "titel_": {"farben": 12, "deckend": true},
+      "titel_logo": {"umriss": true, "deckend": false, "farben": 8}
+    }
+  }
+}
