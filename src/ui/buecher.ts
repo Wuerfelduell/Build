@@ -4,7 +4,8 @@ import { station, type StationId } from "../game/stationen.ts";
 import { processMaterial, unkey } from "../game/verarbeiten.ts";
 import { BALANCE } from "../game/balance.ts";
 import { GK_POOL } from "../game/knowledge-general.ts";
-import { GATHER_MINUTES, INSTRUMENT_FOR, conditions, sellPotions, sellPrice, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
+import { AUSBAU, gatherMinutesOf, hatAusbau, kaufeAusbau, priceOf } from "../game/ausbau.ts";
+import { INSTRUMENT_FOR, conditions, sellPotions, sellPrice, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
 import { icon, art } from "./icons.ts";
 import { forRecipes } from "./rezeptbuch.ts";
@@ -94,7 +95,7 @@ export class Books {
     const sources=Object.entries(s.sources).map(([m,n])=>card(h("div","item-head",art("mat:"+m,"flask"),h("strong","",matName(s,m)),h("span","dim small",n+" bereit")),button("Sammeln",()=>{const count=gather(s,m);v.changed(count?`${count}× ${matName(s,m)} gesammelt.`:"Hier ist nichts mehr.");},{disabled:!n,key:"gather-"+m})));
     const n=nebelOrtTeile(v,"brunnen");
     const ready=Object.entries(s.sources).filter(([,k])=>k>0);
-    const all=ready.length>1?button(`Alles sammeln (${ready.length} Sorten, etwa ${Math.max(1,Math.round(ready.length*GATHER_MINUTES/60))} Std.)`,()=>{
+    const all=ready.length>1?button(`Alles sammeln (${ready.length} Sorten, etwa ${Math.max(1,Math.round(ready.length*gatherMinutesOf(s)/60))} Std.)`,()=>{
       const got=ready.map(([m])=>[m,gather(s,m)] as const).filter(([,k])=>k>0);
       v.changed(got.length?"Gesammelt: "+got.map(([m,k])=>`${k}× ${matName(s,m)}`).join(", ")+".":"Hier ist nichts mehr.");
     },{cls:"primary",key:"gather-all"}):null;
@@ -115,7 +116,8 @@ export class Books {
       h("details","sell-list",h("summary","small","Einzeln verkaufen ("+s.potions.length+")"),
         h("div","item-grid",...s.potions.map(p=>card(h("div","item-head",art("ves:"+p.exp.vessel,"flask"),h("strong","",p.name),h("span","dim small",p.sign?"„"+p.sign+"“":"ohne Zeichen")),button(`Verkaufen · +${sellPrice(p)}`,()=>sell([p.id],p.name),{cls:"quiet small",key:"sell-"+p.id}))))))
       :empty("Du trägst keine Fläschchen, die du verkaufen könntest.");
-    return h("section","stores",heading("Krämerstand · "+s.coins+" Münzen"),n.oben,h("h3","","Instrumente"),h("div","item-grid",...instruments),h("h3","","Gefäße"),h("div","item-grid",...vessels),h("h3","","Fläschchen verkaufen"),sales,n.unten);
+    const ausbau=AUSBAU.filter(a=>a.fromRing<=s.ring).map(a=>buy(a.name,a.text,priceOf(a.id),hatAusbau(s,a.id),()=>{if(kaufeAusbau(s,a.id))v.changed(`Für die Werkstatt: ${a.name}. ${a.text}`,"win");},"ausbau-"+a.id,art("ui:bench","hand")));
+    return h("section","stores",heading("Krämerstand · "+s.coins+" Münzen"),n.oben,h("h3","","Instrumente"),h("div","item-grid",...instruments),h("h3","","Gefäße"),h("div","item-grid",...vessels),h("h3","","Ausbau der Werkstatt"),h("div","item-grid",...ausbau),h("h3","","Fläschchen verkaufen"),sales,n.unten);
   }
   /** A processing station: turn raw ingredients into processed ones (verarbeiten.ts). Only at that station. */
   processing(v:View, id:StationId) {

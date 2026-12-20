@@ -1,5 +1,6 @@
 // Recipe book at the bench and the brewing kettle screen (src/game/rezepte.ts).
 import { EFFECTS, HEAT_LABEL, POTENCY_LABEL, PROCESS_LABEL, vesselById, type Process, type Step } from "../magic/index.ts";
+import { maxBatchOf } from "../game/ausbau.ts";
 import { BALANCE } from "../game/balance.ts";
 import { FORM_NAME, matName, type RunState } from "../game/run.ts";
 import { batchBlocker, brewBatch, missingFor, processForRecipe, stationFor, conditionChanges, forgetRecipe, recipeNeeds, renameRecipe, type Recipe } from "../game/rezepte.ts";
@@ -38,10 +39,10 @@ export function kettleScreen(v: View) {
   const s = v.g.s;
   if (!s.recipes.some((r) => r.id === kettle.recipe)) kettle.recipe = s.recipes[0]?.id ?? 0;
   const r = s.recipes.find((x) => x.id === kettle.recipe);
-  const intro = h("p", "dim", `Der Kessel braut ein Rezept aus dem Buch in bis zu ${BALANCE.kettle.maxBatch} Portionen auf einmal. Alle Portionen werden gleich. Geht es schief, ist der ganze Ansatz verdorben.`);
+  const intro = h("p", "dim", `Der Kessel braut ein Rezept aus dem Buch in bis zu ${maxBatchOf(s)} Portionen auf einmal. Alle Portionen werden gleich. Geht es schief, ist der ganze Ansatz verdorben.`);
   if (!r) return h("section", "stores", heading("Braukessel"), intro, empty("Das Rezeptbuch ist leer. Schreib an der Werkbank ein gelungenes Gebräu auf."));
   const pick = select("Rezept", "kettle-recipe", s.recipes.map((x) => [String(x.id), x.name]), String(r.id), (val) => { kettle.recipe = Number(val); v.refresh(); });
-  const portions = select("Portionen", "kettle-n", Array.from({ length: BALANCE.kettle.maxBatch }, (_, i) => [String(i + 1), `${i + 1} ${i ? "Portionen" : "Portion"}`]), String(kettle.n), (val) => { kettle.n = Number(val); v.refresh(); });
+  const portions = select("Portionen", "kettle-n", Array.from({ length: maxBatchOf(s) }, (_, i) => [String(i + 1), `${i + 1} ${i ? "Portionen" : "Portion"}`]), String(kettle.n), (val) => { kettle.n = Number(val); v.refresh(); });
   const needs = recipeNeeds(s, r, kettle.n);
   const changes = conditionChanges(s, r);
   const why = batchBlocker(s, r, kettle.n);
