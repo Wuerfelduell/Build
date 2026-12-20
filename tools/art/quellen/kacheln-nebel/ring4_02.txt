@@ -1,0 +1,17 @@
+# ring4_02 16x16
+nnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn
+nnnfffffffffnnnn
+nnFfnnnnnnnfnnnn
+nnFfnnnnnnnfnnnn
+nnFfnnfffnnfnnnn
+nnFfnnfnnnnfnnnn
+nnFfnnfnnnnfnnnn
+nnFfnnffffffnnnn
+nnnfnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn

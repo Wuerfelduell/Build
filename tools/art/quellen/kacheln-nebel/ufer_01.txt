@@ -1,0 +1,17 @@
+# ufer_01 16x16
+ffffffffffffffff
+ffffffffffffffff
+fffTTffffffccfff
+ffTSSfffffffffff
+ffssffffffffffff
+ffffffffffffffff
+ffffffffffffffff
+ffffffffffSSffff
+fffffffffSSsffff
+ffffffffffffffff
+ffffffffffffffff
+ffffffffffffffff
+ffffSSsfffffffff
+ffffffffffffffff
+ffffffffffffffff
+ffffffffffffffff

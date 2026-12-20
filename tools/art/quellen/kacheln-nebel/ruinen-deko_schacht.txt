@@ -1,0 +1,17 @@
+# ruinen-deko_schacht 16x16
+................
+................
+................
+................
+................
+...kkkkkkkkkkk..
+..kkSSSSSSSSSkk.
+.kkSSSsssssssSk.
+.kSSSnnnnnnnSSk.
+.kSSnnooooooook.
+.kooooonnnnnSSk.
+.kSSnnnnnnooook.
+.kSSnooooonnSSk.
+.koooSSSSSSSSSk.
+.kksssssssssskk.
+..kkkkkkkkkkkk..

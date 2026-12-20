@@ -1,0 +1,14 @@
+{
+  "kacheln-nebel": {
+    "ziel": "public/art/kacheln/nebel",
+    "umriss": false,
+    "rand": false,
+    "alpha": false,
+    "regeln": {
+      "*-deko_": {"umriss": true},
+      "ziel_": {"umriss": true},
+      "grenzstein_": {"umriss": true},
+      "alte-werkstatt": {"umriss": true}
+    }
+  }
+}
