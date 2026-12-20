@@ -1,3 +1,4 @@
+import { nebelRuhig } from "../game/nebel.ts";
 // Leitfaden box (top left, under the HUD): the goal, the next step, tonight's fog. Plus the welcome page on the very
 // first start and the help page (H). Rules come from src/game/leitfaden.ts; this only draws them.
 import { naechsterSchritt, nachtVorschau } from "../game/leitfaden.ts";
@@ -103,6 +104,7 @@ export function morgenBericht(g: Game, b: NachtBericht) {
     : `Der Nebel steht still bei ${b.fogAfter} von ${BALANCE.fogLossLevel}.`;
   const teile = h("ul", "teile", ...b.teile.map((t) => h("li", "", h("span", "", t.text), h("strong", t.n > 0 ? "rise" : "fall", t.n > 0 ? `+${t.n}` : String(t.n)))));
   const lines: (string | Node)[] = [h("p", `bilanz ${delta > 0 ? "danger" : "success"}`, bilanz), teile];
+  if (nebelRuhig(g.s)) lines.push("Letzthof erinnert sich. Der Nebel bleibt, wo er ist, auch ohne Laternen.");
   if (b.lampsFlickered) lines.push(`${b.lampsFlickered === 1 ? "Eine Laterne flackerte und half nicht" : `${b.lampsFlickered} Laternen flackerten und halfen nicht`}. Am Pfahl steht, warum.`);
   if (b.burnedOut) lines.push(`${b.burnedOut === 1 ? "Eine Laterne ist" : `${b.burnedOut} Laternen sind`} heruntergebrannt.`);
   if (b.expired) lines.push("Wer zu lange wartet, verliert das Vertrauen. Achte auf die roten Ausrufezeichen.");
@@ -125,7 +127,7 @@ export function morgenBericht(g: Game, b: NachtBericht) {
       : `Für Ring ${r + 1} brauchst du ein neues Licht: Der Nebel an der neuen Front ist anders. Am Laternenpfahl steht, wie.`));
     lines.push(h("ul", "neu-ring", ...neu));
   }
-  else if (!b.lost.length && b.fogAfter < BALANCE.fogLossLevel) {
+  else if (!b.lost.length && b.fogAfter < BALANCE.fogLossLevel && !nebelRuhig(g.s)) {
     const rest = BALANCE.fogLossLevel - b.fogAfter;
     lines.push(h("p", "dim small", `Bis zur Werkstatt: noch ${rest} ${rest === 1 ? "Stufe" : "Stufen"}. Jede Laterne, die hält, nimmt eine Stufe weg.`));
   }
