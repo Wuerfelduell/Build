@@ -224,3 +224,15 @@ export function zettelHinweis(s: RunState, exp: Experiment): string | null {
   if (!open.length) return null;
   return `Die Zutaten vom Zettel stimmen. Ändere nur die verwischte Menge (${open.map((o) => `${o.name}, jetzt ${o.dose} Löffel`).join("; ")}) und brau noch einmal.`;
 }
+
+/** A lamp lit from the note's ingredients holds: the smudged amounts are found, the note is whole again. */
+export function zettelErgaenzen(s: RunState, exp: Experiment): string | null {
+  const z = s.zettel;
+  if (!z || !z.doses?.some((d) => d == null)) return null;
+  if (exp.steps.length !== z.materials.length || exp.steps.some((st, j) => st.material !== z.materials[j] || (z.doses![j] != null && z.doses![j] !== st.dose))) return null;
+  const found = exp.steps.map((st, j) => (z.doses![j] == null ? `${st.dose} Löffel ${matName(s, st.material)}` : null)).filter(Boolean);
+  s.zettel = { ...z, doses: exp.steps.map((st) => st.dose) };
+  const text = `Du trägst die verwischte Menge auf dem Zettel nach: ${found.join(", ")}. Jetzt kannst du das Licht des Meisters nachbrauen, so oft du willst.`;
+  log(s, text, "win");
+  return text;
+}

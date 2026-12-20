@@ -16,7 +16,7 @@ import type { Recipe } from "./rezepte.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
 import { zaehle } from "./statistik.ts";
 import { STATIONEN } from "./stationen.ts";
-import { lerneAusFehlschlag, meistersErbe, type NachtBericht, type Zettel } from "./einstieg.ts";
+import { lerneAusFehlschlag, meistersErbe, zettelErgaenzen, type NachtBericht, type Zettel } from "./einstieg.ts";
 import { blockiert, grenzeNacht, grenzeRuft, lampHoldsTonight, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
 
 export const SAVE_VERSION = 5;
@@ -678,7 +678,8 @@ export function lightLamp(s: RunState, potionId: number, frame: string): { ok: b
   s.lamps.push(lamp);
   const ok = lampTest(s, p, frame);
   log(s, ok ? "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht." : "Die Laterne flackert. Ob sie die Nacht übersteht?", ok ? "win" : "fog");
-  return { ok, text: ok ? "Die Laterne hält den Nebel." : "Die Laterne wird den Nebel heute Nacht nicht halten." };
+  const zettel = ok ? zettelErgaenzen(s, p.exp) : null;
+  return { ok, text: (ok ? "Die Laterne hält den Nebel." : "Die Laterne wird den Nebel heute Nacht nicht halten.") + (zettel ? ` ${zettel}` : "") };
 }
 
 // ---------- Time ----------

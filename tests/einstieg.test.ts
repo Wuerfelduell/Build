@@ -122,3 +122,21 @@ describe("Zettel-Hinweis am Laternenpfahl", () => {
     expect(zettelHinweis(s, { ...exp, steps: [...steps].reverse() })).toBeNull();
   });
 });
+
+import { zettelErgaenzen } from "../src/game/einstieg.ts";
+describe("Zettel ergänzen", () => {
+  it("fills in the smudged amounts once a lamp from the note holds", () => {
+    for (const seed of ["TEST-1", "PROBE-1", "EIN-3"]) {
+      const s = newRun(seed, content, { world: generateCheckedWorld(seed).world });
+      if (!s.zettel!.doses!.some((d) => d == null)) continue;
+      const exp = meisterRezept(s)!;
+      const r = doBrew(s, { steps: [...exp.steps], vessel: exp.vessel, heat: exp.heat });
+      if (!r.ok || !r.potion) throw new Error("brew");
+      const out = lightLamp(s, r.potion.id, exp.vessel);
+      expect(out.ok).toBe(true);
+      expect(out.text).toContain("verwischte Menge");
+      expect(s.zettel!.doses).toEqual(exp.steps.map((st) => st.dose));
+      expect(zettelErgaenzen(s, exp)).toBeNull();
+    }
+  });
+});
