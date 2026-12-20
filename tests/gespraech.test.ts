@@ -3,7 +3,7 @@ import { loadContent } from "../src/dorf/load.ts";
 import { newRun, phase } from "../src/game/run.ts";
 import { BALANCE } from "../src/game/balance.ts";
 import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
-import { faeden, pruefeFaeden, nachtRuf, gerufen, nichtDaheim, nachtZeichen, besuch, begegnung, chronik, geheimnisStand, geheimnisWege, reden, stand, themen } from "../src/game/gespraech.ts";
+import { abschied, verlustStimme, zuruf, faeden, pruefeFaeden, nachtRuf, gerufen, nichtDaheim, nachtZeichen, besuch, begegnung, chronik, geheimnisStand, geheimnisWege, reden, stand, themen } from "../src/game/gespraech.ts";
 import TEXTE from "../content/dorf/gespraeche.json" with { type: "json" };
 
 const content = loadContent();
@@ -296,5 +296,20 @@ describe("Gerüchte über die Magie", () => {
       if (!r) continue;
       for (const x of [...(r.wecken ?? []), ...(r.vergessen ?? [])]) { expect(x.length, v.id).toBeLessThanOrEqual(300); expect(x.replaceAll("{name}", "")).not.toMatch(/\{/); }
     }
+  });
+  it("the idle voice banks speak: urging before a deadline, the lost, goodbyes", () => {
+    const s = fresh();
+    at(s, 0.4);
+    const v = s.villagers[0]!;
+    s.requests.push({ id: 999, request: content.requests[0]!.id, villager: v.id, symptom: "x", day: 0, deadline: Math.floor(s.time / BALANCE.daySeconds), status: "open", lines: [] } as never);
+    const lines = Array.from({ length: 30 }, (_, i) => zuruf(s, content, v.id, () => (i % 2 ? 0.1 : 0.9)));
+    expect(lines.some((l) => l && /heute Nacht/i.test(l))).toBe(true);
+    s.nacht = { day: 3, lost: ["Hieronymus Strobl"] } as never;
+    const t1 = verlustStimme(s, content);
+    expect(t1).toBeTruthy();
+    expect(verlustStimme(s, content)).toBeNull();
+    let bye = 0;
+    for (let k = 0; k < 20; k++) { s.nextId++; if (abschied(s, content, v.id)) bye++; }
+    expect(bye).toBeGreaterThan(0);
   });
 });

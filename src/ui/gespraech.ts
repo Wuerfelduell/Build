@@ -15,6 +15,8 @@ const zeile = (z: string) => (z.startsWith("„") ? h("blockquote", "", z) : h("
 
 export class Gespraech {
   private wer: string | null = null;
+  /** Who the keeper is talking to (for the goodbye when walking away). */
+  get mit(): string | null { return this.wer; }
   private verlauf: Antwort[] = [];
 
   /** A new talk begins (the screen opens): earlier lines go, the greeting and what happened on arrival come first. */
