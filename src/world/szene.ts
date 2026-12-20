@@ -350,7 +350,11 @@ export class WeltSzene extends Phaser.Scene {
       const name = sp.station === "bottich" ? "Bottich" : sp.label;
       this.label(open ? name : `${name} (ab Ring ${station(sp.station).fromRing})`, sp.x, back ? sp.y - 1.15 : sp.y - 0.2, open, !open, 3, 6);
     }
-    this.decke.weg();
+    // The workshop is an island: outside its walls the fog presses close
+    this.decke.zeichne(k, (x, y) => {
+      const d = Math.max(-x, x - k.w + 1, -y, y - k.h + 1);
+      return d <= 0 ? 0 : 0.34 * Math.max(0, 1 - (d - 1) / 6);
+    }, 0, 0);
     // Daylight falls through the windows in pale shafts (Codex licht_kegel), gone at night
     if (this.kunst) for (const x of [6, 11]) if (tileAt(k, x, 1) === T.mauer) {
       const kegel = this.add.image((x + 0.5) * TILE, 1.6 * TILE, tex(this, { a: "fx", f: "licht_kegel" })).setOrigin(0.5, 0).setScale(0.5, 0.6).setBlendMode(Phaser.BlendModes.ADD).setTint(0xcfe0d8).setDepth(DEPTH.glow);
@@ -778,7 +782,7 @@ export class WeltSzene extends Phaser.Scene {
     if (this.mode === "pfad") dicke = 0.4 + Math.min(4, this.pfadRing) * 0.07;
     else if (this.mode === "dorf") dicke = s.weather === "mist" || s.fog >= 5 ? Math.min(0.35, s.fog * 0.025 + (s.weather === "mist" ? 0.2 : 0)) : 0;
     this.dunst.update(time, dicke, nacht);
-    this.decke.nacht(this.mode === "werkstatt" ? 0 : nacht);
+    this.decke.nacht(nacht);
     // Simple graphics: no fog wisps (the blanket still carries the fog)
     for (const img of this.fogPuffs) img.setVisible(!GRAFIK.einfach && !img.getData("weg"));
     this.irr.feld = this.mode === "werkstatt" ? new Phaser.Geom.Rectangle(TILE, 2 * TILE, (this.karte.w - 2) * TILE, (this.karte.h - 3) * TILE) : null;
