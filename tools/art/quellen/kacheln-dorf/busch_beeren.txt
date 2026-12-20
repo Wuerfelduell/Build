@@ -1,0 +1,17 @@
+# busch_beeren 16x16
+................
+.....kkkkk......
+....kmmmmmk.....
+...kMMMmmmmk....
+..kMMMMMmmmmk...
+..kmMRRmmmmmmk..
+.kMmmRRmRRmmmmk.
+kMMmmmmmRRmmmmmk
+kmMmmmmmmmmmmmmk
+kmmmmmmmmmmmmmmk
+kmmmmmmmmmmmmmmk
+kmmmmmmmmmmmmmmk
+.kmmmmmmmmmmmmk.
+..kmmmmmmmmmmk..
+...kkkkkkkkkknn.
+.....nnnnnnnnn..

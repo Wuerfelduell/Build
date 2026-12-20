@@ -1,0 +1,17 @@
+# schindeldach_ul 16x16
+TSsSSSSsSSSSSSSs
+TSsSSSSsSSSSSSSs
+TSsSSSSsSSSSSSSs
+TSsSSSSsSSSSSSSs
+TSsSSSSsSSSSSSSs
+TSsTTSSsSTTTTSSs
+TSsSSSsssSSSSSss
+TSssssssssssssss
+TSssSSSSSSSsSSSS
+TSssSSSSSSSsSSSS
+TSssSSSSSSSsSSSS
+TSssSSSSSSSsSSSS
+TSssSSfffSSsfffS
+TSsfffeeefffeeef
+TSseeeeeeeeeeeee
+TSseeeeeeeeeeeee

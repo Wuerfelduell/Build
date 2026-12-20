@@ -1,0 +1,73 @@
+{
+  "kacheln-dorf": {
+    "ziel": "public/art/kacheln/dorf",
+    "umriss": false,
+    "rand": false,
+    "alpha": false,
+    "praefixe": {
+      "baum_": {
+        "umriss": true
+      },
+      "busch_": {
+        "umriss": true
+      },
+      "stumpf_": {
+        "umriss": true
+      },
+      "fels_": {
+        "umriss": true
+      },
+      "vogelscheuche": {
+        "umriss": true
+      },
+      "kompost": {
+        "umriss": true
+      },
+      "regentonne": {
+        "umriss": true
+      },
+      "stand_": {
+        "umriss": true
+      },
+      "pfahl_": {
+        "umriss": true
+      },
+      "schild_": {
+        "umriss": true
+      },
+      "fass": {
+        "umriss": true
+      },
+      "kiste": {
+        "umriss": true
+      },
+      "sack": {
+        "umriss": true
+      },
+      "heu": {
+        "umriss": true
+      },
+      "holzstapel": {
+        "umriss": true
+      },
+      "karren": {
+        "umriss": true
+      },
+      "trog": {
+        "umriss": true
+      },
+      "bank": {
+        "umriss": true
+      },
+      "eimer": {
+        "umriss": true
+      },
+      "hackklotz": {
+        "umriss": true
+      },
+      "grab_": {
+        "umriss": true
+      }
+    }
+  }
+}

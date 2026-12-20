@@ -1,0 +1,17 @@
+# fenster_licht 16x16
+................
+................
+................
+.eeeeeeeeeeeeee.
+.eeeeeeeeeeeeee.
+.eeAAAaeeAAAaee.
+.eeAAAaeeAAAaee.
+.eeAAAaeeAAAaee.
+.BBBBBBBBBBBBBB.
+.eeaaaaeeaaaaee.
+.eeaaaaeeaaaaee.
+.eeeeeeeeeeeeee.
+oooooooooooooooo
+oooooooooooooooo
+................
+................
