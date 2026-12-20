@@ -92,7 +92,7 @@ export const BALANCE = {
   /** Codex: clarity (fog relief) per confirmed law. */
   codexRelief: 1,
   /** First days (einstieg.ts): nights the old master's lamp still burns at the start (0 = none), coins per
-   *  "Erster Schritt", extra coins when all are done, and the share of amount guesses on the master's note that must
+   *  "Erster Schritt", extra coins when all are done, and per ring the share of amount guesses on a lamp note (the master's in ring 0, a settler's later) that must
    *  hold a lamp (higher = more amounts written down, easier), and from which day the first path into the fog is offered first. */
-  einstieg: { meisterNaechte: 3, lohn: 2, lohnAlle: 5, zettelTreffer: 0.25, reiseAbTag: 2 },
+  einstieg: { meisterNaechte: 3, lohn: 2, lohnAlle: 5, zettelTreffer: [0.25, 0.2, 0.15, 0.12] as readonly number[], reiseAbTag: 2, ringZettel: true },
 } as const;

@@ -5,8 +5,9 @@ import { conditions, day, lampTest, phase, villagerOf, type RunState } from "./r
 import type { GameContent } from "./content.ts";
 import { lampenNoetig, lampenRing, nebelOf, nebelRuhig } from "./nebel.ts";
 import { NEBEL } from "./nebel-werte.ts";
-import { meisterBrennt, zettelText } from "./einstieg.ts";
+import { meisterBrennt, zettelAktiv, zettelText } from "./einstieg.ts";
 import { zaehlerOf } from "./statistik.ts";
+import { have } from "./verarbeiten.ts";
 
 export type Schritt = { readonly ziel: string; readonly tipp: string; readonly id: string };
 
@@ -67,8 +68,10 @@ export function naechsterSchritt(s: RunState, c: GameContent | null, where: "wer
   const needed = lampenNoetig(lampenRing(s));
   if (!done && signed.length && open.length && s.knownEffects.length === 0) return { id: "uebergeben", ziel: z, tipp: "Du hast ein Fläschchen mit Zeichen. Lies die Anliegen (Q) und gib es jemandem, dessen Leiden dazu passen könnte: Wirkt es, lernst du das Zeichen. Oder zeig es an einem Laternenpfahl am Rand (E): Ein Bann gibt sich dort zu erkennen." };
   const ownLit = (zaehlerOf(s).lampsLit ?? 0) > 0;
-  const fehlt = s.zettel && s.ring === 0 && front(s) < needed
-    ? s.zettel.materials.find((m, j) => (s.stock[m] ?? 0) < (s.zettel!.doses?.[j] ?? 1)) : undefined;
+  const zettel = zettelAktiv(s);
+  const ownFront = s.lamps.some((l) => l.ring === s.ring && l.fuel.name !== "Des Meisters Licht");
+  const fehlt = zettel && front(s) < needed
+    ? zettel.materials.find((m, j) => have(s, m, zettel.processes?.[j] ?? "none") < (zettel.doses?.[j] ?? 1)) : undefined;
   if (fehlt) {
     const mat = s.world.materials.find((m) => m.id === fehlt);
     const name = mat?.name ?? fehlt;
@@ -79,10 +82,11 @@ export function naechsterSchritt(s: RunState, c: GameContent | null, where: "wer
         : `${name} ist alle, und der Zettel braucht es. Morgen früh wächst am Zaun ein Schössling: Säe ihn im Garten (südlich vom Platz).`)
       : `Dir geht ${name} aus, und der Zettel braucht es. Hol Nachschub am Brunnen (E): Jeden Morgen liegt dort neues bereit.` };
   }
-  if (!ownLit && s.zettel && s.ring === 0) {
+  if (zettel && !ownFront && (s.ring > 0 || !ownLit)) {
     const left = s.lamps.find((l) => l.fuel.name === "Des Meisters Licht")?.nightsLeft ?? 0;
-    const brennt = meisterBrennt(s) ? ` Seine Laterne brennt noch ${left} ${left === 1 ? "Nacht" : "Nächte"}.` : "";
-    return { id: "zettel", ziel: z, tipp: `Zettel des Meisters: ${zettelText(s)} Brau es nach, probier die Mengen, und prüf die Fläschchen am Laternenpfahl (E).${brennt}` };
+    const brennt = s.ring === 0 && meisterBrennt(s) ? ` Seine Laterne brennt noch ${left} ${left === 1 ? "Nacht" : "Nächte"}.` : "";
+    const wer = zettel.von ? `Zettel von ${zettel.von}` : "Zettel des Meisters";
+    return { id: "zettel", ziel: z, tipp: `${wer}: ${zettelText(s)} Brau es nach (an der Werkbank: „Zettel auflegen“), probier die Mengen, und prüf die Fläschchen am Laternenpfahl (E).${brennt}` };
   }
   if (!s.lamps.some((l) => l.fuel.name !== "Des Meisters Licht") && !ownLit && (night || d >= 2 || s.fog >= 3)) return s.potions.length
     ? { id: "laterne", ziel: z, tipp: "Der Nebel steigt jede Nacht. Geh zu einem Laternenpfahl am Rand (E) und prüf deine Fläschchen: Dort steht, ob eins gegen die Nebelfront halten wird. Nur ein bannendes Fläschchen mit Zeichen hält." }
