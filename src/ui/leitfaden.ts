@@ -2,7 +2,7 @@
 // first start and the help page (H). Rules come from src/game/leitfaden.ts; this only draws them.
 import { naechsterSchritt, nachtVorschau } from "../game/leitfaden.ts";
 import { BALANCE } from "../game/balance.ts";
-import { ERSTE_SCHRITTE, schritteErledigt, schritteFertig, type NachtBericht } from "../game/einstieg.ts";
+import { schritteErledigt, schritteFertig, schritteFuer, type NachtBericht } from "../game/einstieg.ts";
 import { button, h } from "./dom.ts";
 import type { Game } from "./app.ts";
 
@@ -70,8 +70,9 @@ export class Leitfaden {
     const s = this.g.s;
     if (schritteFertig(s) && !this.neu.size) return null;
     const done = schritteErledigt(s);
-    const rows = ERSTE_SCHRITTE.filter((st) => this.neu.has(st.id) || !done.includes(st.id)).slice(0, 3 + this.neu.size);
-    const list = h("ul", "lf-schritte", h("li", "dim", h("span", "lf-zahl", `${done.length}/${ERSTE_SCHRITTE.length}`), `Erste Schritte (je +${BALANCE.einstieg.lohn} Münzen)`),
+    const alle = schritteFuer(s);
+    const rows = alle.filter((st) => this.neu.has(st.id) || !done.includes(st.id)).slice(0, 3 + this.neu.size);
+    const list = h("ul", "lf-schritte", h("li", "dim", h("span", "lf-zahl", `${done.length}/${alle.length}`), `Erste Schritte (je +${BALANCE.einstieg.lohn} Münzen)`),
       ...rows.map((st) => h("li", this.neu.has(st.id) ? "neu" : "", (done.includes(st.id) ? "✓ " : "○ ") + st.text)));
     return list;
   }
