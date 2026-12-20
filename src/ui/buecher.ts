@@ -1,6 +1,7 @@
 import { zettelHinweis } from "../game/einstieg.ts";
 import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, MOON_LABEL, POTENCY_LABEL, PROCESS_LABEL, TUNING, VESSELS, WEATHER_LABEL, type EffectId } from "../magic/index.ts";
 import { station, type StationId } from "../game/stationen.ts";
+import { moonOf } from "../game/clock.ts";
 import { processMaterial, unkey } from "../game/verarbeiten.ts";
 import { BALANCE } from "../game/balance.ts";
 import { GK_POOL } from "../game/knowledge-general.ts";
@@ -189,8 +190,9 @@ export class Books {
       const w=(Object.keys(WEATHER_LABEL) as (keyof typeof WEATHER_LABEL)[]).filter(x=>!lampTest(s,p,frame,{...cond,weather:x})).map(x=>WEATHER_LABEL[x]);
       const m=(Object.keys(MOON_LABEL) as (keyof typeof MOON_LABEL)[]).filter(x=>!lampTest(s,p,frame,{...cond,moon:x})).map(x=>MOON_LABEL[x]);
       const all=[...w.map(x=>x==="klar"?"klarem Himmel":x),...m.map(x=>x==="zunehmend"?"zunehmendem Mond":x==="abnehmend"?"abnehmendem Mond":x)];
-      const morgen=wetterMorgen(s), kipptMorgen=morgen!==cond.weather&&!lampTest(s,p,frame,{...cond,weather:morgen});
-      return (all.length?`Bei ${all.join(", ")} hielte sie nicht.`:"Hält bei jedem Wetter und Mond.")+(kipptMorgen?` Morgen kommt ${WEATHER_LABEL[morgen]==="klar"?"klarer Himmel":WEATHER_LABEL[morgen]}: Dann flackert sie.`:"");
+      const morgen=wetterMorgen(s), mond=moonOf(day(s)+1), kipptMorgen=(morgen!==cond.weather||mond!==cond.moon)&&!lampTest(s,p,frame,{...cond,weather:morgen,moon:mond});
+      const morgenText=[morgen!==cond.weather?(WEATHER_LABEL[morgen]==="klar"?"klarer Himmel":WEATHER_LABEL[morgen]):"",mond!==cond.moon?MOON_LABEL[mond].replace("zunehmend","zunehmender Mond").replace("abnehmend","abnehmender Mond"):""].filter(Boolean).join(" und ");
+      return (all.length?`Bei ${all.join(", ")} hielte sie nicht.`:"Hält bei jedem Wetter und Mond.")+(kipptMorgen?` Morgen kommt ${morgenText}: Dann flackert sie.`:"");
     };
     const rows=rated.map(({p,frame,why,rank})=>h("li","lamp-fuel "+(rank===0?"holds":rank===1?"almost":"no"),
       h("div","lamp-fuel-text",h("strong","",p.name),h("span","dim small"," · "+potionReading(s,p)),h("p",rank===0?"success":rank===1?"notice":"dim small",rank===0?`✦ Hält heute Nacht (im ${frameName(frame)}-Gestell). ${weak(p,frame)}`:why!),rank===0?null:(()=>{const z=zettelHinweis(s,p.exp);return z?h("p","small zettel-hinweis",z):null;})()),
