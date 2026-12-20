@@ -1,0 +1,653 @@
+[
+  {
+    "datei": "mat_aschenmoos.png",
+    "schluessel": "mat:aschenmoos",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_aschenwurz.png",
+    "schluessel": "mat:aschenwurz",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_augenmuenze.png",
+    "schluessel": "mat:augenmuenze",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_baerlappsporen.png",
+    "schluessel": "mat:baerlappsporen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_bernstein.png",
+    "schluessel": "mat:bernstein",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_bienenwachs.png",
+    "schluessel": "mat:bienenwachs",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_bierhefe.png",
+    "schluessel": "mat:bierhefe",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_bilsenkraut.png",
+    "schluessel": "mat:bilsenkraut",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_birkenpech.png",
+    "schluessel": "mat:birkenpech",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_birkensaft.png",
+    "schluessel": "mat:birkensaft",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_bleicher-pilz.png",
+    "schluessel": "mat:bleicher-pilz",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_bleiglas.png",
+    "schluessel": "mat:bleiglas",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_bleikugel.png",
+    "schluessel": "mat:bleikugel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_blutegel.png",
+    "schluessel": "mat:blutegel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_brennnessel.png",
+    "schluessel": "mat:brennnessel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_brunnenwasser.png",
+    "schluessel": "mat:brunnenwasser",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_eichengalle.png",
+    "schluessel": "mat:eichengalle",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_eisenhut.png",
+    "schluessel": "mat:eisenhut",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_eisenspan.png",
+    "schluessel": "mat:eisenspan",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_eulengewoelle.png",
+    "schluessel": "mat:eulengewoelle",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_fingernagel.png",
+    "schluessel": "mat:fingernagel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_fischschuppe.png",
+    "schluessel": "mat:fischschuppe",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_flussschlamm.png",
+    "schluessel": "mat:flussschlamm",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_fuchsfell.png",
+    "schluessel": "mat:fuchsfell",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_galgenstrick.png",
+    "schluessel": "mat:galgenstrick",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_gerichtstinte.png",
+    "schluessel": "mat:gerichtstinte",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_glasscherbe.png",
+    "schluessel": "mat:glasscherbe",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_glimmer.png",
+    "schluessel": "mat:glimmer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_glockenbronze.png",
+    "schluessel": "mat:glockenbronze",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_glockenseil.png",
+    "schluessel": "mat:glockenseil",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_grabkreide.png",
+    "schluessel": "mat:grabkreide",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_grabmoos.png",
+    "schluessel": "mat:grabmoos",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_hagebutte.png",
+    "schluessel": "mat:hagebutte",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_harztraene.png",
+    "schluessel": "mat:harztraene",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_hexenei.png",
+    "schluessel": "mat:hexenei",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_hirschhorn.png",
+    "schluessel": "mat:hirschhorn",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_holunder.png",
+    "schluessel": "mat:holunder",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_hopfen.png",
+    "schluessel": "mat:hopfen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_irrlichtwachs.png",
+    "schluessel": "mat:irrlichtwachs",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_kahnpech.png",
+    "schluessel": "mat:kahnpech",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_kalk.png",
+    "schluessel": "mat:kalk",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_kerzenstumpf.png",
+    "schluessel": "mat:kerzenstumpf",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_knochenmehl.png",
+    "schluessel": "mat:knochenmehl",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_knotengras.png",
+    "schluessel": "mat:knotengras",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_kraehenfeder.png",
+    "schluessel": "mat:kraehenfeder",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_kreide.png",
+    "schluessel": "mat:kreide",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_kroetenhaut.png",
+    "schluessel": "mat:kroetenhaut",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_kupferdraht.png",
+    "schluessel": "mat:kupferdraht",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_lampenoel.png",
+    "schluessel": "mat:lampenoel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_lehm.png",
+    "schluessel": "mat:lehm",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_leinoel.png",
+    "schluessel": "mat:leinoel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_milchzahn.png",
+    "schluessel": "mat:milchzahn",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_mohnsaft.png",
+    "schluessel": "mat:mohnsaft",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_mondmilch.png",
+    "schluessel": "mat:mondmilch",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_moorwasser.png",
+    "schluessel": "mat:moorwasser",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_moosbart.png",
+    "schluessel": "mat:moosbart",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_nebelfaser.png",
+    "schluessel": "mat:nebelfaser",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_nebeltau.png",
+    "schluessel": "mat:nebeltau",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_ofenasche.png",
+    "schluessel": "mat:ofenasche",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_rabenblut.png",
+    "schluessel": "mat:rabenblut",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_reifbeere.png",
+    "schluessel": "mat:reifbeere",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_rindenkaefer.png",
+    "schluessel": "mat:rindenkaefer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_rost.png",
+    "schluessel": "mat:rost",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_rostnagel.png",
+    "schluessel": "mat:rostnagel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_russ.png",
+    "schluessel": "mat:russ",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_salzkraut.png",
+    "schluessel": "mat:salzkraut",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_sargnagel.png",
+    "schluessel": "mat:sargnagel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_sauerteig.png",
+    "schluessel": "mat:sauerteig",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_schierling.png",
+    "schluessel": "mat:schierling",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_schlacke.png",
+    "schluessel": "mat:schlacke",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_schneckenschleim.png",
+    "schluessel": "mat:schneckenschleim",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_schwefel.png",
+    "schluessel": "mat:schwefel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_silberstaub.png",
+    "schluessel": "mat:silberstaub",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_sole.png",
+    "schluessel": "mat:sole",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_spinnweb.png",
+    "schluessel": "mat:spinnweb",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_steinsalz.png",
+    "schluessel": "mat:steinsalz",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_sumpfdotter.png",
+    "schluessel": "mat:sumpfdotter",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_talg.png",
+    "schluessel": "mat:talg",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_taubenei.png",
+    "schluessel": "mat:taubenei",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_teer.png",
+    "schluessel": "mat:teer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_tollkirsche.png",
+    "schluessel": "mat:tollkirsche",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_torf.png",
+    "schluessel": "mat:torf",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_torfmoos.png",
+    "schluessel": "mat:torfmoos",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_totenkerze.png",
+    "schluessel": "mat:totenkerze",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_vergessener-brief.png",
+    "schluessel": "mat:vergessener-brief",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_weidenrinde.png",
+    "schluessel": "mat:weidenrinde",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_weihrauch.png",
+    "schluessel": "mat:weihrauch",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_weihwasser.png",
+    "schluessel": "mat:weihwasser",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_wermut.png",
+    "schluessel": "mat:wermut",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_wiegenstroh.png",
+    "schluessel": "mat:wiegenstroh",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_wolfszahn.png",
+    "schluessel": "mat:wolfszahn",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_ziegenmilch.png",
+    "schluessel": "mat:ziegenmilch",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mat_zinnober.png",
+    "schluessel": "mat:zinnober",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  }
+]
