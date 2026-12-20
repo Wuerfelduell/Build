@@ -2,7 +2,7 @@
 // The browser (src/ui, src/world) calls these and renders the state; tests call them directly.
 import {
   ARCHETYPES, EFFECTS, PHASE_LABEL, PROCESS_LABEL, brew, describeLaw, describeObservation, observe, obsKey, stream, vesselById,
-  type Channel, type EffectId, type Experiment, type Outcome, type Phase, type Process, type Step, type World,
+  type Channel, type EffectId, type Experiment, type Weather, type Outcome, type Phase, type Process, type Step, type World,
 } from "../magic/index.ts";
 import { experimentSpace } from "../magic/engine/space.ts";
 import { generateCheckedWorld } from "../magic/solver/identify.ts";
@@ -613,6 +613,13 @@ export function rewardText(r: Request): string {
   return `ein Gefallen (${n} ${n === 1 ? "Münze" : "Münzen"})`;
 }
 
+/** The weather of day d (set at its dawn). Its own stream, so the keeper can be told tomorrow's weather today. */
+export function wetterAm(s: RunState, d: number): Weather {
+  return stream(s.seed, `wetter-${d}`).pick(["clear", "clear", "rain", "mist", "frost", "storm"] as const);
+}
+/** Tomorrow's weather: what the lamps lit today will face in their second night. */
+export const wetterMorgen = (s: RunState): Weather => wetterAm(s, day(s) + 1);
+
 function applyReward(s: RunState, r: Request) {
   const amt = r.reward.amount;
   if (r.reward.kind === "coin") s.coins += amt;
@@ -760,7 +767,6 @@ export function settle(s: RunState, c: GameContent): void {
 export function resolveNight(s: RunState, c: GameContent | null): void {
   const d = day(s);
   digUp(s);
-  const rng = stream(s.seed, `night-${d}`);
   const fogBefore = s.fog, callsBefore = s.fogCalls, backfiresBefore = s.backfires;
   const lostNames: string[] = [];
   let ringOpened: number | null = null;
@@ -866,7 +872,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   for (const m of s.world.materials.filter((x) => x.plant && x.ring <= s.ring)) {
     if ((s.stock[m.id] ?? 0) === 0 && !s.beds.some((b) => b.material === m.id)) { s.stock[m.id] = 1; log(s, `Am Zaun wächst ein Schössling: ${m.name}.`, "info"); }
   }
-  s.weather = rng.pick(["clear", "clear", "rain", "mist", "frost", "storm"] as const);
+  s.weather = wetterAm(s, d);
   if (c) for (let i = 0; i < BALANCE.requestsPerDawn; i++) offerRequest(s, c);
   s.nacht = bericht();
   log(s, `Tag ${d}. ${({ clear: "Klarer Himmel.", rain: "Es regnet.", mist: "Dunst liegt über den Feldern.", frost: "Frost auf den Fenstern.", storm: "Sturm." } as const)[s.weather]}`, "info");
