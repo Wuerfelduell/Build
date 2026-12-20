@@ -25,3 +25,7 @@
 .fact .recipe {font-size:.92rem; color:var(--ink)}
 .fact .observation {border-top:1px dashed var(--line); padding-top:5px; margin-top:2px; font-style:italic}
 .fact:not(.sel):hover {border-left-color:var(--accent)}
+
+/* Theory sentence: the blanks sit in the line like words, so it reads as one sentence ("Rost macht Farbe rot.") */
+.sentence select {min-height:28px; padding:0 4px; font-size:.86rem; border-width:6px; border-image-width:8px; min-width:0; width:auto}
+.sentence {line-height:2.1}
