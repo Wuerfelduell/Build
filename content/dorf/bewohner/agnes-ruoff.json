@@ -126,6 +126,12 @@
       "kind": "complicity",
       "strength": 2,
       "note": "Das Mädchen setzt sich auf der Werkstattschwelle so weit nach links, dass rechts noch einer Platz hat. Für beide langt der Platz, für die Laterne auch."
+    },
+    {
+      "to": "bewohner:elsbeth-reiter",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Elsbeth legt mir die Tücher heiß um die Handgelenke. Beim zweiten Packen zittern die Finger schon weniger."
     }
   ],
   "trust": -25,

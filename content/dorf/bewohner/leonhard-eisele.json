@@ -140,6 +140,12 @@
       "kind": "loyalty",
       "strength": 2,
       "note": "Das Mädel wackelt früh an jedem Laternenpfahl. Bei einem lockeren schlägt es mit dem Handballen genau da an, wo der Schmied die Klammer setzen würde."
+    },
+    {
+      "to": "bewohner:elsbeth-reiter",
+      "kind": "feud",
+      "strength": 2,
+      "note": "Die Wäscherin hat mir eine Zangenbacke blank gescheuert. Jetzt rutscht der Nagel drin wie ein Fisch!"
     }
   ],
   "trust": 10,

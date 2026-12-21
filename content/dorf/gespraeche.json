@@ -120,6 +120,28 @@
     },
     "abschluss": "Wendelin zeigt auf die hintere Bank. Sie ist leer. „Bezahlt“, sagt er. „Von dir. Du weißt nicht womit. Besser so.“"
   },
+  "bewohner:elsbeth-reiter": {
+    "thema": "Fragen, wie das Laken am Steg entzwei ging",
+    "beichte": "Die Stimme meiner Mutter, die kenn ich doch. Und dann ruft sie hinter mir um Hilfe und noch einmal, mitten in den ersten Ruf hinein. Da hab ich geschnitten. Dem Veit hab ich die Kante ausgefranst, noch ehe er sich umgedreht hat.",
+    "abwehr": "Ein Laken, das so oft in der Lauge war, das reißt dir auch ohne Schere.",
+    "erzaehlt": {
+      "die-taschen": "Was die Leut in den Taschen lassen, das gehört mir mitsamt der Tasche.",
+      "der-aermel": "Die Hand, die heut durch Josts Ärmel passt, die hätt früher in seiner gelegen.",
+      "der-schnitt": "Den Riss, den hab ich mit der Schere gemacht, als die Mutter auf einmal mit zwei Mündern rief."
+    },
+    "abschluss": "Elsbeth legt dir die Schere auf die Knie. Mit der Nadel zupft sie Faser um Faser aus deinem Rock, bis ein langer Faden frei ist. „Den da, den halt mir.“ Sie näht eine dritte Schlaufe an das Laken.",
+    "ruf": {
+      "wecken": [
+        "Elsbeth windet den Saum ihres Hemds aus. „Die andere Seite, die hält mir doch wer.“ Du siehst nur ihre Hände.",
+        "„Lass du die Schere zu.“ Elsbeth blinzelt und nimmt dir ganz vorsichtig zwei Finger auseinander.",
+        "Du hältst Elsbeth an der Schulter. „Den Steg, den hab ich unter den Füßen gespürt, bis du gekommen bist.“"
+      ],
+      "vergessen": [
+        "Am Morgen hängt Elsbeth deine Schürze zu den fremden Sachen. Als du sie abnimmst, verlangt sie, dass du ihr das Zeichen im Saum beschreibst.",
+        "Elsbeth reicht dir früh den Kessel mit der heißen Seite voran. Das Tuch um den Griff spart sie auf, bis der Meister kommt."
+      ]
+    }
+  },
   "_zurufe": {
     "_info": "Kurze Zurufe im Vorbeigehen (Sprechblase über dem Kopf). Die Leute sagen Meister oder du. Nach Vertrauen sortiert, nachts eigene.",
     "kalt": [
@@ -589,6 +611,27 @@
       "Wenn du im Morgengrauen bei den Gräbern stehst, hörst du den Alten etwas mit dem Daumennagel sauber kratzen.",
       "Im ersten Grau hörst du Wendelin zwischen den Gräbern immer paarweise zählen.",
       "Früh auf dem Friedhof siehst du im Tau neben jedem Knieabdruck des Fährmanns zwei kleine trockene Kreise."
+    ],
+    "bewohner:elsbeth-reiter#die-taschen": [
+      "Beim ersten Licht rollen am Brunnen kleine grüne Kugeln gegen das Gefälle zu Elsbeth hin.",
+      "Im Morgengrauen zieht die Wäscherin am Brunnen ein nasses Stück Zeug hervor, in dem etwas zappelt.",
+      "Wenn Elsbeth früh den Zuber leert, schwimmt dein verlorener Pfennig obenauf.",
+      "Vor dem ersten Eimer hörst du am Brunnen eine Handvoll Erbsen auf Blech fallen, immer eine mehr.",
+      "Am Brunnen schüttelt Elsbeth bei Tagesanbruch die Schürze aus und aus deiner Tasche fällt ein Faden."
+    ],
+    "bewohner:elsbeth-reiter#der-aermel": [
+      "Mittags siehst du hinter Elsbeths Bettuch eine Hand winken, der das Handgelenk fehlt.",
+      "Unter dem Vordach der Wäscherin kriecht dir am hellen Tag ein Strohhalm den Arm hinauf.",
+      "Tagsüber hält Elsbeth daheim ein Hemd ins Licht, durch das du die Adern sehen kannst.",
+      "Beim Vorübergehen hörst du mittags aus Elsbeths Quartier eine Frau die Daumenbreite eines Mannes bestreiten.",
+      "Im Mittagsschatten vor Elsbeths Lager macht sich eine Faust auf, sobald drinnen die Nadel sticht."
+    ],
+    "bewohner:elsbeth-reiter#der-schnitt": [
+      "Abends klingt es am Rand, als fahre eine Schere ganz dicht an deinem Ohr vorbei.",
+      "Hinter der Wäscherin schlägt im letzten Licht eine Welle gegen eine unsichtbare Bohle.",
+      "Im Abendgrau spannt sich Elsbeths Laken am Rand so straff, dass die Säume summen.",
+      "Ein weißer Zipfel weht bei Sonnenuntergang aus dem Nebel und Elsbeth versteckt beide Hände.",
+      "Wo Elsbeth abends am Rand kniet, zieht sich eine schmale Falte durch das Gras bis ins Weiße."
     ]
   }
 }

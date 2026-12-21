@@ -145,6 +145,12 @@
       "kind": "loyalty",
       "strength": 1,
       "note": "Wendelin schneidet die morschen Enden von seinen alten Tauen ab, ehe er sie an den Stall hängt. Saubere Enden kann der Bub selber flechten. Dafür darf der Alte die erste Milch haben."
+    },
+    {
+      "to": "bewohner:elsbeth-reiter",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Die Reiterin hat den Rest vom Hemdstoff noch. Den wickelt sie mir jedes Mal neu ein, wenn ich ihn wieder nicht mitnehm."
     }
   ],
   "trust": 0,

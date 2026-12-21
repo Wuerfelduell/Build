@@ -137,6 +137,12 @@
       "kind": "loyalty",
       "strength": 5,
       "note": "Der Alte am Brunnen lässt sich den Heimweg beschreiben. Dann sagt er ihn verkehrt herum auf, bis zum Tor zurück. Jost hört erst auf zu zittern, wenn der Alte wieder am Tor ist."
+    },
+    {
+      "to": "bewohner:elsbeth-reiter",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Die Frau am Tor weiß, wie man mir den Schlägel aus der Hand nimmt. Sie stellt einen Eimer hin. Den greif ich von selber."
     }
   ],
   "trust": 10,
