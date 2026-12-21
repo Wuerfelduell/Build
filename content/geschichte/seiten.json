@@ -501,5 +501,71 @@
       "r3-feile"
     ],
     "gesetz": false
+  },
+  {
+    "id": "r4-kerbe",
+    "ring": 4,
+    "fund": "grenze",
+    "titel": "Ganz unten",
+    "text": "„Striche bis über meinen Kopf. Für jeden vor mir … Ich finde eine Stelle ganz unten. Knie mich hin. Das Messer passt genau in einen frischen Schnitt. Ich habe mich schon gezählt. Ich stecke es weg.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r4-kueche",
+    "ring": 4,
+    "fund": "grenze",
+    "titel": "Hinter der Wand",
+    "text": "„Da. Mit dem Stiel quer übers Brett. Ich weiß wieder, wie wir das als Kinder … Wenn Mutter schlief. Du innen, ich barfuß vor dem Fenster. Meine große Schwester. Ich schreibe es hin, solange ich es weiß.“",
+    "after": [
+      "r2-einwand"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r4-kette",
+    "ring": 4,
+    "fund": "grenze",
+    "titel": "Für die nächste Hand",
+    "text": "„Die Kette geht auf. Ich hab sie auf. Jetzt könnte ich das Ding mit nach Hause … Da kratzt es wieder. Ich hänge es ein. Wer nach mir kommt, soll es hier finden. Mit links geht der kleine Haken leichter auf.“",
+    "after": [
+      "r3-kette",
+      "r4-kueche"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r4-kreis",
+    "ring": 4,
+    "fund": "werkstatt",
+    "titel": "Eine im Haus",
+    "text": "„Wo ist die Zeile. Moorweg. Hier. Ich kratze den Kreis fort. Ein Strich für dich. Einer. Die Feder geht durchs Papier bis auf die Bank. Ich lasse die Tür der Werkstatt auf. Den Zettel lege ich unter den Löffel.“",
+    "after": [
+      "r4-kette",
+      "r3-widerruf"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r4-licht",
+    "ring": 4,
+    "fund": "laterne",
+    "titel": "Wieder am Moorweg",
+    "text": "„Zweimal um den kleinen Finger. Die Öse. Ich kriege sie noch zu. Neue Scheibe. Jetzt brennt sie wieder hier, wo ich sie dir … Wer morgen an meiner Bank steht, hat noch Zeit. Die Lampe bleibt bei dir.“",
+    "after": [
+      "r4-kreis"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r4-antwort",
+    "ring": 4,
+    "fund": "grenze",
+    "titel": "Am vierten Platz",
+    "text": "„Den Löffel links. Du weißt noch. Jetzt sitze ich hier und habe den ganzen Weg geübt, was ich … Du schiebst mir den Teller hin. Ich habe dich gehört. Damals am Fenster. Ich habe dich gehört.“",
+    "after": [
+      "r4-licht"
+    ],
+    "gesetz": false
   }
 ]
