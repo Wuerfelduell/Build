@@ -105,6 +105,76 @@
     "ordner": "public/art/kampf"
   },
   {
+    "datei": "kre_bienenkorb_angriff_01.png",
+    "schluessel": "kre:bienenkorb_angriff_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_bienenkorb_angriff_02.png",
+    "schluessel": "kre:bienenkorb_angriff_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_bienenkorb_angriff_03.png",
+    "schluessel": "kre:bienenkorb_angriff_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_bienenkorb_geheilt.png",
+    "schluessel": "kre:bienenkorb_geheilt",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_bienenkorb_getroffen.png",
+    "schluessel": "kre:bienenkorb_getroffen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_bienenkorb_lauern_01.png",
+    "schluessel": "kre:bienenkorb_lauern_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_bienenkorb_lauern_02.png",
+    "schluessel": "kre:bienenkorb_lauern_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_bienenkorb_zerfall_01.png",
+    "schluessel": "kre:bienenkorb_zerfall_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_bienenkorb_zerfall_02.png",
+    "schluessel": "kre:bienenkorb_zerfall_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_bienenkorb_zerfall_03.png",
+    "schluessel": "kre:bienenkorb_zerfall_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
     "datei": "kre_ertrunkene_angriff_01.png",
     "schluessel": "kre:ertrunkene_angriff_01",
     "b": 32,

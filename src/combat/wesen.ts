@@ -214,6 +214,17 @@ export const BESTIARY: readonly KindDef[] = [
     ],
   },
 
+  // Den ersten Schwarm mit Rauch ausräuchern, ehe sich die Waben schließen. Die Kruste danach mit Öffnen brechen.
+  {
+    id: "bienenkorb", name: "der Bienenkorb", strike: "Wabenstich", rings: [1, 2], hp: 1.07, dmg: 0.8,
+    intro: "Ein Strohkorb hängt frei in der Luft, und aus dem Flugloch ruft einer nach seiner Frau.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { ruf: 3 }, text: "" },
+      { at: 0.58, shift: "wake", behaviours: { haut: 3 }, text: "Von innen verklebt {name} das Flugloch mit Wachs. Jetzt hörst du den Mann nur noch klopfen." },
+      { at: 0.23, shift: "grow", behaviours: { schlag: 2, zehren: 3 }, text: "Unten platzt {name} auf. Die Bienen tragen Strohhalme zwischen den Beinen." },
+    ],
+  },
+
   // ---------- Bosses: one per ring, three phases each ----------
   {
     id: "flutmutter", name: "die Flutmutter", strike: "Schlammwelle", rings: [0, 0], boss: true, hp: 2.2, dmg: 1.1,
