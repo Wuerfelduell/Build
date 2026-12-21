@@ -17,6 +17,7 @@
     "kampf": "node --experimental-transform-types --no-warnings tools/kampf-cli.ts",
     "loesbar": "node --experimental-transform-types --no-warnings tools/loesbar-cli.ts",
     "lauf": "node --experimental-transform-types --no-warnings tools/lauf-cli.ts",
+    "pruefstand": "node --experimental-transform-types --no-warnings tools/pruefstand-cli.ts",
     "anliegen": "node --experimental-transform-types --no-warnings tools/anliegen-cli.ts",
     "einstieg": "node --experimental-transform-types --no-warnings tools/einstieg-cli.ts",
     "check:dorf": "node src/dorf/check-cli.ts",
