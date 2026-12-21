@@ -614,5 +614,114 @@
         "bewohner:agnes-ruoff"
       ]
     }
+  },
+  {
+    "id": "die-hand-am-schwur",
+    "domain": "body",
+    "ring": 3,
+    "symptoms": [
+      "Meine Rechte steht seit dem Eid vor Gericht in der Luft. Leg ich mich hin, zeigt sie zum stillen Dorf.",
+      "Ich krieg die Schwurfinger nicht auseinander. Die anderen drei arbeiten weiter, auch im Schlaf.",
+      "Ich hab vor dem Richter die Hand gehoben. Er hat die Sitzung vertagt. Mein Arm wartet seitdem."
+    ],
+    "details": [
+      "Neben dem Gericht steht ein steinerner Arm. Eine alte Binde von mir hängt dran.",
+      "Am Handgelenk zeichnet sich der Knoten ab, obwohl die Binde draußen ist.",
+      "Ich hab geschworen, dass alle liegen geblieben sind, die ich für tot erklärt hab. Einer von denen hat im Saal gehustet."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "mend",
+        "ward"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Die Binde muss trocken bleiben. Nichts Flüssiges auf die Hand."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "shrine",
+      "name": "der Schwurstein",
+      "nameTo": "zum Schwurstein",
+      "nameAt": "am Schwurstein",
+      "ring": 3,
+      "task": "fetch_material",
+      "materialTag": "ash",
+      "goal": "Aus der Mulde unter dem steinernen Arm etwas Asche der verbrannten Eidesformeln mitnehmen.",
+      "directions": [
+        "Hinter dem Gericht am Wasserbecken vorbei. Im Becken liegt eine leere Robe.",
+        "Der Weg endet an einem Sockel mit fünf Furchen. Der Arm ragt knapp über den Flieder."
+      ],
+      "atDestination": "Der Stein fühlt deinen Puls. In der Mulde kräuseln sich verkohlte Blätter. Ein Mundabdruck in der Asche bewegt sich und spricht den Eid mit einer Änderung. Er sagt deinen Namen."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Der Arm geht voraus. Agnes folgt ihm steif durch das Tor. Am nächsten Tag hat der steinerne Arm draußen eine zweite Hand, die ihm den Puls nimmt."
+    },
+    "outcomes": {
+      "sever": "Die Binde springt auf, Agnes senkt die Hand. Der Eid läuft draußen zu Ende. Zum Schluss hustet wieder einer.",
+      "mend": "Die Finger werden einzeln beweglich. Agnes prüft jeden am eigenen Handgelenk. Am letzten fühlt sie unter der Haut einen harten Knoten.",
+      "ward": "Der Ruf des Gerichts erreicht nur noch die Binde. Agnes kann den Arm senken. Sie wickelt die Asche in ein Tuch und stellt es aufrecht ins Regal."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:agnes-ruoff"
+      ]
+    }
+  },
+  {
+    "id": "der-abzug",
+    "domain": "body",
+    "ring": 3,
+    "symptoms": [
+      "Mir haben sie vor Gericht einen Zoll abgezogen. Ich hab gedacht, vom Stoff. Jetzt komm ich nicht mehr ans oberste Brett.",
+      "Ich bin seit dem Spruch jeden Morgen einen Daumen kleiner. Mein Kleid schleift schon in der Asche.",
+      "Mein Kopf passt unter den Backschieber, ohne Bücken. Der Richter sagt, es fehlen noch zwei Zoll."
+    ],
+    "details": [
+      "Auf der Messlatte sitzt der Strich im Holz. Wenn ich ihn anseh, rutscht er ein Stück tiefer.",
+      "Der Schemel vorm Ofen wächst im selben Maß.",
+      "Ich hab beim Abwiegen den Daumen auf die Waage gelegt. Für die Alten. Damit's ein bissel mehr wird."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Kunigunde muss auf den Schemel steigen. Als der wieder wächst, rutscht sie ab und verstaucht sich beide Handgelenke. Das Brot bleibt im Ofen."
+    },
+    "outcomes": {
+      "anchor": "Der Strich hält. Kunigunde sägt den Schemel zurecht. Die abgesägten Stücke setzt sie jeden Morgen probeweise unter die Schuhe.",
+      "reveal": "Die Messlatte trägt auf der Rückseite ihr richtiges Maß. Kunigunde stellt sich daran und streckt sich. Dem Schreiber reicht sie jetzt bis über den Hut.",
+      "ward": "Der Abzug trifft nur noch die Schürze. Kunigunde holt sie unter dem Tisch hervor und bindet sie einer Puppe um."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 6
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
   }
 ]

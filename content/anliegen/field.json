@@ -784,5 +784,113 @@
         "bewohner:walburga-imhof"
       ]
     }
+  },
+  {
+    "id": "der-zehnte-schatten",
+    "domain": "field",
+    "ring": 3,
+    "symptoms": [
+      "Vom stillen Dorf her holen sie den Zehnten bei mir. Die Männer nehmen nur den Schatten der Ernte.",
+      "Jede zehnte Pflanze steht mittags ohne Schatten da. Beim Ausziehen hab ich bloß die Blätter in der Hand.",
+      "Ich seh am Zehnthaus unsere Ernte schwarz an der Wand hängen. Hier im Beet wird sie hohl."
+    ],
+    "details": [
+      "Der Einnehmer trägt keinen Sack. Er klappt eine weiße Tafel auf.",
+      "Gestern hab ich den Korb im Dunkeln gefüllt. Darin ist alles fest geblieben.",
+      "Die erste Reihe hab ich selber angegeben. Die andern hat er dazugezählt."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "repel",
+        "ward"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "day",
+        "clues": [
+          "Mittags fällt der kurze Schatten auf seine Tafel. Geh bei Tag hin."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "ruin",
+      "name": "das ausgebrannte Zehnthaus",
+      "nameTo": "zum ausgebrannten Zehnthaus",
+      "nameAt": "am ausgebrannten Zehnthaus",
+      "ring": 3,
+      "task": "witness",
+      "goal": "Beim Einheben des Zehnten beobachten, wohin der Einnehmer die gefüllte Tafel trägt.",
+      "directions": [
+        "Geh vom Pranger bergab bis zum Rad mit den neun Speichen.",
+        "Beim steinernen Kornmaß biegt der Weg ab. Die schwarze Mauer dahinter ist stehen geblieben."
+      ],
+      "atDestination": "Der Einnehmer dreht die Tafel um und streicht die Schatten an die Mauer. Auf der Rückseite hängt ein Feld kopfüber. Dort zieht eine zweite Walburga die vollen Rüben aus dem Himmel."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Die Wand am Zehnthaus wird schwarz bis unter den Giebel. Über den hohlen Rüben steht der Nebel so dicht, dass Walburga die eigene Hand erst sieht, als sie ihr Gesicht berührt."
+    },
+    "outcomes": {
+      "reveal": "Auf der Tafel steht unter dem Ruß „schon entrichtet“. Walburga holt die Ernte ein. Jede zehnte Rübe trägt den Stempel mitten im Fleisch.",
+      "repel": "Die Schatten schnellen von der Wand heim ins Beet. Walburga braucht Jost, um die dicksten Rüben zu ziehen. An einer hängt noch die Tafel.",
+      "ward": "Die Tafel bleibt weiß. Der Einnehmer lässt statt der Ernte den Schatten seines eigenen Huts an der Wand. Der Hut sitzt ihm plötzlich zu tief."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-ernte-von-nie",
+    "domain": "field",
+    "ring": 3,
+    "symptoms": [
+      "Mir ist ein Sack Korn zugesprochen worden von einem Acker, den es nie gab. Beim Mahlen verschwindet dafür mein eigenes Mehl.",
+      "Jedes fremde Korn, das ich in die Handmühle werf, kostet mich eine Handvoll Vorrat.",
+      "Seit ich das Korn vom Gericht angenommen hab, wird der Mehlkasten bei jedem Drehen leerer. Sogar der Boden schimmert schon durch."
+    ],
+    "details": [
+      "Im Bescheid steht, ich hätte auf dem Acker als Kind gespielt. Ich seh die Schaukel noch genau.",
+      "Walburga kennt das Stück Land. Sie sagt, dort war schon immer der Abgrund.",
+      "Unter der Mühle liegt ein einzelnes Korn. Leg ich's weg, rieselt Mehl zurück."
+    ],
+    "needs": {
+      "anyOf": [
+        "purify",
+        "sever",
+        "preserve"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Kunigunde leert den Sack in den Abgrund. Sie kommt mit einer Handvoll Schaukelstrick zurück und macht die Backstube für den Tag zu."
+    },
+    "outcomes": {
+      "purify": "Die fremden Körner zerfallen zu Spreu. Aus dem Kasten staubt ihr eigenes Mehl hoch. Mittendrin liegt der Abdruck von zwei nackten Fersen.",
+      "sever": "Die Handmühle dreht leer, der Vorrat bleibt. Kunigunde kann sich noch ans Schaukeln erinnern. Wer geschoben hat, weiß sie nimmer.",
+      "preserve": "Das eigene Mehl bleibt bis auf die letzte Krume erhalten. Vom fremden Korn backt Kunigunde einen Laib, der auf dem Blech nur von der Seite zu sehen ist."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
   }
 ]

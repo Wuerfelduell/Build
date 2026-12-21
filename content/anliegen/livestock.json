@@ -678,5 +678,113 @@
         "bewohner:walburga-imhof"
       ]
     }
+  },
+  {
+    "id": "das-begrabene-gespann",
+    "domain": "livestock",
+    "ring": 3,
+    "symptoms": [
+      "Meine Ochsen ziehen die ganze Nacht an einem Pflug, der unter dem Friedhof vom stillen Dorf liegt.",
+      "Ich schirr die Ochsen ab. Am Morgen ist der ganze Stall eine Furche. Am Ende steht ein Grabstein.",
+      "Ich hab dem Gericht zwei Ochsen geliehen. Die stehen wieder hier, aber das Joch zieht sie noch immer zum Grab des Henkers."
+    ],
+    "details": [
+      "Der Henker wollte, dass sie ihm sein Grab pflügen. Für Geld machen die Leut viel.",
+      "Der Pflug ist mit ihm unter die Erde gekommen. Die Leinen hat man oben vergessen.",
+      "Wenn ich mich auf die Deichsel setz, bleiben die Ochsen stehen. Dann zieht's an mir."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "anchor",
+        "ward"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Einmal hat der Pflug nach meinem Ring geschnappt. Nimm nichts aus Metall mit ans Grab."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "grave",
+      "name": "das Pfluggrab",
+      "nameTo": "zum Pfluggrab",
+      "nameAt": "am Pfluggrab",
+      "ring": 3,
+      "task": "place_item",
+      "goal": "Das Gefertigte zwischen die beiden Leinen am Fuß des Grabes legen.",
+      "directions": [
+        "Vom Gerichtsplatz gehst du an der niedrigen Mauer mit den ausgesparten Köpfen entlang.",
+        "Hinter der geknickten Eibe liegt ein Grab quer zu allen andern. Zwei Lederriemen führen hinein."
+      ],
+      "atDestination": "Die Leinen stehen straff. Unter der Grasnarbe schiebt ein Mann die Pflugschar mit beiden Händen zurück in die Erde. Bei jedem Zug kommt er eine Handbreit näher ans Tageslicht."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Walburga greift nach den Leinen. Die Ochsen kommen ohne sie zurück. Im Stall endet eine saubere Furche genau an der Stelle, wo sie immer stand."
+    },
+    "outcomes": {
+      "sever": "Die Leinen schnellen unter die Erde. Im Stall stehen die Ochsen schief vor Müdigkeit. Am Morgen hat Walburga ihnen das Joch zu Brennholz gemacht.",
+      "anchor": "Der Pflug bleibt im Grab stecken. Walburga findet beim Ausmisten einen winzigen Acker im Stroh. Die Ochsen steigen vorsichtig darüber.",
+      "ward": "Vor dem Stall endet die Furche. Draußen geht ein Mann mit dem Joch auf den Schultern allein im Kreis. Walburga hält das Gatter zu."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-ziege-als-zeugin",
+    "domain": "livestock",
+    "ring": 3,
+    "symptoms": [
+      "Meine Schecke soll vor Gericht aussagen. Seit dem Aufruf meckert sie bloß noch „schuldig“.",
+      "Ich hab die Ziege gefragt, ob sie Heu will. Da hat sie den Eid aufgesagt, mit erhobenem Fuß.",
+      "Wenn ich die Schecke streichle, sagt sie alles, was ich hinterm Stall angestellt hab. Einer schreibt draußen mit."
+    ],
+    "details": [
+      "Die Vorladung hat sie aufgefressen. Den Zipfel mit dem Siegel hab ich noch.",
+      "An der Stelle, wo mein Name stand, hat sie am längsten gekaut.",
+      "Wenn sie wiederkäut, fängt sie von vorne an. Diesmal war der Schmied auch dabei."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "silence",
+        "forget"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Ein Schreiber steht vor dem Stall und liest der Ziege das Protokoll vor. Kaspar bietet ihm einen ganzen Bund Vorladungen zum Verfüttern an."
+    },
+    "outcomes": {
+      "purge": "Ein zerknittertes Blatt fällt in den Trog. Die Schecke blökt. Kaspar liest den Namen, nimmt das Blatt und kaut selber eine Weile daran.",
+      "silence": "Die Ziege macht den Mund auf und zu. Der Schreiber hebt ratlos die Feder. Kaspar übersetzt sehr frei zu seinen Gunsten.",
+      "forget": "Die Schecke vergisst den Eid. Als der Schreiber zum zweiten Mal ansetzt, frisst sie ihm die ganze Mappe weg."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
   }
 ]

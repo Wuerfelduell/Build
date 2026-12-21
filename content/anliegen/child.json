@@ -707,5 +707,99 @@
         "bewohner:walburga-imhof"
       ]
     }
+  },
+  {
+    "id": "das-recht-auf-morgen",
+    "domain": "child",
+    "ring": 3,
+    "symptoms": [
+      "Laut Gericht hat mein Bub keinen morgigen Tag. Sein Frühstück steht früh noch da, und er weiß nichts vom Aufstehen.",
+      "Für Kaspar ist seit dem Spruch vom stillen Dorf immer noch gestern. Er fragt jeden Abend, ob er morgen Geburtstag hat.",
+      "Mein Junge packt den Beutel für morgen. Jeden Abend denselben Kanten hinein. Der wird alt, der Bub merkt's nicht."
+    ],
+    "details": [
+      "Am Kalender ist hinter seinem Geburtstag ein Stück ausgeschnitten.",
+      "Wenn ich ihm erzähl, was wir vorhaben, kann er den Satz nicht zu Ende hören.",
+      "Ich hab vor Gericht gesagt, er soll mir immer so bleiben. So sagt man halt."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "quicken",
+        "ward"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Beim ersten Hahnenschrei schaut er kurz auf. Da hört er mich noch."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Die Lücke im Kalender wird so breit wie das Fenster. Am Morgen steht dort der Nebel von gestern, obwohl die Laternen die Nacht gehalten haben."
+    },
+    "outcomes": {
+      "open": "Ein weiterer Tag klappt im Kalender auf. Kaspar verschläft den halben Geburtstag. Walburga lässt ihn und hält die Suppe warm.",
+      "quicken": "Der Bub erzählt beim Frühstück alle verpassten Tage auf einmal. Beim letzten Satz ist seine Stimme ein kleines Stück tiefer.",
+      "ward": "Der ausgeschnittene Tag bleibt draußen hinterm Fenster. Kaspar wacht auf und fragt, ob er heute länger wegbleiben darf. Walburga sagt ja, ehe er fertig ist."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-bruder-im-spruch",
+    "domain": "child",
+    "ring": 3,
+    "symptoms": [
+      "Seit die Herren im stillen Dorf uns gezählt haben, muss ich Kaspars Platz für zwei decken. Ohne den zweiten Teller kriegt er keinen Bissen herunter.",
+      "Mein Bub teilt sein Essen mit einem Bruder, den ich nur aus dem Urteil kenn.",
+      "Ich hab einen Sohn. Beim Aufruf vor Gericht haben zwei geantwortet. Jetzt muss Kaspar immer für den andern mitreden."
+    ],
+    "details": [
+      "Im Spruch steht zweimal derselbe Vorname. Die Tinte ist einmal frisch.",
+      "Wenn ich den zweiten Teller umdreh, sagt der Bub mit fremder Stimme, er sei gleich fertig.",
+      "Jost hat für beide einen Löffel geschnitzt. Das ging mir am nächsten."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "bind",
+        "calm"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Zwei Jungen stehen in der Tür, jeder mit einem halben Brot. Walburga lässt beide herein und setzt sich zwischen sie. Jetzt wartet draußen noch einer."
+    },
+    "outcomes": {
+      "reveal": "Unter der frischen Tinte steht „als Zeuge“. Kaspar ist zweimal aufgerufen worden. Den zweiten Löffel behält er für den Tag, an dem er sich selbst besuchen kommt.",
+      "bind": "Beide Antworten kommen endlich aus einem Mund. Kaspar isst den zweiten Teller auch noch leer. Walburga traut sich zum ersten Mal darüber zu lachen.",
+      "calm": "Die fremde Stimme sagt satt und müde „Danke“. Kaspar darf den Tisch verlassen. Den zweiten Platz räumt Jost erst ab, als alle schlafen."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
   }
 ]

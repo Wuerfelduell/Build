@@ -747,5 +747,105 @@
         "bewohner:leonhard-eisele"
       ]
     }
+  },
+  {
+    "id": "die-pfaendung",
+    "domain": "house",
+    "ring": 3,
+    "symptoms": [
+      "Sie holen unser Haus über die Brücke. Stück für Stück. Heut fehlt schon die Ecke beim Bett.",
+      "Wenn draußen beim Gericht ein Balken über den Steg geht, fällt mir hier der Lehm von der Wand.",
+      "Ich hab unsern First auf der Brücke erkannt. Am Zapfen. Dabei steht er noch … hier. Fast."
+    ],
+    "details": [
+      "Ich hab die Hölzer vom Gericht damals nummeriert. Die Nummern sind jetzt bei uns.",
+      "Mit jeder Zahl geht einer über die Brücke. Ohne Gesicht, aber tragen kann er.",
+      "Die Frau hat den Balken beim Bett umgedreht. Seither suchen sie die Nummer."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "ward",
+        "sever"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "bridge",
+      "name": "die Pfändersbrücke",
+      "nameTo": "zur Pfändersbrücke",
+      "nameAt": "auf der Pfändersbrücke",
+      "ring": 3,
+      "task": "place_item",
+      "goal": "Das Gefertigte am leeren Zapfenloch des ersten Brückenbalkens anbringen.",
+      "directions": [
+        "Am letzten Haus des stillen Dorfs links zur Steinrinne, dann genau zwölf Schritte bis zur Linde.",
+        "Unter der Linde steht ein Schragen mit zwei Sägen. Dort beginnt der Steg mit den weißen Zahlen."
+      ],
+      "atDestination": "Der Steg besteht aus lauter Zimmerdecken. Unter der ersten isst eine Familie zu Abend. Durchs Zapfenloch siehst du Jost, der mit beiden Händen die Decke stützt und zu dir heraufsieht."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Der letzte Träger geht mit dem First über die Brücke. Jost steht auf dem nackten Lehm und hält beide Hände hoch, bis Walburga ihn heruntersetzt."
+    },
+    "outcomes": {
+      "anchor": "Die Balken sitzen fest in den Wänden. Jost stemmt sich noch einmal dagegen. Dann stellt er sich in die Ecke beim Bett und lässt endlich die Arme hängen.",
+      "ward": "Die Träger gehen ohne Holz über die Brücke. An der letzten Nummer bleibt einer stehen. Jost gibt ihm einen Span. Das genügt.",
+      "sever": "Die Zahlen lösen sich vom Holz und marschieren allein zum Gericht. Jost darf die Kerben behalten. Die vom Großwerden streicht er mit dem Daumen nach."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:jost-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-unbewohnte-stube",
+    "domain": "house",
+    "ring": 3,
+    "symptoms": [
+      "Das Gericht hat meine Schänke für unbewohnt erklärt. Jetzt klappt mir jeder Stuhl zusammen, sobald einer sitzt.",
+      "Ich hab zwölf Gäste in der Stube und laut Bescheid keinen. Die Dielen lassen ihnen schon die Füße durch.",
+      "Seit dem Anschlag vom Gericht geht man bei mir durch den Tisch, wenn man nicht aufpasst. Die Zeche bleibt aufrecht."
+    ],
+    "details": [
+      "Die Münzen liegen ordentlich oben. Legt einer die Hand dazu, ist sie unterm Brett.",
+      "Einen Gast haben sie im Bescheid übersehen. Der sitzt seit gestern ganz bequem und rückt nicht, der Schuft.",
+      "Ich hab die Stube selber leer gemeldet. Wegen der Abgabe. Leer war sie ja, kurz vorm Aufsperren."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "bind",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Gerlinde räumt die Bänke auf die Gasse. Auf der Tür steht jetzt dein Name als einziger Gast. Am Morgen bringt der Schreiber die Rechnung."
+    },
+    "outcomes": {
+      "reveal": "Unter dem Anschlag wird die Uhrzeit lesbar. Gerlinde lässt den Schreiber die Öffnungszeit dazusetzen. Seither fliegen die Gäste beim letzten Ruf von ganz allein hinaus.",
+      "bind": "Mit der ersten Münze haftet jeder Gast wieder fest am Sitz. Gerlinde muss zum Feierabend das Wechselgeld bis auf den letzten Heller herausgeben.",
+      "ward": "Der Bescheid hält nur noch draußen an der Tür. Drinnen trägt das Holz. Vor der Tür kann jetzt jeder durch die leeren Fässer laufen."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 6
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
   }
 ]
