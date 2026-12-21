@@ -1,0 +1,71 @@
+[
+  {
+    "id": "traum-01",
+    "ring": 0,
+    "nebelAb": 2,
+    "text": "Unter deiner Werkbank sitzt ein alter Mann und versetzt die Lade nach links. Du reichst ihm die Schrauben. Für jede, die er eindreht, fällt oben ein Zahn in deine Schürze.",
+    "bezug": "seite:r0-die-linke"
+  },
+  {
+    "id": "traum-02",
+    "ring": 0,
+    "nebelAb": 3,
+    "text": "Du trägst den Eimer vom Brunnen in die Küche. Das Wasser steht bis zum Rand. Mitten auf dem Weg schlägt unten im Eimer eine Glocke, und dir wird der Arm um ein Haus leichter.",
+    "bezug": "bewohner:ambros-zehnder"
+  },
+  {
+    "id": "traum-03",
+    "ring": 0,
+    "nebelAb": 4,
+    "text": "Beim Melken hörst du den Buben pfeifen. Die Ziege dreht dir das Ohr zu. Ganz hinten im Ohr steht auf einer nassen Wiese der Bub und winkt, du sollst näher kommen.",
+    "bezug": "bewohner:kaspar-imhof"
+  },
+  {
+    "id": "traum-04",
+    "ring": 0,
+    "nebelAb": 5,
+    "text": "In der Schänke bestellst du eine Suppe. Der Alte an deinem Platz schiebt dir seinen leeren Teller hin. Auf dem Boden aus Zinn läuft sein Mund noch immer um den letzten Bissen herum.",
+    "bezug": "bewohner:gerlinde-haas"
+  },
+  {
+    "id": "traum-05",
+    "ring": 0,
+    "nebelAb": 3,
+    "text": "Die Schaukel steht still. Du gehst unter dem nassen Brett hindurch, aufrecht und mit Hut. Als du dich umdrehst, baumelt dein Bett an den beiden Seilen."
+  },
+  {
+    "id": "traum-06",
+    "ring": 0,
+    "nebelAb": 6,
+    "text": "Du ziehst der Ertrunkenen einen Halm aus dem Haar. Am anderen Ende hängt der Pfropfen deines Waschzubers. Aus dem Abfluss ruft es ärgerlich, du sollst ihn wieder hineinstecken.",
+    "bezug": "wesen:ertrunkene"
+  },
+  {
+    "id": "traum-07",
+    "ring": 0,
+    "nebelAb": 4,
+    "text": "Für jeden Gast drückst du einen Finger in den Teig. Im Ofen gehen die Mulden auf. Durch die tiefste siehst du die Bäckerin von unten auf der Ofenbank sitzen.",
+    "bezug": "bewohner:kunigunde-pfister"
+  },
+  {
+    "id": "traum-08",
+    "ring": 0,
+    "nebelAb": 7,
+    "text": "Vor der Werkstatt wartet ein alter Mann, die Feder links hinterm Ohr. Du öffnest ihm. Er zeichnet einen Kreis um deine Füße und ruft nach hinten, hier wohne niemand mehr.",
+    "bezug": "seite:r0-kreis"
+  },
+  {
+    "id": "traum-09",
+    "ring": 0,
+    "nebelAb": 5,
+    "text": "Du kniest vor dem Pfahl und zählst die Stundenstriche. Als du aufstehst, stehen deine Knie noch im Lehm. Gleich daneben kniet schon das nächste Paar.",
+    "bezug": "seite:r0-stunden"
+  },
+  {
+    "id": "traum-10",
+    "ring": 0,
+    "nebelAb": 8,
+    "text": "Das Wollkind zieht dir einen Faden aus dem Ärmel. Du läufst, bis der ganze Rock aufgetrennt ist. Jetzt hängt der Faden vorn an deiner Zunge und es kichert.",
+    "bezug": "wesen:wollkind"
+  }
+]
