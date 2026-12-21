@@ -285,5 +285,167 @@
         "bewohner:kunigunde-pfister"
       ]
     }
+  },
+  {
+    "id": "die-nase-im-lager",
+    "domain": "body",
+    "ring": 1,
+    "after": [
+      "der-fremde-geruch"
+    ],
+    "symptoms": [
+      "Seit mir die fremden Gerüche nachgelaufen sind, riech ich mich selber nur noch draußen bei den Köhlern.",
+      "Mein eigener Geruch geht spazieren. Gestern ist er mir vom Kohlenplatz her entgegengekommen.",
+      "Ich bin meiner Nase bis ans Tor nach. Draußen sitzt einer am Meiler und riecht nach mir, bis auf den Brandfleck am Ärmel."
+    ],
+    "details": [
+      "Der Köhler hat bei uns die Säcke geflickt. Er hat mich immer an der Krume im Haar erkannt.",
+      "Wenn der Köhler draußen hustet, schmeck ich hier in der Backstube den Ruß.",
+      "Ich hab ihm meinen alten Kittel gelassen. Damit er sich an was hält, hab ich gesagt. Eigentlich wollt ich, dass er bleibt."
+    ],
+    "needs": {
+      "anyOf": [
+        "bind",
+        "purify",
+        "lure"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "camp",
+      "name": "der kalte Kohlenplatz",
+      "nameTo": "zum kalten Kohlenplatz",
+      "nameAt": "am kalten Kohlenplatz",
+      "ring": 1,
+      "task": "find_person",
+      "goal": "Den Köhler im alten Backkittel zwischen den Meilern aufspüren und nach dem Geruch fragen.",
+      "directions": [
+        "Beim gespaltenen Backtrog hinter den letzten Höfen zweigt der Kohlweg ab.",
+        "Die schwarzen Fußstapfen führen bis zur Birke mit der angekohlten Rinde. Dahinter steht seine Hütte."
+      ],
+      "atDestination": "Im Kittel kauert ein alter Mann. Am Kragen schnuppert eine kleine Nase aus Ruß. Er hält sie zu und sagt ganz leise „Sie hat mich doch wiedergefunden.“"
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Kunigunde folgt der Spur über den Zaun. Der letzte warme Laib im Fenster riecht nach gelöschter Kohle."
+    },
+    "outcomes": {
+      "bind": "Die Nase zerfällt. Kunigunde riecht sich wieder und trägt dem Köhler von nun an Brot ans Tor. Den Weg findet er im Dunkeln.",
+      "purify": "Die Kohle fällt vom Kittel und riecht nur noch nach Holz. Kunigunde erkennt ihren eigenen Ärmel blind. Sie wäscht ihn trotzdem dreimal.",
+      "lure": "Mit jeder Krume auf dem Rückweg wird der vertraute Duft stärker. In der Backstube hängt er endlich wieder an Kunigunde. Hinter ihr steht der Köhler und bittet um das Endstück."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "der-falsche-puls",
+    "domain": "body",
+    "ring": 1,
+    "symptoms": [
+      "Ich fühl an jedem Kranken denselben Puls. Seit dem Besuch am Siechhof auch an der Tür.",
+      "Unter meinen Fingerspitzen schlägt es weiter, wenn ich längst losgelassen hab.",
+      "Ich hab den Puls einer Holzschale genommen. Zweiundsiebzig Schläge. Meiner geht schneller."
+    ],
+    "details": [
+      "Das erste Bett am Siechhof war noch warm. Ich hab in die Mulde gefasst.",
+      "Mit dem Ringfinger kann ich die Schläge unterscheiden. Der war geschient.",
+      "Den Mann im letzten Bett hab ich schon für tot erklärt. Dann ist er aufgestanden."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "calm",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Die Fingerspitzen bleiben trocken. Keine Flüssigkeit, auch kein Tropfen."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Agnes prüft den eigenen Puls, bis ihre Finger taub sind. Beim nächsten Verband braucht sie Kunigunde für den Knoten."
+    },
+    "outcomes": {
+      "sever": "Ein einziger Schlag fährt durch die Schale und spaltet sie. Agnes nimmt deinen Puls. Sie nennt die Zahl und sagt, du sollst dich setzen.",
+      "calm": "Der fremde Schlag wird langsam genug, dass Agnes dazwischen fühlen kann. Den Takt klopft sie beim Untersuchen mit dem Fuß mit.",
+      "ward": "Der Puls bleibt im Holz. Agnes trägt die Schale zum Siechhof zurück und stellt sie ans erste Bett, in Griffweite."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:agnes-ruoff"
+      ]
+    }
+  },
+  {
+    "id": "die-ellenlange-narbe",
+    "domain": "body",
+    "ring": 1,
+    "symptoms": [
+      "Meine Narbe ist seit dem Besuch am Flachshof eine Handbreit länger. Die alte am Ellenbogen.",
+      "Ich hab eine Naht am Arm, die bis zum Ärmelbund weiterläuft. Im Stoff. Mit demselben Garn.",
+      "Beim Ausziehen zieht mir der Rock am Ellenbogen. Haut und Leinen hängen an einem Faden."
+    ],
+    "details": [
+      "Ich hab dort eine offene Naht mit dem Mund abgebissen. Am Hemd einer Frau.",
+      "Der Faden läuft nur weiter, wenn einer an der Spindel dreht.",
+      "Am Morgen war der zweite Ärmel an der Matratze fest. Ich musste ihn lassen."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "sever",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Das Garn quillt auf, sobald es nass wird. Gib mir was Trockenes."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Agnes schneidet sich aus dem Rock. Aus den Ärmeln näht sie zwei Beutel für Verbandszeug und schickt dich fort, als du den Knoten halten willst."
+    },
+    "outcomes": {
+      "mend": "Die Narbe schließt sich am alten Ende. Auf dem Ärmel bleibt ein feiner roter Strich. Agnes misst damit Verbände ab.",
+      "sever": "Der Rock fällt ab und steht von allein neben dem Bett. Agnes legt ihn hin, bevor sie sich selber schlafen legt.",
+      "reveal": "Im Faden läuft eine winzige Spindel mit. Agnes hebt sie mit der Pinzette heraus. Auf ihrer Handfläche spinnt sie noch eine Elle Haut."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:agnes-ruoff"
+      ]
+    }
   }
 ]

@@ -538,5 +538,99 @@
         "bewohner:kunigunde-pfister"
       ]
     }
+  },
+  {
+    "id": "die-kartoffelgrube",
+    "domain": "field",
+    "ring": 1,
+    "symptoms": [
+      "Ich greif in die Kartoffelgrube am Randhof und komm mit der eigenen Hand zusammen. Von unten.",
+      "Wenn ich nach den Erdäpfeln lang, schiebt mir eine Hand dieselben zurück. Mit meiner Warze am Daumen.",
+      "Ich hab den ersten Korb noch rausgekriegt. Jetzt hält mich unten in der Grube meine eigene Hand fest."
+    ],
+    "details": [
+      "Oben im Deckel fehlt ein Brett. Durch den Spalt seh ich meinen Nacken.",
+      "Jost hat den Deckel abgehoben. Ich hab unten geschrien, sagt er.",
+      "Die Grube ist tief genug für einen Korb. Stell ich ihn hinein, seh ich einen zweiten drunter."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "sever",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Die Grube säuft schon ab. Lass alles Flüssige weg."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Walburga zieht mit aller Kraft. Sie kommt allein nach Hause, beide Handgelenke blau von ihren eigenen Fingern."
+    },
+    "outcomes": {
+      "open": "Der Boden klappt zur Seite. Walburga steigt über eine kurze Treppe an den zweiten Korb. Die Kartoffeln darin sind schon geschält.",
+      "sever": "Die Hände lassen los. Im Korb liegen zwei Hälften derselben Knolle, jede mit dem Schnitt nach außen. Walburga setzt sie getrennt.",
+      "reveal": "Ein blankes Blech teilt die Grube schräg entzwei. Walburga dreht es um und erntet fertig. Auf der Rückseite sieht sie sich noch arbeiten."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-bettelbohnen",
+    "domain": "field",
+    "ring": 1,
+    "symptoms": [
+      "Die Bohnen vom Waisenhof rufen mir „Gib“ nach. Jede Schote einzeln.",
+      "Ich hab eine Schürze voll Bohnen heimgetragen. Jetzt betteln sie mich um Brot an.",
+      "Wenn ich eine Schote vom Randfeld aufbreche, strecken sich sechs kleine Händchen raus. Ich hab alle wieder zugemacht."
+    ],
+    "details": [
+      "Eine Krume in der Schürze hat für den ganzen Heimweg gereicht.",
+      "Am Hof steht noch die lange Bank, wo sie zum Essen angestanden sind.",
+      "Ich hab damals das Endstück immer selber gegessen. Das war mein Lohn fürs Austragen."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "silence",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Kunigunde verfüttert den ersten Laib an die Bohnen. Den zweiten lässt sie verbrennen. Als du kommst, kehrt sie dir den Rücken zu."
+    },
+    "outcomes": {
+      "calm": "Die kleinen Fäuste schließen sich zum Schlaf. Kunigunde streicht die Schoten aus und hebt die dickste für die Aussaat auf.",
+      "silence": "Es wird still in der Schürze. Beim Auslesen legen sich die Bohnen zu einem kleinen offenen Kreis. Kunigunde legt ihr Endstück hinein.",
+      "ward": "Die Hände kommen nicht mehr durch die Schale. Kunigunde lässt die Schoten am Feld trocknen und hängt einen Beutel Brot daneben."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
   }
 ]

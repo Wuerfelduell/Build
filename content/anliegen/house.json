@@ -429,5 +429,94 @@
         "bewohner:kunigunde-pfister"
       ]
     }
+  },
+  {
+    "id": "die-treppe-auf-kredit",
+    "domain": "house",
+    "ring": 1,
+    "after": [
+      "die-falsche-stufe"
+    ],
+    "symptoms": [
+      "Wegen der Extrastufe hat mir einer die ganze Treppe vom Randhof nachgeschickt. Sie wächst von unten in den Laden.",
+      "Ich wollt einen Tritt ersetzen. Jetzt hab ich eine Treppe, die mir jeden Morgen ein Brett aus dem Boden nimmt.",
+      "Unter meiner Kammer ist jetzt ein ganzer Stiegenaufgang vom leeren Hof. Ich seh schon dessen Küchentisch von oben."
+    ],
+    "details": [
+      "Jede Stufe trägt unten eine Kerbe für eine Rate.",
+      "Die erste war ein Geschenk. Das hat er mir vor Zeugen gesagt.",
+      "Lege ich eine Münze hin, bleibt die Treppe eine Nacht stehen. Früh ist die Münze eine Stufe tiefer."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Die letzte Diele rutscht ab. Der Laden steht jetzt unten am Randhof. Ottilie stellt sich mit ihrer Kasse auf den leeren Platz und wartet auf Kundschaft."
+    },
+    "outcomes": {
+      "seal": "Am unteren Absatz wächst eine Falltür zu. Ottilie zählt die Bretter. Eines zu viel. Sie legt eine Münze drauf, vorsichtshalber.",
+      "sever": "Die fremde Treppe klappt in den Boden zurück. Die erste Stufe bleibt. Ottilie hängt ein Schild dran. „Geschenkt. Abholung selbst.“",
+      "ward": "Die Treppe macht vor dem Laden halt und führt jetzt draußen aufs Dach. Ottilie eröffnet einen zweiten Eingang für säumige Zahler."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
+  },
+  {
+    "id": "der-stall-im-schrank",
+    "domain": "house",
+    "ring": 1,
+    "symptoms": [
+      "Ich hab einen Schrank aus Stallholz gemacht. Jetzt schneit's drin Heu.",
+      "Aus dem Schrank in unserer Kammer bläst es mich an. Wie ein Pferd. Warm.",
+      "Ich hab mein Hemd aus dem … Schrank geholt. Am Kragen war's abgekaut. Der Gaul vom Rainhof macht das."
+    ],
+    "details": [
+      "Die Krippe hab ich als unterstes Fach eingebaut.",
+      "Nach links geht's zur Tränke, hinter der Rückwand. Ich kann dir den Weg sagen.",
+      "Die Frau hängt schon die guten Sachen zum Fenster raus. Soll keiner sehen, sagt sie."
+    ],
+    "needs": {
+      "anyOf": [
+        "lure",
+        "mend",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Die Rückwand fällt um. Durch den leeren Stall vom Rainhof treibt Nebel ins Schlafzimmer. Jost legt das Zaumzeug an die Bettkante."
+    },
+    "outcomes": {
+      "lure": "Ein Apfel rollt aus dem Schrank bis vor den Hof. Zwei Reihen Hufspuren folgen. Jost hängt das letzte Hemd wieder hinein.",
+      "mend": "Die Rückwand schließt sich um einen Büschel Rosshaar. Aus dem macht Jost eine Bürste. Damit kriegt er das Heu aus den Hemden.",
+      "ward": "Am Krippenbrett endet der Stall. Die Sachen bleiben sauber. Jost stellt jeden Abend einen Eimer zum untersten Fach und streicht über das Holz."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:jost-imhof"
+      ]
+    }
   }
 ]

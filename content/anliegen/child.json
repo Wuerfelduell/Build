@@ -378,5 +378,175 @@
         "bewohner:walburga-imhof"
       ]
     }
+  },
+  {
+    "id": "die-kutsche-im-kork",
+    "domain": "child",
+    "ring": 1,
+    "after": [
+      "der-kreisel"
+    ],
+    "symptoms": [
+      "Seit dem Kreisel hat Kaspar einen Fahrgast. Der sitzt ihm in der Tasche und verlangt, zum Wagen gebracht zu werden.",
+      "Der kleine Kerl aus Kaspars Kreisel zupft mir den Buben ständig am Ohr. Er will sein Rad wieder.",
+      "Mein Junge bastelt aus Kork lauter Räder. Dem Mann aus dem Kreisel passt keins davon."
+    ],
+    "details": [
+      "Vor dem Randhof liegt ein umgekippter Spielzeugwagen. Eine Speiche ist mit rotem Garn geflickt.",
+      "Der Kerl schnippt mit den Fingern, dann trabt der Bub los. Bis zur Stalltür hab ich ihn gelassen.",
+      "Jost hat ihm das erste Rad gemacht. Er hat gemeint, er kennt den Herrn."
+    ],
+    "needs": {
+      "anyOf": [
+        "bind",
+        "repel",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Räder aus Holz. Mit Metall kommst du meinem Buben nicht nahe."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "wreck",
+      "name": "der umgestürzte Puppenwagen",
+      "nameTo": "zum umgestürzten Puppenwagen",
+      "nameAt": "beim umgestürzten Puppenwagen",
+      "ring": 1,
+      "task": "retrieve_object",
+      "goal": "Das kleine Rad mit der rot geflickten Speiche aus dem Graben holen.",
+      "directions": [
+        "Links vom Tor geht's am ausgeweideten Strohsack vorbei bis zum Randhof.",
+        "Wo die Pflugspur eine Schleife macht, schau unter das große Hufblatt am Graben."
+      ],
+      "atDestination": "Unter dem Blatt liegt der Wagen auf der Seite. Das rote Rad dreht sich im Schlamm. Im Innern drückt ein winziger Kaspar die Nase an die Scheibe und zeigt auf den Kutschbock."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Vor dem Stall fährt eine winzige Kutsche vor. Der Kutscher verlangt nach seinem Pferd. Walburga stellt ihm eine Holzkuh hin und bleibt in der Tür."
+    },
+    "outcomes": {
+      "bind": "Das Rad rastet ein. Der kleine Herr fährt selbst. Kaspar kommt außer Atem heim und behauptet, er habe nur zugeschaut.",
+      "repel": "Der Fahrgast springt beim Anblick des Rads aus der Tasche. Er rollt es fluchend heim. Kaspar kennt jetzt drei neue Wörter.",
+      "ward": "Der Fingerschnipp wirkt nur noch auf Holz. Die Bank trabt mit dem Fahrgast davon. Jost schaut ihr nach, dann holt er Bretter."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-gepachtete-stimme",
+    "domain": "child",
+    "ring": 1,
+    "symptoms": [
+      "Wenn mein Bub lacht, lachen auf dem leeren Hof sechs Kinder. Ihm bleibt dabei der Mund offen stehen.",
+      "Kaspar kriegt sein Lachen erst abends vom Randhof zurück. Den ganzen Tag hört man's draußen.",
+      "Ich hab meinem Sohn eine lustige Geschichte erzählt. Gelacht hat der Hof hinterm Zaun."
+    ],
+    "details": [
+      "Er hat über den Zaun gerufen, sie können sein Lachen bis zum Essen haben.",
+      "Auf Weinen antworten sie nicht. Ich hab's ausprobiert.",
+      "Wenn ich die Schüsseln hinstell, hör ich draußen noch einen letzten Kicherer. Dann ist er wieder mein Bub."
+    ],
+    "needs": {
+      "anyOf": [
+        "lure",
+        "silence",
+        "bind"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Bei der Abendsuppe geben sie's her. Wart, bis ich die Schüsseln hinstell."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Der Nebel rutscht unter dem Zaun durch bis an den Küchentisch. Aus der leeren Schüssel lacht es mit vollem Mund."
+    },
+    "outcomes": {
+      "lure": "Kaspar kichert in die erste Schüssel. Aus den anderen kommt kein Laut. Walburga deckt sie zu und trägt sie an den Zaun.",
+      "silence": "Auf dem Hof wird es still. Kaspar prustet so heftig los, dass er die Suppe durchs ganze Zimmer verteilt. Walburga lacht mit, sehr kurz.",
+      "bind": "Sein Lachen bleibt bei ihm. Wenn die Kinder draußen einen Spaß machen, muss er noch immer mitlachen. Manchmal erklärt er ihr den Spaß."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-stiefelprobe",
+    "domain": "child",
+    "ring": 1,
+    "symptoms": [
+      "Kaspars neue Stiefel wachsen in der Nacht. Der Bub wächst ganz anständig, aber so schnell nun auch wieder nicht.",
+      "Ich stopf dem Buben Stroh in die Stiefel vom Randhof. Heut ging in jeden eine Garbe.",
+      "Mein Junge kommt aus seinen Stiefeln nur mehr raus, wenn er mir beide Hände gibt. Sie reichen ihm bis zur Brust."
+    ],
+    "details": [
+      "Die waren im Hof auf die Wand gemalt. Der Alte hat sie einfach heruntergenommen.",
+      "Oben am Schaft ist ein Strich für jedes Lebensjahr. Der letzte reicht schon bis zu meinem Alter.",
+      "Zieht er sie verkehrt herum an, bleiben sie klein. Gehen kann er so halt nicht."
+    ],
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "reveal",
+        "anchor"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Holzstifte gehen. Keinen Nagel und keine Schnalle aus Metall."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Walburga halbiert die Stiefel. Aus den Schäften kriegen alle drei eine Schürze. Der Rest passt dem Ochsen."
+    },
+    "outcomes": {
+      "preserve": "Die Stiefel bleiben auf Kaspars Maß. Im Frühjahr stellt Walburga sie mit einem Seufzer weg. Der Bub ist schneller gewesen.",
+      "reveal": "Unter der Sohle klebt noch gemalter Lehm. Walburga wischt ihn ab und legt den Lappen in die Sonne. Abends ist er groß wie eine Zeltbahn.",
+      "anchor": "Die Sohlen stehen fest und wachsen nur noch in die Erde. Kaspar muss sie vor dem Schlafengehen an die Leine hängen."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
   }
 ]
