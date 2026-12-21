@@ -602,6 +602,76 @@
     "ordner": "public/art/kampf"
   },
   {
+    "datei": "kre_grabspaten_angriff_01.png",
+    "schluessel": "kre:grabspaten_angriff_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_grabspaten_angriff_02.png",
+    "schluessel": "kre:grabspaten_angriff_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_grabspaten_angriff_03.png",
+    "schluessel": "kre:grabspaten_angriff_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_grabspaten_geheilt.png",
+    "schluessel": "kre:grabspaten_geheilt",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_grabspaten_getroffen.png",
+    "schluessel": "kre:grabspaten_getroffen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_grabspaten_lauern_01.png",
+    "schluessel": "kre:grabspaten_lauern_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_grabspaten_lauern_02.png",
+    "schluessel": "kre:grabspaten_lauern_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_grabspaten_zerfall_01.png",
+    "schluessel": "kre:grabspaten_zerfall_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_grabspaten_zerfall_02.png",
+    "schluessel": "kre:grabspaten_zerfall_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_grabspaten_zerfall_03.png",
+    "schluessel": "kre:grabspaten_zerfall_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
     "datei": "kre_hohle_angriff_01.png",
     "schluessel": "kre:hohle_angriff_01",
     "b": 32,

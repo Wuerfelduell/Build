@@ -244,6 +244,16 @@ export const BESTIARY: readonly KindDef[] = [
       { at: 0.32, shift: "mimic", behaviours: { fluch: 1, zehren: 2 }, text: "Noch einmal schluckt {name}. Dir zieht es die Kehle zu." },
     ],
   },
+  // Trotz Klamm mit Paraden Sammlung aufbauen. In der Mitte die Kruste öffnen, zuletzt dem Spatenblatt ausweichen.
+  {
+    id: "grabspaten", name: "der Grabspaten", strike: "Spatenstich", rings: [2, 3], hp: 1.14, dmg: 0.9, curse: "klamm",
+    intro: "Zwei Hände stecken noch in den Handschuhen am Stiel, die Ärmel liegen im Gras.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { fluch: 4, haut: 1 }, text: "" },
+      { at: 0.62, shift: "grow", behaviours: { haut: 2, schlag: 3 }, text: "Schicht um Schicht schaufelt {name} sich Lehm auf die Schneide." },
+      { at: 0.29, shift: "wake", behaviours: { sammeln: 3, fluch: 1 }, text: "Mit einem Ruck hebt {name} die ganze Scholle an. Deine Schuhabdrücke sind schon drin." },
+    ],
+  },
 
   // ---------- Bosses: one per ring, three phases each ----------
   {
