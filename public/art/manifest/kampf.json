@@ -910,6 +910,76 @@
     "ordner": "public/art/kampf"
   },
   {
+    "datei": "kre_ofenkachel_angriff_01.png",
+    "schluessel": "kre:ofenkachel_angriff_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_ofenkachel_angriff_02.png",
+    "schluessel": "kre:ofenkachel_angriff_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_ofenkachel_angriff_03.png",
+    "schluessel": "kre:ofenkachel_angriff_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_ofenkachel_geheilt.png",
+    "schluessel": "kre:ofenkachel_geheilt",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_ofenkachel_getroffen.png",
+    "schluessel": "kre:ofenkachel_getroffen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_ofenkachel_lauern_01.png",
+    "schluessel": "kre:ofenkachel_lauern_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_ofenkachel_lauern_02.png",
+    "schluessel": "kre:ofenkachel_lauern_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_ofenkachel_zerfall_01.png",
+    "schluessel": "kre:ofenkachel_zerfall_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_ofenkachel_zerfall_02.png",
+    "schluessel": "kre:ofenkachel_zerfall_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_ofenkachel_zerfall_03.png",
+    "schluessel": "kre:ofenkachel_zerfall_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
     "datei": "kre_spiegelmann_angriff_01.png",
     "schluessel": "kre:spiegelmann_angriff_01",
     "b": 32,

@@ -204,6 +204,15 @@ export const BESTIARY: readonly KindDef[] = [
       { at: 0.6, shift: "grow", behaviours: { sammeln: 3 }, text: "Die Schelle fällt ins Gras und {name} senkt die Hörner bis auf den Boden." },
     ],
   },
+  // An der Kruste mit dem Stock Sammlung holen. Nach dem Sprung den Gegenpol neu wählen und erst dann werfen.
+  {
+    id: "ofenkachel", name: "die Ofenkachel", strike: "Scherbenbiss", rings: [0, 1], hp: 1.12, dmg: 0.9,
+    intro: "Eine Kachel kriecht auf vier rußigen Fingern aus dem Gras und bleckt die aufgemalten Zähne.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { haut: 3 }, text: "" },
+      { at: 0.52, shift: "flip", behaviours: { schlag: 3 }, text: "Mit einem Knacks kehrt {name} die rußige Seite nach vorn. Die Zähne sitzen auch dort." },
+    ],
+  },
 
   // ---------- Bosses: one per ring, three phases each ----------
   {
