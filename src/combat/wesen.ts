@@ -234,6 +234,17 @@ export const BESTIARY: readonly KindDef[] = [
     ],
   },
 
+  // Die Tinktur bis nach dem zweiten Kosten aufheben. Sonst kann sie zweimal Anteile des Tranks übernehmen.
+  {
+    id: "vorkosterin", name: "die Vorkosterin", strike: "Löffelhieb", rings: [2, 3], hp: 1.04, dmg: 0.82, curse: "faeule",
+    intro: "Sie hält dir einen Löffel hin, auf dem noch der Abdruck deiner Lippen steht.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { fluch: 3, schlag: 2 }, text: "" },
+      { at: 0.67, shift: "mimic", behaviours: { saugen: 3, schlag: 1 }, text: "Als {name} den Löffel ableckt, hast du den Geschmack im Mund." },
+      { at: 0.32, shift: "mimic", behaviours: { fluch: 1, zehren: 2 }, text: "Noch einmal schluckt {name}. Dir zieht es die Kehle zu." },
+    ],
+  },
+
   // ---------- Bosses: one per ring, three phases each ----------
   {
     id: "flutmutter", name: "die Flutmutter", strike: "Schlammwelle", rings: [0, 0], boss: true, hp: 2.2, dmg: 1.1,

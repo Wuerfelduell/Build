@@ -1344,6 +1344,76 @@
     "ordner": "public/art/kampf"
   },
   {
+    "datei": "kre_vorkosterin_angriff_01.png",
+    "schluessel": "kre:vorkosterin_angriff_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_vorkosterin_angriff_02.png",
+    "schluessel": "kre:vorkosterin_angriff_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_vorkosterin_angriff_03.png",
+    "schluessel": "kre:vorkosterin_angriff_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_vorkosterin_geheilt.png",
+    "schluessel": "kre:vorkosterin_geheilt",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_vorkosterin_getroffen.png",
+    "schluessel": "kre:vorkosterin_getroffen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_vorkosterin_lauern_01.png",
+    "schluessel": "kre:vorkosterin_lauern_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_vorkosterin_lauern_02.png",
+    "schluessel": "kre:vorkosterin_lauern_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_vorkosterin_zerfall_01.png",
+    "schluessel": "kre:vorkosterin_zerfall_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_vorkosterin_zerfall_02.png",
+    "schluessel": "kre:vorkosterin_zerfall_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_vorkosterin_zerfall_03.png",
+    "schluessel": "kre:vorkosterin_zerfall_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
     "datei": "kre_wollkind_angriff_01.png",
     "schluessel": "kre:wollkind_angriff_01",
     "b": 32,
