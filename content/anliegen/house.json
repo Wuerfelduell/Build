@@ -341,7 +341,7 @@
     "domain": "house",
     "ring": 0,
     "symptoms": [
-      "In meiner Schmiede fallen die Funken nach oben. Der First glüht schon!",
+      "Ich tret die Funken aus. Kaum heb ich den Stiefel, schießen sie zum Dach hinauf. Der First glüht schon!",
       "Ich hab Brandlöcher im Dach. Genau überm Amboss. Kein einziges in der Schürze.",
       "Meine Funken sammeln sich unterm Dach wie die Schwalben. Heut hat das erste Nest gebrannt."
     ],
@@ -615,8 +615,8 @@
       "Unser Dach ist dem Lied von der Frau im Moor nachgegangen. Ich hab die Sparren noch … gehen sehen."
     ],
     "details": [
-      "Die hat schon die Schindeln draufgelegt, als ich klein war. Ich kenn das Lied.",
-      "Dort drüben hat sie bloß den Himmel überm Bett. Ich hab ihr mal ein Dach versprochen.",
+      "Die Dachdeckerin vom Schindelhof hat schon gesungen, als sie uns den First gedeckt hat. Ich war noch … klein.",
+      "Der Alten am Mühlendamm regnet's aufs Kopfkissen. Ich hab ihr mal ein Dach versprochen.",
       "Eine Schindel liegt noch hier. Solang ich die festhalt, fliegt der Rest nicht weiter."
     ],
     "needs": {
@@ -667,12 +667,12 @@
     "domain": "house",
     "ring": 2,
     "symptoms": [
-      "Ich lass ein Fass in den Keller. Das rollt bis jetzt, und draußen im Mühlendorf ruft einer „Bahn frei“.",
+      "Gestern hab ich ein Fass die Kellertreppe runtergelassen. Das rollt heut noch. Grad hat einer im Mühlendorf „Aus der Gass!“ gerufen.",
       "Meine Kellertreppe geht seit dem letzten Bier vom Moor immer nur bergab. Wo der Boden war, kommt eine Straße.",
       "Mir läuft der Wein davon. Fass für Fass. Die ganze Straße im versunkenen Dorf soll schon voll sein."
     ],
     "details": [
-      "Der Küfer hat mir die Holzschienen von dort gegeben. Bergab, hat er gesagt, kostet's keine Kraft.",
+      "Die Rinnen für die Fässer hab ich vom Küfer aus dem Mühlendorf. Bergab, hat er gesagt, kostet's keine Kraft.",
       "Wenn ich die Laterne tiefer halt, seh ich unten meinen eigenen Rücken.",
       "Ich hab schon die Schürze am Geländer festgemacht. Für den Fall, dass ich selber nachschau."
     ],
@@ -692,8 +692,8 @@
     },
     "outcomes": {
       "anchor": "Das erste Fass bleibt am letzten Tritt stehen. Die anderen laufen auf. Gerlinde muss sich den Weg in den Keller mit einem Zapfhahn bahnen.",
-      "seal": "Unter den Schienen schließt sich der Boden. Ein Stück Straße bleibt, samt einem Meilenstein, auf dem die Entfernung zur Schänke jeden Tag kürzer wird.",
-      "reveal": "Im Fackelschein wird eine Weiche sichtbar. Gerlinde legt sie um. Sämtliche Fässer rollen zurück, von jedem fehlt ein Maß."
+      "seal": "Unter den Fassrinnen schließt sich der Boden. Ein Stück Straße bleibt, samt einem Meilenstein, auf dem die Entfernung zur Schänke jeden Tag kürzer wird.",
+      "reveal": "Im Fackelschein sieht Gerlinde, wo die Rinne kippt. Sie tritt aufs kurze Ende. Sämtliche Fässer rollen zurück. Aus jedem fehlt ein Maß."
     },
     "reward": {
       "kind": "coin",

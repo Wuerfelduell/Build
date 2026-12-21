@@ -259,7 +259,7 @@
     ],
     "details": [
       "Die Spitzen sind weich. An der Seite glänzt jedes Röhrl ganz dünn.",
-      "Der Schmied hat mir dort den Schleifstein abgestellt. Nur für einen Nachmittag.",
+      "Leonhard hat mir seinen Schleifstein mitten ins Schnittlauchbeet gestellt. Nur für einen Nachmittag, hat er gesagt.",
       "Ich hab die Halme in Butter gelegt. Die Butter hat jetzt lauter Scheibchen."
     ],
     "needs": {
@@ -645,7 +645,7 @@
     "details": [
       "Das Rad dreht sich rückwärts, wenn der Wind vom Moor kommt.",
       "Am Ölkuchen kleben bunte Fäden. Einen hab ich abgebrochen, da hat's aufgehört zu ziehen.",
-      "Ich hab dort einen Ballen Leinen geholt. Wer hätt ihn sonst geholt."
+      "Einen Ballen Leinen hab ich aus der Ölmühle geholt. Der lag schon halb im Wasser. Hätt ich ihn verfaulen lassen sollen?"
     ],
     "needs": {
       "anyOf": [

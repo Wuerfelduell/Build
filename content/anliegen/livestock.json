@@ -244,7 +244,15 @@
       ],
       "minPotency": 1
     },
-    "constraints": [],
+    "constraints": [
+      {
+        "kind": "requireTag",
+        "tag": "bone",
+        "clues": [
+          "Die Klöppel sind aus Knochen. Da muss auch was vom Knochen rein. Wenn ich mit einem auf den Trog klopf, spitzt jede ein anderes Ohr."
+        ]
+      }
+    ],
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "trust_loss",
