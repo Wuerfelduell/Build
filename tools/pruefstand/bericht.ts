@@ -44,6 +44,7 @@ export function bericht(stand: Stand, vorher?: Stand) {
     `- **${wins.n}/${n} Bot-Siege** bis Tag 40. Median des Siegtags ${anzeige(wins.median)}.`,
     `- **${story}/${total} Geschichtsschritte lösbar**. ${short.length} von ${n * 4} Ringprüfungen mit zu kleiner Auswahl.`, "",
     `${stand.datum} · Generator v${stand.generatorVersion} · Commit \`${stand.commit}\` · ${ws[0]!.seed}${n === 1 ? "" : " bis " + ws.at(-1)!.seed}`, "",
+    `${n - stand.uebernommen} neu gemessen · ${stand.uebernommen} aus identischen Eingaben übernommen`, "",
     "## Spieltage", "", "| Ziel | Erreicht | 10 % | Median | 90 % |", "|---|---:|---:|---:|---:|",
   ];
   for (const [i, v] of [...opening, wins].entries()) {

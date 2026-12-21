@@ -2,7 +2,7 @@ import type { Messung } from "./pruefen.ts";
 
 export type Stand = {
   generatorVersion: number; datum: string; commit: string;
-  welten: Messung[];
+  welten: Messung[]; uebernommen: number;
 };
 
 export const quote = (a: { won: boolean }[]) => 100 * a.filter(x => x.won).length / Math.max(1, a.length);
@@ -82,7 +82,7 @@ export function vergleich(stand: Stand, vorher?: Stand) {
     const diff = schlechter(basis, w);
     if (diff.length) meldungen.push(`**${w.seed}** · ${diff.join(" · ")}`);
   }
-  const hinweis = `${anzahl} gemeinsame Seeds mit ${vorher.commit.slice(0, 8)} vom ${vorher.datum}.` +
+  const hinweis = `${anzahl} ${anzahl === 1 ? "gemeinsamer Seed" : "gemeinsame Seeds"} mit ${vorher.commit.slice(0, 8)} vom ${vorher.datum}.` +
     (anzahl && !meldungen.length ? " Keine spürbare Verschlechterung." : "");
   return { hinweis, meldungen };
 }

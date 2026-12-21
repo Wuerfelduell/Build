@@ -4,6 +4,7 @@ import { availableParallelism } from "node:os";
 import { isMainThread, parentPort, Worker, workerData } from "node:worker_threads";
 import { GENERATOR_VERSION } from "../src/magic/grammar/invariants.ts";
 import { MATERIAL_POOL } from "../src/magic/grammar/materials.ts";
+import { messcache } from "./pruefstand/messcache.ts";
 import { bericht } from "./pruefstand/bericht.ts";
 import type { Messung } from "./pruefstand/pruefen.ts";
 import type { Stand } from "./pruefstand/vergleich.ts";
@@ -42,19 +43,24 @@ async function main() {
   const commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
   const start = performance.now();
   const welten: Messung[] = [];
-  let next = 0, done = 0;
+  const cache = messcache();
+  let next = 0, done = 0, uebernommen = 0;
   console.log(`${count} Welten ab PRUEF-${offset}, ${parallel} Worker, Generator v${GENERATOR_VERSION}`);
   await Promise.all(Array.from({ length: parallel }, async () => {
     while (next < count) {
       const i = next++;
-      const w = await messen(`PRUEF-${offset + i}`);
+      const seed = `PRUEF-${offset + i}`;
+      const saved = cache.lesen(seed);
+      const w = saved ?? await messen(seed);
+      if (saved) uebernommen++;
+      else cache.schreiben(w);
       welten[i] = w;
-      console.log(`[${++done}/${count}] ${w.seed} · ${w.ok ? "lösbar" : "FEHLER"} · ${w.run.result} an Tag ${w.run.endDay}`);
+      console.log(`[${++done}/${count}] ${w.seed}${saved ? " (Cache)" : ""} · ${w.ok ? "lösbar" : "FEHLER"} · ${w.run.result} an Tag ${w.run.endDay}`);
     }
   }));
   const stand = {
     generatorVersion: GENERATOR_VERSION, stoffpool: MATERIAL_POOL.length, datum: new Date().toISOString(), commit,
-    parallel, sekunden: Math.round((performance.now() - start) / 100) / 10, welten,
+    parallel, uebernommen, eingaben: cache.key, sekunden: Math.round((performance.now() - start) / 100) / 10, welten,
   };
   const { json, markdown, red } = bericht(stand, vorher);
   mkdirSync(dir, { recursive: true });
