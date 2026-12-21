@@ -1,6 +1,7 @@
 import { PHASE_LABEL, PROCESS_LABEL, type Phase, type Process } from "../grammar/invariants.ts";
 import { TAG_LABEL, type Tag } from "../grammar/tags.ts";
 import { vesselById } from "../grammar/vessels.ts";
+import type { BrewState } from "./types.ts";
 import type { Params, World } from "../types.ts";
 
 export const num = (p: Params, k: string) => p[k] as number;
@@ -25,3 +26,10 @@ export const processName = (p: string) => PROCESS_LABEL[p as Process] ?? p;
 export const tagName = (t: string) => TAG_LABEL[t as Tag] ?? t;
 export const vesselName = (id: string) => vesselById(id).name;
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+
+export const materialOf = (s: BrewState, id: string) =>
+  s.materials ? s.materials.get(id) : s.world.materials.find((m) => m.id === id);
+
+export const hasTag = (s: BrewState, tag: string) =>
+  s.exp.steps.some((st) => materialOf(s, st.material)?.tags.includes(tag as Tag));

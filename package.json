@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "world": "node --experimental-transform-types --no-warnings tools/world-cli.ts",
+    "tempo": "node --experimental-transform-types --no-warnings tools/tempo-cli.ts",
     "seeds": "node --experimental-transform-types --no-warnings tools/seeds-cli.ts",
     "kampf": "node --experimental-transform-types --no-warnings tools/kampf-cli.ts",
     "loesbar": "node --experimental-transform-types --no-warnings tools/loesbar-cli.ts",

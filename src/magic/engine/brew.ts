@@ -4,8 +4,8 @@
 import { ARCHETYPES } from "../grammar/archetypes.ts";
 import { STAGES, TUNING } from "../grammar/invariants.ts";
 import { vesselById, type Form } from "../grammar/vessels.ts";
-import { templateOf, type BrewState } from "../templates/index.ts";
-import type { EffectSignature, Experiment, Law, Outcome, TraceEntry, World, Cond } from "../types.ts";
+import { templateOf, type BrewState, type Template } from "../templates/index.ts";
+import type { EffectSignature, Experiment, Law, Outcome, TraceEntry, World, Cond, Material, Phase, Stage } from "../types.ts";
 
 export type BrewOptions = {
   /** Current fog ring: laws, axes and effects of later rings are not in play yet. Default: all. */
@@ -31,32 +31,79 @@ export function condHolds(c: Cond, e: readonly number[]): boolean {
   return c.op === ">=" ? v >= c.value : c.op === "<=" ? v <= c.value : Math.abs(v) >= c.value;
 }
 
+type Rule = { law: Law; template: Template };
+type Plan = {
+  materials: Map<string, Material>;
+  awake: number[];
+  effects: EffectSignature[];
+  phases: Map<Phase, Map<Stage, Rule[]>>;
+};
+
+/** Optional snapshot for comparing an extra rule that runs last in the interact stage. */
+export type BrewPrefix = { interacted?: readonly number[] };
+
+/** For a batch of checks against one immutable world and ring. Only the diagnostic trace is omitted. */
+export function prepareBrewer(world: World, ring: number): (exp: Experiment, prefix?: BrewPrefix) => Outcome {
+  const materials = new Map<string, Material>();
+  for (const m of world.materials) if (!materials.has(m.id)) materials.set(m.id, m);
+  const plan: Plan = {
+    materials,
+    awake: world.axes.map((_, i) => i).filter((i) => isAwake(world, i, ring)),
+    effects: world.effects.filter((s) => s.ring <= ring).sort((a, b) => b.precedence - a.precedence),
+    phases: new Map(),
+  };
+  return (exp, prefix) => evaluate(world, exp, ring, plan, prefix);
+}
+
+// Time gates depend only on phase. Partition the stable priority order once for each phase used.
+function rules(world: World, exp: Experiment, ring: number, plan?: Plan) {
+  const cached = plan?.phases.get(exp.cond.phase);
+  if (cached) return cached;
+  const stages = new Map<Stage, Rule[]>();
+  for (const law of activeLaws(world, exp, ring)) {
+    if (law.stage === "resolve" || law.stage === "manifest") continue;
+    let group = stages.get(law.stage);
+    if (!group) stages.set(law.stage, group = []);
+    group.push({ law, template: templateOf(law) });
+  }
+  plan?.phases.set(exp.cond.phase, stages);
+  return stages;
+}
+
 export function brew(world: World, exp: Experiment, opts: BrewOptions = {}): Outcome {
-  const ring = opts.ring ?? MAX_RING;
+  return evaluate(world, exp, opts.ring ?? MAX_RING);
+}
+
+function evaluate(world: World, exp: Experiment, ring: number, plan?: Plan, prefix?: BrewPrefix): Outcome {
   if (exp.steps.length < 1) throw new Error("Ein Gebräu braucht mindestens eine Zutat");
   const n = world.axes.length;
   const vessel = vesselById(exp.vessel);
   const parts = exp.steps.map((st) => {
-    const m = world.materials.find((x) => x.id === st.material);
+    const m = plan ? plan.materials.get(st.material) : world.materials.find((x) => x.id === st.material);
     if (!m) throw new Error(`Unbekannte Zutat ${st.material}`);
-    return m.vec.map((v) => v * st.dose);
+    const part = new Array<number>(m.vec.length);
+    for (let a = 0; a < part.length; a++) part[a] = m.vec[a]! * st.dose;
+    return part;
   });
-  const state: BrewState = { parts, essence: new Array<number>(n).fill(0), exp, world, aspect: null, aspectRules: false, volatility: 0, signs: [], forcedBackfire: null, fogCall: false };
+  const state: BrewState = { parts, essence: new Array<number>(n).fill(0), exp, world, materials: plan?.materials, aspect: null, aspectRules: false, volatility: 0, signs: [], forcedBackfire: null, fogCall: false };
   const trace: TraceEntry[] = [];
-  const laws = activeLaws(world, exp, ring);
+  const stages = rules(world, exp, ring, plan);
   const snapshot = () => (state.essence.some((v) => v !== 0) ? [...state.essence] : state.parts.reduce((s, p) => s.map((v, i) => v + p[i]!), new Array<number>(n).fill(0)));
   for (const stage of STAGES) {
     if (stage === "resolve" || stage === "manifest") break;
     if (stage === "stability") {
       // Probe (4): halve toward zero before stability
-      if (exp.probe) state.essence = state.essence.map((v) => Math.trunc(v / 2));
-      state.essence = state.essence.map((v) => Math.max(-TUNING.clamp, Math.min(TUNING.clamp, v)));
+      for (let i = 0; i < state.essence.length; i++) {
+        const v = state.essence[i]!;
+        state.essence[i] = Math.max(-TUNING.clamp, Math.min(TUNING.clamp, exp.probe ? Math.trunc(v / 2) : v));
+      }
     }
-    for (const law of laws) {
-      if (law.stage !== stage) continue;
-      const before = snapshot();
-      if (templateOf(law).apply(state, law.params)) trace.push({ law: law.id, stage, before, after: snapshot() });
+    const group = stages.get(stage);
+    if (group) for (const { law, template } of group) {
+      const before = plan ? undefined : snapshot();
+      if (template.apply(state, law.params) && before) trace.push({ law: law.id, stage, before, after: snapshot() });
     }
+    if (prefix && stage === "interact") prefix.interacted = state.essence.slice();
     if (stage === "mix") {
       for (const p of state.parts) for (let a = 0; a < n; a++) state.essence[a]! += p[a]!;
       const first = state.parts[0]!;
@@ -66,8 +113,9 @@ export function brew(world: World, exp: Experiment, opts: BrewOptions = {}): Out
     }
   }
   const essence = state.essence;
-  const awakeIdx = essence.map((_, i) => i).filter((i) => isAwake(world, i, ring));
-  const magnitude = awakeIdx.reduce((s, i) => s + Math.abs(essence[i]!), 0);
+  const awakeIdx = plan?.awake ?? essence.map((_, i) => i).filter((i) => isAwake(world, i, ring));
+  let magnitude = 0;
+  for (const i of awakeIdx) magnitude += Math.abs(essence[i]!);
   const capacity = vessel.capacity - state.volatility;
   let backfire: Outcome["backfire"] = null;
   if (state.forcedBackfire || magnitude > capacity) {
@@ -79,24 +127,33 @@ export function brew(world: World, exp: Experiment, opts: BrewOptions = {}): Out
   }
   const warning = !backfire && magnitude >= capacity - TUNING.warningMargin && magnitude > 0;
   // Resolve (8.2): matching signatures, highest precedence wins
-  const sigs = world.effects.filter((s) => s.ring <= ring);
-  const matching = backfire ? [] : sigs
-    .filter((s) => s.conds.every((c) => condHolds(c, essence)))
-    .filter((s) => !state.aspectRules || state.aspect === null || s.conds[0]!.axis === state.aspect)
-    .sort((a, b) => b.precedence - a.precedence);
-  const win: EffectSignature | undefined = matching[0];
+  const sigs = plan?.effects ?? world.effects.filter((s) => s.ring <= ring).sort((a, b) => b.precedence - a.precedence);
+  let win: EffectSignature | undefined;
+  let secondary: Outcome["secondary"] = null;
+  if (!backfire) {
+    signature: for (const sig of sigs) {
+      for (const c of sig.conds) if (!condHolds(c, essence)) continue signature;
+      if (state.aspectRules && state.aspect !== null && sig.conds[0]!.axis !== state.aspect) continue;
+      if (win) { secondary = sig.effect; break; }
+      win = sig;
+    }
+  }
   const potency = win ? Math.max(1, Math.min(5, Math.abs(essence[win.conds[0]!.axis]!) - Math.abs(win.conds[0]!.value) + 1)) : 0;
   const last = exp.steps[exp.steps.length - 1]!;
   const form: Form = last.process === "burn" ? "Rauch" : last.process === "grind" ? "Pulver" : vessel.form;
-  const inSig = new Set(win?.conds.map((c) => c.axis) ?? []);
-  const sideEffects = awakeIdx.filter((i) => Math.abs(essence[i]!) >= TUNING.sideThreshold && !inSig.has(i)).map((i) => [i, (essence[i]! > 0 ? 1 : -1) as 1 | -1] as const);
+  const sideEffects: (readonly [number, 1 | -1])[] = [];
+  for (const i of awakeIdx) {
+    if (Math.abs(essence[i]!) >= TUNING.sideThreshold && !win?.conds.some((c) => c.axis === i)) {
+      sideEffects.push([i, essence[i]! > 0 ? 1 : -1]);
+    }
+  }
   return {
     essence,
     aspect: state.aspect,
     magnitude,
     capacity,
     effect: win ? { id: win.effect, potency } : null,
-    secondary: matching[1]?.effect ?? null,
+    secondary,
     form,
     sideEffects,
     warning,
