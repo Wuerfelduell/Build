@@ -142,6 +142,28 @@
       ]
     }
   },
+  "bewohner:veit-reiter": {
+    "thema": "Fragen, wie ihm die Herde abhandenkam",
+    "beichte": "Treib, Bleß, hab ich gesagt und die Hürde aufgemacht. Und wie er bei der letzten war, hat die Mutter noch gerufen. Da hab ich ihm noch einmal den Arm rausgehalten. Weiter, immer weiter. So ein Hund, der tut das dann auch.",
+    "abwehr": "Frag den Bleß, ob ich nicht gepfiffen hab, die ganze Nacht, bis mir das Blut am Kinn stand.",
+    "erzaehlt": {
+      "der-lohn": "Sachte, der Kaspar kriegt für meine halbe Arbeit auch meinen halben Lohn.",
+      "das-ohr": "Das Dreieck am Ohr von der trockenen Ziege, das hab ich vor sechs Wintern meinem Schaf geschnitten.",
+      "die-huerde": "Auf meinen Wink hat der Bleß die ganze Herde am Steg ins Weiße gejagt."
+    },
+    "abschluss": "Veit winkelt deinen Arm an und legt sein Kinn in die Beuge. „So hat er sich entschuldigt, wenn ihm eins ausgekommen ist.“ Du spürst, wie schwer so ein Kopf wird. „Diesmal bin ich dran, Bleß.“",
+    "ruf": {
+      "wecken": [
+        "„Zurück, Bleß, zurück.“ Veit erwacht, die Lippen noch zum Pfiff gespitzt. Du schmeckst nasse Wolle.",
+        "Veit öffnet die Faust an deinem Mantel. „Da hab ich grad eine am Schopf gehabt, so sachte, dass sie mich gar nicht spürt.“",
+        "Du sagst seinen Namen und Veit geht in die Hocke. „Die will heim, hörst du, die hinten am Steg.“"
+      ],
+      "vergessen": [
+        "Beim ersten Licht hält dir Veit die flache Hand zum Beschnuppern hin. „Erst wenn der Hund dich kennt, darfst du in den Pferch.“",
+        "Veit stellt sich morgens zwischen dich und das Tor. Du pfeifst den Gruß, den er dir gezeigt hat, und er fragt, wer dich das gelehrt hat."
+      ]
+    }
+  },
   "_zurufe": {
     "_info": "Kurze Zurufe im Vorbeigehen (Sprechblase über dem Kopf). Die Leute sagen Meister oder du. Nach Vertrauen sortiert, nachts eigene.",
     "kalt": [
@@ -632,6 +654,27 @@
       "Im Abendgrau spannt sich Elsbeths Laken am Rand so straff, dass die Säume summen.",
       "Ein weißer Zipfel weht bei Sonnenuntergang aus dem Nebel und Elsbeth versteckt beide Hände.",
       "Wo Elsbeth abends am Rand kniet, zieht sich eine schmale Falte durch das Gras bis ins Weiße."
+    ],
+    "bewohner:veit-reiter#der-lohn": [
+      "Früh am Rand steht eine Ziege so still, dass eine Spinne ihr Netz bis zu Veits Kinn spannt.",
+      "Bei Tagesanbruch fliegt am Rand ein Schwarm schwarzer Flocken von Veits Hand auf.",
+      "Im ersten Licht siehst du am Weidezaun ein spitzes Stück Himmel, das sich mit dem Kopf eines Tiers bewegt.",
+      "Aus dem Morgendunst am Rand kommt ein Blöken und Veit drückt sich den Daumen in die Ohrenmuschel.",
+      "Wo Veit im Tau kniet, frisst eine Ziege den Regen von seiner Jacke."
+    ],
+    "bewohner:veit-reiter#das-ohr": [
+      "Am hellen Tag hörst du im Rübenbeet eine kleine Kasse zuschnappen.",
+      "Bei den Beeten wischt sich Veit mittags den Mund ab und zwischen seinen Zähnen blinkt es.",
+      "Mittags nicken am Acker zwei breitkrempige Hüte tief ins Kraut, bis die Krempen einander berühren.",
+      "Zwischen Veits Stiefeln im Beet steckt am Tag ein Löffel, der sich langsam von selbst dreht.",
+      "Wenn der Hirte mittags die Hacke anhebt, hört das leise Feilschen unter den Blättern auf."
+    ],
+    "bewohner:veit-reiter#die-huerde": [
+      "Am Tor fährt bei Sonnenuntergang ein breiter Streifen Wollgeruch an dir vorbei.",
+      "Beim Eindunkeln schnellt Veits Arm vor und beide Torflügel fahren auseinander.",
+      "Zwischen den Latten am Tor schimmert im letzten Licht ein dichtes Feld waagrechter Pupillen.",
+      "Abends geht neben Veit ein tiefes Knurren auf und ab, immer quer zum Tor.",
+      "Im Abendrot klappen am Tor hundert kleine Hufe über eine einzige lose Bohle."
     ]
   }
 }

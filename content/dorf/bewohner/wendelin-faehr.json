@@ -144,6 +144,12 @@
       "kind": "owed",
       "strength": 2,
       "note": "Eisele hält ihm den Hammer noch immer hin. Der Keil sitzt fest. Den versprochenen Nagel sieht der Alte nirgends."
+    },
+    {
+      "to": "bewohner:veit-reiter",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Der Reiter lässt den Hund ans Ufer. Bis er nass ist, warten wir zwei."
     }
   ],
   "trust": -10,

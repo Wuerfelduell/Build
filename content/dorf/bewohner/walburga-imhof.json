@@ -151,6 +151,12 @@
       "kind": "complicity",
       "strength": 5,
       "note": "Die Reiterin hat den Rest vom Hemdstoff noch. Den wickelt sie mir jedes Mal neu ein, wenn ich ihn wieder nicht mitnehm."
+    },
+    {
+      "to": "bewohner:veit-reiter",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Den Hirten hab ich an einer Latte heimgeführt. Jetzt verspricht er mir jeden Morgen ein Lamm, sobald er wieder eins hat."
     }
   ],
   "trust": 0,

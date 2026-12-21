@@ -143,6 +143,12 @@
       "kind": "loyalty",
       "strength": 1,
       "note": "Die Frau am Tor weiß, wie man mir den Schlägel aus der Hand nimmt. Sie stellt einen Eimer hin. Den greif ich von selber."
+    },
+    {
+      "to": "bewohner:veit-reiter",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Der da pfeift, wenn ich ein Brett umdrehen soll. Einmal hat er gepfiffen, da war noch der Baum drum."
     }
   ],
   "trust": 10,
