@@ -779,5 +779,123 @@
         "bewohner:ottilie-brandauer"
       ]
     }
+  },
+  {
+    "id": "die-marktstunde",
+    "domain": "trade",
+    "ring": 3,
+    "symptoms": [
+      "Ich hab im stillen Dorf einen Stand für eine Stunde gemietet. Mir fehlt die Stunde jetzt jeden Tag beim Aufsperren.",
+      "Zwischen dem ersten und dem zweiten Kunden verkauft einer draußen eine Stunde lang meine Ware. Bei mir fehlen Stücke, und ich hab noch die Hand auf der Klinke.",
+      "Ich zähl morgens die Zeit an der Kerze ab. Ein ganzes Stück fehlt, und fürs fehlende Stück kassiert der Marktvogt Standgeld."
+    ],
+    "details": [
+      "Der Vogt hat die Stundengläser im Gewölbe stehen. Meins hat einen Sprung am Fuß.",
+      "Vorm ersten Verkauf leg ich einen Span quer auf die Lade. Wenn ich wieder hinschau, liegt er längs und ist warm.",
+      "Der Vertrag gilt, solang einer an meinem Stand steht. Ich hab den Hocker mit dem Mantel drauf vergessen.",
+      "Den leeren Stand hab ich selber einmal vom Gewölbe aus gesehen. Die Stimme unterm Mantel klang meinem Vater ähnlich, wenn er mir was abschwatzen wollte."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "glass",
+        "clues": [
+          "Kein Glas im Gemisch. Der Vogt zieht für jedes Scherbchen eine Viertelstunde ein."
+        ]
+      },
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Bei Tagesanbruch wird abgerechnet. Sobald der erste Kunde durch die Tür ist, ist die Stunde schon bezahlt."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "cave",
+      "name": "das Gewölbe unter dem Markt",
+      "nameTo": "zum Gewölbe unter dem Markt",
+      "nameAt": "im Gewölbe unter dem Markt",
+      "ring": 3,
+      "task": "witness",
+      "goal": "Beim gesprungenen Stundenglas bis zum letzten Korn warten und auf die Hände des Vogts achten.",
+      "directions": [
+        "Im stillen Dorf steht ein Marktbrunnen mit zugemauertem Becken. An der Rückseite führen Stufen hinab.",
+        "Unter dem Bogen mit den drei Brezeln gebückt gehen. Die ersten Gläser hängen gleich dahinter."
+      ],
+      "atDestination": "Der Vogt sitzt auf einem Mantel und hält den Finger unter das Loch im Glas. Sobald das letzte Korn fällt, dreht er die Hand. Auf der Innenfläche steht ein winziger Laden. Du siehst dich vor der Tür warten."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Die Marktstunde dehnt sich bis Mittag. Wo die verlorene Zeit endet, steht der Nebel mit einem Korb am Arm vor der Ladentür."
+    },
+    "outcomes": {
+      "seal": "Das Loch ist zu. Ottilie öffnet zur rechten Zeit. Auf dem Ladentisch liegt ein einzelnes Sandkorn, das sich nicht wegwischen lässt.",
+      "sever": "Die Stunde löst sich vom Morgen. Der Vogt schickt sie als Restgeld in einer Tüte zurück. Ottilie legt sie für einen langen Winterabend beiseite.",
+      "ward": "Der Vogt greift an der Stunde vorbei. Ottilie verkauft wieder selbst und merkt erst am Abend, wie viel geschickter er im Feilschen war."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
+  },
+  {
+    "id": "das-hoechste-gebot",
+    "domain": "trade",
+    "ring": 3,
+    "symptoms": [
+      "Ich hab bei der Versteigerung drüben am Gericht geniest. Jetzt gehört mir ein Gasthaus, und meins wird dafür abgeholt.",
+      "Die Wirtsstube vom stillen Dorf zieht Tisch für Tisch bei mir ein. Ich hab doch bloß beim Bieten die Hand vor die Nase gehalten.",
+      "Mein Schankraum steht heut zur Hälfte draußen beim Gericht. Für einen Tausch, dem ich mit einem Nieser zugestimmt haben soll."
+    ],
+    "details": [
+      "Der Ausrufer hat mein Tuch als Zeichen genommen. Da war Pfeffer von der Blutwurst drin.",
+      "Jedes Mal, wenn ich „zum Letzten“ sag, verschwindet ein Stuhl. Du weißt, wie meine Schänke heißt.",
+      "Der Zuschlaghammer liegt hier. Leg ich den Fetzen drunter, tauschen sie wenigstens keine Gäste mehr aus."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "reveal",
+        "anchor",
+        "forget"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Der letzte Tisch gleitet aus der Schänke. Die Wände folgen ihm wie vier eilige Kellner. Gerlinde steht mit einem Tablett voll Krüge im Gras."
+    },
+    "outcomes": {
+      "silence": "Beim dritten Aufruf bewegt der Ausrufer bloß den Mund. Die Möbel rücken zurück. Gerlinde führt die ganze Woche eine Schänke ohne Namen.",
+      "reveal": "Auf dem Tuch ist deutlich der Pfeffer zu sehen. Der Ausrufer muss selber niesen und ersteigert den gesamten Inhalt des Abtritts.",
+      "anchor": "Der Schanktisch sitzt fest und hält den Raum am alten Platz. Vom fremden Gasthaus bleibt eine Treppe, die mitten in Gerlindes Vorratskammer endet.",
+      "forget": "Der Ausrufer weiß den Namen der Höchstbietenden nicht mehr. Die Stühle kehren um. Gerlinde bestellt bei der Krämerin eine Schiefertafel für Gebote und schwört, nie wieder eine Hand zu heben."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
   }
 ]
