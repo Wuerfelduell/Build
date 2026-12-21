@@ -19,9 +19,12 @@ auch bei roter Ampel die Berichte. Beide Jobs laufen parallel mit jeweils 14 Min
 
 ## Laufzeiten
 
-Auf GitHub brauchte der erste Kurzlauf ohne Cache 2 min 13 s. Auf die drei
-neuen Testdateien entfielen zusammen rund 12 s. In der CI laufen die Testdateien
-nacheinander, damit die langen Ring-Simulationen genug CPU-Zeit bekommen.
+Auf GitHub brauchte der Kurzlauf ohne Weltcache 2 min 13 s, mit Weltcache
+6,2 s. Die 157 Tests liefen in 2 min 2 s durch, davon entfielen 4,5 s auf
+die drei neuen Testdateien. In der CI laufen die Testdateien nacheinander,
+damit die langen Ring-Simulationen genug CPU-Zeit bekommen. TypeScript
+brauchte 3,7 s, die elf Kunstbereiche zusammen 1,3 s. Dorf und Geschichte
+brauchten jeweils weniger als eine Sekunde.
 
 Die lokalen Messungen mit Node 22.22 auf einem stark ausgelasteten Rechner
 dienen zur Orientierung. TypeScript brauchte 76 s, die Dorfprüfung 4,6 s und
