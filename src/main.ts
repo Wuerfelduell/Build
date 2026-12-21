@@ -13,6 +13,7 @@ import { Leitfaden, morgenBericht, willkommen } from "./ui/leitfaden.ts";
 import { pruefeSchritte } from "./game/einstieg.ts";
 import { pruefeMeister } from "./game/meisterschritte.ts";
 import { titelbild } from "./ui/titel.ts";
+import "./ui/werkstatt-ui.css"; // the skin, loaded after every module's own CSS
 import { besuch, nachtRuf, nachtZeichen, pruefeFaeden, verlustStimme } from "./game/gespraech.ts";
 
 const loader = document.getElementById("laden")!;
@@ -105,6 +106,8 @@ async function boot() {
       toast(`Neue Welt: ${g.s.seed}`);
     },
   };
+  // The pixel type must be there before the world writes its first label (Phaser draws text once, into a texture)
+  await Promise.race([document.fonts.load('16px "Pixelify Sans"'), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
   const app = new App(g);
   const leitfaden = new Leitfaden(g);
   view = startWorld(document.getElementById("spiel")!, g, app);

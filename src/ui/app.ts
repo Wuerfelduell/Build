@@ -7,7 +7,7 @@ import { GRENZE_ID } from "../game/journey.ts";
 import { clockText, moonOf } from "../game/clock.ts";
 import type { GameContent } from "../game/content.ts";
 import { day, phase, type LogEntry, type RunState } from "../game/run.ts";
-import { button, h, meter } from "./dom.ts";
+import { button, h } from "./dom.ts";
 import { art, icon, type IconName } from "./icons.ts";
 import { Bench } from "./werkbank.ts";
 import { kettleScreen } from "./rezeptbuch.ts";
@@ -30,6 +30,10 @@ const STATION_SCREEN: Record<StationId, Tab> = {
   kraemer: "laden", laterne: "laternen", lehrbuch: "lehrbuch", haus: "gespraech",
   braukessel: "kessel", moerser: "verarbeiten", feuerschale: "verarbeiten", bottich: "verarbeiten", destille: "verarbeiten", eiskiste: "verarbeiten", grabkiste: "verarbeiten", mondfenster: "verarbeiten",
 };
+/** The Codex picture of each book (public/icons/letzthof/book_*). */
+const BOOK_ART: Record<Book,string> = { notizbuch:"book:notizbuch", anliegen:"ui:anliegen", leute:"stimmung:hope", inventar:"book:inventar", protokoll:"book:protokoll" };
+/** Title picture of each screen in the window's head. */
+const SCREEN_ART: Partial<Record<Tab,string>> = { ...BOOK_ART, werkbank:"ui:werkbank", kessel:"ves:iron_voll", flamme:"heat:high", messen:"ins:HEAT", beet:"ui:garten", sammeln:"ui:vorrat", laden:"coin:beutel", laternen:"lan:an", lehrbuch:"book:lehrbuch", verarbeiten:"proc:grind", gespraech:"zeiger:reden" };
 const isBook = (t: Tab): t is Book => TABS.some(([b]) => b === t);
 export type Game = {
   s: RunState;
@@ -64,11 +68,14 @@ export class App {
   private hud=document.getElementById("hud")!;
   private toastBox=document.getElementById("toast")!;
   private stats=h("div","hud-stats");
-  private coin=art("ui:coin","log");
-  private mobileFog=h("div","hud-mobile-fog");
+  private uhr=h("div","hud-uhr");
+  private nebel=h("div","hud-nebel");
+  private rechts=h("div","hud-rechts");
+  private hotbar=h("nav","hotbar");
   private body=h("div","body");
   private nav=h("nav","book-tabs");
-  private booksButton:HTMLButtonElement;
+  private titel=h("h2","fenster-titel");
+  private titelBild=h("span","fenster-bild");
   private pauseButton:HTMLButtonElement;
   private speedButton:HTMLButtonElement;
   private waitButton:HTMLButtonElement;
@@ -80,29 +87,35 @@ export class App {
     this.wireRebrew();
     this.run=g.s;
     this.worldControls=new WorldControls({move:(dx,dy)=>g.move(dx,dy),use:()=>g.use()});
-    this.booksButton=button("Bücher",()=>this.isOpen()?this.close():this.open(isBook(this.tab)?this.tab:"notizbuch"),{cls:"books-button",key:"books"});
-    this.booksButton.prepend(icon("book"));
-    this.booksButton.setAttribute("aria-controls","panel");
-    this.booksButton.setAttribute("aria-expanded","false");
-    this.pauseButton=button("Pause",()=>this.pause(),{cls:"pause-button",title:"Umschalt+Leertaste",key:"pause"});
-    this.speedButton=button("1×",()=>this.faster(),{cls:"pause-button speed-button",title:"Zeit schneller (T)",key:"speed"});
+    this.pauseButton=button("",()=>this.pause(),{cls:"hud-knopf pause-button",title:"Pause (Umschalt+Leertaste)",key:"pause"});
+    this.speedButton=button("1×",()=>this.faster(),{cls:"hud-knopf speed-button",title:"Zeit schneller (T)",key:"speed"});
     this.stats.tabIndex=0;this.stats.setAttribute("aria-label","Tagesdaten und Nebelstufe");
-    this.waitButton=button("Bis zum Morgen",()=>this.untilDawn(),{cls:"pause-button wait-button",title:"Die Nacht abwarten (Z)",key:"wait"});
-    this.hud.append(this.stats,this.mobileFog,this.waitButton,this.speedButton,this.pauseButton,this.booksButton);
+    this.waitButton=button("Bis zum Morgen",()=>this.untilDawn(),{cls:"hud-knopf wait-button",title:"Die Nacht abwarten (Z)",key:"wait"});
+    this.stats.append(this.uhr,this.nebel,this.rechts);
+    this.hud.append(this.stats);
+    // The books sit in a bar at the bottom, one slot each with its key: always in reach, like tools on a belt.
+    this.hotbar.setAttribute("aria-label","Bücher");
+    for(const [tab,label,key,symbol] of TABS){
+      const b=button("",()=>this.isOpen()&&this.tab===tab&&!this.station?this.close():this.open(tab),{cls:"slot",key:"hot-"+tab,title:label+" ("+key+")"});
+      b.dataset.tab=tab;b.setAttribute("aria-label",label);b.setAttribute("aria-keyshortcuts",key);
+      b.append(art(BOOK_ART[tab],symbol),h("span","slot-name",label),h("kbd","",key));
+      this.hotbar.append(b);
+    }
+    document.body.append(this.hotbar);
     this.nav.setAttribute("aria-label","Bücher");
     for(const [tab,label,key,symbol] of TABS){
       const b=button("",()=>this.open(tab),{key:"tab-"+tab,title:label+" ("+key+")"});
       b.dataset.tab=tab;
       b.setAttribute("aria-label",label);
       b.setAttribute("aria-keyshortcuts",key);
-      b.append(icon(symbol),h("span","tab-name",label),h("kbd","",key));
+      b.append(art(BOOK_ART[tab],symbol),h("span","tab-name",label),h("kbd","",key));
       this.nav.append(b);
     }
-    const close=button("Schließen",()=>this.close(),{cls:"close-button",title:"Esc",key:"close"});
-    close.append(h("kbd","","Esc"));
-    const header=h("header","book-header",h("div","binding",art("ui:bench","flask"),h("span","","Die letzte Werkstatt"),close),this.nav);
+    const close=button("✕",()=>this.close(),{cls:"close-button",title:"Schließen (Esc)",key:"close"});
+    close.setAttribute("aria-label","Schließen");
+    const header=h("header","book-header",h("div","binding",this.titelBild,this.titel,h("kbd","esc-hinweis","Esc"),close));
     this.panel.setAttribute("aria-label","Bücher der Werkstatt");
-    this.panel.append(header,this.body);
+    this.panel.append(this.nav,header,this.body);
     this.toastBox.setAttribute("role","status");
     this.toastBox.setAttribute("aria-live","polite");
     this.toastBox.setAttribute("aria-relevant","additions text");
@@ -172,7 +185,7 @@ export class App {
     this.panel.classList.toggle("at-station",!!this.station);
     const switched=this.tab!==tab||!this.isOpen();
     this.worldControls.releaseAll();this.tab=tab;this.panel.hidden=false;this.panel.dataset.tab=tab;
-    this.booksButton.setAttribute("aria-expanded","true");
+    for(const b of this.hotbar.querySelectorAll<HTMLButtonElement>(".slot"))b.classList.toggle("on",!this.station&&b.dataset.tab===tab);
     this.render();
     if(switched){this.body.scrollTop=0;this.nav.querySelector<HTMLButtonElement>('[data-tab="'+tab+'"]')?.focus({preventScroll:true});}
   }
@@ -192,8 +205,9 @@ export class App {
   }
   close(){
     this.station=null;this.focus=null;
-    const wasOpen=this.isOpen();this.panel.hidden=true;this.booksButton.setAttribute("aria-expanded","false");
-    if(wasOpen)this.booksButton.focus({preventScroll:true});
+    const wasOpen=this.isOpen();this.panel.hidden=true;
+    for(const b of this.hotbar.querySelectorAll(".slot"))b.classList.remove("on");
+    if(wasOpen&&document.activeElement instanceof HTMLElement&&(this.panel.contains(document.activeElement)||this.hotbar.contains(document.activeElement)))document.activeElement.blur();
   }
   notify(text:string,kind?:LogEntry["kind"]){this.g.toast(text,kind);}
   private context(){
@@ -204,19 +218,30 @@ export class App {
     this.syncRun();
     this.worldControls.showExpedition(!!this.s.journey);
     const s=this.s,location=s.journey?(s.journey.requestId===GRENZE_ID?"Grenzpfad":"Pfad im Nebel"):{werkstatt:"Werkstatt",garten:"Garten",dorf:"Letzthof"}[this.g.where];
-    const fog=()=>meter(s.fog,BALANCE.fogLossLevel,s.fog>=7?"high-fog":"fog-meter","Nebelstufe");
-    const stat=(label:string,value:string|number)=>h("span","hud-stat",h("span","hud-label",label),h("strong","",value));
-    const coins=stat("Münzen",s.coins);
-    coins.prepend(this.coin);
-    this.stats.replaceChildren(
-      h("div","hud-group hud-clock",stat("Tag",day(s)),stat(clockText(s.time),PHASE_LABEL[phase(s)])),
-      h("div","hud-group",stat("Wetter",WEATHER_LABEL[s.weather]),stat("Mond",MOON_LABEL[moonOf(day(s))])),
-      h("span","hud-stat fog-stat",h("span","hud-label","Nebel "+s.fog+"/"+BALANCE.fogLossLevel),fog()),
-      h("div","hud-group",stat("Ring",nebelOf(s).grenze==="kompass"?"Grenze":s.ring),coins),
-      h("div","hud-group",stat("Ort",location))
+    const ph=phase(s),moon=moonOf(day(s));
+    const tagAnteil=(s.time%BALANCE.daySeconds)/BALANCE.daySeconds;
+    const bogen=h("div","hud-tagbogen",h("i",""));
+    (bogen.firstElementChild as HTMLElement).style.left=(tagAnteil*100).toFixed(1)+"%";
+    bogen.title=`${PHASE_LABEL[ph]} · ${clockText(s.time)}`;
+    this.uhr.dataset.phase=ph;
+    this.uhr.replaceChildren(
+      h("div","hud-uhr-kopf",art("zeit:"+ph,"moon"),h("div","hud-uhr-text",h("strong","hud-tag","Tag "+day(s)),h("span","hud-zeit",clockText(s.time)),h("span","hud-phase",PHASE_LABEL[ph]))),
+      bogen,
+      h("div","hud-wetter",h("span","",art("wetter:"+s.weather,"moon"),WEATHER_LABEL[s.weather]),h("span","",art("mond:"+moon,"moon"),MOON_LABEL[moon])),
+      h("div","hud-knoepfe",this.pauseButton,this.speedButton,this.waitButton),
     );
-    this.mobileFog.replaceChildren(h("span","hud-label","Nebel "+s.fog+"/"+BALANCE.fogLossLevel),fog());
-    this.pauseButton.textContent=this.g.paused?"Fortsetzen":"Pause";
+    // The fog as ten marks that fill up; the last three burn red. Nothing on screen matters more.
+    const max=BALANCE.fogLossLevel,f=Math.max(0,Math.min(max,s.fog));
+    const marks=h("div","nebel-marken",...Array.from({length:max},(_,i)=>h("i",(i<f?"voll":"")+(i>=max-3?" rand":""))));
+    marks.setAttribute("role","meter");marks.setAttribute("aria-label","Nebelstufe");marks.setAttribute("aria-valuemin","0");marks.setAttribute("aria-valuemax",String(max));marks.setAttribute("aria-valuenow",String(f));
+    this.nebel.classList.toggle("hoch",s.fog>=max-3);
+    this.nebel.replaceChildren(h("div","nebel-kopf",h("span","hud-label","Nebel"),h("strong","",f+" / "+max)),marks,h("div","nebel-fuss",h("span","",nebelOf(s).grenze==="kompass"?"An der Grenze":"Ring "+s.ring)));
+    const coins=h("span","hud-pill hud-muenzen",art("ui:coin","log"),h("strong","",s.coins));coins.title="Münzen";
+    const ort=h("span","hud-pill hud-ort",art(s.journey?"nebel:dense":this.g.where==="werkstatt"?"ui:werkbank":this.g.where==="garten"?"ui:garten":"ui:dorf","eye"),h("span","",location));ort.title="Ort";
+    this.rechts.replaceChildren(coins,ort);
+    this.pauseButton.replaceChildren(h("span","hud-knopf-zeichen",this.g.paused?"▶":"❚❚"));
+    this.pauseButton.setAttribute("aria-label",this.g.paused?"Fortsetzen":"Pause");
+    document.body.classList.toggle("pausiert",this.g.paused);
     this.waitButton.hidden=!this.canWait();
     this.speedButton.textContent=this.g.speed+"×";this.speedButton.classList.toggle("on",this.g.speed>1);
     this.pauseButton.setAttribute("aria-pressed",String(this.g.paused));
@@ -239,6 +264,13 @@ export class App {
     const screen=({werkbank:()=>this.bench.render(view),kessel:()=>kettleScreen(view),flamme:()=>this.bench.fire(view),notizbuch:()=>this.notebook.render(view),anliegen:()=>this.books.requests(view,this.focus),inventar:()=>this.books.inventory(view),
       beet:()=>this.books.bed(view,this.station?.index??0),verarbeiten:()=>this.books.processing(view,this.station?.id??"moerser"),sammeln:()=>this.books.gather(view),laden:()=>this.books.shop(view),messen:()=>this.books.measure(view),
       laternen:()=>this.books.lamps(view),lehrbuch:()=>this.books.textbook(view),gespraech:()=>this.gespraech.render(view,(vw,f)=>this.books.requests(vw,f,true)),leute:()=>chronikBuch(view),protokoll:()=>this.books.log(view)} as Record<Tab,()=>HTMLElement>)[this.tab]();
+    // The screen's own heading moves into the window's head: one big title, nothing repeated below it.
+    const kopf=screen.querySelector<HTMLElement>(":scope > .section-head h2, :scope > h2");
+    this.titel.textContent=kopf?.textContent??"";
+    if(kopf){const sh=kopf.closest(".section-head");kopf.remove();if(sh&&!sh.textContent?.trim())sh.remove();}
+    const proc:Record<string,string>={moerser:"proc:grind",feuerschale:"proc:burn",bottich:"proc:steep",destille:"proc:distil",eiskiste:"proc:freeze",grabkiste:"proc:bury",mondfenster:"proc:moonlight"};
+    const bildKey=this.tab==="verarbeiten"?proc[this.station?.id??""]??"proc:grind":SCREEN_ART[this.tab];
+    this.titelBild.replaceChildren(bildKey?art(bildKey,"book"):icon("book"));
     this.body.replaceChildren(screen);
     for(const el of this.body.querySelectorAll<HTMLDetailsElement>("details[data-control]"))el.open=this.archiveOpen.has(el.dataset.control!);
     this.body.scrollTop=top;

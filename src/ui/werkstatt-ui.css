@@ -1,0 +1,411 @@
+/* ==========================================================================
+   Die letzte Werkstatt: the UI skin (2026-12 overhaul).
+   Loaded after every other stylesheet (imported last in main.ts), so it wins at equal specificity.
+   Ideas: the world fills the screen; the HUD sits in the corners; the books are a belt of slots at the bottom;
+   screens open as one framed window in the middle; pixel type for everything that is UI, a serif only for what
+   somebody wrote or said. Green-black ground, lantern amber for what you can do, red for danger, fog grey-blue.
+   ========================================================================== */
+:root {
+  --bg:#070a09;
+  --paper:#0c110e;
+  --surface:#121a15;
+  --surface-2:#19241d;
+  --line:#26362c;
+  --line-hi:#3c5545;
+  --ink:#e6ecdc;
+  --dim:#8d9e90;
+  --accent:#8fd08c;
+  --accent-strong:#b8eaa6;
+  --lamp:#f0b65a;
+  --lamp-hi:#ffd38a;
+  --lamp-dim:#8a6431;
+  --fog:#9fb7ae;
+  --danger:#e5604e;
+  --proven:#e6c865;
+  --success:#a9d98f;
+  --hud-h:0px;
+  --pix:"Pixelify Sans",ui-monospace,monospace;
+  --hand:Georgia,"Times New Roman",serif;
+  --edge:#000;
+  /* the frame every small box wears: black outline, a lit inner rim, a drop to the ground */
+  --rim:inset 0 0 0 1px var(--line-hi), inset 0 2px 0 1px rgba(255,255,255,.05), 0 3px 0 rgba(0,0,0,.55);
+}
+
+/* ---------- type ---------- */
+body {font:16px/1.45 var(--pix);letter-spacing:.01em;-webkit-font-smoothing:none;font-smooth:never}
+button,select,input,textarea,kbd {font-family:var(--pix)}
+h2 {font-family:var(--pix);font-weight:600;letter-spacing:.02em;color:var(--lamp-hi)}
+h3 {font:600 .8rem/1.2 var(--pix);text-transform:uppercase;letter-spacing:.14em;color:var(--fog);border:0;border-image:none;padding:0;margin:1.3rem 0 .6rem;display:flex;align-items:center;gap:10px}
+h3::after {content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--line-hi),transparent)}
+.card h3,.result h3,.combatant h3,.person-head h3 {text-transform:none;letter-spacing:.02em;font-size:1rem;color:var(--ink)}
+.card h3::after,.result h3::after,.person-head h3::after {display:none}
+h4 {font:600 .85rem var(--pix);color:var(--dim);letter-spacing:.04em}
+small,.small {font-size:.84rem}
+/* what somebody wrote or said keeps a hand */
+blockquote,.voice,.zettel p,.observation,.erzaehlt,.lf-tipp,#toast [data-kind=voice],.seite-page p,.speech p,.geheimnis {font-family:var(--hand)}
+blockquote {font-size:1rem;background:rgba(159,183,174,.06);border-left:3px solid var(--fog);border-radius:0}
+
+/* ---------- controls ---------- */
+button,select,textarea {border-radius:0;image-rendering:auto}
+button {
+  border:2px solid var(--edge);border-image:none;background:linear-gradient(var(--surface-2),var(--surface));
+  box-shadow:var(--rim);color:var(--ink);padding:.45rem .8rem;min-height:38px;font-size:.92rem;font-weight:500;
+}
+@media (hover:hover) {button:hover:not(:disabled) {background:linear-gradient(#22322a,#18231d);border-color:var(--edge);border-image:none;box-shadow:inset 0 0 0 1px var(--lamp),0 3px 0 rgba(0,0,0,.55);color:var(--lamp-hi);filter:none}}
+button:active:not(:disabled) {transform:translateY(2px);box-shadow:inset 0 0 0 1px var(--lamp-dim),0 1px 0 rgba(0,0,0,.55);border-image:none}
+button:disabled {background:#0f1512;border-color:#050706;border-image:none;box-shadow:inset 0 0 0 1px #1c2721;color:#5c6b60;filter:none}
+button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible {outline:2px solid var(--lamp);outline-offset:2px}
+button.primary {background:linear-gradient(#f4c171,#d9973e);color:#1b1206;border-color:var(--edge);border-image:none;font-weight:700;
+  box-shadow:inset 0 0 0 1px #ffe2a8,inset 0 -3px 0 rgba(90,50,10,.45),0 3px 0 rgba(0,0,0,.6),0 0 18px rgba(240,182,90,.22);text-shadow:0 1px 0 rgba(255,235,190,.5)}
+@media (hover:hover) {button.primary:hover:not(:disabled) {background:linear-gradient(#ffd48f,#e9a84b);color:#1b1206;border-image:none;box-shadow:inset 0 0 0 1px #fff0c8,inset 0 -3px 0 rgba(90,50,10,.4),0 3px 0 rgba(0,0,0,.6),0 0 26px rgba(240,182,90,.4)}}
+button.primary:disabled {background:#1a1712;color:#6d6250;box-shadow:inset 0 0 0 1px #3a3122;text-shadow:none;border-image:none}
+.primary kbd {color:#3a2508;border-color:#8a5a1e;background:rgba(255,230,180,.35)}
+select,textarea,input[type=text] {border:2px solid var(--edge);border-image:none;background:#080c0a;box-shadow:inset 0 0 0 1px var(--line),inset 0 3px 0 rgba(0,0,0,.5);padding:.35rem .5rem;color:var(--ink)}
+select {min-height:36px}
+kbd {font:600 10px/1 var(--pix);color:var(--ink);background:#1d2822;border:1px solid var(--edge);box-shadow:inset 0 -2px 0 rgba(0,0,0,.5),inset 0 0 0 1px var(--line-hi);padding:3px 4px 4px;border-radius:0}
+input[type=checkbox] {accent-color:var(--lamp)}
+summary {color:var(--lamp);font-family:var(--pix)}
+.dim {color:var(--dim)}
+.notice {background:rgba(240,182,90,.08);border:0;border-left:4px solid var(--lamp);color:var(--ink)}
+.empty {font-family:var(--hand)}
+
+/* ---------- small boxes ---------- */
+.card,.combatant {border:2px solid var(--edge);border-image:none;background:linear-gradient(rgba(25,36,29,.92),rgba(16,23,19,.92));box-shadow:var(--rim);padding:12px;border-radius:0}
+.card:hover {transform:none}
+.card.focus {box-shadow:inset 0 0 0 2px var(--lamp),0 3px 0 rgba(0,0,0,.55)}
+.archive,.mixing,.result,.zettel,.lamp-fuel,.overview-list li,.lehr-page,.fact {border-radius:0}
+.archive {border:2px solid var(--edge);box-shadow:var(--rim);background:var(--surface)}
+.chip {border:2px solid var(--edge);box-shadow:inset 0 0 0 1px var(--line);background:#0e1411;border-radius:0}
+.meter {height:10px;border:2px solid var(--edge);border-radius:0;background:#050806;box-shadow:inset 0 0 0 1px var(--line)}
+.meter-fill {background:repeating-linear-gradient(90deg,var(--fog) 0 6px,color-mix(in srgb,var(--fog) 80%,#000) 6px 8px)}
+.stamp {font-family:var(--pix)}
+
+/* ==========================================================================
+   HUD: three plates in the corners, nothing across the world
+   ========================================================================== */
+#spiel {inset:0}
+#hud {inset:10px 10px auto;height:auto;padding:0;background:none;border:0;border-image:none;box-shadow:none;pointer-events:none;display:block;z-index:10}
+.hud-stats {display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:12px;overflow:visible;white-space:normal;align-self:auto}
+.hud-stats>* {pointer-events:auto}
+.plate,.hud-uhr,.hud-nebel,.hud-pill,.leitfaden,.hotbar,#prompt,#toast>div {
+  background:linear-gradient(rgba(14,20,17,.94),rgba(8,12,10,.94));border:2px solid var(--edge);border-image:none;border-radius:0;
+  box-shadow:inset 0 0 0 1px var(--line-hi),inset 0 2px 0 1px rgba(255,255,255,.04),0 4px 0 rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.45);
+}
+/* clock: picture of the hour, day big, time, the arc of the day, weather and moon, the time buttons */
+.hud-uhr {padding:8px 10px 8px;display:grid;gap:6px;min-width:212px}
+.hud-uhr-kopf {display:flex;align-items:center;gap:10px}
+.hud-uhr-kopf>.icon {width:40px;height:40px;--size:40px;padding:0;border:0;background:none}
+.hud-uhr-text {display:grid;grid-template-columns:auto auto;column-gap:10px;align-items:baseline;line-height:1.1}
+.hud-tag {font-size:1.5rem;font-weight:700;color:var(--lamp-hi);text-shadow:0 2px 0 #000}
+.hud-zeit {font-size:1.15rem;font-variant-numeric:tabular-nums;color:var(--ink)}
+.hud-phase {grid-column:1/-1;font-size:.78rem;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.hud-uhr[data-phase=night] .hud-tag {color:#b9c8f0}
+.hud-uhr[data-phase=night] .hud-phase,.hud-uhr[data-phase=dusk] .hud-phase {color:#c79a74}
+.hud-tagbogen {position:relative;height:8px;border:2px solid var(--edge);
+  background:linear-gradient(90deg,#3a3f5e 0%,#c78a5c 10%,#e8d08a 22%,#e8d08a 60%,#b06a48 72%,#2a2f4e 82%,#14182c 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.hud-tagbogen i {position:absolute;top:-5px;width:4px;height:14px;margin-left:-2px;background:#fff6dc;box-shadow:0 0 0 2px #000,0 0 8px rgba(255,240,200,.8)}
+.hud-wetter {display:flex;gap:12px;font-size:.84rem;color:var(--dim)}
+.hud-wetter span {display:inline-flex;align-items:center;gap:4px}
+.hud-wetter .icon {width:16px;height:16px;padding:0;border:0;background:none}
+.hud-knoepfe {display:flex;gap:4px}
+.hud-knopf {min-height:28px;padding:2px 8px;font-size:.8rem}
+.hud-knopf.on {color:var(--lamp-hi);box-shadow:inset 0 0 0 1px var(--lamp),0 3px 0 rgba(0,0,0,.55)}
+.pause-button[aria-pressed=true] {background:linear-gradient(#f4c171,#d9973e);color:#1b1206;box-shadow:inset 0 0 0 1px #ffe2a8,0 3px 0 rgba(0,0,0,.55)}
+.hud-knopf-zeichen {font-size:.7rem;letter-spacing:-.1em}
+.wait-button {flex:1}
+/* fog: the one number that ends the run, ten marks wide in the middle of the top edge */
+.hud-nebel {justify-self:center;padding:7px 12px 8px;display:grid;gap:5px;min-width:250px;text-align:center}
+.nebel-kopf {display:flex;justify-content:space-between;align-items:baseline}
+.nebel-kopf .hud-label {font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--fog)}
+.nebel-kopf strong {font-size:1.05rem;color:var(--ink)}
+.nebel-marken {display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.nebel-marken i {height:14px;background:#0a0f0d;border:2px solid var(--edge);box-shadow:inset 0 0 0 1px #243028}
+.nebel-marken i.voll {background:linear-gradient(#c6d6cf,#7d958c);box-shadow:inset 0 0 0 1px #e4eee8,0 0 8px rgba(160,190,180,.35)}
+.nebel-marken i.rand {box-shadow:inset 0 0 0 1px #4a2420}
+.nebel-marken i.rand.voll {background:linear-gradient(#ff8a70,#b33a2c);box-shadow:inset 0 0 0 1px #ffc0b0,0 0 10px rgba(229,96,78,.6)}
+.nebel-fuss {font-size:.74rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.hud-nebel.hoch {animation:nebel-hoch 1.6s ease-in-out infinite}
+@keyframes nebel-hoch {50% {box-shadow:inset 0 0 0 1px var(--danger),0 4px 0 rgba(0,0,0,.5),0 0 28px rgba(229,96,78,.45)}}
+/* coins and place */
+.hud-rechts {display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.hud-pill {display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 7px;font-size:.95rem}
+.hud-pill .icon {width:24px;height:24px;--size:24px;padding:0;border:0;background:none}
+.hud-muenzen strong {font-size:1.2rem;color:var(--lamp-hi);font-variant-numeric:tabular-nums}
+.hud-ort {color:var(--dim);font-size:.86rem}
+.hud-mobile-fog {display:none!important}
+body.pausiert #spiel {filter:saturate(.35) brightness(.8)}
+body.pausiert::before {content:"Pause";position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:9;font:700 2.4rem var(--pix);letter-spacing:.3em;color:rgba(255,230,180,.75);text-shadow:0 3px 0 #000;pointer-events:none}
+body.pausiert:has(#panel:not([hidden]),.seite,.titel,.kampf,.lost)::before {display:none}
+
+/* ---------- the belt of books, bottom centre ---------- */
+.hotbar {position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:12;display:flex;gap:4px;padding:5px}
+.hotbar .slot {position:relative;width:62px;height:58px;min-height:0;padding:4px 0 0;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;gap:0;
+  background:radial-gradient(ellipse at 50% 35%,#1c2822,#0b100d 75%);box-shadow:inset 0 0 0 1px var(--line-hi),inset 0 -3px 0 rgba(0,0,0,.5)}
+.hotbar .slot .icon {width:32px;height:32px;--size:32px;padding:0;border:0;background:none;transition:transform .12s}
+.hotbar .slot .slot-name {font-size:.62rem;color:var(--dim);letter-spacing:.02em;padding-bottom:3px;white-space:nowrap}
+.hotbar .slot kbd {position:absolute;top:-6px;left:-5px;font-size:9px;padding:2px 3px 3px}
+@media (hover:hover) {.hotbar .slot:hover:not(:disabled) {background:radial-gradient(ellipse at 50% 35%,#2b3a2f,#0f1511 75%);transform:translateY(-3px)}
+  .hotbar .slot:hover .icon {transform:scale(1.12)}}
+.hotbar .slot.on {box-shadow:inset 0 0 0 2px var(--lamp),0 0 16px rgba(240,182,90,.35);background:radial-gradient(ellipse at 50% 35%,#3a3220,#120f09 75%)}
+.hotbar .slot.on .slot-name {color:var(--lamp-hi)}
+body:has(.kampf,.lost,.titel,#laden:not([hidden])) .hotbar {display:none}
+
+/* ---------- prompt and notes ---------- */
+#prompt {bottom:calc(84px + var(--toast-height));padding:6px 14px;font-size:.95rem;color:var(--lamp-hi);border-image:none}
+#toast {left:12px;right:auto;bottom:86px;transform:none;align-items:flex-start;width:min(440px,calc(100vw - 24px))}
+#toast>div {padding:8px 12px;font-size:.9rem;border-image:none;border-left:4px solid var(--line-hi);animation:notiz-rein .28s cubic-bezier(.2,1.3,.4,1)}
+#toast [data-kind=danger] {border-left-color:var(--danger);border-image:none}
+#toast [data-kind=win] {border-left-color:var(--proven);border-image:none}
+#toast [data-kind=fog] {border-left-color:var(--fog)}
+#toast [data-kind=voice] {border-left-color:#b79ad8;font-size:.98rem}
+@keyframes notiz-rein {from {opacity:0;transform:translateX(-16px)}}
+
+/* ---------- guide: a quest card on the right under coins ---------- */
+.leitfaden {top:auto;left:auto;right:10px;top:104px;width:min(320px,calc(100vw - 20px));padding:10px 12px;border-image:none;border-left:2px solid var(--edge);font-size:.86rem}
+.leitfaden::before {content:"Auftrag";position:absolute;top:-9px;left:10px;font:700 .66rem var(--pix);letter-spacing:.18em;text-transform:uppercase;background:var(--lamp);color:#1b1206;padding:2px 6px;box-shadow:0 0 0 2px #000}
+.lf-ziel {color:var(--lamp-hi);font-weight:600;font-size:.95rem;line-height:1.25}
+.lf-tipp {font-size:.92rem;color:var(--ink)}
+.lf-fold {min-height:24px;padding:0 7px;font-size:.75rem}
+.lf-schritte {border-top:2px dashed var(--line)}
+.lf-schritte li {font-size:.82rem}
+.lf-keys {font-size:.72rem}
+body:has(#panel:not([hidden])) .leitfaden {display:none}
+
+/* ==========================================================================
+   The window: every book and station screen, framed in the middle
+   ========================================================================== */
+body:has(#panel:not([hidden]))::after {content:"";position:fixed;inset:0;z-index:15;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(4,6,5,.45),rgba(2,3,2,.82));animation:dunkel .2s ease-out}
+@keyframes dunkel {from {opacity:0}}
+#panel {
+  top:96px;bottom:84px;left:50%;right:auto;width:min(1040px,calc(100vw - 150px));transform:translateX(-50%);
+  overflow:visible;background:none;border:24px solid transparent;border-image:url(/ui/schlicht/rah_fenster.png) 8 fill / 24px stretch;border-radius:0;
+  box-shadow:0 18px 60px rgba(0,0,0,.7);image-rendering:pixelated;animation:fenster-auf .22s cubic-bezier(.2,1.25,.4,1)
+}
+@keyframes fenster-auf {from {opacity:0;transform:translateX(-50%) translateY(14px) scale(.98)}}
+#panel>* {image-rendering:auto}
+.book-header {background:none;border:0;margin:-10px -6px 0;padding:0 0 10px;position:relative}
+.book-header::after {content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:url(/ui/schlicht/trenner_ornament.png) center / 96px 16px no-repeat,linear-gradient(var(--line-hi),var(--line-hi)) center / 100% 2px no-repeat;image-rendering:pixelated}
+.binding {padding:0 0 4px;gap:12px;font-variant:normal;letter-spacing:0}
+.binding::after {display:none}
+.fenster-bild {display:grid;place-items:center;width:48px;height:48px;background:radial-gradient(circle,#2a3a2f,#0c110e 70%);border:2px solid var(--edge);box-shadow:inset 0 0 0 1px var(--line-hi)}
+.fenster-bild .icon {width:32px;height:32px;--size:32px;padding:0;border:0;background:none}
+.fenster-titel {flex:1;margin:0;font-size:clamp(1.5rem,2.4vw,2rem);color:var(--lamp-hi);text-shadow:0 3px 0 #000;line-height:1.1;display:block}
+.fenster-titel::after {display:none}
+.esc-hinweis {opacity:.7}
+.close-button {order:0;width:38px;height:38px;min-height:0;padding:0;font-size:1rem}
+#panel .body {padding:14px 6px 18px 4px;scrollbar-color:var(--line-hi) transparent}
+#panel .body::-webkit-scrollbar {width:10px}
+#panel .body::-webkit-scrollbar-thumb {background:var(--line-hi);border:2px solid #000}
+.section-head {margin-bottom:12px}
+.section-head p {font-size:.92rem;color:var(--dim);margin-top:0}
+
+/* bookmarks: the five books hang off the window's left edge */
+.book-tabs {position:absolute;left:-74px;top:10px;display:flex;flex-direction:column;flex-wrap:nowrap;gap:6px;padding:0;z-index:2}
+.book-tabs button {width:52px;height:52px;min-height:0;padding:0;display:grid;place-items:center;flex:none;position:relative;
+  background:linear-gradient(90deg,#0d1310,#1a241e);box-shadow:inset 0 0 0 1px var(--line-hi),-3px 3px 0 rgba(0,0,0,.5);border-image:none;transition:transform .12s}
+.book-tabs button .icon {width:32px;height:32px;--size:32px;padding:0;border:0;background:none}
+.book-tabs .tab-name {display:none}
+.book-tabs kbd {position:absolute;bottom:-4px;left:-4px;display:block;font-size:8px;padding:1px 3px 2px}
+.book-tabs button.on {transform:translateX(10px);background:linear-gradient(90deg,#3d321d,#1d1a12);box-shadow:inset 0 0 0 2px var(--lamp),-3px 3px 0 rgba(0,0,0,.5);border-image:none}
+@media (hover:hover) {.book-tabs button:hover:not(.on) {transform:translateX(5px)}}
+#panel.at-station .book-tabs {display:none}
+
+/* ---------- slots: ingredients, stock and things are pictures first ---------- */
+.ingredient-grid {grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+.ingredient {display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto;justify-items:center;text-align:center;gap:2px;padding:8px 4px 6px;min-height:104px;position:relative;
+  background:radial-gradient(ellipse at 50% 30%,#1e2a23,#0c110e 80%)}
+.ingredient .icon,.ingredient .icon.pix {grid-row:auto;width:40px;height:40px;--size:40px;padding:0;border:0;background:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
+.ingredient strong {font-size:.86rem;line-height:1.15;font-weight:600}
+.ingredient .tags {grid-column:auto;font-size:.68rem;color:var(--dim);line-height:1.2}
+.ingredient .quantity {position:absolute;top:4px;right:4px;font:700 .78rem var(--pix);background:#000;color:var(--lamp-hi);padding:1px 5px;border-radius:0;box-shadow:inset 0 0 0 1px var(--line-hi)}
+.ingredient:disabled .icon {opacity:.45;filter:grayscale(1)}
+.stock-list {display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.stock-list .chip {display:grid;justify-items:center;text-align:center;gap:3px;padding:8px 4px 6px;font-size:.76rem;line-height:1.15;min-height:78px;
+  background:radial-gradient(ellipse at 50% 30%,#1e2a23,#0c110e 80%);box-shadow:inset 0 0 0 1px var(--line-hi),0 3px 0 rgba(0,0,0,.5)}
+.stock-list .chip .icon,.stock-list .chip .icon.pix {width:36px;height:36px;--size:36px;margin:0;padding:0;border:0;background:none}
+.item-grid {grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.item-head .icon,.item-head .icon.pix {width:40px;height:40px;--size:40px;padding:2px;border:2px solid #000;background:radial-gradient(circle,#223028,#0b100d);box-shadow:inset 0 0 0 1px var(--line-hi)}
+:is(.card,.chip,.mixing,.result,.fact,.comparison,.potion-action,.lehr-page) .icon {border-radius:0}
+
+/* ---------- bench: ingredients left, the vessel right ---------- */
+.bench-controls>h3 {margin-top:4px}
+.mixing {background:linear-gradient(#0f1713,#090d0b);border:2px solid var(--edge);box-shadow:inset 0 0 0 1px var(--line-hi),inset 0 0 40px rgba(143,208,140,.05)}
+.mixing>h3 {margin-top:0}
+.steps {padding-left:22px}
+.step {border-bottom:2px dashed var(--line)}
+.step-head strong {color:var(--lamp-hi)}
+.result {background:linear-gradient(#162019,#0d130f);border:2px solid var(--edge);border-left:6px solid var(--accent);box-shadow:var(--rim)}
+.result.bad {border-left-color:var(--danger)}
+.zettel {border:2px dashed #6b5a36;background:linear-gradient(#211d14,#17140e);box-shadow:0 3px 0 rgba(0,0,0,.5)}
+.zettel strong {color:var(--lamp-hi)}
+@container (min-width:760px) {
+  .bench-controls {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:0 16px;align-items:start}
+  .bench-controls>h3 {grid-column:1}
+  .bench-controls>.ingredient-grid {grid-column:1}
+  .bench-controls>.mixing {grid-column:2;grid-row:1/span 2;margin-top:4px;position:sticky;top:0}
+  .bench>.zettel {max-width:60%}
+  .item-grid {grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+}
+.bottle-strip .card {flex:0 0 180px}
+
+/* ---------- notebook ---------- */
+.subtabs button.on,.book-tabs button.on {border-image:none}
+.subtabs button.on {background:linear-gradient(#3d321d,#1d1a12);color:var(--lamp-hi);box-shadow:inset 0 0 0 2px var(--lamp)}
+.fact {background:linear-gradient(#141c17,#0e1411);border:2px solid var(--edge);border-left:4px solid var(--line-hi);box-shadow:0 2px 0 rgba(0,0,0,.5)}
+.fact.sel {border-left-color:var(--lamp);background:linear-gradient(#262318,#14120c)}
+.fact-top strong {color:var(--lamp-hi)}
+.comparison {background:#0c110e}
+.comparison th,.comparison td {border:1px solid var(--line)}
+.law {color:var(--proven)}
+
+/* ---------- lamps, textbook, log ---------- */
+.lamp-fuel {border:2px solid var(--edge);box-shadow:inset 0 0 0 1px var(--line);background:var(--surface)}
+.lamp-fuel.holds {box-shadow:inset 0 0 0 2px var(--accent),0 0 14px rgba(143,208,140,.15)}
+.lamp-progress .lit .icon {border-color:var(--lamp);box-shadow:0 0 22px rgba(240,182,90,.5)}
+.lehr-page {border:2px solid var(--edge);box-shadow:inset 0 0 0 1px var(--line)}
+.lehr-page.written {box-shadow:inset 0 0 0 1px var(--proven),inset 0 0 22px rgba(230,200,101,.1)}
+.log-day h3 {background:var(--paper)}
+.log-line {border-bottom:1px dashed var(--line)}
+.log-line time {font-family:var(--pix);color:var(--lamp-dim)}
+
+/* ==========================================================================
+   Talk: a dialogue box along the bottom, the person standing big at its side; the world stays in view
+   ========================================================================== */
+#panel[data-tab=gespraech] {top:auto;bottom:84px;height:min(430px,calc(100vh - 200px));width:min(980px,calc(100vw - 40px));border-image-source:url(/ui/schlicht/rah_dialog.png)}
+body:has(#panel[data-tab=gespraech]:not([hidden]))::after {background:linear-gradient(transparent 35%,rgba(2,3,2,.75))}
+#panel[data-tab=gespraech] .book-header {display:none}
+#panel[data-tab=gespraech] .body {padding-top:4px}
+.gespraech {display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-areas:"kopf verlauf" "kopf themen" "kopf anliegen";gap:4px 18px;align-items:start}
+.gespraech>.card:first-of-type {grid-area:kopf;position:sticky;top:0;margin:0;text-align:center;padding:10px 8px}
+.gespraech>.card:first-of-type .person-head {flex-direction:column;gap:6px}
+.gespraech>.card:first-of-type .person-head>div {min-width:0}
+.gespraech>.card:first-of-type .bildnis-rahmen {width:112px;height:150px;margin:0 auto;border:2px solid #000;box-shadow:inset 0 0 0 1px var(--line-hi);background:radial-gradient(ellipse at 50% 75%,rgba(240,200,120,.22),transparent 70%),#0a0e0c}
+.gespraech>.card:first-of-type img.bildnis {width:64px;height:128px;margin-bottom:6px}
+.gespraech>.card:first-of-type h3 {font-size:1.05rem;color:var(--lamp-hi);justify-content:center}
+.gespraech-verlauf {grid-area:verlauf;max-height:none;margin:0}
+.gespraech-verlauf blockquote {font-size:1.08rem;line-height:1.5;background:none;border:0;padding:2px 0;color:var(--ink)}
+.gespraech-verlauf p.k-info {font-family:var(--pix);color:var(--lamp);font-size:.85rem;margin-top:8px}
+.gespraech .themen {grid-area:themen;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin:6px 0}
+.gespraech .thema {display:block}
+.gespraech .thema button {width:100%;justify-content:flex-start;text-align:left}
+.gespraech .thema button::before {content:"▸";color:var(--lamp);margin-right:2px}
+.gespraech .thema .small {display:block;margin-top:2px;font-size:.72rem}
+.gespraech>:not(.card:first-of-type):not(.gespraech-verlauf):not(.themen) {grid-column:2}
+
+/* ==========================================================================
+   Fight: a stage, not a form. You left, it right, the move list below.
+   ========================================================================== */
+.kampf {place-items:stretch;padding:0;background:linear-gradient(rgba(6,9,7,.15),rgba(6,9,7,.55) 70%,rgba(4,6,5,.92)),var(--buehne,none) center/cover no-repeat,var(--bg)}
+.kbox {width:min(1100px,100%);max-height:none;height:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"head head" "kopf kopf" "stage log";
+  background:none;border:0;border-image:none;box-shadow:none;padding:14px 16px 16px;overflow:hidden}
+.fight-head {display:contents}
+.fight-round {grid-area:head;justify-self:center;border:0;margin:0;padding:6px 18px;gap:18px;background:rgba(0,0,0,.6);box-shadow:inset 0 0 0 1px var(--line-hi),0 0 0 2px #000;font-family:var(--pix)}
+.fight-round strong {color:var(--lamp-hi);font-size:1.1rem;letter-spacing:.08em}
+.kopf {grid-area:kopf;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end;min-height:0}
+.combatant {display:flex;flex-direction:column;background:none;border:0;box-shadow:none;padding:0;min-width:0}
+.combatant.you {order:-1;align-items:flex-start}
+.combatant.foe {align-items:flex-end;text-align:right}
+.combatant h2 {font-size:1.4rem;order:-2;text-shadow:0 2px 0 #000}
+.combatant.foe h2 {color:#f0d8c8}
+.combatant.boss h2 {color:var(--proven)}
+.creature-sign,.keeper-sign {order:5;height:auto;min-height:150px;background:radial-gradient(ellipse 50% 14% at 50% 92%,rgba(0,0,0,.55),transparent 70%);display:grid;place-items:end center;width:220px;padding-bottom:8px}
+.combatant.foe .creature-sign {align-self:flex-end}
+.kampf-bild {width:144px;height:144px}
+.keeper-sign .kampf-bild {width:72px;height:144px}
+.combatant.boss .creature-sign .kampf-bild {width:192px;height:192px}
+.combatant .meter {order:-1;width:min(320px,100%);height:16px;border:2px solid #000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),0 2px 0 rgba(0,0,0,.5)}
+.meter.foe .meter-fill {background:linear-gradient(#ff8a70,#b8382a)}
+.meter.you .meter-fill {background:linear-gradient(#b8eaa6,#4f9a52)}
+.combatant>p.small.dim {order:-1;margin:2px 0 4px;font-family:var(--pix);color:var(--ink);text-shadow:0 1px 0 #000}
+.combatant .intent {order:0;background:rgba(10,8,6,.85);box-shadow:inset 0 0 0 1px #5a4630,0 0 0 2px #000;padding:6px 10px;max-width:340px;text-align:left;position:relative}
+.combatant .intent::after {content:"";position:absolute;bottom:-8px;right:40px;border:6px solid transparent;border-top-color:#5a4630}
+.combatant .tells,.combatant .status-list {order:1}
+.combatant .tells {background:rgba(0,0,0,.45);padding:4px 8px 4px 22px;max-width:340px;text-align:left}
+.combatant .concentration {order:0}
+.concentration span {border-radius:0;width:14px;height:14px;border:2px solid #000;box-shadow:inset 0 0 0 1px var(--accent);background:#0a100c}
+.concentration span.filled {background:linear-gradient(#d4f5c4,#6fbf6a)}
+.combatant.you>span.small.dim {order:-1;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.combatant.you.schwach {animation:none}
+.combatant.you.schwach .meter {animation:schwach-balken 1s ease-in-out infinite}
+@keyframes schwach-balken {50% {box-shadow:0 0 0 2px var(--danger),0 0 16px rgba(229,96,78,.7)}}
+.fight-stage,.klog {background:linear-gradient(rgba(12,17,14,.96),rgba(7,10,8,.96));border:2px solid #000;box-shadow:inset 0 0 0 1px var(--line-hi),0 6px 0 rgba(0,0,0,.5)}
+.fight-stage {grid-area:stage;padding:10px 14px 12px;min-height:0;max-height:46vh;overflow:auto}
+.fight-stage h3 {margin-top:0}
+.klog {grid-area:log;margin:0 0 0 10px;padding:10px 12px;max-height:46vh;overflow:auto;border-top:0}
+.klog::before {content:"Verlauf";display:block;font:600 .72rem var(--pix);letter-spacing:.16em;text-transform:uppercase;color:var(--fog);margin-bottom:6px}
+.fight-potions {grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.potion-action {justify-content:start}
+.qte {height:30px;border:2px solid #000;border-radius:0;box-shadow:inset 0 0 0 1px var(--line-hi)}
+.ring-wrap {background:radial-gradient(circle at 50% 58%,rgba(229,96,78,.1),transparent 45%)}
+.ring-label {background:none;text-shadow:0 2px 0 #000;font-family:var(--pix)}
+.timing-result,.defense-result {font-family:var(--pix);font-weight:700;letter-spacing:.06em}
+.fight-result h2 {font-size:2rem}
+@media (max-width:799px) {
+  .kbox {grid-template-columns:1fr;grid-template-areas:"head" "kopf" "stage" "log";overflow:auto;padding:8px}
+  .klog {margin:8px 0 0;max-height:none}
+  .fight-stage {max-height:none}
+  .creature-sign,.keeper-sign {width:auto;min-height:96px}
+  .kampf-bild {width:96px;height:96px} .keeper-sign .kampf-bild {width:48px;height:96px}
+}
+@media (max-height:820px) {
+  .creature-sign,.keeper-sign {min-height:110px}
+  .kampf-bild,.combatant.boss .creature-sign .kampf-bild {width:112px;height:112px}
+  .keeper-sign .kampf-bild {width:56px;height:112px}
+}
+
+/* ==========================================================================
+   Pages (welcome, help, morning report), the lost screen, loading
+   ========================================================================== */
+.seite {background:radial-gradient(ellipse,rgba(4,6,5,.6),rgba(2,3,2,.9))}
+.seite-page {border:24px solid transparent;border-image:url(/ui/schlicht/rah_notiz-zettel.png) 8 fill / 24px stretch;border-radius:0;background:none;box-shadow:0 18px 60px rgba(0,0,0,.7);padding:6px 10px;image-rendering:pixelated;max-width:620px}
+.seite-page>* {image-rendering:auto}
+.seite-page h2 {font-size:1.8rem;color:var(--lamp-hi);text-shadow:0 3px 0 #000}
+.seite-page p {font-size:1.02rem;line-height:1.55}
+.lost h2 {font-family:var(--pix);letter-spacing:.06em;text-shadow:0 4px 0 #000}
+#laden {font-family:var(--pix);letter-spacing:.06em;color:var(--fog)}
+
+/* ==========================================================================
+   Small screens: the window becomes a sheet, the HUD folds
+   ========================================================================== */
+@media (max-width:799px) {
+  .hud-stats {grid-template-columns:auto 1fr;gap:6px}
+  .hud-nebel {min-width:0;justify-self:stretch;padding:5px 8px}
+  .hud-rechts {grid-column:1/-1;flex-direction:row;justify-content:flex-end;display:none}
+  .hud-uhr {min-width:0;padding:6px 8px}
+  .hud-wetter {display:none}
+  .hud-tag {font-size:1.15rem}
+  #panel,#panel[data-tab=gespraech] {top:8px;bottom:78px;left:6px;right:6px;width:auto;height:auto;transform:none;border-width:16px;border-image-width:16px;animation:none}
+  .book-tabs {position:static;flex-direction:row;margin:-6px 0 8px}
+  .book-tabs button {flex:1;width:auto;height:44px}
+  .book-tabs button.on {transform:none}
+  .gespraech {grid-template-columns:1fr;grid-template-areas:"kopf" "verlauf" "themen" "anliegen"}
+  .gespraech>:not(.card:first-of-type):not(.gespraech-verlauf):not(.themen) {grid-column:1}
+  .gespraech>.card:first-of-type {position:static}
+  .leitfaden {top:auto;bottom:84px;right:6px}
+  .hotbar .slot {width:52px;height:50px}
+  .hotbar .slot .slot-name {display:none}
+  #toast {bottom:80px}
+}
+@media (prefers-reduced-motion:reduce) {.hud-nebel.hoch,#toast>div {animation:none}}
+
+/* during a fight only the fight */
+body:has(.kampf) :is(#hud,.leitfaden,#prompt,.ortsbanner) {visibility:hidden}
+/* talk: a little more room for the person */
+.gespraech {grid-template-columns:184px minmax(0,1fr)}
+.gespraech>.card:first-of-type .person-head .dim {font-size:.8rem;line-height:1.25;display:block}
+.gespraech-verlauf:empty {display:none}
+/* phones: guide under the HUD, the pad above the belt */
+@media (max-width:799px),(pointer:coarse) {
+  .world-controls {bottom:82px}
+}
+@media (max-width:799px) {
+  .leitfaden {top:96px;bottom:auto;right:6px;max-height:40vh;overflow:auto}
+  body.pausiert::before {font-size:1.6rem}
+}
+.book-tabs button .icon.pix {width:32px;height:32px}
+.hotbar .slot .icon.pix {width:32px;height:32px}
+/* a person's complaint is something they said */
+.symptom {font-family:var(--hand);font-style:italic;font-weight:normal;font-size:1.05rem;color:var(--ink)}
+.book-tabs button:focus-visible,.hotbar .slot:focus-visible {outline:2px solid var(--lamp-hi);outline-offset:-4px}
+.book-tabs button.on,.subtabs button.on,.vessel[aria-pressed=true],.hud-knopf.on,.pause-button[aria-pressed=true] {border-color:var(--edge)}
+.vessel[aria-pressed=true] {background:linear-gradient(#3d321d,#1d1a12);box-shadow:inset 0 0 0 2px var(--lamp)}
