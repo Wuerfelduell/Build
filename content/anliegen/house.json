@@ -206,5 +206,228 @@
       ]
     },
     "outcomeOther": "Im Flur des Hofs ist niemand mehr, nur Rostspuren an der Wand, in Kniehöhe. Leonhard hört sich an, was du gesehen hast, und sagt dann, laut, was er im Winter getan hat. Es ist das erste Mal, dass er nicht brüllt."
+  },
+  {
+    "id": "die-falsche-stufe",
+    "domain": "house",
+    "ring": 0,
+    "symptoms": [
+      "Meine Kammer hat zwei Stufen. Hinunter muss ich drei gehen, und die dritte fehlt mir unter dem Fuß.",
+      "Ich bin gestern in meinem Laden eine Stufe tief gefallen. Auf ebenem Boden.",
+      "Von der Kammer zum Laden zähl ich neuerdings drei Schritte abwärts. Von unten seh ich bloß zwei."
+    ],
+    "details": [
+      "Den untersten Tritt hab ich aus einem abgetragenen Haus. Bezahlt hab ich ihn. So gut es ging.",
+      "Streu ich Mehl hin, bleibt's eine Handbreit überm Boden liegen.",
+      "Ein voller Korb kommt durch. Ein leerer kippt mir um."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "reveal",
+        "anchor"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Ottilie vertritt sich den Fuß. Vom Schemel aus reicht sie nur bis zum zweiten Regal. Die Preise darüber setzt sie aus dem Kopf an."
+    },
+    "outcomes": {
+      "mend": "Ein Brett wächst aus der Wand in die Lücke. Ottilie probiert es mit dem kranken Knie zuerst. Das Brett knackt genau wie das Knie.",
+      "reveal": "Eine gläserne Stufe kommt zum Vorschein. Ottilie malt den Preis drauf, damit man sie sieht. Noch am Abend bietet jemand mehr.",
+      "anchor": "Der Boden liegt fest unter beiden Sohlen. Dafür steht die Ladentheke eine Stufe höher. Kaspar kriegt einen Schemel."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
+  },
+  {
+    "id": "der-satte-herd",
+    "domain": "house",
+    "ring": 0,
+    "symptoms": [
+      "Mein Herd brennt mir Löcher in die Vorräte. Das Holz bleibt ganz.",
+      "Ich schieb Scheite nach, und unten im Keller wird der Speck kürzer.",
+      "Für einen Topf heißes Wasser hat mich der Herd heut einen ganzen Käse gekostet. Holz hab ich noch vom Montag."
+    ],
+    "details": [
+      "Der Rauch schmeckt nach dem, was fehlt.",
+      "Seit der neue Zug durch die Speisekammer geht, brauch ich kein Kleinholz mehr.",
+      "Mach ich die Klappe zu, riecht's nach meinen Schuhen. Die hab ich noch an."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Das letzte Stück Speck ist fort. Grauer Rauch drückt aus allen Fugen. Am Morgen zieht er vom Herd aus in dicken Schwaden durchs Dorf."
+    },
+    "outcomes": {
+      "seal": "Der Zug zur Kammer geht zu. Der Herd nimmt wieder Holz. Aus dem ersten Scheit läuft genug Fett für ein Pfännchen Eier.",
+      "ward": "Am Regal endet der Fraß. Gerlinde legt die Schuldscheine zum Anheizen hin. Die feuchten nimmt er zuerst.",
+      "reveal": "Im Ofenrohr hängt ein gebogener Fleischhaken. Gerlinde zieht ihn heraus, samt dem halben Speck. Den anderen halben sieht sie im Rauch davonziehen."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "die-wachsende-bank",
+    "domain": "house",
+    "ring": 0,
+    "symptoms": [
+      "Ich hab die Bank geflickt. Jetzt wächst sie. Durch die Wand von der … Schänke.",
+      "Meine Bank ist heut eine Elle länger. Ich hab sie gestern gekürzt.",
+      "Wenn ich mich auf die Bank beim Ofen setz, schiebt sie mich samt Napf zum Fenster raus."
+    ],
+    "details": [
+      "Das Brett war mal ein Dachbalken. Ich hab die Mütze abgenommen, ehe ich … gesägt hab.",
+      "Sie wächst bloß am hellen Ende. Dort ist noch Rinde.",
+      "Die Frau mit dem Lappen will mehr Gäste draufsetzen. Die Wand ist ihr gleich."
+    ],
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "reveal",
+        "bind"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Gerlinde nimmt ein Fenster heraus. Wer draußen auf dem langen Ende sitzt, zahlt für die Aussicht."
+    },
+    "outcomes": {
+      "preserve": "Die Bank behält ihre Länge. Im Frühjahr treibt sie ein Blatt. Jost setzt seinen Napf so hin, dass es Schatten hat.",
+      "reveal": "Unter der Rinde steckt eine winzige Latte mit Kerben. Jost zieht sie heraus. Die Bank rückt bis zur ältesten Kerbe zurück, genau bis zu seinem Platz.",
+      "bind": "Die Bank hält sich an den Tischbeinen fest. Jetzt kann Gerlinde nur noch die ganze Stube auf einmal umstellen."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:jost-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-schiefen-funken",
+    "domain": "house",
+    "ring": 0,
+    "symptoms": [
+      "In meiner Schmiede fallen die Funken nach oben. Der First glüht schon!",
+      "Ich hab Brandlöcher im Dach. Genau überm Amboss. Kein einziges in der Schürze.",
+      "Meine Funken sammeln sich unterm Dach wie die Schwalben. Heut hat das erste Nest gebrannt."
+    ],
+    "details": [
+      "Der neue Sparren ist verkohlt. War er schon vorm Einbau.",
+      "Ein nasser Lappen am Balken hält sie eine Weile auf.",
+      "Hörst du's schmatzen da oben? Ich hör's durch den Hammerstiel."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "lure",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Wenn's dämmert, siehst du die Glut im Holz. Später seh ich die Leiter nimmer."
+        ]
+      }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Der First bricht brennend in die Esse. Leonhard trägt den Amboss auf die Gasse. Für die Zange geht er noch einmal hinein, dann fällt die Wand."
+    },
+    "outcomes": {
+      "ward": "Die Funken prallen am Sparren ab und landen ordentlich im Löscheimer. Das Wasser kocht. Leonhard wäscht zum ersten Mal die Schürze.",
+      "lure": "Die Funken ziehen in den kalten Aschenkasten. Nach Feierabend glühen sie noch. Leonhard röstet eine Zwiebel darüber und sitzt lange da.",
+      "reveal": "Ein altes Hufeisen steckt schwarz im Sparren. Leonhard nimmt es heraus. Die Funken landen seither im Eisen, auch wenn er es in der Hand hält."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    }
+  },
+  {
+    "id": "die-krumme-scheibe",
+    "domain": "house",
+    "ring": 0,
+    "symptoms": [
+      "Durch mein Backstubenfenster seh ich den Platz, wie er gestern war.",
+      "Ich wink dem Mesner durchs Fenster. Draußen ist er längst um die Ecke. In der Scheibe steht er noch beim Morgenruf von gestern.",
+      "Ich hab die Laibe von heut früh alle noch mal verkauft. Im Fenster standen die Leute von gestern an."
+    ],
+    "details": [
+      "Im Sprung unten kriecht ein winziger heller Punkt entlang. Er ist bald einmal herum.",
+      "Bei offener Scheibe ist der Platz leer.",
+      "Gestern hat einer die ganze Zeit zu mir reingeschaut. Ich hab ihn beim Verkaufen übersehen."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "open",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Ein Kunde von gestern kommt herein. Er trägt einen Laib mit Kunigundes Abdruck und möchte die Münze zurück, die sie erst morgen bekommt."
+    },
+    "outcomes": {
+      "mend": "Der Sprung läuft zu. Die Schlange vor dem Fenster löst sich auf. Ein einziger Handabdruck bleibt zwischen den beiden Seiten des Glases.",
+      "open": "Das Fenster schlägt auf und ein ganzer Tag Backstubenduft zieht hinaus. Draußen riecht es noch bis zum Sonntag nach der verbrannten Kruste vom Montag.",
+      "reveal": "Im Kitt steckt ein flaches Stück Spiegel. Kunigunde hebt es heraus. Im Fenster ist heute. Im Spiegel sieht sie noch, wer gestern nicht bedient wurde."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
   }
 ]
