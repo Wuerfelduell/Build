@@ -604,5 +604,148 @@
         "bewohner:ottilie-brandauer"
       ]
     }
+  },
+  {
+    "id": "das-dach-auf-reisen",
+    "domain": "house",
+    "ring": 2,
+    "symptoms": [
+      "Über der Mühle steht unser Dach. Hier tropft's in die Betten. Die Frau sagt, ich soll hinauf und es holen.",
+      "Ich seh vom Tor bis zu unserem First. Der ist jetzt zwei Höfe weiter, über der alten Dachdeckerin.",
+      "Unser Dach ist dem Lied von der Frau im Moor nachgegangen. Ich hab die Sparren noch … gehen sehen."
+    ],
+    "details": [
+      "Die hat schon die Schindeln draufgelegt, als ich klein war. Ich kenn das Lied.",
+      "Dort drüben hat sie bloß den Himmel überm Bett. Ich hab ihr mal ein Dach versprochen.",
+      "Eine Schindel liegt noch hier. Solang ich die festhalt, fliegt der Rest nicht weiter."
+    ],
+    "needs": {
+      "anyOf": [
+        "lure",
+        "bind",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "farm",
+      "name": "der offene Schindelhof",
+      "nameTo": "zum offenen Schindelhof",
+      "nameAt": "auf dem offenen Schindelhof",
+      "ring": 2,
+      "task": "find_person",
+      "goal": "Die Dachdeckerin unter dem wandernden First finden und mit ihr zum Tor zurückkehren.",
+      "directions": [
+        "Bleib auf dem linken Mühlendamm, bis zur Fichte mit den drei abgehauenen Wipfeln.",
+        "Von da geradeaus über die breite Steinplatte. Hinter dem Kalkhaufen steht das Gerüst."
+      ],
+      "atDestination": "Die Alte sitzt auf dem obersten Brett und flicht einen Zopf aus Regen. Hoch über ihr rückt ein ganzes Dach im Wind. Sie deutet auf eine Lücke, gerade groß für eine letzte Schindel."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Die letzte Schindel rutscht Jost aus der Hand. In der Nacht weicht der Lehm auf. Morgens stehen die Betten zwischen vier flachen Hügeln."
+    },
+    "outcomes": {
+      "lure": "Jost singt den Schluss der Strophe. Dach und Dachdeckerin folgen bis zum Hof. Die Alte nimmt den trockenen Platz am Ofen, den er ihr damals versprochen hat.",
+      "bind": "Die letzte Schindel zieht die anderen zurück. Die Alte hängt sich ans Gerüst und fährt mit. Jost muss ihr eine Leiter bauen, damit sie absteigen kann.",
+      "ward": "Der Regen bleibt über den Sparren hängen. Die Alte bringt das Dach heim und zieht bei den Imhofs ein. Bei gutem Wetter schläft sie immer noch oben."
+    },
+    "reward": {
+      "kind": "settler",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:jost-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-grundlose-keller",
+    "domain": "house",
+    "ring": 2,
+    "symptoms": [
+      "Ich lass ein Fass in den Keller. Das rollt bis jetzt, und draußen im Mühlendorf ruft einer „Bahn frei“.",
+      "Meine Kellertreppe geht seit dem letzten Bier vom Moor immer nur bergab. Wo der Boden war, kommt eine Straße.",
+      "Mir läuft der Wein davon. Fass für Fass. Die ganze Straße im versunkenen Dorf soll schon voll sein."
+    ],
+    "details": [
+      "Der Küfer hat mir die Holzschienen von dort gegeben. Bergab, hat er gesagt, kostet's keine Kraft.",
+      "Wenn ich die Laterne tiefer halt, seh ich unten meinen eigenen Rücken.",
+      "Ich hab schon die Schürze am Geländer festgemacht. Für den Fall, dass ich selber nachschau."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "seal",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Der Schürzenknoten hält. Die Schürze ist leer. Aus dem Keller ruft Gerlinde eine letzte Bestellung herauf, dann rumpelt ein Fass darüber hinweg."
+    },
+    "outcomes": {
+      "anchor": "Das erste Fass bleibt am letzten Tritt stehen. Die anderen laufen auf. Gerlinde muss sich den Weg in den Keller mit einem Zapfhahn bahnen.",
+      "seal": "Unter den Schienen schließt sich der Boden. Ein Stück Straße bleibt, samt einem Meilenstein, auf dem die Entfernung zur Schänke jeden Tag kürzer wird.",
+      "reveal": "Im Fackelschein wird eine Weiche sichtbar. Gerlinde legt sie um. Sämtliche Fässer rollen zurück, von jedem fehlt ein Maß."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 6
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "der-weiche-amboss",
+    "domain": "house",
+    "ring": 2,
+    "symptoms": [
+      "Der Boden unter meinem Amboss ist weich wie der Schlamm beim Mühlwehr. Jeder Schlag treibt ihn tiefer.",
+      "Ich steh beim Schmieden bis zu den Knien im Fußboden. Zieh ich den Fuß raus, hast du eine Pfütze im Stein.",
+      "Ich hab Pflaster vom Mühlplatz gelegt. Jetzt schaukelt mir die ganze Schmiede wie ein Floß."
+    ],
+    "details": [
+      "Bei jedem Schlag kommt eine Luftblase neben dem Block hoch.",
+      "Unter dem Pflaster lag ein alter Lederschlauch. Ein Stück hängt noch dran.",
+      "Tret ich mit beiden Füßen auf den Schlauch, trägt der Stein. Dann komm ich aber nicht an den Hammer."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "mend",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Der Amboss rollt vom Block. Leonhard kriegt den Fuß gerade noch weg, aber das Eisen reißt eine breite Furche ins Schienbein."
+    },
+    "outcomes": {
+      "purge": "Aus dem Schlauch schießt ein Strahl Moorwasser bis an die Decke. Der Boden trägt. Im Eimer zappeln zwei kleine Aale.",
+      "mend": "Die Fugen ziehen sich um den Schlauch zusammen. Beim Treten bläst jetzt die Esse auf. Leonhard holt einen Schemel und probiert es im Sitzen.",
+      "ward": "Der Boden bleibt hart bis zur letzten Platte. Die schwankt weiter. Leonhard zeichnet mit Kreide einen Kreis darum und stellt das Löschfass drauf."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    }
   }
 ]

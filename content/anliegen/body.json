@@ -512,5 +512,107 @@
         "bewohner:agnes-ruoff"
       ]
     }
+  },
+  {
+    "id": "der-karren-im-kreuz",
+    "domain": "body",
+    "ring": 2,
+    "symptoms": [
+      "Über meinen Rücken fährt der Mehlkarren aus dem Moor. Ich spür jedes Schlagloch.",
+      "Wenn der Wagen bei den versunkenen Höfen kippt, geht mir das Kreuz in die Knie.",
+      "Ich hab zwei Radspuren am Rücken. Man sieht sogar, wo der Fuhrmann drüben gewendet hat."
+    ],
+    "details": [
+      "Ich hab ihm den Riemen abgenommen und den Sack selber getragen. Er hat mich gewarnt.",
+      "Auf dem Pflaster tut's weniger weh als auf den Bohlen.",
+      "Rück ich den Mehlsack vom Brett auf den Boden, steht der Karren still."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "anchor",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "weight",
+        "clues": [
+          "Nichts, was mir noch mehr auflädt. Einen Sack schaff ich grad."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Die Achse bricht im Moor. Kunigunde liegt zwischen zwei Säcken. Beim Aufrichten knackt es in ihrem Kreuz, und weißer Staub fällt von der Decke."
+    },
+    "outcomes": {
+      "mend": "Die Radspuren wachsen zu. Draußen rollt der Karren auf einer neuen Achse. Bei jedem Umlauf kitzelt es Kunigunde unter dem linken Schulterblatt.",
+      "anchor": "Mitten in der Spur sitzt der Karren fest. Kunigunde kann aufrecht gehen. Jetzt muss sie das Mehl Sack um Sack vom Tor holen.",
+      "ward": "Die Räder laufen seitlich an Kunigunde vorbei. Auf ihrem Backbrett sind jetzt zwei Rillen, in denen sich der Teig von selber länglich rollt."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "die-haut-vom-badhaus",
+    "domain": "body",
+    "ring": 2,
+    "symptoms": [
+      "Seit ich die Bank vom alten Badhaus angefasst hab, zieh ich mir abends eine fremde Haut vom Arm.",
+      "Unter meiner Manschette wächst eine Tätowierung. Ein Anker. Ich weiß, wer den getragen hat.",
+      "Meine rechte Hand schält sich. Die abgezogene Hand hat Schwielen vom Rudern, meine nicht."
+    ],
+    "details": [
+      "Der Bader hat für jeden Gast einen Haken eingeschlagen. Der vom Fährmann ist leer.",
+      "Die zweite Haut schwitzt, wenn ich am Kahn vorbeigeh.",
+      "Ich hab ein Stück aufgehoben. Es zeigt mit dem Finger zum Badhaus."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "bind",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Auf der Bank war noch Badewasser. Das hat genügt. Diesmal trocken."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Am Tor steht ein nackter Arm ohne Mann. Agnes gibt ihm den Ärmel. Er winkt und geht auf den Fingern zum Kahn."
+    },
+    "outcomes": {
+      "purge": "Ein ganzer Handschuh gleitet ab und greift ins Leere. Agnes stopft ihn mit Stroh aus. Wendelin gibt ihm im Vorbeigehen die Hand.",
+      "bind": "Die zweite Haut bleibt an einem Handtuch hängen. Agnes rollt es ein und schreibt den Namen des Fährmanns drauf. Abholen muss er es selbst.",
+      "reveal": "Unter der Haut steckt ein winziger Holzsplitter mit der Nummer eines Kleiderhakens. Agnes zieht ihn heraus. Aus dem Anker wird ein Punkt."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:agnes-ruoff"
+      ]
+    }
   }
 ]

@@ -796,5 +796,101 @@
         "bewohner:gerlinde-haas"
       ]
     }
+  },
+  {
+    "id": "das-geschworene-wasser",
+    "domain": "water",
+    "ring": 3,
+    "symptoms": [
+      "Seit der Schreiber bei mir wohnt, muss mein Wasser vor jedem Einschenken schwören. Sonst bleibt es kopfüber im Krug.",
+      "Ich kipp den Krug um und hör eine Stimme fragen, ob ich die Wahrheit sag. Kein Tropfen kommt.",
+      "Ich hab beim Wasserholen gelogen. Jetzt hängt mir das Wasser als dicker Klumpen am Ausguss, bis ich's widerruf."
+    ],
+    "details": [
+      "Bier geht durch. Der Herr Schreiber hält Bier für befangen.",
+      "Unten im Ton hat er mit der Feder einen Kreis gezogen. Aus Langeweile, sagt er.",
+      "Als ich die wirkliche Zeche genannt hab, ist ein Tropfen gefallen. Die war niedriger."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "silence",
+        "purify",
+        "ward"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Gerlinde setzt die Krüge leer auf den Tisch. Wer trinken will, muss vor allen sagen, was er der Wirtin schuldet. Du kommst zuerst dran."
+    },
+    "outcomes": {
+      "open": "Der Ton springt am Kreis, das Wasser fließt. Gerlinde hält einen Becher darunter. Der fragt nur noch, ob es wirklich dabei bleibt.",
+      "silence": "Die Stimme schweigt. Gerlinde schenkt ein, ohne zu schwören. Hieronymus vermerkt am Rand, das Wasser habe die Aussage verweigert.",
+      "purify": "Die Tinte schwimmt als schwarzer Ring obenauf. Gerlinde schöpft ihn ab und legt ihn dem Schreiber auf den Teller. Er schneidet ihn zum Frühstück an.",
+      "ward": "Sobald Gerlinde die Hand um den Henkel legt, läuft das Wasser frei. Hieronymus muss sie für jeden Schluck rufen. Sie schreibt jeden Gang einzeln an."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "das-letzte-ufer",
+    "domain": "water",
+    "ring": 3,
+    "symptoms": [
+      "Ich hab beim Schöpfen das Ufer abgerissen. Es hängt am Eimer.",
+      "Mein Eimer hat einen Strand. Draußen fehlt er.",
+      "Ich trag das Ufer heim. Das Wasser folgt."
+    ],
+    "details": [
+      "Auf dem Sand steht ein Grenzpfahl.",
+      "Vom Gericht aus sieht man jetzt hierher.",
+      "Schütte ich aus, wird der Strand länger."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "repel",
+        "ward"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Nachts ist Ebbe. Da liegt der Pfahl frei."
+        ]
+      }
+    ],
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Wendelin setzt den Eimer ab. Der Sand läuft bis zum Brunnen. Über die neue Landzunge kommt der Nebel trockenen Fußes herein."
+    },
+    "outcomes": {
+      "anchor": "Der Pfahl sitzt wieder draußen. Wendelin hat Sand in den Schuhen. Er schüttet ihn in einen Beutel und näht ihn zu.",
+      "repel": "Die Brandung läuft mit dem Sand rückwärts zum Gericht. Die unterste Stufe ist noch lange nass. Wendelin erklärt sie zum Anleger.",
+      "ward": "Das Ufer endet am Eimerrand. Im Henkel nistet eine Möwe. Wendelin gibt ihr jeden Morgen einen Teil seines Brotes."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
   }
 ]

@@ -548,5 +548,164 @@
         "bewohner:walburga-imhof"
       ]
     }
+  },
+  {
+    "id": "schule-aus-kalk",
+    "domain": "child",
+    "ring": 2,
+    "symptoms": [
+      "Mein Bub kommt mit Kreidestaub an den Knien heim. Die Schule, sagt er, steht hinterm Moor.",
+      "Kaspar kriegt Aufgaben aus einem Dorf, wo keiner mehr wohnt. Heut soll er unser Haus auswendig zeichnen.",
+      "Ich wisch die Tafel ab. Schon steht die nächste Frage von dem Lehrer draußen drauf. Wie viele Kinder schlafen hier?"
+    ],
+    "details": [
+      "Die Schrift hört auf, wenn ich die Tafel umdreh.",
+      "Bei jedem Fehler ist ein Dach weniger auf der Zeichnung.",
+      "Der Bub hat unser Haus schon richtig gezeichnet. Ich hab's selber ausgewischt."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Auf der Tafel kratzt es schon, wenn ich den Schürhaken heb. Kein Metall dran."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "ruin",
+      "name": "die Schule ohne Dach",
+      "nameTo": "zur Schule ohne Dach",
+      "nameAt": "in der Schule ohne Dach",
+      "ring": 2,
+      "task": "witness",
+      "goal": "Vom Platz an der Wand aus zusehen, wie der Lehrer die Häuser auf der Tafel berichtigt.",
+      "directions": [
+        "Hinter der versunkenen Kapelle führt ein schmaler Gang durch die Brombeeren.",
+        "Halt dich an die Pfosten mit den eingeschnittenen Buchstaben. Beim letzten steht das Pult im Freien."
+      ],
+      "atDestination": "Ein Ärmel zieht mit Kreide einen Giebel. Hinter dir knarrt das Gebälk, obwohl über dir bloß Himmel ist. Dann streicht der Ärmel das Haus durch. Es regnet durch deinen Hut."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Kreide zieht einen weißen Strich ums Dorf. Im ersten Regen läuft er auseinander. Wo der Strich war, steht der Nebel eine Gasse weiter innen."
+    },
+    "outcomes": {
+      "silence": "Der Griffel bleibt still. Kaspar schreibt zum Spaß eine Frage auf die Tafel. Walburga setzt sich dazu und rechnet bis tief in die Nacht.",
+      "reveal": "Unter der Zeichnung erscheint der Plan vom alten Schulhaus. Walburga gibt dem Lehrer sein Dach zurück. Damit scheint ihm zum ersten Mal gedient.",
+      "ward": "Um den Imhof-Hof bleibt die Tafel glatt. Kaspar zeichnet seine Ziegen drumherum. Der Lehrer verbessert eine davon, mit einem roten Horn."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-kinder-im-regen",
+    "domain": "child",
+    "ring": 2,
+    "symptoms": [
+      "Mein Bub kommt patschnass heim, wenn's im versunkenen Dorf regnet. Bei uns ist der Boden staubig.",
+      "Ich häng Kaspars Hemd ans Feuer. Aus den Taschen regnet's weiter, wie draußen überm Moor.",
+      "Über meinem Jungen steht eine Wolke so breit wie sein Hut. Die zieht vom toten Dorf her und findet bloß ihn."
+    ],
+    "details": [
+      "Er hat den Kindern dort versprochen, ihnen den Regen abzunehmen. Sie wollten spielen.",
+      "Wenn er den Hut absetzt, schüttet's in den Hut.",
+      "Aus der Krempe hab ich ein kleines Boot aus Birkenrinde gefischt. Es war besetzt."
+    ],
+    "needs": {
+      "anyOf": [
+        "repel",
+        "bind",
+        "open"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Zwei Kinder in trockenen Hemden stehen am Tor. Sie bringen noch einen Hut und fragen, ob Kaspar im Winter auch Schnee nimmt."
+    },
+    "outcomes": {
+      "repel": "Die Wolke zieht übers Beet und regnet sich dort aus. Aus jeder leeren Tasche fällt ein kleiner trockener Frosch.",
+      "bind": "Der Schauer bleibt am Hut. Walburga hängt ihn übers Fass. Kaspar setzt dem kleinen Boot ein Segel und wartet, bis der Wind kommt.",
+      "open": "Die Wolke reißt auf. Ein Sonnenfleck wandert dem Buben nach, auch in den Stall. Zum Schlafen stülpt er den Hut drüber."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "das-alter-im-glas",
+    "domain": "child",
+    "ring": 2,
+    "symptoms": [
+      "Im Fensterglas von der Mühle seh ich Kaspar als alten Mann. Er sagt, so sieht er mich auch.",
+      "Mein Junge will nimmer ans Fenster. In der alten Mühlenscheibe trägt er einen Bart und stützt sich auf einen Stock.",
+      "Kaspar hat mir einen Greis gezeigt, der in der Scheibe seine Lausbubengesichter schneidet. Er hat dabei geweint."
+    ],
+    "details": [
+      "Ich hab das Stück Glas selber vom Mühlbach geholt, damit er Licht im Stall hat.",
+      "Von außen seh ich ihn so klein, wie er auf meinem Arm war.",
+      "Gestern hat der Alte die Hand ans Glas gelegt. Der Bub wusste genau, wo die Schwielen sitzen."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "forget",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "glass",
+        "clues": [
+          "In dem einen Stück stecken genug Jahre. Kein Glas dazu."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Walburga hängt eine Decke vor das Glas. Kaspar hebt sie jeden Abend ein Stück an. Wenn du vorbeikommst, lässt er sie fallen."
+    },
+    "outcomes": {
+      "anchor": "Das Gesicht in der Scheibe bleibt zwölf. Walburga setzt sich mit einem Schemel davor. Kaspar ist längst wieder bei den Ziegen.",
+      "forget": "Der Greis erkennt das Spiel nicht mehr und geht vom Fenster weg. Kaspar hinkt ihm zum Abschied einmal quer durch den Stall hinterher.",
+      "reveal": "Zwei Bilder liegen übereinander. Walburga hebt das obere mit dem Fingernagel ab. Sie wickelt es in ein Tuch und beschriftet es mit „später“."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
   }
 ]
