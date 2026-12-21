@@ -389,5 +389,117 @@
       "r2-einwand"
     ],
     "gesetz": false
+  },
+  {
+    "id": "r3-stufen",
+    "ring": 3,
+    "fund": "ziel:ruin",
+    "titel": "Auf der siebten",
+    "text": "„Dreizehn Stufen am Gericht. Auf der siebten sitzt einer. Ich stieg über seine Knie. Oben klopfte ich mir den Staub von den Hosen und sah zwei Sohlen auf meinen Knien. Ich zählte die Stufen. Dreizehn. Auf der siebten …“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r3-schreiber",
+    "ring": 3,
+    "fund": "bewohner:hieronymus-strobl",
+    "titel": "Ein Platz daneben",
+    "text": "„Der Schreiber ließ einen Schemel neben mir frei. Ich gab an, was ich am Steg gehört hatte. Er tauchte die Feder ein, wandte sich dem Schemel zu und wartete. Ich rückte ein Stück zur Seite. Damit du … Ich rückte ein Stück zur Seite.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r3-fach",
+    "ring": 3,
+    "fund": "ziel:cave",
+    "titel": "Unter dem Richtertisch",
+    "text": "„Den Namen über dem Fach kann ich lesen. Ich wohne da. Ich wohne in … Auf dem Weg zur Treppe spreche ich erst die erste Silbe, dann die zweite. Oben reicht mir einer den Hut und nennt mich bei beiden.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r3-spiegel",
+    "ring": 3,
+    "fund": "kampf",
+    "titel": "Im kleinsten Stück",
+    "text": "„In jeder Scherbe des Spiegelmanns hielt ich etwas anderes in der Hand. Im kleinsten Stück hatte ich die Hände frei. Ich nahm es mit. Wenn ich es jetzt gegen das Fenster halte, sehe ich, wie ich dir aufmache.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r3-widerruf",
+    "ring": 3,
+    "fund": "werkstatt",
+    "titel": "Ein Strich genügt",
+    "text": "„An der Küchentür strich ich die Warnung durch. Wer nach mir kommt, soll die letzten Seiten lesen. Auch die Rechnung vom Steg. Der Mesner glaubt, es gehe um seinen … Ich zeigte auf meinen Mund. Er sagte, er wisse, was ein Name ist.“",
+    "after": [
+      "r2-liste"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r3-feile",
+    "ring": 3,
+    "fund": "werkstatt",
+    "titel": "Das Ding mit Zähnen",
+    "text": "„Gib mir die … lang, flach, beißt nur auf dem Hinweg. Ich sage es mir laut vor, bis die Hand ins richtige Fach greift. Die Nadel ist jetzt dünn genug. Auf dem Daumennagel dreht sie sich schon. Zu dir hin, wenn ich hier sitze.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r3-markt",
+    "ring": 3,
+    "fund": "laterne",
+    "titel": "Was der Händler verlangt",
+    "text": "„Auf dem Markt steht überall derselbe Preis. Nichts. Ich nahm einen Docht und ging. Am Pfahl war die Tasche leer. Ich ging zurück. Der Mann hinter dem Stand fragte, ob ich denn nichts bei mir hätte. Ich zeigte ihm meine leere Hand. Jetzt wickelt er mir ein Stück davon ein.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r3-zeugnis",
+    "ring": 3,
+    "fund": "ziel:shrine",
+    "titel": "Am Bildstock",
+    "text": "„Beim Bildstock kniete ein Mann mit dem Hut in der Hand. Ich kniete mich dazu. Er betete meinen ganzen Tageslauf herunter, vom Aufstehen bis zum … Hier hörte er auf. Ich bat ihn weiterzubeten. Ich weiß den Heimweg sonst nicht.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r3-raeder",
+    "ring": 3,
+    "fund": "ziel:wreck",
+    "titel": "Die Hände am Bock",
+    "text": "„Die Handschuhe auf dem grünen Wagen sind voll Erde. Ich binde einen Faden um den linken, damit ich beim Wiederkommen weiß, von welcher Seite ich kam. Beim Wiederkommen. Am linken hängen schon Fäden. Ein ganzer Zopf.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r3-bruecke",
+    "ring": 3,
+    "fund": "ziel:bridge",
+    "titel": "Für die Überfahrt",
+    "text": "„Auf der Brücke hielt mir einer die offene Hand hin. Ich gab ihm das Geld für zurück. Er gab es mir wieder. Ich gab es ihm wieder. Wir hätten bis zum Morgen so … Dann fragte er, auf welcher Seite ich denn zu Hause sei.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r3-richtig",
+    "ring": 3,
+    "fund": "werkstatt",
+    "titel": "Das kann ich noch",
+    "text": "„{Gesetz} Das kann ich noch. Ich decke es mit der Hand zu und schreibe es drunter noch einmal. Buchstabe für Buchstabe gleich. Oben auf dem Blatt steht, wem das Buch gehört. Da muss ich nach jedem Buchstaben nachsehen.“",
+    "after": [],
+    "gesetz": true
+  },
+  {
+    "id": "r3-kette",
+    "ring": 3,
+    "fund": "werkstatt",
+    "titel": "Vom Pfahl heim",
+    "text": "„Ich hängte das runde Ding mit der Nadel an die Kette, zum Messen. Die Kette hielt. Auf dem Rückweg fiel mir ein, dass ich das … Jetzt bin ich daheim und habe die Kette noch immer um zwei Finger. Nur den Abdruck. Morgen gehe ich noch einmal.“",
+    "after": [
+      "r3-feile"
+    ],
+    "gesetz": false
   }
 ]
