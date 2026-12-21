@@ -7,7 +7,7 @@
         "seitenMin": 40
       },
       "titel": "Der Löffel liegt links",
-      "text": "Am Moorweg schabt ein Löffel über das Fensterbrett. Du trittst in die Küche. Die Frau am Herd stellt ihrem Bruder den vierten Teller hin, den Löffel links. Er zieht mit dem nassen Finger einen Kreis auf dem Tisch. „So hab ich unser Haus als leer gemeldet.“ „Ich hab dich gehört“, sagt der alte Meister. „Die Lampe hab ich trotzdem mitgenommen.“ Seine Schwester lässt ihn warten. Dann gibt sie ihm das Geschirrtuch. „Diesmal bleibst du zum Abwasch.“ Draußen ruft jemand nach dem Meister. Der Alte fährt auf. Seine Hände stecken schon bis zu den Gelenken im Spülwasser. „Geh nur“, sagt er zu dir. „Die Werkstatt gehört dir.“ Als du die Tür zuziehst, hörst du seine Schwester seinen Namen sagen. Jetzt weißt du, wie er heißt."
+      "text": "Am Moorweg schabt ein Löffel über das Fensterbrett. Du trittst in die Küche. Die Frau am Herd stellt ihrem Bruder den vierten Teller hin, den Löffel links. Mit dem nassen Finger zieht der alte Meister einen Kreis auf dem Tisch. „So hab ich das Haus als leer gemeldet. Ich hab dich am Fenster gehört und die Lampe trotzdem mitgenommen.“ Seine Schwester lässt ihn warten. Dann drückt sie ihm die Bürste in die Hand. „Diesmal bleibst du zum Abwasch.“ Draußen ruft jemand nach dem Meister. Der Alte fährt auf. Seine Hände stecken schon bis zu den Gelenken im Spülwasser. „Geh nur“, sagt er zu dir. „Die Werkstatt gehört dir.“ Als du die Tür zuziehst, hörst du seine Schwester seinen Namen sagen. Jetzt weißt du, wie er heißt."
     },
     {
       "id": "sieg-verhandlung",
@@ -32,7 +32,7 @@
         "geheimnisseMin": 18
       },
       "titel": "Platz am Rand des Blattes",
-      "text": "Als die Glocke läutet, sitzt du noch über den Geschichten der Leute. Jemand beugt sich von hinten über deine Schulter und zeigt auf eine Zeile. „Das weißt du von mir. So hab ich das nie gesagt.“ Bis Mittag hast du die halbe Gasse in der Werkstatt. Einen ganzen Bogen brauchst du allein für die Frage, wer damals am Brunnen zuerst den Eimer loslässt. Am Abend nähst du einen breiten Streifen Papier an jede Seite. Jetzt haben die Leute Platz, dir zu widersprechen."
+      "text": "Als die Glocke läutet, sitzt du noch über den Geschichten der Leute. Jemand beugt sich von hinten über deine Schulter und zeigt auf eine Zeile. „Das weißt du von mir. So hab ich das nie gesagt.“ Bis Mittag hast du die halbe Gasse in der Werkstatt. Einen ganzen Bogen brauchst du allein für die Frage, wem am Brunnen der Eimer zuerst aus den Händen rutscht. Am Abend nähst du einen breiten Streifen Papier an jede Seite. Jetzt haben die Leute Platz, dir zu widersprechen."
     },
     {
       "id": "sieg-seiten",
@@ -40,7 +40,7 @@
         "seitenMin": 32
       },
       "titel": "Die zweite Lade",
-      "text": "In der Werkstatt riecht es nach dem Leim, mit dem du die losen Blätter zu einem Rücken zusammenfügst. {Seiten} Seiten in der engen Schrift deines Vorgängers. Vor der Tür erkennt jemand jemanden am Lachen und schreit die ganze Gasse zusammen. Du greifst nach der Feder, um das aufzuschreiben. Auf dem letzten freien Stück Papier setzt du an. Dann legst du das Buch in die linke Lade und gehst hinaus. Als du zurückkommst, brauchst du ein eigenes."
+      "text": "In der Werkstatt riecht es nach dem Leim, mit dem du die losen Blätter zu einem Rücken zusammenfügst. {Seiten} Seiten in der engen Schrift deines Vorgängers. Vor der Tür erkennt eine Frau ihren Vater am Lachen und schreit die ganze Gasse zusammen. Du greifst nach der Feder, um das aufzuschreiben. Auf dem letzten freien Stück Papier setzt du an. Dann legst du das Buch in die linke Lade und gehst hinaus. Als du zurückkommst, brauchst du ein eigenes."
     },
     {
       "id": "sieg-viele",
@@ -49,7 +49,7 @@
         "geheimnisseMin": 6
       },
       "titel": "Die falschen Schlüssel",
-      "text": "In {Siedlung} stehen die Häuser wieder. Auf der Bank vor der Werkstatt sortierst du Schlüssel. Wer heimkommt, nimmt erst einmal den falschen. Eine Tür weiter ruft schon jemand aus dem Fenster, er kriege die eigene von innen nicht auf. Du gehst von Schloss zu Schloss. Bis zum Abend passt jeder Schlüssel. Einen hast du noch in der Faust. Als du vor deiner eigenen Tür stehst, klopfst du aus Gewohnheit an. Drinnen ruft ein halbes Dutzend Stimmen, du sollst endlich hereinkommen."
+      "text": "In {Siedlung} stehen die Häuser wieder. Auf der Bank vor der Werkstatt sortierst du Schlüssel. Wer heimkommt, nimmt erst einmal den falschen. Aus einem Fenster ruft dir ein Mann zu, er kriege die Haustür von innen nicht auf. Du gehst von Schloss zu Schloss. Bis zum Abend passt jeder Schlüssel. Einen hast du noch in der Faust. Als du vor deiner eigenen Tür stehst, klopfst du aus Gewohnheit an. Drinnen ruft ein halbes Dutzend Stimmen, du sollst endlich hereinkommen."
     },
     {
       "id": "sieg-einer",
@@ -58,7 +58,7 @@
         "verlorenMax": 1
       },
       "titel": "Die eine Stimme",
-      "text": "Zwischen den vielen Stimmen auf dem Platz hörst du eine, die dir seit jener Nacht fehlt. Du drängst dich durch die Leute. Auf einmal weißt du sogar wieder, worüber ihr euch zuletzt streitet. Es geht um einen Eimer, um einen Sprung im Boden und darum, wer ihn bezahlen soll. Als ihr euch gegenübersteht, fällt dir kein Gruß ein. „Ich zahl ihn“, sagst du. Die vertraute Stimme sagt, das möchte sie schriftlich haben."
+      "text": "Zwischen den vielen Stimmen auf dem Platz hörst du eine, die dir seit jener Nacht fehlt. Du drängst dich durch die Leute. Auf einmal fällt dir sogar der Grund für euren letzten Streit ein. Es geht um einen Eimer, um einen Sprung im Boden und darum, wer ihn bezahlen soll. Als ihr euch gegenübersteht, fällt dir kein Gruß ein. „Ich zahl ihn“, sagst du. Die vertraute Stimme sagt, das möchte sie schriftlich haben."
     },
     {
       "id": "sieg-frueh",
@@ -67,7 +67,7 @@
         "tageMax": 12
       },
       "titel": "Noch weiche Sohlen",
-      "text": "Am Ende der Gasse sitzt ein Schuster vor seiner wiedergekehrten Werkstatt. Du setzt dich auf den Hocker vor seiner Tür und ziehst die Schuhe aus. Er dreht sie um. Für den Weg bis an die Grenze und zurück sehen die Sohlen reichlich neu aus, meint er. Vom Platz rufen die Leute, du sollst zum Läuten kommen. Du lässt die Schuhe stehen und rennst barfuß über die nassen Steine. Hinter dir ruft der Schuster deinen Namen. Den kennst du aus seinem Mund noch gar nicht."
+      "text": "Am Ende der Gasse sitzt wieder der Schuster und flickt ein Paar Kinderstiefel. Du setzt dich auf den Hocker vor seiner Tür und ziehst die Schuhe aus. Er dreht sie um. Für den Weg bis an die Grenze und zurück sehen die Sohlen reichlich neu aus, meint er. Vom Platz rufen die Leute, du sollst zum Läuten kommen. Du lässt die Schuhe stehen und rennst barfuß über die nassen Steine. Hinter dir ruft der Schuster deinen Namen. Den kennst du aus seinem Mund noch gar nicht."
     },
     {
       "id": "sieg-alle",
@@ -100,7 +100,7 @@
         "seitenMin": 25
       },
       "titel": "Ein Finger breit",
-      "text": "Du rettest das Buch auf den höchsten Boden im Regal und steigst auf die Werkbank. Unter dir ist alles weiß. Erst verschwindet das unterste Brett, dann das nächste. Als der Nebel deine Lippen erreicht, liest du noch laut von den Seiten des alten Meisters ab. Mitten im Wort ist der Mund voll. Oben ragt der Buchrücken einen Finger breit heraus. Für jemanden, der hier einmal eine Werkstatt einrichtet, sieht das aus wie ein Griff zum Aufziehen."
+      "text": "Du rettest das Buch aufs oberste Brett im Regal und steigst auf die Werkbank. Unter dir ist alles weiß. Erst verschwindet das unterste Brett, dann das nächste. Als der Nebel deine Lippen erreicht, liest du noch laut aus dem Buch des alten Meisters vor. Mitten im Wort ist der Mund voll. Oben ragt der Buchrücken einen Finger breit heraus. Für jemanden, der hier einmal eine Werkstatt einrichtet, sieht das aus wie ein Griff zum Aufziehen."
     },
     {
       "id": "nl-rasch",
