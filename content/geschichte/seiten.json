@@ -1,0 +1,128 @@
+[
+  {
+    "id": "r0-die-linke",
+    "ring": 0,
+    "fund": "werkstatt",
+    "titel": "Die falsche Seite",
+    "text": "„Mein Vorgänger hatte die Lade rechts unter die Bank gesetzt. Ich brauchte einen Vormittag, sie nach links zu versetzen. Darunter fand ich die alten Schraublöcher. Der vor ihm muss ein vernünftiger Mann gewesen sein.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-kreis",
+    "ring": 0,
+    "fund": "werkstatt",
+    "titel": "Ein leerer Kreis",
+    "text": "„Ich habe der Nachtwache ein Heft genäht. Ein Strich für jeden Menschen, der noch im Haus ist. Sind alle in Sicherheit, ziehe ich einen leeren Kreis. An so einer Tür darf die Ablösung vorbeigehen. Den Kreis zeichne ich selbst.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-kerzen",
+    "ring": 0,
+    "fund": "bewohner:ambros-zehnder",
+    "titel": "Der siebte Stummel",
+    "text": "„Ambros brachte die Wochenkerzen und zählte beim Gehen die Stummel nach. Einen behielt ich zum Wachsen des Fadens. Er hielt mir die offene Hand hin, bis ich ihm auch den Faden zeigte. Der Mann könnte ganze Speicher verwalten, wenn es darin bloß einerlei gäbe.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-glas",
+    "ring": 0,
+    "fund": "bewohner:kaspar-imhof",
+    "titel": "Unter dem runden Glas",
+    "text": "„Dem Hirtenbuben zeigte ich seinen Daumen unter dem runden Glas. Er konnte sich gar nicht sattsehen. Dann wollte er meinen. Unter meinem Nagel fand er eine winzige Spinne, die schon ein Netz vom einen Rand zum andern gezogen hatte.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-gegenprobe",
+    "ring": 0,
+    "fund": "werkstatt",
+    "titel": "Die saubere Abschrift",
+    "text": "„Diesen Satz übernehme ich ins Reine. {Gesetz} Das Blatt mit den sieben vergeblichen Versuchen hefte ich dahinter. Falls je ein Lehrling bei mir sitzt, soll er den Satz erst sehen, wenn er mir die sieben Fehler nennen kann.“",
+    "after": [],
+    "gesetz": true
+  },
+  {
+    "id": "r0-oese",
+    "ring": 0,
+    "fund": "laterne",
+    "titel": "Doppelt gebogener Draht",
+    "text": "„Vor der Küche am Moorweg rüttelt der Wind die Lampe vom Haken. Ich bog den Draht zweimal um meinen kleinen Finger und steckte eine Öse durch die andere. Zum Abnehmen muss man nun wissen, wo man drückt. Das weiß vorläufig nur ich.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-loeffel",
+    "ring": 0,
+    "fund": "werkstatt",
+    "titel": "Für vier gedeckt",
+    "text": "„Am Moorweg liegen drei Löffel rechts vom Teller und einer links. Ich setze mich stets als Letzter. So üben die beiden anderen von der Wache jeden Abend, rechts und links zu unterscheiden. Die Frau am Herd hält das für vergebene Mühe.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-kruste",
+    "ring": 0,
+    "fund": "bewohner:kunigunde-pfister",
+    "titel": "Eine brauchbare Kruste",
+    "text": "„Die Pfister lacht, wenn ich ihr Brot aushöhle. Auf dem Heimweg bringe ich in der Kruste die kleinen Schrauben vom Pfahl unter. Heute fehlte mir eine. Ich fand sie beim Zubeißen. Den Zahn hat sie mir in ein sauberes Tüchlein geschlagen.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-speicher",
+    "ring": 0,
+    "fund": "ziel:farm",
+    "titel": "Das Maß am Fass",
+    "text": "„Im Speicher mit dem Sodendach saß ein Mann auf dem Fass, das ich ausmessen sollte. Ich bat ihn aufzustehen. Er rührte sich nicht. Ich maß um ihn herum. Der Umfang war genau derselbe wie unten am freien Ende des Fasses.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-stunden",
+    "ring": 0,
+    "fund": "laterne",
+    "titel": "Unten am Blech",
+    "text": "„Ich ritzte die Stunden von unten ins Blech, wo kein Regen hinkommt. Die Wache beschwert sich, sie müsse sich bücken. Von den vier Männern, die mir gestern eine volle Nacht bescheinigten, hatte heute früh ein einziger Lehm am Knie.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-hohler",
+    "ring": 0,
+    "fund": "kampf",
+    "titel": "Ein schlecht gepfiffenes Lied",
+    "text": "„Dem Hohlen pfiff der Wind durch den Bauch. Ich erkannte das Lied erst, als ich seitlich um ihn herumtrat. Es war der Tanz, zu dem vor Jahren der Boden in der Schänke einbrach. Sogar die Pause vor dem Krachen stimmte.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-amboss",
+    "ring": 0,
+    "fund": "bewohner:leonhard-eisele",
+    "titel": "Das Wort am Amboss",
+    "text": "„Zum Reden lege ich die Hand auf den Amboss. Eisele legt seine daneben. So versteht er mich beim ersten Mal. Heute nahm ich die Hand weg und dachte nur an den Preis. Da brüllte er schon, billiger ginge es nicht.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-schichten",
+    "ring": 0,
+    "fund": "laterne",
+    "titel": "Der frühe Wechsel",
+    "text": "„Die zweite Wache kam zu früh und fand mich noch beim Schreiben. {Gesetz} Der Mann malte ein Kreuz darunter. Als ich ihn fragte, was er denn bezeuge, sagte er, dass ich um diese Stunde noch beide Augen offen hatte. Das lasse ich gelten.“",
+    "after": [],
+    "gesetz": true
+  },
+  {
+    "id": "r0-fenster",
+    "ring": 0,
+    "fund": "werkstatt",
+    "titel": "Das Zeichen am Fenster",
+    "text": "„Einmal mit dem Löffelstiel quer über das Fensterbrett, dann weiß ich, dass am Moorweg die Suppe auf dem Tisch steht. Heute hörte ich das Kratzen hier an der Werkbank. Ich trug den Teller hinüber. In der Küche war noch keiner auf.“",
+    "after": [],
+    "gesetz": false
+  }
+]
