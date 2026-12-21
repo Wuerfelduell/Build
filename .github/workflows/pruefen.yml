@@ -1,0 +1,85 @@
+name: Prüfstand
+
+on:
+  pull_request:
+    branches: [main, claude/project-thread-hf0vqz]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: TypeScript prüfen
+        run: npx tsc --noEmit
+      - name: Tests ausführen
+        run: npx vitest run
+      - name: Dorf und Textbank prüfen
+        run: node src/dorf/check-cli.ts
+      - name: Pillow installieren
+        run: python3 -m pip install Pillow
+      - name: Alle Kunstbereiche prüfen
+        shell: python
+        run: |
+          import json, subprocess
+          with open('tools/art/bereiche.json') as f:
+              areas = json.load(f)
+          failed = []
+          for area in areas:
+              print(f'::group::{area}', flush=True)
+              if subprocess.run(['python3', 'tools/art/pruefen.py', area]).returncode:
+                  failed.append(area)
+              print('::endgroup::', flush=True)
+          if failed:
+              raise SystemExit('Fehler in ' + ', '.join(failed))
+      - name: Geschichte prüfen
+        if: hashFiles('tools/geschichte-check.ts') != ''
+        run: node --experimental-transform-types --no-warnings tools/geschichte-check.ts
+
+  pruefstand-kurz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Generator und Stoffpool bestimmen
+        id: welt
+        run: |
+          node --experimental-transform-types --no-warnings --input-type=module >> "$GITHUB_OUTPUT" <<'JS'
+          import { GENERATOR_VERSION } from "./src/magic/grammar/invariants.ts";
+          import { MATERIAL_POOL } from "./src/magic/grammar/materials.ts";
+          console.log("key=v" + GENERATOR_VERSION + "-p" + MATERIAL_POOL.length);
+          JS
+      - uses: actions/cache@v4
+        with:
+          path: tools/.cache/pruefstand
+          key: pruefstand-${{ steps.welt.outputs.key }}-${{ hashFiles('src/magic/**/*.ts') }}
+      - name: Drei Welten durchspielen
+        id: bericht
+        run: npm run pruefstand -- 3
+      - name: Bericht auch bei roter Ampel hochladen
+        if: always() && steps.bericht.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pruefstand-kurz
+          path: |
+            docs/bericht/pruefstand.md
+            docs/bericht/pruefstand.json
+          if-no-files-found: error
