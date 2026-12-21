@@ -137,5 +137,74 @@
     "nebelAb": 9,
     "text": "Die Frau am Rand schneidet den Laib auf. Du hilfst ihr, die Hälften auseinanderzuziehen. Die Krume spannt sich über den ganzen Acker. In den Löchern gehen Leute zur Arbeit.",
     "bezug": "bewohner:walburga-imhof"
+  },
+  {
+    "id": "traum-21",
+    "ring": 2,
+    "nebelAb": 3,
+    "text": "Im Hof wächst dir das Dach bis ans Kinn. Du stehst ganz still, damit die Schindeln liegen bleiben. Unten öffnet jemand die Tür und ruft in deinen Hals, das Essen sei fertig."
+  },
+  {
+    "id": "traum-22",
+    "ring": 2,
+    "nebelAb": 5,
+    "text": "Ein alter Mann beugt sich zum Fenster herein. Du reichst ihm einen Teller. Er nimmt ihn mit links, ohne den Blick von der Lampe zu wenden. Daraufhin reichst du ihm denselben Teller ein ganzes Jahr lang.",
+    "bezug": "seite:r2-rechnung"
+  },
+  {
+    "id": "traum-23",
+    "ring": 2,
+    "nebelAb": 4,
+    "text": "Die Hebamme legt zwei Finger an dein Handgelenk. Mit jedem Schlag rutscht ein Knoten aus ihrer Schnur über deine Haut. Am Ellenbogen drängen sie sich alle vor dem engen Ärmel.",
+    "bezug": "bewohner:agnes-ruoff"
+  },
+  {
+    "id": "traum-24",
+    "ring": 2,
+    "nebelAb": 6,
+    "text": "Durch die Ritzen im Mühlboden rieseln Knöpfe. Du knöpfst deinen Mantel auf. Der Mann vor dir fällt auseinander, und du kannst von hinten durch ihn bis zum Mahlstein sehen.",
+    "bezug": "seite:r2-sieb"
+  },
+  {
+    "id": "traum-25",
+    "ring": 2,
+    "nebelAb": 7,
+    "text": "Vor den dreizehn brennenden Lampen machst du die Augen zu. Die vierzehnte siehst du erst jetzt. Sie hängt so nah vor dir, dass deine Wimpern übers Glas streichen.",
+    "bezug": "bewohner:mechthild-raitz"
+  },
+  {
+    "id": "traum-26",
+    "ring": 2,
+    "nebelAb": 5,
+    "text": "Der Zählende nimmt deine Hand und zählt an ihr weiter, wo seine Finger aufhören. Du hörst ihm lange zu. Bei neunundachtzig bittet er dich endlich um die andere.",
+    "bezug": "wesen:zaehlende"
+  },
+  {
+    "id": "traum-27",
+    "ring": 2,
+    "nebelAb": 8,
+    "text": "Du zwängst dich zwischen zwei Nägeln hindurch in den Hof. Auf der Innenseite der Tür hängen an jeder Spitze ein Hut und ein nasser Mantel, ganz oben deine besten Sachen.",
+    "bezug": "bewohner:leonhard-eisele"
+  },
+  {
+    "id": "traum-28",
+    "ring": 2,
+    "nebelAb": 6,
+    "text": "Am Herd spült ein alter Linkshänder schwarze Kreise von den Tellern. Du trocknest ab. Auf dem Tuch steht jetzt in engen Zeilen, wer in welcher Nacht allein geblieben ist.",
+    "bezug": "seite:r2-steg"
+  },
+  {
+    "id": "traum-29",
+    "ring": 2,
+    "nebelAb": 7,
+    "text": "Auf dem Bett liegt eine zugedeckte Axt. Du ziehst die Decke bis zum Kissen hinauf. Vom zweiten Bett her sagt Walburga ganz leise, der Stiel müsse draußen bleiben.",
+    "bezug": "bewohner:walburga-imhof"
+  },
+  {
+    "id": "traum-30",
+    "ring": 2,
+    "nebelAb": 9,
+    "text": "Die Krähen sitzen mit geschlossenen Schnäbeln auf dem First. Du schluckst und siehst, wie der Bissen von Kehle zu Kehle wandert, bis ans letzte Ende des Dachs.",
+    "bezug": "wesen:kraehenmutter"
   }
 ]
