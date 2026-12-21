@@ -67,5 +67,75 @@
     "nebelAb": 8,
     "text": "Das Wollkind zieht dir einen Faden aus dem Ärmel. Du läufst, bis der ganze Rock aufgetrennt ist. Jetzt hängt der Faden vorn an deiner Zunge und es kichert.",
     "bezug": "wesen:wollkind"
+  },
+  {
+    "id": "traum-11",
+    "ring": 1,
+    "nebelAb": 3,
+    "text": "Die Bohlen tragen dich drei Schritte weit. Beim vierten setzt du den Fuß auf die blanke Hand eines alten Mannes. Mit der freien Hand schreibt er auf, wie schwer du bist.",
+    "bezug": "seite:r1-bohlen"
+  },
+  {
+    "id": "traum-12",
+    "ring": 1,
+    "nebelAb": 4,
+    "text": "Du schläfst im umgedrehten Kahn. Es regnet von unten. Hinten schlägt jemand die Beine übereinander und schiebt dir mit der großen Zehe zwei Münzen unters Kissen.",
+    "bezug": "bewohner:wendelin-faehr"
+  },
+  {
+    "id": "traum-13",
+    "ring": 1,
+    "nebelAb": 6,
+    "text": "Am Holzschlag hebst du die Axt. Aus dem Stumpf schaut eine Türklinke. Als du sie niederdrückst, stehst du in der Küche der Imhofs, bis zur Hüfte im Lehmboden.",
+    "bezug": "bewohner:jost-imhof"
+  },
+  {
+    "id": "traum-14",
+    "ring": 1,
+    "nebelAb": 5,
+    "text": "Stumm hältst du der Frau mit dem offenen Mund dein Ohr hin. Drinnen schleift einer ein Messer. Jedes Mal, wenn er absetzt, hörst du wieder ein Stück vom Regen.",
+    "bezug": "wesen:stimmlose"
+  },
+  {
+    "id": "traum-15",
+    "ring": 1,
+    "nebelAb": 4,
+    "text": "Du ziehst den Sonntagsrock an und steckst die Hände in die Taschen. Deine Finger stehen als nackte Beine unter einem Küchentisch. Einer der Gäste tritt dir auf den Nagel.",
+    "bezug": "seite:r1-zange"
+  },
+  {
+    "id": "traum-16",
+    "ring": 1,
+    "nebelAb": 7,
+    "text": "Du bietest der Krämerin deinen Namen zum Pfand. Zweimal tippt sie an die Schale. „Den hab ich oben schon.“ Zum Beweis holt sie deine Schuhe herunter. In einem steckt noch dein Fuß.",
+    "bezug": "bewohner:ottilie-brandauer"
+  },
+  {
+    "id": "traum-17",
+    "ring": 1,
+    "nebelAb": 5,
+    "text": "Beim Graben stichst du ein sauberes Viereck aus dem Moor. Darunter liegt ein Kopfkissen mit deiner Ohrmulde. Aus der Mulde steigt langsam der Geruch deiner Haare.",
+    "bezug": "seite:r1-torf"
+  },
+  {
+    "id": "traum-18",
+    "ring": 1,
+    "nebelAb": 8,
+    "text": "Du hältst der Lichtfresserin den Rocksaum hoch, damit er trocken bleibt. Unter dem Saum stehen in einer Reihe alle hellen Fenster des Dorfs. In deinem zieht jemand die Läden zu.",
+    "bezug": "wesen:lichtfresserin"
+  },
+  {
+    "id": "traum-19",
+    "ring": 1,
+    "nebelAb": 6,
+    "text": "Mit der Zunge prüfst du die scharfe Kante einer Scherbe. Auf der anderen Seite leckt ein alter Mann am Glas. Du spürst die Splitter in seinem Bart an deinem Kinn.",
+    "bezug": "seite:r1-glasbruch"
+  },
+  {
+    "id": "traum-20",
+    "ring": 1,
+    "nebelAb": 9,
+    "text": "Die Frau am Rand schneidet den Laib auf. Du hilfst ihr, die Hälften auseinanderzuziehen. Die Krume spannt sich über den ganzen Acker. In den Löchern gehen Leute zur Arbeit.",
+    "bezug": "bewohner:walburga-imhof"
   }
 ]
