@@ -125,6 +125,12 @@
       "kind": "owes",
       "strength": 2,
       "note": "Hedwig hat mir den Schal im Sitzen umgewebt. Als ich aufgestanden bin, hing ich noch am Stuhl. Einen Abend Licht schuld ich ihr."
+    },
+    {
+      "to": "bewohner:trude-moos",
+      "kind": "loyalty",
+      "strength": 5,
+      "note": "Trude rennt die Reihe bis zum Ende. Wenn sie mich ablöst, tut sie, als müsst sie erst noch den Bügel höher stellen. So hab ich Zeit."
     }
   ],
   "trust": -20,

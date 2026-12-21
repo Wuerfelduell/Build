@@ -158,6 +158,12 @@
       "kind": "complicity",
       "strength": 2,
       "note": "Gruber gibt mir die Tugenden in der richtigen Reihenfolge durch. Nur die Demut kommt immer erst, wenn ich schon Amen gesagt hab."
+    },
+    {
+      "to": "bewohner:trude-moos",
+      "kind": "owed",
+      "strength": 1,
+      "note": "Trude hat meine Liedertafel. Auf ihrem Dach sitzen jetzt lauter Noten. Bei der nächsten Strophe kriegt sie einen Schornstein."
     }
   ],
   "trust": -5,

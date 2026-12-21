@@ -1,0 +1,188 @@
+{
+  "tier": "settler",
+  "ring": 2,
+  "name": "Trude Moos",
+  "sex": "f",
+  "age": 10,
+  "trade": "Gänsehirtin vom Schilfweg",
+  "home": "In einem Weidenkorb unter dem Dach der Torwache. Am Henkel hängt eine Tafel mit einem gezeichneten Haus für jeden, der sie abholen darf.",
+  "temperament": "soft",
+  "fog": "touched",
+  "secrets": [
+    {
+      "id": "die-gaense",
+      "text": "Hat mit Kaspar den Gänsen beigebracht, die Mützen vom Zaun zu holen. Für jede wiedergefundene Mütze verlangt sie vom Besitzer eine Geschichte über seine Kindheit.",
+      "severity": 1,
+      "knownBy": [
+        "bewohner:kaspar-imhof"
+      ]
+    },
+    {
+      "id": "der-welpe",
+      "text": "Kam allein vom Schilfweg und rief gleich am Tor Veits alten Hund bei seinem Welpennamen. Den hatte nur die Mutter der Reiters gebraucht. Trude hörte ihn die ganze Nacht im Nebel, ganz tief unten am Steg.",
+      "severity": 3,
+      "knownBy": [
+        "bewohner:veit-reiter"
+      ]
+    },
+    {
+      "id": "die-fibel",
+      "text": "Hat nie in Mechthilds Dorf gewohnt. Auf dem Heimweg durch die leeren Gassen las sie an dreizehn erloschenen Lampen je einen Namen im Ruß. Am vierzehnten Pfahl schrieb ihr eigener Finger den Namen ihrer Mutter, während sie ihn mit der anderen Hand festhielt.",
+      "severity": 5,
+      "knownBy": []
+    }
+  ],
+  "standingLie": {
+    "claim": "Wer einen Namen errät, darf ihn behalten, und ich hab sie halt alle erraten.",
+    "protects": "die-fibel"
+  },
+  "quirks": [
+    {
+      "text": "Hält jedem, der etwas verloren hat, die hohle Hand hin und verlangt eine Geschichte.",
+      "behaviour": "Ist eine Feder in der Hand, lohnt sich ein Blick unter die Flügel der Gänse am Beet."
+    },
+    {
+      "text": "Hüpft über jede dritte Bohle und stellt sich mit beiden Füßen auf die vierte.",
+      "behaviour": "Geht man ihren Weg am Tor mit, landet man genau dort, wo sie sich bückt und ins Holz ruft."
+    },
+    {
+      "text": "Lässt den rechten Zeigefinger von zwei Fingern der linken Hand bewachen.",
+      "behaviour": "Sobald die Wache einschläft, schreibt der Finger an der Lampe weiter. Wer abends danebensteht, sieht die ersten Buchstaben."
+    }
+  ],
+  "voice": {
+    "syntax": "Macht für jedes Gespräch Spielregeln aus. Verteilt Rollen, erklärt, was gilt, und erfindet Ausnahmen, sobald sie verliert.",
+    "favouriteWord": "gilt",
+    "tic": "Berührt erst deine Nasenspitze, dann ihre eigene, um die Reihenfolge festzulegen.",
+    "sampleLines": [
+      "Du bist der König und ich bin krank. Der König muss jetzt mein Kissen wenden.",
+      "Für jede Sommersprosse darf ich einmal fragen. Die auf den Ohren gelten doppelt.",
+      "Heut kann ich auf einem Bein bis ans Tor. Darfst mich festhalten, das gilt trotzdem.",
+      "Wir spielen Heimkommen. Du sagst, wer da, und ich sag's erst, wenn du froh klingst.",
+      "Beim Verstecken hat die Gans meinen Rockzipfel rausgezogen. Die spielt jetzt bei dir.",
+      "Wer zuerst müde ist, kriegt beide Decken. Mach schon die Augen zu.",
+      "Wenn ich dir was erzähl und du weißt es schon, krieg ich die Geschichte wieder.",
+      "Das da ist mein Haus. Du musst außen rum, auch wenn du die Wände weggepustet hast.",
+      "Beim alten Meister durfte man im Hof Himmel und Hölle hüpfen, sagt der Kaspar. Malst du mir den Himmel?",
+      "Ab jetzt heißt mein rechter Fuß Sonntag. Auf den darf heut keiner treten.",
+      "Zuerst rätst du, was ich hinterm Rücken hab. Dann sag ich dir, wessen es war.",
+      "Mit vollem Mund zählt das Versprechen auch. Du hast ganz deutlich ja gekaut.",
+      "In meinem Korb ist Platz für mich und für einen Traum. Heut hat sich einer dazugeschummelt.",
+      "Du bist dran mit Heimlichsein. Ich dreh mich um und halt mir ein Auge zu.",
+      "Bloß bis ich eingeschlafen bin bleibst du da. Nachher fang ich noch mal an, wenn du magst."
+    ]
+  },
+  "voiceRules": {
+    "address": "Meister",
+    "nameStyle": "firstname",
+    "prefixes": [],
+    "suffixes": [
+      "Jetzt bist du dran."
+    ],
+    "affixChance": 0.12,
+    "forbiddenTags": [
+      "drink",
+      "flirt",
+      "crude",
+      "violence",
+      "old"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "gossip",
+      "labour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Stück Kreide, breit genug für zwei Finger nebeneinander",
+    "favourAsk": "Geh den Schilfweg im Nebel bis zum Gänsesteg. Auf der vierten Bohle steht ein Haus. Mal ihm noch eine Tür hin, ich hab keine Kreide mehr gehabt."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:mechthild-raitz",
+      "kind": "loyalty",
+      "strength": 5,
+      "note": "Mechthild lässt mich die Pfosten machen und sie spielt die mit dem Licht. Vor dem letzten tauschen wir, das ist unsere Regel."
+    },
+    {
+      "to": "bewohner:kaspar-imhof",
+      "kind": "complicity",
+      "strength": 2,
+      "note": "Kaspar hat für seine Mütze eine Geschichte von gestern erzählt. Gestern war er ja auch schon ein Kind, drum gilt's."
+    },
+    {
+      "to": "bewohner:ambros-zehnder",
+      "kind": "owes",
+      "strength": 1,
+      "note": "Der Mesner hat mir eine Tafel geliehen. Die Rückseite will er am Sonntag für die Lieder, vorn darf mein Haus bleiben."
+    },
+    {
+      "to": "bewohner:agnes-ruoff",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Bei Agnes darf ich die Hebamme sein, wenn sie sich den Finger einklemmt. Das kann sie auf Wunsch, ohne dass es ihr wehtut."
+    },
+    {
+      "to": "bewohner:walburga-imhof",
+      "kind": "feud",
+      "strength": 2,
+      "note": "Walburga sagt, wer durch die Beete geht, muss jäten. Die Gänse sind durch, ich bin drübergesprungen. Sag du, wer dran ist."
+    },
+    {
+      "to": "bewohner:veit-reiter",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Veit lässt mich den Hund rufen, wenn er ganz weit weg ist. Ich darf erst aufhören, wenn mir was die Hand leckt."
+    },
+    {
+      "to": "bewohner:salome-gruber",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Die Salome macht die Augen zu und ich les ihr vor. Wenn ich eine Zeile auslass, stupst sie mich mit der großen Zehe."
+    }
+  ],
+  "trust": 18,
+  "patience": 8,
+  "domains": [
+    "child",
+    "fog",
+    "livestock"
+  ],
+  "problemHonesty": "sometimes",
+  "lore": {
+    "topics": [
+      "time",
+      "fog",
+      "tag:living"
+    ],
+    "distortions": [
+      "superstition",
+      "partial"
+    ],
+    "source": "Hat am Schilfweg mit den anderen Kindern die Handgriffe des alten Meisters nachgespielt, bis keiner mehr wusste, wer angefangen hatte."
+  },
+  "routine": {
+    "dawn": {
+      "at": "tor",
+      "does": "Legt das Ohr auf die vierte Bohle und ruft einen kurzen Kosenamen zwischen die Bretter.",
+      "reveals": "der-welpe"
+    },
+    "day": {
+      "at": "beet",
+      "does": "Holt unter einem Gänseflügel eine Mütze hervor und setzt sich vor dem Besitzer erwartungsvoll ins Kraut.",
+      "reveals": "die-gaense"
+    },
+    "dusk": {
+      "at": "rand",
+      "does": "Klemmt die rechte Hand fest unter den Arm, während der Zeigefinger am letzten Lampenpfahl einen Buchstaben zieht.",
+      "reveals": "die-fibel"
+    },
+    "night": {
+      "at": "haus",
+      "does": "Deckt mit einem Stück Decke das gezeichnete Haus auf der Tafel zu."
+    }
+  }
+}

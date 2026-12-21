@@ -144,6 +144,12 @@
       "kind": "loyalty",
       "strength": 4,
       "note": "Salome legt sich zum Einrenken bäuchlings auf die Erde. Von unten kann sie keiner mehr überraschen, sagt sie."
+    },
+    {
+      "to": "bewohner:trude-moos",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Trude wickelt mir den Finger ein, vom Nagel bis an die Schulter. Für den Rückweg hebt sie die Binde wieder auf."
     }
   ],
   "trust": -25,

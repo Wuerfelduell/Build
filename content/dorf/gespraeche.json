@@ -230,6 +230,28 @@
       ]
     }
   },
+  "bewohner:trude-moos": {
+    "thema": "Fragen, woher sie die fremden Namen weiß",
+    "beichte": "Raten wär geschummelt gewesen. Die standen im Ruß, bei jeder Lampe einer. Dreizehn hab ich abgelesen. Beim leeren Pfahl hat mein Finger selber geschrieben. Ich hab ihn festgehalten, ganz fest, und er hat trotzdem Mama hingeschrieben, mit ihrem langen Namen. Jetzt sag du, ob das gilt.",
+    "abwehr": "Du hast doch auch schon mal richtig geraten, sogar ohne dass dir einer vorgesagt hat.",
+    "erzaehlt": {
+      "die-gaense": "Die Mützen holen meine Gänse und für das Wiederfinden krieg ich Geschichten.",
+      "der-welpe": "Unterm Steg hat eine Frau die ganze Nacht den kleinen Namen vom Bleß gerufen.",
+      "die-fibel": "Dreizehn Namen konnt ich vom Ruß ablesen, den von meiner Mutter hat mein Finger allein gewusst."
+    },
+    "abschluss": "Trude malt dein Haus auf ihre Tafel. Du sollst den Finger auf die Tür legen und raten, wer herauskommt. Zwei kleine Finger laufen über deinen Handrücken heim. „Heute darf ich mir aussuchen, wer mitgeht.“",
+    "ruf": {
+      "wecken": [
+        "„Ich hab noch Augen zu, das gilt noch.“ Als du Trude an der Hand nimmst, kneift sie die weit offenen Augen endlich zu.",
+        "Trude wischt dir mit dem Daumen über die Stirn. „Da hat grad was gestanden. Du darfst's neu hinschreiben, wenn's deins war.“",
+        "Du hebst Trudes Hand vom Pfahl. „Pst, wer beim Suchen seinen Namen hört, muss sich ein neues Versteck nehmen.“"
+      ],
+      "vergessen": [
+        "Trude lässt dich am Morgen vor ihrem Kreidestrich stehen. Die Regel, nach der du immer in ihr Haus darfst, kennt sie heute nicht.",
+        "Beim Frühstück teilt Trude die Rollen aus. Du wartest, bis sie fertig ist. „Du kannst ja zuschauen, bis du uns kennst.“"
+      ]
+    }
+  },
   "_zurufe": {
     "_info": "Kurze Zurufe im Vorbeigehen (Sprechblase über dem Kopf). Die Leute sagen Meister oder du. Nach Vertrauen sortiert, nachts eigene.",
     "kalt": [
@@ -804,6 +826,27 @@
       "Mitten in der Nacht hörst du aus der Gerätehütte Schaufel um Schaufel voll Papier fallen.",
       "An der Wand über Salomes Bett wandert nachts eine Reihe kleiner Kreuze nach oben.",
       "Nachts flüstert die Totengräberin in ihrer Hütte Zahlen, und bei jeder Pause fällt draußen ein Klumpen Erde um."
+    ],
+    "bewohner:trude-moos#die-gaense": [
+      "Mittags zieht eine Gans einen breiten Schatten vom Beet, unter dem ein schmalerer liegen bleibt.",
+      "Bei den Rüben hörst du am hellen Tag aus Trudes Schoß einen alten Mann vom Kleinsein erzählen.",
+      "Wenn Trude mittags die Arme hebt, zeigen sämtliche Gänseschnäbel im Beet auf deinen Scheitel.",
+      "Neben Trude geht am Tag zwischen den Beeten etwas auf zwei Schwimmfüßen spazieren, das oben Krempe trägt.",
+      "Über dem Acker dreht sich mittags eine Feder wie ein Schlüssel und Trude hält die Hand auf."
+    ],
+    "bewohner:trude-moos#der-welpe": [
+      "Am Tor wedelt im ersten Licht ein schmaler Streifen Nebel über die Bretter.",
+      "Sobald Trude morgens den Kopf auf die Bohlen legt, hörst du am Tor ein Halsband klirren.",
+      "In der Frühe drückt sich durch den Torboden eine feuchte kleine Nase an Trudes Ohr.",
+      "Im Morgengrauen hüpft Trude am Tor über eine Diele, die ihr nachfedert, ohne dass sie drauftritt.",
+      "Unter dem Tor scharrt es bei Tagesanbruch und Trude antwortet mit so hoher Stimme, dass dir die Zähne wehtun."
+    ],
+    "bewohner:trude-moos#die-fibel": [
+      "Am letzten Pfahl siehst du abends an Trudes Hand einen schwarzen Fingernagel nach dem andern auftauchen.",
+      "Im letzten Licht hängt neben Trude ein krummer Buchstabe in der Luft, den der Wind vergebens umzublättern versucht.",
+      "Wenn Trude in der Dämmerung am Rand die Arme verschränkt, kratzt etwas hoch oben am Lampenglas.",
+      "Vom Rand weht abends Ruß in dein Heft und auf der leeren Seite erkennt Trude etwas wieder.",
+      "An der äußersten Lampe hörst du beim Eindunkeln ein Mädchen das Abc rückwärts aufsagen, mit einem fremden Laut dazwischen."
     ]
   }
 }

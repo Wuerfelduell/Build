@@ -152,6 +152,12 @@
       "kind": "complicity",
       "strength": 3,
       "note": "Veit sagt, ich tät für zwei arbeiten. Eigentlich für drei, weil der Hund ja auch bloß so tut."
+    },
+    {
+      "to": "bewohner:trude-moos",
+      "kind": "complicity",
+      "strength": 2,
+      "note": "Trude hat der Gans meine Mütze gegeben. Jetzt kennt sie die Geschichte, wie ich im Stall geschlafen hab. Die Gans auch."
     }
   ],
   "trust": 30,
