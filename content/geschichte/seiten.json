@@ -1,0 +1,573 @@
+[
+  {
+    "id": "r0-die-linke",
+    "ring": 0,
+    "fund": "werkstatt",
+    "titel": "Die falsche Seite",
+    "text": "„Mein Vorgänger hatte die Lade rechts unter die Bank gesetzt. Ich brauchte einen Vormittag, sie nach links zu versetzen. Darunter fand ich die alten Schraublöcher. Der vor ihm muss ein vernünftiger Mann gewesen sein.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-kreis",
+    "ring": 0,
+    "fund": "werkstatt",
+    "titel": "Ein leerer Kreis",
+    "text": "„Ich habe der Nachtwache ein Heft genäht. Ein Strich für jeden Menschen, der noch im Haus ist. Sind alle in Sicherheit, ziehe ich einen leeren Kreis. An so einer Tür darf die Ablösung vorbeigehen. Den Kreis zeichne ich selbst.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-kerzen",
+    "ring": 0,
+    "fund": "bewohner:ambros-zehnder",
+    "titel": "Der siebte Stummel",
+    "text": "„Ambros brachte die Wochenkerzen und zählte beim Gehen die Stummel nach. Mit dem siebten rieb ich den Faden für mein Wachbuch ein. Er hielt mir die offene Hand hin, bis ich ihm auch den Faden zeigte. Der Mann könnte ganze Speicher verwalten, wenn es darin bloß einerlei gäbe.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-glas",
+    "ring": 0,
+    "fund": "bewohner:kaspar-imhof",
+    "titel": "Unter dem runden Glas",
+    "text": "„Dem Hirtenbuben zeigte ich seinen Daumen unter dem runden Glas. Er konnte sich gar nicht sattsehen. Dann wollte er meinen. Unter meinem Nagel fand er eine winzige Spinne, die schon ein Netz vom einen Rand zum andern gezogen hatte.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-gegenprobe",
+    "ring": 0,
+    "fund": "werkstatt",
+    "titel": "Die saubere Abschrift",
+    "text": "„Diesen Satz übernehme ich ins Reine. {Gesetz} Das Blatt mit den sieben vergeblichen Versuchen hefte ich dahinter. Falls je ein Lehrling bei mir sitzt, soll er den Satz erst sehen, wenn er mir die sieben Fehler nennen kann.“",
+    "after": [],
+    "gesetz": true
+  },
+  {
+    "id": "r0-oese",
+    "ring": 0,
+    "fund": "laterne",
+    "titel": "Doppelt gebogener Draht",
+    "text": "„Vor der Küche am Moorweg rüttelt der Wind die Lampe vom Haken. Ich bog den Draht zweimal um meinen kleinen Finger und steckte eine Öse durch die andere. Zum Abnehmen muss man nun wissen, wo man drückt. Das weiß vorläufig nur ich.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-loeffel",
+    "ring": 0,
+    "fund": "werkstatt",
+    "titel": "Für vier gedeckt",
+    "text": "„Am Moorweg liegen drei Löffel rechts vom Teller und einer links. Ich setze mich stets als Letzter. So üben die beiden anderen von der Wache jeden Abend, rechts und links zu unterscheiden. Die Frau am Herd hält das für vergebene Mühe.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-kruste",
+    "ring": 0,
+    "fund": "bewohner:kunigunde-pfister",
+    "titel": "Eine brauchbare Kruste",
+    "text": "„Die Pfister lacht, wenn ich ihr Brot aushöhle. Auf dem Heimweg bringe ich in der Kruste die kleinen Schrauben vom Pfahl unter. Heute fehlte mir eine. Ich fand sie beim Zubeißen. Den Zahn hat sie mir in ein sauberes Tüchlein geschlagen.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-speicher",
+    "ring": 0,
+    "fund": "ziel:farm",
+    "titel": "Das Maß am Fass",
+    "text": "„Im Speicher mit dem Sodendach saß ein Mann auf dem Fass, das ich ausmessen sollte. Ich bat ihn aufzustehen. Er rührte sich nicht. Also zog ich die Messschnur straff um seine Stiefel und das Fass. Als ich sie wieder aufrollte, lagen die Stiefel auf dem Boden. Der Mann saß da wie zuvor.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-stunden",
+    "ring": 0,
+    "fund": "laterne",
+    "titel": "Unten am Blech",
+    "text": "„Ich ritzte die Stunden von unten ins Blech, wo kein Regen hinkommt. Die Wache beschwert sich, sie müsse sich bücken. Von den vier Männern, die mir gestern eine volle Nacht bescheinigten, hatte heute früh ein einziger Lehm am Knie.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-hohler",
+    "ring": 0,
+    "fund": "kampf",
+    "titel": "Ein schlecht gepfiffenes Lied",
+    "text": "„Dem Hohlen pfiff der Wind durch den Bauch. Ich erkannte das Lied erst, als ich seitlich um ihn herumtrat. Es war der Tanz, zu dem vor Jahren der Boden in der Schänke einbrach. Sogar die Pause vor dem Krachen stimmte.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-amboss",
+    "ring": 0,
+    "fund": "bewohner:leonhard-eisele",
+    "titel": "Das Wort am Amboss",
+    "text": "„Zum Reden lege ich die Hand auf den Amboss. Eisele legt seine daneben. So versteht er mich beim ersten Mal. Heute nahm ich die Hand weg und dachte nur an den Preis. Da brüllte er schon, billiger ginge es nicht.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r0-schichten",
+    "ring": 0,
+    "fund": "laterne",
+    "titel": "Der frühe Wechsel",
+    "text": "„Die zweite Wache kam zu früh und fand mich noch beim Schreiben. {Gesetz} Der Mann malte ein Kreuz darunter. Als ich ihn fragte, was er denn bezeuge, sagte er, dass ich um diese Stunde noch beide Augen offen hatte. Das lasse ich gelten.“",
+    "after": [],
+    "gesetz": true
+  },
+  {
+    "id": "r0-fenster",
+    "ring": 0,
+    "fund": "werkstatt",
+    "titel": "Das Zeichen am Fenster",
+    "text": "„Einmal mit dem Löffelstiel quer über das Fensterbrett, dann weiß ich, dass am Moorweg die Suppe auf dem Tisch steht. Heute hörte ich das Kratzen hier an der Werkbank. Ich trug den Teller hinüber. In der Küche war noch keiner auf.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-torf",
+    "ring": 1,
+    "fund": "ziel:bog",
+    "titel": "Die Hand am Spaten",
+    "text": "„Am Torfstich war der Stiel noch warm. Ich wartete mit der Hand darauf, bis der Mann zurückkäme. Gegen Abend sah ich im Torf die Abdrücke meiner eigenen Knie vom Vortag. Der Spaten gehört mir. Das hatte ich gestern eigens ins Holz geschnitten.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-fuhrlohn",
+    "ring": 1,
+    "fund": "bewohner:wendelin-faehr",
+    "titel": "Die Rückfahrt zuerst",
+    "text": "„Wendelin nahm wie immer zuerst das Geld für die Rückfahrt. Für den Hinweg wollte er heute doppelt so viel. Ich fragte, wieso. Er zeigte mit dem Ruder hinter mich. Im Gras drückte sich neben jedem meiner Schritte ein zweiter ab, der tiefer ging.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-bohlen",
+    "ring": 1,
+    "fund": "laterne",
+    "titel": "Zwei Lichter am Steg",
+    "text": "„Drei Schritte weit trägt der Steg. Für meinen Vergleich brauche ich eine Lampe am Ufer und eine auf dem letzten Brett, beide zur selben Stunde. Einen Pfahl habe ich schon eingerammt. Die zweite Lampe kann ich mir für eine Nacht ausborgen. Vorher frage ich.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-kreuzweg",
+    "ring": 1,
+    "fund": "ziel:grave",
+    "titel": "Unter der Erle",
+    "text": "„Ich steckte der alten Hebamme am Kreuzweg einen frischen Querbalken ans Kreuz. Während ich den Strick festzog, sang unter mir eine Frau die Zahlen von eins bis neun. Bei zehn hielt ich unwillkürlich den Strick hinunter. Jetzt fehlt er mir am Steg.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-zange",
+    "ring": 1,
+    "fund": "werkstatt",
+    "titel": "Die ausgeliehene Zange",
+    "text": "„Meine Zange fand ich im Ärmel des Sonntagsrocks, zusammen mit drei Quittungen für Fensterglas. Ich trage den Rock nur, wenn ich etwas erbitten muss. Also muss ich ihn doch angehabt haben, als ich am Moorweg fragen ging. Das weiß ich noch genau.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-schicht",
+    "ring": 1,
+    "fund": "bewohner:walburga-imhof",
+    "titel": "Die letzte Schüssel",
+    "text": "„Frau Imhof brachte ein halbes Brot zum Grenzstein. Ob ich schon gegessen hätte. Ich sagte ja. Ob ich die Frau in der Küche noch angetroffen hätte. Ich sagte wieder ja. Zu Hause strich ich die zweite Antwort aus meinen Aufzeichnungen. Es war eine Frage nach dem Essen.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-glasbruch",
+    "ring": 1,
+    "fund": "laterne",
+    "titel": "Schaden am Moorweg",
+    "text": "„Moorweg, eine Laterne mit gesprungener Scheibe, Haus fort. Ich trage beides unter derselben Stunde ein. Der Glaser will wissen, von welcher Seite der Stoß kam. Wozu braucht er das für eine neue Scheibe? Ich bezahle ihn für das Glas.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-spur",
+    "ring": 1,
+    "fund": "kampf",
+    "titel": "Der zweite Laut",
+    "text": "„Das Nachhallding gab mir jedes Husten wieder. Ich blieb still, bis mir die Augen tränten. Da kratzte es einmal lang über Holz. Ich hatte die Hände in den Taschen. Den Laut habe ich aus dem Bericht gelassen. Ein Husten hätte sich wiederholen lassen.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-ruder",
+    "ring": 1,
+    "fund": "ziel:mill",
+    "titel": "An der Mühlenwand",
+    "text": "„Unter dem nassen Ruder fing ich die Tropfen in einer Schale auf. {Gesetz} Das kann ich morgen in der Werkstatt vorführen. Die zwei aufgemalten Augen auf den Münzen sahen mir dabei zu. Davon erzähle ich morgen nichts.“",
+    "after": [],
+    "gesetz": true
+  },
+  {
+    "id": "r1-zeichen",
+    "ring": 1,
+    "fund": "ziel:grove",
+    "titel": "Der hohe Stumpf",
+    "text": "„Am Holzschlag kerbte ich die Zahl der Schritte bis zum Steg in einen hohen Stumpf. Auf der Rückseite stand dieselbe Zahl in einer flüchtigeren Hand. Ich schnitzte die Rinde ab und steckte sie ein. Es hat keinen Zweck, wenn jeder hier messen geht.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-schreibfehler",
+    "ring": 1,
+    "fund": "werkstatt",
+    "titel": "Drei Mäntel",
+    "text": "„Im Heft stehen für die Küche am letzten Abend drei Striche unter einem leeren Kreis. Zwei Männer gingen an mir vorbei. Meinen eigenen Mantel nahm ich als Letzter vom Haken. Drei Wachen hinein, drei hinaus. Einen Mantel für die Frau am Herd gab es am Haken nie. Sie wohnte dort.“",
+    "after": [
+      "r0-kreis"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r1-korb",
+    "ring": 1,
+    "fund": "bewohner:ottilie-brandauer",
+    "titel": "Was im Korb lag",
+    "text": "„Brandauer stellte mir einen Löffel auf die Waage. Am Ende des Stiels klebte ein Splitter vom grünen Fensterbrett. Ich bot ihr den doppelten Preis. Sie schloss die Hand darum und fragte mich, wem er gehöre. Das Geschäft kam nicht zustande.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-zaehlung",
+    "ring": 1,
+    "fund": "ziel:camp",
+    "titel": "Im Lager der Wachen",
+    "text": "„In der Hütte bei den Strohsäcken zählte ich die Wachleute beim Schlafen. Mit mir waren es sieben. Ich ging vor die Tür und zählte die Stiefel. Sieben Paar. Meine hatte ich an. Es kostete mich die halbe Nacht, bis ich ein Paar fand, das ich fortwerfen konnte.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-abstand",
+    "ring": 1,
+    "fund": "werkstatt",
+    "titel": "Der Abstand stimmt",
+    "text": "„Ich stellte die Böcke genau so weit auseinander wie die Pfähle am Steg. {Gesetz} Das stimmt auch beim neunten Versuch. Nur in der Nacht, in der das Haus verschwand, war noch etwas im Gefäß zu sehen. Zum zehnten Mal hole ich Wasser.“",
+    "after": [],
+    "gesetz": true
+  },
+  {
+    "id": "r2-tritt",
+    "ring": 2,
+    "fund": "ziel:ruin",
+    "titel": "Wieder in der Küche",
+    "text": "„Die Haustür am Moorweg fehlt. Ich hob trotzdem den Fuß über die Stelle, an der sie immer klemmte. Die vier Teller standen noch da. Auf der Suppe lag eine Haut, in die jemand mit dem Löffel einen Kreis gezogen hatte. Ich stach ihn auf.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r2-vom-tor",
+    "ring": 2,
+    "fund": "bewohner:jost-imhof",
+    "titel": "Vom Tor zurück",
+    "text": "„Jost sagte mir den Weg zu einem Haus, das es seit dem Winter nicht mehr gibt. Auf mein Verlangen sagte er ihn rückwärts. Bei der Küche stockte er. Ich half ihm mit dem nächsten Schritt. Er schüttelte den Kopf. Da müsse man erst warten, bis einer aufmacht.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r2-scherbe",
+    "ring": 2,
+    "fund": "laterne",
+    "titel": "Der kleine Sprung",
+    "text": "„Den Rahmen vom Moorweg nahm ich heute auseinander. Im Sprung der Scheibe saß noch ein Span von dem Pfahl, den ich am letzten Brett eingerammt hatte. Der Glaser hatte recht. Ich strich im Heft den Ort des Bruchs durch und schrieb darüber, der Ort sei ungewiss.“",
+    "after": [
+      "r1-glasbruch",
+      "r1-bohlen"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r2-mutter",
+    "ring": 2,
+    "fund": "kampf",
+    "titel": "Ein Auge offen",
+    "text": "„Die Krähenmutter drehte den Kopf. Auf einmal sah ich mein Heft von oben, eine Seite voll kleiner schwarzer Schnäbel. Einer hob sich aus dem Papier und pickte nach dem Kreis. Ich schlug das Buch zu. Beim nächsten Aufschlagen steckte eine Feder im Rücken.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r2-sieb",
+    "ring": 2,
+    "fund": "ziel:mill",
+    "titel": "Das feine Sieb",
+    "text": "„Hinter der Mühle siebte ich das Mehl von meinem Rock. Ein winziges Hemdknöpfchen blieb hängen. Ich hatte noch alle. Zu Hause fand ich im Nähkasten eine Karte mit sieben solchen Knöpfen und einer ausgeschnittenen Stelle. Auf die Karte hatte ich geschrieben, wer sie annähte. Ich kann die Stelle mit dem Daumen zudecken.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r2-rechnung",
+    "ring": 2,
+    "fund": "werkstatt",
+    "titel": "Die vierte Person",
+    "text": "„Drei Mäntel sind drei Menschen. Die Frau am Herd brauchte keinen Mantel, um in ihrer eigenen Küche abzuwaschen. Ich ließ sie bei der Zählung aus. Ein Versehen wäre es gewesen, hätte ich ihr nicht noch den vierten Teller durchs Fenster gereicht.“",
+    "after": [
+      "r1-schreibfehler"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r2-steg",
+    "ring": 2,
+    "fund": "werkstatt",
+    "titel": "Die geliehene Lampe",
+    "text": "„Ich drückte mit dem kleinen Finger in die doppelte Öse, nahm die Lampe am Moorweg ab und trug sie zum Steg. Für einen einzigen Vergleich. In das Heft zeichnete ich den leeren Kreis. Die Ablösung ging am Haus vorbei, genau wie ich es ihr beigebracht hatte.“",
+    "after": [
+      "r2-rechnung",
+      "r0-oese",
+      "r2-scherbe"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r2-einwand",
+    "ring": 2,
+    "fund": "werkstatt",
+    "titel": "Was ich hörte",
+    "text": "„An der Ecke kratzte hinter mir ein Löffel quer über das Fensterbrett. Ich blieb stehen, bis der Laut zu Ende war. Ich hatte also Zeit, die Lampe zurückzubringen. Ich wollte die beiden Flammen einmal nebeneinander sehen. Das ist der ganze Einwand, den ich vorzubringen habe.“",
+    "after": [
+      "r2-steg"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r2-schenkrecht",
+    "ring": 2,
+    "fund": "bewohner:gerlinde-haas",
+    "titel": "Auf zwei Tellern",
+    "text": "„Die Wirtin fragte, ob ich die zweite Portion wieder mitnehmen wolle. Ich aß sie an Ort und Stelle. Sie zog ihr Buch unter der Schürze vor und fragte nach dem Tag, an dem ich zum letzten Mal nur für einen bestellt hatte. Ich bezahlte ihr eine dritte Portion fürs Zuklappen.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r2-brunnenschacht",
+    "ring": 2,
+    "fund": "ziel:well",
+    "titel": "Der oberste Stein",
+    "text": "„Der zugeschüttete Brunnen klopft in meiner Brust mit. Ich hob den obersten Stein ab und legte ihn zehn Schritte weiter ins Gras. Dort klopfte er für sich. Als ich wieder hintrat, war er mir schon um vier Schläge voraus. Ich zählte bis zum Erbrechen.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r2-asche",
+    "ring": 2,
+    "fund": "bewohner:agnes-ruoff",
+    "titel": "Ein sauberer Rand",
+    "text": "„Um die Kate am Moor lief ein Kreis, sauberer als jeder, den ich mit dem Zirkel zustande bringe. Innen lag ein Abdruck von fünf Fingern in der Asche. Ich legte meine Hand daneben aufs Papier und zeichnete beide nach. Jetzt, beim Trocknen, schließt sich die fremde Hand um meine.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r2-im-glas",
+    "ring": 2,
+    "fund": "werkstatt",
+    "titel": "Der fremde Raum",
+    "text": "„Mit diesem Satz bin ich fertig. {Gesetz} Nun will ich den Geruch aus der Nacht am Steg wiederhaben. Es roch einen Atemzug lang nach der Kammer hinter der Küche, wo die nassen Schürzen hängen. Ich bin heute beim dreiundzwanzigsten Versuch. Vorhin griff ich schon nach der Klinke.“",
+    "after": [],
+    "gesetz": true
+  },
+  {
+    "id": "r2-haken",
+    "ring": 2,
+    "fund": "bewohner:mechthild-raitz",
+    "titel": "Am leeren Haken",
+    "text": "„In Raitzbach zählte ich dreizehn brennende Lampen und griff nach dem freien Haken, um nachzusehen, ob man dort auch eine abgenommen hatte. Ich konnte die Faust nicht mehr lösen. Aus allen Fenstern sah mir dasselbe Paar Augen zu, bis ich endlich sagte, woher ich meine hatte.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r2-liste",
+    "ring": 2,
+    "fund": "werkstatt",
+    "titel": "Unten auf der Liste",
+    "text": "„Ich gehe wieder zum Moorweg. Zutaten, Gefäße, Stunden, alles schreibe ich an der Küchentür auf. Darunter eine Warnung, damit die letzten Seiten des Lehrbuchs bei mir bleiben. Wer den Versuch am Steg nachprüft, wird wissen wollen, wer in jener Nacht das Haus leer gemeldet hat.“",
+    "after": [
+      "r2-einwand"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r3-stufen",
+    "ring": 3,
+    "fund": "ziel:ruin",
+    "titel": "Auf der siebten",
+    "text": "„Dreizehn Stufen am Gericht. Auf der siebten sitzt einer. Ich stieg über seine Knie. Oben klopfte ich mir den Staub von den Hosen und sah zwei Sohlen auf meinen Knien. Ich zählte die Stufen. Dreizehn. Auf der siebten …“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r3-schreiber",
+    "ring": 3,
+    "fund": "bewohner:hieronymus-strobl",
+    "titel": "Ein Platz daneben",
+    "text": "„Der Schreiber ließ einen Schemel neben mir frei. Ich gab an, was ich am Steg gehört hatte. Er tauchte die Feder ein, wandte sich dem Schemel zu und wartete. Ich rückte ein Stück zur Seite. Damit du … Ich rückte ein Stück zur Seite.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r3-fach",
+    "ring": 3,
+    "fund": "ziel:cave",
+    "titel": "Unter dem Richtertisch",
+    "text": "„Den Namen über dem Fach kann ich lesen. Ich wohne da. Ich wohne in … Auf dem Weg zur Treppe spreche ich erst die erste Silbe, dann die zweite. Oben reicht mir einer den Hut und nennt mich bei beiden.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r3-spiegel",
+    "ring": 3,
+    "fund": "kampf",
+    "titel": "Im kleinsten Stück",
+    "text": "„In jeder Scherbe des Spiegelmanns hielt ich etwas anderes in der Hand. Im kleinsten Stück hatte ich die Hände frei. Ich nahm es mit. Wenn ich es jetzt gegen das Fenster halte, sehe ich, wie ich dir aufmache.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r3-widerruf",
+    "ring": 3,
+    "fund": "werkstatt",
+    "titel": "Ein Strich genügt",
+    "text": "„An der Küchentür strich ich die Warnung durch. Wer nach mir kommt, soll lesen, wie ich das Urteil aufheben will. Die letzten Seiten im Lehrbuch. Die Rechnung vom Steg auch. Der Mesner glaubt, es gehe um seinen … Ich zeigte auf meinen Mund. Er sagte, er wisse, was ein Name ist.“",
+    "after": [
+      "r2-liste"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r3-feile",
+    "ring": 3,
+    "fund": "werkstatt",
+    "titel": "Das Ding mit Zähnen",
+    "text": "„Gib mir die … lang, flach, beißt nur auf dem Hinweg. Ich sage es mir laut vor, bis die Hand ins richtige Fach greift. Die Nadel ist jetzt dünn genug. Auf dem Daumennagel dreht sie sich schon. Zu dir hin, wenn ich hier sitze.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r3-markt",
+    "ring": 3,
+    "fund": "laterne",
+    "titel": "Was der Händler verlangt",
+    "text": "„Auf dem Markt steht überall derselbe Preis. Nichts. Ich nahm einen Docht und ging. Am Pfahl war die Tasche leer. Ich ging zurück. Der Mann hinter dem Stand fragte, ob ich denn nichts bei mir hätte. Ich zeigte ihm meine leere Hand. Jetzt wickelt er mir ein Stück davon ein.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r3-zeugnis",
+    "ring": 3,
+    "fund": "ziel:shrine",
+    "titel": "Am Bildstock",
+    "text": "„Beim Bildstock kniete ein Mann mit dem Hut in der Hand. Ich kniete mich dazu. Er betete meinen ganzen Tageslauf herunter, vom Aufstehen bis zum … Hier hörte er auf. Ich bat ihn weiterzubeten. Ich weiß den Heimweg sonst nicht.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r3-raeder",
+    "ring": 3,
+    "fund": "ziel:wreck",
+    "titel": "Die Hände am Bock",
+    "text": "„Die Handschuhe auf dem grünen Wagen sind voll Erde. Ich binde einen Faden um den linken, damit ich beim Wiederkommen weiß, von welcher Seite ich kam. Beim Wiederkommen. Am linken hängen schon Fäden. Ein ganzer Zopf.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r3-bruecke",
+    "ring": 3,
+    "fund": "ziel:bridge",
+    "titel": "Für die Überfahrt",
+    "text": "„Auf der Brücke hielt mir einer die offene Hand hin. Ich gab ihm das Geld für zurück. Er gab es mir wieder. Ich gab es ihm wieder. Wir hätten bis zum Morgen so … Dann fragte er, auf welcher Seite ich denn zu Hause sei.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r3-richtig",
+    "ring": 3,
+    "fund": "werkstatt",
+    "titel": "Das kann ich noch",
+    "text": "„{Gesetz} Das kann ich noch. Ich decke es mit der Hand zu und schreibe es drunter noch einmal. Buchstabe für Buchstabe gleich. Oben auf dem Blatt steht mein eigener Name. Beim Abschreiben verwischt er. Da muss ich nach jedem Buchstaben nachsehen.“",
+    "after": [],
+    "gesetz": true
+  },
+  {
+    "id": "r3-kette",
+    "ring": 3,
+    "fund": "werkstatt",
+    "titel": "Vom Pfahl heim",
+    "text": "„Ich hängte das runde Ding mit der Nadel an die Kette, zum Messen. Die Kette hielt. Auf dem Rückweg fiel mir ein, dass ich das … Jetzt bin ich daheim und habe die Kette noch immer um zwei Finger. Nur den Abdruck. Morgen gehe ich noch einmal.“",
+    "after": [
+      "r3-feile"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r4-kerbe",
+    "ring": 4,
+    "fund": "grenze",
+    "titel": "Ganz unten",
+    "text": "„Striche bis über meinen Kopf. Für jeden vor mir … Ich finde eine Stelle ganz unten. Knie mich hin. Das Messer passt genau in einen frischen Schnitt. Ich habe mich schon gezählt. Ich stecke es weg.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r4-kueche",
+    "ring": 4,
+    "fund": "grenze",
+    "titel": "Hinter der Wand",
+    "text": "„Da. Mit dem Stiel quer übers Brett. Ich weiß wieder, wie wir das als Kinder … Wenn Mutter schlief. Du innen, ich barfuß vor dem Fenster. Meine große Schwester. Ich schreibe es hin, solange ich es weiß.“",
+    "after": [
+      "r2-einwand"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r4-kette",
+    "ring": 4,
+    "fund": "grenze",
+    "titel": "Für die nächste Hand",
+    "text": "„Die Kette geht auf. Ich hab sie auf. Jetzt könnte ich das Ding mit nach Hause … Da kratzt es wieder. Ich hänge es ein. Wer nach mir kommt, soll es hier finden. Mit links geht der kleine Haken leichter auf.“",
+    "after": [
+      "r3-kette",
+      "r4-kueche"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r4-kreis",
+    "ring": 4,
+    "fund": "werkstatt",
+    "titel": "Eine im Haus",
+    "text": "„Wieder an der Bank. Wo ist die Zeile? Moorweg. Hier. Ich kratze den Kreis fort. Ein Strich für dich. Einer. Die Feder geht durchs Papier bis auf die Bank. Ich lasse die Tür der Werkstatt auf. Den Zettel lege ich unter den Löffel.“",
+    "after": [
+      "r4-kette",
+      "r3-widerruf"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r4-licht",
+    "ring": 4,
+    "fund": "laterne",
+    "titel": "Wieder am Moorweg",
+    "text": "„Zweimal um den kleinen Finger. Die Öse. Ich kriege sie noch zu. Neue Scheibe. Jetzt brennt sie wieder hier, wo ich sie dir … Wer morgen an meiner Bank steht, hat noch Zeit. Drei Nächte. Habe ich drei gesagt? Die Lampe bleibt bei dir.“",
+    "after": [
+      "r4-kreis"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r4-antwort",
+    "ring": 4,
+    "fund": "grenze",
+    "titel": "Am vierten Platz",
+    "text": "„Den Löffel links. Du weißt noch. Jetzt sitze ich hier und habe den ganzen Weg geübt, was ich … Du schiebst mir den Teller hin. Ich habe dich gehört. Damals am Fenster. Ich habe dich gehört.“",
+    "after": [
+      "r4-licht"
+    ],
+    "gesetz": false
+  }
+]
