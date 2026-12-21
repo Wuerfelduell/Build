@@ -150,6 +150,12 @@
       "kind": "loyalty",
       "strength": 4,
       "note": "Der Reiter lässt den Hund ans Ufer. Bis er nass ist, warten wir zwei."
+    },
+    {
+      "to": "bewohner:ulrich-karg",
+      "kind": "owes",
+      "strength": 4,
+      "note": "Karg ist wieder oben. Die Hände voll. Wohin er will, sagt er erst im Kahn."
     }
   ],
   "trust": -10,

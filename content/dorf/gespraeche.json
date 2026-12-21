@@ -164,6 +164,28 @@
       ]
     }
   },
+  "bewohner:ulrich-karg": {
+    "thema": "Fragen, ob die Mühle noch geht",
+    "beichte": "Um meinen Anteil hätt ich gewettet, da unten steht alles still. Dann bin ich durch die Luke und hab mitten im Trockenen gestanden, das Rad ist gegangen und oben ist der Nebel ins Mahlwerk gerutscht. Drei Säcke hab ich noch zugebunden, für die Brandauer. Dafür hab ich den vollen Lohn genommen.",
+    "abwehr": "Stell dir ein Dach vor und eine Forelle obendrauf, und dann sag mir, wer da noch mahlen soll.",
+    "erzaehlt": {
+      "der-metzen": "Um die Handvoll zwischen den beiden Böden lass ich mir keine Krähe mehr an die Augen.",
+      "das-sieb": "Vaters Ring hab ich an der Scharte gekannt und der Pfister hab ich ihn im Mehl mitgeschickt.",
+      "das-rad": "Drei Säcke hab ich unter Wasser zugebunden, und meine Schürze ist dabei trocken geblieben."
+    },
+    "abschluss": "Ulrich legt dir ein einzelnes Korn in die offene Hand und schließt deine Finger darum. „Welche Hand?“ Du zeigst auf deine eigene. Er nickt. Zum ersten Mal lässt er dich einschlagen.",
+    "ruf": {
+      "wecken": [
+        "Du ziehst Ulrich von der Laterne fort. Er prustet. „Wie lang hab ich's ausgehalten? Sag's mir, ehe ich wieder runter muss.“",
+        "Ulrich fasst sich in den Kragen. „Um alles, was ich hab, da war grad ein Fisch drin.“ Ein Tropfen läuft ihm aus dem Ohr.",
+        "„Die letzte Runde gilt noch.“ Ulrich macht die Augen auf und du musst ihm zeigen, dass der Boden unter ihm stillsteht."
+      ],
+      "vergessen": [
+        "Am Morgen zeigt dir Ulrich, wie man einschlägt. Als du ihn an eure Wette erinnerst, lacht er kurz und steckt beide Hände unter die Achseln.",
+        "Ulrich zieht früh den Karren weg, als du deine Sachen aufladen willst. Er hat die Fahrt schon einem andern versprochen, dem aus der Werkstatt."
+      ]
+    }
+  },
   "_zurufe": {
     "_info": "Kurze Zurufe im Vorbeigehen (Sprechblase über dem Kopf). Die Leute sagen Meister oder du. Nach Vertrauen sortiert, nachts eigene.",
     "kalt": [
@@ -675,6 +697,27 @@
       "Zwischen den Latten am Tor schimmert im letzten Licht ein dichtes Feld waagrechter Pupillen.",
       "Abends geht neben Veit ein tiefes Knurren auf und ab, immer quer zum Tor.",
       "Im Abendrot klappen am Tor hundert kleine Hufe über eine einzige lose Bohle."
+    ],
+    "bewohner:ulrich-karg#der-metzen": [
+      "Im ersten Licht springt am Krämerladen Korn aus Ulrichs leerem Hut.",
+      "Noch ehe der Laden öffnet, drückt sich im Holz unter Ulrichs Arm ein runder Mund ab.",
+      "Von der Ladentür klingt morgens ein hohler Ton bis in deinen Frühstücksbrei.",
+      "Bei Tagesanbruch picken vor dem Krämerladen Krähen nach dem Schatten von Ulrichs Ellenbogen.",
+      "Wenn Ulrich morgens den Ladentisch abwischt, bleibt ein Kreis aus winzigen nassen Schnäbeln zurück."
+    ],
+    "bewohner:ulrich-karg#das-sieb": [
+      "Tagsüber schneidet vor der Backstube eine Sense durch die Luft, sobald Ulrich die Hand öffnet.",
+      "Mittags rückt auf dem Fensterbrett der Backstube ein Sieb vor Ulrich zurück.",
+      "In der Ofenhitze siehst du an Ulrichs Hand einen schmalen Streifen Reif.",
+      "Hinter dem Müllerburschen zeichnet sich am hellen Tag ein zweiter Rücken im Mehlstaub der Backstube ab.",
+      "Wenn Ulrich bei der Bäckerin die Finger spreizt, hörst du mitten am Tag einen Mann im Korn pfeifen."
+    ],
+    "bewohner:ulrich-karg#das-rad": [
+      "Nachts steigt aus dem Brunnentrog der Geruch von heiß gelaufenen Naben.",
+      "Am Brunnen dreht sich im Mondschein ein Kreis aus Schaum gegen Ulrichs Hand.",
+      "Um Mitternacht bläst der Müllerbursch am Trog Luftblasen in ein leeres Stück Sackleinwand.",
+      "Wo Ulrich nachts am Brunnen steht, läuft dir bei jedem dumpfen Schlag Wasser in die Schuhe.",
+      "Beim Brunnen hörst du nachts einen Riemen auf Holz klatschen, und der Müllerbursch duckt sich darunter weg."
     ]
   }
 }

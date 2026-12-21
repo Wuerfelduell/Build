@@ -139,6 +139,12 @@
       "kind": "complicity",
       "strength": 4,
       "note": "Frau Imhof nennt beim Abliefern der Rüben zu jeder einen Namen. Einmal hat die Krämerin eine schon gewogene noch dreimal auflegen müssen, bis sie den Namen wieder schreiben konnte."
+    },
+    {
+      "to": "bewohner:ulrich-karg",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Dem Karg sein Maß kauft dir die halbe Gasse ab. Ich verkauf ihm das Wasser, das beim Nachmessen unten fehlt."
     }
   ],
   "trust": 5,

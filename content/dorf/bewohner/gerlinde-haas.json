@@ -161,6 +161,12 @@
       "kind": "owed",
       "strength": 2,
       "note": "Elsbeth nimmt mir die Schankflecken aus der Schürze. Den Fettfleck lass ich drin, unterm Flicken steckt der Schuldschein."
+    },
+    {
+      "to": "bewohner:ulrich-karg",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Ulrich schmiert die Naben so gut, dass mir mein Karren bald selber in die Schänke fährt. Dann kassier ich für den Stellplatz."
     }
   ],
   "trust": 15,

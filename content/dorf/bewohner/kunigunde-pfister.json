@@ -138,6 +138,12 @@
       "kind": "loyalty",
       "strength": 2,
       "note": "Leonhard riecht bis in die Haare nach der Schmiede. Wenn in der Backstube der Riegel klemmt, ist das der liebste Geruch der Bäckerin. Er schiebt ihn mit dem kleinen Finger auf."
+    },
+    {
+      "to": "bewohner:ulrich-karg",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Der Ulrich dreht mir jeden Krümel im Sieb um. Seit ich ihm ein Schälchen hinstell, schluckt er vorm Reden erst einmal leer."
     }
   ],
   "trust": 20,
