@@ -131,5 +131,502 @@
       ]
     },
     "outcomeOther": "Die zweite Abschrift ist zu lesen, ganz. Hieronymus liest dir die letzte Zeile vor und schweigt dann so lange, dass die Kerze herunterbrennt. Am Morgen geht er zu Ambros."
+  },
+  {
+    "id": "das-verlegte-amen",
+    "domain": "mind",
+    "ring": 0,
+    "symptoms": [
+      "Mir kommt das Amen schon beim ersten Wort heraus. Danach bring ich das Gebet nicht mehr zusammen.",
+      "Ich fang ein Vaterunser an und bin schon fertig. Die Leute knien noch und warten.",
+      "Seit Sonntag fällt mir von jedem Gebet bloß der Schluss ein. Auch von dem für die Kranken."
+    ],
+    "details": [
+      "In der Sakristei weiß ich noch jedes Wort. Auf der Kanzel ist Schluss.",
+      "Am Sonntag hab ich die halbe Litanei ausgelassen. Die Suppe war schon aufgetragen.",
+      "Wenn der Hirtenbub mit den Lippen mitgeht, komm ich bis zur dritten Bitte."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "bind",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Die Kranken schicken den Mesner wieder heim. Für ein Amen reicht ihnen der Nachbar."
+    },
+    "outcomes": {
+      "reveal": "Auf der Kanzel sieht Ambros, wie weit unten die Leute schon sind. Sie beten ihm voraus. Er lässt sie anfangen und hat zum ersten Mal das letzte Wort.",
+      "bind": "Die Worte hängen wieder aneinander. Beim Tischgebet kommt die Litanei gleich mit. Die Suppe wird kalt.",
+      "ward": "Auf der Kanzel bringt Ambros den Segen ganz zu Ende. Vom Kirchhof her sagt einer ungeduldig Amen, bis die Tür zufällt."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "das-blaue-tuch",
+    "domain": "mind",
+    "ring": 0,
+    "symptoms": [
+      "Ich kann auf dem blauen Läufer in der Kapelle nicht stehen. Ich mein, ich fall von einer Brücke.",
+      "Mitten im Gang packt mich der Schwindel. Ich seh unter dem blauen Tuch das Wasser schießen.",
+      "Über den Läufer komm ich bloß auf allen vieren. Ich weiß doch, wie dick die Steinplatten drunter sind."
+    ],
+    "details": [
+      "Den Stoff hat die Witwe vom Brückenwart gebracht. Ich hab ihr dafür zwei Kerzen versprochen.",
+      "Roll ich den Läufer auf, ist mir bloß an den beiden Enden schlecht.",
+      "Fähr ist barfuß drüber. Auf halbem Weg hat er die Hosen hochgekrempelt."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "reveal",
+        "anchor",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "tide",
+        "clues": [
+          "Lass mir die Finger von allem, was Wasser steigen lässt. Es schwappt schon über den Saum."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Ambros springt über die vermeintliche Lücke. Sein Knie trifft die Kante der untersten Altarstufe."
+    },
+    "outcomes": {
+      "calm": "Ambros geht aufrecht durch den Gang. Die Leute sehen, wie er auf halbem Weg innehält und den Enten Platz macht.",
+      "reveal": "Zwischen den Wellen kommen Trittsteine zum Vorschein. Ambros markiert jeden mit Kreide. Der letzte hat sich über Nacht bewegt.",
+      "anchor": "Das Tuch liegt fest auf Stein. Beim Aufrollen zieht es Ambros beinahe die Arme aus. Die Witwe mag es jetzt auch nicht mehr.",
+      "ward": "Das Wasser teilt sich vor den Stiefeln des Mesners. Die Leute gehen dicht hinter ihm. Fähr wartet ab, bis sie drüben sind, und wirft die Angel aus."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "die-schlechte-nachricht",
+    "domain": "mind",
+    "ring": 0,
+    "symptoms": [
+      "Ich krieg ein Grinsen, sobald mir einer sein Leid sagt. Ich schäm mich bis unter die Haare.",
+      "Gestern hat mir eine vom Tod ihres Bruders erzählt. Ich hab gelacht. Es war mir zum Heulen.",
+      "Wenn einer weint, zieht's mir die Mundwinkel bis zu den Ohren. Die Leute halten mich für ein Vieh."
+    ],
+    "details": [
+      "Am Beichtstuhl hat einer ein lachendes Maul ins Holz geschnitten. Auf meiner Seite.",
+      "Ich hab's mit dem Daumen zugehalten. Da konnt ich der Frau wenigstens die Hand geben.",
+      "Der Bruder war mein Freund. Ich hab mich vor dem Begräbnis im Schuppen versteckt."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "sever",
+        "calm"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Die Witwe legt den Kranz allein nieder. Als Ambros die Hand nach ihrem Korb ausstreckt, spuckt sie hinein."
+    },
+    "outcomes": {
+      "ward": "Bei der nächsten Klage bleibt Ambros ernst. Im Beichtstuhl splittert das Holz an beiden Mundwinkeln.",
+      "sever": "Ein Span löst sich aus dem Holz und fällt Ambros von der Lippe. Jetzt weint er um seinen Freund, mitten in der Predigt.",
+      "calm": "Die Witwe erzählt vom letzten Tag ihres Bruders. Ambros hält still bis zum Ende. Als sie einen Witz von ihm erzählt, traut er sich nicht zu lachen."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "der-geruch-vom-sonntag",
+    "domain": "mind",
+    "ring": 0,
+    "symptoms": [
+      "Ich halt jeden Tag für Sonntag, sobald ich die saubere Wäsche riech.",
+      "Meine frischen Hemden bringen mich um die Werktage. Heut hab ich die Bauern schon wieder vom Feld gerufen.",
+      "Ich zieh ein gewaschenes Hemd an und bin felsenfest gewiss, dass heut keiner arbeiten darf."
+    ],
+    "details": [
+      "Das kommt von der letzten Wäsche. Meine Sonntagsstola ist mit in den Kessel geraten.",
+      "An den Bündchen sitzt der Geruch am stärksten. Da hat die Stola abgefärbt.",
+      "Gestern im alten Kittel hab ich als Einziger gewusst, dass Montag ist."
+    ],
+    "needs": {
+      "anyOf": [
+        "purify",
+        "reveal",
+        "forget"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Bei Tagesanbruch zieh ich mich an. Komm da, ehe ich die Leut wieder zusammenbrüll."
+        ]
+      }
+    ],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Ambros wäscht sein Hemd nur noch samstags. In der vordersten Bank wird unter der Woche viel Platz frei."
+    },
+    "outcomes": {
+      "purify": "Die Hemden riechen nach Lauge. Ambros kennt den Wochentag wieder. Auf der Stola sind jetzt zwei schmutzige Ärmel zu sehen.",
+      "reveal": "Im Morgenlicht schimmert auf jedem Bündchen ein kleiner Altar. Ambros schlägt die Ärmel um. Beim Händewaschen hält er kurz Andacht.",
+      "forget": "Der Duft sagt ihm nichts mehr. Am Sonntag geht der Mesner als Erster mit der Hacke aufs Feld."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "die-enge-bank",
+    "domain": "mind",
+    "ring": 0,
+    "symptoms": [
+      "Ich krieg Angst, dass einer stehen muss. Ich rück auf der leeren Bank so lang, bis ich runterfall.",
+      "Beim Hinsetzen denk ich jedes Mal, ich nehm einem den Platz weg. Die Kapelle ist leer.",
+      "Ich steh jetzt zum Essen. Kaum sitz ich, schäm ich mich vor den Leuten, die neben mir stehen könnten."
+    ],
+    "details": [
+      "Den Platz am Gang hab ich im Winter einem Bettler verweigert. Er hat nach Schaf gerochen.",
+      "Wenn ich einen Hut neben mich lege, langt mir der Platz für eine ganze Mahlzeit.",
+      "Die Magd saß gestern auch bloß auf einer Backe. An derselben Stelle."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "ward",
+        "calm"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Ein Mann im Schafpelz setzt sich mitten in den Gang. Wer hinauswill, muss ihm auf die ausgestreckte Hand treten."
+    },
+    "outcomes": {
+      "reveal": "Im Staub zeichnet sich eine freie Stelle zwischen zwei breiten Hintern ab. Ambros passt gerade hinein. Er nimmt ab jetzt die Kollekte auch in der leeren Kapelle ab.",
+      "ward": "Am Bankende bleibt ein Platz für Ambros frei. Die übrigen Bänke schieben sich so dicht zusammen, dass keiner mehr die Knie dazwischen kriegt.",
+      "calm": "Ambros macht es sich bequem. Auf halbem Weg durch die Suppe legt sich ihm ein müder Kopf auf die Schulter. Er isst vorsichtig weiter."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "die-haende-am-gelaender",
+    "domain": "mind",
+    "ring": 1,
+    "after": [
+      "das-blaue-tuch"
+    ],
+    "symptoms": [
+      "Wegen dem Läufer bin ich zur Witwe vom Brückenwart. Sie steht am Steg und kann die Hände nicht vom Geländer nehmen.",
+      "Ich hab der Witwe die Kerzen gebracht. Sie traut sich am Steg nicht loszulassen, obwohl sie längst am Ufer steht.",
+      "Die Frau vom blauen Tuch meint, sie stürzt, wenn sie die Finger aufmacht. Ich hab ihr den Boden gezeigt. Sie glaubt mir nicht."
+    ],
+    "details": [
+      "Auf dem Holz sind zehn helle Stellen. Die Hände ihres Mannes waren größer.",
+      "Ich hab ihr beim ersten Besuch eine Kerze in die Hand gedrückt. Da ging der Daumen auf.",
+      "Unter dem Steg brüllt einer, sie soll ihn festhalten. Ich hab ihr gesagt, ich hör nichts."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "calm",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "bridge",
+      "name": "der Steg am Rechen",
+      "nameTo": "zum Steg am Rechen",
+      "nameAt": "am Steg am Rechen",
+      "ring": 1,
+      "task": "find_person",
+      "goal": "Die Witwe am Ufer suchen und nachsehen, was sie festhält.",
+      "directions": [
+        "Am Hoftor mit der Sense im Querholz rechts halten.",
+        "Hinter der gespaltenen Esche siehst du die Zinken vom Rechen aus dem Schlamm ragen. Der Steg liegt quer davor."
+      ],
+      "atDestination": "Die Frau steht bis zu den Knöcheln im trockenen Laub. Von unten her umklammern zehn blasse Finger ihre Hände. An einem steckt der gleiche breite Ring wie an ihrem."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Der Steg treibt am fünften Morgen aufrecht im Schilf. Zwei Hände am Ende des Geländers winken noch, bevor er ganz versinkt."
+    },
+    "outcomes": {
+      "reveal": "Die Witwe sieht die Finger. Sie streift dem Toten den Ring ab, und er lässt sie los. Beide Ringe sitzen ihr jetzt zu eng.",
+      "calm": "Die Frau setzt sich an den Rand und hält noch eine Weile die Hand ihres Mannes. Dann steht sie auf. Ambros muss mit ihr den ganzen Weg Hand in Hand gehen.",
+      "ward": "Die Finger greifen ins Leere. Die Witwe kommt heim und nimmt beim Beten die Hände auseinander, sooft Ambros wegsieht."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "die-angst-vorm-einschlafen",
+    "domain": "mind",
+    "ring": 1,
+    "symptoms": [
+      "Seit ich auf dem leeren Hof gewacht hab, wach ich jedes Mal auf, wenn mir im Traum einer die Augen zudrückt.",
+      "Ich schlaf im Sitzen ein. Sobald ich lieg, fühl ich zwei Daumen auf den Lidern und bin hellwach.",
+      "Drei Nächte bin ich schon auf den Beinen. Im Liegen seh ich den Alten vom Hof über mir, wie bei der Totenwache."
+    ],
+    "details": [
+      "Der Alte hat damals noch geatmet. Ich hab die Hand schon ausgestreckt gehabt.",
+      "Bei offener Tür bleibt er im Traum draußen stehen und reibt sich die Daumen.",
+      "Vom langen Wachen seh ich ihn jetzt auch mittags, wenn ich blinzle."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "forget",
+        "mend"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Nachts leg ich mich hin. Komm dann. Am Tag soll mich keiner so sehen."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Ambros schläft im Stehen ein. Er kommt mit einer aufgeplatzten Braue und einem Stück Kerzenleuchter in der Faust zu sich."
+    },
+    "outcomes": {
+      "ward": "Der Alte bleibt vor der Tür. Ambros schläft bis zum Mittag und findet zwei fettige Abdrücke auf dem Riegel.",
+      "forget": "Ambros vergisst den verfrühten Handgriff. Als ihn die Leute zur nächsten Wache holen, bittet er um eine genaue Anleitung.",
+      "mend": "Im Traum nimmt Ambros die Hand rechtzeitig zurück. Der Alte blinzelt. Ambros schläft durch und fragt morgens, ob auf dem Hof wieder jemand wohnt."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "heimweh-nach-dem-schweinestall",
+    "domain": "mind",
+    "ring": 1,
+    "symptoms": [
+      "Ich hab Heimweh nach dem Schweinestall am Rain. Ich bin in einem ordentlichen Haus aufgewachsen!",
+      "Beim Beten kommt mir der Stall am Rain in den Sinn. Mir laufen vor Sehnsucht die Tränen, wenn ich an den Trog denk.",
+      "Ich will heim, sag ich zu mir, und steh schon halb draußen beim verfallenen Schweinehof."
+    ],
+    "details": [
+      "Vom Hof hab ich ein Brett mitgenommen. Ich knie jeden Abend drauf.",
+      "Wenn die Pfister den Schrot anrührt, bin ich glücklich. Das dauert genau bis zum ersten Löffel.",
+      "Unten am Brett ist mit dem Messer ein Ringelschwanz eingeritzt. Ich hab ihn übersehen."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "sever",
+        "purge",
+        "repel"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Ambros zieht sich mit einer Schüssel Schrot in die Sakristei zurück. Den Löffel lässt er draußen."
+    },
+    "outcomes": {
+      "reveal": "Unter dem Dreck kommt der Rufname der alten Zuchtsau zum Vorschein. Ambros dreht das Brett um und betet für sie. Beim Wort Schinken stockt er noch.",
+      "sever": "Das Brett springt entzwei. Ambros mag heim in seine Kapelle. Eine Hälfte des Bretts scharrt sich unterm Strohsack ein.",
+      "purge": "Ambros hustet eine Handvoll Spreu in den Hut. Die Sehnsucht ist weg. Er pflanzt die Körner hinter der Kapelle und zäunt das Beet gut ein.",
+      "repel": "Der erste Zug Stallluft treibt Ambros zurück in die Kapelle. Beim Abendessen bittet er um einen Platz weit weg vom Speck."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "der-falsche-trost",
+    "domain": "mind",
+    "ring": 1,
+    "symptoms": [
+      "Den Leuten vom Moorrand sag ich lauter böse Sachen zum Trost. Ich hör die Worte erst, wenn sie draußen sind.",
+      "Ich wollte der Magd vom abgebrannten Hof Mut zusprechen. „Selber schuld“, hab ich gesagt.",
+      "Jeder, den ich trösten will, läuft mir weinend davon. Ich hab den Spott schon im Mund, bevor ich's merk."
+    ],
+    "details": [
+      "Angefangen hat's beim Brand. Einer hat hinter mir gelacht, und ich hab mitgelacht.",
+      "Wenn ich sing, kommt das raus, was ich mein. Drum sing ich neuerdings auch am Krankenbett.",
+      "Der Spott kommt mit einer Männerstimme, die beim R ein wenig stolpert. Ich kenn die."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Die Magd bringt Ambros seinen Suppentopf zurück. Den Henkel hat sie abgebrochen, damit er ihn genauso tragen muss wie sie."
+    },
+    "outcomes": {
+      "silence": "Beim bösen Wort bleibt Ambros die Stimme weg. Die Magd hört sich das lange Schweigen an und bittet ihn, noch ein bisschen zu bleiben.",
+      "ward": "Ein höhnisches Lachen prallt vom Rücken des Mesners ab. Ambros tröstet die Magd. Hinter ihm lacht jetzt der ganze leere Chor.",
+      "reveal": "Ambros hört endlich, wer ihm vorspricht. Er nennt den Knecht vor allen beim Namen. Der Knecht entschuldigt sich mit Ambros’ Stimme."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "die-ausgeborgte-trauer",
+    "domain": "mind",
+    "ring": 2,
+    "symptoms": [
+      "Am Moor seh ich eine Schürze auf der Leine. Dann muss ich weinen. Ich kenn die Frau gar nicht.",
+      "Ich heul um eine Waschfrau aus dem toten Dorf. Frag mich nicht, wie sie aussieht. Ich weiß bloß, wie sie die Schürze bindet.",
+      "Beim Blick vom Glockenstuhl auf die Wäsche drüben fehlt mir eine Frau, die ich nie gesehen hab."
+    ],
+    "details": [
+      "Die Schürze trocknet nie. Alle Hemden daneben sind steif vom Wind.",
+      "Kaspar hat für mich hingeschaut. Jetzt weint er auch. Sag's seiner Mutter nicht.",
+      "Häng ich mein Tuch vors Fenster, tut's gleich weniger weh. Bis der Wind dreht."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "calm",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "dream",
+        "clues": [
+          "Keine Träume dazu. Da kann ich schlecht wegschauen."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "bog",
+      "name": "die Bleiche im Moor",
+      "nameTo": "zur Bleiche im Moor",
+      "nameAt": "auf der Bleiche im Moor",
+      "ring": 2,
+      "task": "retrieve_object",
+      "goal": "Die nasse Schürze von der Leine holen. Die Taschen beisammenlassen.",
+      "directions": [
+        "Hinter dem versunkenen Backhaus steht ein Waschzuber auf einem Pfahl.",
+        "Vom Zuber bis zu den drei Birken liegen flache Steine. Die Leine hängt zwischen den letzten beiden."
+      ],
+      "atDestination": "Das Tuch ist trocken bis auf zwei Flecken in Augenhöhe. In den Taschen stecken die schweren, nassen Enden von zwei Zöpfen. Beim Abnehmen fällt dir ein, wie die Frau dich früher gekämmt hat."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Die beiden hängen ein Bettuch vors Fenster. In der Früh tropft der Nebel daraus bis in die Kapelle."
+    },
+    "outcomes": {
+      "sever": "Die Bänder reißen. Mechthild wischt sich das Gesicht trocken. Du hast noch den ganzen Heimweg das Ziehen am Scheitel.",
+      "calm": "Mechthild wäscht die Schürze aus und hängt sie zu ihren Sachen. Jetzt weint sie bloß, wenn sie will. Am ersten Abend will sie lange.",
+      "reveal": "Auf der Rückseite sieht man zwei Mädchen an der Leine stehen. Eins weint. Mechthild dreht die Schürze auf rechts und hängt sie so auf, dass die beiden einander sehen."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:mechthild-raitz"
+      ]
+    }
   }
 ]
