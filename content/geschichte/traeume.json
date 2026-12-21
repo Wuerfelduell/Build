@@ -206,5 +206,73 @@
     "nebelAb": 9,
     "text": "Die Krähen sitzen mit geschlossenen Schnäbeln auf dem First. Du schluckst und siehst, wie der Bissen von Kehle zu Kehle wandert, bis ans letzte Ende des Dachs.",
     "bezug": "wesen:kraehenmutter"
+  },
+  {
+    "id": "traum-31",
+    "ring": 3,
+    "nebelAb": 4,
+    "text": "Auf der siebten Stufe musst du über dich selber steigen. Von unten her packst du dich am Saum. Der Stoff hält. Du wartest, wer von euch beiden als Erster um Hilfe ruft.",
+    "bezug": "seite:r3-stufen"
+  },
+  {
+    "id": "traum-32",
+    "ring": 3,
+    "nebelAb": 6,
+    "text": "Der Schreiber legt dir sein Ohr auf den Tisch und geht zum Essen. Du deckst es mit einem Blatt Papier zu. Die Feder schreibt darunter jedes Wort mit, das du dir verkneifst.",
+    "bezug": "bewohner:hieronymus-strobl"
+  },
+  {
+    "id": "traum-33",
+    "ring": 3,
+    "nebelAb": 5,
+    "text": "Du hebst die Glocke aus dem Gras. Darunter hockt ein Greis und schneidet eine Feder zurecht. Er legt den Finger an die Lippen. In seinem offenen Mund schwingt der Klöppel."
+  },
+  {
+    "id": "traum-34",
+    "ring": 3,
+    "nebelAb": 8,
+    "text": "Jede Scherbe spiegelt eine andere deiner Bewegungen. Du hebst im Gehen den Arm. Ganz hinten im Glas bleibt eine Hand unten und zieht in aller Ruhe den Schlüssel ab.",
+    "bezug": "wesen:spiegelmann"
+  },
+  {
+    "id": "traum-35",
+    "ring": 3,
+    "nebelAb": 7,
+    "text": "Du feilschst auf dem Markt um eine Handvoll Schlaf. Der Händler schüttet ihn dir in die Mütze. Im Futter raschelt etwas und betet die Namen aller herunter, die vor dir hier schlafen.",
+    "bezug": "seite:r3-markt"
+  },
+  {
+    "id": "traum-36",
+    "ring": 3,
+    "nebelAb": 9,
+    "text": "Ein alter Mann schreibt dir mit links einen Satz auf den Rücken. Du drehst dich um, damit er ihn vorliest. Er buchstabiert mit Mühe deinen ersten Knopf und bricht in Tränen aus.",
+    "bezug": "seite:r3-richtig"
+  },
+  {
+    "id": "traum-37",
+    "ring": 4,
+    "nebelAb": 4,
+    "text": "Am letzten Pfahl stellst du dich auf die Zehen. Aus jeder Kerbe schaut ein Auge. Das unterste blinzelt, als du mit dem Messer zu dicht an die Wimpern kommst.",
+    "bezug": "seite:r4-kerbe"
+  },
+  {
+    "id": "traum-38",
+    "ring": 4,
+    "nebelAb": 6,
+    "text": "Vor dir schwebt die dunkle Kugel. Du hauchst dagegen und putzt mit dem Ärmel einen Fleck frei. Von innen drückt jemand einen feuchten Lappen genau gegen deine Hand.",
+    "bezug": "wesen:nebelkern"
+  },
+  {
+    "id": "traum-39",
+    "ring": 4,
+    "nebelAb": 8,
+    "text": "Hinter dem Fenster steht ein alter Mann mit der Schürze der Werkstatt. Du kratzt mit dem Löffel übers Brett. Er rennt los, so schnell er kann. Die Küche fährt mit ihm fort.",
+    "bezug": "seite:r4-kueche"
+  },
+  {
+    "id": "traum-40",
+    "ring": 4,
+    "nebelAb": 9,
+    "text": "Deine Lampe leuchtet nach innen. Du schaust durch die kleine Öffnung im Deckel. Am Tisch unter der Flamme sitzt eine Frau und fädelt den Docht in eine Nadel. Sie näht das Loch zu."
   }
 ]
