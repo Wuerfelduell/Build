@@ -206,3 +206,103 @@ buehne_moor.png	320x180	Moor mit Weiden
 buehne_kraehenwald.png	320x180	Krähenwald
 buehne_spiegelsee.png	320x180	Spiegelsee
 buehne_nebelgrenze.png	320x180	Nebelgrenze mit Monolithen
+kre_glockenbock_lauern_01.png	32x32	Widder mit Zungenschelle – wacht
+kre_glockenbock_lauern_02.png	32x32	Widder mit Zungenschelle – hebt die Nüstern
+kre_glockenbock_angriff_01.png	32x32	Widder mit Zungenschelle – bäumt sich auf
+kre_glockenbock_angriff_02.png	32x32	Widder mit Zungenschelle – stößt die Hörner vor
+kre_glockenbock_angriff_03.png	32x32	Widder mit Zungenschelle – fängt sich ab
+kre_glockenbock_getroffen.png	32x32	Widder mit Zungenschelle – zuckt zurück
+kre_glockenbock_geheilt.png	32x32	Widder mit Zungenschelle – saugt sich voll
+kre_glockenbock_zerfall_01.png	32x32	Widder mit Zungenschelle – reißt auf
+kre_glockenbock_zerfall_02.png	32x32	Widder mit Zungenschelle – zerfällt in Fetzen
+kre_glockenbock_zerfall_03.png	32x32	Widder mit Zungenschelle – letzter Nebel
+kre_ofenkachel_lauern_01.png	32x32	Grüne Ofenkachel auf Rußfingern – fletscht die Zähne
+kre_ofenkachel_lauern_02.png	32x32	Grüne Ofenkachel auf Rußfingern – hebt die Stirn
+kre_ofenkachel_angriff_01.png	32x32	Grüne Ofenkachel auf Rußfingern – zieht die Finger ein
+kre_ofenkachel_angriff_02.png	32x32	Grüne Ofenkachel auf Rußfingern – beißt zu
+kre_ofenkachel_angriff_03.png	32x32	Grüne Ofenkachel auf Rußfingern – schließt das Maul
+kre_ofenkachel_getroffen.png	32x32	Grüne Ofenkachel auf Rußfingern – zuckt zurück
+kre_ofenkachel_geheilt.png	32x32	Grüne Ofenkachel auf Rußfingern – saugt sich voll
+kre_ofenkachel_zerfall_01.png	32x32	Grüne Ofenkachel auf Rußfingern – reißt auf
+kre_ofenkachel_zerfall_02.png	32x32	Grüne Ofenkachel auf Rußfingern – zerfällt in Fetzen
+kre_ofenkachel_zerfall_03.png	32x32	Grüne Ofenkachel auf Rußfingern – letzter Nebel
+kre_bienenkorb_lauern_01.png	32x32	Schwebender Strohkorb mit Schwarm – summt
+kre_bienenkorb_lauern_02.png	32x32	Schwebender Strohkorb mit Schwarm – schaukelt
+kre_bienenkorb_angriff_01.png	32x32	Schwebender Strohkorb mit Schwarm – sammelt die Bienen
+kre_bienenkorb_angriff_02.png	32x32	Schwebender Strohkorb mit Schwarm – entlässt den Schwarm
+kre_bienenkorb_angriff_03.png	32x32	Schwebender Strohkorb mit Schwarm – holt ihn zurück
+kre_bienenkorb_getroffen.png	32x32	Schwebender Strohkorb mit Schwarm – zuckt zurück
+kre_bienenkorb_geheilt.png	32x32	Schwebender Strohkorb mit Schwarm – saugt sich voll
+kre_bienenkorb_zerfall_01.png	32x32	Schwebender Strohkorb mit Schwarm – reißt auf
+kre_bienenkorb_zerfall_02.png	32x32	Schwebender Strohkorb mit Schwarm – zerfällt in Fetzen
+kre_bienenkorb_zerfall_03.png	32x32	Schwebender Strohkorb mit Schwarm – letzter Nebel
+kre_garnwinde_lauern_01.png	32x32	Garnwinde mit losem Faden – wartet
+kre_garnwinde_lauern_02.png	32x32	Garnwinde mit losem Faden – dreht sich
+kre_garnwinde_angriff_01.png	32x32	Garnwinde mit losem Faden – wickelt auf
+kre_garnwinde_angriff_02.png	32x32	Garnwinde mit losem Faden – peitscht das Garn vor
+kre_garnwinde_angriff_03.png	32x32	Garnwinde mit losem Faden – rollt es ein
+kre_garnwinde_getroffen.png	32x32	Garnwinde mit losem Faden – zuckt zurück
+kre_garnwinde_geheilt.png	32x32	Garnwinde mit losem Faden – saugt sich voll
+kre_garnwinde_zerfall_01.png	32x32	Garnwinde mit losem Faden – reißt auf
+kre_garnwinde_zerfall_02.png	32x32	Garnwinde mit losem Faden – zerfällt in Fetzen
+kre_garnwinde_zerfall_03.png	32x32	Garnwinde mit losem Faden – letzter Nebel
+kre_vorkosterin_lauern_01.png	32x32	Vorkosterin mit Haube und Zinnlöffel – hält den Löffel hin
+kre_vorkosterin_lauern_02.png	32x32	Vorkosterin mit Haube und Zinnlöffel – kostet
+kre_vorkosterin_angriff_01.png	32x32	Vorkosterin mit Haube und Zinnlöffel – holt über der Haube aus
+kre_vorkosterin_angriff_02.png	32x32	Vorkosterin mit Haube und Zinnlöffel – schlägt mit der Kelle
+kre_vorkosterin_angriff_03.png	32x32	Vorkosterin mit Haube und Zinnlöffel – senkt den Arm
+kre_vorkosterin_getroffen.png	32x32	Vorkosterin mit Haube und Zinnlöffel – zuckt zurück
+kre_vorkosterin_geheilt.png	32x32	Vorkosterin mit Haube und Zinnlöffel – saugt sich voll
+kre_vorkosterin_zerfall_01.png	32x32	Vorkosterin mit Haube und Zinnlöffel – reißt auf
+kre_vorkosterin_zerfall_02.png	32x32	Vorkosterin mit Haube und Zinnlöffel – zerfällt in Fetzen
+kre_vorkosterin_zerfall_03.png	32x32	Vorkosterin mit Haube und Zinnlöffel – letzter Nebel
+kre_grabspaten_lauern_01.png	32x32	Grabspaten in Arbeitshandschuhen – steckt im Lehm
+kre_grabspaten_lauern_02.png	32x32	Grabspaten in Arbeitshandschuhen – wackelt
+kre_grabspaten_angriff_01.png	32x32	Grabspaten in Arbeitshandschuhen – hebt die Schneide
+kre_grabspaten_angriff_02.png	32x32	Grabspaten in Arbeitshandschuhen – fährt waagrecht vor
+kre_grabspaten_angriff_03.png	32x32	Grabspaten in Arbeitshandschuhen – zieht das Blatt zurück
+kre_grabspaten_getroffen.png	32x32	Grabspaten in Arbeitshandschuhen – zuckt zurück
+kre_grabspaten_geheilt.png	32x32	Grabspaten in Arbeitshandschuhen – saugt sich voll
+kre_grabspaten_zerfall_01.png	32x32	Grabspaten in Arbeitshandschuhen – reißt auf
+kre_grabspaten_zerfall_02.png	32x32	Grabspaten in Arbeitshandschuhen – zerfällt in Fetzen
+kre_grabspaten_zerfall_03.png	32x32	Grabspaten in Arbeitshandschuhen – letzter Nebel
+kre_leichenmotte_lauern_01.png	32x32	Motte mit Tuchkreuzen – schwebt
+kre_leichenmotte_lauern_02.png	32x32	Motte mit Tuchkreuzen – senkt die Flügel
+kre_leichenmotte_angriff_01.png	32x32	Motte mit Tuchkreuzen – faltet die Flügel hoch
+kre_leichenmotte_angriff_02.png	32x32	Motte mit Tuchkreuzen – schneidet vor
+kre_leichenmotte_angriff_03.png	32x32	Motte mit Tuchkreuzen – breitet die Flügel aus
+kre_leichenmotte_getroffen.png	32x32	Motte mit Tuchkreuzen – zuckt zurück
+kre_leichenmotte_geheilt.png	32x32	Motte mit Tuchkreuzen – saugt sich voll
+kre_leichenmotte_zerfall_01.png	32x32	Motte mit Tuchkreuzen – reißt auf
+kre_leichenmotte_zerfall_02.png	32x32	Motte mit Tuchkreuzen – zerfällt in Fetzen
+kre_leichenmotte_zerfall_03.png	32x32	Motte mit Tuchkreuzen – letzter Nebel
+kre_richtwaage_lauern_01.png	32x32	Gerichtswaage mit rotem Siegel – wägt
+kre_richtwaage_lauern_02.png	32x32	Gerichtswaage mit rotem Siegel – neigt die Schalen
+kre_richtwaage_angriff_01.png	32x32	Gerichtswaage mit rotem Siegel – hebt die linke Schale
+kre_richtwaage_angriff_02.png	32x32	Gerichtswaage mit rotem Siegel – lässt die Schale fallen
+kre_richtwaage_angriff_03.png	32x32	Gerichtswaage mit rotem Siegel – pendelt zurück
+kre_richtwaage_getroffen.png	32x32	Gerichtswaage mit rotem Siegel – zuckt zurück
+kre_richtwaage_geheilt.png	32x32	Gerichtswaage mit rotem Siegel – saugt sich voll
+kre_richtwaage_zerfall_01.png	32x32	Gerichtswaage mit rotem Siegel – reißt auf
+kre_richtwaage_zerfall_02.png	32x32	Gerichtswaage mit rotem Siegel – zerfällt in Fetzen
+kre_richtwaage_zerfall_03.png	32x32	Gerichtswaage mit rotem Siegel – letzter Nebel
+kre_buettel_lauern_01.png	32x32	Büttel mit Fanghaken und Gerichtshaube – bewacht den Weg
+kre_buettel_lauern_02.png	32x32	Büttel mit Fanghaken und Gerichtshaube – lugt unter dem Tuch hervor
+kre_buettel_angriff_01.png	32x32	Büttel mit Fanghaken und Gerichtshaube – hebt die Stange
+kre_buettel_angriff_02.png	32x32	Büttel mit Fanghaken und Gerichtshaube – hakt den Kragen ein
+kre_buettel_angriff_03.png	32x32	Büttel mit Fanghaken und Gerichtshaube – reißt am Schaft
+kre_buettel_getroffen.png	32x32	Büttel mit Fanghaken und Gerichtshaube – zuckt zurück
+kre_buettel_geheilt.png	32x32	Büttel mit Fanghaken und Gerichtshaube – saugt sich voll
+kre_buettel_zerfall_01.png	32x32	Büttel mit Fanghaken und Gerichtshaube – reißt auf
+kre_buettel_zerfall_02.png	32x32	Büttel mit Fanghaken und Gerichtshaube – zerfällt in Fetzen
+kre_buettel_zerfall_03.png	32x32	Büttel mit Fanghaken und Gerichtshaube – letzter Nebel
+kre_muehlrad_lauern_01.png	32x32	Mühlrad mit Wasserauge – tropft
+kre_muehlrad_lauern_02.png	32x32	Mühlrad mit Wasserauge – dreht sich
+kre_muehlrad_angriff_01.png	32x32	Mühlrad mit Wasserauge – rollt zurück
+kre_muehlrad_angriff_02.png	32x32	Mühlrad mit Wasserauge – schleudert Wasser
+kre_muehlrad_angriff_03.png	32x32	Mühlrad mit Wasserauge – läuft aus
+kre_muehlrad_getroffen.png	32x32	Mühlrad mit Wasserauge – zuckt zurück
+kre_muehlrad_geheilt.png	32x32	Mühlrad mit Wasserauge – saugt sich voll
+kre_muehlrad_zerfall_01.png	32x32	Mühlrad mit Wasserauge – reißt auf
+kre_muehlrad_zerfall_02.png	32x32	Mühlrad mit Wasserauge – zerfällt in Fetzen
+kre_muehlrad_zerfall_03.png	32x32	Mühlrad mit Wasserauge – letzter Nebel

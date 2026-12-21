@@ -195,6 +195,108 @@ export const BESTIARY: readonly KindDef[] = [
     ],
   },
 
+  // Erst die Hornstöße parieren. Sobald die Glocke fällt, beim Ausholen zuschlagen und danach ausweichen.
+  {
+    id: "glockenbock", name: "der Glockenbock", strike: "Hornstoß", rings: [0, 1], hp: 1.15, dmg: 1,
+    intro: "In der Schelle am Hals des Bocks schlägt eine Zunge aus Fleisch an den Rand.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { schlag: 3 }, text: "" },
+      { at: 0.6, shift: "grow", behaviours: { sammeln: 3 }, text: "Die Schelle fällt ins Gras und {name} senkt die Hörner bis auf den Boden." },
+    ],
+  },
+  // An der Kruste mit dem Stock Sammlung holen. Nach dem Sprung den Gegenpol neu wählen und erst dann werfen.
+  {
+    id: "ofenkachel", name: "die Ofenkachel", strike: "Scherbenbiss", rings: [0, 1], hp: 1.12, dmg: 0.9,
+    intro: "Eine Kachel kriecht auf vier rußigen Fingern aus dem Gras und bleckt die aufgemalten Zähne.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { haut: 3 }, text: "" },
+      { at: 0.52, shift: "flip", behaviours: { schlag: 3 }, text: "Mit einem Knacks kehrt {name} die rußige Seite nach vorn. Die Zähne sitzen auch dort." },
+    ],
+  },
+
+  // Die Echos mit Rauch vertreiben, ehe sich die Waben schließen. Die Kruste danach mit Öffnen brechen.
+  {
+    id: "bienenkorb", name: "der Bienenkorb", strike: "Wabenstich", rings: [1, 2], hp: 1.07, dmg: 0.8,
+    intro: "Ein Strohkorb hängt frei in der Luft, und aus dem Flugloch ruft einer nach seiner Frau.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { ruf: 3 }, text: "" },
+      { at: 0.58, shift: "wake", behaviours: { haut: 3 }, text: "Von innen verklebt {name} das Flugloch mit Wachs. Jetzt hörst du den Mann nur noch klopfen." },
+      { at: 0.23, shift: "grow", behaviours: { schlag: 2, zehren: 3 }, text: "Unten platzt {name} auf. Die Bienen tragen Strohhalme zwischen den Beinen." },
+    ],
+  },
+  // Sammlung vor dem Zehren für Rauch ausgeben. Er bleibt auch dann hängen, wenn die Winde schwindet.
+  {
+    id: "garnwinde", name: "die Garnwinde", strike: "Peitschenschlag", rings: [1, 2], hp: 1.08, dmg: 0.82,
+    intro: "Ein Faden läuft aus deinem Ärmel auf eine Winde, obwohl du die Hand zur Faust geballt hast.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { zehren: 4, schlag: 1 }, text: "" },
+      { at: 0.48, shift: "flip", behaviours: { schwinden: 3, saugen: 2 }, text: "Rückwärts spult {name} das Garn ab. Stellenweise siehst du den Weg durch das Holz." },
+    ],
+  },
+
+  // Die Tinktur bis nach dem zweiten Kosten aufheben. Sonst kann sie zweimal Anteile des Tranks übernehmen.
+  {
+    id: "vorkosterin", name: "die Vorkosterin", strike: "Löffelhieb", rings: [2, 3], hp: 1.04, dmg: 0.82, curse: "faeule",
+    intro: "Sie hält dir einen Löffel hin, auf dem noch der Abdruck deiner Lippen steht.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { fluch: 3, schlag: 2 }, text: "" },
+      { at: 0.67, shift: "mimic", behaviours: { saugen: 3, schlag: 1 }, text: "Als {name} den Löffel ableckt, hast du den Geschmack im Mund." },
+      { at: 0.32, shift: "mimic", behaviours: { fluch: 1, zehren: 2 }, text: "Noch einmal schluckt {name}. Dir zieht es die Kehle zu." },
+    ],
+  },
+  // Trotz Klamm mit Paraden Sammlung aufbauen. In der Mitte die Kruste öffnen, zuletzt dem Spatenblatt ausweichen.
+  {
+    id: "grabspaten", name: "der Grabspaten", strike: "Spatenstich", rings: [2, 3], hp: 1.14, dmg: 0.9, curse: "klamm",
+    intro: "Zwei Hände stecken noch in den Handschuhen am Stiel, die Ärmel liegen im Gras.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { fluch: 4, haut: 1 }, text: "" },
+      { at: 0.62, shift: "grow", behaviours: { haut: 2, schlag: 3 }, text: "Schicht um Schicht schaufelt {name} sich Lehm auf die Schneide." },
+      { at: 0.29, shift: "wake", behaviours: { sammeln: 3, fluch: 1 }, text: "Mit einem Ruck hebt {name} die ganze Scholle an. Deine Schuhabdrücke sind schon drin." },
+    ],
+  },
+  // Taub rechtzeitig läutern, damit der Wechsel zwischen durchsichtigem und spiegelndem Flügel lesbar bleibt.
+  {
+    id: "leichenmotte", name: "die Leichenmotte", strike: "Flügelschnitt", rings: [2, 3], hp: 1.08, dmg: 0.78, curse: "taub",
+    intro: "Auf jedem Flügel sitzt ein schwarzes Kreuz aus den Stichen eines Leichentuchs.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { fluch: 3, schwinden: 1 }, text: "" },
+      { at: 0.65, shift: "wake", behaviours: { spiegeln: 2, schwinden: 2, schlag: 3 }, text: "Jetzt schlägt {name} die Flügel auf. Mal siehst du dich im Tuch, mal die Gräber dahinter." },
+      { at: 0.28, shift: "flip", behaviours: { schlag: 2, schwinden: 1 }, text: "Lautlos wendet {name} das Tuch. Auf der Rückseite hängen die losen Fäden." },
+    ],
+  },
+
+  // Die blanke Schale mit dem Stock treffen. Beim Ausholen nach der Umkehr werfen, vor dem nächsten Spiegel salben.
+  {
+    id: "richtwaage", name: "die Richtwaage", strike: "Schalenschlag", rings: [3, 4], hp: 1.06, dmg: 0.79,
+    intro: "In der linken Schale liegt ein abgetrennter Daumen, in der rechten dein Siegel.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { spiegeln: 2, schlag: 3 }, text: "" },
+      { at: 0.65, shift: "flip", behaviours: { sammeln: 3, haut: 1 }, text: "Knarrend kippt {name} zur anderen Seite. Das Siegel wiegt jetzt mehr." },
+      { at: 0.3, shift: "wake", behaviours: { spiegeln: 2, wueten: 3 }, text: "Beide Ketten reißen und {name} schlägt mit den losen Enden um sich." },
+    ],
+  },
+  // Die erste Salve parieren und die Sammlung in Verstummen stecken. Das stoppt den Entzug und die späteren Rufe.
+  {
+    id: "buettel", name: "der Büttel", strike: "Haken am Kragen", rings: [3, 4], hp: 1.12, dmg: 0.75,
+    intro: "Er zerrt einen leeren Rock vor Gericht und du erkennst den Flicken an deinem Ärmel.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { wueten: 3, schlag: 2 }, text: "" },
+      { at: 0.68, shift: "grow", behaviours: { zehren: 3, sammeln: 1 }, text: "Jetzt greift {name} den Haken mit beiden Händen. Der Flicken spannt sich." },
+      { at: 0.34, shift: "flip", behaviours: { ruf: 2, wueten: 1, schlag: 2 }, text: "In den leeren Kragen brüllt {name} die Namen der Zeugen. Einer nach dem anderen tritt vor." },
+    ],
+  },
+  // Versiegeln gegen Sog und Schwinden, Binden für die Salve nach dem Richtungswechsel aufheben.
+  {
+    id: "muehlrad", name: "das Mühlrad", strike: "Schaufelhieb", rings: [3, 4], hp: 1.03, dmg: 0.74,
+    intro: "Das Rad der abgebrannten Mühle rollt bergauf und schüttet aus jeder Schaufel einen nassen Schuh.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { saugen: 2, sammeln: 3 }, text: "" },
+      { at: 0.74, shift: "wake", behaviours: { schwinden: 1, schlag: 3 }, text: "Für einen Atemzug besteht {name} ganz aus Wasser. Dann knarrt das Holz wieder." },
+      { at: 0.46, shift: "flip", behaviours: { wueten: 3, sammeln: 2 }, text: "Gegen den Lauf des Wassers dreht {name} sich zurück. Die Schuhe fliegen aus den Schaufeln." },
+      { at: 0.22, shift: "grow", behaviours: { spiegeln: 1, schlag: 3 }, text: "Mit einem Krachen bleibt {name} stehen. Aus dem Wasser in der Nabe schaut dein Gesicht." },
+    ],
+  },
+
   // ---------- Bosses: one per ring, three phases each ----------
   {
     id: "flutmutter", name: "die Flutmutter", strike: "Schlammwelle", rings: [0, 0], boss: true, hp: 2.2, dmg: 1.1,
@@ -275,6 +377,10 @@ export const TRAITS: readonly Trait[] = [
   { id: "geduldig", adj: "geduldige", dmg: 1.1, behaviours: { sammeln: 3 }, minRing: 1, text: "Es wartet. Es hat Zeit." },
   { id: "verblassend", adj: "verblassende", hp: 0.9, behaviours: { schwinden: 3 }, minRing: 2, text: "An den Rändern ist es kaum noch da." },
   { id: "verwest", adj: "verweste", curse: "faeule", behaviours: { fluch: 2 }, minRing: 2, text: "Es riecht süß und falsch." },
+  { id: "schartig", adj: "schartige", hp: 0.9, dmg: 1.08, behaviours: { schlag: 2 }, minRing: 0, text: "An den Rändern fehlen Stücke. Die Bruchstellen sind scharf." },
+  { id: "raunend", adj: "raunende", hp: 0.95, dmg: 0.9, behaviours: { zehren: 2 }, minRing: 1, text: "Du zählst die Fläschchen am Gürtel. Beim dritten musst du von vorn anfangen." },
+  { id: "bereift", adj: "bereifte", dmg: 0.9, behaviours: { fluch: 2, haut: 1 }, curse: "klamm", minRing: 2, text: "Ein weißer Saum knistert im Gras. Am Stock frieren deine Finger fest." },
+  { id: "versilbert", adj: "versilberte", hp: 0.93, behaviours: { spiegeln: 2 }, minRing: 2, text: "Im dünnen Belag erkennst du deine Hand. Sie greift schon nach einem Fläschchen." },
 ];
 
 /** Chance that a creature of a ring has a trait (bosses never do). */

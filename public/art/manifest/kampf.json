@@ -105,6 +105,146 @@
     "ordner": "public/art/kampf"
   },
   {
+    "datei": "kre_bienenkorb_angriff_01.png",
+    "schluessel": "kre:bienenkorb_angriff_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_bienenkorb_angriff_02.png",
+    "schluessel": "kre:bienenkorb_angriff_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_bienenkorb_angriff_03.png",
+    "schluessel": "kre:bienenkorb_angriff_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_bienenkorb_geheilt.png",
+    "schluessel": "kre:bienenkorb_geheilt",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_bienenkorb_getroffen.png",
+    "schluessel": "kre:bienenkorb_getroffen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_bienenkorb_lauern_01.png",
+    "schluessel": "kre:bienenkorb_lauern_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_bienenkorb_lauern_02.png",
+    "schluessel": "kre:bienenkorb_lauern_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_bienenkorb_zerfall_01.png",
+    "schluessel": "kre:bienenkorb_zerfall_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_bienenkorb_zerfall_02.png",
+    "schluessel": "kre:bienenkorb_zerfall_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_bienenkorb_zerfall_03.png",
+    "schluessel": "kre:bienenkorb_zerfall_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_buettel_angriff_01.png",
+    "schluessel": "kre:buettel_angriff_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_buettel_angriff_02.png",
+    "schluessel": "kre:buettel_angriff_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_buettel_angriff_03.png",
+    "schluessel": "kre:buettel_angriff_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_buettel_geheilt.png",
+    "schluessel": "kre:buettel_geheilt",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_buettel_getroffen.png",
+    "schluessel": "kre:buettel_getroffen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_buettel_lauern_01.png",
+    "schluessel": "kre:buettel_lauern_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_buettel_lauern_02.png",
+    "schluessel": "kre:buettel_lauern_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_buettel_zerfall_01.png",
+    "schluessel": "kre:buettel_zerfall_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_buettel_zerfall_02.png",
+    "schluessel": "kre:buettel_zerfall_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_buettel_zerfall_03.png",
+    "schluessel": "kre:buettel_zerfall_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
     "datei": "kre_ertrunkene_angriff_01.png",
     "schluessel": "kre:ertrunkene_angriff_01",
     "b": 32,
@@ -252,6 +392,76 @@
     "ordner": "public/art/kampf"
   },
   {
+    "datei": "kre_garnwinde_angriff_01.png",
+    "schluessel": "kre:garnwinde_angriff_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_garnwinde_angriff_02.png",
+    "schluessel": "kre:garnwinde_angriff_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_garnwinde_angriff_03.png",
+    "schluessel": "kre:garnwinde_angriff_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_garnwinde_geheilt.png",
+    "schluessel": "kre:garnwinde_geheilt",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_garnwinde_getroffen.png",
+    "schluessel": "kre:garnwinde_getroffen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_garnwinde_lauern_01.png",
+    "schluessel": "kre:garnwinde_lauern_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_garnwinde_lauern_02.png",
+    "schluessel": "kre:garnwinde_lauern_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_garnwinde_zerfall_01.png",
+    "schluessel": "kre:garnwinde_zerfall_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_garnwinde_zerfall_02.png",
+    "schluessel": "kre:garnwinde_zerfall_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_garnwinde_zerfall_03.png",
+    "schluessel": "kre:garnwinde_zerfall_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
     "datei": "kre_gesichtslos_angriff_01.png",
     "schluessel": "kre:gesichtslos_angriff_01",
     "b": 32,
@@ -387,6 +597,146 @@
   {
     "datei": "kre_gliederbuendel_zerfall_03.png",
     "schluessel": "kre:gliederbuendel_zerfall_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_glockenbock_angriff_01.png",
+    "schluessel": "kre:glockenbock_angriff_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_glockenbock_angriff_02.png",
+    "schluessel": "kre:glockenbock_angriff_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_glockenbock_angriff_03.png",
+    "schluessel": "kre:glockenbock_angriff_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_glockenbock_geheilt.png",
+    "schluessel": "kre:glockenbock_geheilt",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_glockenbock_getroffen.png",
+    "schluessel": "kre:glockenbock_getroffen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_glockenbock_lauern_01.png",
+    "schluessel": "kre:glockenbock_lauern_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_glockenbock_lauern_02.png",
+    "schluessel": "kre:glockenbock_lauern_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_glockenbock_zerfall_01.png",
+    "schluessel": "kre:glockenbock_zerfall_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_glockenbock_zerfall_02.png",
+    "schluessel": "kre:glockenbock_zerfall_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_glockenbock_zerfall_03.png",
+    "schluessel": "kre:glockenbock_zerfall_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_grabspaten_angriff_01.png",
+    "schluessel": "kre:grabspaten_angriff_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_grabspaten_angriff_02.png",
+    "schluessel": "kre:grabspaten_angriff_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_grabspaten_angriff_03.png",
+    "schluessel": "kre:grabspaten_angriff_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_grabspaten_geheilt.png",
+    "schluessel": "kre:grabspaten_geheilt",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_grabspaten_getroffen.png",
+    "schluessel": "kre:grabspaten_getroffen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_grabspaten_lauern_01.png",
+    "schluessel": "kre:grabspaten_lauern_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_grabspaten_lauern_02.png",
+    "schluessel": "kre:grabspaten_lauern_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_grabspaten_zerfall_01.png",
+    "schluessel": "kre:grabspaten_zerfall_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_grabspaten_zerfall_02.png",
+    "schluessel": "kre:grabspaten_zerfall_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_grabspaten_zerfall_03.png",
+    "schluessel": "kre:grabspaten_zerfall_03",
     "b": 32,
     "h": 32,
     "ordner": "public/art/kampf"
@@ -609,6 +959,76 @@
     "ordner": "public/art/kampf"
   },
   {
+    "datei": "kre_leichenmotte_angriff_01.png",
+    "schluessel": "kre:leichenmotte_angriff_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_leichenmotte_angriff_02.png",
+    "schluessel": "kre:leichenmotte_angriff_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_leichenmotte_angriff_03.png",
+    "schluessel": "kre:leichenmotte_angriff_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_leichenmotte_geheilt.png",
+    "schluessel": "kre:leichenmotte_geheilt",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_leichenmotte_getroffen.png",
+    "schluessel": "kre:leichenmotte_getroffen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_leichenmotte_lauern_01.png",
+    "schluessel": "kre:leichenmotte_lauern_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_leichenmotte_lauern_02.png",
+    "schluessel": "kre:leichenmotte_lauern_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_leichenmotte_zerfall_01.png",
+    "schluessel": "kre:leichenmotte_zerfall_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_leichenmotte_zerfall_02.png",
+    "schluessel": "kre:leichenmotte_zerfall_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_leichenmotte_zerfall_03.png",
+    "schluessel": "kre:leichenmotte_zerfall_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
     "datei": "kre_lichtfresserin_angriff_01.png",
     "schluessel": "kre:lichtfresserin_angriff_01",
     "b": 32,
@@ -674,6 +1094,76 @@
   {
     "datei": "kre_lichtfresserin_zerfall_03.png",
     "schluessel": "kre:lichtfresserin_zerfall_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_muehlrad_angriff_01.png",
+    "schluessel": "kre:muehlrad_angriff_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_muehlrad_angriff_02.png",
+    "schluessel": "kre:muehlrad_angriff_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_muehlrad_angriff_03.png",
+    "schluessel": "kre:muehlrad_angriff_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_muehlrad_geheilt.png",
+    "schluessel": "kre:muehlrad_geheilt",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_muehlrad_getroffen.png",
+    "schluessel": "kre:muehlrad_getroffen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_muehlrad_lauern_01.png",
+    "schluessel": "kre:muehlrad_lauern_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_muehlrad_lauern_02.png",
+    "schluessel": "kre:muehlrad_lauern_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_muehlrad_zerfall_01.png",
+    "schluessel": "kre:muehlrad_zerfall_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_muehlrad_zerfall_02.png",
+    "schluessel": "kre:muehlrad_zerfall_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_muehlrad_zerfall_03.png",
+    "schluessel": "kre:muehlrad_zerfall_03",
     "b": 32,
     "h": 32,
     "ordner": "public/art/kampf"
@@ -837,6 +1327,146 @@
     "schluessel": "kre:nebelkern_zerfall_03",
     "b": 48,
     "h": 48,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_ofenkachel_angriff_01.png",
+    "schluessel": "kre:ofenkachel_angriff_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_ofenkachel_angriff_02.png",
+    "schluessel": "kre:ofenkachel_angriff_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_ofenkachel_angriff_03.png",
+    "schluessel": "kre:ofenkachel_angriff_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_ofenkachel_geheilt.png",
+    "schluessel": "kre:ofenkachel_geheilt",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_ofenkachel_getroffen.png",
+    "schluessel": "kre:ofenkachel_getroffen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_ofenkachel_lauern_01.png",
+    "schluessel": "kre:ofenkachel_lauern_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_ofenkachel_lauern_02.png",
+    "schluessel": "kre:ofenkachel_lauern_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_ofenkachel_zerfall_01.png",
+    "schluessel": "kre:ofenkachel_zerfall_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_ofenkachel_zerfall_02.png",
+    "schluessel": "kre:ofenkachel_zerfall_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_ofenkachel_zerfall_03.png",
+    "schluessel": "kre:ofenkachel_zerfall_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_richtwaage_angriff_01.png",
+    "schluessel": "kre:richtwaage_angriff_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_richtwaage_angriff_02.png",
+    "schluessel": "kre:richtwaage_angriff_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_richtwaage_angriff_03.png",
+    "schluessel": "kre:richtwaage_angriff_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_richtwaage_geheilt.png",
+    "schluessel": "kre:richtwaage_geheilt",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_richtwaage_getroffen.png",
+    "schluessel": "kre:richtwaage_getroffen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_richtwaage_lauern_01.png",
+    "schluessel": "kre:richtwaage_lauern_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_richtwaage_lauern_02.png",
+    "schluessel": "kre:richtwaage_lauern_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_richtwaage_zerfall_01.png",
+    "schluessel": "kre:richtwaage_zerfall_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_richtwaage_zerfall_02.png",
+    "schluessel": "kre:richtwaage_zerfall_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_richtwaage_zerfall_03.png",
+    "schluessel": "kre:richtwaage_zerfall_03",
+    "b": 32,
+    "h": 32,
     "ordner": "public/art/kampf"
   },
   {
@@ -1059,6 +1689,76 @@
   {
     "datei": "kre_vergessene_zerfall_03.png",
     "schluessel": "kre:vergessene_zerfall_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_vorkosterin_angriff_01.png",
+    "schluessel": "kre:vorkosterin_angriff_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_vorkosterin_angriff_02.png",
+    "schluessel": "kre:vorkosterin_angriff_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_vorkosterin_angriff_03.png",
+    "schluessel": "kre:vorkosterin_angriff_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_vorkosterin_geheilt.png",
+    "schluessel": "kre:vorkosterin_geheilt",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_vorkosterin_getroffen.png",
+    "schluessel": "kre:vorkosterin_getroffen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_vorkosterin_lauern_01.png",
+    "schluessel": "kre:vorkosterin_lauern_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_vorkosterin_lauern_02.png",
+    "schluessel": "kre:vorkosterin_lauern_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_vorkosterin_zerfall_01.png",
+    "schluessel": "kre:vorkosterin_zerfall_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_vorkosterin_zerfall_02.png",
+    "schluessel": "kre:vorkosterin_zerfall_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_vorkosterin_zerfall_03.png",
+    "schluessel": "kre:vorkosterin_zerfall_03",
     "b": 32,
     "h": 32,
     "ordner": "public/art/kampf"
