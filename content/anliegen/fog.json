@@ -776,5 +776,354 @@
         "bewohner:ambros-zehnder"
       ]
     }
+  },
+  {
+    "id": "der-abgeschnittene-ruf",
+    "domain": "fog",
+    "ring": 2,
+    "symptoms": [
+      "Vom Moor ruft eine um Hilfe. Der Nebel schneidet immer früher ab. Heut hab ich nur das H gehört.",
+      "Ich seh eine Frau am Torfstich schreien. Was vom Ruf durch den Nebel kommt, langt kaum mehr für ein Wort.",
+      "Ich hab der Frau am Moor zurückgerufen. Vom ganzen Satz kommt drüben bloß noch ein bisschen Luft an."
+    ],
+    "details": [
+      "Die Frau bindet Torf zu Bündeln. Sie hat einen Handschuh ausgezogen und zeigt damit nach unten.",
+      "Im Graben liegen lauter weiße Klumpen. Jeder hüpft, wenn sie den Mund aufmacht.",
+      "Einmal hat sie gepfiffen. Den Ton hab ich ganz gehört. Das hab ich ihr vorgepfiffen.",
+      "Hinterm Tor hören sie bloß den Wind. Da hab ich gesagt, ich auch."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "ward",
+        "bind"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "echo",
+        "clues": [
+          "Keinen Nachhall. Ich muss wissen, aus welchem Graben sie wirklich ruft."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "bog",
+      "name": "der tiefe Torfstich",
+      "nameTo": "zum tiefen Torfstich",
+      "nameAt": "am tiefen Torfstich",
+      "ring": 2,
+      "task": "find_person",
+      "goal": "Die Torfbinderin am Grund des Grabens suchen. Auf ihren Pfiff hören.",
+      "directions": [
+        "Am Schilfdach neben dem schwarzen Teich hängt eine zerrissene Matte. Geh unter dem langen Ende durch.",
+        "Ab dem Bohlenstück mit den weißen Pilzen führt eine Treppe aus Torf hinunter. Die vierte Stufe fehlt."
+      ],
+      "atDestination": "Die Frau hängt an einer Wurzel. Unter ihren Stiefeln liegen Hunderte kleine Münder im Torf und formen lautlos den Rest des Wortes. Als sie pfeift, spucken sie alle gleichzeitig Wasser aus."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Beim letzten Versuch macht die Frau nur noch den Mund auf. Dann rutscht der Rand vom Torfstich ab. Der einzelne Handschuh bleibt auf dem Wasser liegen."
+    },
+    "outcomes": {
+      "open": "Der Graben gibt jedes verschluckte Wort auf einmal frei. Du ziehst die Frau heraus. Das erste, was sie im Dorf sagt, ist eine Bitte um ein paar Tage Ruhe.",
+      "ward": "Der nächste Ruf kommt ganz durch. Mechthild pfeift den Weg zurück vor. Die Frau findet das Tor und hängt ihren Handschuh als Wegweiser an den Pfosten.",
+      "bind": "Die Laute fügen sich zu einem langen Hilferuf, an dem die Frau sich aus dem Loch zieht. Er hängt noch in der Luft, als sie längst bei der Wirtin isst."
+    },
+    "reward": {
+      "kind": "settler",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:mechthild-raitz"
+      ]
+    }
+  },
+  {
+    "id": "der-saum-der-strasse",
+    "domain": "fog",
+    "ring": 2,
+    "symptoms": [
+      "Hinter den versunkenen Höfen rollt der Nebel die Straße auf. Ich seh schon die Unterseite vom Pflaster.",
+      "Ich bin dem Steinweg bis zur Mühle gefolgt. Auf dem Rückweg war er bis zur Hälfte eingerollt wie ein Fell.",
+      "Unsere Straße wird kürzer. Der Nebel wickelt sie um eine Walze. Ich hab den Meilenstein oben vorbeikommen sehen."
+    ],
+    "details": [
+      "Die Walze liegt quer vorm Hohlweg. Sie hat zwei Naben. In der linken fehlt ein Keil.",
+      "Alle sechs Umdrehungen kommt ein Wagenrad heraus. Es dreht sich gegen die Walze.",
+      "Unter den Steinen sind Abdrücke von … Füßen. Die laufen auch, wenn die Straße stillsteht."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "mend",
+        "repel"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "bridge",
+      "name": "die Brücke am Hohlweg",
+      "nameTo": "zur Brücke am Hohlweg",
+      "nameAt": "auf der Brücke am Hohlweg",
+      "ring": 2,
+      "task": "place_item",
+      "goal": "Das Gefertigte an der linken Nabe der Straßenwalze anbringen.",
+      "directions": [
+        "Am letzten Mühlstein im Straßengraben links, geradeaus bis zu den beiden abgebrochenen Kastanien.",
+        "Zwischen den Stämmen läuft das Pflaster auf einen Bogen aus Feldsteinen. Die Walze liegt auf der vorderen Kante."
+      ],
+      "atDestination": "Bei jeder Drehung taucht ein Fuhrwerk auf, kopfüber zwischen zwei Schichten Pflaster. Der Kutscher stemmt beide Stiefel gegen die Steine. Er dreht sich nach dir um und schreit, du sollst die Bremse finden."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Die Rolle stößt gegen das Tor. Hinter der ersten Lage Pflaster schält sich eine breite Bahn Nebel ab und legt sich über den Weg zur Werkstatt."
+    },
+    "outcomes": {
+      "anchor": "Die Walze bleibt stehen. Jost führt den Wagen rückwärts heraus. Die Pferde weigern sich, auf die Straße zu treten, solange sie noch zuckt.",
+      "mend": "Die Nabe schnappt ein. In einem Ruck liegt die Straße bis zur Mühle frei. Ein paar Pflastersteine wiehern leise, wenn ein Rad über sie fährt.",
+      "repel": "Die Walze rollt zurück und verschwindet hinter den Höfen. Jost misst die Strecke neu. Er braucht jetzt einen halben Tag mehr, obwohl er jede Abkürzung kennt."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:jost-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-umgekehrte-flut",
+    "domain": "fog",
+    "ring": 2,
+    "symptoms": [
+      "Der Nebel hat Flut. Ich merk's oben am Kahn. Unten bleibt alles trocken.",
+      "Ich seh vom Kahn aus Fische überm Moor. Der Nebel schwappt schon ans Kapellendach.",
+      "Mir wird oben am Kopf die Mütze nass. Die Flut kommt von oben herunter."
+    ],
+    "details": [
+      "Die Brandung hängt an der höchsten Wetterfahne.",
+      "Halt ich die Mütze hoch, schwimmt sie weg. Gegen den Wind.",
+      "Unter einer Planke bleibt die Luft trocken. Aber die Arme werden müd."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "purge",
+        "reveal",
+        "lure"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Nachts steht das Wasser tief genug. Komm dann."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Die Flut schlägt Wendelin gegen den Bootsboden. Er kommt mit einer blutigen Stirn hoch und ringt im knietiefen Gras nach Luft."
+    },
+    "outcomes": {
+      "ward": "Über dem Kahn bleibt eine Kuppel Luft. Wendelin streckt eine Angel nach oben. Den ersten Fisch muss er vom Kapellendach holen.",
+      "purge": "Aus dem Nebel prasselt ein kurzer Regen von Schlick und Muscheln. Der Himmel bleibt trocken. Wendelin liest die Muscheln auf und hält jede einzeln ans Ohr.",
+      "reveal": "Hoch über der Wiese wird ein Ablauf sichtbar. Wendelin zieht am herabhängenden Pfropfen. Das Wasser läuft ab, und über ihm knarrt ein zweiter Kahn.",
+      "lure": "Ein einziger Tropfen fällt in den Eimer, die ganze Flut hinterher. Wendelin legt ein Brett darüber. Darunter schlägt ein Fisch mit dem Schwanz gegen die Küste."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  },
+  {
+    "id": "der-scherenschneider",
+    "domain": "fog",
+    "ring": 3,
+    "symptoms": [
+      "Ich kann vom Turm durch das stille Dorf schauen. Wo der Nebel ein Haus ausspart, fehlt hier schon das Dach.",
+      "Im Nebel drüben ist ein Loch in der Form von unserer Werkstatt. Ich seh bis an die Werkbank.",
+      "Ich hab drüben im weißen Fleck die Hand gehoben. Hier an der Wand fehlt jetzt ein handbreites Stück."
+    ],
+    "details": [
+      "Durch die Finger seh ich auch, wer die Löcher ausschneidet. Ein Mann mit dem Ohr am Papier.",
+      "Die Schere schnappt bloß zu, wenn sich am Haus etwas bewegt. Die Läden hab ich festgemacht.",
+      "Der letzte Schnipsel liegt bei mir in der Tasche. Auf einer Seite ist noch frischer Kalk."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "ward",
+        "silence"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Beim Eindunkeln siehst du die Schneide. Später bloß noch die Löcher."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "ruin",
+      "name": "die Stube des Scherenschneiders",
+      "nameTo": "zur Stube des Scherenschneiders",
+      "nameAt": "in der Stube des Scherenschneiders",
+      "ring": 3,
+      "task": "witness",
+      "goal": "Beim Schnitt in den weißen Bogen zusehen, welche Seite der Schneider wegwirft.",
+      "directions": [
+        "Hinterm Gericht hängt eine schwarze Fahne an der Dachrinne. Geh bis zum ausgebrannten Torbogen.",
+        "Die Stube links hat kein Dach. An der Wand sind alle Fenster aufgemalt bis auf das kleinste."
+      ],
+      "atDestination": "Ein Mann legt sein Ohr auf einen weißen Bogen und schneidet dem Geräusch nach. Durch das Loch siehst du deine Werkbank. Unter dem Tisch kauert Mechthild und presst beide Hände auf den Mund."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Der nächste Schnitt geht durch den Giebel neben der Werkstatt. Eine ganze Stube fällt flach aufs Pflaster und weht unter dem Tor durch."
+    },
+    "outcomes": {
+      "mend": "Die Schnipsel fügen sich an ihre alten Plätze. Nur das kleine Stück in Mechthilds Tasche sitzt jetzt innen im Ärmel. Es hat ein Fenster zum Hof.",
+      "ward": "Die Schere rutscht am Umriss ab. Der Schneider legt die Finger an die Klinge und horcht. Aus der Werkstatt wirft Mechthild absichtlich einen Schemel um.",
+      "silence": "Der Schneider verliert die Spur. Mechthild setzt ihren Schuh auf die Stelle, wo das Holz sonst knarrt. Erst als sie ihn wegnimmt, hört man, wie schwer sie atmet."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:mechthild-raitz"
+      ]
+    }
+  },
+  {
+    "id": "der-laengste-winter",
+    "domain": "fog",
+    "ring": 3,
+    "symptoms": [
+      "Ich hab am Tor einen Korb in den Nebel gestellt. Eine Stunde später waren drei Winter drübergegangen. Ich seh's an den Weidenruten.",
+      "Draußen vor dem stillen Dorf sitzt der Winter im Nebel fest. Mit jeder Handbreit, die er näher rückt, wird mir die Ware ein Jahr älter.",
+      "Ich zieh einen Apfel aus dem Nebel, und in der Hand hab ich schon ein Bäumchen mit drei Jahresringen."
+    ],
+    "details": [
+      "Zwischen den Höfen steht ein Schlitten auf blankem Gras. Unter der Kufe klemmt ein Stück von einem Kalender.",
+      "Die vordere Hälfte vom Korb ist morsch. Hinten liegt noch der Schnee vom ersten Winter.",
+      "Auf meinem Daumen sind seit gestern die gleichen Flecken wie auf der Hand meiner Mutter im letzten Jahr."
+    ],
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "wreck",
+      "name": "der festgefrorene Schlitten",
+      "nameTo": "zum festgefrorenen Schlitten",
+      "nameAt": "am festgefrorenen Schlitten",
+      "ring": 3,
+      "task": "retrieve_object",
+      "goal": "Das Kalenderblatt unter der Kufe herausziehen, ohne es umzuwenden.",
+      "directions": [
+        "Am Ortsausgang vom stillen Dorf liegen drei schmutzige Schneehaufen. Folg der Schmelzrinne vom mittleren.",
+        "Bei der nackten Linde steht eine Truhe im Gras. Dahinter ragen die Kufen aus dem Reif."
+      ],
+      "atDestination": "Der Schlitten ist voll alter Äpfel. Unter der Kufe steht auf einem Blatt dreimal derselbe Sonntag. Beim Herausziehen wird deine Hand runzlig. Der Daumenabdruck auf dem Papier bleibt jung."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Vier Winter schieben sich unter dem Tor durch. Am Rand stirbt das Gras und der Nebel legt sich in die Risse der gefrorenen Erde."
+    },
+    "outcomes": {
+      "preserve": "Das Alter steht still. Ottilie stellt den Korb ans Tor und holt nach einer Stunde einen frischen Apfel heraus. Den ersten Bissen nimmt sie mit der alten Hand.",
+      "sever": "Die drei Sonntage fallen auseinander. Der Schlitten fährt ab. In drei Häusern deckt man gleichzeitig den Festtagstisch, und Ottilie geht der Reihe nach zu jedem.",
+      "ward": "Der Winter bleibt vor dem Zaun. Ottilie vermietet den schmalen Streifen am Tor als Eiskeller. Wer etwas abholt, muss lange Handschuhe tragen."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
+  },
+  {
+    "id": "das-nicken",
+    "domain": "fog",
+    "ring": 3,
+    "symptoms": [
+      "Ich hab im stillen Dorf einem Herrn im Nebel zugenickt. Seitdem holt mich bei jedem Nicken der Kopf eine Spanne weiter hinaus.",
+      "Bei jeder Zustimmung zieht mir der Nebel das Kinn zum Tor. Die Füße müssen mit, ob ich will oder nicht.",
+      "Ich kann eine Frage nicht mehr bejahen, ohne im selben Augenblick ein Stück näher beim Gericht zu stehen."
+    ],
+    "details": [
+      "Es war ein stummer Gruß. Solange ich laut antworte, bleibt mir der Weg erspart.",
+      "Gerlinde hat mir ein steifes Brett unter das Kinn geschoben. Bei Tisch ist das hinderlich.",
+      "Der Herr wartet noch auf die zweite Hälfte des Grußes. Sein Kopf ist unten geblieben."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "sever",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "dream",
+        "clues": [
+          "Halte mir Träume fern. Ich hab schon im Schlaf Verträgen zugestimmt, die mich bis zur Tür gebracht haben."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Hieronymus schläft über einem Protokoll ein. Bei jedem Einnicken rückt der Stuhl ein Stück weiter, bis nur noch zwei Rillen in den Nebel führen."
+    },
+    "outcomes": {
+      "anchor": "Beim nächsten Nicken bleibt der Schreiber sitzen. Der Stuhl legt den Weg allein zurück. Hieronymus nimmt den Vorfall im Stehen auf.",
+      "sever": "Der Gruß bricht ab. Draußen hebt der Herr den Kopf. Hieronymus nimmt vorsichtshalber den Hut künftig mit beiden Händen ab.",
+      "reveal": "Unter der Hutkrempe des Herrn erscheint ein kleiner Spiegel. Hieronymus grüßt zur Probe sich selbst und kommt auf demselben Weg wieder am Tisch an."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:hieronymus-strobl"
+      ]
+    }
   }
 ]

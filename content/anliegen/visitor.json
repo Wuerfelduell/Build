@@ -196,5 +196,203 @@
       }
     ],
     "outcomeOther": "Hieronymus nimmt das Siegel, ohne es anzusehen, und legt es oben auf seine Akten. Er vermerkt: Beweismittel gesichert. Dann liest er dir das Urteil vor, Wort für Wort, und am Ende steht da: Vergessen."
+  },
+  {
+    "id": "der-mann-mit-dem-sieb",
+    "domain": "visitor",
+    "ring": 0,
+    "symptoms": [
+      "Bei mir hockt ein Fremder mit einem Sieb vor dem Stall. Er siebt den Wind und hebt auf, was von unseren Stimmen drin bleibt.",
+      "Ich hab den Kerl vorm Stall fortgejagt. Im Sieb hat er meinen ganzen Ruf nach Kaspar mitgenommen.",
+      "Der Mann vom Tor schüttelt sein Sieb aus. Da hör ich mich nach dem Buben rufen, obwohl ich den Mund halt."
+    ],
+    "details": [
+      "Im Draht hängen kleine Späne, hell vom Lachen, dunkel vom Schimpfen.",
+      "Wenn ich den Stall verriegel, dreht er das Sieb zur Küche. Er kennt beide Fenster.",
+      "Gerlinde hält abends die Schänke still für mich. Gestern hat er ihr mit meiner Stimme gedankt.",
+      "Einmal hab ich ihn gebeten, mir den Buben vom letzten Sommer vorzuspielen. Da war die Stimme noch höher."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Metall auf meinen Hof. An dem Draht bleibt schon jedes Wort hängen."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Vor dem Stall ruft es zum Abendessen. Alle kommen, auch der Fremde. Er setzt sich auf Walburgas Platz und hält das Sieb unter den Tisch."
+    },
+    "outcomes": {
+      "silence": "Die Späne rieseln lautlos durch die Maschen. Der Mann schüttelt das Sieb am Ohr. Walburga ruft einmal, und der Bub antwortet mit vollem Mund.",
+      "ward": "Vor dem Hof dreht der Wind. Dem Mann fliegt sein eigener Ruf ins Sieb. Er hört eine Weile zu und rennt dann zum Tor zurück.",
+      "reveal": "An jedem Span hängt ein Gesicht. Walburga sucht das eigene heraus und schiebt es sich unter die Zunge. Beim Abendessen lacht sie plötzlich wie Gerlinde."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-schuster-ohne-fuesse",
+    "domain": "visitor",
+    "ring": 0,
+    "symptoms": [
+      "Ein fremder Schuster sitzt vor meiner Esse. Der hat keine Füße und will meine zum Anprobieren.",
+      "Ich krieg die Stiefel nicht vom Boden, seit der Kerl vom Tor mir die Sohlen abgemessen hat.",
+      "Mir sitzt einer in der Schmiede und nagelt Schuhe an meine Fußspuren. Jetzt komm ich keinen Schritt weiter!"
+    ],
+    "details": [
+      "Die Stiefel stecken auf dem Abdruck vom Morgen. Ich halt mich seit Mittag an der Zange fest.",
+      "Trifft er mit dem Hammer daneben, kann ich einen Zeh rühren.",
+      "Ich hab über seine leeren Hosenbeine gelacht. Musst du ihm nicht auch noch sagen.",
+      "Den Preis für ein Paar hab ich gefragt, ja. Für genau ein Paar. Zähl mal die Spuren!"
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "repel",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Leonhard schneidet die neuen Sohlen von den Stiefeln. Er stellt die Fetzen vor die Werkstatt und lässt dich für die nächsten Nägel warten."
+    },
+    "outcomes": {
+      "open": "Die Stiefel klaffen an den Seiten auf. Leonhard steigt heraus. Der Schuster zieht die leeren Hosenbeine hinein und geht mit schweren Schritten heim.",
+      "repel": "Der Schuster rutscht samt Schemel bis auf die Straße. Leonhard kann wieder auftreten. Vor der Tür wartet ein Paar winzige Pantoffeln auf den nächsten Kunden.",
+      "ward": "Die Nägel biegen sich vor der Sohle um. Leonhard geht zur Probe einmal um den Amboss. Der Schuster sieht ihm auf die Füße und weint vor Neid."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    }
+  },
+  {
+    "id": "die-frau-im-regen",
+    "domain": "visitor",
+    "ring": 0,
+    "symptoms": [
+      "Mir steht eine Frau unterm Vordach. Kaum geht sie ins Trockene, regnet's aus ihrer Haube.",
+      "Ich hab die Fremde vom Tor zum Aufwärmen hereingeholt. Jetzt regnet's bei uns überm Tisch.",
+      "Wo ich die Frau hinsetz, wird der Boden nass. Sie selber sitzt staubtrocken drunter."
+    ],
+    "details": [
+      "Die Haube ist ihr viel zu groß. Innen hat einer ein kleines Dach eingenäht.",
+      "Draußen im Regen kann ich neben ihr stehen, ohne einen Tropfen abzubekommen.",
+      "Sie hat mir den Platz unterm Vordach abgemessen. Mit den Fingern. Reden kann sie wohl."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "purge",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Eisen auf den Hof. Und schon gar keine Nadel in die Haube, da läuft's bei jedem Stich."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Walburga setzt die Frau mit einem Schemel ins Rübenbeet. Bei Regen holt sie beide wieder herein."
+    },
+    "outcomes": {
+      "reveal": "Im Futter steckt ein winziger undichter Dachstuhl. Die Fremde rückt einen Ziegel zurecht. Überm Tisch hört der Regen auf. Ganz hinten im Hof tropft eine neue kleine Traufe.",
+      "purge": "Ein letzter Schwall füllt den Waschtrog. Die Frau wringt die Haube aus und findet einen Fisch darin. Den setzt sie sich vorsichtig aufs Haar.",
+      "ward": "Die Tropfen weichen an der Tür aus. Unter dem Vordach ist es trocken, und vor dem Eingang steht eine Wand aus Regen, die jeden Gast gründlich wäscht."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-blinde-schleifer",
+    "domain": "visitor",
+    "ring": 0,
+    "symptoms": [
+      "Ich hab dem blinden Schleifer am Tor den Hammer gezeigt. Der hat die flache Seite scharf gemacht!",
+      "Seit der Fremde sein Rad vor meiner Schmiede dreht, schneid ich mich am Stiel. Am Stiel, hörst du!",
+      "Ich kann seit dem Besuch vom Schleifer nichts Rundes mehr anfassen. Selbst der Knauf an der Tür hat eine Schneide."
+    ],
+    "details": [
+      "Er fährt mit dem Daumen immer erst über die stumpfe Seite. Ich hab ihm dabei das Rad getreten.",
+      "Wickle ich Leder um den Griff, spaltet er's. Durch einen nassen Lappen hält er still.",
+      "Der Kerl hört erst auf zu treten, wenn einer schreit. Hab schon eine heisere Kehle."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "ward",
+        "calm"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "blood",
+        "clues": [
+          "Nichts, was Blut zieht. Bei einem Tropfen tritt er gleich schneller."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Leonhard nimmt den Krug mit beiden Händen. Zwei feine Schnitte laufen quer über die Handballen. Gerlinde hält ihm den Krug an den Mund."
+    },
+    "outcomes": {
+      "mend": "Die Griffe werden rund und glatt. Der Schleifer fährt prüfend über die Schneide seines Messers. Die hat jetzt die Breite eines Hammerstiels.",
+      "ward": "Am Rand der Schmiede bricht der Funkenregen ab. Leonhard kann arbeiten. Zum Feierabend muss er sich den Weg über das scharfe Pflaster mit Brettern auslegen.",
+      "calm": "Das Rad läuft langsam aus. Der Schleifer schläft ein. Leonhard schiebt ihm ein Kissen unter den Kopf und prüft vorher mit dem Handschuh jede Feder."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    }
   }
 ]
