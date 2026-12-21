@@ -284,6 +284,17 @@ export const BESTIARY: readonly KindDef[] = [
       { at: 0.34, shift: "flip", behaviours: { ruf: 2, wueten: 1, schlag: 2 }, text: "In den leeren Kragen brüllt {name} die Namen der Zeugen. Einer nach dem anderen tritt vor." },
     ],
   },
+  // Versiegeln gegen Sog und Schwinden, Binden für die Salve nach dem Richtungswechsel aufheben.
+  {
+    id: "muehlrad", name: "das Mühlrad", strike: "Schaufelhieb", rings: [3, 4], hp: 1.03, dmg: 0.74,
+    intro: "Das Rad der abgebrannten Mühle rollt bergauf und schüttet aus jeder Schaufel einen nassen Schuh.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { saugen: 2, sammeln: 3 }, text: "" },
+      { at: 0.74, shift: "wake", behaviours: { schwinden: 1, schlag: 3 }, text: "Für einen Atemzug besteht {name} ganz aus Wasser. Dann knarrt das Holz wieder." },
+      { at: 0.46, shift: "flip", behaviours: { wueten: 3, sammeln: 2 }, text: "Gegen den Lauf des Wassers dreht {name} sich zurück. Die Schuhe fliegen aus den Schaufeln." },
+      { at: 0.22, shift: "grow", behaviours: { spiegeln: 1, schlag: 3 }, text: "Mit einem Krachen bleibt {name} stehen. Aus dem Wasser in der Nabe schaut dein Gesicht." },
+    ],
+  },
 
   // ---------- Bosses: one per ring, three phases each ----------
   {

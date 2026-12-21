@@ -1099,6 +1099,76 @@
     "ordner": "public/art/kampf"
   },
   {
+    "datei": "kre_muehlrad_angriff_01.png",
+    "schluessel": "kre:muehlrad_angriff_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_muehlrad_angriff_02.png",
+    "schluessel": "kre:muehlrad_angriff_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_muehlrad_angriff_03.png",
+    "schluessel": "kre:muehlrad_angriff_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_muehlrad_geheilt.png",
+    "schluessel": "kre:muehlrad_geheilt",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_muehlrad_getroffen.png",
+    "schluessel": "kre:muehlrad_getroffen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_muehlrad_lauern_01.png",
+    "schluessel": "kre:muehlrad_lauern_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_muehlrad_lauern_02.png",
+    "schluessel": "kre:muehlrad_lauern_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_muehlrad_zerfall_01.png",
+    "schluessel": "kre:muehlrad_zerfall_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_muehlrad_zerfall_02.png",
+    "schluessel": "kre:muehlrad_zerfall_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_muehlrad_zerfall_03.png",
+    "schluessel": "kre:muehlrad_zerfall_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
     "datei": "kre_nachhallding_angriff_01.png",
     "schluessel": "kre:nachhallding_angriff_01",
     "b": 32,
