@@ -264,6 +264,17 @@ export const BESTIARY: readonly KindDef[] = [
     ],
   },
 
+  // Die blanke Schale mit dem Stock treffen. Beim Ausholen nach der Umkehr werfen, vor dem nächsten Spiegel salben.
+  {
+    id: "richtwaage", name: "die Richtwaage", strike: "Schalenschlag", rings: [3, 4], hp: 1.06, dmg: 0.79,
+    intro: "In der linken Schale liegt ein abgetrennter Daumen, in der rechten dein Siegel.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { spiegeln: 2, schlag: 3 }, text: "" },
+      { at: 0.65, shift: "flip", behaviours: { sammeln: 3, haut: 1 }, text: "Knarrend kippt {name} zur anderen Seite. Das Siegel wiegt jetzt mehr." },
+      { at: 0.3, shift: "wake", behaviours: { spiegeln: 2, wueten: 3 }, text: "Beide Ketten reißen und {name} schlägt mit den losen Enden um sich." },
+    ],
+  },
+
   // ---------- Bosses: one per ring, three phases each ----------
   {
     id: "flutmutter", name: "die Flutmutter", strike: "Schlammwelle", rings: [0, 0], boss: true, hp: 2.2, dmg: 1.1,
