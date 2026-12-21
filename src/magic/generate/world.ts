@@ -9,7 +9,7 @@ import { VESSELS } from "../grammar/vessels.ts";
 import { stream, weighted, type Rng } from "../rng.ts";
 import { TEMPLATES } from "../templates/index.ts";
 import type { Axis, Cond, EffectSignature, Law, Material, School, World } from "../types.ts";
-import { genFront, ringFeasible } from "./fog.ts";
+import { createFeasibilityCheck, genFront, ringFeasible } from "./fog.ts";
 
 export type GenOptions = { readonly axes?: number; readonly rings?: number; readonly salts?: readonly number[] };
 
@@ -137,7 +137,7 @@ function genMaterialsRing(rng: Rng, axes: readonly Axis[], ring: number, st: Mat
 /** One ring's laws, on top of the laws of earlier rings. Ids continue after the highest earlier id. */
 const MAX_FEASIBILITY_CHECKS = 12;
 
-function genLawsRing(rng: Rng, base: World, ring: number, laws: readonly Law[]): Law[] {
+function genLawsRing(rng: Rng, base: World, ring: number, laws: readonly Law[], feasible: typeof ringFeasible): Law[] {
   const n = laws.reduce((m, l) => Math.max(m, Number(l.id.slice(1)) || 0), 0);
   {
     const [lo, hi] = TUNING.lawsPerRing[ring] ?? [3, 4];
@@ -168,7 +168,7 @@ function genLawsRing(rng: Rng, base: World, ring: number, laws: readonly Law[]):
       // A law set that leaves the ring without a lamp or an effect is skipped (a few checks, then any set in budget)
       if (pick.length >= lo && budget >= blo && budget <= bhi) {
         if (checks >= MAX_FEASIBILITY_CHECKS) best = pick;
-        else { checks++; if (ringFeasible({ ...base, laws: [...laws, ...pick] }, ring)) best = pick; }
+        else { checks++; if (feasible({ ...base, laws: [...laws, ...pick] }, ring)) best = pick; }
       }
       const miss = budget < blo ? blo - budget : Math.max(0, budget - bhi);
       if (pick.length >= lo && (!closest || miss < closest.miss)) closest = { laws: pick, miss };
@@ -195,6 +195,16 @@ function genSchools(rng: Rng, laws: readonly Law[]): { schools: School[]; laws: 
  * rerolls only ring r and the rings after it; everything before stays exactly the same (a run in ring r-1 keeps its world).
  */
 export function generateWorld(seed: string | number, opts: GenOptions = {}): World {
+  return generate(seed, opts, ringFeasible);
+}
+
+/** Rerolls use the same generator, sharing only pure check results for identical ring inputs. */
+export function worldRoller(seed: string | number, opts: GenOptions) {
+  const feasible = createFeasibilityCheck();
+  return (salts: readonly number[]) => generate(seed, { ...opts, salts }, feasible);
+}
+
+function generate(seed: string | number, opts: GenOptions, feasible: typeof ringFeasible): World {
   const s = String(seed);
   const rings = opts.rings ?? 4;
   const salts = opts.salts ?? [];
@@ -211,7 +221,7 @@ export function generateWorld(seed: string | number, opts: GenOptions = {}): Wor
   for (let ring = 0; ring < rings; ring++) {
     effects.push(...genEffectsRing(stream(s, `effects-${tag(ring)}`, GENERATOR_VERSION), axes, ring, effState));
     genMaterialsRing(stream(s, `materials-${tag(ring)}`, GENERATOR_VERSION), axes, ring, matState);
-    laws = [...laws, ...genLawsRing(stream(s, `laws-${tag(ring)}`, GENERATOR_VERSION), shell(), ring, laws)];
+    laws = [...laws, ...genLawsRing(stream(s, `laws-${tag(ring)}`, GENERATOR_VERSION), shell(), ring, laws, feasible)];
     fronts.push(genFront(stream(s, `fog-${tag(ring)}`, GENERATOR_VERSION), shell(), ring));
   }
   // The fog's own front beyond the last ring (Ring 4 reveal)

@@ -6,12 +6,13 @@
 // A mutant no experiment can tell apart from the truth is fine if it also predicts the same request-relevant
 // outcomes (it is "equivalent for play"); otherwise the world is ambiguous and rejected. A law whose removal
 // changes nothing at all is dead and removed from the world.
-import { prepareBrewer } from "../engine/brew.ts";
+import { belowThreshold } from "../templates/interact.ts";
+import { condHolds, prepareBrewer, type BrewPrefix } from "../engine/brew.ts";
 import { experimentSpace } from "../engine/space.ts";
 import { lampHolds, lampNights, lampOK } from "../engine/lamp.ts";
 export { experimentSpace, lampOK };
 import { observe, obsKey } from "../engine/observe.ts";
-import { generateWorld, type GenOptions } from "../generate/world.ts";
+import { worldRoller, type GenOptions } from "../generate/world.ts";
 import { ringFeasible } from "../generate/fog.ts";
 import { TUNING, GENERATOR_VERSION } from "../grammar/invariants.ts";
 import { stream, type Rng } from "../rng.ts";
@@ -90,7 +91,7 @@ export function mutants(world: World, ring: number, rng: Rng = stream(world.seed
   return out;
 }
 
-type Seen = { obs: string; rel: string; outcome: Outcome };
+type Seen = BrewPrefix & { obs: string; rel: string; outcome: Outcome };
 type Hypothesis = Mutant & { look: (e: Experiment, actual: Seen) => Seen };
 
 // Only conditions on the input itself can rule a law out before brewing. In particular a timeGate
@@ -135,15 +136,30 @@ function comparisons(truth: World, ring: number) {
   });
   function t(e: Experiment): Seen {
     let seen = cache.get(e);
-    if (!seen) cache.set(e, seen = describe(truth, e, brewTruth(e)));
+    if (!seen) {
+      const prefix: BrewPrefix = {};
+      seen = describe(truth, e, brewTruth(e, prefix));
+      seen.interacted = prefix.interacted;
+      cache.set(e, seen);
+    }
     return seen;
   }
   function hypothesis(m: Mutant): Hypothesis {
     const before = m.kind === "law-param" || m.kind === "law-absent" ? truth.laws.find((l) => l.id === m.target) : undefined;
     const after = m.kind === "law-added" ? m.world.laws.at(-1) :
       m.kind === "law-param" ? m.world.laws.find((l) => l.id === m.target) : undefined;
+    // An appended threshold sees exactly the unmodified post-interact vector when it runs last.
+    // Earlier rules, replacements and nonstandard priorities still need a full brew.
+    const extra = m.kind === "law-added" && after?.template === "threshold" &&
+      truth.laws.every((l) => l.stage !== "interact" || l.priority <= after.priority) ? after : undefined;
+    const signature = m.kind === "signature" ? m.world.effects.find((s, i) => s !== truth.effects[i]) : undefined;
     const brewOther = prepareBrewer(m.world, ring);
     return { ...m, look(e, actual) {
+      // A signature edit cannot affect the essence or backfire. A non-winning signature
+      // that still cannot match cannot displace the winner. Secondary effects are not observed.
+      if (signature && (actual.outcome.backfire || (actual.outcome.effect?.id !== signature.effect &&
+          !signature.conds.every((c) => condHolds(c, actual.outcome.essence))))) return actual;
+      if (extra && actual.interacted && belowThreshold(actual.interacted, extra.params)) return actual;
       if (m.kind === "material" && !e.steps.some((step) => step.material === m.target)) return actual;
       if ((before || after) && !(before && canApply(before, e)) && !(after && canApply(after, e))) return actual;
       const o = brewOther(e);
@@ -325,6 +341,10 @@ const removedOf = (w: World) => ((w.meta as { removed?: readonly string[] }).rem
  * `world` must already be checked up to ring-1 (or be any world for ring 0).
  */
 export function solveRing(world: World, ring: number, maxAttempts = TUNING.rerolls, opts: GenOptions = {}): CheckedWorld {
+  return solve(world, ring, maxAttempts, worldRoller(world.seed, opts));
+}
+
+function solve(world: World, ring: number, maxAttempts: number, roll: ReturnType<typeof worldRoller>): CheckedWorld {
   const salts = [...(world.meta.salts ?? [])].slice(0, ring);
   const removedBefore = removedOf(world);
   let last: CheckedWorld | null = null;
@@ -332,7 +352,7 @@ export function solveRing(world: World, ring: number, maxAttempts = TUNING.rerol
   // rings pass rarely enough that 40 tries can miss (LOESBAR-2 ring 3: about 1 in 12 passes).
   for (let k = 0; k < maxAttempts * 3; k++) {
     let raw: World;
-    try { raw = generateWorld(world.seed, { ...opts, salts: [...salts, k] }); } catch { continue; }
+    try { raw = roll([...salts, k]); } catch { continue; }
     raw = { ...raw, laws: raw.laws.filter((l) => !(l.ring < ring && removedBefore.includes(l.id))) };
     const { world: w, report } = identifyRing(raw, ring);
     const inRange = ring > 0 || (report.apprentice >= TUNING.ring0Experiments[0] / 2 && report.apprentice <= TUNING.ring0Experiments[1] * 2);
@@ -348,18 +368,19 @@ export function solveRing(world: World, ring: number, maxAttempts = TUNING.rerol
 
 /** Ring 0 only (fast enough for the start of a run). Rings 1-3 follow with solveRing, e.g. in a worker. */
 export function generateCheckedWorld(seed: string | number, opts: GenOptions = {}, maxAttempts = TUNING.rerolls): CheckedWorld {
-  const shell = generateWorld(String(seed), { ...opts, salts: [] });
-  return solveRing(shell, 0, maxAttempts, opts);
+  const roll = worldRoller(String(seed), opts);
+  return solve(roll([]), 0, maxAttempts, roll);
 }
 
 /** All rings, each checked and rerolled on its own. `ok` is false only if a ring found no passing variant. */
 export function generateSolvableWorld(seed: string | number, opts: GenOptions = {}, maxAttempts = TUNING.rerolls, onRing?: (ring: number) => void): CheckedWorld & { readonly reports: RingReport[]; readonly ok: boolean } {
-  let cw = generateCheckedWorld(seed, opts, maxAttempts);
+  const roll = worldRoller(String(seed), opts);
+  let cw = solve(roll([]), 0, maxAttempts, roll);
   const reports = [cw.report];
   onRing?.(0);
   const rings = opts.rings ?? 4;
   for (let r = 1; r < rings; r++) {
-    cw = solveRing(cw.world, r, maxAttempts, opts);
+    cw = solve(cw.world, r, maxAttempts, roll);
     reports.push(cw.report);
     onRing?.(r);
   }

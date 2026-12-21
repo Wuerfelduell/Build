@@ -1,8 +1,13 @@
 // INTERACT templates (MAGIC.md 6.3): laws that relate axes to each other on the summed essence.
+import type { Params } from "../types.ts";
 import type { Template } from "./types.ts";
 import { hasTag, awake, axisName, num, pairsOf, pole, sgn, str, tagName } from "./util.ts";
 
 const THRESHOLD_SIGNS = ["es beginnt zu leuchten", "ein Ton steigt auf und bricht ab", "der Rand beschlägt", "ein Ring bildet sich an der Oberfläche", "es riecht plötzlich nach Gewitter", ""];
+
+export function belowThreshold(essence: readonly number[], p: Params): boolean {
+  return essence[num(p, "axis")]! * num(p, "sign") < num(p, "value");
+}
 
 export const threshold: Template = {
   id: "threshold", stage: "interact", name: "Schwelle", difficulty: 1, minRing: 0,
@@ -13,8 +18,7 @@ export const threshold: Template = {
     return { axis, sign: rng.pick([1, -1]), value: rng.int(3, 4), target, delta: rng.pick([2, -2, 1, -1]), signText: rng.pick(THRESHOLD_SIGNS) };
   },
   apply(s, p) {
-    const v = s.essence[num(p, "axis")]! * num(p, "sign");
-    if (v < num(p, "value")) return false;
+    if (belowThreshold(s.essence, p)) return false;
     s.essence[num(p, "target")]! += num(p, "delta");
     if (str(p, "signText")) s.signs.push(str(p, "signText"));
     return true;

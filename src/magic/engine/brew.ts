@@ -39,8 +39,11 @@ type Plan = {
   phases: Map<Phase, Map<Stage, Rule[]>>;
 };
 
+/** Optional snapshot for comparing an extra rule that runs last in the interact stage. */
+export type BrewPrefix = { interacted?: readonly number[] };
+
 /** For a batch of checks against one immutable world and ring. Only the diagnostic trace is omitted. */
-export function prepareBrewer(world: World, ring: number): (exp: Experiment) => Outcome {
+export function prepareBrewer(world: World, ring: number): (exp: Experiment, prefix?: BrewPrefix) => Outcome {
   const materials = new Map<string, Material>();
   for (const m of world.materials) if (!materials.has(m.id)) materials.set(m.id, m);
   const plan: Plan = {
@@ -49,7 +52,7 @@ export function prepareBrewer(world: World, ring: number): (exp: Experiment) => 
     effects: world.effects.filter((s) => s.ring <= ring).sort((a, b) => b.precedence - a.precedence),
     phases: new Map(),
   };
-  return (exp) => evaluate(world, exp, ring, plan);
+  return (exp, prefix) => evaluate(world, exp, ring, plan, prefix);
 }
 
 // Time gates depend only on phase. Partition the stable priority order once for each phase used.
@@ -71,7 +74,7 @@ export function brew(world: World, exp: Experiment, opts: BrewOptions = {}): Out
   return evaluate(world, exp, opts.ring ?? MAX_RING);
 }
 
-function evaluate(world: World, exp: Experiment, ring: number, plan?: Plan): Outcome {
+function evaluate(world: World, exp: Experiment, ring: number, plan?: Plan, prefix?: BrewPrefix): Outcome {
   if (exp.steps.length < 1) throw new Error("Ein Gebräu braucht mindestens eine Zutat");
   const n = world.axes.length;
   const vessel = vesselById(exp.vessel);
@@ -100,6 +103,7 @@ function evaluate(world: World, exp: Experiment, ring: number, plan?: Plan): Out
       const before = plan ? undefined : snapshot();
       if (template.apply(state, law.params) && before) trace.push({ law: law.id, stage, before, after: snapshot() });
     }
+    if (prefix && stage === "interact") prefix.interacted = state.essence.slice();
     if (stage === "mix") {
       for (const p of state.parts) for (let a = 0; a < n; a++) state.essence[a]! += p[a]!;
       const first = state.parts[0]!;

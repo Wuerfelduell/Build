@@ -69,25 +69,52 @@ export function genFront(rng: Rng, world: World, ring: number, rings = 4): numbe
   return new Array<number>(axes.length).fill(0);
 }
 
+// Scoped to one solver run. Only generator-created JSON goes into this cache. It includes every
+// world input except meta (scores and salts are not read by the rules) and both ring limits.
+type Checks = Map<string, "missing-effect" | boolean>;
+
+export function createFeasibilityCheck() {
+  const checks: Checks = new Map();
+  return (world: World, ring: number) => checkRing(world, ring, 3, checks);
+}
+
 /** Can this ring work at all? A lamp fuel that holds every night (genFront builds a front from it),
  * and every effect of the ring brewable. Cheap (one sweep of the experiment space); used while picking laws. */
 export function ringFeasible(world: World, ring: number, lastRing = 3): boolean {
-  const brew = prepareBrewer(world, ring);
+  return checkRing(world, ring, lastRing);
+}
+
+function checkRing(world: World, ring: number, lastRing: number, checks?: Checks): boolean {
+  const key = checks ? JSON.stringify([ring, lastRing, { ...world, meta: undefined }]) : "";
+  const previous = checks?.get(key);
+  // experimentSpace draws from a named stream. Replay both draws in the original order even on
+  // a hit, except when the effect sweep originally failed before the second space was drawn.
   const space = experimentSpace(world, ring);
+  if (previous !== undefined) {
+    if (previous === "missing-effect") return false;
+    experimentSpace(world, ring);
+    return previous;
+  }
+  const brew = prepareBrewer(world, ring);
   const need = new Set(world.effects.filter((s) => s.ring === ring).map((s) => s.effect));
   for (const e of space) { if (!need.size) break; const id = brew(e).effect?.id; if (id) need.delete(id); }
-  if (need.size) return false;
+  if (need.size) {
+    checks?.set(key, "missing-effect");
+    return false;
+  }
   // A fuel that holds every night always carries the ward's axis, so genFront can at least build a front there
   const nights = lampNights(world, ring);
   // Keep the separate space stream used by lampCandidates. Stop at the first viable fuel.
   // The nights always include clear/new, so this also tests the original candidate condition.
   const zero = new Array<number>(world.axes.length).fill(0);
-  if (!experimentSpace(world, ring).some((e) => {
+  const fuel = experimentSpace(world, ring).some((e) => {
     if (e.cond.phase !== "night") return false;
     const cap = vesselById(e.vessel).capacity;
     return nights.every((cond) => lampOK(brew({ ...e, cond }), zero, ring, cap));
-  })) return false;
-  return ring < lastRing || borderFeasible(world, ring, brew, space, nights);
+  });
+  const result = fuel && (ring < lastRing || borderFeasible(world, ring, brew, space, nights));
+  checks?.set(key, result);
+  return result;
 }
 
 /** The fog border after the last ring (game/nebel.ts grenzFront): some ward fuel must carry the fog's own axis and hold
