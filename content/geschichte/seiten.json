@@ -124,5 +124,133 @@
     "text": "„Einmal mit dem Löffelstiel quer über das Fensterbrett, dann weiß ich, dass am Moorweg die Suppe auf dem Tisch steht. Heute hörte ich das Kratzen hier an der Werkbank. Ich trug den Teller hinüber. In der Küche war noch keiner auf.“",
     "after": [],
     "gesetz": false
+  },
+  {
+    "id": "r1-torf",
+    "ring": 1,
+    "fund": "ziel:bog",
+    "titel": "Die Hand am Spaten",
+    "text": "„Am Torfstich war der Stiel noch warm. Ich wartete mit der Hand darauf, bis der Mann zurückkäme. Gegen Abend sah ich im Torf die Abdrücke meiner eigenen Knie vom Vortag. Der Spaten gehört mir. Das hatte ich gestern eigens ins Holz geschnitten.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-fuhrlohn",
+    "ring": 1,
+    "fund": "bewohner:wendelin-faehr",
+    "titel": "Die Rückfahrt zuerst",
+    "text": "„Wendelin nahm wie immer zuerst das Geld für die Rückfahrt. Für den Hinweg wollte er heute doppelt so viel. Ich fragte, wieso. Er zeigte mit dem Ruder hinter mich. Im Gras drückte sich neben jedem meiner Schritte ein zweiter ab, der tiefer ging.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-bohlen",
+    "ring": 1,
+    "fund": "laterne",
+    "titel": "Zwei Lichter am Steg",
+    "text": "„Drei Schritte weit trägt der Steg. Für meinen Vergleich brauche ich eine Lampe am Ufer und eine auf dem letzten Brett, beide zur selben Stunde. Einen Pfahl habe ich schon eingerammt. Die zweite Lampe kann ich mir für eine Nacht ausborgen. Vorher frage ich.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-kreuzweg",
+    "ring": 1,
+    "fund": "ziel:grave",
+    "titel": "Unter der Erle",
+    "text": "„Ich steckte der alten Hebamme am Kreuzweg einen frischen Querbalken ans Kreuz. Während ich den Strick festzog, sang unter mir eine Frau die Zahlen von eins bis neun. Bei zehn hielt ich unwillkürlich den Strick hinunter. Jetzt fehlt er mir am Steg.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-zange",
+    "ring": 1,
+    "fund": "werkstatt",
+    "titel": "Die ausgeliehene Zange",
+    "text": "„Meine Zange fand ich im Ärmel des Sonntagsrocks, zusammen mit drei Quittungen für Fensterglas. Ich trage den Rock nur, wenn ich etwas erbitten muss. Also muss ich ihn doch angehabt haben, als ich am Moorweg fragen ging. Das weiß ich noch genau.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-schicht",
+    "ring": 1,
+    "fund": "bewohner:walburga-imhof",
+    "titel": "Die letzte Schüssel",
+    "text": "„Frau Imhof brachte ein halbes Brot zum Grenzstein. Ob ich schon gegessen hätte. Ich sagte ja. Ob ich die Frau in der Küche noch angetroffen hätte. Ich sagte wieder ja. Zu Hause strich ich die zweite Antwort aus meinen Aufzeichnungen. Es war eine Frage nach dem Essen.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-glasbruch",
+    "ring": 1,
+    "fund": "laterne",
+    "titel": "Schaden am Moorweg",
+    "text": "„Moorweg, eine Laterne mit gesprungener Scheibe, Haus fort. Ich trage beides unter derselben Stunde ein. Der Glaser will wissen, von welcher Seite der Stoß kam. Wozu braucht er das für eine neue Scheibe? Ich bezahle ihn für das Glas.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-spur",
+    "ring": 1,
+    "fund": "kampf",
+    "titel": "Der zweite Laut",
+    "text": "„Das Nachhallding gab mir jedes Husten wieder. Ich blieb still, bis mir die Augen tränten. Da kratzte es einmal lang über Holz. Ich hatte die Hände in den Taschen. Den Laut habe ich aus dem Bericht gelassen. Ein Husten hätte sich wiederholen lassen.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-ruder",
+    "ring": 1,
+    "fund": "ziel:mill",
+    "titel": "An der Mühlenwand",
+    "text": "„Unter dem nassen Ruder fing ich die Tropfen in einer Schale auf. {Gesetz} Das kann ich morgen in der Werkstatt vorführen. Die zwei aufgemalten Augen auf den Münzen sahen mir dabei zu. Davon erzähle ich morgen nichts.“",
+    "after": [],
+    "gesetz": true
+  },
+  {
+    "id": "r1-zeichen",
+    "ring": 1,
+    "fund": "ziel:grove",
+    "titel": "Der hohe Stumpf",
+    "text": "„Am Holzschlag kerbte ich die Zahl der Schritte bis zum Steg in einen hohen Stumpf. Auf der Rückseite stand dieselbe Zahl in einer flüchtigeren Hand. Ich schnitzte die Rinde ab und steckte sie ein. Es hat keinen Zweck, wenn jeder hier messen geht.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-schreibfehler",
+    "ring": 1,
+    "fund": "werkstatt",
+    "titel": "Drei Mäntel",
+    "text": "„Im Heft stehen für die Küche am letzten Abend drei Striche unter einem leeren Kreis. Ich sah alle drei Mäntel am Küchenfenster vorbeigehen. Drei Wachen hinein, drei hinaus. Einen Mantel für die Frau am Herd gab es am Haken nie. Sie wohnte dort.“",
+    "after": [
+      "r0-kreis"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r1-korb",
+    "ring": 1,
+    "fund": "bewohner:ottilie-brandauer",
+    "titel": "Was im Korb lag",
+    "text": "„Brandauer stellte mir einen Löffel auf die Waage. Am Ende des Stiels klebte ein Splitter vom grünen Fensterbrett. Ich bot ihr den doppelten Preis. Sie schloss die Hand darum und fragte mich, wem er gehöre. Das Geschäft kam nicht zustande.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-zaehlung",
+    "ring": 1,
+    "fund": "ziel:camp",
+    "titel": "Im Lager der Wachen",
+    "text": "„In der Hütte bei den Strohsäcken zählte ich die Wachleute beim Schlafen. Mit mir waren es sieben. Ich ging vor die Tür und zählte die Stiefel. Sieben Paar. Meine hatte ich an. Es kostete mich die halbe Nacht, bis ich ein Paar fand, das ich fortwerfen konnte.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r1-abstand",
+    "ring": 1,
+    "fund": "werkstatt",
+    "titel": "Der Abstand stimmt",
+    "text": "„Ich stellte die Böcke genau so weit auseinander wie die Pfähle am Steg. {Gesetz} Das stimmt auch beim neunten Versuch. Nur in der Nacht, in der das Haus verschwand, war noch etwas im Gefäß zu sehen. Zum zehnten Mal hole ich Wasser.“",
+    "after": [],
+    "gesetz": true
   }
 ]
