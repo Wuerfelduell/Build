@@ -403,7 +403,7 @@
         "Am Hoftor mit der Sense im Querholz rechts halten.",
         "Hinter der gespaltenen Esche siehst du die Zinken vom Rechen aus dem Schlamm ragen. Der Steg liegt quer davor."
       ],
-      "atDestination": "Die Frau steht bis zu den Knöcheln im trockenen Laub. Von unten her umklammern zehn blasse Finger ihre Hände. An einem steckt der gleiche breite Ring wie an ihrem."
+      "atDestination": "Die Witwe steht bis zu den Knöcheln im trockenen Laub. Von unten umklammern zehn blasse Finger ihre Hände. An einem sitzt ein breiter Ring. Wo sein Ring ihren berührt, wird aus zwei halben Rosen eine ganze."
     },
     "deadlineDays": 5,
     "ifIgnored": {
@@ -526,14 +526,14 @@
     "domain": "mind",
     "ring": 1,
     "symptoms": [
-      "Den Leuten vom Moorrand sag ich lauter böse Sachen zum Trost. Ich hör die Worte erst, wenn sie draußen sind.",
-      "Ich wollte der Magd vom abgebrannten Hof Mut zusprechen. „Selber schuld“, hab ich gesagt.",
-      "Jeder, den ich trösten will, läuft mir weinend davon. Ich hab den Spott schon im Mund, bevor ich's merk."
+      "Ich wollt der Magd vom abgebrannten Hof gut zureden. Jetzt kommt sie mit dem Karren. Ich hab ihr den Altar versprochen!",
+      "Sobald ich einen vom Brand am Rain tröste, versprech ich ihm, was ich grad anschau. Gestern war das die halbe Kapelle.",
+      "Ich hab der armen Frau bloß sagen wollen, dass sie bei uns schlafen kann. Mein Mund hat ihr gleich das Dach dazu geschenkt."
     ],
     "details": [
-      "Angefangen hat's beim Brand. Einer hat hinter mir gelacht, und ich hab mitgelacht.",
-      "Wenn ich sing, kommt das raus, was ich mein. Drum sing ich neuerdings auch am Krankenbett.",
-      "Der Spott kommt mit einer Männerstimme, die beim R ein wenig stolpert. Ich kenn die."
+      "Als es brannte, hab ich gerufen, sie kriegen alles wieder. Ich hab doch gemeint, vom Herrgott.",
+      "Mit geschlossenen Augen geht's. Da versprech ich ihnen höchstens eine gute Nacht.",
+      "Beim Versprechen hör ich hinterm linken Ohr einen flüstern. Der stottert beim Wort „mein“. Ich hab noch nie gestottert."
     ],
     "needs": {
       "anyOf": [
@@ -547,12 +547,12 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "trust_loss",
-      "text": "Die Magd bringt Ambros seinen Suppentopf zurück. Den Henkel hat sie abgebrochen, damit er ihn genauso tragen muss wie sie."
+      "text": "Die Magd und zwei Knechte laden den Altar auf. Ambros bestreitet vor allen, je sein Wort gegeben zu haben. Die Magd lässt ihn den Karren selber abladen."
     },
     "outcomes": {
-      "silence": "Beim bösen Wort bleibt Ambros die Stimme weg. Die Magd hört sich das lange Schweigen an und bittet ihn, noch ein bisschen zu bleiben.",
-      "ward": "Ein höhnisches Lachen prallt vom Rücken des Mesners ab. Ambros tröstet die Magd. Hinter ihm lacht jetzt der ganze leere Chor.",
-      "reveal": "Ambros hört endlich, wer ihm vorspricht. Er nennt den Knecht vor allen beim Namen. Der Knecht entschuldigt sich mit Ambros’ Stimme."
+      "silence": "Beim ersten „Du kriegst“ bleibt Ambros die Stimme weg. Er rückt der Magd seinen Strohsack hin. Sie schläft schon, als er ihr noch die Decke anbieten will.",
+      "ward": "Der Einflüsterer kommt nicht mehr an Ambros heran. Die Magd kriegt einen Schlafplatz. Auf dem Heimweg verspricht ihr der Kutscher beide Pferde.",
+      "reveal": "Im blanken Leuchter sieht Ambros auf seiner Schulter einen rußigen Knecht sitzen. Er setzt ihn der Magd auf den Karren. Sie nimmt ihren Mann in die Arme und lässt den Altar stehen."
     },
     "reward": {
       "kind": "coin",

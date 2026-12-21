@@ -600,7 +600,7 @@
     "symptoms": [
       "Ich bin der Stiefelspur nach. Am Nordufer gräbt einer mein Grab.",
       "Der Totengräber hat mich zur Arbeit bestellt. Ich soll mich selber eingraben.",
-      "Hinterm letzten Hof wartet der mit den Stiefeln. Mein Maß hat er schon."
+      "Der tote Gräber hat meine Stiefelspur ausgemessen. Jetzt gräbt er mir ein Loch nach Maß."
     ],
     "details": [
       "Das Loch ist mein Lohn für den Gang. Hab wohl schlecht gehandelt.",
@@ -636,9 +636,9 @@
       "text": "Am fünften Morgen endet eine nackte Fußspur neben den Stiefeln. Der frisch aufgeworfene Lehm hebt und senkt sich zweimal."
     },
     "outcomes": {
-      "anchor": "Der Spaten sitzt im Ufer fest. Der Gräber zerrt bis zum Morgen. Wendelin setzt sich daneben und gibt ihm Ratschläge, die nichts taugen.",
+      "anchor": "Wendelin rammt den Spaten, den du ihm bringst, am Ufer in den Lehm. Der Gräber zerrt bis zum Morgen. Wendelin setzt sich daneben und gibt ihm Ratschläge, die nichts taugen.",
       "mend": "Der Stiel wächst auf seine alte Länge. Wendelin reicht ihn dem Mann hinunter, diesmal rechtzeitig. Am Ufer stehen zwei Männer und wissen nicht, wie sie einander danken sollen.",
-      "ward": "Der Gräber kommt mit dem Spaten bis zum Rand der Grube. Weiter nicht. Wendelin bezahlt ihn in Erde, eine Schaufel am Tag."
+      "ward": "Der Gräber streckt die Hand nach dem Spaten aus. Weiter als bis zum Grubenrand kommt er nicht. Wendelin bezahlt ihn in Erde, eine Schaufel am Tag."
     },
     "reward": {
       "kind": "favour",
