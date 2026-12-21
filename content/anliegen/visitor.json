@@ -305,7 +305,7 @@
     "details": [
       "Die Haube ist ihr viel zu groß. Innen hat einer ein kleines Dach eingenäht.",
       "Draußen im Regen kann ich neben ihr stehen, ohne einen Tropfen abzubekommen.",
-      "Sie hat mir den Platz unterm Vordach abgemessen. Mit den Fingern. Reden kann sie wohl."
+      "Sie hat mit zwei Fingern die Lücke im Schindeldach gemessen. Dann hat sie die Finger an die Haube gehalten. Passt genau."
     ],
     "needs": {
       "anyOf": [
@@ -452,7 +452,7 @@
     ],
     "details": [
       "Der Wind geht gegen die Richtung, in der sich das Gras legt. Ich hab einen Halm losgelassen und zugeschaut.",
-      "Oben am Gatter fehlt genau die Masche, in die eine Hand passt.",
+      "Oben am Gatter ist ein Loch im Draht. Halt ich die Hand davor, leckt mir von drüben einer über die Finger.",
       "An unserem Gatter hat sich der Kerl für jedes Wort bedankt. Für „herein“ zweimal. Das hat er sich aufgehoben."
     ],
     "needs": {
@@ -478,7 +478,7 @@
       "text": "Aus dem Draht kommt ein lautes „herein“. Der Wind dreht sich und bläst den Nebel bis in die Futterraufe."
     },
     "outcomes": {
-      "seal": "Die Lücke geht zu. Die Zungen schmatzen ein letztes Mal. Walburga schmeckt beim Wort „herein“ jetzt Eisen und lässt die Gäste selber aufmachen.",
+      "seal": "Die Maschen ziehen sich über dem Loch zusammen. Eine Zunge schlüpft gerade noch durch und verschwindet im Gras. Walburga lässt die Gäste jetzt selber aufmachen.",
       "ward": "Der Wind zieht wieder mit dem Gras. Am nächsten Morgen hängt die ganze Unterhaltung der Familie im Zaun. Walburga nimmt sie ab, ehe Gerlinde vorbeikommt.",
       "silence": "Das Gatter verstummt. Im Stall hört man wieder jedes Wort. Walburga erwischt die Ziegen dabei, wie sie den Buben nachmachen."
     },
@@ -709,7 +709,7 @@
     "domain": "visitor",
     "ring": 2,
     "symptoms": [
-      "Der Glaser aus dem Moor hat mich gebeten, ihm die Brust abzuhören. Bei jedem Atemzug klirrt's da drin.",
+      "Ich halt dem Glaser aus dem Moor den Hammer an die Brust. Bei jedem Atemzug klirrt mir Glas durch den Stiel bis in den Kiefer!",
       "Ich hab einen Fremden am Feuer, der bläst bei jedem Husten eine Glaskugel aus. Die letzte ist ihm stecken geblieben.",
       "Der Kerl vom Schilfufer läuft blau an. Durchs Glas im Hals seh ich das Feuer von der Esse."
     ],
@@ -908,7 +908,7 @@
         "mend",
         "quicken"
       ],
-      "minPotency": 3
+      "minPotency": 2
     },
     "constraints": [
       {
@@ -938,7 +938,7 @@
         "Hinter der Gerichtsmauer hängen Gänsefedern an einer Schnur. Folge ihr bis zum verknoteten Ende.",
         "Dort geht ein Pfad durch die Eiben zur steinernen Hand. Den Daumen hat der Frost abgesprengt."
       ],
-      "atDestination": "Unter der steinernen Hand liegt ein flaches Kissen. Im Kissen ist der Abdruck einer Frau. Beim Hinlegen deiner Gabe spürst du von der anderen Seite der Mulde einen festen Händedruck."
+      "atDestination": "Unter der Schreibhand liegt ein glatt geschliffener Stein. In der Mitte siehst du die Mulde, die der Kopf der Frau darin hinterlassen hat. Als du deine Gabe hineinlegst, drückt dir von unten jemand die Hand."
     },
     "deadlineDays": 5,
     "ifIgnored": {
