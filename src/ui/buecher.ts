@@ -6,6 +6,8 @@ import { processMaterial, unkey } from "../game/verarbeiten.ts";
 import { BALANCE } from "../game/balance.ts";
 import { GK_POOL } from "../game/knowledge-general.ts";
 import { AUSBAU, gatherMinutesOf, hatAusbau, kaufeAusbau, priceOf } from "../game/ausbau.ts";
+import { laternenBlatt } from "../game/geschichte.ts";
+import { blattGefunden } from "./geschichte.ts";
 import { INSTRUMENT_FOR, rewardText, wetterMorgen, conditions, sellPotions, sellPrice, seedsForSale, seedPrice, buySeed, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
 import { bildnis } from "./gespraech.ts";
@@ -198,7 +200,7 @@ export class Books {
     };
     const rows=rated.map(({p,frame,why,rank})=>h("li","lamp-fuel "+(rank===0?"holds":rank===1?"almost":"no"),
       h("div","lamp-fuel-text",h("strong","",p.name),h("span","dim small"," · "+potionReading(s,p)),h("p",rank===0?"success":rank===1?"notice":"dim small",rank===0?`✦ Hält heute Nacht (im ${frameName(frame)}-Gestell). ${weak(p,frame)}`:why!),rank===0?null:(()=>{const z=zettelHinweis(s,p.exp);return z?h("p","small zettel-hinweis",z):null;})()),
-      button(rank===0?"Anzünden":"Trotzdem",()=>{const r=lightLamp(s,p.id,frame);v.changed(r.text,r.ok?"win":"fog");},{cls:rank===0?"primary":"",key:"light-"+p.id,title:`Im ${frameName(frame)}-Gestell anzünden`})));
+      button(rank===0?"Anzünden":"Trotzdem",()=>{const r=lightLamp(s,p.id,frame);v.changed(r.text,r.ok?"win":"fog");blattGefunden(v.g,laternenBlatt(s),"In den Pfahl geklemmt, wo der Draht der Laterne sitzt, steckt ein gefaltetes Blatt.");},{cls:rank===0?"primary":"",key:"light-"+p.id,title:`Im ${frameName(frame)}-Gestell anzünden`})));
     const holds=rated.filter(r=>r.rank===0).length;
     return card(h("h3","","Laterne anzünden"),
       h("p","small "+(holds?"success":"dim"),holds?`${holds} ${holds===1?"Fläschchen hält":"Fläschchen halten"} heute Nacht. Jedes Fläschchen wird im besten Gestell geprüft, das du hast.`:"Noch hält keins. Ein Bann muss sich gegen die Beschreibung des Nebels oben stemmen."),

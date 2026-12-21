@@ -11,6 +11,7 @@ import type { TimeOfDay } from "../dorf/vocab.ts";
 import { whereAt } from "../dorf/routine.ts";
 import { geruecht, stimmte, type Hinweis } from "./geruechte.ts";
 import { BALANCE } from "./balance.ts";
+import { blattGeben, blattVon, lesbar, seiteText } from "./geschichte.ts";
 import type { GameContent, Villager } from "./content.ts";
 import { day, log, matName, phase, speak, type RunState, type VillagerState } from "./run.ts";
 
@@ -151,6 +152,11 @@ export function themen(s: RunState, c: GameContent, villagerId: string): Thema[]
   {
     const ok = vs.trust >= G.meisterAb;
     t.push({ id: "meister", label: "Nach dem alten Meister fragen", offen: ok && !used("meister"), ...(!ok ? { warum: `Erzählt ${braucht(G.meisterAb)}.` } : used("meister") ? { warum: "Heute nicht mehr." } : {}) });
+  }
+  // A page of the old master this person kept (content/geschichte/seiten.json, fund bewohner:<slug>)
+  if (blattVon(s, v.id)) {
+    const ok = vs.trust >= BALANCE.geschichte.blattAb;
+    t.push({ id: "blatt", label: "Nach Blättern des alten Meisters fragen", offen: ok, ...(ok ? {} : { warum: `Das gibt ${first(v.name)} dir erst ${braucht(BALANCE.geschichte.blattAb)}.` }) });
   }
   {
     const junk = s.potions.some((p) => !p.effect);
@@ -322,6 +328,12 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
     return { zeilen: [h.text, "(Ob das stimmt, zeigt nur die Werkbank.)"], kind: "voice" };
   }
 
+  if (themaId === "blatt") {
+    const p = blattGeben(s, v.id);
+    if (!p) return { zeilen: [`„Nein. Da ist nichts mehr.“`], kind: "voice" };
+    return { zeilen: [`${name} holt ein gefaltetes Blatt hervor, die Schrift eng und nach links geneigt. „Das hat er bei mir liegen lassen. Ich wollt's nicht wegwerfen.“`, `Blatt des Meisters: „${p.titel}“`, seiteText(s, p), "(Es liegt jetzt in deinen Blättern, M.)"], kind: "win" };
+  }
+
   if (themaId.startsWith("folge:")) {
     const f = FOLGEN.find((x) => `folge:${x.secret}` === themaId)!;
     (st.gehoert ??= []).push(themaId);
@@ -453,7 +465,7 @@ export const FOLGEN: readonly Folge[] = [
     villager: "bewohner:ambros-zehnder", secret: "die-seiten", label: "Nach den Seiten unter dem Altarstein fragen",
     sagt: "Nimm sie. Nimm sie mit. Ich will nicht mehr darauf knien.",
     tun: (s) => {
-      const laws = s.world.laws.filter((l) => l.ring <= s.ring && !s.codex.includes(l.id));
+      const laws = s.world.laws.filter((l) => l.ring <= s.ring && !s.codex.includes(l.id) && lesbar(l, s.world));
       const law = laws.length ? laws[Math.floor(stream(s.seed, "folge-seiten").next() * laws.length)]! : null;
       return [law
         ? `Auf der Seite steht, in der engen Schrift des alten Meisters: „${describeLaw(law, s.world)}“ Beweisen musst du es selbst, aber jetzt weißt du, wonach du suchst.`

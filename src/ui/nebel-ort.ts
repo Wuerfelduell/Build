@@ -3,6 +3,7 @@
 import { T, bannen, epilog, ortName, ortStatus, vertreiben, weiterspielen, type OrtId } from "../game/nebel.ts";
 import type { Game } from "./app.ts";
 import { statistik } from "../game/statistik.ts";
+import { SEITEN, geschichteOf, waehleEnde } from "../game/geschichte.ts";
 import { NEBEL } from "../game/nebel-werte.ts";
 import { button, card, field, h, row, select } from "./dom.ts";
 import { potionLabel, type View } from "./views.ts";
@@ -48,7 +49,10 @@ export function nebelOrt(v: View, ort: OrtId): HTMLElement | null {
 export function epilogScreen(g: Game): void {
   if (document.querySelector(".lost")) return;
   const e = epilog(g.s);
-  const page = h("section", "lost-page", h("h2", "", e.titel), h("p", "", e.text), h("p", "dim small", e.rueckblick[2]!), statsListe(g));
+  // The ending that fits this run (content/geschichte/enden.json); the old epilogue only if none does
+  const ende = waehleEnde(g.s, g.c, "sieg");
+  g.save();
+  const page = h("section", "lost-page", h("h2", "", ende?.titel ?? e.titel), h("p", "ende-text", ende?.text ?? e.text), h("p", "dim small", `${e.rueckblick[2]!} ${geschichteOf(g.s).seiten.length} von ${SEITEN.length} Blättern des Meisters.`), statsListe(g));
   const root = h("div", "lost", page);
   root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", e.titel);
   const background = ["hud", "panel", "spiel"].map((id) => document.getElementById(id)!).filter(Boolean);

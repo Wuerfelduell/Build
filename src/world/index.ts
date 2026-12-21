@@ -10,6 +10,8 @@ import { begegnung, gruss, nichtDaheim } from "../game/gespraech.ts";
 import { station, usable } from "../game/stationen.ts";
 import type { App, Game } from "../ui/app.ts";
 import { runFightUi } from "../ui/kampf.ts";
+import { blattGefunden } from "../ui/geschichte.ts";
+import { grenzBlatt, kampfBlatt, werkstattBlatt, zielBlatt } from "../game/geschichte.ts";
 import { ersterKampf } from "../ui/leitfaden.ts";
 import { makeLetzthof, type Spot } from "./karte.ts";
 import { WeltSzene } from "./szene.ts";
@@ -41,10 +43,18 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
     g.save();
   };
 
+  /** At a destination: a page of the old master, by the kind of place (the border has its own). */
+  const zielFund = () => {
+    const j = g.s.journey;
+    if (!j) return;
+    if (j.requestId === GRENZE_ID) blattGefunden(g, grenzBlatt(g.s), "Am Pfahl der Grenze, zwischen hunderten Strichen, klemmt ein Blatt. Die Schrift kennst du.");
+    else blattGefunden(g, zielBlatt(g.s, g.c, j.destination), "Am Ziel, unter einem Stein, liegt ein Blatt. Die Schrift des alten Meisters, nass, aber lesbar.");
+  };
+
   const onSpot = (sp: Spot) => {
     const s = g.s;
     switch (sp.kind) {
-      case "werkstatt": g.toast("Du trittst in die Werkstatt. Es riecht nach Rauch und nassem Glas.", "info"); scene!.showWerkstatt(); break;
+      case "werkstatt": g.toast("Du trittst in die Werkstatt. Es riecht nach Rauch und nassem Glas.", "info"); scene!.showWerkstatt(); blattGefunden(g, werkstattBlatt(s), "In einer Schublade der Werkbank, unter Dielen oder hinter dem Kessel: ein Blatt in der engen Schrift des alten Meisters."); break;
       case "station": {
         const id = sp.station!;
         if (!usable(id, s.ring)) { g.toast(id === "feuer" ? "Die Feuerstelle ist kalt. Mit dem ersten Ring lernst du, eine Flamme zu halten." : `${station(id).name}: noch mit einem Tuch verhängt. Ab Ring ${station(id).fromRing}.`, "fog"); break; }
@@ -90,13 +100,14 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
         const boss = bossRing !== null && !fighting ? spawnBoss(s.world, bossRing, conditions(s), { kompass: nebelOf(s).grenze === "kompass" }) : null;
         if (boss) {
           fight(boss, (done) => {
-            if (done.outcome === "won") { const text = arrive(s, g.c); if (text) g.toast(text, "voice"); }
+            if (done.outcome === "won") { const text = arrive(s, g.c); if (text) g.toast(text, "voice"); zielFund(); }
             else if (done.outcome === "fled") { g.toast(`Du weichst zurück. ${cap(boss.name)} wartet am Ziel.`, "fog"); scene!.pushBack(1); }
           });
           break;
         }
         const text = arrive(s, g.c);
         if (text) g.toast(text, "voice");
+        zielFund();
         app.render();
         g.save();
         break;
@@ -145,6 +156,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
       keeperHp = Math.max(1, done.keeper.hp);
       book(done);
       after(done);
+      if (done.outcome === "won") blattGefunden(g, kampfBlatt(g.s), "Wo das Wesen stand, liegt ein Blatt im Matsch, als hätte es das bei sich getragen.");
       if (done.outcome === "lost") { keeperHp = KAMPF.keeperHp; scene!.showDorf(); const tor = scene!.karte.spots.find((x) => x.kind === "tor"); if (tor) scene!.showDorf({ x: tor.x, y: tor.y - 1 }); }
       app.renderHud();
       app.render();
