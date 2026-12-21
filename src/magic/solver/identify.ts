@@ -292,10 +292,15 @@ export function generateCheckedWorld(seed: string | number, opts: GenOptions = {
 }
 
 /** All rings, each checked and rerolled on its own. `ok` is false only if a ring found no passing variant. */
-export function generateSolvableWorld(seed: string | number, opts: GenOptions = {}, maxAttempts = TUNING.rerolls): CheckedWorld & { readonly reports: RingReport[]; readonly ok: boolean } {
+export function generateSolvableWorld(seed: string | number, opts: GenOptions = {}, maxAttempts = TUNING.rerolls, onRing?: (ring: number) => void): CheckedWorld & { readonly reports: RingReport[]; readonly ok: boolean } {
   let cw = generateCheckedWorld(seed, opts, maxAttempts);
   const reports = [cw.report];
+  onRing?.(0);
   const rings = opts.rings ?? 4;
-  for (let r = 1; r < rings; r++) { cw = solveRing(cw.world, r, maxAttempts, opts); reports.push(cw.report); }
+  for (let r = 1; r < rings; r++) {
+    cw = solveRing(cw.world, r, maxAttempts, opts);
+    reports.push(cw.report);
+    onRing?.(r);
+  }
   return { ...cw, reports, ok: reports.every((x) => x.ok) };
 }
