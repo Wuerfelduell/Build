@@ -254,6 +254,15 @@ export const BESTIARY: readonly KindDef[] = [
       { at: 0.29, shift: "wake", behaviours: { sammeln: 3, fluch: 1 }, text: "Mit einem Ruck hebt {name} die ganze Scholle an. Deine Schuhabdrücke sind schon drin." },
     ],
   },
+  // Taub rechtzeitig läutern, damit der Wechsel zwischen durchsichtigem und spiegelndem Flügel lesbar bleibt.
+  {
+    id: "leichenmotte", name: "die Leichenmotte", strike: "Flügelschnitt", rings: [2, 3], hp: 0.96, dmg: 0.78, curse: "taub",
+    intro: "Auf jedem Flügel sitzt ein schwarzes Kreuz aus den Stichen eines Leichentuchs.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { fluch: 3, schwinden: 1 }, text: "" },
+      { at: 0.55, shift: "wake", behaviours: { spiegeln: 2, schwinden: 2, schlag: 3 }, text: "Jetzt schlägt {name} die Flügel auf. Mal siehst du dich im Tuch, mal die Gräber dahinter." },
+    ],
+  },
 
   // ---------- Bosses: one per ring, three phases each ----------
   {
