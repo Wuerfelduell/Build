@@ -84,11 +84,20 @@ import { makeLetzthof, SOLID } from "../src/world/karte.ts";
 describe("Letzthof map", () => {
   it("every spot is reachable from the start", () => {
     for (let i = 0; i < 100; i++) {
-      const k = makeLetzthof(`DORF-${i}`, 4 + (i % 8), 3);
+      const k = makeLetzthof(`DORF-${i}`, 4 + (i % 17), 3);
       for (const sp of k.spots) {
         const way = findPath(k, k.start, sp, (t) => !SOLID.has(t));
         expect(way.length > 0 || (sp.x === k.start.x && sp.y === k.start.y), `DORF-${i} ${sp.kind} ${sp.index ?? ""}`).toBe(true);
       }
+    }
+  });
+  it("has a house for each of the twenty settlers", () => {
+    for (let i = 0; i < 100; i++) {
+      const k = makeLetzthof(`DORF-${i}`, 20, 3);
+      const haeuser = k.spots.filter((s) => s.kind === "haus");
+      expect(haeuser.length, `DORF-${i}`).toBe(20);
+      // no house built over another: every door still stands
+      for (const h of haeuser) expect(tileAt(k, h.x, h.y - 1), `DORF-${i} Haus ${h.index}`).toBe(T.tuer);
     }
   });
 });

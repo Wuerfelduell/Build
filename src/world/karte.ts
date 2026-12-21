@@ -38,10 +38,11 @@ export const tileAt = (k: Karte, x: number, y: number) => (x < 0 || y < 0 || x >
 function rect(k: { w: number; tiles: number[] }, x0: number, y0: number, w: number, h: number, t: number) {
   for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) k.tiles[y * k.w + x] = t;
 }
-function line(k: { w: number; tiles: number[] }, x0: number, y0: number, x1: number, y1: number, t: number, keep: Set<number>) {
+function line(k: { w: number; tiles: number[] }, x0: number, y0: number, x1: number, y1: number, t: number, keep: Set<number>, upFirst = false) {
   let x = x0, y = y0;
   const put = () => { if (!keep.has(k.tiles[y * k.w + x]!)) k.tiles[y * k.w + x] = t; };
   put();
+  if (upFirst) while (y !== y1) { y += Math.sign(y1 - y); put(); }
   while (x !== x1) { x += Math.sign(x1 - x); put(); }
   while (y !== y1) { y += Math.sign(y1 - y); put(); }
 }
@@ -86,33 +87,97 @@ export function makeLetzthof(seed: string, houses: number, beds: number, lampSlo
   k.tiles[idx(k, cx, cy - 8)] = T.tuer;
   line(k, cx, cy - 7, cx, cy - 5, T.weg, SOLID);
   k.spots.push({ kind: "kapelle", x: cx, y: cy - 7, label: "Kapelle" });
-  // Houses on a ring (skip the south gate and the chapel's angle)
-  const angles = [200, 160, 330, 20, 240, 120, 300, 60, 270, 90, 350, 190].slice(0, houses);
-  angles.forEach((deg, i) => {
+  // Houses on a ring (skip the south gate and the chapel's angle). Settlers beyond the first twelve get a free spot
+  // at the village edge (Codex order 15 brought eight more): see moreHouses.
+  const lamps = lampSpots(w, h, cx, cy, lampSlots);
+  // (190° used to be the twelfth angle; it put that house on top of the one at 200°)
+  const angles = [200, 160, 330, 20, 240, 120, 300, 60, 270, 90, 350].slice(0, houses);
+  const places: { x0: number; y0: number }[] = angles.map((deg) => {
     const a = (deg * Math.PI) / 180;
     const hx = Math.round(cx + Math.cos(a) * 15) - 2, hy = Math.round(cy - Math.sin(a) * 11) - 1;
-    const x0 = Math.max(2, Math.min(w - 7, hx)), y0 = Math.max(2, Math.min(h - 6, hy));
+    return { x0: Math.max(2, Math.min(w - 7, hx)), y0: Math.max(2, Math.min(h - 6, hy)) };
+  });
+  const build = ({ x0, y0 }: { x0: number; y0: number }, i: number, upFirst = false) => {
     rect(k, x0, y0, 4, 2, T.dach);
     rect(k, x0, y0 + 2, 4, 1, T.mauer);
     const door = { x: x0 + 1 + (i % 2), y: y0 + 2 };
     k.tiles[idx(k, door.x, door.y)] = T.tuer;
-    line(k, door.x, door.y + 1, cx + Math.sign(door.x - cx) * 3, cy + Math.sign(door.y - cy) * 2, T.weg, SOLID);
+    line(k, door.x, door.y + 1, cx + Math.sign(door.x - cx) * 3, cy + Math.sign(door.y - cy) * 2, T.weg, SOLID, upFirst);
     k.spots.push({ kind: "haus", x: door.x, y: door.y + 1, index: i, label: `Haus ${i + 1}` });
-  });
+  };
+  places.forEach((p, i) => build(p, i));
+  // A new house whose path would end against another house is undone and its place skipped.
+  const tried: { x0: number; y0: number }[] = [];
+  for (let i = places.length; i < houses; ) {
+    const p = moreHouse(k, cx, cy, lamps, places, tried) ?? moreHouse(k, cx, cy, lamps, [], tried);
+    if (!p) break;
+    const tiles = k.tiles.slice(), spots = k.spots.length;
+    let ok = false;
+    for (const upFirst of [false, true]) {
+      build(p, i, upFirst);
+      const door = k.spots[k.spots.length - 1]!;
+      if (findPath({ ...k, start: { x: cx, y: cy + 2 }, center: { x: cx, y: cy } }, { x: cx, y: cy + 2 }, door, (t) => !SOLID.has(t)).length > 0) { ok = true; break; }
+      k.tiles = tiles.slice(); k.spots.length = spots;
+    }
+    if (!ok) {
+      // Last try: a path that clears trees on its way back to the village.
+      build(p, i);
+      const door = k.spots[k.spots.length - 1]!;
+      const way = findPath({ ...k, start: { x: cx, y: cy + 2 }, center: { x: cx, y: cy } }, { x: cx, y: cy + 2 }, door, (t) => !SOLID.has(t) || t === T.baum);
+      if (way.length > 0) { for (const c of way) if (k.tiles[idx(k, c.x, c.y)] === T.baum || k.tiles[idx(k, c.x, c.y)] === T.gras) k.tiles[idx(k, c.x, c.y)] = T.weg; ok = true; }
+      else { k.tiles = tiles.slice(); k.spots.length = spots; }
+    }
+    if (ok) { places.push(p); i++; } else tried.push(p);
+  }
   // Gate south and the path to it
   line(k, cx, gy - 1, cx, gy - 1, T.weg, SOLID);
   for (let y = gy + 3; y < h; y++) k.tiles[idx(k, cx + 6, y)] = T.weg;
   line(k, cx + 1, gy - 2, cx + 6, gy + 3, T.weg, SOLID);
   k.spots.push({ kind: "tor", x: cx + 6, y: h - 3, label: "Tor zum Nebel" });
   // Lamp posts on a ring at the fog edge
-  for (let i = 0; i < lampSlots; i++) {
-    const a = (i / lampSlots) * Math.PI * 2 + 0.2;
-    let lx = Math.round(cx + Math.cos(a) * 19), ly = Math.round(cy + Math.sin(a) * 14);
-    lx = Math.max(1, Math.min(w - 2, lx)); ly = Math.max(1, Math.min(h - 2, ly));
+  for (const [i, { x: lx, y: ly }] of lamps.entries()) {
     if (SOLID.has(k.tiles[idx(k, lx, ly)]!)) k.tiles[idx(k, lx, ly)] = T.gras;
     k.spots.push({ kind: "laterne", x: lx, y: ly, index: i, label: `Laternenpfahl ${i + 1}` });
   }
   return { ...k, start: { x: cx, y: cy + 2 }, center: { x: cx, y: cy } };
+}
+
+/** Where the lamp posts stand: a ring at the fog edge. */
+function lampSpots(w: number, h: number, cx: number, cy: number, n: number): { x: number; y: number }[] {
+  return Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2 + 0.2;
+    return { x: Math.max(1, Math.min(w - 2, Math.round(cx + Math.cos(a) * 19))), y: Math.max(1, Math.min(h - 2, Math.round(cy + Math.sin(a) * 14))) };
+  });
+}
+
+/**
+ * A free spot for one more house (4x3 with a tile of room around it and below the door): on the house ring first,
+ * then a little further out or in, never on a path, the square, the garden, a spot, another house or near a lamp post.
+ * Fixed order, so the same village grows the same way.
+ */
+function moreHouse(k: { w: number; h: number; tiles: number[]; spots: Spot[] }, cx: number, cy: number, lamps: readonly { x: number; y: number }[], taken: readonly { x0: number; y0: number }[], skip: readonly { x0: number; y0: number }[] = []): { x0: number; y0: number } | null {
+  const free = (x0: number, y0: number) => {
+    if (x0 < 2 || y0 < 2 || x0 + 4 > k.w - 2 || y0 + 5 > k.h - 2) return false;
+    for (let y = y0 - 1; y <= y0 + 4; y++) for (let x = x0 - 1; x <= x0 + 4; x++) {
+      const t = k.tiles[y * k.w + x]!;
+      if (t !== T.gras && t !== T.baum) return false;
+      if (k.spots.some((sp) => sp.x === x && sp.y === y)) return false;
+    }
+    if (lamps.some((l) => l.x >= x0 - 2 && l.x <= x0 + 5 && l.y >= y0 - 2 && l.y <= y0 + 5)) return false;
+    if (skip.some((t) => t.x0 === x0 && t.y0 === y0)) return false;
+    if (taken.some((t) => Math.abs(t.x0 - x0) < 5 && Math.abs(t.y0 - y0) < 4)) return false;
+    // keep the lane to the gate clear (the column south of the garden)
+    if (x0 <= cx + 7 && x0 + 4 >= cx + 5 && y0 > cy + 6) return false;
+    return true;
+  };
+  // Every free place on the map, the one closest to the house ring (15x11) wins; ties go to the first in scan order.
+  let best: { x0: number; y0: number } | null = null, bestScore = Infinity;
+  for (let y0 = 2; y0 < k.h; y0++) for (let x0 = 2; x0 < k.w; x0++) {
+    if (!free(x0, y0)) continue;
+    const score = Math.abs(Math.hypot((x0 + 2 - cx) / 15, (y0 + 1 - cy) / 11) - 1);
+    if (score < bestScore) { best = { x0, y0 }; bestScore = score; }
+  }
+  return best;
 }
 
 /** Fog radius for a fog level (0 = clear to the edge, 10 = at the workshop door), in tiles of fogDist. */
