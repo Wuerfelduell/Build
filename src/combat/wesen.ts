@@ -274,6 +274,16 @@ export const BESTIARY: readonly KindDef[] = [
       { at: 0.3, shift: "wake", behaviours: { spiegeln: 2, wueten: 3 }, text: "Beide Ketten reißen und {name} schlägt mit den losen Enden um sich." },
     ],
   },
+  // Die erste Salve parieren und die Sammlung in Verstummen stecken. Das stoppt den Entzug und die späteren Rufe.
+  {
+    id: "buettel", name: "der Büttel", strike: "Haken am Kragen", rings: [3, 4], hp: 1.12, dmg: 0.75,
+    intro: "Er zerrt einen leeren Rock vor Gericht und du erkennst den Flicken an deinem Ärmel.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { wueten: 3, schlag: 2 }, text: "" },
+      { at: 0.68, shift: "grow", behaviours: { zehren: 3, sammeln: 1 }, text: "Jetzt greift {name} den Haken mit beiden Händen. Der Flicken spannt sich." },
+      { at: 0.34, shift: "flip", behaviours: { ruf: 2, wueten: 1, schlag: 2 }, text: "In den leeren Kragen brüllt {name} die Namen der Zeugen. Einer nach dem anderen tritt vor." },
+    ],
+  },
 
   // ---------- Bosses: one per ring, three phases each ----------
   {
