@@ -119,6 +119,24 @@
       "kind": "loyalty",
       "strength": 1,
       "note": "Gerlinde zählt die hellen Fenster. Das kleine neben der Backstube übersieht sie leicht. Ein Winken von oben, dann zählt sie noch mal."
+    },
+    {
+      "to": "bewohner:hedwig-saumer",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Hedwig hat mir den Schal im Sitzen umgewebt. Als ich aufgestanden bin, hing ich noch am Stuhl. Einen Abend Licht schuld ich ihr."
+    },
+    {
+      "to": "bewohner:trude-moos",
+      "kind": "loyalty",
+      "strength": 5,
+      "note": "Trude rennt die Reihe bis zum Ende. Wenn sie mich ablöst, tut sie, als müsst sie erst noch den Bügel höher stellen. So hab ich Zeit."
+    },
+    {
+      "to": "bewohner:dietrich-gassner",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Gassner hat mir das Blech geschnitten. Auf sein Dach komm ich schon. Es fehlt noch eine Sprosse."
     }
   ],
   "trust": -20,

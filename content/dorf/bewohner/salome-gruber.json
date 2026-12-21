@@ -1,0 +1,186 @@
+{
+  "tier": "settler",
+  "ring": 2,
+  "name": "Salome Gruber",
+  "sex": "f",
+  "age": 68,
+  "trade": "Totengräberin vom Mooranger",
+  "home": "In der Gerätehütte am Friedhof, das Kopfende der Pritsche auf zwei Schaufelblättern. Ein langer Papierstreifen hängt bis auf den Boden.",
+  "temperament": "hard",
+  "fog": "knows",
+  "secrets": [
+    {
+      "id": "das-lob",
+      "text": "Diktiert dem Mesner die guten Eigenschaften der Toten. Geht ihr eine ab, borgt sie beim nächsten Grab. Ein einziger guter Sänger hat so schon sechs Beerdigungen bestritten.",
+      "severity": 1,
+      "knownBy": [
+        "bewohner:ambros-zehnder"
+      ]
+    },
+    {
+      "id": "der-sechser",
+      "text": "Hat die Münze auf dem linken Auge ihres Mannes mit sechs Dellen versehen. Wendelin zeigte ihr beim Feilschen denselben Sechser. Seitdem geht sie morgens seine Spur zwischen den Gräbern ab, um das zweite Geldstück zu finden.",
+      "severity": 3,
+      "knownBy": [
+        "bewohner:wendelin-faehr"
+      ]
+    },
+    {
+      "id": "die-leerstellen",
+      "text": "Hat die Gräber vom Mooranger auf einer Liste hergetragen. Bei sechs Kreuzen steht statt der Tiefe „Niemand daheim“. Auf solche Zettel vom Gericht hin grub sie damals sechs Gruben und schaufelte sie auf Weisung des Boten leer wieder zu.",
+      "severity": 5,
+      "knownBy": []
+    }
+  ],
+  "standingLie": {
+    "claim": "Wo bei mir ein Kreuz steht, da liegt auch einer, und zum Beweis kann ich dir auf den Zoll sagen, wie tief.",
+    "protects": "die-leerstellen"
+  },
+  "quirks": [
+    {
+      "text": "Liest beim Jäten jedem Unkraut eine Grabrede.",
+      "behaviour": "Stockt sie beim Lob, leiht sie sich eines vom Nachbargrab. Der Mesner wartet mittags am Zaun auf diese Pause."
+    },
+    {
+      "text": "Fühlt mit der Fußsohle nach runden Dingen und geht dabei genau rückwärts.",
+      "behaviour": "Wer ihren Spuren vom Ende her folgt, sieht unter welchem Stein der Fährmann sein Kleingeld prüft."
+    },
+    {
+      "text": "Schläft stehend in der Hütte, sobald eine Zeile auf ihrer Liste verwischt.",
+      "behaviour": "Im Stehen lässt sie den Streifen bis unter der Tür durchhängen. An den trockenen Lücken kann man ablesen, wie viele Gräber sie ausspart."
+    }
+  ],
+  "voice": {
+    "syntax": "Spricht über Lebende in der Vergangenheit wie am offenen Grab. Hängt eine praktische Berichtigung im Präsens an, sobald der Betreffende sich rührt.",
+    "favouriteWord": "zeitlebens",
+    "tic": "Kehrt dir nach einem Lob mit zwei Fingern Erde von der Schulter.",
+    "sampleLines": [
+      "Eine fleißige Frau war ich. Heut hab ich mich noch vor dem Frühstück hingelegt.",
+      "Du hattest zeitlebens einen gesunden Appetit. Da, das Randstück ist noch da.",
+      "Ein guter Rücken war das, hat mir drei Männer am Tag ausgehalten. Jetzt zwickt er schon beim Hemd.",
+      "Still und bescheiden lebte der Maulwurf. Die Erde kann er wieder heimtragen.",
+      "Hat sein Werkzeug blank gehalten, der alte Meister. Ich hab die Schaufel immer noch.",
+      "Unser Mesner hatte eine kräftige Stimme. Hat er leider immer noch.",
+      "Da liegt sie nun, meine beste Hacke. Hol mir den Keil, dann steht sie wieder.",
+      "Treulich hat mein Mann sein Leben lang geschnarcht. Am meisten fehlt er mir, wenn's still ist.",
+      "Der Regen kam mir stets gelegen. Heut müsst er mir beim Rausschöpfen helfen.",
+      "Leicht war er zu tragen, der da hinten. Bleib vom Hügel weg, der setzt sich noch.",
+      "Eine tadellose Schrift hatte ich. Jetzt fällt mir der Punkt immer eine Zeile tiefer.",
+      "Seine letzte Ruhe fand mein linker Schuh im Moor. Der rechte kommt zur Arbeit mit.",
+      "So einen wie dich haben wir gern gehabt. Darum setz ich dich auch auf die trockene Bank.",
+      "Meinen guten Rock hab ich zeitlebens für einen Anlass aufgehoben. Ausgerechnet den seh ich dann nicht.",
+      "Ein schöner stiller Abend war's. Jetzt kommst du. Rück ein Stück, dann siehst auch was."
+    ]
+  },
+  "voiceRules": {
+    "address": "Meister",
+    "nameStyle": "surname",
+    "prefixes": [
+      "Zu meiner Zeit."
+    ],
+    "suffixes": [],
+    "affixChance": 0.08,
+    "forbiddenTags": [
+      "flirt",
+      "drink"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "labour",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Stück glatter Schiefer für die Namen, die im Regen verlaufen",
+    "favourAsk": "Am Mooranger steht hinter der Friedhofsmauer ein Spaten verkehrt im Boden. Geh hin und lies mir ab, wie weit der Stiel heuer herausragt."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:wendelin-faehr",
+      "kind": "feud",
+      "strength": 5,
+      "note": "Der Fährmann war zeitlebens ein sparsamer Mann. Für zwei Augen gibt er neuerdings nur noch einmal heraus."
+    },
+    {
+      "to": "bewohner:ambros-zehnder",
+      "kind": "complicity",
+      "strength": 2,
+      "note": "Der Zehnder war immer gut bei Stimme. Was er über die Leute singt, das wächst mir am Zaun."
+    },
+    {
+      "to": "bewohner:agnes-ruoff",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Die Ruoff hat mir den Rücken geradegerichtet. Seither grab ich wieder so tief, dass sie mich abends herausziehen muss."
+    },
+    {
+      "to": "bewohner:walburga-imhof",
+      "kind": "owed",
+      "strength": 1,
+      "note": "Die Imhof war fleißig beim Umgraben. Meinen kurzen Spaten bringt sie mir wieder, wenn die Rüben ihn auslassen."
+    },
+    {
+      "to": "bewohner:hieronymus-strobl",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Der Strobl hätt ein guter Totengräber werden können. Der bringt auf ein Blatt mehr Leute, als mir auf dem Anger Platz haben."
+    },
+    {
+      "to": "bewohner:trude-moos",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Die Kleine konnte noch keinen Buchstaben lesen, da hat sie mir schon die Reihen vorgesagt. Jetzt liest sie mir vor, wenn ich müde bin."
+    },
+    {
+      "to": "bewohner:anselm-feder",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Ein Schönschreiber war der Feder. Beim letzten Wort auf meinen Zetteln hat er jedes Mal die Feder so tief gedrückt, dass ich's hinten fühlen kann."
+    }
+  ],
+  "trust": -12,
+  "patience": 7,
+  "domains": [
+    "dead",
+    "body",
+    "field"
+  ],
+  "problemHonesty": "never",
+  "lore": {
+    "topics": [
+      "tag:bone",
+      "tag:organic",
+      "moon"
+    ],
+    "distortions": [
+      "partial",
+      "true",
+      "superstition"
+    ],
+    "source": "Hat dem alten Meister beim Ausheben seiner Versuchsgruben geholfen und die Mondstände am Spatenstiel vermerkt."
+  },
+  "routine": {
+    "dawn": {
+      "at": "friedhof",
+      "does": "Geht in den Abdrücken zweier schmaler Stiefel rückwärts und prüft ein Geldstück mit der großen Zehe.",
+      "reveals": "der-sechser"
+    },
+    "day": {
+      "at": "kapelle",
+      "does": "Liest dem Mesner vom Spatenstiel die Tugenden der Verstorbenen vor und rückt beim selben Lob eine Kerbe weiter.",
+      "reveals": "das-lob"
+    },
+    "dusk": {
+      "at": "tor",
+      "does": "Wetzt die Schaufel an der Radspur im Tor und prüft die Schneide mit einem Grashalm."
+    },
+    "night": {
+      "at": "haus",
+      "does": "Hält einen Streifen Papier mit sechs hellen Stellen über die beiden Schaufelblätter und liest die Grabtiefen ab.",
+      "reveals": "die-leerstellen"
+    }
+  }
+}

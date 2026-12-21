@@ -146,6 +146,18 @@
       "kind": "loyalty",
       "strength": 2,
       "note": "Mechthild hat auf der Werkstattschwelle einen Käfer auf den Rücken gelegt, damit Kaspar ihn mit einem Halm retten konnte. Beim zweiten Mal hat er gemerkt, dass sie ihn bloß dabehalten wollte."
+    },
+    {
+      "to": "bewohner:veit-reiter",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Veit sagt, ich tät für zwei arbeiten. Eigentlich für drei, weil der Hund ja auch bloß so tut."
+    },
+    {
+      "to": "bewohner:trude-moos",
+      "kind": "complicity",
+      "strength": 2,
+      "note": "Trude hat der Gans meine Mütze gegeben. Jetzt kennt sie die Geschichte, wie ich im Stall geschlafen hab. Die Gans auch."
     }
   ],
   "trust": 30,

@@ -144,6 +144,24 @@
       "kind": "owed",
       "strength": 2,
       "note": "Eisele hält ihm den Hammer noch immer hin. Der Keil sitzt fest. Den versprochenen Nagel sieht der Alte nirgends."
+    },
+    {
+      "to": "bewohner:veit-reiter",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Der Reiter lässt den Hund ans Ufer. Bis er nass ist, warten wir zwei."
+    },
+    {
+      "to": "bewohner:ulrich-karg",
+      "kind": "owes",
+      "strength": 4,
+      "note": "Karg ist wieder oben. Die Hände voll. Wohin er will, sagt er erst im Kahn."
+    },
+    {
+      "to": "bewohner:salome-gruber",
+      "kind": "feud",
+      "strength": 5,
+      "note": "Die Gruber kennt ihr Geld am Rand. Ich geb ihr nur noch Wechselgeld im Tuch."
     }
   ],
   "trust": -10,

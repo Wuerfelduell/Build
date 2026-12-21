@@ -1,0 +1,15 @@
+{"id":"fig.hedwig-saumer.001","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:hedwig-saumer","text":"Seit wann muss ich mich bei dir am Tor vorstellen, Nachbar? Halt mir den Korb, du weißt ja, wo er hinkommt."}
+{"id":"fig.hedwig-saumer.002","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:hedwig-saumer","text":"Da bin ich wieder, wollt ich schon sagen. Dabei hab ich bloß die Wäsche vom Rain geholt, wie alle Tage."}
+{"id":"fig.hedwig-saumer.003","occasion":"greeting","feeling":"*","stance":"*","villager":"bewohner:hedwig-saumer","text":"Denselben Gruß wie damals im Regen, gelt? Da haben wir uns unter deinem Hut geduckt."}
+{"id":"fig.hedwig-saumer.004","occasion":"bring_problem","feeling":"*","stance":"lying","villager":"bewohner:hedwig-saumer","text":"Du warst selber dabei, da brauch ich dir ja nichts vorzumachen. {Symptom}"}
+{"id":"fig.hedwig-saumer.005","occasion":"describe_symptom","feeling":"*","stance":"lying","villager":"bewohner:hedwig-saumer","text":"Und das weißt du doch auch noch, oder? {Detail}"}
+{"id":"fig.hedwig-saumer.006","occasion":"directions","feeling":"*","stance":"*","villager":"bewohner:hedwig-saumer","text":"Du gehst {ZumZiel}, wie damals, als wir beide hintereinander unter einem Tuch gegangen sind."}
+{"id":"fig.hedwig-saumer.007","occasion":"journey_back","feeling":"*","stance":"*","villager":"bewohner:hedwig-saumer","text":"War {AmZiel} noch der Fleck frei, wo du immer gesessen bist?"}
+{"id":"fig.hedwig-saumer.008","occasion":"try_item","feeling":"*","stance":"*","villager":"bewohner:hedwig-saumer","text":"Das hast du mir doch schon einmal in die Hand gedrückt. War's beim letzten Mal auch so schwer?"}
+{"id":"fig.hedwig-saumer.009","occasion":"side_effect","feeling":"*","stance":"*","villager":"bewohner:hedwig-saumer","text":"{Nebenwirkung} Das haben wir uns anders ausgemacht, weißt noch?"}
+{"id":"fig.hedwig-saumer.010","occasion":"pay","feeling":"*","stance":"*","villager":"bewohner:hedwig-saumer","text":"Wie immer geb ich dir {Preis}. Du hast mir doch nie mehr abgenommen, gelt?","tags":["money"]}
+{"id":"fig.hedwig-saumer.011","occasion":"gossip","feeling":"*","stance":"*","villager":"bewohner:hedwig-saumer","text":"Was hast du mir neulich über {Person} erzählt? {Geruecht}","tags":["gossip"]}
+{"id":"fig.hedwig-saumer.012","occasion":"hint","feeling":"*","stance":"unsure","villager":"bewohner:hedwig-saumer","text":"Da erinnerst du dich bestimmt besser als ich. {Hinweis}"}
+{"id":"fig.hedwig-saumer.013","occasion":"fog_fear","feeling":"*","stance":"*","villager":"bewohner:hedwig-saumer","text":"Den weißen Vorhang da hast du mir halten helfen. Du weißt doch auch noch, wer dahinter stand?","tags":["fog"]}
+{"id":"fig.hedwig-saumer.014","occasion":"farewell","feeling":"*","stance":"*","villager":"bewohner:hedwig-saumer","text":"Morgen am alten Fleck, Nachbar, du weißt schon."}
+{"id":"fig.hedwig-saumer.015","occasion":"refuse_pay","feeling":"*","stance":"*","villager":"bewohner:hedwig-saumer","text":"Weißt noch, wie wir gemessen haben? Leg den Daumen wieder dazu, dann sind wir quitt.","tags":["money"],"secret":"die-elle"}

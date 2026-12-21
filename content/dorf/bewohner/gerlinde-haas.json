@@ -155,6 +155,30 @@
       "kind": "loyalty",
       "strength": 2,
       "note": "Mechthild winkt hoch oben am Kapellenfenster mit dem Ärmel, wenn unten an der Schanktür ein Strich fehlt. Das Mädel hat bessere Augen als die ganze Zechstube zusammen."
+    },
+    {
+      "to": "bewohner:elsbeth-reiter",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Elsbeth nimmt mir die Schankflecken aus der Schürze. Den Fettfleck lass ich drin, unterm Flicken steckt der Schuldschein."
+    },
+    {
+      "to": "bewohner:ulrich-karg",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Ulrich schmiert die Naben so gut, dass mir mein Karren bald selber in die Schänke fährt. Dann kassier ich für den Stellplatz."
+    },
+    {
+      "to": "bewohner:hedwig-saumer",
+      "kind": "complicity",
+      "strength": 2,
+      "note": "An der Saumer ihrer Elle fehlt ein Stück. Seit ich damit die Würste abmess, krieg ich aus jeder einen Gast mehr satt."
+    },
+    {
+      "to": "bewohner:anselm-feder",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Wenn der Feder bei der Zeche langsamer wird, halt ich ihm die Lampe näher hin. Für kleinere Beträge reicht ihm das Fensterlicht."
     }
   ],
   "trust": 15,

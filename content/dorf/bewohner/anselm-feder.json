@@ -1,0 +1,186 @@
+{
+  "tier": "settler",
+  "ring": 3,
+  "name": "Anselm Feder",
+  "sex": "m",
+  "age": 43,
+  "trade": "Gerichtsschreiber für Zustellungen",
+  "home": "Im Torhaus, auf einem Pult mit schräger Platte. Den Gürtel schlingt er nachts um das Tintenfass, damit er das Rutschen merkt.",
+  "temperament": "cold",
+  "fog": "knows",
+  "secrets": [
+    {
+      "id": "der-sand",
+      "text": "Trocknet die Tinte mit feinem Sand aus Gerlindes Scheuereimer. Hat ihr dafür den Brief eines Gasts vorgelesen und bei der Stelle über die Zeche den Betrag verdoppelt.",
+      "severity": 1,
+      "knownBy": [
+        "bewohner:gerlinde-haas"
+      ]
+    },
+    {
+      "id": "die-hand",
+      "text": "Hat neben Hieronymus gesessen, als der das Urteil schrieb. Weil Strobl die Hand zitterte, zog Anselm mit ihm die Grundlinie unter den Ortsnamen. Wo das Lineal rutschte, läuft der Strich durch den Namen seines eigenen Hofs.",
+      "severity": 3,
+      "knownBy": [
+        "bewohner:hieronymus-strobl"
+      ]
+    },
+    {
+      "id": "das-kreuz",
+      "text": "Schrieb für die Boten des Gerichts die Zettel mit dem Zackenrand. Wer die Annahme verweigerte, bekam ein Kreuz neben den Namen. Anselm machte daraus „Niemand daheim“, auch bei Hedwig, die vor seinen Augen die Tür öffnete. Die Abschriften gingen an die Totengräberin.",
+      "severity": 5,
+      "knownBy": []
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich hab das Wort abgeschrieben, das der Bote mir gesagt hat. Auf die Wahl des Worts hatte ich keinen Einfluss.",
+    "protects": "das-kreuz"
+  },
+  "quirks": [
+    {
+      "text": "Ritzt mit dem Nagel kleine Verbesserungen in den Schanktisch und fegt den Abrieb in die Tasche.",
+      "behaviour": "Wo der Tisch hell ist, hat er eine Zahl verändert. Hält man die Hand drunter, fällt beim Abreiben noch Sand durch die Fuge."
+    },
+    {
+      "text": "Zeichnet beim Reden mit beiden Zeigefingern eine einzige Linie in die Luft.",
+      "behaviour": "Fängt der linke an zu zittern, ist vom anderen Schreiber die Rede. Der rechte Finger zeigt die Stelle, an der er eingegriffen hat."
+    },
+    {
+      "text": "Hält beim Klopfen den Türgriff fest und sagt für den drinnen ab.",
+      "behaviour": "Wartet man draußen bis zur zweiten Absage, schiebt er einen Zettel durch den Spalt. Auf der Rückseite sieht man das ursprüngliche Zeichen."
+    }
+  ],
+  "voice": {
+    "syntax": "Lebt in der Korrektur. Greift ein einziges Wort aus dem eigenen Satz, prüft es halblaut und setzt ein genaueres ein. Wenn er etwas zugibt, lässt er den ersten Wortlaut stehen.",
+    "favouriteWord": "genauer",
+    "tic": "Schabt mit dem Daumennagel an der Unterlippe, bis das beanstandete Wort fort ist.",
+    "sampleLines": [
+      "Gut geschlafen. Geschlafen ist zu viel gesagt. Gelegen.",
+      "Der Rock ist mir zu weit. Genauer, ich bin ihm zu schmal geworden.",
+      "Du kommst ungelegen. Unerwartet wollt ich sagen. Bleib.",
+      "Die Finger sind schwarz vom Schreiben. Der hier vom Ausbessern.",
+      "Hübsches Wetter zum Trocknen, wenn man Papier ist.",
+      "Der alte Meister hat mich einmal lesen lassen. Vorlesen. Gelesen hat er selber mit.",
+      "Ein stiller Mann, der Schmied. Zwischen den Schlägen fehlt ihm das Gehör für mich.",
+      "Deine Hand kenn ich. Die Schrift mein ich, die Hand ist mir neu.",
+      "Morgen wollen sie mir die Stiege richten. Wollen ist gut. Versprochen haben sie's.",
+      "Mir ist da ein Name entfallen. Aus der Tasche, wenn ich mich präzis ausdrücken soll.",
+      "Die Suppe ist ausgezeichnet. Ausgesprochen dünn, aber ausgezeichnet zum Ablösen alter Briefe.",
+      "Ein freier Tag wär mir lieb. Frei von Leuten, die mich nach dem Datum fragen.",
+      "Ich wünsch dir eine ruhige Nacht. Uns. Ich wohn überm Tor.",
+      "Da ist ein Fehler in deiner Rechnung zu meinen Gunsten. Den Satz kannst du streichen.",
+      "Mir fehlt die Arbeit. Das Kratzen fehlt mir, der Rest hält mich ohnehin wach."
+    ]
+  },
+  "voiceRules": {
+    "address": "Meister",
+    "nameStyle": "surname",
+    "prefixes": [
+      "Genauer."
+    ],
+    "suffixes": [],
+    "affixChance": 0.08,
+    "forbiddenTags": [
+      "flirt",
+      "laugh",
+      "crude"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "labour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein unbeschriebenes Blatt, an dem alle vier Ränder gerade sind",
+    "favourAsk": "Im Vorraum des Gerichts steht ein Kasten für Rückläufer. Bring mir aus dem untersten Fach den Streifen, der links wie ein Sägeblatt aussieht."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:hieronymus-strobl",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Strobl hat eine sichere Hand. Hatte. Wenn er mir heut ein Blatt hinhält, soll ich es an der unteren Kante festhalten."
+    },
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Die Haas verlangt für den Sand einen Dienst. Eine Lesung, genauer. Den heiklen Teil sagt sie mir vor."
+    },
+    {
+      "to": "bewohner:ambros-zehnder",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Zehnder hat mir die Stufen gezählt. Vorgesagt hat er sie mir, als ich beide Arme voll hatte. Jetzt soll ich seine Liedblätter ordnen."
+    },
+    {
+      "to": "bewohner:ottilie-brandauer",
+      "kind": "feud",
+      "strength": 4,
+      "note": "Die Brandauer verkauft mir abgeschnittene Ränder. Berechnet mir die Blätter dazu, die einmal dazwischen waren."
+    },
+    {
+      "to": "bewohner:leonhard-eisele",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Eisele hat mir ein Messer zum Abschaben gemacht. Stumpf, auf meinen Wunsch. Man soll noch lesen können, was drunter war."
+    },
+    {
+      "to": "bewohner:hedwig-saumer",
+      "kind": "feud",
+      "strength": 5,
+      "note": "Die Saumer macht auf, ehe ich klopfe. Genauer, sie lässt mich den ganzen Weg noch einmal gehen, damit ich auch sehe, dass sie aufmacht."
+    },
+    {
+      "to": "bewohner:salome-gruber",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Gruber hat mir ein Bündel mit meiner Schrift gebracht. Zurückgebracht. Für die Erde zwischen den Blättern reicht kein einziges Löschpapier."
+    }
+  ],
+  "trust": -22,
+  "patience": 4,
+  "domains": [
+    "trade",
+    "visitor",
+    "mind"
+  ],
+  "problemHonesty": "often",
+  "lore": {
+    "topics": [
+      "order",
+      "tag:twin",
+      "process"
+    ],
+    "distortions": [
+      "true",
+      "shifted"
+    ],
+    "source": "Hat die gestrichenen Stellen in den Gesuchen des alten Meisters gegen das Licht gehalten und die Reihenfolge der Versuche an den Klecksen erkannt."
+  },
+  "routine": {
+    "dawn": {
+      "at": "schaenke",
+      "does": "Streut Sand auf einen Brief und rückt beim Vorlesen mit dem Finger eine Stelle über die letzte Ziffer hinaus.",
+      "reveals": "der-sand"
+    },
+    "day": {
+      "at": "kapelle",
+      "does": "Spitzt die Federn für die Liedblätter und ordnet die Abschnitte nach der Länge."
+    },
+    "dusk": {
+      "at": "kraemer",
+      "does": "Führt zwei Finger an Ottilies Lineal entlang, bis beide mitten in einem Hofnamen abrutschen.",
+      "reveals": "die-hand"
+    },
+    "night": {
+      "at": "tor",
+      "does": "Schiebt einen gezackten Zettel unter dem geschlossenen Tor durch und nimmt ihn auf der anderen Seite selbst entgegen.",
+      "reveals": "das-kreuz"
+    }
+  }
+}

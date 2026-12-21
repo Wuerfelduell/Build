@@ -145,6 +145,30 @@
       "kind": "loyalty",
       "strength": 1,
       "note": "Wendelin schneidet die morschen Enden von seinen alten Tauen ab, ehe er sie an den Stall hängt. Saubere Enden kann der Bub selber flechten. Dafür darf der Alte die erste Milch haben."
+    },
+    {
+      "to": "bewohner:elsbeth-reiter",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Die Reiterin hat den Rest vom Hemdstoff noch. Den wickelt sie mir jedes Mal neu ein, wenn ich ihn wieder nicht mitnehm."
+    },
+    {
+      "to": "bewohner:veit-reiter",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Den Hirten hab ich an einer Latte heimgeführt. Jetzt verspricht er mir jeden Morgen ein Lamm, sobald er wieder eins hat."
+    },
+    {
+      "to": "bewohner:salome-gruber",
+      "kind": "owes",
+      "strength": 1,
+      "note": "Salome hat mir einen Spaten geborgt. Beim Umstechen hab ich unter dem Griff den Namen meiner Mutter gefunden. Den geb ich ihr erst nach der Ernte."
+    },
+    {
+      "to": "bewohner:trude-moos",
+      "kind": "feud",
+      "strength": 2,
+      "note": "Trude hat mir eine Gans zum Jäten geschickt. Ein Beet hat sie blank. Mitsamt den Rüben."
     }
   ],
   "trust": 0,
