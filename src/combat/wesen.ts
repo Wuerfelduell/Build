@@ -214,7 +214,7 @@ export const BESTIARY: readonly KindDef[] = [
     ],
   },
 
-  // Den ersten Schwarm mit Rauch ausräuchern, ehe sich die Waben schließen. Die Kruste danach mit Öffnen brechen.
+  // Die Echos mit Rauch vertreiben, ehe sich die Waben schließen. Die Kruste danach mit Öffnen brechen.
   {
     id: "bienenkorb", name: "der Bienenkorb", strike: "Wabenstich", rings: [1, 2], hp: 1.07, dmg: 0.8,
     intro: "Ein Strohkorb hängt frei in der Luft, und aus dem Flugloch ruft einer nach seiner Frau.",
@@ -256,11 +256,12 @@ export const BESTIARY: readonly KindDef[] = [
   },
   // Taub rechtzeitig läutern, damit der Wechsel zwischen durchsichtigem und spiegelndem Flügel lesbar bleibt.
   {
-    id: "leichenmotte", name: "die Leichenmotte", strike: "Flügelschnitt", rings: [2, 3], hp: 0.96, dmg: 0.78, curse: "taub",
+    id: "leichenmotte", name: "die Leichenmotte", strike: "Flügelschnitt", rings: [2, 3], hp: 1.08, dmg: 0.78, curse: "taub",
     intro: "Auf jedem Flügel sitzt ein schwarzes Kreuz aus den Stichen eines Leichentuchs.",
     phases: [
       { at: 1, shift: "none", behaviours: { fluch: 3, schwinden: 1 }, text: "" },
-      { at: 0.55, shift: "wake", behaviours: { spiegeln: 2, schwinden: 2, schlag: 3 }, text: "Jetzt schlägt {name} die Flügel auf. Mal siehst du dich im Tuch, mal die Gräber dahinter." },
+      { at: 0.65, shift: "wake", behaviours: { spiegeln: 2, schwinden: 2, schlag: 3 }, text: "Jetzt schlägt {name} die Flügel auf. Mal siehst du dich im Tuch, mal die Gräber dahinter." },
+      { at: 0.28, shift: "flip", behaviours: { schlag: 2, schwinden: 1 }, text: "Lautlos wendet {name} das Tuch. Auf der Rückseite hängen die losen Fäden." },
     ],
   },
 
@@ -376,6 +377,10 @@ export const TRAITS: readonly Trait[] = [
   { id: "geduldig", adj: "geduldige", dmg: 1.1, behaviours: { sammeln: 3 }, minRing: 1, text: "Es wartet. Es hat Zeit." },
   { id: "verblassend", adj: "verblassende", hp: 0.9, behaviours: { schwinden: 3 }, minRing: 2, text: "An den Rändern ist es kaum noch da." },
   { id: "verwest", adj: "verweste", curse: "faeule", behaviours: { fluch: 2 }, minRing: 2, text: "Es riecht süß und falsch." },
+  { id: "schartig", adj: "schartige", hp: 0.9, dmg: 1.08, behaviours: { schlag: 2 }, minRing: 0, text: "An den Rändern fehlen Stücke. Die Bruchstellen sind scharf." },
+  { id: "raunend", adj: "raunende", hp: 0.95, dmg: 0.9, behaviours: { zehren: 2 }, minRing: 1, text: "Du zählst die Fläschchen am Gürtel. Beim dritten musst du von vorn anfangen." },
+  { id: "bereift", adj: "bereifte", dmg: 0.9, behaviours: { fluch: 2, haut: 1 }, curse: "klamm", minRing: 2, text: "Ein weißer Saum knistert im Gras. Am Stock frieren deine Finger fest." },
+  { id: "versilbert", adj: "versilberte", hp: 0.93, behaviours: { spiegeln: 2 }, minRing: 2, text: "Im dünnen Belag erkennst du deine Hand. Sie greift schon nach einem Fläschchen." },
 ];
 
 /** Chance that a creature of a ring has a trait (bosses never do). */
