@@ -52,5 +52,238 @@
         "Bäckerin"
       ]
     }
+  },
+  {
+    "id": "der-fremde-geruch",
+    "domain": "body",
+    "ring": 0,
+    "symptoms": [
+      "Ich riech seit gestern immer nach dem Letzten, der bei mir Brot gekauft hat.",
+      "Der Schmied ist längst fort. Ich hab mich dreimal gewaschen und riech unterm Hemd noch nach seiner Esse.",
+      "Sobald ich jemandem am Kragen schnuppere, bin ich seinen Geruch den ganzen Tag nimmer los."
+    ],
+    "details": [
+      "Angefangen hat's mit einem Mantel am Haken. Drin war keiner und ich hab trotzdem dran gerochen.",
+      "Halt ich die Nase zu, bleibt der Geruch am anderen.",
+      "Gestern bin ich heim und hab vorm Spiegel zu mir gesagt, heut gibt's kein Brot. Ich hab nach draußen gerochen."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "purify",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Kunigunde bedient durchs Fenster. Deinem Laib liegt ein Zettel bei. „Riech selber dran.“"
+    },
+    "outcomes": {
+      "sever": "Ein dünnes Wölkchen zieht aus jeder Pore zu seinem Besitzer. Eins bleibt vor dem leeren Haken stehen. Kunigunde hängt ein Tuch drüber.",
+      "purify": "Nach einem heftigen Nieser riecht Kunigunde wieder nach Mehl. Sie hebt das Taschentuch auf. Darin hat sich der ganze Markt gehalten.",
+      "ward": "Fremde Gerüche bleiben eine Handbreit vor ihrer Nase stehen. Kunigunde lehnt sich zum Prüfen vor. Zum ersten Mal kann sie sich auch zurücklehnen."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "der-salzige-zopf",
+    "domain": "body",
+    "ring": 0,
+    "symptoms": [
+      "Ich kämm mir morgens grobes Salz aus dem Zopf.",
+      "Wenn ich den Kopf schüttel, knirscht es weiß auf dem Backbrett. Das kommt aus meinen Haaren.",
+      "Mein Haar ist von der Wurzel her versalzen. Am Abend bricht's wie eine Brezel."
+    ],
+    "details": [
+      "Im neuen Haarnetz hat die Krämerin früher Salzbrocken abgewogen.",
+      "Den ersten Löffel voll hab ich zum Backen genommen. Das hast du jetzt nicht gehört.",
+      "An der Stelle, wo das Netz gerissen ist, wächst das Haar weich nach."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "mend",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "salt",
+        "clues": [
+          "Kein Körnchen Salz dazu. Die Kopfhaut brennt mir schon vom Schweiß."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Beim Lösen des Zopfs geht ein Stück Haut mit. Kunigunde trägt die Haube jetzt auch auf dem Ofen, fest unter dem Kinn verschnürt."
+    },
+    "outcomes": {
+      "purge": "Ein weißer Strang rutscht aus dem Zopf. Kunigunde hängt ihn in die Küche. Die Suppe salzt sie jetzt mit der Schere.",
+      "mend": "Unter den Krusten wächst frisches Haar. Eine einzige Strähne bleibt weiß und kringelt sich vor jedem Regen.",
+      "reveal": "In jeder Masche sitzt ein kleines Salzkorn mit Wurzeln. Kunigunde zieht das Netz ab und vergräbt es. Im Hof taut der Schnee an einer runden Stelle."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "das-kalte-knie",
+    "domain": "body",
+    "ring": 0,
+    "symptoms": [
+      "Mein linkes Knie friert mir nachts am Ofen fest.",
+      "Ich schlaf auf den heißen Kacheln und wach mit Reif auf der Kniescheibe auf.",
+      "Wenn ich mich hinknie, bleibt ein weißer Fleck am Boden. Das Eis kommt von mir."
+    ],
+    "details": [
+      "Die gesprungene Kachel hab ich mit Lehm vom Brunnen geflickt. Genau da liegt mein Bein.",
+      "Im Gehen taut das Knie. Bleib ich stehen, knirscht es drinnen.",
+      "Ich hab die Kachel umgedreht. Unten dran war ein Stück Strumpf, ganz alt."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Beim ersten Aufstehen sitzt es noch fest. Komm in der Früh, ehe ich mich losmach."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Kunigunde steht zu rasch auf. Die Haut bleibt an der Kachel. Den ganzen Schub holt sie auf einem Bein aus dem Ofen."
+    },
+    "outcomes": {
+      "mend": "Die Kachel zieht sich glatt und das Knie wird warm. Im Lehm bleibt ein Abdruck, in dem Kunigundes Bein genau Platz hat.",
+      "ward": "Zwischen Haut und Ofen liegt morgens ein dünnes Eisplättchen. Kunigunde löst es ab und kühlt damit die Butter.",
+      "reveal": "Unter der Kachel steckt ein kleiner Strumpfhalter aus Bein. Kunigunde legt ihn neben den Ofen. Dort hängt am Morgen ein Paar fremder Strümpfe zum Trocknen."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "schluckauf-mit-mehl",
+    "domain": "body",
+    "ring": 0,
+    "symptoms": [
+      "Bei jedem Schluckauf staubt's mir weiß aus den Ohren.",
+      "Ich hör auf der linken Seite bloß noch ein Rieseln, bis es mich wieder hickst und das Mehl herauskommt.",
+      "Ich hab den ganzen Vormittag nichts gesiebt. Trotzdem liegen zwei Häufchen Mehl auf meinen Schultern."
+    ],
+    "details": [
+      "Ich hab zum Spaß das Ohr an den Sack gelegt, weil's drin geraschelt hat.",
+      "Beim Gähnen hör ich die Mäuslein deutlicher.",
+      "Mit einem Tuch um den Kopf bleibt's drinnen. Dann wird mir ganz schwindlig."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "purge",
+        "reveal",
+        "lure"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Kunigunde trägt zwei kleine Säckchen am Haubenband. Den Inhalt kippt sie morgens zu den Hühnern. Die schütteln sich."
+    },
+    "outcomes": {
+      "calm": "Der Schluckauf legt sich. Nach einem langen Schlaf findet Kunigunde zwei zierliche Gänge im Mehl auf dem Kissen.",
+      "purge": "Kunigunde niest bis zur Ladentür. Ein Mäuschen aus Mehl huscht über die Gasse und zerfällt am ersten Regentropfen.",
+      "reveal": "In der Ohrmuschel steckt ein Stückchen Ähre mit einem Loch wie bei einer Pfeife. Sie zieht es heraus. Der Sack in der Ecke pfeift zurück.",
+      "lure": "Ein Krümel vor dem Ohr lockt erst einen Schnurrbart heraus, dann eine Maus, weiß vor Mehl. Kunigunde hört endlich wieder, wie die zweite im Sack raschelt."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "ein-mundvoll-ja",
+    "domain": "body",
+    "ring": 0,
+    "symptoms": [
+      "Mein Kinn nickt, wenn einer was von mir will. Ich kann es mit beiden Händen nicht halten.",
+      "Ich sag nein, mein Kopf sagt ja. Jetzt hab ich drei Leuten denselben Laib versprochen.",
+      "Beim Verkaufen zieht's mir den Kopf herunter, sobald einer fragt, ob er's billiger kriegt."
+    ],
+    "details": [
+      "Der steife Kragen stammt aus der Truhe einer Magd. Sie hat gedient, bis sie grau war.",
+      "Wenn ich die Schnürung lockere, krieg ich wenigstens den Mund auf.",
+      "Gerlinde hat's als Erste gemerkt. Du solltest den Preis sehen, den ich für die Suppe zahl."
+    ],
+    "needs": {
+      "anyOf": [
+        "bind",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Kunigunde hängt ihre Preise ans Fenster und lässt niemanden mehr fragen. Auch dir schiebt sie nur die Tafel hin."
+    },
+    "outcomes": {
+      "bind": "Der Kopf hält still. Für jedes Ja muss Kunigunde jetzt den Knoten am Kragen antippen. Sie tut es selten und gern.",
+      "ward": "Die Bitte rutscht ihr ab wie Regen am Wachstuch. Gerlinde bietet ihr einen zweiten Teller an und ist ganz verdutzt, als Kunigunde erst überlegt.",
+      "reveal": "Ein blasser Daumen liegt hinten auf dem Genick. Kunigunde gibt ihm den Kragen mit. Der verbeugt sich noch einmal an der Tür."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
   }
 ]

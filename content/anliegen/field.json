@@ -196,5 +196,236 @@
       ]
     },
     "outcomeOther": "Die Mühle mahlt langsamer, fast still. Kunigunde hört sich an, was du gesehen hast, siebt ihr Mehl noch einmal, Hand für Hand, und findet nichts. Sie backt trotzdem weiter. Das Dorf muss essen, sagt sie."
+  },
+  {
+    "id": "die-wanderfurche",
+    "domain": "field",
+    "ring": 0,
+    "symptoms": [
+      "Ich hab heut dieselbe Furche viermal gehackt. Jedes Mal lag sie wieder vor mir.",
+      "Mein Rübenacker rückt beim Hacken nach. Den Zaun erreich ich nimmer.",
+      "Seit Mittag komm ich auf meinem Feld keinen Schritt vorwärts. Hinter mir ist alles wieder glatt."
+    ],
+    "details": [
+      "Gestern hab ich den Eckstein eine Spanne versetzt. Der Nachbar braucht den Grund nimmer.",
+      "Über die quergelegte Schürze kommt der Graben nicht.",
+      "Jost ist einmal quer durch. Mitten im Acker hat er die Mütze abgenommen. Dort war die Tür vom Nachbarhaus."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "reveal",
+        "mend"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Der Pflug hat am Stein Funken geschlagen. Seitdem kommt mir kein Metall mehr auf den Streifen."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Walburga gibt dem Nachbarn den Streifen zurück. Als sie die Hacke holt, steht noch ein zweiter Spaten am Zaun. Sie lässt dich dort stehen."
+    },
+    "outcomes": {
+      "anchor": "Die Furche hält am Saum der Schürze. Walburga schneidet ihn ab und lässt ihn liegen. Im Frühjahr hat der Acker eine rote Einfassung.",
+      "reveal": "Unter dem Eckstein kommt ein alter Fußabdruck heraus. Walburga stellt den Stein hinein. Das Feld passt wieder, bis auf den Platz für einen Fuß.",
+      "mend": "Die offenen Enden der Furche wachsen zusammen. Jetzt muss Walburga im Kreis hacken. Am Abend kommt sie genau beim Abendessen heraus."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-scharfe-schnitt",
+    "domain": "field",
+    "ring": 0,
+    "symptoms": [
+      "Mein Schnittlauch schneidet den Zwirn durch, mit dem ich ihn bündle.",
+      "Ich hab am Beet ein Büschel Schnittlauch geholt. Schau, lauter schmale Schlitze in der Schürze.",
+      "Wenn ich mein Kräuterbrot anschneid, zerteilt mir der Schnittlauch das Brett gleich mit."
+    ],
+    "details": [
+      "Die Spitzen sind weich. An der Seite glänzt jedes Röhrl ganz dünn.",
+      "Der Schmied hat mir dort den Schleifstein abgestellt. Nur für einen Nachmittag.",
+      "Ich hab die Halme in Butter gelegt. Die Butter hat jetzt lauter Scheibchen."
+    ],
+    "needs": {
+      "anyOf": [
+        "purify",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Kunigunde fasst zu fest ins Bündel. Das Tuch um ihren Daumen blüht rot auf, sobald sie das Brotmesser anhebt."
+    },
+    "outcomes": {
+      "purify": "Grauer Schleifstaub rieselt aus den Röhrchen. Der Schnittlauch ist zart, der Stein vom Schmied dafür bis zur Nabe abgenutzt.",
+      "ward": "Die Halme biegen sich vor der Hand weg. Kunigunde legt zum Ernten einen Laib aufs Beet. Der kommt fertig bestreut wieder hoch.",
+      "reveal": "Auf jedem Halm sitzt eine winzige Schnecke mit einem blanken Rad. Kunigunde setzt sie auf das stumpfe Brotmesser. Am Abend schneidet es von allein."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "das-stroh-im-wind",
+    "domain": "field",
+    "ring": 0,
+    "symptoms": [
+      "Mir legt sich das Stroh gegen den Wind, vom Misthaufen bis zum Rand.",
+      "Ich streu Stroh aufs Beet. Eine Stunde später liegt ein gelber Steg bis zum Tor.",
+      "Wenn ich einen Halm wegnehm, rücken die andern zusammen. Grad breit genug für einen Schuh."
+    ],
+    "details": [
+      "Ich hab den ersten Bund vor dem leeren Haus gefunden. Er war zu schade zum Liegenlassen.",
+      "Nachts stehen nasse Tritte drauf. Alle mit der Spitze herein.",
+      "Ich hab eine Lücke ins Stroh getreten. Genau davor hört die nasse Spur auf."
+    ],
+    "needs": {
+      "anyOf": [
+        "repel",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Erst im Dunkeln drückt einer das Stroh nieder. Da musst du hin."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Der gelbe Steg liegt bis zum Beet. Der Nebel tritt sauber von Halm zu Halm und spart die nackte Erde aus."
+    },
+    "outcomes": {
+      "repel": "Das Stroh fliegt vor den Tritten davon. Walburga sammelt den ganzen Bund am Tor wieder ein. Einer hält das andere Ende noch kurz fest.",
+      "ward": "Am Beet staut sich das Stroh zu einer Garbe. Früh steckt ein einzelner nasser Strumpf obenauf.",
+      "reveal": "Im Stroh zeichnet sich eine Lage Fußsohlen ab. Walburga dreht die Halme um. Am Morgen führen die Tritte aus dem Dorf."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-voreiligen-pflaumen",
+    "domain": "field",
+    "ring": 0,
+    "symptoms": [
+      "Mir fallen die Pflaumen schon gedörrt in die Schürze. Oben am Ast sind sie noch grün.",
+      "Vom Baum bis zu meinem Korb werden die Zwetschken erst blau und dann ganz runzlig.",
+      "Ich hab eine Pflaume beim Fallen aufgefangen. Oben war sie süß, unten schon faul."
+    ],
+    "details": [
+      "Unter dem Baum war früher die Dörrgrube. Ich hab sie mit Reisig zugedeckt.",
+      "Wenn ich auf die Leiter steig und oben pflück, halten sie bis Sonntag.",
+      "Die Bienen fliegen außen herum. Eine ist durchgeflogen und grau wieder rausgekommen."
+    ],
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Kunigunde hängt den Korb höher. Was danebenfällt, verkauft sie als Dörrobst, zum doppelten Preis."
+    },
+    "outcomes": {
+      "preserve": "Die Pflaumen bleiben frisch bis in den Ofen. Auch danach. Kunigunde verkauft zum ersten Mal Kuchen mit rohen Früchten.",
+      "reveal": "Ein flimmernder Streifen steht über der alten Grube. Kunigunde deckt sie mit Brettern zu. Auf dem untersten Brett stehen jetzt hundert Jahresringe mehr.",
+      "ward": "Die Früchte prallen in Kniehöhe ab. Kaspar fängt sie mit der Mütze. Er behält jede dritte und behauptet, jede vierte."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "die-blinden-raben",
+    "domain": "field",
+    "ring": 0,
+    "symptoms": [
+      "Auf meinem Acker hocken die Raben mit geschlossenen Augen. Ich krieg sie nicht weg.",
+      "Ich scheuch einen Raben auf, und die andern fallen um. Keiner macht die Augen auf.",
+      "Die Raben schlafen mir das ganze Grün platt. Seit drei Tagen sitzt jeder auf derselben Rübe."
+    ],
+    "details": [
+      "Die Vogelscheuche trägt eine alte Schlafhaube. Ich hab keinen Hut gehabt.",
+      "Einer saß daneben wach, bis er unter die Krempe geschaut hat.",
+      "Wenn ich selber ins Beet geh, muss ich gähnen. Gestern bin ich im Stehen eingenickt."
+    ],
+    "needs": {
+      "anyOf": [
+        "quicken",
+        "reveal",
+        "lure"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Ein Mann im Nachtrock kommt mit einer Stange. Er hängt die schlafenden Raben daran auf wie Wäsche und fragt, wo er liegen darf."
+    },
+    "outcomes": {
+      "quicken": "Die Vögel flattern hoch und krächzen drei Nächte auf einmal heraus. Walburga kriegt die Rüben durch, aber keinen Mittagsschlaf.",
+      "reveal": "Zwei aufgestickte Lider öffnen sich innen in der Haube. Walburga krempelt sie um. Die Raben fliehen. Jetzt passt die Scheuche auch aufs Haus auf.",
+      "lure": "Die Schläfer hüpfen mit geschlossenen Augen zur Mistgabel am Zaun. Der letzte hat die Haube mitgenommen."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
   }
 ]
