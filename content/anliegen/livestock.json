@@ -358,5 +358,216 @@
         "bewohner:kaspar-imhof"
       ]
     }
+  },
+  {
+    "id": "die-neue-koenigin",
+    "domain": "livestock",
+    "ring": 1,
+    "after": [
+      "bienen-im-fell"
+    ],
+    "symptoms": [
+      "Die Bienen von der Braunen haben sich einen Menschen zur Königin ausgesucht. Ich seh ihn am Korbhof stehen.",
+      "Meine Ziege rennt zu dem Mann im Schwarm. Der traut sich nicht vom Fleck.",
+      "Wenn ich die Braune melken will, muss ich erst den Imker am Rand fragen. Die Bienen schauen auf seine Hand. Der kann sie nimmer senken."
+    ],
+    "details": [
+      "Der Mann hat die Arme oben, seit ich ihn seh. Zurückwinken kann er nimmer.",
+      "Unter dem linken Ärmel glänzt's gelb. Da sitzen die meisten.",
+      "Eigentlich wollte ich ihm bloß die erste Wabe zeigen. Jetzt krieg ich ihn da nicht raus."
+    ],
+    "needs": {
+      "anyOf": [
+        "lure",
+        "calm",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "farm",
+      "name": "der Korbhof",
+      "nameTo": "zum Korbhof",
+      "nameAt": "auf dem Korbhof",
+      "ring": 1,
+      "task": "find_person",
+      "goal": "Den Imker bei den geflochtenen Stöcken finden und aus dem Schwarm führen.",
+      "directions": [
+        "Wo der Zaun einen Bauch macht, gehst du durchs Gatter mit dem gelben Handschuh.",
+        "Hinter dem Apfelbaum mit dem Loch im Stamm stehen die Körbe auf einer Bank."
+      ],
+      "atDestination": "Der Imker hält die Hände so hoch, wie er kann. Aus seinem Ärmel schiebt sich eine Wabe. In jeder Zelle sitzt ein kleiner Mann mit erhobenen Händen."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Ein ganzer Schwarm in Menschengestalt steht am Tor. Kaspar stellt einen Schemel hin. Die Gestalt zerfliegt und setzt sich neben ihn."
+    },
+    "outcomes": {
+      "lure": "Die Königin krabbelt aus dem Ärmel und der Schwarm folgt ihr in einen Korb. Der Imker kommt mit. Er isst sein erstes Brot ohne Honig.",
+      "calm": "Der Schwarm schläft. Kaspar holt den Mann am Tor ab und trägt ihm den schweren Ärmel. Zum Schlafen hängen sie ihn über einen Stuhl.",
+      "ward": "Die Bienen lassen den Imker bis ins Dorf. Er bezieht den Schober. Vor seinem Fenster halten sie in drei Schichten Wache."
+    },
+    "reward": {
+      "kind": "settler",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-hund-am-holz",
+    "domain": "livestock",
+    "ring": 1,
+    "symptoms": [
+      "Mein Hund bringt seit gestern immer denselben Stock aus dem Wäldchen. Mit jedem Mal wird er kleiner. Der Hund.",
+      "Ich kann meinen Hütehund jetzt in die Mütze setzen. Er will immer noch Holz holen.",
+      "Gestern war mein Hund größer als der Bock. Seit dem Stöckchenspiel am Rand passt er unter dem Bock durch, ohne sich zu ducken."
+    ],
+    "details": [
+      "Am Stock sind lauter Kerben. Mit jedem Lauf ist eine weniger dran.",
+      "Sein altes Halsband hängt noch im Geäst. Es ist zu groß geworden.",
+      "Wenn ich zum leeren Halsband zeig, hört der Hund für einen Augenblick auf zu laufen."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "bind",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "grove",
+      "name": "das Haselwäldchen",
+      "nameTo": "zum Haselwäldchen",
+      "nameAt": "im Haselwäldchen",
+      "ring": 1,
+      "task": "retrieve_object",
+      "goal": "Das lederne Halsband aus dem gespaltenen Haselstrauch holen.",
+      "directions": [
+        "Hinter der Kalkgrube steht ein Zaun aus lauter Besenstielen. Geh am kurzen Ende vorbei.",
+        "Dann kommt ein Strauch mit einer roten Schleife. Gleich dahinter ist der gespaltene."
+      ],
+      "atDestination": "Vom untersten Ast hängt das Halsband. Im weichen Boden darunter werden die Pfotenabdrücke mit jeder Runde kleiner. Die letzten sechs laufen über deinen Stiefel."
+    },
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Kaspar trägt den Hund in einer Nussschale heim. Er lässt dich nicht hineinsehen. Aus der Schale knurrt es."
+    },
+    "outcomes": {
+      "mend": "Das Halsband schließt sich wieder um einen kräftigen Hals. Nur die Stimme ist klein geblieben. Beim ersten Bellen sieht der Bock unters Stroh.",
+      "bind": "Am Riemen wächst der Hund bis zur alten Größe. Kaspar nimmt ihn nicht mehr ab. Er schläft mit der Hand in der Schlaufe.",
+      "reveal": "Im Leder findet Kaspar die fehlenden Kerben. Er schnitzt sie zurück ins Holz. Bei der letzten reicht ihm die Hundeschnauze wieder ans Kinn."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
+  },
+  {
+    "id": "melken-auf-vorrat",
+    "domain": "livestock",
+    "ring": 1,
+    "symptoms": [
+      "Die Kuh vom leeren Hof gibt mir am Montag die Milch für die ganze Woche. Am Dienstag ist die vom Sonntag schon sauer.",
+      "Ich hab heut sieben Eimer gemolken. Auf jedem schwimmt ein anderer Wochentag im Rahm.",
+      "Meine neue Kuh ist ihrer Zeit voraus. Die Milch von morgen gerinnt mir schon beim Melken."
+    ],
+    "details": [
+      "Die Milchbank vom Hof hat sieben Mulden. Eine für jeden Tag.",
+      "Stell ich den Eimer neben die Bank, gibt sie bloß einen Schluck.",
+      "Die Sonntagsmilch hab ich trotzdem verkauft. Gerlinde hat sie noch."
+    ],
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "anchor",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "rot",
+        "clues": [
+          "Lass mir die Milch nicht noch schneller verderben. Ich hab nur den einen kühlen Keller."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Gerlinde bringt sieben Töpfe saure Milch zurück. Walburga lässt sie vor deiner Tür stehen. Die Rechnung liegt im letzten."
+    },
+    "outcomes": {
+      "preserve": "Alle sieben Eimer bleiben frisch. Zum Buttern braucht Walburga jetzt eine Woche, und die Butter ist immer sonntags fertig.",
+      "anchor": "Der erste Eimer bleibt im heutigen Tag. Die anderen sind leer. Walburga ist erleichtert, bis sie merkt, dass heute Sonntag ist.",
+      "ward": "Die Bank hat über die Kuh nichts mehr zu sagen. Walburga setzt sich drauf und steht mit dem Muskelkater von morgen wieder auf."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "das-hohle-schaf",
+    "domain": "livestock",
+    "ring": 1,
+    "symptoms": [
+      "Mir ist ein Schaf vom Zaunhof zugelaufen. Es blökt, wie wenn du in einen Krug bläst.",
+      "Durch mein neues Schaf zieht's. Vorn saugt's Gras ein, hinten fliegen trockene Halme raus.",
+      "Ich hab mich zum Schaf gelegt. Drin pfeift der Wind, obwohl draußen alles still ist."
+    ],
+    "details": [
+      "Eine Stelle im Vlies ist mit grobem Garn zugenäht.",
+      "Wenn es sich drauflegt, hört der Wind auf.",
+      "Ich hab einen Halm durchgesteckt. Der ist am Zaunhof wieder rausgekommen. Da hab ich ihn winken sehen."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "mend",
+        "repel"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Der Wind dreht sich. Aus der Wolle kriecht Nebel, bis vom ganzen Stall nur noch Kaspars Mütze über der weißen Schicht zu sehen ist."
+    },
+    "outcomes": {
+      "seal": "Die Naht verschwindet unter einem dichten Lockenbüschel. Das Schaf rülpst einen letzten Windstoß aus. Am Zaunhof geht ein Fenster zu.",
+      "mend": "Unter Kaspars Hand füllt sich die Flanke. Er hört das Herz schlagen. Es schlägt etwas schneller, als er die Schere holt.",
+      "repel": "Der Zug fährt aus dem Schaf und weht das Stalltor auf. Das Tier blökt ordentlich laut und rennt als Erstes hinterher."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
   }
 ]

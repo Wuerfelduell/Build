@@ -427,5 +427,116 @@
         "bewohner:walburga-imhof"
       ]
     }
+  },
+  {
+    "id": "die-grenze-im-korb",
+    "domain": "field",
+    "ring": 1,
+    "after": [
+      "die-wanderfurche"
+    ],
+    "symptoms": [
+      "Seit der Sache mit dem Eckstein wächst mir eine Grenze durch den Erntekorb.",
+      "Ich hab die letzte Rübe von der Furche heimgetragen. Jetzt teilt ein Rain unsere Küche in zwei Hälften.",
+      "Ein Streifen vom Nachbaracker ist mir an den Schuhen bis zum Herd gefolgt. Samt Zaun."
+    ],
+    "details": [
+      "Auf dem Stein war ein Kreuz wie am Bildstock beim Nachbarhof.",
+      "Was auf der andern Seite liegt, krieg ich nicht mehr herüber. Mein Löffel steckt schon fest.",
+      "Den Nachbarn hab ich nie gefragt, ob ich das Land nehmen darf. Jetzt würd ich gern."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "anchor",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Zum Bildstock trägst du mir kein Eisen. Der Nachbar hat schon über die Sense am Rain geschimpft."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "shrine",
+      "name": "der Bildstock am Rain",
+      "nameTo": "zum Bildstock am Rain",
+      "nameAt": "am Bildstock am Rain",
+      "ring": 1,
+      "task": "place_item",
+      "goal": "Das Gefertigte in die freie Hand der steinernen Bäuerin legen.",
+      "directions": [
+        "Vom schiefen Eckstein folgst du den Schlehen bis zur Lücke im Wall.",
+        "Dort siehst du die steinerne Frau mit der Sichel. Die andere Hand hält sie auf."
+      ],
+      "atDestination": "Die Frau trägt Walburgas Schürze. Auf der einen Seite des Saums ist der Stoff frisch geflickt. Auf der anderen ist er seit hundert Jahren Stein."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Der Rain läuft über den First. Eine Hälfte des Hofs kippt nach außen, die andere steht offen im Regen. Zum Schlafen bleibt der Stall."
+    },
+    "outcomes": {
+      "sever": "Der Rain reißt am Henkel des Korbs ab. Walburga trägt die Hälfte der Ernte hinaus und kommt mit einem halben Korb Äpfel heim.",
+      "anchor": "Die Grenze sitzt wieder am Eckstein. Mitten in der Küche bleibt ein kleines Stück vom Nachbargrund. Walburga stellt einen zweiten Stuhl darauf.",
+      "ward": "Der Zaun macht einen Bogen um den Hof. Vor dem Bildstock sprießen Rüben in zwei Reihen. Walburga erntet nur die eigene."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "das-scheue-getreide",
+    "domain": "field",
+    "ring": 1,
+    "symptoms": [
+      "Wenn ich am Randhof nach dem Roggen seh, zieht er die Ähren ein.",
+      "Ich steh vor einem Feld voll Stroh. Dreh ich mich um, hör ich die Körner wieder in die Ähren rasseln.",
+      "Im Rücken hab ich reifes Korn, vor mir nur kahle Halme. So krieg ich keinen Sack voll."
+    ],
+    "details": [
+      "Auf dem Hof sind alle Fenster mit Ruß zugestrichen.",
+      "Ein Spatz mit einem blinden Auge hat von der Seite her gefressen.",
+      "Ich hab vor Freude gleich den ganzen Acker versprochen. Der Walburga auch ein Säckchen."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "lure",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Kunigunde schneidet mit geschlossenen Augen eine Handvoll ab. Für ein Brötchen reicht's. Sie teilt es mit Walburga."
+    },
+    "outcomes": {
+      "calm": "Die Halme bleiben stehen, solange Kunigunde leise mitzählt. Bei dreihundert ist der Sack voll. Aufhören traut sie sich erst am Tor.",
+      "lure": "Die Körner hüpfen ihr von hinten in die Kapuze. Auf dem Rückweg muss sie rückwärts gehen, damit keins entwischt.",
+      "reveal": "Im blanken Sensenblatt sieht sie die Ähren. Sie schneidet über die Schulter und lässt dem einäugigen Spatz einen breiten Streifen."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
   }
 ]

@@ -476,5 +476,225 @@
         "bewohner:gerlinde-haas"
       ]
     }
+  },
+  {
+    "id": "der-zweite-abwasch",
+    "domain": "water",
+    "ring": 1,
+    "after": [
+      "der-spuelzuber"
+    ],
+    "symptoms": [
+      "Die Brüder wollen das Holz vom Beichtstuhl zurück. In meinem Spülwasser schwimmen jetzt lauter kleine Bußzettel.",
+      "Seit der Geschichte mit dem Zuber steht mir jeden Morgen eine Sünde auf dem Spülwasser. Heut war's meine.",
+      "Ich brauch bloß den alten Zuber zu kippen, schon klebt mir ein nasser Beichtzettel an der Schürze."
+    ],
+    "details": [
+      "Auf den Zetteln ist ein Krug mit zwei Henkeln. So einen haben die Brüder draußen am Ziehbrunnen gehabt.",
+      "Nur auf dem ersten Blatt steht kein Name. Es ist aber meine Schrift.",
+      "Ein Tropfen vom Seifenwasser hat ein Wort weggefressen. Grad das teuerste."
+    ],
+    "needs": {
+      "anyOf": [
+        "purify",
+        "seal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "well",
+      "name": "der Brüderbrunnen",
+      "nameTo": "zum Brüderbrunnen",
+      "nameAt": "am Brüderbrunnen",
+      "ring": 1,
+      "task": "fetch_material",
+      "materialTag": "ash",
+      "goal": "Aus der Pfanne am Brüderbrunnen eine Handvoll Asche vom verbrannten Papier holen.",
+      "directions": [
+        "Beim Birnbaum mit den zwei Stämmen rechts am Hang bleiben.",
+        "Hinter der eingefallenen Waschküche steht die Winde mit dem Krug oben drauf."
+      ],
+      "atDestination": "Der Eimer kommt von selbst herauf, voller trockener Zettel. Einer nach dem anderen fällt in die glühende Pfanne. Auf dem letzten steht, dass du den ersten gelesen hast."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Gerlinde liest die Zettel vor dem Frühstück laut vor. Ihren eigenen hat sie vorher auf der Zunge zergehen lassen."
+    },
+    "outcomes": {
+      "purify": "Die Schrift löst sich im Wasser. Gerlinde schöpft die Tinte ab und schreibt damit drei Seiten voll, ehe sie dünn wird.",
+      "seal": "Die Zettel kleben als feste Schicht am Zuberboden. Gerlinde stellt einen zweiten Boden darüber. Beim Scheuern spart sie die Mitte aus.",
+      "ward": "Im Zuber bleibt das Wasser blank. Am Brüderbrunnen hängt ein Zettel mit Gerlindes Namen. Darunter steht in kleinerer Schrift „ortsabwesend“."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "das-hochwasser-am-steg",
+    "domain": "water",
+    "ring": 1,
+    "symptoms": [
+      "Mein Kahn hebt sich. Der Steg draußen sinkt.",
+      "Die Flut steht bei mir im Gras. Drüben hängt der Steg in der Luft.",
+      "Ich mess am Kahn zwei Spannen Wasser. Am alten Steg fehlen genau zwei."
+    ],
+    "details": [
+      "Der Steg hängt an meinem alten Tau.",
+      "Löse ich's hier, zieht dort einer an.",
+      "Gestern schwamm schon die unterste Zaunlatte."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "anchor",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Bei Abendflut spannt sich das Tau. Früher nicht."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "bridge",
+      "name": "der Kälbersteg",
+      "nameTo": "zum Kälbersteg",
+      "nameAt": "am Kälbersteg",
+      "ring": 1,
+      "task": "place_item",
+      "goal": "Das Gefertigte an den unteren Ring des Stegpfahls setzen.",
+      "directions": [
+        "Folge den Weidenkörben im trockenen Bachbett.",
+        "Hinterm zerbrochenen Salzleckstein ragt der Steg heraus."
+      ],
+      "atDestination": "Am unteren Ring hängt der ganze Bach in einer Schlaufe. Darin schwimmt ein Kalb auf der Stelle. Es ist schon so lange hier, dass ihm Hörner gewachsen sind."
+    },
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Das Wasser hebt die erste Kate aus dem Lehm. Am Morgen sitzt ein Hahn auf dem First, weit draußen vor dem Steg."
+    },
+    "outcomes": {
+      "sever": "Das Tau schnellt aus dem Ring und der Bach fällt zurück ins Bett. Das Kalb steht am Ufer. Wendelin nennt es beim Namen.",
+      "anchor": "Der Pfahl sitzt wieder im Grund. Das Wasser sinkt unter den Kahn. An der Bordwand zeigt ein nasser Streifen, wie knapp es war.",
+      "ward": "Die Flut macht vor dem Zaun kehrt. Auf dem Rückweg nimmt sie das Tau mit. Wendelin steht noch lange mit der offenen Hand im Gras."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  },
+  {
+    "id": "das-wasser-im-sieb",
+    "domain": "water",
+    "ring": 1,
+    "symptoms": [
+      "Im Sieb von der verlassenen Küche bleibt mir das Wasser stehen. Die Erbsen fallen durch.",
+      "Ich hol das Sieb hoch, hab alle Löcher voll Brühe und den ganzen Fisch im Abwasch.",
+      "Aus dem Randhof hab ich mir ein Sieb geholt, jetzt muss ich die Suppe mit der Gabel essen."
+    ],
+    "details": [
+      "Ein Loch hat die Form von einem Mund. Da passt der größte Knödel durch.",
+      "Die Köchin dort hat jedem das Dicke gegeben und vom Dünnen selber gelebt.",
+      "Wenn ich sie beim Vornamen nenn, läuft ein Löffel voll ab."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "calm",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Gerlinde macht aus dem Sieb eine Schöpfkelle. Die Gäste angeln ihre Einlage aus dem Topf."
+    },
+    "outcomes": {
+      "open": "Mit einem Seufzer läuft das Sieb ab. Ein einziger Knödel hängt noch im Mund. Gerlinde lässt ihn der Köchin.",
+      "calm": "Die kleinen Löcher lassen wieder Brühe durch. Das große verlangt vor jedem Essen einen Kostlöffel. Gerlinde kostet mit.",
+      "reveal": "Ein Haargeflecht spannt sich über das Drahtgewebe. Gerlinde rollt es auf. Der Zopf reicht von der Küche bis zum leeren Hof."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "der-tau-am-strick",
+    "domain": "water",
+    "ring": 1,
+    "symptoms": [
+      "Am Weidezaun hängt mein Strick voll Tau. Jeder Tropfen zieht mich ein Stück hinaus.",
+      "Ich bleib am Randhof mit der Hand kleben. Am nassen Seil. Auch von hier aus.",
+      "Wenn dort der Tau fällt, rutsch ich nordwärts. Meine Sohlen sind schon blank."
+    ],
+    "details": [
+      "Der Strick hat mir mal das Leben gerettet.",
+      "Am andern Ende hing damals ein Knecht.",
+      "Den Knoten krieg ich trocken auf. Nass nicht."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Früh hängt der Tau dran. Dann geht's los."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Eine glatte Spur führt bis zum Weidezaun. Wendelins Schuhe stehen davor. Aus dem Strick tropft es noch einen ganzen Tag lang."
+    },
+    "outcomes": {
+      "purge": "Das Seil schwitzt ein letztes Mal. Im Gras liegt ein Häufchen Flusssand mit den Abdrücken zweier Knie. Wendelin steht wieder sicher.",
+      "sever": "Ein Strang dreht sich aus dem Tau. Wendelin nimmt ihn um die Hüfte und geht heim. Der Rest zieht weiter nach Norden.",
+      "ward": "Die Tropfen rollen um Wendelins Füße herum. Er setzt sich freiwillig an den Zaun. Bis Mittag erzählt er dem Knecht, was er versäumt hat."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
   }
 ]
