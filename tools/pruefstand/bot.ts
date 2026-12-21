@@ -1,12 +1,10 @@
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import type { RunState } from "../../src/game/run.ts";
 import type { World } from "../../src/magic/types.ts";
 
-function cli(name: "lauf" | "einstieg", world: World, args: string[], state = false) {
+function cli(name: "lauf" | "einstieg", world: World, args: string[]) {
   const env = { ...process.env };
-  for (const k of ["DUMP", "DUMPRING", "DUMPGRENZE", "WARUM", "PRUEF_SPIELSTAND"]) delete env[k];
-  if (state) env.PRUEF_SPIELSTAND = "1";
+  for (const k of ["DUMP", "DUMPRING", "DUMPGRENZE", "WARUM"]) delete env[k];
   return execFileSync(process.execPath, [
     "--experimental-transform-types", "--no-warnings", "--import", new URL("./adapter.ts", import.meta.url).href,
     fileURLToPath(new URL(`../${name}-cli.ts`, import.meta.url)), ...args,
@@ -20,11 +18,11 @@ type Statistik = {
 };
 type Verlauf = {
   opened: (number | null)[]; peakFog: number; minCoins: number; emptyDays: number[];
-  victoryDay: number | null; endDay: number; lostPeople: string[]; backfires: number; state?: RunState;
+  victoryDay: number | null; endDay: number; lostPeople: string[]; backfires: number;
 };
 
-export function lauf(world: World, days = 40, state = false) {
-  const lines = cli("lauf", world, [world.seed, String(days)], state).trim().split(/\r?\n/);
+export function lauf(world: World) {
+  const lines = cli("lauf", world, [world.seed, "40"]).trim().split(/\r?\n/);
   const history: Verlauf = JSON.parse(lines.pop()!);
   const stats: Statistik = JSON.parse(lines.pop()!);
   const result = lines.at(-1)?.match(/: (GEWONNEN|VERLOREN|Zeit um)$/)?.[1];

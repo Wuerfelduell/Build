@@ -59,7 +59,6 @@ export function newRun(_seed: string, content: Parameters<typeof start>[1], opts
       opened, peakFog, minCoins, emptyDays: [...empty], victoryDay, endDay: day(s),
       lostPeople: s.villagers.filter(v => v.lost).map(v => v.id),
       backfires: zaehlerOf(s).backfires ?? 0,
-      ...(process.env.PRUEF_SPIELSTAND ? { state: s } : {}),
     }));
   });
   return s;
