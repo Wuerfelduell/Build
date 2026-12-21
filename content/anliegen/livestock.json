@@ -125,5 +125,238 @@
         "bewohner:kaspar-imhof"
       ]
     }
+  },
+  {
+    "id": "das-ei-mit-dem-henkel",
+    "domain": "livestock",
+    "ring": 0,
+    "symptoms": [
+      "Mir legt die Gescheckte Eier mit Henkeln. Jetzt hängt sie alle an die Stange.",
+      "Ich krieg die Eier nimmer ins Nest. Die Henne hängt sie auf wie die Krüge bei Gerlinde.",
+      "Bei uns biegt sich die Hühnerstange. An jedem Ei wächst so ein weißer Bügel, der geht drumherum."
+    ],
+    "details": [
+      "An der Stange war früher ein Haken für den Schlachtkorb.",
+      "Wenn ich die Eier unten halte, wachsen die Henkel ganz lang.",
+      "Eigentlich hab ich eins zum Spielen genommen. Drin schwappt's, auch wenn's gekocht ist."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Die Stange bricht. Kaspar hängt die Eier an den Zaun. Der Fuchs trägt zwei auf einmal heim."
+    },
+    "outcomes": {
+      "sever": "Die Bügel springen ab, die Eier fallen ins Stroh. Kaspar fädelt die weißen Ringe auf. Die Henne will die Kette ausbrüten.",
+      "reveal": "Im Holz sitzt noch die Spitze vom Haken. Kaspar zieht sie mit der Zange heraus. Das letzte Ei hängt er dem Schmied an die Klinke.",
+      "ward": "Die Henne rührt die Stange nicht mehr an. Sie legt in Walburgas Schürzentasche. Walburga gewöhnt sich das schnelle Hinsetzen ab."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-luftochse",
+    "domain": "livestock",
+    "ring": 0,
+    "symptoms": [
+      "Ich muss den Ochsen am Boden festmachen. Sonst hängt er mir unter den Sparren.",
+      "Beim Füttern steigt mir der Ochs in die Höhe. Der Trog gleich mit.",
+      "Ich hab den Ochsen heut von der Leiter aus gefüttert. Seine Hufe hingen mir auf Augenhöhe."
+    ],
+    "details": [
+      "Seit wir das Heu vom Dachboden verfüttern, steigt er.",
+      "Die Hufe suchen den Boden. Er hat mehr Angst als ich.",
+      "An der letzten Garbe hing ein Drache aus Papier. Den hat er mitgefressen."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "purge",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Nur Strick und Holz. Mit Eisen am Halfter schlägt er aus."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Walburga stemmt sich ins Seil, bis ihr die Schulter aus dem Gelenk springt. Oben kaut der Ochs an einem Sparren."
+    },
+    "outcomes": {
+      "anchor": "Der Ochs steht satt auf allen vieren. An der Stelle sinken die Hufe jeden Tag tiefer ein. Walburga legt Bretter nach.",
+      "purge": "Der Ochs rülpst. Ein roter Papierfetzen fliegt aus seinem Maul und bleibt am Himmel hängen. Zum ersten Mal legt er sich wieder hin.",
+      "reveal": "Zwischen den Hörnern läuft eine Schnur zum First hinauf. Walburga wickelt sie auf und holt den Ochsen herunter. Am Ende hängt noch ein kleiner Holzgriff.",
+      "ward": "Das Heu hebt sich noch aus der Raufe, aber der Ochs bleibt unten. Walburga setzt ihm den Korb verkehrt herum auf. So kann er in Ruhe fressen."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "ziegen-im-takt",
+    "domain": "livestock",
+    "ring": 0,
+    "symptoms": [
+      "Wenn eine von meinen Ziegen kaut, kauen alle. Auch die, die grad trinken.",
+      "Ich hab eine niesen hören und dann haben alle zusammen geniest. Seitdem trau ich mich nimmer, eine zu kitzeln.",
+      "Meine Ziegen machen der Roten alles nach. Die Kleine fällt dauernd um, weil sie nicht so weit springen kann."
+    ],
+    "details": [
+      "Ich hab ihnen aus Spaß die Glöckchen an dieselbe Schnur getan. Bloß kurz.",
+      "Die Rote sieht vor jedem Sprung hinter sich. Die weiß das.",
+      "Halt ich einen Klöppel fest, kann die Kleine allein laufen."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Kaspar verbringt den Tag damit, die Rote vom Springen abzuhalten. Als du ihn rufst, tut er, als wäre er schwerhörig wie der Schmied."
+    },
+    "outcomes": {
+      "silence": "Die Glöckchen verstummen und jede Ziege geht ihrer Wege. Kaspar verbringt den halben Abend auf einem Baum. Eine hat das Klettern für sich entdeckt.",
+      "sever": "Die Schnur fällt in lauter kleine Schlingen auseinander. Die Tiere grasen kreuz und quer. Nur beim Niesen macht Kaspar noch mit.",
+      "ward": "Die Kleine springt aus der Reihe und schläft bis zum Abend. Die anderen versuchen es ihr nachzumachen. Zum ersten Mal hat Kaspar frei."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-schweinetrog",
+    "domain": "livestock",
+    "ring": 0,
+    "symptoms": [
+      "Meine Sau schiebt den Trog jede Nacht eine Elle weiter zum Tor.",
+      "Ich hab die Sau eingesperrt. Heut früh stand der Trog draußen, die Sau noch drin.",
+      "Der Futtertrog pflügt mir eine Furche durch den Hof. Die Sau rutscht davor auf allen vieren zum Tor."
+    ],
+    "details": [
+      "Heut hab ich's genau gesehen. Die Sau stemmt sich gegen die Fahrt. Hab ihr unrecht getan.",
+      "Unten im Holz steckt noch die Achse von einem Schubkarren.",
+      "Am Tor geht die Furche auf der andern Seite weiter. Von dort ist der Karren gekommen."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "reveal",
+        "repel"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Der Trog rutscht unters Tor. Durch die frische Furche läuft Nebel in den Stall und legt sich der Sau an den Bauch."
+    },
+    "outcomes": {
+      "anchor": "Der Trog sitzt fest. Walburga stellt sich zum Spaß mit hinein. Erst am Abend kann sie die Schuhe wieder aus dem Holz ziehen.",
+      "reveal": "Unter dem Dreck kommen zwei Räder aus festgepresstem Futter zum Vorschein. Die Sau frisst sie auf. Zum ersten Mal lässt sie das Abendessen stehen.",
+      "repel": "Der Trog saust rückwärts in den Stall. Die Sau wartet draußen, bis Walburga ihm mit dem Fuß einen ordentlichen Tritt gegeben hat."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "bienen-im-fell",
+    "domain": "livestock",
+    "ring": 0,
+    "symptoms": [
+      "Ich hab beim Striegeln eine Wabe aus der Braunen gekämmt. Die Bienen sitzen noch drin.",
+      "Meine Ziege summt am Bauch. Wenn sie sich schüttelt, fliegen lauter Bienen raus.",
+      "Mir tropft Honig aus dem Ziegenfell. Zum Melken lassen mich die Bienen nimmer hin."
+    ],
+    "details": [
+      "Am Zaun lag ein Stück von einem Bienenkorb. Die Braune hat sich dran gescheuert.",
+      "Der Schwarm folgt einem weißen Fleck im Fell, sogar beim Rennen.",
+      "Mama verkauft den Honig schon. Sag ihr bloß nicht, dass ich da war."
+    ],
+    "needs": {
+      "anyOf": [
+        "lure",
+        "ward",
+        "calm"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "day",
+        "clues": [
+          "Bei Tag fliegen die Bienen aus. Mach's dann, sonst hast du den ganzen Schwarm in den Haaren."
+        ]
+      }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Ein Mann mit einem geflochtenen Korb überm Kopf verlangt seinen Schwarm zurück. Walburga feilscht mit ihm um die Ziege."
+    },
+    "outcomes": {
+      "lure": "Die Bienen ziehen in den leeren Milcheimer um. Kaspar trägt sie zum Zaun. Die Ziege läuft ihm nach und stellt den Bauch daneben.",
+      "ward": "Die Bienen finden den Weg ins Fell nicht mehr. Auf Kaspars umgedrehter Mütze wächst nun eine kleine gelbe Stadt.",
+      "calm": "Der Schwarm sitzt beim Melken still. Dafür muss Kaspar jeden Morgen die erste Schale Milch neben die Wabe stellen. Leer kriegt er sie zurück."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
   }
 ]

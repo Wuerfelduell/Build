@@ -249,5 +249,232 @@
         "bewohner:wendelin-faehr"
       ]
     }
+  },
+  {
+    "id": "der-spuelzuber",
+    "domain": "water",
+    "ring": 0,
+    "symptoms": [
+      "Ich hör beim Spülen, was gestern an Tisch vier geredet wurde.",
+      "Was einer in den Krug murmelt, plappert mir der Zuber nach.",
+      "Bei mir stehen sie Schlange zum Abwaschen. Jeder will im Wasser hören, was der Nachbar gesagt hat."
+    ],
+    "details": [
+      "Die Stimmen hängen unten im Schaum. Schöpft man ihn ab, ist Ruh.",
+      "Der neue Zuber war ein Beichtstuhl. Jost hat mir die Bretter billig gelassen.",
+      "Gestern hab ich was gehört, das hab ich bloß aufgeschrieben."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "purify",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Gerlinde nimmt den Zuber aus der Küche. Wer wissen will, was über ihn geredet wird, zahlt jetzt an der Kellertreppe."
+    },
+    "outcomes": {
+      "silence": "Das Gerede verstummt. Zum ersten Mal hört Gerlinde, wie deutlich man durch die Wand vom Hinterzimmer jedes Wort versteht.",
+      "purify": "Die Seifenblasen platzen, jede mit einem letzten Wort. Bei „gestohlen“ wenden sich drei Gäste gleichzeitig zur Tür.",
+      "ward": "Der Schaum schweigt, solange Gerlinde die Hände im Wasser hat. Jetzt wäscht sie selber ab. Ihre Gäste trocknen auffallend langsam.",
+      "reveal": "Am Boden des Zubers sieht man ein Ohr aus Holz. Jost hobelt es ab und gibt es der Wirtin. Die steckt es ein."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "der-schiefregen",
+    "domain": "water",
+    "ring": 0,
+    "symptoms": [
+      "Mein Regen fällt seit gestern von unten.",
+      "Unter meinem Kahn regnet's aus dem Boden.",
+      "Ich fang Regen in umgedrehten Eimern. Am Nordzaun."
+    ],
+    "details": [
+      "Im Boden steckt ein Stück Dachrinne.",
+      "Stopf ich Gras hinein, bleibt's trocken.",
+      "Die Tropfen hängen nachher oben am Himmel. Grau."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "reveal",
+        "repel"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Eine graue Decke sinkt über den Nordzaun. Wendelin steckt sein Ruder senkrecht hinein und lässt los. Es bleibt stehen."
+    },
+    "outcomes": {
+      "seal": "Der letzte Tropfen sitzt wie ein Pfropfen im Rohr. Wendelin setzt den Eimer drauf. Von Zeit zu Zeit hüpft er.",
+      "reveal": "Unter der Rinne liegt ein Dach verkehrt im Boden. Wendelin nimmt eine Schindel heraus. Der Regen läuft endlich ab, unten in eine Stube.",
+      "repel": "Der Regen weicht dem Kahn aus und fällt außen herum. Im trockenen Fleck wächst Gras in der Form eines Boots."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  },
+  {
+    "id": "das-durstige-tuch",
+    "domain": "water",
+    "ring": 0,
+    "symptoms": [
+      "Mein Schankfetzen säuft mir den Gästen die Krüge leer, quer über den Tisch.",
+      "Ich häng den Lappen auf, und das Wasser steigt aus dem Eimer hinterher.",
+      "Seit mir das Spültuch in den Brunnen gefallen ist, muss ich den Gästen den Krug zuhalten."
+    ],
+    "details": [
+      "Die Fransen richten sich auf wie Schnurrhaare.",
+      "Im Saum steckt ein Stück Brunnenschnur. Ich hab halt zum Flicken genommen, was da war.",
+      "Wring ich ihn aus, kommt bloß ein Fingerhut voll. Wohin mit dem Rest, frag ich dich."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "ward",
+        "bind"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Die Gäste trinken auf der Gasse. Gerlinde hängt den Lappen über ein Loch im Dach und spart sich den Eimer."
+    },
+    "outcomes": {
+      "sever": "Die Fransen kriechen davon. Den Rest kann Gerlinde wieder zum Wischen nehmen. Am Brunnen trägt das Seil eine kleine Quaste.",
+      "ward": "In den Krügen bleibt das Bier. Nur verschüttete Tropfen flitzen noch zum Tuch. Gerlinde kippt einen um, bloß um es zu zeigen.",
+      "bind": "Das Tuch saugt sich am eigenen Eimer fest. Der Schanktisch klebt, aber die Gäste kriegen wieder ein volles Maß."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "die-eisnaht",
+    "domain": "water",
+    "ring": 0,
+    "symptoms": [
+      "Mein Eimer kommt halb zugefroren hoch. Senkrecht.",
+      "Mir friert ein Brett ins Brunnenwasser. Mitten durch.",
+      "Beim Schöpfen schneid ich mich am Wasser. Eisscharf."
+    ],
+    "details": [
+      "Die Kante sitzt unter der losen Rolle.",
+      "Dreh ich das Rad zurück, bricht das Eis.",
+      "Gestern war ein Hemdzipfel eingefroren. Mein eigener."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Bei Tagesanbruch steht die Kante blank. Dann zugreifen."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Beim Schöpfen rutscht Wendelin ab. Die Eisplatte schneidet ihm die Handfläche auf. Er kann die Finger nur noch einzeln vom Eimer lösen."
+    },
+    "outcomes": {
+      "mend": "Die Rolle läuft rund. Aus dem Wasser schmilzt eine Reihe Holzsplitter, genau lang genug für den fehlenden Speichenarm.",
+      "reveal": "Eine dünne Säge läuft im Schacht mit dem Seil. Wendelin hängt sie aus. Am Griff sind noch fünf Finger aus Eis.",
+      "ward": "Das Eis hört eine Handbreit vor dem Eimer auf. Jetzt zieht man mit jedem Eimer einen hohlen Eimer aus Eis herauf."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  },
+  {
+    "id": "fettaugen",
+    "domain": "water",
+    "ring": 0,
+    "symptoms": [
+      "Bei mir schaut die Suppe den Gästen nach. Jedes Fettaug für sich.",
+      "Ich rühr die Brühe um und dreißig kleine Augen gehen zu. Heb ich den Löffel, gehen sie auf.",
+      "Ich kann den Suppentopf nicht mehr aufdecken, ohne dass mir was aus der Brühe zublinzelt."
+    ],
+    "details": [
+      "Im selben Wasser ohne Schmalz siehst du bloß die Wimpern.",
+      "Der erste, dem sie nachgeschaut hat, war der Fremde mit der leeren Augenhöhle.",
+      "Stell ich den Topf ans Fenster, drehen sich alle zum Weg. Da kommt aber keiner."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "reveal",
+        "calm",
+        "lure"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Ein Blinder steht mit einem Löffel vor der Schänke. Auf Gerlindes Frage, was er will, zeigt er auf seine Augen und dann auf den Topf."
+    },
+    "outcomes": {
+      "purge": "Ein letzter Schwall spritzt unter die Tür. Die Brühe ist mager. Draußen verfolgen dreißig kleine Pfützen den Heimweg der Gäste.",
+      "reveal": "Im Topf schwimmt eine gläserne Linse, dünn wie eine Zwiebelschale. Gerlinde fischt sie heraus. Durchs Glas sieht sie alle Gäste von unten.",
+      "calm": "Die Augen schlafen ein. Gerlinde schöpft leise aus und verbietet das Schlürfen. Der erste Gast, der schnarcht, kriegt Hausverbot.",
+      "lure": "Ein einziger Tropfen Brühe am Fenstersims genügt. Die Augen schwimmen nach draußen und versammeln sich in der Regenrinne. Dort gibt es mehr zu sehen."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
   }
 ]
