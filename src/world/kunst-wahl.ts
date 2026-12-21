@@ -284,6 +284,9 @@ export const FIGUR: Record<string, string> = {
   "agnes-ruoff": "hebamme", "ambros-zehnder": "mesner", "gerlinde-haas": "schankwirtin", "hieronymus-strobl": "schulmeister",
   "jost-imhof": "holzfaeller", "kaspar-imhof": "junge", "kunigunde-pfister": "baecker", "leonhard-eisele": "schmied",
   "mechthild-raitz": "maedchen", "ottilie-brandauer": "kraemerin", "walburga-imhof": "baeuerin-jung", "wendelin-faehr": "faehrmann",
+  // Settlers from the rings (Codex order 15): Codex's picks, with distinct figures where two would look alike
+  "elsbeth-reiter": "waescherin", "veit-reiter": "knecht", "hedwig-saumer": "weberin", "ulrich-karg": "zimmermann",
+  "salome-gruber": "totengraeber", "trude-moos": "waise", "anselm-feder": "schneider", "dietrich-gassner": "imker",
 };
 const ANDERE_F = ["magd", "weberin", "waescherin", "toepferin", "schaeferin", "muellerin", "jaegerin", "gaensehirtin"];
 const ANDERE_M = ["knecht", "zimmermann", "kuefer", "seiler", "gerber", "koehler", "imker", "fischer"];
