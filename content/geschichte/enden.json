@@ -1,0 +1,87 @@
+{
+  "sieg": [
+    {
+      "id": "sieg-geschwister",
+      "wenn": {
+        "fadenUrteil": true,
+        "seitenMin": 40
+      },
+      "titel": "Der Löffel liegt links",
+      "text": "Am Moorweg schabt ein Löffel über das Fensterbrett. Du trittst in die Küche. Die Frau am Herd stellt ihrem Bruder den vierten Teller hin, den Löffel links. Er zieht mit dem nassen Finger einen Kreis auf dem Tisch. „So hab ich unser Haus als leer gemeldet.“ „Ich hab dich gehört“, sagt der alte Meister. „Die Lampe hab ich trotzdem mitgenommen.“ Seine Schwester lässt ihn warten. Dann gibt sie ihm das Geschirrtuch. „Diesmal bleibst du zum Abwasch.“ Draußen ruft jemand nach dem Meister. Der Alte fährt auf. Seine Hände stecken schon bis zu den Gelenken im Spülwasser. „Geh nur“, sagt er zu dir. „Die Werkstatt gehört dir.“ Als du die Tür zuziehst, hörst du seine Schwester seinen Namen sagen. Jetzt weißt du, wie er heißt."
+    },
+    {
+      "id": "sieg-verhandlung",
+      "wenn": {
+        "fadenUrteil": true,
+        "verlorenMin": 1
+      },
+      "titel": "Die Zeugen kommen heim",
+      "text": "Du stehst am Tor und fragst jeden, der heimkommt, wie er heißt. Die ersten antworten leise, als säße noch einer hinter dir und schriebe mit. Dann fragt eine Frau, wo sie den Richter findet. Sie will ihm die Stiefel zeigen, die ihr auf dem Heimweg durchfaulen. Hinten in der Reihe lacht einer. Bald ruft die ganze Straße durcheinander, wer wem was zu zeigen hat. Von der Kapelle her schlägt die Glocke. Diesmal bleibt jedes Haus stehen."
+    },
+    {
+      "id": "sieg-urteil",
+      "wenn": {
+        "fadenUrteil": true
+      },
+      "titel": "Die Antwort aus dem Moor",
+      "text": "Noch in der Nacht gehst du mit einer Laterne bis an den Rand. Weiter draußen gehen Leute mit Lichtern über die Bohlen und rufen Namen. Genau das, was der Mesner vor Gericht bezeugt. Du holst Luft und rufst mit. Beim dritten Namen antwortet eine Frau aus einem Haus, das eben erst wieder ein Dach hat. Sie steht im Hemd am Fenster und schimpft über die Stunde. Du möchtest vor Freude auch ihren Nachbarn wecken. Er schimpft schon."
+    },
+    {
+      "id": "sieg-chronik",
+      "wenn": {
+        "geheimnisseMin": 18
+      },
+      "titel": "Platz am Rand des Blattes",
+      "text": "Als die Glocke läutet, sitzt du noch über den Geschichten der Leute. Jemand beugt sich von hinten über deine Schulter und zeigt auf eine Zeile. „Das weißt du von mir. So hab ich das nie gesagt.“ Bis Mittag hast du die halbe Gasse in der Werkstatt. Einen ganzen Bogen brauchst du allein für die Frage, wer damals am Brunnen zuerst den Eimer loslässt. Am Abend nähst du einen breiten Streifen Papier an jede Seite. Jetzt haben die Leute Platz, dir zu widersprechen."
+    },
+    {
+      "id": "sieg-seiten",
+      "wenn": {
+        "seitenMin": 32
+      },
+      "titel": "Die zweite Lade",
+      "text": "In der Werkstatt riecht es nach dem Leim, mit dem du die losen Blätter zu einem Rücken zusammenfügst. {Seiten} Seiten in der engen Schrift deines Vorgängers. Vor der Tür erkennt jemand jemanden am Lachen und schreit die ganze Gasse zusammen. Du greifst nach der Feder, um das aufzuschreiben. Auf dem letzten freien Stück Papier setzt du an. Dann legst du das Buch in die linke Lade und gehst hinaus. Als du zurückkommst, brauchst du ein eigenes."
+    },
+    {
+      "id": "sieg-viele",
+      "wenn": {
+        "verlorenMin": 2,
+        "geheimnisseMin": 6
+      },
+      "titel": "Die falschen Schlüssel",
+      "text": "In {Siedlung} stehen die Häuser wieder. Auf der Bank vor der Werkstatt sortierst du Schlüssel. Wer heimkommt, nimmt erst einmal den falschen. Eine Tür weiter ruft schon jemand aus dem Fenster, er kriege die eigene von innen nicht auf. Du gehst von Schloss zu Schloss. Bis zum Abend passt jeder Schlüssel. Einen hast du noch in der Faust. Als du vor deiner eigenen Tür stehst, klopfst du aus Gewohnheit an. Drinnen ruft ein halbes Dutzend Stimmen, du sollst endlich hereinkommen."
+    },
+    {
+      "id": "sieg-einer",
+      "wenn": {
+        "verlorenMin": 1,
+        "verlorenMax": 1
+      },
+      "titel": "Die eine Stimme",
+      "text": "Zwischen den vielen Stimmen auf dem Platz hörst du eine, die dir seit jener Nacht fehlt. Du drängst dich durch die Leute. Auf einmal weißt du sogar wieder, worüber ihr euch zuletzt streitet. Es geht um einen Eimer, um einen Sprung im Boden und darum, wer ihn bezahlen soll. Als ihr euch gegenübersteht, fällt dir kein Gruß ein. „Ich zahl ihn“, sagst du. Die vertraute Stimme sagt, das möchte sie schriftlich haben."
+    },
+    {
+      "id": "sieg-frueh",
+      "wenn": {
+        "verlorenMax": 0,
+        "tageMax": 12
+      },
+      "titel": "Noch weiche Sohlen",
+      "text": "Am Ende der Gasse sitzt ein Schuster vor seiner wiedergekehrten Werkstatt. Du setzt dich auf den Hocker vor seiner Tür und ziehst die Schuhe aus. Er dreht sie um. Für den Weg bis an die Grenze und zurück sehen die Sohlen reichlich neu aus, meint er. Vom Platz rufen die Leute, du sollst zum Läuten kommen. Du lässt die Schuhe stehen und rennst barfuß über die nassen Steine. Hinter dir ruft der Schuster deinen Namen. Den kennst du aus seinem Mund noch gar nicht."
+    },
+    {
+      "id": "sieg-alle",
+      "wenn": {
+        "verlorenMax": 0
+      },
+      "titel": "Alle Stimmen beim Essen",
+      "text": "Du zählst am Tisch die Leute, die seit der ersten Nacht in deiner Obhut sind. Keiner fehlt. Zur Sicherheit zählst du ein zweites Mal. Da hebt am Ende der Bank jemand die Hand. „Dich hast du wieder ausgelassen.“ Die anderen rücken zusammen. Durch die offene Tür siehst du jenseits vom Zaun die alten Höfe, auf einem Dach einen Mann mit einem Hammer. Du hörst ihn bis hierher fluchen, als die Glocke seinen Schlag übertönt."
+    },
+    {
+      "id": "sieg-morgen",
+      "titel": "Der Weg hinterm Zaun",
+      "text": "Als du die Werkstatt aufschließt, führt der Weg am Zaun weiter. Du gehst ihm nach, an einem Hof vorbei, an aufgehängter Wäsche, an einem Hund, der dir bis zur Biegung folgt. Von dort siehst du zum ersten Mal das ganze Dorf. In der Kapelle läutet es. Am Brunnen ruft jemand deinen Namen, und weil du so weit weg bist, gibt ihn einer dem anderen weiter, den ganzen Weg hinauf bis zu dir."
+    }
+  ],
+  "niederlage": []
+}
