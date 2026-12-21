@@ -252,5 +252,142 @@
     "text": "„Ich stellte die Böcke genau so weit auseinander wie die Pfähle am Steg. {Gesetz} Das stimmt auch beim neunten Versuch. Nur in der Nacht, in der das Haus verschwand, war noch etwas im Gefäß zu sehen. Zum zehnten Mal hole ich Wasser.“",
     "after": [],
     "gesetz": true
+  },
+  {
+    "id": "r2-tritt",
+    "ring": 2,
+    "fund": "ziel:ruin",
+    "titel": "Wieder in der Küche",
+    "text": "„Die Haustür am Moorweg fehlt. Ich hob trotzdem den Fuß über die Stelle, an der sie immer klemmte. Die vier Teller standen noch da. Auf der Suppe lag eine Haut, in die jemand mit dem Löffel einen Kreis gezogen hatte. Ich stach ihn auf.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r2-vom-tor",
+    "ring": 2,
+    "fund": "bewohner:jost-imhof",
+    "titel": "Vom Tor zurück",
+    "text": "„Jost sagte mir den Weg zu einem Haus, das es seit dem Winter nicht mehr gibt. Auf mein Verlangen sagte er ihn rückwärts. Bei der Küche stockte er. Ich half ihm mit dem nächsten Schritt. Er schüttelte den Kopf. Da müsse man erst warten, bis einer aufmacht.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r2-scherbe",
+    "ring": 2,
+    "fund": "laterne",
+    "titel": "Der kleine Sprung",
+    "text": "„Den Rahmen vom Moorweg nahm ich heute auseinander. Im Sprung der Scheibe saß noch ein Span von dem Pfahl, den ich am letzten Brett eingerammt hatte. Der Glaser hatte recht. Ich strich im Heft den Ort des Bruchs durch und schrieb darüber, der Ort sei ungewiss.“",
+    "after": [
+      "r1-glasbruch"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r2-mutter",
+    "ring": 2,
+    "fund": "kampf",
+    "titel": "Ein Auge offen",
+    "text": "„Die Krähenmutter drehte den Kopf. Auf einmal sah ich mein Heft von oben, eine Seite voll kleiner schwarzer Schnäbel. Einer hob sich aus dem Papier und pickte nach dem Kreis. Ich schlug das Buch zu. Beim nächsten Aufschlagen steckte eine Feder im Rücken.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r2-sieb",
+    "ring": 2,
+    "fund": "ziel:mill",
+    "titel": "Das feine Sieb",
+    "text": "„Hinter der Mühle siebte ich das Mehl von meinem Rock. Ein winziges Hemdknöpfchen blieb hängen. Ich hatte noch alle. Zu Hause fand ich im Nähkasten eine Karte mit sieben solchen Knöpfen und einer ausgeschnittenen Stelle. Auf die Karte hatte ich geschrieben, wer sie annähte. Ich kann die Stelle mit dem Daumen zudecken.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r2-rechnung",
+    "ring": 2,
+    "fund": "werkstatt",
+    "titel": "Die vierte Person",
+    "text": "„Drei Mäntel sind drei Menschen. Die Frau am Herd brauchte keinen Mantel, um in ihrer eigenen Küche abzuwaschen. Ich ließ sie bei der Zählung aus. Ein Versehen wäre es gewesen, hätte ich ihr nicht noch den vierten Teller durchs Fenster gereicht.“",
+    "after": [
+      "r1-schreibfehler"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r2-steg",
+    "ring": 2,
+    "fund": "werkstatt",
+    "titel": "Die geliehene Lampe",
+    "text": "„Ich drückte mit dem kleinen Finger in die doppelte Öse, nahm die Lampe am Moorweg ab und trug sie zum Steg. Für einen einzigen Vergleich. In das Heft zeichnete ich den leeren Kreis. Die Ablösung ging am Haus vorbei, genau wie ich es ihr beigebracht hatte.“",
+    "after": [
+      "r2-rechnung",
+      "r0-oese"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r2-einwand",
+    "ring": 2,
+    "fund": "werkstatt",
+    "titel": "Was ich hörte",
+    "text": "„An der Ecke kratzte hinter mir ein Löffel quer über das Fensterbrett. Ich blieb stehen, bis der Laut zu Ende war. Ich hatte also Zeit, die Lampe zurückzubringen. Ich wollte die beiden Flammen einmal nebeneinander sehen. Das ist der ganze Einwand, den ich vorzubringen habe.“",
+    "after": [
+      "r2-steg"
+    ],
+    "gesetz": false
+  },
+  {
+    "id": "r2-schenkrecht",
+    "ring": 2,
+    "fund": "bewohner:gerlinde-haas",
+    "titel": "Auf zwei Tellern",
+    "text": "„Die Wirtin fragte, ob ich die zweite Portion wieder mitnehmen wolle. Ich aß sie an Ort und Stelle. Sie zog ihr Buch unter der Schürze vor und fragte nach dem Tag, an dem ich zum letzten Mal nur für einen bestellt hatte. Ich bezahlte ihr eine dritte Portion fürs Zuklappen.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r2-brunnenschacht",
+    "ring": 2,
+    "fund": "ziel:well",
+    "titel": "Der unterste Stein",
+    "text": "„Der zugeschüttete Brunnen klopft in meiner Brust mit. Ich hob den obersten Stein ab und legte ihn zehn Schritte weiter ins Gras. Dort klopfte er für sich. Als ich wieder hintrat, war er mir schon um vier Schläge voraus. Ich zählte bis zum Erbrechen.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r2-asche",
+    "ring": 2,
+    "fund": "bewohner:agnes-ruoff",
+    "titel": "Ein sauberer Rand",
+    "text": "„Um die Kate am Moor lief ein Kreis, sauberer als jeder, den ich mit dem Zirkel zustande bringe. Innen lag ein Abdruck von fünf Fingern in der Asche. Ich legte meine Hand daneben aufs Papier und zeichnete beide nach. Jetzt, beim Trocknen, schließt sich die fremde Hand um meine.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r2-im-glas",
+    "ring": 2,
+    "fund": "werkstatt",
+    "titel": "Der fremde Raum",
+    "text": "„Mit diesem Satz bin ich fertig. {Gesetz} Nun will ich den Geruch aus der Nacht am Steg wiederhaben. Es roch einen Atemzug lang nach der Kammer hinter der Küche, wo die nassen Schürzen hängen. Ich bin heute beim dreiundzwanzigsten Versuch. Vorhin griff ich schon nach der Klinke.“",
+    "after": [],
+    "gesetz": true
+  },
+  {
+    "id": "r2-haken",
+    "ring": 2,
+    "fund": "bewohner:mechthild-raitz",
+    "titel": "Am leeren Haken",
+    "text": "„In Raitzbach zählte ich dreizehn brennende Lampen und griff nach dem freien Haken, um nachzusehen, ob man dort auch eine abgenommen hatte. Ich konnte die Faust nicht mehr lösen. Aus allen Fenstern sah mir dasselbe Paar Augen zu, bis ich endlich sagte, woher ich meine hatte.“",
+    "after": [],
+    "gesetz": false
+  },
+  {
+    "id": "r2-liste",
+    "ring": 2,
+    "fund": "werkstatt",
+    "titel": "Unten auf der Liste",
+    "text": "„Ich gehe wieder zum Moorweg. Zutaten, Gefäße, Stunden, alles schreibe ich an der Küchentür auf. Darunter eine Warnung, damit die letzten Seiten des Lehrbuchs bei mir bleiben. Wer den Versuch am Steg nachprüft, wird wissen wollen, wer in jener Nacht das Haus leer gemeldet hat.“",
+    "after": [
+      "r2-einwand"
+    ],
+    "gesetz": false
   }
 ]
