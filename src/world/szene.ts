@@ -2,6 +2,7 @@
 // Built after the pattern of Forge's WeltSzene (itself after Nebelakten's WorldScene), new and slim; lighting from
 // Nebelakten (licht.ts). Movement is tile collision without physics. Two players are supported (local co-op later:
 // player 2 walks with the arrow keys and interacts with Enter when the URL has ?koop).
+import { raster } from "../ui/raster.ts";
 import Phaser from "phaser";
 import type { Game } from "../ui/app.ts";
 import type { App } from "../ui/app.ts";
@@ -142,7 +143,7 @@ export class WeltSzene extends Phaser.Scene {
       this.fund = new Fundflug(document.body, (k) => art(k, k === "ui:coin" ? "shield" : "flask"));
     }
     this.scale.on("resize", (s: Phaser.Structs.Size) => { this.lighting.resize(s.width, s.height); this.cameras.main.setSize(s.width, s.height); this.fitZoom(); });
-    this.cameras.main.setZoom(2.5).setBackgroundColor("#121614");
+    this.cameras.main.setZoom(raster(this.scale.width, this.scale.height)).setBackgroundColor("#121614");
     this.input.on("pointerdown", (p: Phaser.Input.Pointer) => this.tap(p));
     // F: graphics full / simple (stimmung.ts GRAFIK); the choice is kept
     this.input.keyboard?.on("keydown-F", () => {
@@ -156,13 +157,18 @@ export class WeltSzene extends Phaser.Scene {
   /** The village and the paths keep the walking zoom; the workshop room fills the screen (with room for the HUD). */
   private fitZoom() {
     const cam = this.cameras.main;
-    if (this.mode !== "werkstatt" || !this.karte) { cam.setZoom(2.5); return; }
-    const z = Math.min((this.scale.width - 40) / ((this.karte.w + 1) * TILE), (this.scale.height - 190) / ((this.karte.h + 1) * TILE));
-    cam.setZoom(Math.max(2.5, Math.min(5, Math.floor(z * 4) / 4)));
+    // Always a whole number: the world shares one pixel grid with the UI (ui/raster.ts)
+    const u = raster(this.scale.width, this.scale.height);
+    if (this.mode !== "werkstatt" || !this.karte) { cam.setZoom(u); return; }
+    const z = Math.min((this.scale.width - 40) / ((this.karte.w + 1) * TILE), (this.scale.height - 60 * u) / ((this.karte.h + 1) * TILE));
+    cam.setZoom(Math.max(u, Math.min(6, Math.floor(z))));
     // The whole room fits: hold it still in the middle (a little below centre, clear of the HUD), else follow the keeper
     const fits = (this.karte.w * TILE * cam.zoom <= this.scale.width) && (this.karte.h * TILE * cam.zoom <= this.scale.height - 120);
-    if (fits) { cam.stopFollow(); cam.centerOn((this.karte.w / 2) * TILE, (this.karte.h / 2) * TILE - 20 / cam.zoom); }
-    else if (this.players[0]) cam.startFollow(this.players[0].sprite, true, 0.15, 0.15);
+    if (fits) { cam.stopFollow(); cam.removeBounds(); cam.centerOn((this.karte.w / 2) * TILE, (this.karte.h / 2) * TILE); }
+    else {
+      cam.setBounds(-TILE * 4, -TILE * 4, (this.karte.w + 8) * TILE, (this.karte.h + 8) * TILE);
+      if (this.players[0]) cam.startFollow(this.players[0].sprite, true, 0.15, 0.15);
+    }
   }
 
   // ---------- Building a map ----------
