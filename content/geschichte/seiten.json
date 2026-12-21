@@ -22,7 +22,7 @@
     "ring": 0,
     "fund": "bewohner:ambros-zehnder",
     "titel": "Der siebte Stummel",
-    "text": "„Ambros brachte die Wochenkerzen und zählte beim Gehen die Stummel nach. Einen behielt ich zum Wachsen des Fadens. Er hielt mir die offene Hand hin, bis ich ihm auch den Faden zeigte. Der Mann könnte ganze Speicher verwalten, wenn es darin bloß einerlei gäbe.“",
+    "text": "„Ambros brachte die Wochenkerzen und zählte beim Gehen die Stummel nach. Mit dem siebten rieb ich den Faden für mein Wachbuch ein. Er hielt mir die offene Hand hin, bis ich ihm auch den Faden zeigte. Der Mann könnte ganze Speicher verwalten, wenn es darin bloß einerlei gäbe.“",
     "after": [],
     "gesetz": false
   },
@@ -76,7 +76,7 @@
     "ring": 0,
     "fund": "ziel:farm",
     "titel": "Das Maß am Fass",
-    "text": "„Im Speicher mit dem Sodendach saß ein Mann auf dem Fass, das ich ausmessen sollte. Ich bat ihn aufzustehen. Er rührte sich nicht. Ich maß um ihn herum. Der Umfang war genau derselbe wie unten am freien Ende des Fasses.“",
+    "text": "„Im Speicher mit dem Sodendach saß ein Mann auf dem Fass, das ich ausmessen sollte. Ich bat ihn aufzustehen. Er rührte sich nicht. Also zog ich die Messschnur straff um seine Stiefel und das Fass. Als ich sie wieder aufrollte, lagen die Stiefel auf dem Boden. Der Mann saß da wie zuvor.“",
     "after": [],
     "gesetz": false
   },
@@ -220,7 +220,7 @@
     "ring": 1,
     "fund": "werkstatt",
     "titel": "Drei Mäntel",
-    "text": "„Im Heft stehen für die Küche am letzten Abend drei Striche unter einem leeren Kreis. Ich sah alle drei Mäntel am Küchenfenster vorbeigehen. Drei Wachen hinein, drei hinaus. Einen Mantel für die Frau am Herd gab es am Haken nie. Sie wohnte dort.“",
+    "text": "„Im Heft stehen für die Küche am letzten Abend drei Striche unter einem leeren Kreis. Zwei Männer gingen an mir vorbei. Meinen eigenen Mantel nahm ich als Letzter vom Haken. Drei Wachen hinein, drei hinaus. Einen Mantel für die Frau am Herd gab es am Haken nie. Sie wohnte dort.“",
     "after": [
       "r0-kreis"
     ],
@@ -278,7 +278,8 @@
     "titel": "Der kleine Sprung",
     "text": "„Den Rahmen vom Moorweg nahm ich heute auseinander. Im Sprung der Scheibe saß noch ein Span von dem Pfahl, den ich am letzten Brett eingerammt hatte. Der Glaser hatte recht. Ich strich im Heft den Ort des Bruchs durch und schrieb darüber, der Ort sei ungewiss.“",
     "after": [
-      "r1-glasbruch"
+      "r1-glasbruch",
+      "r1-bohlen"
     ],
     "gesetz": false
   },
@@ -319,7 +320,8 @@
     "text": "„Ich drückte mit dem kleinen Finger in die doppelte Öse, nahm die Lampe am Moorweg ab und trug sie zum Steg. Für einen einzigen Vergleich. In das Heft zeichnete ich den leeren Kreis. Die Ablösung ging am Haus vorbei, genau wie ich es ihr beigebracht hatte.“",
     "after": [
       "r2-rechnung",
-      "r0-oese"
+      "r0-oese",
+      "r2-scherbe"
     ],
     "gesetz": false
   },
@@ -347,7 +349,7 @@
     "id": "r2-brunnenschacht",
     "ring": 2,
     "fund": "ziel:well",
-    "titel": "Der unterste Stein",
+    "titel": "Der oberste Stein",
     "text": "„Der zugeschüttete Brunnen klopft in meiner Brust mit. Ich hob den obersten Stein ab und legte ihn zehn Schritte weiter ins Gras. Dort klopfte er für sich. Als ich wieder hintrat, war er mir schon um vier Schläge voraus. Ich zählte bis zum Erbrechen.“",
     "after": [],
     "gesetz": false
@@ -431,7 +433,7 @@
     "ring": 3,
     "fund": "werkstatt",
     "titel": "Ein Strich genügt",
-    "text": "„An der Küchentür strich ich die Warnung durch. Wer nach mir kommt, soll die letzten Seiten lesen. Auch die Rechnung vom Steg. Der Mesner glaubt, es gehe um seinen … Ich zeigte auf meinen Mund. Er sagte, er wisse, was ein Name ist.“",
+    "text": "„An der Küchentür strich ich die Warnung durch. Wer nach mir kommt, soll lesen, wie ich das Urteil aufheben will. Die letzten Seiten im Lehrbuch. Die Rechnung vom Steg auch. Der Mesner glaubt, es gehe um seinen … Ich zeigte auf meinen Mund. Er sagte, er wisse, was ein Name ist.“",
     "after": [
       "r2-liste"
     ],
@@ -487,7 +489,7 @@
     "ring": 3,
     "fund": "werkstatt",
     "titel": "Das kann ich noch",
-    "text": "„{Gesetz} Das kann ich noch. Ich decke es mit der Hand zu und schreibe es drunter noch einmal. Buchstabe für Buchstabe gleich. Oben auf dem Blatt steht, wem das Buch gehört. Da muss ich nach jedem Buchstaben nachsehen.“",
+    "text": "„{Gesetz} Das kann ich noch. Ich decke es mit der Hand zu und schreibe es drunter noch einmal. Buchstabe für Buchstabe gleich. Oben auf dem Blatt steht mein eigener Name. Beim Abschreiben verwischt er. Da muss ich nach jedem Buchstaben nachsehen.“",
     "after": [],
     "gesetz": true
   },
@@ -539,7 +541,7 @@
     "ring": 4,
     "fund": "werkstatt",
     "titel": "Eine im Haus",
-    "text": "„Wo ist die Zeile. Moorweg. Hier. Ich kratze den Kreis fort. Ein Strich für dich. Einer. Die Feder geht durchs Papier bis auf die Bank. Ich lasse die Tür der Werkstatt auf. Den Zettel lege ich unter den Löffel.“",
+    "text": "„Wieder an der Bank. Wo ist die Zeile? Moorweg. Hier. Ich kratze den Kreis fort. Ein Strich für dich. Einer. Die Feder geht durchs Papier bis auf die Bank. Ich lasse die Tür der Werkstatt auf. Den Zettel lege ich unter den Löffel.“",
     "after": [
       "r4-kette",
       "r3-widerruf"
@@ -551,7 +553,7 @@
     "ring": 4,
     "fund": "laterne",
     "titel": "Wieder am Moorweg",
-    "text": "„Zweimal um den kleinen Finger. Die Öse. Ich kriege sie noch zu. Neue Scheibe. Jetzt brennt sie wieder hier, wo ich sie dir … Wer morgen an meiner Bank steht, hat noch Zeit. Die Lampe bleibt bei dir.“",
+    "text": "„Zweimal um den kleinen Finger. Die Öse. Ich kriege sie noch zu. Neue Scheibe. Jetzt brennt sie wieder hier, wo ich sie dir … Wer morgen an meiner Bank steht, hat noch Zeit. Drei Nächte. Habe ich drei gesagt? Die Lampe bleibt bei dir.“",
     "after": [
       "r4-kreis"
     ],
