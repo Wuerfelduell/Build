@@ -217,7 +217,7 @@ export class WeltSzene extends Phaser.Scene {
 
   private label(text: string, x: number, y: number, always = false, dim = false, reach = 9, size = 7) {
     const t = this.add.text((x + 0.5) * TILE, y * TILE, text, {
-      fontFamily: "Georgia, serif", fontSize: `${size}px`, color: dim ? "#8ea595" : "#d6e3d4", stroke: "#060907", strokeThickness: 2, resolution: 4,
+      fontFamily: "\"Pixelify Sans\", Georgia, serif", fontSize: `${size}px`, color: dim ? "#8ea595" : "#d6e3d4", stroke: "#060907", strokeThickness: 2, resolution: 4,
     }).setOrigin(0.5, 1).setDepth(DEPTH.ui).setAlpha(always ? 0.9 : 0);
     this.labels.push({ text: t, x: (x + 0.5) * TILE, y: y * TILE, always, reach });
   }
@@ -269,7 +269,7 @@ export class WeltSzene extends Phaser.Scene {
       if (!v || v.lost) { this.marks.get(n.id)?.setVisible(false); continue; }
       let m = this.marks.get(n.id);
       if (!m) {
-        m = this.add.text(0, 0, "!", { fontFamily: "Georgia, serif", fontStyle: "bold", fontSize: "10px", color: "#d9c56a", stroke: "#060907", strokeThickness: 3, resolution: 4 }).setOrigin(0.5, 1).setDepth(DEPTH.ui);
+        m = this.add.text(0, 0, "!", { fontFamily: "\"Pixelify Sans\", Georgia, serif", fontStyle: "bold", fontSize: "10px", color: "#d9c56a", stroke: "#060907", strokeThickness: 3, resolution: 4 }).setOrigin(0.5, 1).setDepth(DEPTH.ui);
         this.marks.set(n.id, m);
       }
       m.setText(n.id === ruf ? "!" : asks.has(n.id) ? "!" : odd.has(n.id) ? "?" : "+").setColor(n.id === ruf ? "#b9c8ff" : urgent ? "#e0705f" : asks.has(n.id) ? "#d9c56a" : odd.has(n.id) ? "#8aa89b" : "#a7e3a0").setVisible(true);

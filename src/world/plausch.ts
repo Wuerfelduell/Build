@@ -37,7 +37,7 @@ export class Plausch {
     this.wem = n;
     this.bis = time + 2600 + text.length * 45;
     this.blase = this.scene.add.text(n.sprite.x, n.sprite.y - n.sprite.displayHeight - 14, text, {
-      fontFamily: "Georgia, serif", fontSize: "7px", color: text.startsWith("(") ? "#8aa89b" : "#e8eedf", fontStyle: text.startsWith("(") ? "italic" : "normal",
+      fontFamily: "\"Pixelify Sans\", Georgia, serif", fontSize: "7px", color: text.startsWith("(") ? "#8aa89b" : "#e8eedf", fontStyle: text.startsWith("(") ? "italic" : "normal",
       backgroundColor: "#0c120ecc", padding: { x: 3, y: 2 }, wordWrap: { width: 110 }, align: "center", resolution: 4,
     }).setOrigin(0.5, 1).setDepth(DEPTH.ui - 1);
     this.frei(this.blase);
