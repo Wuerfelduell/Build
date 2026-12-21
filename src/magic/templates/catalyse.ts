@@ -1,9 +1,7 @@
 // CATALYSE templates (MAGIC.md 6.5): tag-keyed rules that fire once per brew.
 import { LAW_TAGS } from "../grammar/tags.ts";
-import type { BrewState, Template } from "./types.ts";
-import { awake, axisName, num, pole, str, tagName, tagsUpTo } from "./util.ts";
-
-const hasTag = (s: BrewState, tag: string) => s.exp.steps.some((st) => s.world.materials.find((m) => m.id === st.material)?.tags.includes(tag as never));
+import type { Template } from "./types.ts";
+import { hasTag, awake, axisName, num, pole, str, tagName, tagsUpTo } from "./util.ts";
 
 export const catalyst: Template = {
   id: "catalyst", stage: "catalyse", name: "Katalysator", difficulty: 2, minRing: 1,

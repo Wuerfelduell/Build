@@ -6,7 +6,7 @@
 // A mutant no experiment can tell apart from the truth is fine if it also predicts the same request-relevant
 // outcomes (it is "equivalent for play"); otherwise the world is ambiguous and rejected. A law whose removal
 // changes nothing at all is dead and removed from the world.
-import { brew } from "../engine/brew.ts";
+import { prepareBrewer } from "../engine/brew.ts";
 import { experimentSpace } from "../engine/space.ts";
 import { lampHolds, lampNights, lampOK } from "../engine/lamp.ts";
 export { experimentSpace, lampOK };
@@ -90,7 +90,68 @@ export function mutants(world: World, ring: number, rng: Rng = stream(world.seed
   return out;
 }
 
-type Seen = { obs: string; rel: string };
+type Seen = { obs: string; rel: string; outcome: Outcome };
+type Hypothesis = Mutant & { look: (e: Experiment, actual: Seen) => Seen };
+
+// Only conditions on the input itself can rule a law out before brewing. In particular a timeGate
+// can change the active set before any stage is run, so it always goes through the full check.
+function canApply(law: Law, e: Experiment): boolean {
+  const p = law.params;
+  switch (law.template) {
+    case "processShift": case "processInvert": case "processAmplify":
+      return e.steps.some((step) => step.process === p.process);
+    case "weatherLaw": return e.cond.weather === p.weather;
+    case "moonLaw": return e.cond.moon === p.moon;
+    case "timeShift": case "fogCall": return e.cond.phase === p.phase;
+    case "vesselMute": case "vesselAmplify": return e.vessel === p.vessel;
+    case "heatLaw": return e.heat === p.heat;
+    case "doseCeiling": return e.steps.some((step) => step.dose > (p.max as number));
+    case "crowding": return e.steps.length > (p.n as number);
+    case "lastSeals": return e.steps.length >= 2;
+    default: return true;
+  }
+}
+
+// Mutants never change the axes, the channel mapping or a signature's sign text. For the same
+// experiment these are all inputs to observe/obsKey and relevantKey that can differ.
+function sameReading(a: Outcome, b: Outcome): boolean {
+  if (a.effect?.id !== b.effect?.id || a.effect?.potency !== b.effect?.potency ||
+      a.warning !== b.warning || a.backfire?.severe !== b.backfire?.severe ||
+      a.backfire?.text !== b.backfire?.text || a.fogCall !== b.fogCall ||
+      a.signs.length !== b.signs.length || a.sideEffects.length !== b.sideEffects.length) return false;
+  for (let i = 0; i < a.essence.length; i++) if (a.essence[i] !== b.essence[i]) return false;
+  for (let i = 0; i < a.signs.length; i++) if (a.signs[i] !== b.signs[i]) return false;
+  for (let i = 0; i < a.sideEffects.length; i++) {
+    if (a.sideEffects[i]![0] !== b.sideEffects[i]![0] || a.sideEffects[i]![1] !== b.sideEffects[i]![1]) return false;
+  }
+  return true;
+}
+
+function comparisons(truth: World, ring: number) {
+  const brewTruth = prepareBrewer(truth, ring);
+  const cache = new Map<Experiment, Seen>();
+  const describe = (world: World, e: Experiment, outcome: Outcome): Seen => ({
+    outcome, obs: obsKey(observe(world, e, outcome, { ring, knownEffects: "all" })), rel: relevantKey(outcome),
+  });
+  function t(e: Experiment): Seen {
+    let seen = cache.get(e);
+    if (!seen) cache.set(e, seen = describe(truth, e, brewTruth(e)));
+    return seen;
+  }
+  function hypothesis(m: Mutant): Hypothesis {
+    const before = m.kind === "law-param" || m.kind === "law-absent" ? truth.laws.find((l) => l.id === m.target) : undefined;
+    const after = m.kind === "law-added" ? m.world.laws.at(-1) :
+      m.kind === "law-param" ? m.world.laws.find((l) => l.id === m.target) : undefined;
+    const brewOther = prepareBrewer(m.world, ring);
+    return { ...m, look(e, actual) {
+      if (m.kind === "material" && !e.steps.some((step) => step.material === m.target)) return actual;
+      if ((before || after) && !(before && canApply(before, e)) && !(after && canApply(after, e))) return actual;
+      const o = brewOther(e);
+      return sameReading(actual.outcome, o) ? actual : describe(m.world, e, o);
+    } };
+  }
+  return { t, hypothesis, brewTruth };
+}
 
 /** Checks one ring of a world. */
 export function identifyRing(input: World, ring = 0, opts: { bots?: boolean } = {}): { world: World; report: RingReport } {
@@ -99,10 +160,6 @@ export function identifyRing(input: World, ring = 0, opts: { bots?: boolean } = 
   const reasons: string[] = [];
   const rng = stream(world.seed, `bot-${ring}`);
   const space = experimentSpace(world, ring);
-  const look = (w: World, e: Experiment): Seen => {
-    const o = brew(w, e, { ring });
-    return { obs: obsKey(observe(w, e, o, { ring, knownEffects: "all" })), rel: relevantKey(o) };
-  };
   // Fail fast: lamp and effects are cheap to check and decide most failed rolls (dead laws never change an outcome)
   if (opts.bots !== false && !ringFeasible(world, ring)) {
     const reasons = ["keine Nebellaterne baubar oder eine Wirkung unerreichbar"];
@@ -111,29 +168,32 @@ export function identifyRing(input: World, ring = 0, opts: { bots?: boolean } = 
   // Dead laws are removed until none is left (13.4)
   for (let pass = 0; pass < 6; pass++) {
     const truth: World = { ...world, laws: world.laws.filter((l) => l.ring <= ring) };
-    const cache = new Map<Experiment, Seen>();
-    const t = (e: Experiment) => { let s = cache.get(e); if (!s) { s = look(truth, e); cache.set(e, s); } return s; };
+    const { t, hypothesis } = comparisons(truth, ring);
     const dead = truth.laws.filter((law) => law.ring === ring).find((law) => {
       const w2 = { ...truth, laws: truth.laws.filter((l) => l !== law) };
-      return space.every((e) => { const a = look(w2, e); const b = t(e); return a.obs === b.obs && a.rel === b.rel; });
+      const absent = hypothesis({ kind: "law-absent", target: law.id, world: w2 });
+      return space.every((e) => {
+        const b = t(e), a = absent.look(e, b);
+        return a.obs === b.obs && a.rel === b.rel;
+      });
     });
     if (!dead) break;
     removed.push(dead.id);
     world = { ...world, laws: world.laws.filter((l) => l.id !== dead.id && !(l.template === "timeGate" && l.params.law === dead.id)) };
   }
   const truth: World = { ...world, laws: world.laws.filter((l) => l.ring <= ring) };
-  const truthSeen = new Map<Experiment, Seen>();
-  const t = (e: Experiment) => { let s = truthSeen.get(e); if (!s) { s = look(truth, e); truthSeen.set(e, s); } return s; };
+  const { t, hypothesis, brewTruth } = comparisons(truth, ring);
   const order = rng.shuffle(space);
-  const ms = mutants(world, ring);
-  const live: Mutant[] = [];
+  const ms = mutants(world, ring).map(hypothesis);
+  const live: Hypothesis[] = [];
   for (const m of ms) {
     let distinguishable = false;
     let relevantDiff = false;
     for (const e of order) {
-      const s = look(m.world, e);
-      if (s.obs !== t(e).obs) { distinguishable = true; break; }
-      if (s.rel !== t(e).rel) relevantDiff = true;
+      const actual = t(e);
+      const s = m.look(e, actual);
+      if (s.obs !== actual.obs) { distinguishable = true; break; }
+      if (s.rel !== actual.rel) relevantDiff = true;
     }
     if (distinguishable) live.push(m);
     else if (relevantDiff) reasons.push(`mehrdeutig: ${m.kind} ${m.target} sieht gleich aus, wirkt aber anders`);
@@ -141,7 +201,7 @@ export function identifyRing(input: World, ring = 0, opts: { bots?: boolean } = 
   // Fog lamp (17.2): a ward fuel that beats the ring's fog front at night must exist
   const front = world.fog.fronts[ring] ?? [];
   const nights = lampNights(truth, ring);
-  const lamp = front.some((f) => f !== 0) && space.some((e) => e.cond.phase === "night" && lampOK(brew(truth, { ...e, cond: { ...e.cond, weather: "clear", moon: "new" } }, { ring }), front, ring) && lampHolds(truth, ring, e, front, nights));
+  const lamp = front.some((f) => f !== 0) && space.some((e) => e.cond.phase === "night" && lampOK(brewTruth({ ...e, cond: { ...e.cond, weather: "clear", moon: "new" } }), front, ring) && lampHolds(truth, ring, e, front, nights));
   if (!lamp) reasons.push("keine Nebellaterne baubar");
   else {
     const fuels = new Map<string, number>();
@@ -150,10 +210,10 @@ export function identifyRing(input: World, ring = 0, opts: { bots?: boolean } = 
       if (e.cond.phase !== "night") continue;
       const key = e.vessel + ":" + e.steps.map((st) => `${st.material}/${st.process}/${st.dose}`).join(">");
       if (fuels.has(key)) continue;
-      if (lampOK(brew(truth, { ...e, cond: { ...e.cond, weather: "clear", moon: "new" } }, { ring }), front, ring) && lampHolds(truth, ring, e, front, nights)) {
+      if (lampOK(brewTruth({ ...e, cond: { ...e.cond, weather: "clear", moon: "new" } }), front, ring) && lampHolds(truth, ring, e, front, nights)) {
         fuels.set(key, e.steps.length);
         // A keeper mostly brews by day: the lamp re-brews its fuel at night, so the day brew only must not backfire
-        if (!brew(truth, { ...e, cond: { ...e.cond, phase: "day", weather: "clear", moon: "new" } }, { ring }).backfire) dayFuel = true;
+        if (!brewTruth({ ...e, cond: { ...e.cond, phase: "day", weather: "clear", moon: "new" } }).backfire) dayFuel = true;
       }
     }
     if (!dayFuel) reasons.push("kein Laternen-Brennstoff, der sich bei Tag brauen lässt");
@@ -163,25 +223,25 @@ export function identifyRing(input: World, ring = 0, opts: { bots?: boolean } = 
   }
   // Every effect of the ring must be reachable
   for (const sig of truth.effects.filter((s) => s.ring === ring)) {
-    if (!space.some((e) => brew(truth, e, { ring }).effect?.id === sig.effect)) reasons.push(`Wirkung ${sig.effect} unerreichbar`);
+    if (!space.some((e) => brewTruth(e).effect?.id === sig.effect)) reasons.push(`Wirkung ${sig.effect} unerreichbar`);
   }
   const sample = order.slice(0, 300);
   const laws: LawScore[] = truth.laws.filter((l) => l.ring === ring).map((law) => {
     const absent = ms.find((m) => m.kind === "law-absent" && m.target === law.id)!;
-    const revealRate = sample.filter((e) => look(absent.world, e).obs !== t(e).obs).length / sample.length;
+    const revealRate = sample.filter((e) => { const b = t(e); return absent.look(e, b).obs !== b.obs; }).length / sample.length;
     return { id: law.id, effort: 0, pinnedAt: 0, revealRate };
   });
   let apprentice = 0, scholar = 0, fool = 0;
   if (opts.bots !== false) {
-    const ap = runBot("apprentice", truth, live, space, ring, rng, look, t);
+    const ap = runBot("apprentice", live, space, rng, t);
     apprentice = ap.steps;
     for (const l of laws) {
       const s = ap.lawStats.get(l.id);
       (l as { effort: number }).effort = s?.effort ?? 0;
       (l as { pinnedAt: number }).pinnedAt = s?.pinnedAt ?? 0;
     }
-    scholar = runBot("scholar", truth, live, space, ring, rng, look, t).steps;
-    fool = runBot("fool", truth, live, space, ring, rng, look, t).steps;
+    scholar = runBot("scholar", live, space, rng, t).steps;
+    fool = runBot("fool", live, space, rng, t).steps;
     if (apprentice < 0) reasons.push("der Lehrling wird nicht fertig");
     for (const l of laws) {
       if (l.effort > TUNING.lawWindow[1] + ring * 5) reasons.push(`${l.id} braucht zu viele Versuche (${l.effort})`);
@@ -190,11 +250,9 @@ export function identifyRing(input: World, ring = 0, opts: { bots?: boolean } = 
   return { world, report: { ok: reasons.length === 0, reasons, apprentice, scholar, fool, laws, removedLaws: removed, mutants: ms.length, lamp } };
 }
 
-type Look = (w: World, e: Experiment) => Seen;
-
 /** Apprentice: single materials first, then doses, vessels, pairs, other hours. Scholar: max entropy. Fool: random. */
-function runBot(kind: "apprentice" | "scholar" | "fool", truth: World, live: readonly Mutant[], space: readonly Experiment[], ring: number, rng: Rng, look: Look, t: (e: Experiment) => Seen) {
-  let hyps = live.map((m) => m);
+function runBot(kind: "apprentice" | "scholar" | "fool", live: readonly Hypothesis[], space: readonly Experiment[], rng: Rng, t: (e: Experiment) => Seen) {
+  let hyps = [...live];
   const lawStats = new Map<string, { effort: number; pinnedAt: number }>();
   const cap = 200;
   const queue = kind === "apprentice" ? apprenticeOrder(space, rng) : [];
@@ -207,8 +265,8 @@ function runBot(kind: "apprentice" | "scholar" | "fool", truth: World, live: rea
       e = queue[qi % queue.length]!;
       for (let k = 0; k < queue.length; k++, qi++) {
         const c = queue[qi % queue.length]!;
-        const seenC = t(c).obs;
-        if (hyps.some((h) => look(h.world, c).obs !== seenC)) { e = c; qi++; break; }
+        const seenC = t(c);
+        if (hyps.some((h) => h.look(c, seenC).obs !== seenC.obs)) { e = c; qi++; break; }
       }
     } else if (kind === "fool") {
       e = space[rng.int(0, space.length - 1)]!;
@@ -217,8 +275,9 @@ function runBot(kind: "apprentice" | "scholar" | "fool", truth: World, live: rea
       for (let i = 0; i < 30; i++) {
         const c = space[rng.int(0, space.length - 1)]!;
         const groups = new Map<string, number>();
-        groups.set(t(c).obs, 1);
-        for (const h of hyps) { const k = look(h.world, c).obs; groups.set(k, (groups.get(k) ?? 0) + 1); }
+        const seenC = t(c);
+        groups.set(seenC.obs, 1);
+        for (const h of hyps) { const k = h.look(c, seenC).obs; groups.set(k, (groups.get(k) ?? 0) + 1); }
         let sc = 0;
         const n = hyps.length + 1;
         for (const g of groups.values()) sc -= (g / n) * Math.log2(g / n);
@@ -226,12 +285,14 @@ function runBot(kind: "apprentice" | "scholar" | "fool", truth: World, live: rea
       }
       e = best;
     }
-    const seen = t(e).obs;
-    const before = hyps;
-    hyps = hyps.filter((h) => look(h.world, e).obs === seen);
+    const seen = t(e);
+    const touched = new Set<string>();
+    hyps = hyps.filter((h) => {
+      if (h.look(e, seen).obs === seen.obs) return true;
+      if (kind === "apprentice" && (h.kind === "law-absent" || h.kind === "law-param")) touched.add(h.target);
+      return false;
+    });
     if (kind === "apprentice") {
-      const killed = before.filter((h) => !hyps.includes(h));
-      const touched = new Set(killed.filter((h) => h.kind !== "material" && h.kind !== "signature" && h.kind !== "law-added").map((h) => h.target));
       for (const id of touched) {
         const s = lawStats.get(id) ?? { effort: 0, pinnedAt: 0 };
         s.effort++;

@@ -1,7 +1,7 @@
 // The fog (MAGIC.md 16, 17): a front vector per ring that lamps must cancel. Generated after the ring's laws, and a
 // front is only chosen if a lamp fuel brewable with that ring's materials and vessels holds it on every night it can
 // face (all weathers and moons that the ring's laws react to). Solvability is built in, not hoped for.
-import { brew } from "../engine/brew.ts";
+import { prepareBrewer } from "../engine/brew.ts";
 import { lampHolds, lampNights, lampOK } from "../engine/lamp.ts";
 import { experimentSpace } from "../engine/space.ts";
 import { vesselById } from "../grammar/vessels.ts";
@@ -10,10 +10,10 @@ import type { Experiment, World } from "../types.ts";
 
 /** Night experiments that could fuel a lamp in this ring (a ward strong enough under clear skies and a new moon). */
 export function lampCandidates(world: World, ring: number): Experiment[] {
-  const truth: World = { ...world, laws: world.laws.filter((l) => l.ring <= ring) };
+  const brew = prepareBrewer(world, ring);
   return experimentSpace(world, ring).filter((e) => {
     if (e.cond.phase !== "night") return false;
-    const o = brew(truth, { ...e, cond: { ...e.cond, weather: "clear", moon: "new" } }, { ring });
+    const o = brew({ ...e, cond: { ...e.cond, weather: "clear", moon: "new" } });
     return !!o.effect && o.effect.id === "ward" && o.effect.potency >= ring + 1 && !o.backfire;
   });
 }
@@ -35,18 +35,18 @@ export function genFront(rng: Rng, world: World, ring: number, rings = 4): numbe
     f[fogAxis] = 2;
     return f;
   }
-  const truth: World = { ...world, laws: world.laws.filter((l) => l.ring <= r) };
+  const brew = prepareBrewer(world, r);
   const nights = lampNights(world, r);
   const fuels = lampCandidates(world, r);
   for (let n = want; n >= 1; n--) {
     for (let tries = 0; tries < 40; tries++) {
       const f = new Array<number>(axes.length).fill(0);
       for (const a of rng.shuffle(awake).slice(0, n)) f[a] = rng.pick([1, -1]) * (ring === 0 ? 2 : rng.int(1, cap));
-      if (fuels.some((e) => lampOK(brew(truth, { ...e, cond: { ...e.cond, weather: "clear", moon: "new" } }, { ring: r }), f, r) && lampHolds(world, r, e, f, nights))) return f;
+      if (fuels.some((e) => lampOK(brew({ ...e, cond: { ...e.cond, weather: "clear", moon: "new" } }), f, r) && lampHolds(world, r, e, f, nights))) return f;
     }
     // Built from a fuel: take its essence on n of its awake axes (weakest across all nights, so every night holds)
     for (const e of rng.shuffle(fuels).slice(0, 60)) {
-      const seen = nights.map((cond) => brew(truth, { ...e, cond }, { ring: r }).essence);
+      const seen = nights.map((cond) => brew({ ...e, cond }).essence);
       const usable = awake.filter((a) => seen.every((ess) => ess[a] !== 0 && Math.sign(ess[a]!) === Math.sign(seen[0]![a]!)));
       if (usable.length < n) continue;
       const f = new Array<number>(axes.length).fill(0);
@@ -59,7 +59,7 @@ export function genFront(rng: Rng, world: World, ring: number, rings = 4): numbe
   }
   // Last resort: every fuel that holds is a pure ward. Then the fog presses on the ward's own axis (a stronger ward)
   if (ward >= 0) for (const e of rng.shuffle(fuels).slice(0, 60)) {
-    const seen = nights.map((cond) => brew(truth, { ...e, cond }, { ring: r }).essence[ward]!);
+    const seen = nights.map((cond) => brew({ ...e, cond }).essence[ward]!);
     if (seen.some((v) => v === 0 || Math.sign(v) !== Math.sign(seen[0]!))) continue;
     const f = new Array<number>(axes.length).fill(0);
     f[ward] = -Math.sign(seen[0]!) * Math.max(1, Math.min(cap, ...seen.map(Math.abs)));
@@ -72,30 +72,36 @@ export function genFront(rng: Rng, world: World, ring: number, rings = 4): numbe
 /** Can this ring work at all? A lamp fuel that holds every night (genFront builds a front from it),
  * and every effect of the ring brewable. Cheap (one sweep of the experiment space); used while picking laws. */
 export function ringFeasible(world: World, ring: number, lastRing = 3): boolean {
-  const truth: World = { ...world, laws: world.laws.filter((l) => l.ring <= ring) };
+  const brew = prepareBrewer(world, ring);
   const space = experimentSpace(world, ring);
   const need = new Set(world.effects.filter((s) => s.ring === ring).map((s) => s.effect));
-  for (const e of space) { if (!need.size) break; const id = brew(truth, e, { ring }).effect?.id; if (id) need.delete(id); }
+  for (const e of space) { if (!need.size) break; const id = brew(e).effect?.id; if (id) need.delete(id); }
   if (need.size) return false;
   // A fuel that holds every night always carries the ward's axis, so genFront can at least build a front there
   const nights = lampNights(world, ring);
+  // Keep the separate space stream used by lampCandidates. Stop at the first viable fuel.
+  // The nights always include clear/new, so this also tests the original candidate condition.
   const zero = new Array<number>(world.axes.length).fill(0);
-  if (!lampCandidates(world, ring).some((e) => lampHolds(world, ring, e, zero, nights))) return false;
-  return ring < lastRing || borderFeasible(world, ring, truth, space, nights);
+  if (!experimentSpace(world, ring).some((e) => {
+    if (e.cond.phase !== "night") return false;
+    const cap = vesselById(e.vessel).capacity;
+    return nights.every((cond) => lampOK(brew({ ...e, cond }), zero, ring, cap));
+  })) return false;
+  return ring < lastRing || borderFeasible(world, ring, brew, space, nights);
 }
 
 /** The fog border after the last ring (game/nebel.ts grenzFront): some ward fuel must carry the fog's own axis and hold
  * a front on it (strength 1, potency 1) on every night. Checked with the last ring, so that ring rerolls if it can't. */
-function borderFeasible(world: World, ring: number, truth: World, space: readonly Experiment[], nights: ReturnType<typeof lampNights>): boolean {
+function borderFeasible(world: World, ring: number, brew: ReturnType<typeof prepareBrewer>, space: readonly Experiment[], nights: ReturnType<typeof lampNights>): boolean {
   const fogAxis = world.fog.axis;
   return space.some((e) => {
     if (e.cond.phase !== "night" || e.probe) return false;
-    const o = brew(truth, { ...e, cond: { ...e.cond, weather: "clear", moon: "new" } }, { ring });
+    const o = brew({ ...e, cond: { ...e.cond, weather: "clear", moon: "new" } });
     const v = o.essence[fogAxis]!;
     if (o.effect?.id !== "ward" || o.backfire || v === 0) return false;
     const f = new Array<number>(world.axes.length).fill(0);
     f[fogAxis] = -Math.sign(v);
     const cap = vesselById(e.vessel).capacity;
-    return nights.every((cond) => lampOK(brew(truth, { ...e, cond }, { ring }), f, 0, cap));
+    return nights.every((cond) => lampOK(brew({ ...e, cond }), f, 0, cap));
   });
 }

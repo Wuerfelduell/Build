@@ -1,6 +1,6 @@
 // INTERACT templates (MAGIC.md 6.3): laws that relate axes to each other on the summed essence.
 import type { Template } from "./types.ts";
-import { awake, axisName, num, pairsOf, pole, sgn, str, tagName } from "./util.ts";
+import { hasTag, awake, axisName, num, pairsOf, pole, sgn, str, tagName } from "./util.ts";
 
 const THRESHOLD_SIGNS = ["es beginnt zu leuchten", "ein Ton steigt auf und bricht ab", "der Rand beschlägt", "ein Ring bildet sich an der Oberfläche", "es riecht plötzlich nach Gewitter", ""];
 
@@ -80,12 +80,15 @@ export const dominance: Template = {
   id: "dominance", stage: "interact", name: "Vorherrschaft", difficulty: 3, minRing: 1,
   generate: () => ({}),
   apply(s) {
-    const nz = s.essence.map((v, i) => [Math.abs(v), i] as const).filter(([v, i]) => v > 0 && !s.world.axes[i]!.hidden);
-    if (nz.length < 2) return false;
-    const max = Math.max(...nz.map(([v]) => v));
-    const min = Math.min(...nz.map(([v]) => v));
-    if (max === min || nz.filter(([v]) => v === min).length > 1) return false;
-    const weakest = nz.find(([v]) => v === min)![1];
+    let weakest = -1, min = Infinity, tied = false, count = 0;
+    for (let i = 0; i < s.essence.length; i++) {
+      const v = Math.abs(s.essence[i]!);
+      if (v === 0 || s.world.axes[i]!.hidden) continue;
+      count++;
+      if (v < min) { min = v; weakest = i; tied = false; }
+      else if (v === min) tied = true;
+    }
+    if (tied || count < 2) return false;
     s.essence[weakest] = 0;
     return true;
   },
@@ -101,7 +104,7 @@ export const transmutation: Template = {
     return { a: ax[0]!, b: ax[1]!, tag: rng.pick(["salt", "metal", "ash", "bone", "liquid", "organic"]) };
   },
   apply(s, p) {
-    if (!s.exp.steps.some((st) => s.world.materials.find((m) => m.id === st.material)?.tags.includes(str(p, "tag") as never))) return false;
+    if (!hasTag(s, str(p, "tag"))) return false;
     const a = num(p, "a"), b = num(p, "b");
     if (s.essence[a] === 0) return false;
     s.essence[b]! += s.essence[a]!;

@@ -1,11 +1,9 @@
 // npm run tempo -- [seeds=10] [--festhalten]. Only the first run may create the reference.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { fork } from "node:child_process";
 import { generateSolvableWorld } from "../src/magic/solver/identify.ts";
-import { tempoHash } from "./tempo-hash.ts";
+import { tempoHash, measureInChild, type Measurement } from "./tempo-hash.ts";
 
 const fixture = new URL("../tests/fixtures/tempo-hashes.json", import.meta.url);
-type Measurement = { seed: string; hash: string; ms: number; cpuMs?: number; rings: number[] };
 type Reference = { node: string; jobs: number; seeds: Measurement[] };
 
 function measure(seed: string): Measurement {
@@ -72,16 +70,7 @@ async function main() {
     async function run() {
       while (todo.length) {
         const seed = todo.shift()!;
-        const row = await new Promise<Measurement>((resolve, reject) => {
-          const child = fork(new URL(import.meta.url), [seed]);
-          let result: Measurement | undefined;
-          child.on("error", reject);
-          child.on("message", (msg) => { result = msg as Measurement; });
-          child.on("exit", (code) => {
-            if (code === 0 && result) resolve(result);
-            else reject(new Error(seed + " abgebrochen"));
-          });
-        });
+        const row = await measureInChild(seed);
         check(row);
       }
     }

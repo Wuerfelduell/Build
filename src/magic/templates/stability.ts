@@ -1,10 +1,8 @@
 // STABILITY templates (MAGIC.md 6.6). Capacity itself is grammar (per vessel), done by the engine.
 import { LAW_TAGS } from "../grammar/tags.ts";
 import { PHASES } from "../grammar/invariants.ts";
-import type { BrewState, Template } from "./types.ts";
-import { awake, axisName, num, pairsOf, phaseName, pole, str, tagName, tagsUpTo } from "./util.ts";
-
-const hasTag = (s: BrewState, tag: string) => s.exp.steps.some((st) => s.world.materials.find((m) => m.id === st.material)?.tags.includes(tag as never));
+import type { Template } from "./types.ts";
+import { hasTag, awake, axisName, num, pairsOf, phaseName, pole, str, tagName, tagsUpTo } from "./util.ts";
 
 export const taboo: Template = {
   id: "taboo", stage: "stability", name: "Tabu", difficulty: 2, minRing: 1,

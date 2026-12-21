@@ -1,12 +1,10 @@
 // PREPARE templates (MAGIC.md 6.1): processes change each step's vector before mixing.
 import { PROCESSES_BY_RING } from "../grammar/invariants.ts";
 import { LAW_TAGS } from "../grammar/tags.ts";
-import type { World } from "../types.ts";
 import type { Template } from "./types.ts";
-import { awake, axisName, cap, num, processName, str, tagName, tagsUpTo } from "./util.ts";
+import { materialOf, awake, axisName, cap, num, processName, str, tagName, tagsUpTo } from "./util.ts";
 
 const procs = (ring: number) => (PROCESSES_BY_RING[Math.min(ring, PROCESSES_BY_RING.length - 1)] ?? []).filter((p) => p !== "none");
-const stepTags = (w: World, material: string) => w.materials.find((m) => m.id === material)?.tags ?? [];
 
 export const processInvert: Template = {
   id: "processInvert", stage: "prepare", name: "Umkehr durch Zubereitung", difficulty: 3, minRing: 1,
@@ -54,7 +52,7 @@ export const processAmplify: Template = {
   apply(s, p) {
     let fired = false;
     s.exp.steps.forEach((st, i) => {
-      if (st.process !== str(p, "process") || !stepTags(s.world, st.material).includes(str(p, "tag") as never)) return;
+      if (st.process !== str(p, "process") || !materialOf(s, st.material)?.tags.includes(str(p, "tag") as never)) return;
       s.parts[i] = s.parts[i]!.map((v) => v * 2);
       fired = s.parts[i]!.some((v) => v !== 0) || fired;
     });

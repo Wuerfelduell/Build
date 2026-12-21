@@ -1,6 +1,6 @@
 // Template interface (MAGIC.md 6.8). A law is data ({ template, params }); its template gives it meaning.
 import type { Rng } from "../rng.ts";
-import type { Experiment, Params, Stage, World } from "../types.ts";
+import type { Experiment, Material, Params, Stage, World } from "../types.ts";
 
 export type BrewState = {
   /** Per step, after dose (prepare and mix stages work on these). */
@@ -9,6 +9,7 @@ export type BrewState = {
   essence: number[];
   readonly exp: Experiment;
   readonly world: World;
+  readonly materials?: ReadonlyMap<string, Material>;
   /** Dominant axis of step 1, set at the end of mix. */
   aspect: number | null;
   /** If a mix law says only signatures on the aspect axis may resolve. */

@@ -1,7 +1,7 @@
 // MIX templates (MAGIC.md 6.2): order and doses. The additive base sum is grammar, done by the engine.
 import { LAW_TAGS } from "../grammar/tags.ts";
 import type { Template } from "./types.ts";
-import { awake, axisName, num, str, tagName, tagsUpTo, trunc } from "./util.ts";
+import { materialOf, awake, axisName, num, str, tagName, tagsUpTo, trunc } from "./util.ts";
 
 export const firstSetsAspect: Template = {
   id: "firstSetsAspect", stage: "mix", name: "Das Erste bestimmt", difficulty: 3, minRing: 1,
@@ -32,7 +32,7 @@ export const doseCeiling: Template = {
   apply(s, p) {
     let fired = false;
     s.exp.steps.forEach((st, i) => {
-      const m = s.world.materials.find((x) => x.id === st.material);
+      const m = materialOf(s, st.material);
       if (!m?.tags.includes(str(p, "tag") as never) || st.dose <= num(p, "max")) return;
       s.parts[i] = m.vec.map((v) => v * num(p, "max"));
       fired = true;
