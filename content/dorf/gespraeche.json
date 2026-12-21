@@ -186,6 +186,28 @@
       ]
     }
   },
+  "bewohner:hedwig-saumer": {
+    "thema": "Fragen, wie lange sie fort war",
+    "beichte": "Du weißt doch, wie die Stufe am Rain gewackelt hat? Ich hab dem Boten aufgemacht, er hat noch den Fuß draufgestellt. Dann war ich im Weißen. Wie ich wieder rauskomm, hab ich den Griff in der Hand und drunter den Zettel, niemand daheim. Du glaubst mir doch, dass ich da war?",
+    "abwehr": "Gestern war's, Nachbar, dein Schürzenband ist dir über den Kies geschleift, soll ich dir noch die Farbe sagen?",
+    "erzaehlt": {
+      "die-elle": "Weißt noch, wie ich der Gerlinde die Elle abgesägt hab, bloß für den Vorhang?",
+      "die-schublade": "Die Ottilie hat meinen Namen aus ihrem Buch vorgelesen und dann hat sie mich gefragt, ob ich die Frau gekannt hab.",
+      "der-zettel": "Ich hab dem Mann selber aufgemacht, der mir bescheinigt hat, es sei keiner zu Hause."
+    },
+    "abschluss": "Hedwig legt dir den Messinggriff in die Hand und verschwindet hinter der Tuchwand. Du klopfst. „Wer ist da?“ Zum ersten Mal wartet sie, bis du deinen Namen gesagt hast, ehe sie dich hereinlässt.",
+    "ruf": {
+      "wecken": [
+        "Hedwig beugt sich zu deinem Ohr. „Wir haben doch gesagt, wir machen dem nimmer auf.“ Dann tastet sie am Pfahl nach einer Klinke.",
+        "„Da war doch unsere Gasse, weißt noch?“ Du legst Hedwig die Hand über die Augen und sie lehnt sich schwer gegen dich.",
+        "Ein Faden spannt sich von Hedwigs Mund bis zu deinem Knopf. „Den hast du mir gestern schon abgebissen, gelt?“"
+      ],
+      "vergessen": [
+        "Am Morgen fragt Hedwig dich, ob du den Weg zur Werkstatt kennst. Deine Antwort hört sie höflich an und geht bei der nächsten Tür fragen.",
+        "Hedwig grüßt jedes Gesicht am Brunnen mit einer alten Geschichte. Vor dir wird sie still und zieht den Korb an sich."
+      ]
+    }
+  },
   "_zurufe": {
     "_info": "Kurze Zurufe im Vorbeigehen (Sprechblase über dem Kopf). Die Leute sagen Meister oder du. Nach Vertrauen sortiert, nachts eigene.",
     "kalt": [
@@ -718,6 +740,27 @@
       "Um Mitternacht bläst der Müllerbursch am Trog Luftblasen in ein leeres Stück Sackleinwand.",
       "Wo Ulrich nachts am Brunnen steht, läuft dir bei jedem dumpfen Schlag Wasser in die Schuhe.",
       "Beim Brunnen hörst du nachts einen Riemen auf Holz klatschen, und der Müllerbursch duckt sich darunter weg."
+    ],
+    "bewohner:hedwig-saumer#die-elle": [
+      "In der Schänke liegen früh vor Hedwig zwei Messer, deren Spitzen sich mit dem Tisch mitbewegen.",
+      "Vor dem Frühstück zieht in der Schänke ein Tuch unter Hedwigs Hand von selber den Bauch ein.",
+      "Beim ersten Hahnenschrei fällt aus dem Schankraum ein schmaler Schatten quer über Hedwigs Schoß wie ein Gitterstab.",
+      "Im Frühlicht siehst du vor der Wirtin einen gedeckten Tisch, unter dem Hedwig eine zweite Kante abtastet.",
+      "Wenn die Weberin früh in die Schänke tritt, knackt es im Holz und alle Teller rücken zusammen."
+    ],
+    "bewohner:hedwig-saumer#die-schublade": [
+      "Mittags ruft jemand aus dem obersten Fach der Krämerin nach der Weberin.",
+      "Am hellen Tag zeichnet sich hinter Hedwig im Laden eine Wand mit aufgemalten Disteln ab.",
+      "Vor Ottilies Regal hält Hedwig mittags den Kopf schief und aus ihrem Ohr rieseln Späne.",
+      "Wenn die Weberin tagsüber einkauft, kratzt etwas hinter der Ladentheke so tief, dass Hedwig in die Hocke gehen muss.",
+      "Über Hedwigs Schulter siehst du mittags im Laden einen offenen Spalt, aus dem es nach Birnen riecht."
+    ],
+    "bewohner:hedwig-saumer#der-zettel": [
+      "Nachts bittet eine fremde Stimme bei Hedwig um Einlass und gleich darauf ums Herauslassen.",
+      "An der Tuchwand der Weberin läuft nachts ein Messingglanz von Türhöhe bis in den Boden.",
+      "Wo Hedwig schläft, schlägt mitten in der Nacht etwas Flaches gegen die Innenseite des Vorhangs.",
+      "Durch Hedwigs Wände siehst du im Mondlicht eine Hand nach einem Schlüssel fischen, immer auf der falschen Seite.",
+      "Wenn du nachts bei der Weberin vorbeigehst, klebt dir ein winziger dreieckiger Schnipsel am Gaumen."
     ]
   }
 }

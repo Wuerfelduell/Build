@@ -145,6 +145,12 @@
       "kind": "feud",
       "strength": 3,
       "note": "Dem Karg sein Maß kauft dir die halbe Gasse ab. Ich verkauf ihm das Wasser, das beim Nachmessen unten fehlt."
+    },
+    {
+      "to": "bewohner:hedwig-saumer",
+      "kind": "feud",
+      "strength": 4,
+      "note": "Saumer will mir ein Fach abkaufen. Den Schlüssel dazu hatte sie schon dabei, die Rechnung für den Schlüssel hab ich aber auch noch."
     }
   ],
   "trust": 5,

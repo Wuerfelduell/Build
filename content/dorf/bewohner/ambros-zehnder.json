@@ -146,6 +146,12 @@
       "kind": "feud",
       "strength": 2,
       "note": "Der Schreiber setzt hinter jedes „Hier ruht“ auf seiner Liste ein Fragezeichen. Ambros hat ihn mit der Liste vom Friedhof gejagt."
+    },
+    {
+      "to": "bewohner:hedwig-saumer",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Die Weberin besteht auf einer eigenen Bank für ihre Gasse. Die Gasse soll mir erst einmal beim Fegen helfen!"
     }
   ],
   "trust": -5,

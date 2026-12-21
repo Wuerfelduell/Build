@@ -167,6 +167,12 @@
       "kind": "owed",
       "strength": 2,
       "note": "Ulrich schmiert die Naben so gut, dass mir mein Karren bald selber in die Schänke fährt. Dann kassier ich für den Stellplatz."
+    },
+    {
+      "to": "bewohner:hedwig-saumer",
+      "kind": "complicity",
+      "strength": 2,
+      "note": "An der Saumer ihrer Elle fehlt ein Stück. Seit ich damit die Würste abmess, krieg ich aus jeder einen Gast mehr satt."
     }
   ],
   "trust": 15,
