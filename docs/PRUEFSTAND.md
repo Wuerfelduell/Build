@@ -19,6 +19,10 @@ auch bei roter Ampel die Berichte. Beide Jobs laufen parallel mit jeweils 14 Min
 
 ## Laufzeiten
 
+Auf GitHub brauchte der erste Kurzlauf ohne Cache 2 min 13 s. Auf die drei
+neuen Testdateien entfielen zusammen rund 12 s. In der CI laufen die Testdateien
+nacheinander, damit die langen Ring-Simulationen genug CPU-Zeit bekommen.
+
 Die lokalen Messungen mit Node 22.22 auf einem stark ausgelasteten Rechner
 dienen zur Orientierung. TypeScript brauchte 76 s, die Dorfprüfung 4,6 s und
 die elf Kunstbereiche zusammen 75 s. Der Vitest-Ausgangslauf dauerte 15 min

@@ -21,15 +21,26 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+        id: installation
       - name: TypeScript prüfen
         run: npx tsc --noEmit
       - name: Tests ausführen
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' }}
+        # Ring-Simulationen blockieren den Worker synchron. Konkurrenz um
+        # CPU-Zeit kann die Ergebnisübertragung über das RPC-Limit treiben.
+        env:
+          VITEST_MIN_FORKS: '1'
+          VITEST_MAX_FORKS: '1'
+          NODE_OPTIONS: --max-semi-space-size=64
         run: npx vitest run
       - name: Dorf und Textbank prüfen
+        if: ${{ !cancelled() }}
         run: node src/dorf/check-cli.ts
       - name: Pillow installieren
+        if: ${{ !cancelled() }}
         run: python3 -m pip install Pillow
       - name: Alle Kunstbereiche prüfen
+        if: ${{ !cancelled() }}
         shell: python
         run: |
           import json, subprocess
@@ -44,7 +55,7 @@ jobs:
           if failed:
               raise SystemExit('Fehler in ' + ', '.join(failed))
       - name: Geschichte prüfen
-        if: hashFiles('tools/geschichte-check.ts') != ''
+        if: ${{ !cancelled() && hashFiles('tools/geschichte-check.ts') != '' }}
         run: node --experimental-transform-types --no-warnings tools/geschichte-check.ts
 
   pruefstand-kurz:
@@ -73,9 +84,15 @@ jobs:
           key: pruefstand-${{ steps.welt.outputs.key }}-${{ hashFiles('src/magic/**/*.ts') }}
       - name: Drei Welten durchspielen
         id: bericht
-        run: npm run pruefstand -- 3
+        run: |
+          # Die JSON-Basis bleibt für den Vergleich. Bei einem Abbruch
+          # darf kein altes Markdown als neuer Kurzbericht erscheinen.
+          if [ -f docs/bericht/pruefstand.md ]; then
+            mv docs/bericht/pruefstand.md "$RUNNER_TEMP/vorher.md"
+          fi
+          npm run pruefstand -- 3
       - name: Bericht auch bei roter Ampel hochladen
-        if: always() && steps.bericht.outcome != 'skipped'
+        if: always() && steps.bericht.outcome != 'skipped' && hashFiles('docs/bericht/pruefstand.md') != ''
         uses: actions/upload-artifact@v4
         with:
           name: pruefstand-kurz

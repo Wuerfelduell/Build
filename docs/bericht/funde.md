@@ -1,7 +1,7 @@
 # Funde am Prüfstand
 
-Stand des Spiels `8c8048e`, Generator v9 mit 78 Stoffen. Alle Befunde lassen sich
-auf dem unveränderten Zielzweig nachstellen. Die Kunstprüfungen sind seedunabhängig.
+Stand des Spiels `8c8048e`, Generator v9 mit 78 Stoffen. Die Vergleichsmessung
+auf dem neueren Zielzweig ist gesondert ausgewiesen. Die Kunstprüfungen sind seedunabhängig.
 
 ## PRUEF-9 verliert an der Grenze
 
@@ -23,6 +23,15 @@ anderer Einkaufs- oder Anbauplan zum Sieg führt, bleibt offen.
 21, 25, 22 und 22. Die Prüfung erwartet mindestens ein bezahlbares Rezept im
 Ringbudget. Der aktuelle Münzstand nach Einkäufen kann trotzdem zu niedrig sein.
 Der Bot holt den Rückstand auf und gewinnt an Tag 12.
+
+## PRUEF-1 im Vergleich mit dem erweiterten Zielzweig
+
+Bei `npm run pruefstand -- 3` meldet die CI auf dem gemeinsamen Stand mit
+`8fe2a4a` für PRUEF-1 den Grenzpfad an Tag 9 statt an Tag 8 und 27 statt
+44 Münzen am Ende. Gegenüber dem 20er-Bericht bleibt der erwartete Sieg an
+Tag 12 gleich. Die beiden Abweichungen sind Balancehinweise nach der
+Inhaltserweiterung. Mit `npm run lauf -- PRUEF-1` lassen sich die Entscheidungen
+auf beiden Spielständen nachvollziehen.
 
 ## Trefferbilder aller 15 Wesen
 
