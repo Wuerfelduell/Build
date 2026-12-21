@@ -138,6 +138,12 @@
       "kind": "feud",
       "strength": 2,
       "note": "Veit schiebt sich beim Pfeifen einen losen Zahn gegen die Zunge. Den hab ich schon zweimal in der Hand gehabt."
+    },
+    {
+      "to": "bewohner:salome-gruber",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Salome legt sich zum Einrenken bäuchlings auf die Erde. Von unten kann sie keiner mehr überraschen, sagt sie."
     }
   ],
   "trust": -25,

@@ -152,6 +152,12 @@
       "kind": "feud",
       "strength": 3,
       "note": "Die Weberin besteht auf einer eigenen Bank für ihre Gasse. Die Gasse soll mir erst einmal beim Fegen helfen!"
+    },
+    {
+      "to": "bewohner:salome-gruber",
+      "kind": "complicity",
+      "strength": 2,
+      "note": "Gruber gibt mir die Tugenden in der richtigen Reihenfolge durch. Nur die Demut kommt immer erst, wenn ich schon Amen gesagt hab."
     }
   ],
   "trust": -5,

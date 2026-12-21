@@ -118,6 +118,12 @@
       "kind": "feud",
       "strength": 1,
       "note": "Der Mesner bezeugt auf jedem Grab, der Betreffende ruhe, und brüllt bei der geringsten Nachfrage den ganzen Friedhof wach. Der Schreiber lässt die Frage offen."
+    },
+    {
+      "to": "bewohner:salome-gruber",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Frau Gruber verlangt für jeden Eintrag eine eigene Grube. Dem Antrag auf Erweiterung des Friedhofs liegt ein Plan bei, der mein Bett einschließt."
     }
   ],
   "trust": -30,

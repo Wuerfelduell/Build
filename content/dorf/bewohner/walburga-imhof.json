@@ -157,6 +157,12 @@
       "kind": "owed",
       "strength": 2,
       "note": "Den Hirten hab ich an einer Latte heimgeführt. Jetzt verspricht er mir jeden Morgen ein Lamm, sobald er wieder eins hat."
+    },
+    {
+      "to": "bewohner:salome-gruber",
+      "kind": "owes",
+      "strength": 1,
+      "note": "Salome hat mir einen Spaten geborgt. Beim Umstechen hab ich unter dem Griff den Namen meiner Mutter gefunden. Den geb ich ihr erst nach der Ernte."
     }
   ],
   "trust": 0,

@@ -208,6 +208,28 @@
       ]
     }
   },
+  "bewohner:salome-gruber": {
+    "thema": "Fragen, wer unter den Kreuzen auf ihrer Liste liegt",
+    "beichte": "Gehorsam war ich mein Lebtag. Sechs Zettel vom Gericht hat mir der Bote gebracht, sechsmal hab ich eine Grube gemacht. Eine Weile hat er mich warten lassen, dann hat er gesagt, jetzt wieder zu. Es ist keiner drin gelegen. Das hab ich mit den Füßen geprüft.",
+    "abwehr": "Ordentlich hab ich sie gebettet, jeden auf seinem eigenen Grund, und wenn du einen ausgraben willst, fang mit mir an.",
+    "erzaehlt": {
+      "das-lob": "Ein guter Sänger war der erste, die andern fünf haben sich den Gesang von ihm geliehen.",
+      "der-sechser": "Mein Mann hat den Sechser aufs linke Aug gekriegt, und der Fährmann hat mir ihn zum Wechseln hingehalten.",
+      "die-leerstellen": "Leer hab ich sechs Gruben zugeschaufelt und auf jede hat der Bote bestanden."
+    },
+    "abschluss": "Salome breitet die Liste vor dir aus. Sie nimmt dein Handgelenk und führt deine Feder von einem leeren Grab zum nächsten. „Kein Toter“, liest sie beim ersten. Beim sechsten lässt sie dich allein weiterschreiben.",
+    "ruf": {
+      "wecken": [
+        "Du erwischst Salome beim Ausholen. „Guter Boden war das.“ Langsam löst sie die Hände vom Laternenpfahl. „Wo hast du die Schaufel hingetan?“",
+        "„Zeitlebens hat er mir die Decke weggezogen.“ Salome wird wach und du siehst, wie sie mit den Füßen ein schmales Bett im Reif absteckt.",
+        "Als du Salome ansprichst, legt sie dir die Hand auf die Brust. „Ein stiller Gast warst du. Da drin rührt sich ja noch was.“"
+      ],
+      "vergessen": [
+        "Morgens lehnt dein Spaten wieder an der Werkstatttür. Salome besteht darauf, dass sie sich von fremden Leuten kein Werkzeug leiht.",
+        "Salome geht beim ersten Licht mit dir die Gräber ab. An jedem kennt sie noch eine Geschichte, nur an deinem Namen bleibt sie hängen."
+      ]
+    }
+  },
   "_zurufe": {
     "_info": "Kurze Zurufe im Vorbeigehen (Sprechblase über dem Kopf). Die Leute sagen Meister oder du. Nach Vertrauen sortiert, nachts eigene.",
     "kalt": [
@@ -761,6 +783,27 @@
       "Wo Hedwig schläft, schlägt mitten in der Nacht etwas Flaches gegen die Innenseite des Vorhangs.",
       "Durch Hedwigs Wände siehst du im Mondlicht eine Hand nach einem Schlüssel fischen, immer auf der falschen Seite.",
       "Wenn du nachts bei der Weberin vorbeigehst, klebt dir ein winziger dreieckiger Schnipsel am Gaumen."
+    ],
+    "bewohner:salome-gruber#das-lob": [
+      "Mittags singt in der Kapelle ein Männerchor aus Salomes geschlossenem Mund.",
+      "Wenn Salome tagsüber am Kapelleneingang lehnt, riecht es zwischen den Bänken nach frisch gestochenem Rasen.",
+      "Im hellen Schiff der Kapelle verbeugt sich hinter Salome ein Spaten vor einer leeren Bank.",
+      "Zur Mittagszeit flüstert an der Kapellentür jemand Salome ein gutes Wort für dich ein.",
+      "Als der Mesner mittags den Mund aufmacht, rutscht vor Salome Span um Span aus dem Gesangbuch."
+    ],
+    "bewohner:salome-gruber#der-sechser": [
+      "Im Frühlicht läuft auf dem Friedhof eine blanke Scheibe zwischen Salomes Zehen hindurch.",
+      "Noch vor Sonnenaufgang schließt Salome auf dem Friedhof abwechselnd das linke Auge und die linke Faust.",
+      "Früh ziehen sich vom Friedhofstor zwei Reihen Fersenabdrücke aufeinander zu und Salome steht genau dazwischen.",
+      "Unter dem ersten Schritt der Totengräberin am Morgen klingt der Friedhof wie eine volle Börse.",
+      "Wo Salome im Morgengrauen den Fuß hebt, schaut aus der Erde ein winziges rundes Bild von dir heraus."
+    ],
+    "bewohner:salome-gruber#die-leerstellen": [
+      "Nachts streicht in der Hütte der Totengräberin eine lange weiße Zunge über den Boden.",
+      "Unter Salomes Tür dringen im Mondschein sechs schmale Strahlen, obwohl in der Hütte kein Licht brennt.",
+      "Mitten in der Nacht hörst du aus der Gerätehütte Schaufel um Schaufel voll Papier fallen.",
+      "An der Wand über Salomes Bett wandert nachts eine Reihe kleiner Kreuze nach oben.",
+      "Nachts flüstert die Totengräberin in ihrer Hütte Zahlen, und bei jeder Pause fällt draußen ein Klumpen Erde um."
     ]
   }
 }

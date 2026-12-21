@@ -156,6 +156,12 @@
       "kind": "owes",
       "strength": 4,
       "note": "Karg ist wieder oben. Die Hände voll. Wohin er will, sagt er erst im Kahn."
+    },
+    {
+      "to": "bewohner:salome-gruber",
+      "kind": "feud",
+      "strength": 5,
+      "note": "Die Gruber kennt ihr Geld am Rand. Ich geb ihr nur noch Wechselgeld im Tuch."
     }
   ],
   "trust": -10,
