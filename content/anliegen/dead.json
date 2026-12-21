@@ -649,5 +649,484 @@
         "bewohner:wendelin-faehr"
       ]
     }
+  },
+  {
+    "id": "das-wachs-im-mund",
+    "domain": "dead",
+    "ring": 1,
+    "symptoms": [
+      "Von den Totenkerzen am Bildstock läuft mir Wachs in den Mund. Ich kann kaum noch schlucken.",
+      "Sobald am Rain einer für den verstorbenen Hirten ein Licht anzündet, hab ich wieder einen Klumpen zwischen den Zähnen.",
+      "Ich spuck kleine gelbe Stummel aus. Genau so viel fehlt oben an den Kerzen für den Hirten."
+    ],
+    "details": [
+      "Beim Begräbnis hab ich versprochen, sein Licht brennt immer. Versprich nie was vor Zeugen.",
+      "Wenn ich den Mund halte, tropft es mir aus einem Ohr.",
+      "Die Kerzen in der Kapelle brennen ordentlich ab. Nur die Mulde vorm Bild ist immer blank."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "ward",
+        "purge"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "ash",
+        "clues": [
+          "Keine Asche. Die klebt am Wachs. Den Ruß vom letzten Versuch schmeck ich immer noch."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "shrine",
+      "name": "der Bildstock am Rain",
+      "nameTo": "zum Bildstock am Rain",
+      "nameAt": "am Bildstock am Rain",
+      "ring": 1,
+      "task": "place_item",
+      "goal": "Das Gefertigte in die Tropfmulde vor dem Hirtenbild legen.",
+      "directions": [
+        "Geh zwischen den beiden hohlen Heuhaufen durch bis zum Viehgatter.",
+        "Vom Gatter führt ein Streifen kurz gefressenes Gras zum Bildstock. Die kleinen weißen Häufchen sind Wachs."
+      ],
+      "atDestination": "Das Bild hat den Mund weit aufgerissen. Auf der gemalten Zunge zergeht eine Kerze, und jedes Mal, wenn der Hirte schluckt, würgt es dich."
+    },
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Am vierten Tag zieht Ambros einen Docht aus seinem Zahnfleisch. Einen Backenzahn bringt er gleich mit."
+    },
+    "outcomes": {
+      "seal": "Die Mulde läuft voll und bleibt voll. Ambros kann wieder schlucken. Aus dem Wachs drückt sich die Form eines offenen Mundes.",
+      "ward": "Das Wachs tropft auf die Schuhe der Stifter. Am dritten Tag bringt keiner mehr eine Kerze. Ambros trägt selber eine hinaus, barfuß.",
+      "purge": "Ambros spuckt einen gelben Hirtenhund aus. Der läuft zum Bild und leckt die Mulde sauber, jeden Abend, solange das Licht brennt."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "die-waesche-der-leichenfrau",
+    "domain": "dead",
+    "ring": 1,
+    "symptoms": [
+      "Ich hab das Linnen der toten Leichenfrau übernommen. In jedem Laken zeichnet sich schon der Nächste ab.",
+      "Auf meinen frisch gewaschenen Tüchern liegen graue Abdrücke von Lebenden. Der erste hat gestern seinen Besitzer verloren.",
+      "Ich hab heut früh ein Leichentuch von der Leine genommen. Mein schiefer kleiner Finger war sauber drauf."
+    ],
+    "details": [
+      "Der Brunnen beim Waschhof hat eine weiße Kruste. Die saß früher bloß auf den Tüchern der Toten.",
+      "Ein Abdruck verschwindet, wenn der Betreffende ins Tuch atmet. Bei mir bleibt er.",
+      "Die Alte hat die Laken immer vor dem Waschen auf links gefaltet. Hab ich für Umstände gehalten.",
+      "Die meisten liegen gerade auf dem Rücken. Einer dreht sich seit gestern auf die Seite. Dem hab ich den Arm geschient."
+    ],
+    "needs": {
+      "anyOf": [
+        "purify",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Nichts Flüssiges. Beim Auswringen läuft mir das Zeug über beide Hände."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "well",
+      "name": "der Laugenbrunnen",
+      "nameTo": "zum Laugenbrunnen",
+      "nameAt": "am Laugenbrunnen",
+      "ring": 1,
+      "task": "fetch_material",
+      "materialTag": "salt",
+      "goal": "Von der Innenseite des Brunnenrands eine Handvoll Salz abschaben.",
+      "directions": [
+        "Hinter dem Waschhof liegen die Bleichbretter wie umgefallene Zäune.",
+        "Am Brett mit den braunen Griffen nach rechts. Der weiße Rand ist unter dem Brombeergestrüpp."
+      ],
+      "atDestination": "Die Kruste bricht in dünnen Platten ab. Gegen das Licht gehalten zeigt jede einen anderen Menschen von unten, die nackten Sohlen gegen das Salz gedrückt."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Die Umrisse lösen sich vom Linnen und laufen zum Tor. Der Nebel steht da, wo sie sich zur Wäsche aufhängen."
+    },
+    "outcomes": {
+      "purify": "Die Laken werden weiß. Beim Falten stößt Agnes auf eine Stelle, die sich unter dem Daumen wie ein Puls anfühlt. Die schneidet sie großzügig aus.",
+      "sever": "Die Abdrücke fallen wie ausgeschnitten zu Boden. Agnes verstaut sie in einer Schublade. Wer sich ein Tuch holt, muss vorher draußen warten.",
+      "ward": "Das Linnen nimmt keinen lebenden Leib mehr an. Agnes versucht, sich die Hände daran abzuwischen. Der Schmutz bleibt an ihr."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:agnes-ruoff"
+      ]
+    }
+  },
+  {
+    "id": "der-ausgehobene-kiefer",
+    "domain": "dead",
+    "ring": 1,
+    "symptoms": [
+      "Ich hab dem Toten vom Dachshof den Kiefer gerichtet. Jetzt kaut er, und sein Bruder drüben am Tisch kriegt den Mund nicht mehr zu.",
+      "Seit ich dem Toten das Kinn hochgedrückt hab, muss sein Bruder jeden Bissen von ihm kauen lassen.",
+      "Ich fütter den Lebenden mit dünnem Brei. Den Toten hör ich durch die Wand schmatzen."
+    ],
+    "details": [
+      "Beide haben dieselbe Lücke links oben. Beim Toten steckt ein Apfelkern drin.",
+      "Der Bruder hat ihm den Apfel fürs letzte Wegstück mitgegeben. Dann hat er selber abgebissen.",
+      "Wenn ich den Kopf des Toten zur Seite drehe, kann der Bruder schlucken."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "mend",
+        "calm",
+        "purify"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Trocken, bitte. Der Mann verschluckt sich schon am eigenen Speichel."
+        ]
+      }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Der Bruder räumt mit beiden Händen den Brei vom Tisch. Agnes nimmt ihre Schüsseln mit und lässt die Löffel da."
+    },
+    "outcomes": {
+      "sever": "Der Kern springt in die Schüssel. Der Bruder beißt wieder zu und legt die halbe Mahlzeit neben den Toten. Diesmal fasst er sie nicht an.",
+      "mend": "Der Kiefer des Lebenden schnappt ein. Jetzt sitzen beide Gebisse gerade. Agnes findet im Mund des Toten einen Zahn, den sie beim Bruder schon lange ziehen wollte.",
+      "calm": "Das Kauen wird langsamer, bis der Tote satt ist. Der Bruder kann endlich essen. Mit jedem Bissen hebt sich unter dem Tuch ein wenig der Bauch.",
+      "purify": "Eine braune Stelle zieht sich aus beiden Zahnlücken zurück in den Apfelkern. Der Lebende isst zwei Äpfel hintereinander. Die Kerne steckt er vorsichtshalber ein."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:agnes-ruoff"
+      ]
+    }
+  },
+  {
+    "id": "der-mann-im-walktrog",
+    "domain": "dead",
+    "ring": 2,
+    "after": [
+      "die-waesche-der-leichenfrau"
+    ],
+    "symptoms": [
+      "Vom Linnen der Leichenfrau führt eine nasse Spur zur Walke. Im Trog wird noch einer gewalkt. Der ist seit Jahren tot.",
+      "Seit wir die Laken der Alten durchgesehen haben, kommen in jedem Ballen die Rippen desselben Mannes mit.",
+      "Ich zieh den Toten aus dem Tuch, so oft ich will. Beim nächsten Hub der Stampfe liegt er wieder drin."
+    ],
+    "details": [
+      "Der Mann hat die Tücher für die Alte gewebt. In den letzten Ballen hat er sich selber eingeschrieben.",
+      "Die Stampfe geht auch bei abgehängtem Rad. Jedes Mal, wenn sie hochkommt, holt er Luft.",
+      "Nur der ungesäumte Rand ist frei. Da lang ich hin, wenn ich den Ballen aufrolle."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "ward",
+        "preserve"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Ich greif in den Trog. Gib mir was Trockenes mit, sonst hab ich nasse Hände, ehe ich dran bin."
+        ]
+      },
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Zum ersten Licht bringst du's mir. Da ruht die Walke für einen Atemzug, und ich kann an den Saum."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "mill",
+      "name": "die Tuchwalke am Moorbach",
+      "nameTo": "zur Tuchwalke am Moorbach",
+      "nameAt": "in der Tuchwalke am Moorbach",
+      "ring": 2,
+      "task": "witness",
+      "goal": "Einen ganzen Hub der Stampfe abwarten und auf den freien Saum achten.",
+      "directions": [
+        "Vom toten Dorf läuft eine Rinne voll blauem Schaum bergab.",
+        "Am Wehr hängt ein Rock ohne Ärmel. Gegenüber liegt der Einlass zur Walke, halb unter Wasser."
+      ],
+      "atDestination": "Die Stampfe hebt sich. Ein magerer Mann rollt sich bis an den Saum, schnappt nach Luft und zieht den Stoff sorgfältig über den Kopf, ehe das Holz wieder fällt."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Agnes erwischt beim Greifen eine Rippe. Die Finger bleiben um den Knochen geschlossen. Auch mit der andern Hand bekommt sie sie nicht mehr auf."
+    },
+    "outcomes": {
+      "open": "Der Saum gibt nach. Der Weber rutscht aus dem Linnen, spuckt Schaum und legt sich unter die Bank. Agnes darf ihm diesmal die Augen schließen.",
+      "ward": "Die Stampfe hält eine Handbreit über dem Toten an. Agnes holt ihn heraus. Im Tuch ist seither eine Stelle so dünn, dass man die Walke hindurch sieht.",
+      "preserve": "Das Tuch bleibt in dem Augenblick liegen, in dem der Mann Luft holt. Die Rippen lösen sich vom Stoff. Unter jedem Laken ist jetzt Platz für einen tiefen Atemzug."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:agnes-ruoff"
+      ]
+    }
+  },
+  {
+    "id": "die-vertauschten-wachen",
+    "domain": "dead",
+    "ring": 2,
+    "symptoms": [
+      "Ich hab den Toten vom Torflager vor mir liegen. Der hält seinerseits Wache bei einem Lebenden.",
+      "Auf meiner Bahre sitzt der tote Köhler aufrecht und hält einem Kerl im Moor die Sterbekerze hin.",
+      "Ich hab heut eine Antwort aus dem Mund des Köhlers gekriegt. Es war der Mann, bei dem der Tote Wache hält."
+    ],
+    "details": [
+      "Der Köhler hat bei Lebzeiten den verletzten Torfstecher gepflegt. Sonst ist keiner dort geblieben.",
+      "Die Kerze wird kürzer, wenn dem Mann die Augen zufallen.",
+      "Unter dem Kopf vom Köhler liegt ein zweites Kissen mit einer frischen Mulde. Ich hab's heimlich umgedreht.",
+      "Ich hab mich beim Wachen für eine Viertelstunde hingelegt. Länger war's nicht. Ich hab nur den Sonnenaufgang versäumt."
+    ],
+    "needs": {
+      "anyOf": [
+        "quicken",
+        "ward",
+        "sever",
+        "calm"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "camp",
+      "name": "das Lager der Torfstecher",
+      "nameTo": "zum Lager der Torfstecher",
+      "nameAt": "im Lager der Torfstecher",
+      "ring": 2,
+      "task": "find_person",
+      "goal": "Den Kranken in der Hütte mit dem niedrigen Dach finden und ihm die Augen offen halten.",
+      "directions": [
+        "Vom schwarzen Teich führen zwei Karrenspuren zum Torfstich.",
+        "Beim Rad mit der abgerissenen Nabe steht ein Schirm aus Binsen. Die Hütte dahinter hat den Rauchfang auf Kniehöhe."
+      ],
+      "atDestination": "Ein Mann liegt mit offenen Augen auf einem Bündel Reisig. Über ihm schwebt eine brennende Kerze. Als du ihn an der Schulter berührst, hebt sich dein eigener Kopf von einem fremden Kissen."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Der Köhler trägt das zweite Kissen vor die Kapelle. Aus der Mulde hebt sich ein Kopf und verlangt zu beichten."
+    },
+    "outcomes": {
+      "quicken": "Der Kranke schlägt nach der Flamme und setzt sich auf. Der Köhler fällt zurück. Das neue Kissen behält der Torfstecher. Er hat sich an den Geruch gewöhnt.",
+      "ward": "Der Kerzenschein erreicht die Augen des Mannes nicht mehr. Er schläft, bis ihn der Hunger weckt. Vor der Kapelle dankt er dem Köhler durch den Sargdeckel.",
+      "sever": "Der Docht reißt. Die beiden Männer atmen noch einmal zusammen aus. Nur der Torfstecher holt wieder Luft. Er fragt, ob er die nächste Wache übernehmen darf.",
+      "calm": "Der Köhler bettet den Kopf auf das Kissen. Am Morgen kommt der Torfstecher zu Fuß herüber, setzt sich an die Bahre und hält die Kerze, bis ihm das Wachs über die Hand läuft."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "der-winterfang",
+    "domain": "dead",
+    "ring": 2,
+    "symptoms": [
+      "Ich fang im Moor tote Fischer. Die Fische werfen sie zurück.",
+      "Ich hab mein Netz beim schwarzen See ausgelegt. Drei ertrunkene Männer sind drin. Schon wieder.",
+      "An meinem Netz hängt die tote Mannschaft vom Winter. Diesmal halten sie sich von innen fest."
+    ],
+    "details": [
+      "Die Männer wollen an Land. Da waren sie schon.",
+      "Ein Fisch hat das Zugseil im Maul. Der zieht sie zurück.",
+      "Die Maschen sind aus ihren eigenen Schnüren. Gute Arbeit."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "lure",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Morgengrauen. Da hol ich den Fang. Danach ziehen die Fische."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Drei Männer ziehen das Netz an Land. Im vierten Zipfel zappelt etwas und ruft nach Wendelin."
+    },
+    "outcomes": {
+      "open": "Die Maschen gehen auf. Die Männer waten ans Ufer und setzen sich zum Trocknen hin. Mitten im Sommer friert der See zu.",
+      "lure": "Der große Fisch schnappt nach dem Köder. Die Fischer kommen frei. Auf dem Rücken des Fischs reitet einer, den Wendelin noch vermisst hat.",
+      "ward": "Vom Netz halten alle Toten Abstand. Die Fische auch. Wendelin erzählt, er habe noch nie so leicht eingeholt."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  },
+  {
+    "id": "der-erbe-der-grube",
+    "domain": "dead",
+    "ring": 3,
+    "symptoms": [
+      "Mir ist im stillen Dorf ein Grab vermacht worden. Der Verstorbene verlangt im Tausch mein Zimmer in der Schänke.",
+      "Ich find jeden Abend ein Stück Grabstein am Bett. Der Erblasser bezieht mein Hinterzimmer in handlichen Teilen.",
+      "Unter meinem Bett liegt bereits die Grabplatte. Mir fehlen noch zwei Fuß bis zur vollen Tiefe des geerbten Lochs."
+    ],
+    "details": [
+      "Der Mann hat sein Quartier immer nur für eine Nacht gemietet. Im letzten Vertrag fehlt der Morgen.",
+      "Der Steinmetz hat das Wort „hier“ auf ein eigenes Täfelchen gesetzt. Es passt genau in die Lücke an meinem Bett.",
+      "Gerlinde nimmt dem Toten im Voraus Geld ab. Mir berechnet sie die Erdarbeiten."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "seal",
+        "reveal"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "grave",
+      "name": "das Grab des Dauergasts",
+      "nameTo": "zum Grab des Dauergasts",
+      "nameAt": "am Grab des Dauergasts",
+      "ring": 3,
+      "task": "place_item",
+      "goal": "Das Gefertigte in die Lücke für das Wort „hier“ setzen.",
+      "directions": [
+        "Hinter dem Gerichtsplatz folgst du den sieben leeren Wirtshausschildern.",
+        "Beim letzten Schild führt ein Hohlweg unter die Friedhofsmauer. Das Grab hat eine Fußmatte mit Fransen."
+      ],
+      "atDestination": "In der Grube steht das Bett aus dem Hinterzimmer. Der Tote schiebt sich ans Kopfende, macht dir Platz und streicht die Kuhle glatt, in der du eben noch gelegen hast."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Das Hinterzimmer versinkt und zieht die Schänke mit. Vom Dach steht gerade noch genug heraus, um einen Kranz daran zu hängen."
+    },
+    "outcomes": {
+      "anchor": "Die Platte bleibt am Grab. Hieronymus bekommt sein Zimmer zurück und muss zur Unterzeichnung der Übernahmebestätigung noch einmal unter das Bett kriechen.",
+      "seal": "Die Lücke schließt sich. Der Tote bleibt am alten Ort. Auf der Fußmatte steht nun „besetzt“, und jeden Morgen verlangt jemand frische Handtücher.",
+      "reveal": "Unter der Platte steht der Name eines längst abgerissenen Gasthauses. Der Tote zieht mitsamt Bett dorthin. Hieronymus schläft auf den Akten, bis die Wirtin sich erweichen lässt."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:hieronymus-strobl"
+      ]
+    }
+  },
+  {
+    "id": "die-letzte-reihe",
+    "domain": "dead",
+    "ring": 3,
+    "symptoms": [
+      "Im stillen Dorf geht ein Leichenzug im Kreis. Jedes Mal, wenn ich hinschau, geh ich weiter vorn mit.",
+      "Ich steh im Glockenstuhl und seh mich drüben hinter einer Bahre gehen. Heut bin ich schon in der zweiten Reihe.",
+      "Beim Begräbnis drüben seh ich mir selbst zu. Jedes Mal, wenn die Träger wechseln, bin ich näher am Sarg."
+    ],
+    "details": [
+      "Zum Schluss legen sie den vordersten Mann hinein. Der bisher drinlag, stellt sich hinten an.",
+      "Der Zug macht einen Bogen um den leeren Platz, wo früher das Armenhaus stand.",
+      "Ich hab dem Ersten gewinkt. Er hat gleich Platz gemacht. Das hätt ich lassen sollen."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "repel",
+        "sever"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "day",
+        "clues": [
+          "Bei vollem Tageslicht will ich dich dabei haben. In der Nacht seh ich den Wechsel nicht."
+        ]
+      }
+    ],
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Als Ambros an der Reihe ist, biegt der Zug zum Dorf ab. Vor den Trägern zieht ein Streifen Nebel über die Dächer."
+    },
+    "outcomes": {
+      "ward": "Der Zug muss auch um Ambros einen Bogen machen. Sein Ebenbild wartet am Wegrand. Hin und wieder wechselt es sich mit ihm beim Unkrautjäten ab.",
+      "repel": "Der Zug dreht um und geht hinter dem Hügel weiter. Ambros erkennt sich am letzten schwarzen Hut, der noch eine ganze Weile über die Kuppe schaut.",
+      "sever": "Zwischen Bahre und Trauergästen klafft eine Lücke. Die Leute zerstreuen sich. Ambros hängt seinen Hut an den Haken. Ein zweiter fällt herunter."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
   }
 ]

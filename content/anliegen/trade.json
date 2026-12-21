@@ -189,5 +189,102 @@
       ]
     },
     "outcomeOther": "Die Liste verblasst nicht mehr. Ottilie liest sie, liest die letzte Zeile zweimal und geht ohne ein Wort zur Kapelle. Am Abend liegt auf dem Pult neben dem Lehrbuch ein Stapel Seiten, mit Wachs zusammengeklebt."
+  },
+  {
+    "id": "das-falsche-wechselgeld",
+    "domain": "trade",
+    "ring": 0,
+    "symptoms": [
+      "Ich geb einen Heller heraus, und der liegt im Handumdrehen wieder in meiner Lade. Erklär das einmal dem Gast.",
+      "Mir zahlt heut keiner mehr mit einem großen Stück. Das Wechselgeld läuft zu mir zurück, kaum dass einer die Hand zumacht.",
+      "Meine Gäste leeren ihre Taschen vor mir aus. Was ich ihnen herausgegeben hab, klimpert bei mir unterm Schanktisch."
+    ],
+    "details": [
+      "Angefangen hat's mit dem Heller mit dem Loch. Den hab ich unter einer Bank gefunden. Gesucht hat ihn noch einer.",
+      "Auf dem Tisch bleibt er brav liegen. Erst wenn die Finger zugehen, hüpft er.",
+      "Der Schmied hat die Faust nicht mehr aufgekriegt, bis ich die Lade aufgezogen hab.",
+      "Die ersten zwei Male hab ich den Mund gehalten. Ein Heller macht aus einer armen Frau auch keine reiche."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "ward",
+        "bind"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Die Gäste zahlen nur noch mit abgezählten Bohnen. Gerlinde kocht sie am Abend und muss sich vorwerfen lassen, sie hätte die Zeche zweimal kassiert."
+    },
+    "outcomes": {
+      "reveal": "Ein Haar vom Loch im Heller bis zur Lade glänzt auf. Gerlinde wickelt es auf. Am Ende hängt noch ein halber Zopf, und der Gast will auch den zurück.",
+      "ward": "Die Lade nimmt kein Wechselgeld mehr an. Jeder behält, was ihm gehört. Gerlinde muss zum ersten Mal selber unter die Bank, wenn ihr etwas hinunterfällt.",
+      "bind": "Der Heller bleibt an der ersten Hand kleben. Der Schmied zahlt damit, indem er die Hand eine Weile auf den Tisch legt. Gerlinde lässt es einmal gelten."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "das-einlaufende-band",
+    "domain": "trade",
+    "ring": 0,
+    "symptoms": [
+      "Ich schneid zwei Ellen Band ab. Bis zur Ladentür hat die Kundin nur noch eine.",
+      "Mein rotes Band läuft beim Verkaufen ein. Ich kann zuschauen, wie die Schleife kleiner wird, sobald das Geld da ist.",
+      "Eine Braut hat bei mir ein Band für den Zopf gekauft. Vor der Tür hat's gerade noch für den kleinen Finger gelangt."
+    ],
+    "details": [
+      "Bei einem Tausch bleibt das Maß gleich. Drei Eier für die Elle, hab ich probiert.",
+      "Die Enden sind schräg geschnitten. Jeden Morgen ist der ganze Ballen um das fehlende Stück länger.",
+      "Die Elle hab ich mir vom Schneider ausgeborgt. Zurückgegeben hab ich eine andere."
+    ],
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "reveal",
+        "anchor",
+        "purify"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Nichts aus Metall dazu. Mir reicht schon, was ein einziger Kupferpfennig mit dem Zeug anstellt."
+        ]
+      }
+    ],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Ottilie verkauft das Band von jetzt an als Schnürsenkel. Wer beide Schuhe zubekommt, hat gut gehandelt."
+    },
+    "outcomes": {
+      "preserve": "Das Band behält sein Maß. Die Braut kommt nach einer Woche wieder. Sie hat einen Knoten drin, den kriegt auch der Schneider nicht auf.",
+      "reveal": "Eine zweite Schnittkante schimmert eine Handbreit vor der Schere. Ottilie schneidet daran entlang. Zum ersten Mal bekommt die Kundin mehr als bestellt.",
+      "anchor": "Jeder Schnitt sitzt fest. Den ganzen Nachmittag steht Ottilie hinterm Ladentisch und zieht das rote Ende aus der Kerbe in ihrer Elle.",
+      "purify": "Ein roter Faden läuft aus dem Gewebe wie ein Wurm. Das Band hält die Länge. Nur die Farbe ist weg, und der Wurm ist schon am blauen Ballen."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
   }
 ]
