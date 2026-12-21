@@ -628,5 +628,211 @@
         "bewohner:mechthild-raitz"
       ]
     }
+  },
+  {
+    "id": "der-streit-im-kopf",
+    "domain": "mind",
+    "ring": 2,
+    "symptoms": [
+      "Sobald ich die Augen zumach, streiten die zwei vom Mühlhof in meinem Kopf. Beide haben recht. Das ist das Schlimme.",
+      "Ich hab jetzt auch am Tag Streit im Kopf. Links ihn, rechts seine Frau. Immer geht's um die gleiche Tür.",
+      "Ich komm zu keinem eigenen Gedanken. Die Müllerin in meinem Kopf will raus, der Müller will zusperren."
+    ],
+    "details": [
+      "Das fing mit dem Schlüssel vom Mühlhof an. Der steckte in einem Stück Seife.",
+      "Ein Ohr zuhalten hilft. Dann muss ich aber mit dem andern selber streiten.",
+      "Die Tür hat auf beiden Seiten einen Riegel. Hat mir die Frau heut früh gesagt."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "open",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Mechthild wirft den Schlüssel in den Abtritt. Als du sie ansprichst, schreien dich drei Stimmen an."
+    },
+    "outcomes": {
+      "silence": "Endlich still. Die beiden schreiben ihre Beschwerden jetzt in die Seife. Mechthild wäscht sich sehr oft die Hände.",
+      "open": "Im Kopf geht die Tür auf. Die Frau geht hinaus, der Mann hinterher. Mechthild hört noch lange, wie jemand versucht, auf Zehenspitzen zurückzukommen.",
+      "ward": "Die Stimmen bleiben im Schlüssel. Kaspar hält ihn sich ans Ohr und erfährt als Erster, worüber sie sich wirklich streiten."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:mechthild-raitz"
+      ]
+    }
+  },
+  {
+    "id": "der-morgen-im-wald",
+    "domain": "mind",
+    "ring": 2,
+    "symptoms": [
+      "Ich hab eine Erinnerung an einen Morgen im Wald hinterm Moor. Es kommt jeden Tag ein Stück dazu. Ich war nie dort.",
+      "Wenn ich an gestern denk, hab ich wieder die Schlinge vom Vogelfänger in der Hand. Gestern hab ich den Friedhof gejätet.",
+      "Mir rutscht der ganze gestrige Tag weg. Dafür weiß ich jetzt genau, wo hinter den toten Höfen die Vogelfallen stehen."
+    ],
+    "details": [
+      "Ich hab einen Star aus dem Käfig vom Vogelfänger gelassen. Der hat mir mit meiner Stimme gedankt.",
+      "An der linken Hand seh ich im Kopf einen Ring. Ich hab zeitlebens keinen getragen.",
+      "Schau, unter den Nägeln ist noch Erde vom Jäten. Solang ich die seh, weiß ich's.",
+      "Gestern hab ich den Star vor die Tür gesetzt. Heut früh wusste ich auf einmal wieder, wo ich die Hacke hingestellt hab."
+    ],
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "reveal",
+        "sever"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Bei Sonnenaufgang kommt das erste Stück vom fremden Tag. Da sei hier, solange ich meinen noch hab."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Ambros steht vor der Frühmette auf und geht Fallen stellen. Am Abend sitzt ein Star auf der Kanzel und zieht Würmer aus der Erde zwischen den Dielen."
+    },
+    "outcomes": {
+      "preserve": "Ambros behält den gestrigen Tag. Den Morgen im Wald hebt er sich für den Winter auf. Er kann dort inzwischen jeden Vogel beim Ruf nennen.",
+      "reveal": "Im blanken Ring spiegelt sich das Gesicht des Fängers. Ambros erkennt seinen Oheim und kann die Tage wieder auseinanderhalten. Über einen spricht er jetzt ungern.",
+      "sever": "Die fremden Bilder reißen ab. Der Star landet am Fenster und bittet Ambros so lange um den Schluss, bis der ein Ende erfindet."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "die-schuld-von-morgen",
+    "domain": "mind",
+    "ring": 3,
+    "symptoms": [
+      "Ich hab ein derart schlechtes Gewissen wegen eines Diebstahls, den ich morgen um die Mittagsstunde begehen soll, dass ich nicht essen kann.",
+      "Mich reut jeder Bissen vom gestohlenen Braten. Der Braten läuft noch als Gans im Hof herum.",
+      "Ich gestehe seit drei Tagen denselben Gänsediebstahl. Tatzeit morgen. Das schlechte Gewissen ist pünktlich seit Dienstag da."
+    ],
+    "details": [
+      "Die Gans gehört nach dem Fußring der Köchin am Gericht. Die Küche ist seit Jahren ausgebrannt.",
+      "Im Sitzen geht's. Sobald ich das Messer ansetz, schmeckt alles nach angebrannter Haut.",
+      "Im Schutt liegt noch der Bratspieß. An dessen Griff hab ich mir damals die Hand versengt. Das gehört nicht zur Sache.",
+      "Eine Aussage hab ich unterschlagen. Die Köchin sagte damals, ich solle mir ruhig ein Stück nehmen."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "forget",
+        "ward"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "ruin",
+      "name": "die ausgebrannte Gerichtsküche",
+      "nameTo": "zur ausgebrannten Gerichtsküche",
+      "nameAt": "in der ausgebrannten Gerichtsküche",
+      "ring": 3,
+      "task": "witness",
+      "goal": "Am Spieß nachsehen, wer den Braten in Empfang nimmt.",
+      "directions": [
+        "Geh vor der Gerichtstreppe am steinernen Hund vorbei zur niedrigen Mauer.",
+        "Hinter den verkohlten Birnbäumen liegt ein Haufen Scherben. Tritt auf die weißen. Die blauen melden Gäste."
+      ],
+      "atDestination": "Auf dem Spieß dreht sich ein gebratenes Tier mit einem Stück Papier im Schnabel. Eine Hand mit einer frischen Brandblase greift durch die Wand und unterschreibt für den Empfang. Die Feder schreibt morgen."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Hieronymus bricht beim Verlesen seines Geständnisses vor Schwäche zusammen. Die Gans frisst ihm die letzten Brotkrumen aus der Westentasche."
+    },
+    "outcomes": {
+      "reveal": "Im Abdruck der Hand fehlt ein Finger. Hieronymus zählt seine eigenen, nimmt den Widerruf auf und verlangt von der Wirtin zehn Portionen auf Rechnung des Unbekannten.",
+      "forget": "Hieronymus vergisst die Tat und isst mit Appetit. Die Gans folgt ihm jetzt auf Schritt und Tritt. Abends schläft sie vor seinem Bett.",
+      "ward": "Als die Schuld wieder an ihn heranwill, bleibt ein Fettfleck außen auf der Weste zurück. Hieronymus speist in Hemdsärmeln. Die Weste hängt er über den leeren Zeugenstuhl."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 7
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:hieronymus-strobl"
+      ]
+    }
+  },
+  {
+    "id": "der-halbe-wunsch",
+    "domain": "mind",
+    "ring": 3,
+    "symptoms": [
+      "Sobald ich mir etwas wünsche, will ich im selben Atemzug das Gegenteil. Ich steh seit einer Stunde halb im Mantel.",
+      "Ich krieg keine Entscheidung mehr zustande. Beim Aufstehen zieht's mich mit genau derselben Macht ins Bett.",
+      "Ich hab mich beim Schreiber im stillen Dorf für eine freie Stelle beworben und kann seither zu nichts mehr Ja sagen, ohne zugleich Nein zu meinen."
+    ],
+    "details": [
+      "Der Schreiber verlangt zwei Ausfertigungen. Eine für den Bewerber und eine für den, der's sich anders überlegt.",
+      "Solange mir einer befiehlt, was ich zu tun hab, geht's. Das ist kein Zustand für einen Beamten.",
+      "Meinen halben Lohn hab ich schon. Der steckt in einer Felsspalte unter seinem Schreibpult."
+    ],
+    "needs": {
+      "anyOf": [
+        "bind",
+        "anchor",
+        "reveal",
+        "purge"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Keine Metalle. Die Münze vom Vorschuss dreht sich noch immer auf der Kante, und ich kann sie nicht aufheben."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Hieronymus lässt das Fenster halb offen. Durch den Spalt kommt mehr Nebel herein, als durch die ganze Tür wieder hinauswill."
+    },
+    "outcomes": {
+      "bind": "Beide Wünsche einigen sich auf einen Spaziergang im Mantel. Hieronymus trägt das Bettzeug unter dem Arm.",
+      "anchor": "Die erste Entscheidung gilt. Hieronymus kündigt die Stelle und verbringt den Rest des Tages damit, zu bereuen, wie rasch das ging.",
+      "reveal": "Im Futter des Mantels sitzt ein zweiter Bewerber, dünn wie ein Schnittmuster. Hieronymus trennt ihn heraus und schickt ihn mit einer ausgezeichneten Empfehlung fort.",
+      "purge": "Mit einem Schluckauf fährt die zweite Meinung aus Hieronymus heraus. Sie setzt sich vor dem Fenster auf die Rinne und ruft bei jedem Beschluss dazwischen."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:hieronymus-strobl"
+      ]
+    }
   }
 ]

@@ -357,5 +357,297 @@
       ]
     },
     "outcomeOther": "Auf der Brücke ist niemand mehr. In der Nacht ist Wendelins Kahn hinten trocken. Er klopft zweimal auf Holz und erzählt dir von dem Fahrgast, der nicht bezahlt hat, und von den Krügen unter den Brettern."
+  },
+  {
+    "id": "die-stiefel-des-totengraebers",
+    "domain": "dead",
+    "ring": 0,
+    "symptoms": [
+      "Die Stiefel vom Totengräber verfolgen mich. Der liegt seit Ostern.",
+      "Ich hab dem Toten die Stiefel gelassen. Jetzt laufen sie mir nach.",
+      "Meine Fersen sind wund. Die leeren Totengräberstiefel treten mir drauf."
+    ],
+    "details": [
+      "An der Sohle klebt Lehm vom Nordufer.",
+      "Ich schuld dem Mann noch einen Gang. Zu Fuß.",
+      "Stell ich meine Schuhe daneben, warten seine."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "reveal",
+        "bind"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Beim Eindunkeln zieht er sie an. Komm dann."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Die Stiefel stampfen vor dem Kahn. Über Nacht füllen sie sich bis zum Rand mit einem Mann, der sich für die Verspätung entschuldigt."
+    },
+    "outcomes": {
+      "ward": "Die Stiefel bleiben am Zaun. Wendelin geht barfuß an ihnen vorbei. Seine eigenen Schuhe haben sich dazugestellt.",
+      "reveal": "Zwischen den Schäften spannt sich eine Lotschnur. Wendelin folgt ihr, bis er an einem frisch abgesteckten Rechteck anlangt. Sechs Fuß lang, genau sein Maß.",
+      "bind": "Die Schnürsenkel verknoten sich. Wendelin hängt das Paar ans Ruder. Wenn ihm einer das Fährgeld schuldet, hebt er den Fuß."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  },
+  {
+    "id": "der-zopf-am-kreuz",
+    "domain": "dead",
+    "ring": 0,
+    "symptoms": [
+      "Mir wächst ein Zopf aus dem Grabkreuz der alten Spinnerin. Er reicht schon über den Weg.",
+      "Ich hab die Spinnerin mit geschorenem Kopf begraben. Jetzt muss ich jeden Morgen ihr Haar vom Friedhofstor lösen.",
+      "Am Kreuz der Spinnerin wächst Haar. Ich komm mit der Schere schon nicht mehr nach."
+    ],
+    "details": [
+      "Die Tochter hat die Haare für ein Leintuch verkauft. Für das, in dem wir die Alte begraben haben.",
+      "Jeder abgeschnittene Strang kringelt sich um die Spindel in meinem Korb.",
+      "Solang die Tochter kämmt, hält das Haar still. Sie hat selber ganz kurze Haare jetzt."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Die Tochter schneidet sich den Rest vom Kopf und legt ihn Ambros in den Opferstock. Am Sonntag sitzt sie ganz hinten, die Haube tief im Gesicht."
+    },
+    "outcomes": {
+      "calm": "Die Tochter streicht den Zopf glatt. Er wächst keinen Fingerbreit mehr. Jeden Abend kommt sie mit dem Kamm und erzählt, was im Haus los war.",
+      "reveal": "Im Geflecht steckt der Kamm der Tochter. Als Ambros ihn herauszieht, löst sich der Zopf. Auf dem Rücken des Kamms ist der Kaufpreis eingeritzt.",
+      "ward": "Das Haar meidet den Weg und windet sich um das eigene Kreuz. Die Vögel holen sich ihr Nistzeug dort. Ein Nest ist sauber geflochten."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "der-freie-feiertag",
+    "domain": "dead",
+    "ring": 0,
+    "symptoms": [
+      "Ich hab am Friedhof einen Haufen Werkzeug stehen. Die Toten verlangen einen freien Tag.",
+      "Aus den Gräbern rufen sie mir zu, sie wollen am Sonntag ihre Ruhe. Ich hab noch gar nicht angefangen zu beten.",
+      "Ich komm sonntags nicht aufs Gräberfeld. Hinterm Gatter stehen die Schaufeln quer und einer drunter verhandelt für alle."
+    ],
+    "details": [
+      "Seit ich auch am Sonntag Unkraut rupf, geht das so. Ich reiß halt manchmal eine Wurzel mit raus.",
+      "Montags stehen alle Schaufeln fein gesäubert am Schuppen.",
+      "Den Wortführer kenn ich am Pfeifen durchs Gebiss. Der hat zu Lebzeiten nie gearbeitet."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "silence",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Ambros nimmt sich sonntags ebenfalls frei. Montags steht das Unkraut in geraden Garben vorm Schuppen."
+    },
+    "outcomes": {
+      "reveal": "Unter der Grasnarbe halten die Toten die Wurzeln fest, damit die Erde bleibt, wo sie ist. Ambros mäht jetzt. Sonntags leiht er ihnen die Sense.",
+      "silence": "Der Wortführer pfeift vergeblich. Ambros darf passieren. Am Gatter hängt ein schwarzer Lappen, sauber in der Mitte durchgerissen.",
+      "ward": "Die Geräte machen Platz. Am Sonntag bleibt der Mesner allein auf dem Friedhof. Sogar unter der Erde ist jeder ausgeflogen."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "die-suppe-fuer-den-schiffer",
+    "domain": "dead",
+    "ring": 0,
+    "symptoms": [
+      "Mein toter Bruder pustet mir die Suppe kalt. Der Dampf kriecht zum Zaun.",
+      "Ich ess im Freien. Mein Bruder bläst mit. Der ist ertrunken.",
+      "Aus meinem Napf zieht ein weißer Streifen. Mein toter Bruder hat wieder zu fest gepustet."
+    ],
+    "details": [
+      "Er hat mir früher die Zunge geschont. Ich war der Kleine.",
+      "Den Löffel teilen wir seit einem Winter. Hätt ich lassen sollen.",
+      "Aus der hohlen Hand kann ich heiß essen."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "sever",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "salt",
+        "clues": [
+          "Kein Salz drin. Er hat zuletzt in Salz gelegen. Drei Tage bis zur Heimfahrt."
+        ]
+      }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Der Streifen erreicht den Zaun. Auf demselben schmalen Weg kriecht der Nebel zurück, bis er über den Rand des Napfes läuft."
+    },
+    "outcomes": {
+      "ward": "Der Bruder pustet neben den Napf. Wendelin verbrennt sich die Zunge. Den zweiten Löffel legt er trotzdem hin.",
+      "sever": "Der Löffel bricht am Stiel. Wendelin isst die Suppe heiß. Beim Abwasch reicht ihm jemand die fehlende Hälfte von unten an.",
+      "reveal": "Im Dampf sieht Wendelin ein spitzes Gesicht mit abstehenden Ohren. Er schiebt dem Bruder den Napf hin und nimmt sich einen eigenen. Zwei Portionen kosten ab jetzt doppelt."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  },
+  {
+    "id": "das-bahrtuch",
+    "domain": "dead",
+    "ring": 0,
+    "symptoms": [
+      "Mein Bahrtuch wird jede Nacht breiter. Heut früh lag's schon über dem Dach der Witwe.",
+      "Ich krieg das schwarze Tuch von der Totenbahre nicht mehr in die Truhe. Es deckt bald ein Haus zu.",
+      "Die Totenbahre steht bei mir im Schuppen. Das Tuch darauf reicht übern Hof bis an die Fensterläden."
+    ],
+    "details": [
+      "Den Saum hab ich mit Faden aus dem Nähkorb der Witwe geflickt.",
+      "Wo der Stoff aufliegt, hört man drinnen nichts mehr. Der Hund bellt sich schon heiser.",
+      "Als ich die Naht ein Stück aufgetrennt hab, kam Licht unter der Tür durch.",
+      "Die Witwe hat sich mit zwei Truhen vor die Tür gesetzt. Auf eine davon soll ich mich zu ihr setzen, sagt sie. Ich bleib lieber stehen."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Das Tuch sinkt über dem Haus zusammen. Ambros zieht es am Morgen von einer flachen Wiese und faltet es ganz allein."
+    },
+    "outcomes": {
+      "seal": "Der Saum wird hart und bricht an der Dachkante ab. Das abgeschnittene Stück hält jeden Regen ab. Die Witwe lässt es oben und schläft im Schuppen.",
+      "ward": "Am Türsturz staut sich der Stoff, dann rutscht er herunter. Ambros muss mit dem Karren dreimal fahren, um alles wegzubringen.",
+      "reveal": "In der Naht steckt ein winziges Haus aus Haar. Die Witwe nimmt es an sich. Das Tuch passt in die Truhe, und aus ihrer Faust bellt ein Hund."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "die-spur-im-lehm",
+    "domain": "dead",
+    "ring": 1,
+    "after": [
+      "die-stiefel-des-totengraebers"
+    ],
+    "symptoms": [
+      "Ich bin der Stiefelspur nach. Am Nordufer gräbt einer mein Grab.",
+      "Der Totengräber hat mich zur Arbeit bestellt. Ich soll mich selber eingraben.",
+      "Hinterm letzten Hof wartet der mit den Stiefeln. Mein Maß hat er schon."
+    ],
+    "details": [
+      "Das Loch ist mein Lohn für den Gang. Hab wohl schlecht gehandelt.",
+      "Auf dem Grund liegt mein alter Spaten. Den erkennt man am kurzen Stiel.",
+      "Ich hab ihn damals aus dem Loch gezogen. Den Spaten. Den Mann zu spät."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "mend",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "grave",
+      "name": "die Grube am Nordufer",
+      "nameTo": "zur Grube am Nordufer",
+      "nameAt": "an der Grube am Nordufer",
+      "ring": 1,
+      "task": "retrieve_object",
+      "goal": "Den kurzen Spaten aus der Grube ziehen. Draußen stehen bleiben.",
+      "directions": [
+        "Geh hinterm letzten Hof die Lehmstufen runter.",
+        "Beim Fischkorb auf der Stange links. Der Aushub liegt auf einem Leintuch."
+      ],
+      "atDestination": "Ein Mann schaufelt mit beiden Händen Lehm aus der Grube. Den Spaten hält er dir entgegen, mit dem Blatt voraus. In der blanken Fläche liegst du schon unten und siehst zu ihm auf."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Am fünften Morgen endet eine nackte Fußspur neben den Stiefeln. Der frisch aufgeworfene Lehm hebt und senkt sich zweimal."
+    },
+    "outcomes": {
+      "anchor": "Der Spaten sitzt im Ufer fest. Der Gräber zerrt bis zum Morgen. Wendelin setzt sich daneben und gibt ihm Ratschläge, die nichts taugen.",
+      "mend": "Der Stiel wächst auf seine alte Länge. Wendelin reicht ihn dem Mann hinunter, diesmal rechtzeitig. Am Ufer stehen zwei Männer und wissen nicht, wie sie einander danken sollen.",
+      "ward": "Der Gräber kommt mit dem Spaten bis zum Rand der Grube. Weiter nicht. Wendelin bezahlt ihn in Erde, eine Schaufel am Tag."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
   }
 ]
