@@ -252,6 +252,28 @@
       ]
     }
   },
+  "bewohner:anselm-feder": {
+    "thema": "Fragen, wer den Wortlaut auf den Zetteln bestimmt hat",
+    "beichte": "Ich hab die Worte gewählt. Der Bote machte ein Kreuz, wenn einer das Papier nicht nahm. Ich schrieb, es sei niemand daheim. Bei der Weberin stand ich daneben. Die hat mir die Tür bis an die Stiefel aufgemacht. Und ich hab den Zettel trotzdem zur Gruber geschickt.",
+    "abwehr": "Diktiert hat er's mir. Wort für Wort, wenn du's genau haben willst.",
+    "erzaehlt": {
+      "der-sand": "Die Wirtin gab mir den Sand, dafür hab ich beim Vorlesen aus einem Heller zwei gemacht.",
+      "die-hand": "Unter Strobls Ortsnamen läuft mein Strich quer durch meinen eigenen Hof.",
+      "das-kreuz": "Aus jedem Kreuz für verweigerte Annahme hab ich eigenhändig eine leere Stube gemacht."
+    },
+    "abschluss": "Anselm dreht deine Hand mit der Fläche nach oben. Mit dem stumpfen Ende der Feder schreibt er dir zwei Wörter hinein. Du liest sie an der Bewegung ab. „War da.“ Er wartet mit offener Hand, bis du ihm dasselbe schreibst.",
+    "ruf": {
+      "wecken": [
+        "„Abwesend.“ Du greifst nach Anselms Hand. „Anwesend“, verbessert er sich und legt deinen Finger an seine Lippen.",
+        "Anselm fährt zusammen. „Ein Bote war da. Ein Mund, genauer. Bis an mein Ohr ist er gekommen.“ Du löst seinen Arm vom Pfahl.",
+        "Du hältst Anselm den Ärmel hin. Er setzt an, darauf zu schreiben. „Empfangen. Wen hab ich denn empfangen?“"
+      ],
+      "vergessen": [
+        "Anselm bittet dich früh um eine Probe deiner Schrift. Er vergleicht sie lange mit deinem letzten Brief und schickt dich zum Beglaubigen fort.",
+        "Als du Anselm am Morgen grüßt, verbessert er deine Aussprache. Wessen Namen du eben genannt hast, fragt er dich erst beim Gehen."
+      ]
+    }
+  },
   "_zurufe": {
     "_info": "Kurze Zurufe im Vorbeigehen (Sprechblase über dem Kopf). Die Leute sagen Meister oder du. Nach Vertrauen sortiert, nachts eigene.",
     "kalt": [
@@ -847,6 +869,27 @@
       "Wenn Trude in der Dämmerung am Rand die Arme verschränkt, kratzt etwas hoch oben am Lampenglas.",
       "Vom Rand weht abends Ruß in dein Heft und auf der leeren Seite erkennt Trude etwas wieder.",
       "An der äußersten Lampe hörst du beim Eindunkeln ein Mädchen das Abc rückwärts aufsagen, mit einem fremden Laut dazwischen."
+    ],
+    "bewohner:anselm-feder#der-sand": [
+      "Beim Frühstück in der Schänke knirscht es zwischen deinen Zähnen, wenn Anselm eine Seite wendet.",
+      "Im ersten Licht wandert hinter Anselms Rücken ein kleiner Wall aus Sand über den Schanktisch.",
+      "Frühmorgens fällt in der Schänke bei jeder Zahl aus Anselms Mund ein winziges Steinchen ins Glas.",
+      "Unter dem Brief des Schreibers hebt sich bei Tagesanbruch in der Schänke eine Ecke wie von einer scharrenden Maus.",
+      "Noch vor dem Ausschenken siehst du die Wirtin an Anselms Platz eine Ziffer vom Tisch fegen, die sich wieder aufrichtet."
+    ],
+    "bewohner:anselm-feder#die-hand": [
+      "Bei Ladenschluss geht ein Zittern durch die Regale, obwohl Anselm bloß einen Finger auf die Theke legt.",
+      "Im letzten Licht vor Ottilies Laden läuft ein schwarzer Strich über die Straße bis an Anselms Schuh.",
+      "Wenn das Licht beim Krämer schwindet, versucht Anselm dort vergeblich, zwei Schatten zur Deckung zu bringen.",
+      "In der Dämmerung gibt bei der Krämerin ein Lineal einen Laut von sich wie ein brechender Dachfirst.",
+      "Am Ladenfenster siehst du abends zwei Hände über das Papier fahren, die sich einen Daumen teilen."
+    ],
+    "bewohner:anselm-feder#das-kreuz": [
+      "Nachts schiebt sich unter dem Tor etwas Weißes herein, das bei jeder Unebenheit mit den Zähnen hakt.",
+      "Hoch im Torhaus sagt Anselm mitten in der Nacht ein Wort zu Ende, das unter deinen Schuhen anfängt.",
+      "Beim Nachtgang siehst du am Tor eine Reihe heller Spitzen aus Anselms Tasche ragen, jede mit einem schwarzen Punkt.",
+      "Wenn du nachts am Tor vorbeikommst, klopft es von beiden Seiten im Takt von Anselms scharrendem Fuß.",
+      "Im Torbogen wird nachts ein Blatt gefaltet und mit jedem Knick geht in der Gasse ein Fenster zu."
     ]
   }
 }

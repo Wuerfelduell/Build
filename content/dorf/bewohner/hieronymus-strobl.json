@@ -124,6 +124,12 @@
       "kind": "feud",
       "strength": 3,
       "note": "Frau Gruber verlangt für jeden Eintrag eine eigene Grube. Dem Antrag auf Erweiterung des Friedhofs liegt ein Plan bei, der mein Bett einschließt."
+    },
+    {
+      "to": "bewohner:anselm-feder",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Feder hat als einziger die Linie bezeugen können. Seine Aussage, es habe der Tisch gewackelt, hab ich seinerzeit selbst entworfen."
     }
   ],
   "trust": -30,

@@ -152,6 +152,12 @@
       "kind": "loyalty",
       "strength": 1,
       "note": "Der Müllerbursch kann einen Nagel mit dem Daumen halten, ohne zu zucken! Bloß das Einschlagen hinterher, das mag er nicht."
+    },
+    {
+      "to": "bewohner:anselm-feder",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Feder verlangt ein Messer, das die Haut vom Papier heil lässt. Jetzt probiert er mir jede neue Schneide an der Schürze aus!"
     }
   ],
   "trust": 10,

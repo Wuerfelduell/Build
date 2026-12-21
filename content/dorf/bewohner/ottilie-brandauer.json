@@ -151,6 +151,12 @@
       "kind": "feud",
       "strength": 4,
       "note": "Saumer will mir ein Fach abkaufen. Den Schlüssel dazu hatte sie schon dabei, die Rechnung für den Schlüssel hab ich aber auch noch."
+    },
+    {
+      "to": "bewohner:anselm-feder",
+      "kind": "feud",
+      "strength": 4,
+      "note": "Feder legt mir zwei gezackte Streifen auf die Waage und fragt, ob beide einmal eins waren. Zusammen wiegen sie einen meiner alten Preise."
     }
   ],
   "trust": 5,

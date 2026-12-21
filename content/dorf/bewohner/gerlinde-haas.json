@@ -173,6 +173,12 @@
       "kind": "complicity",
       "strength": 2,
       "note": "An der Saumer ihrer Elle fehlt ein Stück. Seit ich damit die Würste abmess, krieg ich aus jeder einen Gast mehr satt."
+    },
+    {
+      "to": "bewohner:anselm-feder",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Wenn der Feder bei der Zeche langsamer wird, halt ich ihm die Lampe näher hin. Für kleinere Beträge reicht ihm das Fensterlicht."
     }
   ],
   "trust": 15,

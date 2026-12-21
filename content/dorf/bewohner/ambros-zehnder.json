@@ -164,6 +164,12 @@
       "kind": "owed",
       "strength": 1,
       "note": "Trude hat meine Liedertafel. Auf ihrem Dach sitzen jetzt lauter Noten. Bei der nächsten Strophe kriegt sie einen Schornstein."
+    },
+    {
+      "to": "bewohner:anselm-feder",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Feder will die Lieder nach Anfangsbuchstaben legen. Nach Länge! Wie soll ich sie denn sonst finden?"
     }
   ],
   "trust": -5,
