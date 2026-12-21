@@ -16,14 +16,16 @@ import { Books } from "./buecher.ts";
 import { WorldControls } from "./weltbedienung.ts";
 import type { View } from "./views.ts";
 import { Gespraech, chronikBuch } from "./gespraech.ts";
+import { blaetterBuch } from "./geschichte.ts";
 import { abschied, type Antwort } from "../game/gespraech.ts";
+import { verlustGrund, waehleEnde } from "../game/geschichte.ts";
 
 /** Books are carried and open anywhere; every other screen belongs to one station and opens only there. */
-export type Book = "notizbuch" | "anliegen" | "leute" | "inventar" | "protokoll";
+export type Book = "notizbuch" | "anliegen" | "leute" | "blaetter" | "inventar" | "protokoll";
 export type StationScreen = "werkbank" | "kessel" | "verarbeiten" | "flamme" | "messen" | "beet" | "sammeln" | "laden" | "laternen" | "lehrbuch" | "gespraech";
 export type Tab = Book | StationScreen;
 const TABS: readonly [Book,string,string,IconName][] = [
-  ["notizbuch","Notizbuch","N","book"],["anliegen","Anliegen","Q","hand"],["leute","Leute","L","eye"],["inventar","Inventar","I","flask"],["protokoll","Protokoll","P","log"]
+  ["notizbuch","Notizbuch","N","book"],["anliegen","Anliegen","Q","hand"],["leute","Leute","L","eye"],["blaetter","Blätter","M","book"],["inventar","Inventar","I","flask"],["protokoll","Protokoll","P","log"]
 ];
 const STATION_SCREEN: Record<StationId, Tab> = {
   werkbank: "werkbank", feuer: "flamme", regal: "inventar", instrumente: "messen", beet: "beet", brunnen: "sammeln",
@@ -31,7 +33,7 @@ const STATION_SCREEN: Record<StationId, Tab> = {
   braukessel: "kessel", moerser: "verarbeiten", feuerschale: "verarbeiten", bottich: "verarbeiten", destille: "verarbeiten", eiskiste: "verarbeiten", grabkiste: "verarbeiten", mondfenster: "verarbeiten",
 };
 /** The Codex picture of each book (public/icons/letzthof/book_*). */
-const BOOK_ART: Record<Book,string> = { notizbuch:"book:notizbuch", anliegen:"ui:anliegen", leute:"stimmung:hope", inventar:"book:inventar", protokoll:"book:protokoll" };
+const BOOK_ART: Record<Book,string> = { notizbuch:"book:notizbuch", anliegen:"ui:anliegen", leute:"stimmung:hope", blaetter:"frag:02", inventar:"book:inventar", protokoll:"book:protokoll" };
 /** Title picture of each screen in the window's head. */
 const SCREEN_ART: Partial<Record<Tab,string>> = { ...BOOK_ART, werkbank:"ui:werkbank", kessel:"ves:iron_voll", flamme:"heat:high", messen:"ins:HEAT", beet:"ui:garten", sammeln:"ui:vorrat", laden:"coin:beutel", laternen:"lan:an", lehrbuch:"book:lehrbuch", verarbeiten:"proc:grind", gespraech:"zeiger:reden" };
 const isBook = (t: Tab): t is Book => TABS.some(([b]) => b === t);
@@ -263,7 +265,7 @@ export class App {
     };
     const screen=({werkbank:()=>this.bench.render(view),kessel:()=>kettleScreen(view),flamme:()=>this.bench.fire(view),notizbuch:()=>this.notebook.render(view),anliegen:()=>this.books.requests(view,this.focus),inventar:()=>this.books.inventory(view),
       beet:()=>this.books.bed(view,this.station?.index??0),verarbeiten:()=>this.books.processing(view,this.station?.id??"moerser"),sammeln:()=>this.books.gather(view),laden:()=>this.books.shop(view),messen:()=>this.books.measure(view),
-      laternen:()=>this.books.lamps(view),lehrbuch:()=>this.books.textbook(view),gespraech:()=>this.gespraech.render(view,(vw,f)=>this.books.requests(vw,f,true)),leute:()=>chronikBuch(view),protokoll:()=>this.books.log(view)} as Record<Tab,()=>HTMLElement>)[this.tab]();
+      laternen:()=>this.books.lamps(view),lehrbuch:()=>this.books.textbook(view),gespraech:()=>this.gespraech.render(view,(vw,f)=>this.books.requests(vw,f,true)),leute:()=>chronikBuch(view),blaetter:()=>blaetterBuch(view),protokoll:()=>this.books.log(view)} as Record<Tab,()=>HTMLElement>)[this.tab]();
     // The screen's own heading moves into the window's head: one big title, nothing repeated below it.
     const kopf=screen.querySelector<HTMLElement>(":scope > .section-head h2, :scope > h2");
     this.titel.textContent=kopf?.textContent??"";
@@ -285,7 +287,9 @@ export class App {
 
 export function lostScreen(g:Game){
   if(document.querySelector(".lost"))return;
-  const root=h("div","lost",h("section","lost-page",h("h2","","Letzthof hat dich vergessen."),h("p","dim",`Das Lehrbuch bleibt (${g.known.length} ${g.known.length===1?"Seite":"Seiten"}).`),statsListe(g)));
+  // The ending that fits how this run was lost (content/geschichte/enden.json), else the plain line
+  const ende=waehleEnde(g.s,g.c,"niederlage",verlustGrund(g.s));g.save();
+  const root=h("div","lost",h("section","lost-page",h("h2","",ende?.titel??"Letzthof hat dich vergessen."),ende?h("p","ende-text",ende.text):null,h("p","dim",`Das Lehrbuch bleibt (${g.known.length} ${g.known.length===1?"Seite":"Seiten"}).`),statsListe(g)));
   root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","Letzthof hat dich vergessen");
   const background=["hud","panel","spiel"].map(id=>document.getElementById(id)!).filter(Boolean);
   for(const el of background)el.inert=true;

@@ -1,4 +1,5 @@
 import { nebelRuhig } from "../game/nebel.ts";
+import { traumDerNacht } from "../game/geschichte.ts";
 // Leitfaden box (top left, under the HUD): the goal, the next step, tonight's fog. Plus the welcome page on the very
 // first start and the help page (H). Rules come from src/game/leitfaden.ts; this only draws them.
 import { naechsterSchritt, nachtVorschau } from "../game/leitfaden.ts";
@@ -103,7 +104,11 @@ export function morgenBericht(g: Game, b: NachtBericht) {
     : delta < 0 ? `Der Nebel ist zurückgewichen: ${b.fogBefore} → ${b.fogAfter} von ${BALANCE.fogLossLevel}.`
     : `Der Nebel steht still bei ${b.fogAfter} von ${BALANCE.fogLossLevel}.`;
   const teile = h("ul", "teile", ...b.teile.map((t) => h("li", "", h("span", "", t.text), h("strong", t.n > 0 ? "rise" : "fall", t.n > 0 ? `+${t.n}` : String(t.n)))));
-  const lines: (string | Node)[] = [h("p", `bilanz ${delta > 0 ? "danger" : "success"}`, bilanz), teile];
+  const lines: (string | Node)[] = [];
+  // A dream first, when the night brought one (content/geschichte/traeume.json)
+  const traum = traumDerNacht(g.s, b.day, Math.max(b.fogBefore, b.fogAfter));
+  if (traum) lines.push(h("p", "traum-kopf small", "Du hast geträumt."), h("blockquote", "traum", traum.text));
+  lines.push(h("p", `bilanz ${delta > 0 ? "danger" : "success"}`, bilanz), teile);
   if (nebelRuhig(g.s)) lines.push("Letzthof erinnert sich. Der Nebel bleibt, wo er ist, auch ohne Laternen.");
   if (b.lampsFlickered) lines.push(`${b.lampsFlickered === 1 ? "Eine Laterne flackerte und half nicht" : `${b.lampsFlickered} Laternen flackerten und halfen nicht`}. Am Pfahl steht, warum.`);
   if (b.burnedOut) lines.push(`${b.burnedOut === 1 ? "Eine Laterne ist" : `${b.burnedOut} Laternen sind`} heruntergebrannt.`);
@@ -164,7 +169,7 @@ export function hilfe(g: Game) {
   if (document.querySelector(".hilfe")) { document.querySelector(".hilfe")!.remove(); return; }
   seite(g, "Hilfe", [
     "Gehen: WASD oder Pfeiltasten, oder hinklicken. Benutzen: E (oder auf den Ort klicken).",
-    "Bücher: N Notizbuch · Q Anliegen · L Leute · I Inventar · P Protokoll · Esc schließt.",
+    "Bücher: N Notizbuch · Q Anliegen · L Leute · M Blätter des Meisters · I Inventar · P Protokoll · Esc schließt.",
     "Leute: E bei jemandem öffnet ein Gespräch. Rede jeden Tag, hilf ihnen, und sieh hin, was sie zu welcher Stunde tun (? über dem Kopf). Wer dir vertraut, erzählt mehr und bringt dir etwas (+).",
     "Steht der Nebel hoch, ruft er nachts manchmal einen Schläfer an den Rand (blasses !). Weck ihn mit E vor der Dämmerung, sonst vergisst er ein Stück von dir.",
     "Zeit: Umschalt+Leertaste Pause · T Zeit schneller (1×, 2×, 4×) · Z ab der Dämmerung bis zum Morgen warten. Ein Tag dauert 10 Minuten.",
@@ -187,7 +192,7 @@ function stichwort(line: string): string | Node {
   return h("p", "stichwort", h("strong", "", line.slice(0, i)), h("span", "", line.slice(i + 2)));
 }
 
-function seite(g: Game, title: string, lines: (string | Node)[], cls = "", okText = "Los geht's", after?: () => void) {
+export function seite(g: Game, title: string, lines: (string | Node)[], cls = "", okText = "Los geht's", after?: () => void) {
   const wasPaused = g.paused;
   g.paused = true;
   const root = h("div", `seite ${cls}`);

@@ -137,6 +137,8 @@ export type RunState = {
   meisterSchritte?: string[];
   /** What the last night did, for the morning report (einstieg.ts). */
   nacht?: NachtBericht;
+  /** The old master's pages, dreams and the chosen ending (geschichte.ts). Optional for older saves. */
+  geschichte?: import("./geschichte.ts").GeschichteStand;
   /** Per true effect of a sign: effects a failed delivery ruled out (einstieg.ts lerneAusFehlschlag). */
   zeichenNicht?: Partial<Record<EffectId, EffectId[]>>;
 };
