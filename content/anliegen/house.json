@@ -518,5 +518,91 @@
         "bewohner:jost-imhof"
       ]
     }
+  },
+  {
+    "id": "der-arme-schornstein",
+    "domain": "house",
+    "ring": 1,
+    "symptoms": [
+      "Mein Rauchfang hustet. Beim Hof am Westweg fällt der Ruß aus der Mauer.",
+      "Ich heiz hier ein. Dort draußen fliegen die Ziegel vom Kamin.",
+      "Wenn ich den Blasebalg tret, spuckt der Schlot am Randhof Glut. Meiner zieht keine Spur."
+    ],
+    "details": [
+      "Der Aufsatz ist von dort. Ich hab ihn beim Abräumen mitgenommen.",
+      "Der Wind fährt von beiden Seiten rein. Halt ich die Hand dazwischen, wird sie schwarz.",
+      "Heut hat der Bub drüben was Weißes aus dem Rauch hängen sehen. Ein Hemd."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "sever",
+        "purge"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Leonhard steigt aufs Dach. Als er den Hut vom Schlot hebt, schlägt ihm heiße Asche ins Gesicht. Er findet die Leiter nur mit den Händen."
+    },
+    "outcomes": {
+      "open": "Der eigene Schlot zieht in einem Zug allen alten Ruß heraus. Die Hemden auf der Leine haben jetzt die Farbe von Leonhards Schürze.",
+      "sever": "Am Westweg kippt ein Aufsatz in den Hof. Leonhard nimmt hier oben den gleichen ab. Auf der Bruchkante sitzen seine alten Meißelschläge.",
+      "purge": "Ein Ballen aus Federn und Schürzenstoff landet in der Esse. Der Rauch steigt gerade auf. Leonhard nimmt das weiße Band vom Ballen ans Handgelenk."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    }
+  },
+  {
+    "id": "neun-schluesselloecher",
+    "domain": "house",
+    "ring": 1,
+    "symptoms": [
+      "Seit ich das Schloss vom Ödhof eingebaut hab, kriegt meine Tür jede Nacht ein Schlüsselloch dazu.",
+      "Ich hab neun Schlüssellöcher und einen Schlüssel. Sobald ich zusperr, geht nebenan eins auf.",
+      "Durch meine Ladentür kann man jetzt aus neun Höhen gucken. In acht Löchern sitzt schon ein Auge."
+    ],
+    "details": [
+      "Am Ödhof haben neun Geschwister gewohnt. Eins hat den Schlüssel gekriegt.",
+      "Wenn ich innen abschließe, seh ich draußen meinen eigenen Laden.",
+      "Vom untersten Loch aus reicht einer an den Riegel. Die Finger haben schon den Lack ab."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Eine Frau kommt mit acht Schlüsseln und verlangt ihren Anteil. Sie hat achtmal denselben Rock an, in verschiedenen Größen."
+    },
+    "outcomes": {
+      "seal": "Acht Löcher schließen sich. Das letzte sitzt eine Spanne überm Boden. Ottilie muss vor ihrem Laden jeden Morgen auf die Knie.",
+      "reveal": "Die Löcher gehören zu einem einzigen drehbaren Beschlag. Ottilie stellt ihn auf die Neun. Draußen seufzen acht Leute auf einmal.",
+      "ward": "Von außen sieht man nur noch Holz. Von innen kann Ottilie durch neun Löcher ins Freie schauen. Sie nimmt das Schild mit den Öffnungszeiten ab."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
   }
 ]

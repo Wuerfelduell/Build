@@ -696,5 +696,105 @@
         "bewohner:wendelin-faehr"
       ]
     }
+  },
+  {
+    "id": "der-atem-im-moor",
+    "domain": "water",
+    "ring": 2,
+    "symptoms": [
+      "Mein Trinkwasser hebt und senkt sich. Im Moor atmet einer mit.",
+      "Ich halt den Becher fest. Der Wasserspiegel steigt beim Einatmen draußen am Moorloch.",
+      "Ich hör das Moor schnaufen. Mein Wasser schwappt im selben Takt."
+    ],
+    "details": [
+      "Am Grund vom Becher liegt Torf.",
+      "Die lange Pause kommt nach sieben Atemzügen.",
+      "Damals hab ich das Moorloch mit Schilf zugedeckt."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "seal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "bog",
+      "name": "das schnaufende Moorloch",
+      "nameTo": "zum schnaufenden Moorloch",
+      "nameAt": "am schnaufenden Moorloch",
+      "ring": 2,
+      "task": "witness",
+      "goal": "Beim achten Atemzug ins Moorloch sehen und feststellen, was unter der Schilfmatte liegt.",
+      "directions": [
+        "Geh zwischen den beiden umgekippten Torfkarren durch.",
+        "Hinter der Pechbirke federn drei Bohlen. Da ist's."
+      ],
+      "atDestination": "Die Schilfmatte hebt sich. Im schwarzen Wasser liegt ein Dorf mit den Dächern nach unten. Aus jedem Kamin steigt eine Blase. Die letzte platzt erst, als du wieder Luft holst."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Beim achten Zug quillt Nebel aus jedem Krug im Dorf. Wendelin dreht seinen um. Er rutscht schnaufend über den Tisch."
+    },
+    "outcomes": {
+      "calm": "Die Atemzüge werden flach. Wendelin kann wieder trinken. Vor jedem achten Schluck setzt er ab und wartet höflich.",
+      "seal": "Die Matte sinkt auf den letzten Kamin. Aus dem stillen Becher fischt Wendelin einen winzigen rußigen Wetterhahn.",
+      "ward": "Das Wasser im Dorf liegt ruhig. Am Rand atmet der ganze Graben weiter. Wendelin bringt ihm früh einen Schluck vorbei."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  },
+  {
+    "id": "der-fisch-im-krug",
+    "domain": "water",
+    "ring": 2,
+    "symptoms": [
+      "Ich gieß aus dem Krug vom versunkenen Dorf eine Forelle ins Glas. Aus dem nächsten Glas kommt der Schwanz.",
+      "Wenn ich das Wasser auf sechs Becher teil, schwimmt mir derselbe Fisch durch alle sechs.",
+      "Der Fisch in meinem Krug wird länger, sobald einer nachschenkt. Der Kopf ist schon am andern Tisch."
+    ],
+    "details": [
+      "Im Bauch vom Fisch seh ich die Münze, die ich beim Spülen verloren hab.",
+      "Auf dem Henkel ist ein Fischer eingeritzt. Dem fehlt die Angelschnur.",
+      "Stell ich die Becher der Reihe nach, findet er den Rückweg. Die Gäste tauschen dauernd."
+    ],
+    "needs": {
+      "anyOf": [
+        "lure",
+        "bind",
+        "purify"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Gerlinde nummeriert die Becher. Wer einen umstellt, zahlt für den Fisch. Gefangen hat ihn noch keiner."
+    },
+    "outcomes": {
+      "lure": "Die Forelle folgt dem blanken Löffel in einen Bottich. Im letzten Glas bleibt die Münze. Der Fisch verlangt sie mit offenem Maul zurück.",
+      "bind": "Der Fisch schwimmt jetzt rund um den Bauch des Kruges, blau in der Glasur. Beim Einschenken muss Gerlinde ihm noch ausweichen.",
+      "purify": "Die Forelle wird klares Wasser. Auf dem Boden jedes Bechers liegt eine Schuppe aus Silber. Gerlinde deckt für zwölf nach."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
   }
 ]

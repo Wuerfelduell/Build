@@ -632,5 +632,157 @@
         "bewohner:kunigunde-pfister"
       ]
     }
+  },
+  {
+    "id": "der-lein-im-rad",
+    "domain": "field",
+    "ring": 2,
+    "symptoms": [
+      "Der Flachs bei der alten Ölmühle zieht mir die Fäden aus der Schürze.",
+      "Ich steh im Leinfeld, und mein Rock wickelt sich Faden für Faden aufs Mühlrad.",
+      "Vom versunkenen Dorf läuft mir ein blauer Faden nach. An der Schürze fehlt er."
+    ],
+    "details": [
+      "Das Rad dreht sich rückwärts, wenn der Wind vom Moor kommt.",
+      "Am Ölkuchen kleben bunte Fäden. Einen hab ich abgebrochen, da hat's aufgehört zu ziehen.",
+      "Ich hab dort einen Ballen Leinen geholt. Wer hätt ihn sonst geholt."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "bind",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "mill",
+      "name": "die alte Ölmühle",
+      "nameTo": "zur alten Ölmühle",
+      "nameAt": "in der alten Ölmühle",
+      "ring": 2,
+      "task": "fetch_material",
+      "materialTag": "organic",
+      "goal": "Ein Stück vom harten Presskuchen unter der Leinölpresse abbrechen und mitbringen.",
+      "directions": [
+        "Am versunkenen Dorf bleibst du auf dem Damm mit den gelben Disteln.",
+        "Nach der Reihe leerer Entenkörbe führt ein Brett zur Presse. Tritt mittig auf."
+      ],
+      "atDestination": "Unter dem Pressbalken liegt ein gefalteter Rock. Aus dem Stoff tropft Öl. Mit jedem Tropfen zieht sich eine Naht auf, bis du im Futter den Saum deiner eigenen Kleider siehst."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Der letzte blaue Faden spannt sich zwischen Mühle und Hof. Nebel wickelt sich daran entlang und hängt am Morgen in dicken Strähnen vom Dach."
+    },
+    "outcomes": {
+      "sever": "Der Faden schnellt zur Mühle zurück. Walburga näht den Rock mit einem groben Stich zu. Den Stich spürt sie bis ans Knie.",
+      "bind": "Die Fäden halten am Rock und am Flachs. Beim Spinnen stellt Walburga fest, dass ihr neues Garn schon Säume hat.",
+      "ward": "Das Rad greift ins Leere. Am Feldrand liegt ein Ballen blauen Leinens. Walburga geht zweimal daran vorbei und lässt ihn liegen."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-moorapfel",
+    "domain": "field",
+    "ring": 2,
+    "symptoms": [
+      "Ich hab einen Apfel von der Moorwiese geteilt. In jeder Hälfte saß dieselbe Stube.",
+      "Beim Entkernen der Mooräpfel hab ich einen winzigen Tisch samt Suppe herausgeholt.",
+      "Aus dem Apfelkuchen dringt Küchendampf. Drin deckt jemand für vier, in jedem einzelnen Apfel."
+    ],
+    "details": [
+      "Am Baum hängt noch der Henkel von einem Kochtopf. Die Wiese war mal ein Hof.",
+      "Wenn ich die Hälften zusammendrück, geht das Fensterlicht aus.",
+      "Beim letzten Apfel stand einer vom Tisch auf. Er hat mich durchs Kernloch gesehen."
+    ],
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "open",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Eine kleine Frau steht auf dem Backbrett und legt vier winzige Teller hin. Sie hat noch drei Familien zum Essen bestellt."
+    },
+    "outcomes": {
+      "preserve": "Die Stuben schlafen hinter einer festen Schale. Kunigunde hängt die Äpfel ans Fenster und backt Birnenkuchen. Abends hat sie Gesellschaft.",
+      "open": "Ein Küchendunst zieht aus allen Äpfeln zugleich. Als er sich legt, ist das Obst leer. Auf dem Tisch steht noch ein warmes Gedeck.",
+      "reveal": "Die bewohnten Früchte tragen einen hellen Schornstein am Stiel. Kunigunde pflückt nur die anderen. Aus einem ruft jemand, er sei bloß im Garten gewesen."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "das-weisse-unkraut",
+    "domain": "field",
+    "ring": 2,
+    "symptoms": [
+      "Aus dem Moor wächst mir weißer Klee bis unter den Hof. Wo er blüht, wird Holz weich wie Torf.",
+      "Ich zieh den Klee aus der Furche und hab ein Stück von meinem Türpfosten in der Hand.",
+      "Die Wurzeln vom Moorfeld sitzen mir schon im Balken. Ich kann ihn mit dem Daumen eindrücken."
+    ],
+    "details": [
+      "Der erste Strang kam mit einem Bündel Torf zum Heizen.",
+      "Um die kalte Feuerstelle herum bleibt das Holz hart.",
+      "Das Zeug blüht nur im Dunkeln. Ich hab schon die Dielen überm Keller rausgenommen."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "repel",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Erst nachts gehen die Blüten auf. Vorher findest du die Wurzel nicht."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Der unterste Balken zerläuft. Der Hof setzt sich langsam in die Erde. Walburga trägt die Stühle aufs Feld, einen nach dem anderen."
+    },
+    "outcomes": {
+      "purge": "Die Balken schwitzen schwarzen Schlamm aus. Im Hof bleibt ein Haufen Torf für den halben Winter. Walburga verkauft ihn bis aufs letzte Stück.",
+      "repel": "Der Klee zieht sich über die Furche zurück. Ein langer weißer Strang nimmt die Form des Hauses mit, bis hinauf zum Rauchloch.",
+      "ward": "Die Wurzeln weichen den Pfosten aus. Über Nacht wächst ein weißer Teppich unter den Betten. Jost schläft seitdem mit Schuhen."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
   }
 ]

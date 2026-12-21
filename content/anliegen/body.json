@@ -447,5 +447,70 @@
         "bewohner:agnes-ruoff"
       ]
     }
+  },
+  {
+    "id": "der-singende-zahn",
+    "domain": "body",
+    "ring": 2,
+    "symptoms": [
+      "Mein Backenzahn gibt einen Ton, wenn in der Höhle am Moor ein Tropfen fällt.",
+      "Ich kann den Mund nicht mehr schließen. Dann summt mir der Zahn bis ins Auge.",
+      "Seit ich aus dem Kalkloch zurück bin, schwingt mein ganzer Kiefer. Immer im Takt der Tropfen."
+    ],
+    "details": [
+      "Ich hab dort einen Zahn in den Kalk gedrückt. Meinen eigenen, vor Jahren.",
+      "Leg ich die Zunge auf die alte Lücke, wird der Ton dumpf.",
+      "Am Eingang liegt ein Kiefer im Stein. Dieselbe Lücke wie bei mir."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "sever",
+        "mend"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Trocken anwenden. Schon ein Schluck Wasser macht den Ton unerträglich."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "cave",
+      "name": "das Kalkloch am Moor",
+      "nameTo": "zum Kalkloch am Moor",
+      "nameAt": "im Kalkloch am Moor",
+      "ring": 2,
+      "task": "retrieve_object",
+      "goal": "Agnes’ alten Zahn aus der weichen Kalkwand hinter dem Eingang lösen.",
+      "directions": [
+        "Am bleichen Schilfgürtel steht ein Kalkofen, halb eingesunken.",
+        "An seiner Rückseite führt eine Rinne zum Loch. Steig über die weiße Schaufel."
+      ],
+      "atDestination": "In der Wand sitzen Zähne in langen Reihen. Beim Auftreffen eines Tropfens öffnen sich die Reihen wie Lippen. In einer Lücke klemmt ein einzelner Zahn verkehrt herum, die Wurzel nach vorn."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Der Backenzahn springt quer durch. Agnes legt die beiden Hälften auf die Fensterbank. Beim nächsten Tropfen springt das Glas."
+    },
+    "outcomes": {
+      "silence": "Die Höhle tropft geräuschlos. Agnes beißt in einen Apfel. Sie hat nicht gemerkt, wie laut sie seit Tagen gesprochen hat.",
+      "sever": "Die Wurzel löst sich vom Kalk. Der Zahn in Agnes’ Mund steht still. Der alte in deiner Tasche vibriert, bis du ihn ablegst.",
+      "mend": "Die Lücke schließt sich um den alten Zahn. Agnes zählt nach. Einer zu viel. Sie lässt ihn vorerst drin."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:agnes-ruoff"
+      ]
+    }
   }
 ]

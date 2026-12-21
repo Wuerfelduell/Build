@@ -569,5 +569,114 @@
         "bewohner:kaspar-imhof"
       ]
     }
+  },
+  {
+    "id": "der-augenlose-falter",
+    "domain": "livestock",
+    "ring": 2,
+    "symptoms": [
+      "Die Motten vom Schäferlager fressen nur die schwarzen Flecken aus meiner Herde.",
+      "Ich hab heut die Gescheckte nicht erkannt. Wo sie schwarz war, sind jetzt Löcher in der Wolle.",
+      "Bei uns fliegen lauter kleine Ziegenflecken im Stall herum. Die haben Flügel gekriegt."
+    ],
+    "details": [
+      "Die Falter schlafen im alten Wolltuch vom Lager. Da war mal ein Muster drauf.",
+      "Wenn ich die Braune mit Ruß anmal, fressen sie den zuerst.",
+      "Ich kenn die Tiere noch am Kauen. Mama hat heut zum ersten Mal die falsche gemolken."
+    ],
+    "needs": {
+      "anyOf": [
+        "lure",
+        "repel",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "camp",
+      "name": "das verlassene Schäferlager",
+      "nameTo": "zum verlassenen Schäferlager",
+      "nameAt": "im verlassenen Schäferlager",
+      "ring": 2,
+      "task": "fetch_material",
+      "materialTag": "organic",
+      "goal": "Eine Handvoll ungeschorene Wolle aus dem Flechtzaun neben dem Zelt holen.",
+      "directions": [
+        "Beim Dorf mit dem schiefen Brunnen musst du an der hohen Feldmauer entlang.",
+        "Da hängt ein roter Kessel an drei Stangen. Gleich drüber siehst du die Zeltspitze."
+      ],
+      "atDestination": "Im Zaun hängt Wolle in allen Farben. Die Flecken darauf rücken zusammen, bis ein Schäfergesicht zu erkennen ist. Nur an den Augen sind Löcher. In jedem Loch sitzt ein Falter."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Kaspar bindet jeder Ziege einen anderen Lappen um. Den von deiner Werkstatttür zerreißt er in besonders kleine Stücke."
+    },
+    "outcomes": {
+      "lure": "Die Motten ziehen in den Wollbausch. Kaspar legt ihn über Nacht ins Nest. Am Morgen hat die Henne braune Flecken.",
+      "repel": "Die Flügel klappen zu und fallen ins Stroh. Kaspar streicht den Ziegen die Flecken wieder an. Zwei hat er übrig.",
+      "ward": "Am Fell finden die Motten keinen Halt. Der Stall bleibt bunt. Draußen hängen am Zaun sechs blütenweiße Schürzen, die gestern noch gemustert waren."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-umgekehrte-hahn",
+    "domain": "livestock",
+    "ring": 2,
+    "symptoms": [
+      "Der Hahn aus dem versunkenen Dorf kräht mir jeden Abend die Leute von der Arbeit zurück. Rückwärts.",
+      "Ich hab heut beim Hahnenschrei die Kartoffeln wieder in die Erde gedrückt und bin rückwärts bis ins Dorf.",
+      "Wenn der fremde Hahn zum dritten Mal kräht, muss ich den ganzen Weg zurück. Heut früh war ich draußen am Moor. Den ersten Ruf hab ich schon gehört."
+    ],
+    "details": [
+      "Beim ersten Ruf muss man den letzten Schritt zurück. Beim dritten den ganzen Tag.",
+      "Er steht auf der Wetterfahne von der versunkenen Scheune. Die hab ich als Sitzstange mitgenommen.",
+      "Dem Buben hab ich die Ohren zugehalten. Der konnte weiteressen."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "forget",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Mit der Abendröte holt er Luft. Da erwischst du ihn."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Walburga geht rückwärts übers Moor. An der ersten fehlenden Bohle ist sie fort. Am Morgen wächst auf dem Weg jede Rübe, die sie gestern herausgezogen hat."
+    },
+    "outcomes": {
+      "silence": "Der Hahn reißt den Schnabel auf. Walburga geht probeweise einen Schritt vorwärts und dann, ganz aus freien Stücken, wieder einen zurück.",
+      "forget": "Der Hahn hat den Abendruf vergessen. Jeden Morgen übt er an der Wetterfahne, bis die Hennen ihn herunterholen.",
+      "ward": "Der Ruf reicht bloß noch bis an die Stange. Der Hahn steigt selbst rückwärts herunter und landet verdutzt in seinem Ei von früher."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
   }
 ]
