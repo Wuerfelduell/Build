@@ -150,6 +150,12 @@
       "kind": "loyalty",
       "strength": 3,
       "note": "Trude wickelt mir den Finger ein, vom Nagel bis an die Schulter. Für den Rückweg hebt sie die Binde wieder auf."
+    },
+    {
+      "to": "bewohner:dietrich-gassner",
+      "kind": "owed",
+      "strength": 4,
+      "note": "Unter Gassners Hut sitzt eine Biene. Den Stachel hab ich gezogen, die Schwellung geht zurück. Den Lohn stellt er täglich vor die falsche Tür."
     }
   ],
   "trust": -25,

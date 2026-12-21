@@ -1,0 +1,187 @@
+{
+  "tier": "settler",
+  "ring": 3,
+  "name": "Dietrich Gassner",
+  "sex": "m",
+  "age": 56,
+  "trade": "Imker von der alten Gerichtsgrenze",
+  "home": "In einer leeren Bienenhütte am Rand. Unter dem Dach hängen zwei Wintermäntel seiner Größe, einer noch mit den Heftfäden, einer vom Tragen durchsichtig.",
+  "temperament": "mad",
+  "fog": "touched",
+  "secrets": [
+    {
+      "id": "der-schleier",
+      "text": "Lässt unter dem Imkerhut ein Loch offen, gerade groß genug für eine Biene. Mit dem Summen am Ohr traut er sich ins Haus. Verstummt es, legt er sich draußen hin, auch im Schnee.",
+      "severity": 1,
+      "knownBy": [
+        "bewohner:kunigunde-pfister"
+      ]
+    },
+    {
+      "id": "die-kerze",
+      "text": "Goss für Ambros die Kerze, bei der der Mesner die letzten Seiten aus dem Lehrbuch schnitt. In den weichen Fuß drückten sich die untersten Buchstaben der letzten Zeile. Dietrich trägt den Stummel im Hut.",
+      "severity": 3,
+      "knownBy": [
+        "bewohner:ambros-zehnder"
+      ]
+    },
+    {
+      "id": "das-jahr",
+      "text": "Hatte am Grenzrain einen Schwarm aus einem hohlen Birnbaum geholt. Als er mit dem Korb wieder herausstieg, war der Stamm längst zu einem Pfosten behauen. Im Holz sitzen die Jahresnägel der Imkerzunft. Sein eigenes Zeichen steht am ersten und am letzten, vierzig Sommer auseinander. Welches Jahr er verlassen hat, bringt er nicht über die Lippen.",
+      "severity": 5,
+      "knownBy": []
+    }
+  ],
+  "standingLie": {
+    "claim": "Im letzten Frühjahr bin ich aus dem Bienenhaus gegangen. Das Jahr weiß ich schon, ich sag's bloß ungern vor Fremden.",
+    "protects": "das-jahr"
+  },
+  "quirks": [
+    {
+      "text": "Setzt beim Eintreten einen Finger an die Hutkrempe und lauscht so lange, bis es darunter surrt.",
+      "behaviour": "Bleibt der Hut still, findet man ihn vor der Backstube statt auf der Bank drinnen."
+    },
+    {
+      "text": "Hält jeden Kerzenrest vor einen blanken Löffel und liest mit dem Finger von rechts nach links.",
+      "behaviour": "Wer sich neben ihn stellt, erkennt im Löffel die Abdrücke, die im Wachs verkehrt stehen."
+    },
+    {
+      "text": "Fragt jeden Frühling beim selben Pfosten um Erlaubnis, die Bienenstöcke hinauszustellen, auch mitten im Winter.",
+      "behaviour": "An den Abenden, an denen er beide Mäntel anzieht, kann man ihn beim Vergleichen der alten Zeichen antreffen."
+    }
+  ],
+  "voice": {
+    "syntax": "Ersetzt Jahreszahlen und Wochentage durch das, was gerade blüht. Rutscht im Erzählen mitten aus einer alten Begebenheit in die Zukunft und hält den Zuhörer für den jüngeren von damals.",
+    "favouriteWord": "heuer",
+    "tic": "Streift beim Nachdenken mit dem Daumen Blütenstaub von seinen Brauen und sieht nach, welche Farbe er hat.",
+    "sampleLines": [
+      "Seit die Schlehen weiß sind, tut mir die Schulter weh. Wenn sie aufblühen, wird's besser.",
+      "Heuer beim ersten Klee bist du mir kaum bis zum Gürtel gegangen.",
+      "Wie der Apfel blüht, wird mein Vater heimkommen und mir die Ohren lang ziehen. Die sind vom letzten Mal noch lang genug.",
+      "Damals beim Raps haben wir hier die Stöcke aufgestellt. Morgen wirst du sie mir halten.",
+      "Auf den Linden ist heut mehr Betrieb als bei der letzten Hochzeit. Und die war erst im nächsten Mai.",
+      "Meine Frau hat beim Birnenpflücken gesagt, der Mantel hält bis Ostern. Welches, hätt ich fragen sollen.",
+      "Den alten Meister seh ich noch im Klee sitzen, da wird er sich gleich die Hosen grün machen.",
+      "Vor der Hasel schlaf ich schlecht. Hinterher summt's wieder anständig.",
+      "Das mit den grauen Haaren geht mir zu schnell. Zur Holunderblüte war's noch eins, und das hat mir die Frau ausgerissen.",
+      "Die junge Weide dort hat mich schon als Buben getragen. Stell dir vor, wie stark die erst wird.",
+      "Komm zur Obstblüte, dann zeig ich dir, wo du mir gestern den Stock aus der Hand geschlagen hast.",
+      "Wenn die Disteln kommen, haben wir den Zaun fertig gehabt. Zum Drübersteigen reicht er jetzt schon.",
+      "Heuer gibt's einen langen Winter. Beim letzten Schnee hab ich dir das Ende aufgeschrieben.",
+      "Seit der Heumahd ist mein Kopf still. Da würd ich manchmal gern nachsehen, ob alle ausgezogen sind.",
+      "Bleib bis zum Abend, Jungspund. So weit kann ich mich noch voraus erinnern."
+    ]
+  },
+  "voiceRules": {
+    "address": "Jungspund",
+    "nameStyle": "firstname",
+    "prefixes": [],
+    "suffixes": [
+      "Noch vor der Blüte."
+    ],
+    "affixChance": 0.06,
+    "forbiddenTags": [
+      "drink",
+      "flirt",
+      "crude"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "goods",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "eine noch geschlossene Birnenblüte samt dem kurzen Zweig, an dem sie saß",
+    "favourAsk": "Am Grenzrain hinterm Gericht steht der alte Schlagbaum. Geh hin und schau nach, ob oben in der Höhlung noch mein Korb steckt."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:ambros-zehnder",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "In der Nacht nach der Lindenblüte hat mir der Ambros einen Stummel zurückgebracht. Den wird er mir morgen noch einmal abverlangen."
+    },
+    {
+      "to": "bewohner:kunigunde-pfister",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Wenn der Klee kommt, stellt mir die Kunigunde eine Schale vor die Backstube. Gestern ist schon die erste drin schwimmen gegangen."
+    },
+    {
+      "to": "bewohner:jost-imhof",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Jost hat zur Zeit der Weidenkätzchen die Axt an meinen besten Baum gelegt. Den Stiel dafür werd ich ihm erst im Herbst bringen."
+    },
+    {
+      "to": "bewohner:mechthild-raitz",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Die Mechthild hat mir zur Apfelblüte eine Haube für die Lampe abgebeten. Wenn sie groß ist, wird sie mir dafür ein Dach decken."
+    },
+    {
+      "to": "bewohner:agnes-ruoff",
+      "kind": "owes",
+      "strength": 4,
+      "note": "Die Ruoff hat mir beim letzten Schwärmen den Stachel hinterm Ohr gezogen. Den ersten Honig hat sie sich für vorgestern ausbedungen."
+    },
+    {
+      "to": "bewohner:hedwig-saumer",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Hedwig und ich haben zur Birnenblüte vom Fenster aus in den Baum gefasst. Bei ihr hing schon Obst dran."
+    },
+    {
+      "to": "bewohner:ulrich-karg",
+      "kind": "loyalty",
+      "strength": 2,
+      "note": "Der Ulrich wird mir zur ersten Mahd einen Sack leihen. Das Loch hat er mir gestern schon gezeigt, wo die Biene durchgekommen ist."
+    }
+  ],
+  "trust": -5,
+  "patience": 6,
+  "domains": [
+    "field",
+    "livestock",
+    "mind"
+  ],
+  "problemHonesty": "sometimes",
+  "lore": {
+    "topics": [
+      "weather",
+      "time",
+      "tag:living",
+      "tag:organic"
+    ],
+    "distortions": [
+      "inverted",
+      "partial"
+    ],
+    "source": "Hat dem alten Meister zur Obstblüte die leeren Waben gebracht und kann die Versuche noch an den Blütenfarben auseinanderhalten."
+  },
+  "routine": {
+    "dawn": {
+      "at": "backstube",
+      "does": "Hält im ersten Licht die Krempe über einen Honigtopf und lässt eine einzelne Biene unter den Schleier kriechen.",
+      "reveals": "der-schleier"
+    },
+    "day": {
+      "at": "kapelle",
+      "does": "Dreht den Fuß einer alten Kerze vor einem Löffel, bis sich darin eine Reihe kleiner Buchstaben zeigt.",
+      "reveals": "die-kerze"
+    },
+    "dusk": {
+      "at": "rand",
+      "does": "Legt in zwei Mänteln beide Daumen weit auseinander auf dieselbe Imkermarke im Grenzpfosten.",
+      "reveals": "das-jahr"
+    },
+    "night": {
+      "at": "haus",
+      "does": "Flicht einen Korb um sein Knie und horcht bei jeder neuen Runde ins Innere."
+    }
+  }
+}

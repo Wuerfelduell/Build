@@ -150,6 +150,12 @@
       "kind": "loyalty",
       "strength": 1,
       "note": "Hedwig hat mir ein Tuch mit einem Schlitz fürs Messer gewebt. Endlich greif ich nimmer in die Schneide."
+    },
+    {
+      "to": "bewohner:dietrich-gassner",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Dietrich hebt mir die Bienchen mit einer Krume aus dem Wasser. Hinterher muss ich ihm versprechen, dass ich die Krume nicht verback."
     }
   ],
   "trust": 20,

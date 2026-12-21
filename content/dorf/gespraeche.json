@@ -274,6 +274,28 @@
       ]
     }
   },
+  "bewohner:dietrich-gassner": {
+    "thema": "Fragen, in welchem Jahr er aufgebrochen ist",
+    "beichte": "Im Birnbaum bin ich dem Schwarm nach, und wie ich wieder rauswill, steh ich oben auf einem Zaunpfahl. Unten mein Zeichen und oben auch. Vierzig Sommer von einem Nagel zum andern, ich hab sie doch selber eingeschlagen. Du fragst nach dem Jahr. Hör hin. Jetzt hab ich's gesagt. Was ist bei dir angekommen?",
+    "abwehr": "Zur ersten Blüte, hab ich gesagt, und wenn wir uns länger kennen, sag ich dir auch das Jahr dazu.",
+    "erzaehlt": {
+      "der-schleier": "Ohne das Summen von einer einzigen Biene am Ohr komm ich seit der letzten Mahd durch keine Tür.",
+      "die-kerze": "Im Wachs meiner Kerze steht noch ein Stück von der Zeile, die der Mesner damals aus dem Lehrbuch geschnitten hat.",
+      "das-jahr": "Als ich aus dem Birnbaum stieg, war er schon ein Pfosten mit zwei Zeichen von mir, vierzig Sommer auseinander."
+    },
+    "abschluss": "Dietrich löst die Heftfäden aus dem neuen Mantel und zieht ihn dir an. Du hältst still, während er Tag und Monat ins Futter stickt. Bei der Jahreszahl reicht er dir die Nadel. „Bis hierher komm ich schon allein.“",
+    "ruf": {
+      "wecken": [
+        "Du zupfst Dietrich am Hemd. „Da hat mir im Geäst einer den Korb gereicht.“ Er schaut an der kahlen Stange hinauf, bis ihm die Augen tränen.",
+        "„Zu früh, die sitzen noch ganz eng.“ Dietrich öffnet beide Hände vor deinem Gesicht und erschrickt über die Kälte darin.",
+        "Als du Dietrich weckst, summt er noch einen tiefen Ton zu Ende. „Bist du heuer schon so groß?“ Er sucht mit der Hand deine Schulter."
+      ],
+      "vergessen": [
+        "Dietrich kennt am Morgen die Blume, die an deiner Schürze haftet. Als du ihn an euren Gang zur Wiese erinnerst, fragt er, wer dich mitgenommen hat.",
+        "Früh nimmt Dietrich an dir Maß wie für einen neuen Mantel. Die Kerbe mit deiner Größe am Pfosten sei für einen Freund, sagt er, und stellt dich weit davon weg."
+      ]
+    }
+  },
   "_zurufe": {
     "_info": "Kurze Zurufe im Vorbeigehen (Sprechblase über dem Kopf). Die Leute sagen Meister oder du. Nach Vertrauen sortiert, nachts eigene.",
     "kalt": [
@@ -890,6 +912,27 @@
       "Beim Nachtgang siehst du am Tor eine Reihe heller Spitzen aus Anselms Tasche ragen, jede mit einem schwarzen Punkt.",
       "Wenn du nachts am Tor vorbeikommst, klopft es von beiden Seiten im Takt von Anselms scharrendem Fuß.",
       "Im Torbogen wird nachts ein Blatt gefaltet und mit jedem Knick geht in der Gasse ein Fenster zu."
+    ],
+    "bewohner:dietrich-gassner#der-schleier": [
+      "Im ersten Licht vor der Backstube summt es um Dietrichs Kopf, bis dir ein Zahn im selben Ton wehtut.",
+      "Am Morgen krabbelt auf dem Fenster der Backstube Dietrichs Spiegelbild an der Scheibe hinauf.",
+      "Beim ersten Brot steht der Imker vor der Backstube und eine Haube aus Dunst bläht sich auf seinem Kopf.",
+      "Die Bäckerin stellt bei Tagesanbruch eine Schale vor Dietrich hin und weicht vor einem einzigen schwarzen Punkt zurück.",
+      "Vor der Backstube wirft Dietrichs Hut früh einen Schatten mit sechs dünnen Beinen."
+    ],
+    "bewohner:dietrich-gassner#die-kerze": [
+      "In der Kapelle steht Dietrich am hellen Tag über einer winzigen Flamme, die nur im Besteck brennt.",
+      "Zur Mittagszeit riecht es neben dem Imker in der Kapelle nach einem frisch aufgeschnittenen Buch.",
+      "Tagsüber schiebt sich am Altar ein Streifen Schrift gegen die Leserichtung über Dietrichs Wange.",
+      "Unter der Hand des Imkers wirft in der Kapelle ein Löffel mittags den Schatten einer langen Klinge.",
+      "Im hellen Kapellenfenster zergeht vor Dietrichs Lippen ein Wort und tropft auf die Bank."
+    ],
+    "bewohner:dietrich-gassner#das-jahr": [
+      "Am Grenzpfosten schüttelt sich der Imker bei Abend weiße Blüten aus einem verschneiten Mantel.",
+      "Wenn Dietrich im letzten Licht am Rand die Arme spreizt, treibt das Holz zwischen seinen Händen Knospen.",
+      "Beim Eindunkeln kriecht ein rostiger Kopf aus dem Grenzpfahl und spiegelt Dietrich als jungen Mann.",
+      "In der Dämmerung schnarrt am Rand ein ganzer Schwarm in einer Handbreit Holz.",
+      "Über dem Imker hängt abends am Rand ein Korb so hoch in der Luft, als stünde dort noch ein Baum."
     ]
   }
 }

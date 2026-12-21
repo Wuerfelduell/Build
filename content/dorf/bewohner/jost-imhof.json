@@ -149,6 +149,12 @@
       "kind": "loyalty",
       "strength": 1,
       "note": "Der da pfeift, wenn ich ein Brett umdrehen soll. Einmal hat er gepfiffen, da war noch der Baum drum."
+    },
+    {
+      "to": "bewohner:dietrich-gassner",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Der mit dem Hut sagt, ich hätt ihm den Baum gefällt. Ich hab nur das Brett hier gefunden. Da sind noch Bienen drin."
     }
   ],
   "trust": 10,

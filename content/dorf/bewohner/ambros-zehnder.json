@@ -170,6 +170,12 @@
       "kind": "owed",
       "strength": 2,
       "note": "Feder will die Lieder nach Anfangsbuchstaben legen. Nach Länge! Wie soll ich sie denn sonst finden?"
+    },
+    {
+      "to": "bewohner:dietrich-gassner",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Gassner liefert mir anständige Kerzen. Die unterste Scheibe schneid ich seit jenem Sommer selber ab und werf sie ins Feuer."
     }
   ],
   "trust": -5,

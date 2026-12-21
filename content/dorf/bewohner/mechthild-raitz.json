@@ -131,6 +131,12 @@
       "kind": "loyalty",
       "strength": 5,
       "note": "Trude rennt die Reihe bis zum Ende. Wenn sie mich ablöst, tut sie, als müsst sie erst noch den Bügel höher stellen. So hab ich Zeit."
+    },
+    {
+      "to": "bewohner:dietrich-gassner",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Gassner hat mir das Blech geschnitten. Auf sein Dach komm ich schon. Es fehlt noch eine Sprosse."
     }
   ],
   "trust": -20,
