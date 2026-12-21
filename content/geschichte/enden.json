@@ -83,5 +83,93 @@
       "text": "Als du die Werkstatt aufschließt, führt der Weg am Zaun weiter. Du gehst ihm nach, an einem Hof vorbei, an aufgehängter Wäsche, an einem Hund, der dir bis zur Biegung folgt. Von dort siehst du zum ersten Mal das ganze Dorf. In der Kapelle läutet es. Am Brunnen ruft jemand deinen Namen, und weil du so weit weg bist, gibt ihn einer dem anderen weiter, den ganzen Weg hinauf bis zu dir."
     }
   ],
-  "niederlage": []
+  "niederlage": [
+    {
+      "id": "nl-urteil",
+      "wenn": {
+        "grund": "nebel",
+        "fadenUrteil": true
+      },
+      "titel": "Das Datum",
+      "text": "Auf dem Tisch liegt ein Bogen mit einer freien Zeile. Du weißt, was dort fehlt. Du schiebst die Feder bis ans andere Ende der Bank. Der Nebel steht schon zwischen deinen Knöcheln, als die Spitze von allein zu kratzen beginnt. Erst der Tag, dann der Monat. Für das Jahr braucht sie lange. Du siehst zu, wie in der feuchten Tinte die Dächer von {Siedlung} eines nach dem anderen untergehen. Unten bleibt Platz für eine Unterschrift. Deine Hand liegt schon dort."
+    },
+    {
+      "id": "nl-buch",
+      "wenn": {
+        "grund": "nebel",
+        "seitenMin": 25
+      },
+      "titel": "Ein Finger breit",
+      "text": "Du rettest das Buch auf den höchsten Boden im Regal und steigst auf die Werkbank. Unter dir ist alles weiß. Erst verschwindet das unterste Brett, dann das nächste. Als der Nebel deine Lippen erreicht, liest du noch laut von den Seiten des alten Meisters ab. Mitten im Wort ist der Mund voll. Oben ragt der Buchrücken einen Finger breit heraus. Für jemanden, der hier einmal eine Werkstatt einrichtet, sieht das aus wie ein Griff zum Aufziehen."
+    },
+    {
+      "id": "nl-rasch",
+      "wenn": {
+        "grund": "nebel",
+        "tageMax": 4
+      },
+      "titel": "Die Schürze",
+      "text": "Du stehst mit der neuen Schürze vor der Bank. Das Band ist zu lang, du bekommst es zweimal um den Leib. Beim zweiten Knoten kommt der Nebel unter der Tür durch. Vom Platz her ruft noch jemand nach dem alten Meister. Du willst sagen, dass jetzt du hier arbeitest. Dir fällt das Wort für die Arbeit nicht ein. Als die Tür wieder aufgeht, hängt am Haken eine Schürze mit deinem Knoten. Der Stoff hat noch keine Flecken."
+    },
+    {
+      "id": "nl-nebel",
+      "wenn": {
+        "grund": "nebel"
+      },
+      "titel": "Im Haus",
+      "text": "Der Nebel drückt von innen gegen die Fenster. Du versuchst, mit dem Ärmel ein Loch freizuwischen. Auf der anderen Seite der Scheibe wischt einer mit, im selben Takt. Für einen Augenblick siehst du die Werkstatt von draußen, siehst dich am Fenster und den ganzen Raum voll weißer Rücken. Einer nach dem anderen dreht sich um. Als du an die Scheibe klopfst, hebt drinnen niemand mehr den Kopf."
+    },
+    {
+      "id": "nl-namen",
+      "wenn": {
+        "grund": "leer",
+        "geheimnisseMin": 10
+      },
+      "titel": "Unter vier Augen",
+      "text": "Du kennst die Dinge, die dir die Leute nur unter vier Augen sagen. Jetzt hast du für jedes Haus eine Geschichte und für keine einen Zuhörer. Du gehst von Tür zu Tür und erzählst die schlimmsten zuerst. Es müsste doch einer den Laden aufstoßen und dich einen Lügner nennen. Nach dem letzten Haus fängst du von vorne an. Diesmal erzählst du deine eigene. Auch dabei erwischt dich keiner."
+    },
+    {
+      "id": "nl-pfand",
+      "wenn": {
+        "grund": "leer",
+        "verlorenMin": 2
+      },
+      "titel": "Zum Abholen",
+      "text": "Auf jedem Bündel steht ein Name. Du trägst die Sachen, die in der Werkstatt liegen bleiben, auf den Platz. Eine Haube, zwei Hefte, ein Säckchen mit Knöpfen. Dann setzt du dich daneben. Die Gasse bleibt leer. Im Lauf des Nachmittags fallen dir die Namen von {Verloren} Menschen aus dem Kopf. Du holst die Schere und schneidest die Schildchen ab. Wenn wieder jemand kommt, soll es aussehen wie Ware."
+    },
+    {
+      "id": "nl-leer",
+      "wenn": {
+        "grund": "leer"
+      },
+      "titel": "Die letzte Bestellung",
+      "text": "Jeden Morgen stellst du den Schemel vor die Bank, jeden Abend schiebst du ihn darunter. Heute steht er dir beim Hereinkommen im Weg. Du rufst ins Haus, wer da ist. Keine Antwort. Am Boden entdeckst du eine Rille im Holz. Sie reicht vom Schemel bis zur Tür, quer durch die Werkstatt. Du machst den Weg frei. In der Nacht hörst du ihn über die Dielen rutschen, ganz langsam, Bein für Bein."
+    },
+    {
+      "id": "nl-zeuge",
+      "wenn": {
+        "grund": "meister",
+        "fadenUrteil": true
+      },
+      "titel": "Aufgerufen",
+      "text": "Du fällst auf die Knie und schlägst mit der Stirn auf die siebte Stufe. Oben ruft der Schreiber deinen Namen. Die Bänke sind voll, als du endlich hinaufsiehst. Man fragt dich, ob du nachts im Moor Leute mit Laternen siehst und ob du hörst, wie sie Namen rufen. Du presst die Lippen aufeinander. Auf dem Papier vor dem Richter steht schon deine Antwort. Er schiebt dir das Blatt zum Unterschreiben hin."
+    },
+    {
+      "id": "nl-blaetter",
+      "wenn": {
+        "grund": "meister",
+        "seitenMin": 18
+      },
+      "titel": "Die Reihenfolge",
+      "text": "Dein Beutel reißt, als du im Nebel stürzt. Die losen Blätter kleben im nassen Gras. Auf dem Bauch kriechst du ihnen nach und legst sie in die Reihenfolge, die du jetzt endlich verstehst. Unter dem letzten liegt deine Hand. Du kannst sie nicht mehr wegziehen. Jemand steigt über dich hinweg, bückt sich und sammelt die Blätter ein. Er fängt am falschen Ende an. Du bringst keinen Laut heraus."
+    },
+    {
+      "id": "nl-meister",
+      "wenn": {
+        "grund": "meister"
+      },
+      "titel": "Am Weg",
+      "text": "Du liegst dicht neben dem Pfad. Ein Schritt würde reichen. Du siehst die Stiefel der Leute vorbeigehen, die nach dir suchen. Sobald du den Arm ausstreckst, biegen ihre Spuren um deine Fingerspitzen herum. Nach einer Weile tragen sie die Werkbank vorbei. Dann die Regale, die Tür und den ganzen Fußboden. Weit hinten im Weißen klopft jemand die ersten Bretter fest. Du liegst noch immer neben dem Weg."
+    }
+  ]
 }
