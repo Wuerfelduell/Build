@@ -322,6 +322,76 @@
     "ordner": "public/art/kampf"
   },
   {
+    "datei": "kre_garnwinde_angriff_01.png",
+    "schluessel": "kre:garnwinde_angriff_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_garnwinde_angriff_02.png",
+    "schluessel": "kre:garnwinde_angriff_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_garnwinde_angriff_03.png",
+    "schluessel": "kre:garnwinde_angriff_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_garnwinde_geheilt.png",
+    "schluessel": "kre:garnwinde_geheilt",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_garnwinde_getroffen.png",
+    "schluessel": "kre:garnwinde_getroffen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_garnwinde_lauern_01.png",
+    "schluessel": "kre:garnwinde_lauern_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_garnwinde_lauern_02.png",
+    "schluessel": "kre:garnwinde_lauern_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_garnwinde_zerfall_01.png",
+    "schluessel": "kre:garnwinde_zerfall_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_garnwinde_zerfall_02.png",
+    "schluessel": "kre:garnwinde_zerfall_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_garnwinde_zerfall_03.png",
+    "schluessel": "kre:garnwinde_zerfall_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
     "datei": "kre_gesichtslos_angriff_01.png",
     "schluessel": "kre:gesichtslos_angriff_01",
     "b": 32,

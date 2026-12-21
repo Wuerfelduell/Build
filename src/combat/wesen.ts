@@ -224,6 +224,15 @@ export const BESTIARY: readonly KindDef[] = [
       { at: 0.23, shift: "grow", behaviours: { schlag: 2, zehren: 3 }, text: "Unten platzt {name} auf. Die Bienen tragen Strohhalme zwischen den Beinen." },
     ],
   },
+  // Sammlung vor dem Zehren für Rauch ausgeben. Er bleibt auch dann hängen, wenn die Winde schwindet.
+  {
+    id: "garnwinde", name: "die Garnwinde", strike: "Peitschenschlag", rings: [1, 2], hp: 1.08, dmg: 0.82,
+    intro: "Ein Faden läuft aus deinem Ärmel auf eine Winde, obwohl du die Hand zur Faust geballt hast.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { zehren: 4, schlag: 1 }, text: "" },
+      { at: 0.48, shift: "flip", behaviours: { schwinden: 3, saugen: 2 }, text: "Rückwärts spult {name} das Garn ab. Stellenweise siehst du den Weg durch das Holz." },
+    ],
+  },
 
   // ---------- Bosses: one per ring, three phases each ----------
   {
