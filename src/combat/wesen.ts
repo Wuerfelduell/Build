@@ -195,6 +195,16 @@ export const BESTIARY: readonly KindDef[] = [
     ],
   },
 
+  // Erst die Hornstöße parieren. Sobald die Glocke fällt, beim Ausholen zuschlagen und danach ausweichen.
+  {
+    id: "glockenbock", name: "der Glockenbock", strike: "Hornstoß", rings: [0, 1], hp: 1.15, dmg: 1,
+    intro: "In der Schelle am Hals des Bocks schlägt eine Zunge aus Fleisch an den Rand.",
+    phases: [
+      { at: 1, shift: "none", behaviours: { schlag: 3 }, text: "" },
+      { at: 0.6, shift: "grow", behaviours: { sammeln: 3 }, text: "Die Schelle fällt ins Gras und {name} senkt die Hörner bis auf den Boden." },
+    ],
+  },
+
   // ---------- Bosses: one per ring, three phases each ----------
   {
     id: "flutmutter", name: "die Flutmutter", strike: "Schlammwelle", rings: [0, 0], boss: true, hp: 2.2, dmg: 1.1,

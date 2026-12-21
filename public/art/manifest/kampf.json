@@ -392,6 +392,76 @@
     "ordner": "public/art/kampf"
   },
   {
+    "datei": "kre_glockenbock_angriff_01.png",
+    "schluessel": "kre:glockenbock_angriff_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_glockenbock_angriff_02.png",
+    "schluessel": "kre:glockenbock_angriff_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_glockenbock_angriff_03.png",
+    "schluessel": "kre:glockenbock_angriff_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_glockenbock_geheilt.png",
+    "schluessel": "kre:glockenbock_geheilt",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_glockenbock_getroffen.png",
+    "schluessel": "kre:glockenbock_getroffen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_glockenbock_lauern_01.png",
+    "schluessel": "kre:glockenbock_lauern_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_glockenbock_lauern_02.png",
+    "schluessel": "kre:glockenbock_lauern_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_glockenbock_zerfall_01.png",
+    "schluessel": "kre:glockenbock_zerfall_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_glockenbock_zerfall_02.png",
+    "schluessel": "kre:glockenbock_zerfall_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
+    "datei": "kre_glockenbock_zerfall_03.png",
+    "schluessel": "kre:glockenbock_zerfall_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kampf"
+  },
+  {
     "datei": "kre_hohle_angriff_01.png",
     "schluessel": "kre:hohle_angriff_01",
     "b": 32,
