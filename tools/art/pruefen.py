@@ -12,14 +12,15 @@ def check(im, cfg, seamless):
     colors = {p for _, p in im.getcolors(w*h) if p[3]}
     if not colors:
         yield 'leer'
-    if any(c[:3] not in {p[:3] for p in PALETTE.values() if p[3]}
-           or (c[3] != 255 and not cfg.get('alpha')) for c in colors):
+    # Soft masks (alpha: true) are pure white with any alpha; everything else uses opaque palette colours.
+    allowed = {(255, 255, 255)} if cfg.get('alpha') else {p[:3] for p in PALETTE.values() if p[3]}
+    if any(c[:3] not in allowed or (c[3] != 255 and not cfg.get('alpha')) for c in colors):
         yield 'Palette oder Alpha'
     if len({c[:3] for c in colors}) > cfg.get('farben', 5 if max(w, h) <= 16 else 8):
         yield f'{len(colors)} Farben'
+    if cfg.get('deckend', seamless) and im.getchannel('A').getextrema()[0] != 255:
+        yield 'nicht deckend'
     if seamless:
-        if im.getchannel('A').getextrema()[0] != 255:
-            yield 'nicht deckend'
         if (sum(px[0,y] != px[w-1,y] for y in range(h)) > 3 or
                 sum(px[x,0] != px[x,h-1] for x in range(w)) > 3):
             yield 'Naht'
@@ -31,7 +32,7 @@ def check(im, cfg, seamless):
             if cfg['rand'] and (x in (0,w-1) or y in (0,h-1)):
                 yield 'Rand'
                 return
-            if cfg['umriss'] and p != PALETTE['k'] and not (y >= h-3 and p == PALETTE['n']):
+            if cfg['umriss'] and p not in (PALETTE['k'], PALETTE[cfg.get('kontur', 'k')]) and not (y >= h-3 and p == PALETTE['n']):
                 if any(0 <= i < w and 0 <= j < h and not px[i,j][3]
                        for i,j in [(x-1,y),(x+1,y),(x,y-1),(x,y+1)]):
                     yield f'Umriss {x},{y}'
@@ -62,7 +63,11 @@ def main():
             im = Image.open(ROOT / cfg['ziel'] / name)
             if im.mode != 'RGBA' or im.size != tuple(map(int, size.replace('×','x').split('x'))):
                 raise ValueError('Format oder Größe')
-            src = read_source(ART / 'quellen' / area / (stem + '.txt'))
+            if cfg.get('quelle') == 'licht.py':
+                from licht import maske
+                src = maske(stem, im.width)
+            else:
+                src = read_source(ART / 'quellen' / area / (stem + '.txt'))
             if src.size != im.size or src.tobytes() != im.tobytes():
                 errors.append(name + ' stimmt nicht mit Quelle überein')
             key = im.size, im.tobytes()

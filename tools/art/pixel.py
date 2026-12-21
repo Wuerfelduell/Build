@@ -1,6 +1,7 @@
 """Textquellen in RGBA-Bilder und ein Manifest übersetzen."""
 import json
 import sys
+from fnmatch import fnmatch
 from pathlib import Path
 from PIL import Image, ImageColor
 
@@ -19,9 +20,11 @@ def config(area, stem):
     for prefix, target in cfg.get('ziele', {}).items():
         if stem.startswith(prefix):
             cfg['ziel'] = target
-    for prefix, options in cfg.get('praefixe', {}).items():
-        if stem.startswith(prefix):
-            cfg.update(options)
+    # Prefix rules: 'praefixe' (and the older spelling 'regeln'); a '*' in the key is a wildcard.
+    for key in ('praefixe', 'regeln'):
+        for prefix, options in AREAS[area].get(key, {}).items():
+            if fnmatch(stem, prefix + '*') if '*' in prefix else stem.startswith(prefix):
+                cfg.update(options)
     return cfg
 
 

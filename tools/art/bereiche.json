@@ -220,7 +220,8 @@
     "alpha": false,
     "praefixe": {
       "licht_": {
-        "alpha": true
+        "alpha": true,
+        "quelle": "licht.py"
       },
       "marke_": {
         "umriss": true,
@@ -238,6 +239,15 @@
         "umriss": true,
         "deckend": false,
         "farben": 8
+      },
+      "nebel-a": {
+        "deckend": false
+      },
+      "nebel-b": {
+        "deckend": false
+      },
+      "wetter_reif": {
+        "deckend": false
       }
     }
   },

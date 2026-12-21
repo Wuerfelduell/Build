@@ -25,5 +25,12 @@ def maske(name, size):
 
 
 if __name__ == '__main__':
-    from pixel import bauen
-    bauen('effekte')
+    # Writes the light masks named in the effekte list, then rebuilds the manifest (which keeps them).
+    import csv
+    from pixel import ART, ROOT, build, config
+    for row in csv.reader((ART / 'listen' / 'effekte.tsv').read_text().splitlines(), delimiter='\t'):
+        stem = row[0].removesuffix('.png')
+        if config('effekte', stem).get('quelle') == 'licht.py':
+            w, h = map(int, row[1].replace('×', 'x').split('x'))
+            maske(stem, w).save(ROOT / config('effekte', stem)['ziel'] / row[0])
+    build('effekte')
