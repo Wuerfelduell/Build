@@ -594,6 +594,16 @@
       ],
       "gross": true,
       "erkenntnis": "Ein Gericht hat diese Gegend zum Vergessen verurteilt. Auf der zweiten Abschrift steht Letzthof, und darunter, als Zeuge der Anklage, ein Taufname, den hier keiner mehr benutzt: der von Ambros. In Gerlindes Schankbuch steht, mit Datum, was er in jener Nacht betrunken erzählt hat. Und auf den Seiten, die er aus dem Lehrbuch geschnitten hat, steht, wie der alte Meister das Urteil aufheben wollte. Ambros kann nicht lesen. Er hat die Seiten versteckt, weil er Angst hatte, dass sie seinen Namen tragen. Der Nebel ist kein Wetter. Er ist eine Strafe. Und eine Strafe kann man aufheben."
+    },
+    "fremde": {
+      "name": "Niemand daheim",
+      "teile": [
+        "bewohner:hedwig-saumer#der-zettel",
+        "bewohner:anselm-feder#das-kreuz",
+        "bewohner:salome-gruber#die-leerstellen",
+        "bewohner:ottilie-brandauer#die-ware"
+      ],
+      "erkenntnis": "Hedwig stand in der Tür. Sie wollte das Blatt nicht nehmen. Anselm machte daraus eine leere Stube und Salome musste dafür ein Grab ausheben. Sechsmal kam der Bote mit so einem Zettel. Ich schlage Ottilies Hauptbuch auf. Bei den Sachen aus den verschwundenen Häusern steht noch, wem sie gehört haben. Wenn mich einer fragt, wer damals zu Hause war, kann ich ihm jetzt die Namen vorlesen."
     }
   },
   "_nachtzeichen": {
