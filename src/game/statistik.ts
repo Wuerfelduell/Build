@@ -11,6 +11,7 @@ export type Zaehler = {
   fightsWon: number; fightsFled: number; fightsLost: number;
   potionsUsed: number; lampsLit: number;
   tonguesDriven: number; wardsSet: number; journeys: number;
+  encounters: number; keepsakes: number;
 };
 export type ZaehlerKey = keyof Zaehler;
 
@@ -48,6 +49,8 @@ export function statistik(s: RunState, lehrbuch?: number): StatZeile[] {
     ["Falsch geliefert", n("failedDeliveries")],
     ["Anliegen verstrichen", req("expired")],
     ["Wege in den Nebel", n("journeys")],
+    ["Begegnungen am Weg", n("encounters")],
+    ["Fundstücke", n("keepsakes")],
     ["Kämpfe gewonnen", n("fightsWon")],
     ["Geflohen", n("fightsFled")],
     ["Kämpfe verloren", n("fightsLost")],

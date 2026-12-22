@@ -1,0 +1,23 @@
+/* The fog paths' own layer (src/world/pfad-leben.ts, src/ui/begegnung.ts) */
+.pfadruf {position:fixed;left:50%;top:26%;transform:translate(-50%,calc(var(--u,2px) * 4));z-index:12;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;
+  font-family:var(--hand);font-size:calc(var(--t,2.6px) * 11);color:#e8efe6;text-align:center;max-width:90vw;text-shadow:0 0 calc(var(--u,2px) * 4) #000,0 calc(var(--u,2px)) 0 #000,0 0 calc(var(--u,2px) * 2) #000}
+.pfadruf.da {opacity:1;transform:translate(-50%,0)}
+.pfadruf.lauf {color:#f0a08c}
+/* Something listens: the world goes dark around the keeper */
+.pfaddunkel {position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s;background:radial-gradient(circle at 50% 50%,transparent 9vmin,rgba(4,2,3,.6) 24vmin,rgba(4,2,3,.92) 52vmin)}
+.pfaddunkel.da {opacity:1}
+body:has(.kampf,.seite) .pfadruf {visibility:hidden}
+
+.seite.begegnung .seite-page {display:grid;gap:calc(var(--u) * 4);width:min(calc(var(--u) * 260),calc(100vw - var(--u) * 16));box-sizing:border-box}
+.begegnung .bg-kopf {display:flex;align-items:center;gap:calc(var(--u) * 6)}
+.begegnung .bg-kopf h2 {margin:0}
+.begegnung .bg-bild {flex:none;width:calc(var(--u) * 52);height:calc(var(--u) * 52);display:grid;place-items:end center;overflow:hidden;background:#141c18;box-shadow:inset 0 0 0 var(--u) rgba(40,24,10,.8),inset 0 calc(var(--u) * -14) calc(var(--u) * 14) rgba(154,170,162,.35)}
+.begegnung .bg-bild canvas {image-rendering:pixelated;max-width:none}
+.begegnung p {margin:0}
+.begegnung .bg-wahl {display:grid;gap:calc(var(--u) * 2)}
+.begegnung .bg-wahl button {margin:0;width:100%;text-align:left;display:flex;justify-content:space-between;gap:calc(var(--u) * 6);align-items:baseline;white-space:normal}
+.begegnung .bg-preis {color:var(--tinte-blass);font-size:calc(var(--t) * 6);text-align:right}
+.begegnung ul {margin:0;padding-left:calc(var(--u) * 8)}
+.begegnung .bg-gut {color:var(--tinte-gruen)} .begegnung .bg-schlecht {color:var(--tinte-rot)}
+@media (max-width:799px), (max-height:500px) {.begegnung .bg-bild {width:calc(var(--u) * 34);height:calc(var(--u) * 34)} .begegnung .bg-kopf h2 {font-size:calc(var(--t) * 10)}}
+.hud-leben {color:#e6b8a8} .hud-leben.schuld {color:#ff7a62}

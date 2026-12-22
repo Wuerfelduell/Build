@@ -7,6 +7,7 @@ import type { GameContent } from "./content.ts";
 import { log, matName, type RunState } from "./run.ts";
 import { zaehle } from "./statistik.ts";
 import { T as NEBEL_TEXT, kompassFinden, nebelOf } from "./nebel.ts";
+import { gabe, wegOf } from "./wege.ts";
 
 /** The border journey has no request: it uses this id. */
 export const GRENZE_ID = -1;
@@ -61,9 +62,14 @@ export function arrive(s: RunState, c: GameContent): string {
 export function find(s: RunState, index: number): string {
   const j = s.journey;
   if (!j) return "";
+  const w = wegOf(s)!;
+  if (w.funde.includes(index)) return "";
   const m = stream(s.seed, `fund-${j.requestId}-${index}`).pick(ringMaterials(s, j.ring));
-  s.stock[m.id] = (s.stock[m.id] ?? 0) + 1;
-  return `Am Wegrand: ${matName(s, m.id)}.`;
+  // Keepsakes for gatherers make the first find of a path worth more
+  const n = 1 + (w.funde.length ? 0 : gabe(s, "sammler"));
+  w.funde.push(index);
+  s.stock[m.id] = (s.stock[m.id] ?? 0) + n;
+  return `Am Wegrand: ${matName(s, m.id)}${n > 1 ? ` (${n})` : ""}.`;
 }
 
 export function endJourney(s: RunState): void {
@@ -102,6 +108,8 @@ export function afterFight(s: RunState, f: Fight): string[] {
     const drop = spoils(s.world, f.creature, `${s.seed}:${s.time}:${f.creature.id}`, f.startC);
     if (drop.length && f.stats.taken === 0) drop[0] = [drop[0]![0], drop[0]![1] + BEUTE.cleanBonus];
     if (drop.length && f.stats.finish) { const i = drop.length - 1; drop[i] = [drop[i]![0], drop[i]![1] + BEUTE.styleBonus]; }
+    const mehr = gabe(s, "beute");
+    if (drop.length && mehr) drop[0] = [drop[0]![0], drop[0]![1] + mehr];
     for (const [id, n] of drop) s.stock[id] = (s.stock[id] ?? 0) + n;
     if (drop.length) log(s, `Wo es stand, liegt etwas im Matsch: ${drop.map(([id, n]) => `${matName(s, id)} (${n})`).join(", ")}. Es war daraus gemacht.`, "win");
     lines = drop.map(([id, n]) => `${matName(s, id)} × ${n}`);
