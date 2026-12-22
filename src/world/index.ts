@@ -170,7 +170,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
     const s = g.s, j = s.journey;
     if (!j) return;
     const ring = j.requestId === GRENZE_ID ? 4 : Math.min(j.ring, s.ring);
-    fight(spawnCreature(s.world, ring, `begegnung:${key}`, conditions(s), { kompass: nebelOf(s).grenze === "kompass" }), { art: "begegnung", slot, key, folge, ort: ort() }, () => scene!.pfad?.erledigt(sp), () => beuteNehmen(s, folge, key));
+    fight(spawnCreature(s.world, ring, `begegnung:${key}`, conditions(s), { kompass: nebelOf(s).grenze === "kompass", erster: ersterKampfOffen(s) }), { art: "begegnung", slot, key, folge, ort: ort() }, () => scene!.pfad?.erledigt(sp), () => beuteNehmen(s, folge, key));
   };
 
   const resume = () => {
@@ -221,7 +221,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
     // Creatures are as strong as what you can brew: never above the ring you have opened. Tonight shapes them.
     // On the path to the Nebelgrenze they carry the fog axis, veiled until the Nebelkompass (docs/KAMPF.md).
     const ring = j.requestId === GRENZE_ID ? 4 : Math.min(j.ring, s.ring);
-    const c = spawnCreature(s.world, ring, `${j.requestId}:${tile.x},${tile.y}`, conditions(s), { kompass: nebelOf(s).grenze === "kompass" });
+    const c = spawnCreature(s.world, ring, `${j.requestId}:${tile.x},${tile.y}`, conditions(s), { kompass: nebelOf(s).grenze === "kompass", erster: ersterKampfOffen(s) });
     fight(c, { art: "nebel", x: tile.x, y: tile.y, ort: ort() }, (done) => {
       if (done.outcome === "won") scene!.clearFog(tile);
       if (done.outcome !== "lost") { scene!.pushBack(n); scene!.pfad?.nachKampf(tile, done.outcome === "won"); }

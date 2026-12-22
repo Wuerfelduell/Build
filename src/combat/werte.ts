@@ -76,7 +76,7 @@ export const KAMPF = {
   burstSplash: 0.5,
   fleeChance: 0.6,
   /** The very first fight of a first run: these kinds only, without a Spielart, with this share of their life. */
-  ersterKampf: { arten: ["ertrunkene", "hohle"] as readonly string[], leben: 0.6 },
+  ersterKampf: { arten: ["hohle", "glockenbock"] as readonly string[], leben: 0.6 },
   /** Losing a fight: you come to at the path's start, the fog rises. */
   fogOnDefeat: 1,
   /** Haut (crust): your hits do this share of damage while it holds. */

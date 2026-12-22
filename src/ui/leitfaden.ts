@@ -187,7 +187,7 @@ export function ersterKampf(g: Game, weiter: () => void) {
   seite(g, "Etwas kommt aus dem Nebel", [
     `Dein Zug: Schlag zu und ${t.schlag}, wenn die Marke im hellen Feld ist. Fläschchen mit Zeichen treffen härter als dein Stock.`,
     `Sein Zug: Oben steht, was es vorhat. Kommt der Schlag an, drück ${t.weich} oder ${t.parier}. Schweren Schlägen (⚠) kannst du nur ausweichen.`,
-    "„Zurück auf den Pfad“ beendet den Kampf jederzeit. Verlierst du, wachst du am Tor auf.",
+    "Weglaufen kannst du mit „Zurück auf den Pfad“, spätestens beim zweiten Versuch klappt es. Verlierst du, wachst du am Tor auf.",
   ], "erster-kampf", "Kämpfen", weiter);
 }
 
@@ -202,6 +202,9 @@ export function willkommen(g: Game) {
     n ? `Eine brennt noch ${n} Nächte. Wie man ihr Licht braut, steht auf einem Zettel an der Werkbank.` : "Welches das ist, musst du an der Werkbank herausfinden.",
   ]);
 }
+
+/** What the help page says in the first days; the rest joins once it can be used. */
+const ERSTE_HILFE = ["Gehen:", "Bücher:", "Brauen:", "Laternenpfahl", "Zeichen lernen:", "Nebel:", "Zeit:", "Der Leitfaden"];
 
 /** Closes the open help page (H again), null while there is none. */
 let hilfeZu: (() => void) | null = null;
@@ -223,7 +226,7 @@ export function hilfe(g: Game) {
     "Zeichen lernen: Gib ein Fläschchen mit Zeichen einer Person, deren Leiden passen könnte. Wirkt es, weißt du, was das Zeichen bedeutet.",
     "Nebel: steigt jede Nacht um 1, mehr für abgelaufene Anliegen. Jede Laterne, die nachts hält, senkt ihn um 1. Halten genug, öffnet sich der nächste Ring.",
     "Der Leitfaden oben links sagt dir immer den nächsten sinnvollen Schritt. G klappt ihn ein.",
-  ].map(stichwort), "hilfe", "Schließen", () => { hilfeZu = null; });
+  ].filter((x) => !istNeu(g.s) || ERSTE_HILFE.some((w) => x.startsWith(w))).map(stichwort), "hilfe", "Schließen", () => { hilfeZu = null; });
 }
 
 /** Help lines read as a list: the short word before the first colon becomes a heading in the margin. */
