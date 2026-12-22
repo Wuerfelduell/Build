@@ -1,0 +1,59 @@
+name: Browser-Prüfstand
+
+on:
+  pull_request:
+    branches: [main, claude/project-thread-hf0vqz]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chromium:
+    strategy:
+      fail-fast: false
+      matrix:
+        gruppe: [Bildschirme, Spielzuege]
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ github.event_name == 'pull_request' && 12 || 35 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc -p tests-browser/tsconfig.json
+      - uses: actions/cache@v4
+        with:
+          path: |
+            tools/.cache/pruefstand
+            tests-browser/.cache
+          key: browser-${{ hashFiles('src/**', 'content/**', 'tools/pruefstand/**', 'tools/lauf-cli.ts', 'tests-browser/vorbereiten.ts', 'tests-browser/hilfe/*-stand.ts', 'tests-browser/hilfe/nebel-bot.ts', 'package-lock.json') }}
+      - run: npx playwright install --with-deps chromium --only-shell
+      - name: Alle Fenster und vier Bildschirmgrößen
+        if: matrix.gruppe == 'Bildschirme'
+        run: npm run browser -- bildschirme
+      - name: Start, Spielzüge, Neuladen und kurzer Zufallslauf
+        if: matrix.gruppe == 'Spielzuege' && github.event_name == 'pull_request'
+        env:
+          BROWSER_KURZ: '1'
+        run: npm run browser -- --grep-invert '@tempo|B ·'
+      - name: Alle Spielzüge mit Tempo und fünf Spielminuten
+        if: matrix.gruppe == 'Spielzuege' && github.event_name == 'workflow_dispatch'
+        run: npm run browser -- --grep-invert 'B ·'
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.gruppe == 'Bildschirme'
+        with:
+          name: Kontaktbogen
+          path: browser-bericht/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Browserbericht-${{ matrix.gruppe }}
+          path: |
+            playwright-report/
+            test-results/
