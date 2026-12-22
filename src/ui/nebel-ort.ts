@@ -1,6 +1,7 @@
 // Fog at a place in Letzthof (src/game/nebel.ts): a card on the bed, well and Krämer screens. Shows a Nebelzunge with
 // its hint and lets the keeper try a potion on it, or set a ward potion at a free place.
 import { handgriffeEnde } from "./garten.ts";
+import { holzschnitt } from "./holzschnitt.ts";
 import { T, bannen, epilog, ortName, ortStatus, vertreiben, weiterspielen, type OrtId } from "../game/nebel.ts";
 import type { Game } from "./app.ts";
 import { statistik } from "../game/statistik.ts";
@@ -53,7 +54,7 @@ export function epilogScreen(g: Game): void {
   // The ending that fits this run (content/geschichte/enden.json); the old epilogue only if none does
   const ende = waehleEnde(g.s, g.c, "sieg");
   g.save();
-  const page = h("section", "lost-page", h("h2", "", ende?.titel ?? e.titel), h("p", "ende-text", ende?.text ?? e.text), h("p", "dim small", `${e.rueckblick[2]!} ${geschichteOf(g.s).seiten.length} von ${SEITEN.length} Blättern des Meisters.`), handgriffeEnde(), statsListe(g));
+  const page = h("section", "lost-page", h("h2", "", ende?.titel ?? e.titel), ende ? holzschnitt(ende.id, "ende") : "", h("p", "ende-text", ende?.text ?? e.text), h("p", "dim small", `${e.rueckblick[2]!} ${geschichteOf(g.s).seiten.length} von ${SEITEN.length} Blättern des Meisters.`), handgriffeEnde(), statsListe(g));
   const root = h("div", "lost", page);
   root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", e.titel);
   const background = ["hud", "panel", "spiel"].map((id) => document.getElementById(id)!).filter(Boolean);

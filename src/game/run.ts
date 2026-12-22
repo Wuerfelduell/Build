@@ -1,5 +1,6 @@
 // One run of the game: the whole state as plain JSON plus the actions that change it. No DOM, no Phaser.
 // The browser (src/ui, src/world) calls these and renders the state; tests call them directly.
+import { ereignisMorgen } from "./ereignisse.ts";
 import {
   ARCHETYPES, EFFECTS, PHASE_LABEL, PROCESS_LABEL, brew, describeObservation, observe, obsKey, stream, vesselById,
   type Channel, type EffectId, type Experiment, type Weather, type Outcome, type Phase, type Process, type Step, type World,
@@ -1036,7 +1037,10 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     for (let i = 0; i < BALANCE.requestsPerDawn; i++) offerRequest(s, c);
     if (s.ring >= 1 && s.requests.filter((r) => r.status === "open").length <= BALANCE.secondRequestUpTo) offerRequest(s, c);
   });
-  s.nacht = bericht();
+  // Decisions about the village come back (ereignisse.ts); what they do to the fog is part of the report's sum
+  const vorEreignis = s.fog, ereignisse = c ? ereignisMorgen(s, c) : [];
+  if (s.fog !== vorEreignis) teile.push({ text: "Was du im Dorf entschieden hast", n: s.fog - vorEreignis });
+  s.nacht = { ...bericht(), ereignisse };
   log(s, `Tag ${d}. ${({ clear: "Klarer Himmel.", rain: "Es regnet.", mist: "Dunst liegt über den Feldern.", frost: "Frost auf den Fenstern.", storm: "Sturm." } as const)[s.weather]}`, "info");
 }
 

@@ -13,7 +13,8 @@ import { blattGefunden } from "./geschichte.ts";
 import { lohnAnliegen } from "../game/folgen.ts";
 import { INSTRUMENT_FOR, rewardText, wetterMorgen, conditions, sellPotions, sellPrice, seedsForSale, seedPrice, buySeed, askMore, askState, buyInstrument, buyVessel, vesselKauf, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
-import { bildnis } from "./gespraech.ts";
+import { bildnis } from "./gesicht.ts";
+import { ereignisKarte, ereignisSeite } from "./ereignis.ts";
 import { icon, art, letzthofKey } from "./icons.ts";
 import { forRecipes } from "./rezeptbuch.ts";
 import { nebelOrtTeile } from "./nebel-ort.ts";
@@ -57,7 +58,7 @@ export class Books {
     };
     const open=s.requests.filter(r=>r.status==="open").sort((a,b)=>Number(b.villager===focus)-Number(a.villager===focus)||(a.deadline??1e9)-(b.deadline??1e9));
     if(only){const mine=open.filter(r=>r.villager===focus);return h("section","requests",h("h3","",mine.length?"Anliegen":"Kein Anliegen"),...mine.map(ar=>requestCard(ar,true)),mine.length?null:h("p","small dim",(villagerOf(c,focus!)?.name.split(" ")[0]??"")+" will gerade nichts von dir. Rede trotzdem: Vertrauen wächst auch so."));}
-    const root=h("section","requests",heading("Anliegen"),focus&&!open.some(r=>r.villager===focus)?h("p","notice",(villagerOf(c,focus)?.name??"Diese Person")+" hat gerade kein Anliegen an dich."):null,...open.map(ar=>requestCard(ar,true)),open.length?null:empty("Gerade bittet dich niemand um etwas. Morgen früh kommt wer."));
+    const root=h("section","requests",heading("Anliegen"),focus&&!open.some(r=>r.villager===focus)?h("p","notice",(villagerOf(c,focus)?.name??"Diese Person")+" hat gerade kein Anliegen an dich."):null,ereignisKarte(g,()=>{v.close();ereignisSeite(g);}),...open.map(ar=>requestCard(ar,true)),open.length?null:empty("Gerade bittet dich niemand um etwas. Morgen früh kommt wer."));
     for(const [status,label] of [["done","Erledigt"],["failed","Gescheitert"],["expired","Verfallen"]] as const){
       const list=s.requests.filter(r=>r.status===status).reverse();
       const archive=details(`${label} (${list.length})`,list.length?list.map(ar=>requestCard(ar,false)):[empty("Noch nichts.")]); archive.dataset.control="archive-"+status;

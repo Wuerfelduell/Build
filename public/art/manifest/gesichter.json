@@ -1,0 +1,842 @@
+[
+  {
+    "datei": "gesicht_agnes-ruoff_angst.png",
+    "schluessel": "gesicht:agnes-ruoff_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_agnes-ruoff_ertappt.png",
+    "schluessel": "gesicht:agnes-ruoff_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_agnes-ruoff_freundlich.png",
+    "schluessel": "gesicht:agnes-ruoff_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_agnes-ruoff_misstrauisch.png",
+    "schluessel": "gesicht:agnes-ruoff_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_agnes-ruoff_ruhig.png",
+    "schluessel": "gesicht:agnes-ruoff_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_agnes-ruoff_zorn.png",
+    "schluessel": "gesicht:agnes-ruoff_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ambros-zehnder_angst.png",
+    "schluessel": "gesicht:ambros-zehnder_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ambros-zehnder_ertappt.png",
+    "schluessel": "gesicht:ambros-zehnder_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ambros-zehnder_freundlich.png",
+    "schluessel": "gesicht:ambros-zehnder_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ambros-zehnder_misstrauisch.png",
+    "schluessel": "gesicht:ambros-zehnder_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ambros-zehnder_ruhig.png",
+    "schluessel": "gesicht:ambros-zehnder_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ambros-zehnder_zorn.png",
+    "schluessel": "gesicht:ambros-zehnder_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_anselm-feder_angst.png",
+    "schluessel": "gesicht:anselm-feder_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_anselm-feder_ertappt.png",
+    "schluessel": "gesicht:anselm-feder_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_anselm-feder_freundlich.png",
+    "schluessel": "gesicht:anselm-feder_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_anselm-feder_misstrauisch.png",
+    "schluessel": "gesicht:anselm-feder_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_anselm-feder_ruhig.png",
+    "schluessel": "gesicht:anselm-feder_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_anselm-feder_zorn.png",
+    "schluessel": "gesicht:anselm-feder_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_dietrich-gassner_angst.png",
+    "schluessel": "gesicht:dietrich-gassner_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_dietrich-gassner_ertappt.png",
+    "schluessel": "gesicht:dietrich-gassner_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_dietrich-gassner_freundlich.png",
+    "schluessel": "gesicht:dietrich-gassner_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_dietrich-gassner_misstrauisch.png",
+    "schluessel": "gesicht:dietrich-gassner_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_dietrich-gassner_ruhig.png",
+    "schluessel": "gesicht:dietrich-gassner_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_dietrich-gassner_zorn.png",
+    "schluessel": "gesicht:dietrich-gassner_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_elsbeth-reiter_angst.png",
+    "schluessel": "gesicht:elsbeth-reiter_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_elsbeth-reiter_ertappt.png",
+    "schluessel": "gesicht:elsbeth-reiter_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_elsbeth-reiter_freundlich.png",
+    "schluessel": "gesicht:elsbeth-reiter_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_elsbeth-reiter_misstrauisch.png",
+    "schluessel": "gesicht:elsbeth-reiter_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_elsbeth-reiter_ruhig.png",
+    "schluessel": "gesicht:elsbeth-reiter_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_elsbeth-reiter_zorn.png",
+    "schluessel": "gesicht:elsbeth-reiter_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_gerlinde-haas_angst.png",
+    "schluessel": "gesicht:gerlinde-haas_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_gerlinde-haas_ertappt.png",
+    "schluessel": "gesicht:gerlinde-haas_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_gerlinde-haas_freundlich.png",
+    "schluessel": "gesicht:gerlinde-haas_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_gerlinde-haas_misstrauisch.png",
+    "schluessel": "gesicht:gerlinde-haas_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_gerlinde-haas_ruhig.png",
+    "schluessel": "gesicht:gerlinde-haas_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_gerlinde-haas_zorn.png",
+    "schluessel": "gesicht:gerlinde-haas_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hedwig-saumer_angst.png",
+    "schluessel": "gesicht:hedwig-saumer_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hedwig-saumer_ertappt.png",
+    "schluessel": "gesicht:hedwig-saumer_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hedwig-saumer_freundlich.png",
+    "schluessel": "gesicht:hedwig-saumer_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hedwig-saumer_misstrauisch.png",
+    "schluessel": "gesicht:hedwig-saumer_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hedwig-saumer_ruhig.png",
+    "schluessel": "gesicht:hedwig-saumer_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hedwig-saumer_zorn.png",
+    "schluessel": "gesicht:hedwig-saumer_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hieronymus-strobl_angst.png",
+    "schluessel": "gesicht:hieronymus-strobl_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hieronymus-strobl_ertappt.png",
+    "schluessel": "gesicht:hieronymus-strobl_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hieronymus-strobl_freundlich.png",
+    "schluessel": "gesicht:hieronymus-strobl_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hieronymus-strobl_misstrauisch.png",
+    "schluessel": "gesicht:hieronymus-strobl_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hieronymus-strobl_ruhig.png",
+    "schluessel": "gesicht:hieronymus-strobl_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hieronymus-strobl_zorn.png",
+    "schluessel": "gesicht:hieronymus-strobl_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_jost-imhof_angst.png",
+    "schluessel": "gesicht:jost-imhof_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_jost-imhof_ertappt.png",
+    "schluessel": "gesicht:jost-imhof_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_jost-imhof_freundlich.png",
+    "schluessel": "gesicht:jost-imhof_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_jost-imhof_misstrauisch.png",
+    "schluessel": "gesicht:jost-imhof_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_jost-imhof_ruhig.png",
+    "schluessel": "gesicht:jost-imhof_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_jost-imhof_zorn.png",
+    "schluessel": "gesicht:jost-imhof_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kaspar-imhof_angst.png",
+    "schluessel": "gesicht:kaspar-imhof_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kaspar-imhof_ertappt.png",
+    "schluessel": "gesicht:kaspar-imhof_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kaspar-imhof_freundlich.png",
+    "schluessel": "gesicht:kaspar-imhof_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kaspar-imhof_misstrauisch.png",
+    "schluessel": "gesicht:kaspar-imhof_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kaspar-imhof_ruhig.png",
+    "schluessel": "gesicht:kaspar-imhof_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kaspar-imhof_zorn.png",
+    "schluessel": "gesicht:kaspar-imhof_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kunigunde-pfister_angst.png",
+    "schluessel": "gesicht:kunigunde-pfister_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kunigunde-pfister_ertappt.png",
+    "schluessel": "gesicht:kunigunde-pfister_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kunigunde-pfister_freundlich.png",
+    "schluessel": "gesicht:kunigunde-pfister_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kunigunde-pfister_misstrauisch.png",
+    "schluessel": "gesicht:kunigunde-pfister_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kunigunde-pfister_ruhig.png",
+    "schluessel": "gesicht:kunigunde-pfister_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kunigunde-pfister_zorn.png",
+    "schluessel": "gesicht:kunigunde-pfister_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_leonhard-eisele_angst.png",
+    "schluessel": "gesicht:leonhard-eisele_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_leonhard-eisele_ertappt.png",
+    "schluessel": "gesicht:leonhard-eisele_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_leonhard-eisele_freundlich.png",
+    "schluessel": "gesicht:leonhard-eisele_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_leonhard-eisele_misstrauisch.png",
+    "schluessel": "gesicht:leonhard-eisele_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_leonhard-eisele_ruhig.png",
+    "schluessel": "gesicht:leonhard-eisele_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_leonhard-eisele_zorn.png",
+    "schluessel": "gesicht:leonhard-eisele_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_mechthild-raitz_angst.png",
+    "schluessel": "gesicht:mechthild-raitz_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_mechthild-raitz_ertappt.png",
+    "schluessel": "gesicht:mechthild-raitz_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_mechthild-raitz_freundlich.png",
+    "schluessel": "gesicht:mechthild-raitz_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_mechthild-raitz_misstrauisch.png",
+    "schluessel": "gesicht:mechthild-raitz_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_mechthild-raitz_ruhig.png",
+    "schluessel": "gesicht:mechthild-raitz_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_mechthild-raitz_zorn.png",
+    "schluessel": "gesicht:mechthild-raitz_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ottilie-brandauer_angst.png",
+    "schluessel": "gesicht:ottilie-brandauer_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ottilie-brandauer_ertappt.png",
+    "schluessel": "gesicht:ottilie-brandauer_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ottilie-brandauer_freundlich.png",
+    "schluessel": "gesicht:ottilie-brandauer_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ottilie-brandauer_misstrauisch.png",
+    "schluessel": "gesicht:ottilie-brandauer_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ottilie-brandauer_ruhig.png",
+    "schluessel": "gesicht:ottilie-brandauer_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ottilie-brandauer_zorn.png",
+    "schluessel": "gesicht:ottilie-brandauer_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_salome-gruber_angst.png",
+    "schluessel": "gesicht:salome-gruber_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_salome-gruber_ertappt.png",
+    "schluessel": "gesicht:salome-gruber_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_salome-gruber_freundlich.png",
+    "schluessel": "gesicht:salome-gruber_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_salome-gruber_misstrauisch.png",
+    "schluessel": "gesicht:salome-gruber_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_salome-gruber_ruhig.png",
+    "schluessel": "gesicht:salome-gruber_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_salome-gruber_zorn.png",
+    "schluessel": "gesicht:salome-gruber_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_trude-moos_angst.png",
+    "schluessel": "gesicht:trude-moos_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_trude-moos_ertappt.png",
+    "schluessel": "gesicht:trude-moos_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_trude-moos_freundlich.png",
+    "schluessel": "gesicht:trude-moos_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_trude-moos_misstrauisch.png",
+    "schluessel": "gesicht:trude-moos_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_trude-moos_ruhig.png",
+    "schluessel": "gesicht:trude-moos_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_trude-moos_zorn.png",
+    "schluessel": "gesicht:trude-moos_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ulrich-karg_angst.png",
+    "schluessel": "gesicht:ulrich-karg_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ulrich-karg_ertappt.png",
+    "schluessel": "gesicht:ulrich-karg_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ulrich-karg_freundlich.png",
+    "schluessel": "gesicht:ulrich-karg_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ulrich-karg_misstrauisch.png",
+    "schluessel": "gesicht:ulrich-karg_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ulrich-karg_ruhig.png",
+    "schluessel": "gesicht:ulrich-karg_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ulrich-karg_zorn.png",
+    "schluessel": "gesicht:ulrich-karg_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_veit-reiter_angst.png",
+    "schluessel": "gesicht:veit-reiter_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_veit-reiter_ertappt.png",
+    "schluessel": "gesicht:veit-reiter_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_veit-reiter_freundlich.png",
+    "schluessel": "gesicht:veit-reiter_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_veit-reiter_misstrauisch.png",
+    "schluessel": "gesicht:veit-reiter_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_veit-reiter_ruhig.png",
+    "schluessel": "gesicht:veit-reiter_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_veit-reiter_zorn.png",
+    "schluessel": "gesicht:veit-reiter_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_walburga-imhof_angst.png",
+    "schluessel": "gesicht:walburga-imhof_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_walburga-imhof_ertappt.png",
+    "schluessel": "gesicht:walburga-imhof_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_walburga-imhof_freundlich.png",
+    "schluessel": "gesicht:walburga-imhof_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_walburga-imhof_misstrauisch.png",
+    "schluessel": "gesicht:walburga-imhof_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_walburga-imhof_ruhig.png",
+    "schluessel": "gesicht:walburga-imhof_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_walburga-imhof_zorn.png",
+    "schluessel": "gesicht:walburga-imhof_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_wendelin-faehr_angst.png",
+    "schluessel": "gesicht:wendelin-faehr_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_wendelin-faehr_ertappt.png",
+    "schluessel": "gesicht:wendelin-faehr_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_wendelin-faehr_freundlich.png",
+    "schluessel": "gesicht:wendelin-faehr_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_wendelin-faehr_misstrauisch.png",
+    "schluessel": "gesicht:wendelin-faehr_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_wendelin-faehr_ruhig.png",
+    "schluessel": "gesicht:wendelin-faehr_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_wendelin-faehr_zorn.png",
+    "schluessel": "gesicht:wendelin-faehr_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  }
+]

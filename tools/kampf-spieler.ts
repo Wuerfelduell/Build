@@ -1,13 +1,13 @@
 // How long and how hard fights are for a keeper who plays like a person, not like the fight bot: strikes sometimes miss,
 // dodges mostly work, parries often, and the bag holds a few useful bottles, not the perfect ones.
-//   node --experimental-transform-types --no-warnings tools/kampf-spieler.ts [seeds=2] [bottles=4] [fights per kind=12]
+//   node --experimental-transform-types --no-warnings tools/kampf-spieler.ts [seeds=2] [bottles=4] [fights per kind=12] [first seed=0]
 import { generateCheckedWorld, solveRing } from "../src/magic/solver/identify.ts";
 import { canAct, endRound, enemyPlan, enemyResolve, reachableWeapons, resolveHit, rollBoss, rollCreature, playerAct, startFight, isMirroring, type Action, type Creature } from "../src/combat/fight.ts";
 import { kindsForRing } from "../src/combat/wesen.ts";
 import { KAMPF, type Grade } from "../src/combat/werte.ts";
 import { makeRng, stream, type Conditions, type World } from "../src/magic/index.ts";
 
-const [seeds, flaschen, proArt] = [Number(process.argv[2] ?? 2), Number(process.argv[3] ?? 4), Number(process.argv[4] ?? 12)];
+const [seeds, flaschen, proArt, ab] = [Number(process.argv[2] ?? 2), Number(process.argv[3] ?? 4), Number(process.argv[4] ?? 12), Number(process.argv[5] ?? 0)];
 const COND: Conditions = { phase: "night", weather: "clear", moon: "new", fog: "thin" };
 type Zeile = { n: number; siege: number; runden: number; leben: number; sek: number; lang: number };
 const tafel = new Map<string, Zeile>();
@@ -42,7 +42,7 @@ function spiele(w: World, ring: number, c: Creature, key: string) {
   return { f, sek };
 }
 
-for (let i = 0; i < seeds; i++) {
+for (let i = ab; i < ab + seeds; i++) {
   let cw = generateCheckedWorld(`LOESBAR-${i}`);
   for (let r = 0; r < 4; r++) {
     if (r) cw = solveRing(cw.world, r);

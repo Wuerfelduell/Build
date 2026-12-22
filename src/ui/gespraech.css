@@ -23,3 +23,5 @@ img.bildnis {width:24px; height:48px; image-rendering:pixelated; margin-bottom:-
 /* The talk screen's head shows the whole figure larger */
 .gespraech > .card:first-of-type .bildnis-rahmen {width:44px; height:66px; margin-right:4px}
 .gespraech > .card:first-of-type img.bildnis {width:32px; height:64px; margin-bottom:0}
+.belauscht {border-left:2px solid var(--fog);padding-left:8px;margin:6px 0}
+.belauscht p {margin:2px 0}

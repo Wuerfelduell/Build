@@ -18,6 +18,7 @@ import { station, usable } from "../game/stationen.ts";
 import { whereAt } from "../dorf/routine.ts";
 import { gabeWartet, gerufen, verdaechtig } from "../game/gespraech.ts";
 import { Plausch } from "./plausch.ts";
+import { Dorfszenen } from "./dorfszenen.ts";
 import type { Place } from "../dorf/vocab.ts";
 import { PfadLeben } from "./pfad-leben.ts";
 import { nebelName, wegOf } from "../game/wege.ts";
@@ -43,7 +44,7 @@ const P1_KOOP: Controls = { up: ["W"], down: ["S"], left: ["A"], right: ["D"], u
 const P2_KEYS: Controls = { up: ["UP"], down: ["DOWN"], left: ["LEFT"], right: ["RIGHT"], use: ["ENTER"] };
 
 type Player = { n: 1 | 2; sprite: Phaser.GameObjects.Image; dir: Richtung; step: number; keys: Record<keyof Controls, Phaser.Input.Keyboard.Key[]>; path: { x: number; y: number }[]; lastSafe: { x: number; y: number } };
-type Npc = { id: string; house: number; sprite: Phaser.GameObjects.Image; path: { x: number; y: number }[]; wait: number; home: Spot; does?: string; fig?: string; step?: number };
+type Npc = { id: string; house: number; sprite: Phaser.GameObjects.Image; path: { x: number; y: number }[]; wait: number; home: Spot; does?: string; fig?: string; step?: number; szene?: { x: number; y: number } };
 
 export type SceneHooks = {
   onSpot(spot: Spot, player: 1 | 2): void;
@@ -99,6 +100,8 @@ export class WeltSzene extends Phaser.Scene {
   /** The villager the keeper stands next to (not only their door), see nearSpot. */
   nearNpc: Npc | null = null;
   private plausch = new Plausch(this);
+  /** Villagers talking to each other near the keeper (dorfszenen.ts). */
+  private szenen = new Dorfszenen<Npc>(this, (satz) => { this.g.toast(satz, "voice"); this.g.save(); });
   /** Tile of the villager the keeper stands next to (the talk screen closes when the keeper walks away from there). */
   /** Whether this villager is out on the map (visible), not at home behind the door. */
   draussen(id: string): boolean { return !!this.npcs.find((n) => n.id === id)?.sprite.visible; }
@@ -206,6 +209,7 @@ export class WeltSzene extends Phaser.Scene {
 
   private build(k: Karte, bühne?: Bühne, boden?: { ring?: number; seed: string }) {
     this.karte = k;
+    this.szenen.weg();
     this.pfad?.weg();
     this.pfad = null;
     for (const o of this.props) o.destroy();
@@ -385,9 +389,12 @@ export class WeltSzene extends Phaser.Scene {
       // Out on the map, or at home doing it (then the "?" sits over the door: knock to see)
       if (def && verdaechtig(s, def) && (n.sprite.visible || whereAt(def, phase(s)).at === "haus")) { odd.add(n.id); want.set(n.id, false); }
     }
+    // Something to say to each other, a few steps further on: a quiet "…"
+    const reden = new Set([...this.szenen.hinweis].filter((id) => !want.has(id)));
+    for (const id of reden) want.set(id, false);
     for (const [id, m] of this.marks) if (!want.has(id)) {
       // A request settled: the mark bursts into a few golden sparks instead of just vanishing
-      if (m.visible) funken(this, m.x, m.y - 4, 0xd9c56a, 10);
+      if (m.visible && m.text !== "…") funken(this, m.x, m.y - 4, 0xd9c56a, 10);
       m.destroy(); this.marks.delete(id);
     }
     for (const n of this.npcs) {
@@ -400,12 +407,12 @@ export class WeltSzene extends Phaser.Scene {
         m = this.add.text(0, 0, "!", { fontFamily: "\"Pixelify Sans\", Georgia, serif", fontStyle: "bold", fontSize: "10px", color: "#d9c56a", stroke: "#060907", strokeThickness: 3, resolution: 4 }).setOrigin(0.5, 1).setDepth(DEPTH.ui);
         this.marks.set(n.id, m);
       }
-      const zeichen = n.id === ruf ? "!" : asks.has(n.id) ? "!" : odd.has(n.id) ? "?" : "+";
-      const farbe = n.id === ruf ? "#b9c8ff" : not.has(n.id) && !asks.has(n.id) ? "#e0705f" : urgent ? "#e0705f" : asks.has(n.id) ? "#d9c56a" : odd.has(n.id) ? "#8aa89b" : "#a7e3a0";
+      const zeichen = n.id === ruf ? "!" : asks.has(n.id) ? "!" : odd.has(n.id) ? "?" : reden.has(n.id) ? "…" : "+";
+      const farbe = n.id === ruf ? "#b9c8ff" : not.has(n.id) && !asks.has(n.id) ? "#e0705f" : urgent ? "#e0705f" : asks.has(n.id) ? "#d9c56a" : odd.has(n.id) ? "#8aa89b" : reden.has(n.id) ? "#e8eedf" : "#a7e3a0";
       // A Text draws itself anew on every setColor: only when something changed
       if (m.text !== zeichen) m.setText(zeichen);
       if (m.style.color !== farbe) m.setColor(farbe);
-      m.setVisible(true);
+      m.setVisible(!this.szenen.redet(n.id));
       const bob = Math.sin(this.time.now / 300) * 1.2;
       if (n.sprite.visible) m.setPosition(n.sprite.x, n.sprite.y - n.sprite.displayHeight - 1 + bob);
       else m.setPosition((n.home.x + 0.5) * TILE, (n.home.y - 1) * TILE + bob);
@@ -725,7 +732,12 @@ export class WeltSzene extends Phaser.Scene {
     if (this.mode === "dorf") this.leben.update(time, dt, this.players[0] ? { x: this.players[0].sprite.x, y: this.players[0].sprite.y } : null, this.lighting.lage.grad);
     this.updateLabels();
     if (this.mode === "dorf") this.updateMarks();
-    if (this.mode === "dorf") this.plausch.update(time, this.g.s, this.g.c, this.npcs, this.players[0] ? { x: this.players[0].sprite.x, y: this.players[0].sprite.y } : null, this.hooks.blocking());
+    if (this.mode === "dorf") {
+      const hier = this.players[0] ? { x: this.players[0].sprite.x, y: this.players[0].sprite.y } : null;
+      const still = this.hooks.blocking() || this.g.paused || s.lost || this.app.isOpen();
+      this.szenen.update(dt, s, this.g.c, this.dorfwege, hier, still);
+      this.plausch.update(time, s, this.g.c, this.npcs, hier, this.hooks.blocking() || this.szenen.laeuft);
+    }
     else this.plausch.weg();
     this.updatePrompt();
   }
@@ -1085,6 +1097,22 @@ export class WeltSzene extends Phaser.Scene {
     return null;
   }
 
+  /** The map as the scenes between villagers see it. */
+  private get dorfwege() {
+    const k = this.karte, passable = (t: number, x: number, y: number) => !SOLID.has(t) && !this.inVillageFog(x, y);
+    return {
+      leute: this.npcs,
+      ort: (n: Npc, place: Place) => this.placeTile(n, place),
+      weg: (n: Npc, nach: { x: number; y: number }) => {
+        const at = { x: Math.floor(n.sprite.x / TILE), y: Math.floor((n.sprite.y - 3) / TILE) };
+        if (at.x === nach.x && at.y === nach.y) return 0;
+        const w = findPath(k, at, nach, passable).length;
+        return w ? w : null;
+      },
+      frei: (p: { x: number; y: number }) => p.x > 0 && p.y > 0 && p.x < k.w && p.y < k.h && passable(tileAt(k, p.x, p.y), p.x, p.y),
+    };
+  }
+
   /** Villagers follow their routine (content field `routine`): at each time of day they walk to their place. */
   private updateNpcs(dt: number) {
     const s = this.g.s, ph = phase(s), k = this.karte;
@@ -1096,13 +1124,13 @@ export class WeltSzene extends Phaser.Scene {
       // Called by the fog tonight (gespraech.ts nachtRuf): asleep on the way to a lamp post at the edge
       const step = gerufen(s, n.id) ? { at: "rand" as Place, does: "schläft im Gehen" } : v.wunde ? { at: "haus" as Place, does: "ruht sich aus" } : def ? whereAt(def, ph) : { at: "haus" as Place, does: "" };
       const target = this.placeTile(n, step.at);
-      const goal = target ?? { x: n.home.x, y: n.home.y };
+      const goal = n.szene ?? target ?? { x: n.home.x, y: n.home.y };
       if (!n.path.length) {
         n.wait -= dt;
         if (n.wait <= 0) {
           n.wait = 2 + Math.random() * 3;
           const at = { x: Math.floor(n.sprite.x / TILE), y: Math.floor((n.sprite.y - 3) / TILE) };
-          if (Math.hypot(at.x - goal.x, at.y - goal.y) > 1) n.path = findPath(k, at, goal, passable);
+          if (Math.hypot(at.x - goal.x, at.y - goal.y) > (n.szene ? 0 : 1)) n.path = findPath(k, at, goal, passable);
         }
       } else {
         const wp = n.path[0]!;
@@ -1115,7 +1143,7 @@ export class WeltSzene extends Phaser.Scene {
       n.does = step.does;
       const atHome = Math.hypot(n.sprite.x - (n.home.x + 0.5) * TILE, n.sprite.y - (n.home.y + 0.8) * TILE) < 3;
       // At home or out of sight ("unterwegs"): indoors, not on the map
-      n.sprite.setVisible(!(atHome && (step.at === "haus" || step.at === "unterwegs")));
+      n.sprite.setVisible(!!n.szene || !(atHome && (step.at === "haus" || step.at === "unterwegs")));
       n.sprite.setDepth(n.sprite.y);
     }
   }
