@@ -132,5 +132,5 @@ export const BALANCE = {
    *  how many pages each kind of place gives per day (workshop, lamp post, won fight). Dreams: chance per night,
    *  and how many fog levels closer the dreams come per day of the run (a calm run dreams too). */
   geschichte: { blattAb: 25, werkstattProTag: 1, laterneProTag: 1, kampfProTag: 1, traumChance: 0.75, traumNaeher: 0.5 },
-  einstieg: { meisterNaechte: 3, lohn: 2, lohnAlle: 5, zettelTreffer: [0.25, 0.2, 0.15, 0.12] as readonly number[], reiseAbTag: 2, ringZettel: true, zettelSaat: 4, neulingTage: 4, theorienAb: 5, werkbankAb: 3 },
+  einstieg: { meisterNaechte: 3, lohn: 2, lohnAlle: 5, zettelTreffer: [0.25, 0.2, 0.15, 0.12] as readonly number[], reiseAbTag: 2, ringZettel: true, zettelSaat: 4, neulingTage: 4, neulingRing: 3, theorienAb: 5, werkbankAb: 3 },
 } as const;

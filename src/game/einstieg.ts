@@ -386,7 +386,7 @@ export function zettelErgaenzen(s: RunState, exp: Experiment): string | null {
   if (!passt(z, exp) || exp.steps.some((st, j) => z.doses![j] != null && z.doses![j] !== st.dose)) return null;
   const found = exp.steps.map((st, j) => (z.doses![j] == null ? `${st.dose} Löffel ${matName(s, st.material)}` : null)).filter(Boolean);
   s.zettel = { ...z, doses: exp.steps.map((st) => st.dose) };
-  const text = `Auf dem Zettel steht jetzt die richtige Menge: ${found.join(", ")}.`;
+  const text = `Auf dem Zettel ${found.length === 1 ? "steht jetzt die richtige Menge" : "stehen jetzt die richtigen Mengen"}: ${found.join(", ")}.`;
   log(s, text, "win");
   return text;
 }

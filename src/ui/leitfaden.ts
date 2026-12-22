@@ -65,7 +65,7 @@ export class Leitfaden {
 
   render() {
     const s = this.g.s;
-    const step = naechsterSchritt(s, this.g.c, this.g.where), nacht = nachtWichtig(s);
+    const step = naechsterSchritt(s, this.g.c, this.g.where), nacht = nachtWichtig(s) && !s.journey; // out on a path only the path matters
     this.g.schrittOrt = step.ort;
     const v = nachtVorschau(s);
     const sign = v.delta > 0 ? `+${v.delta}` : String(v.delta);
@@ -136,6 +136,7 @@ export function morgenBericht(g: Game, b: NachtBericht) {
   if (b.front && b.ringOpened === null && b.front.ring <= 3 && nebelOf(g.s).grenze === "zu") {
     const f = b.front, naechte = naechteNoetig(f.ring);
     if (f.held >= f.need && f.nights < naechte) lines.push(h("p", "success", `Die Front hält: ${f.nights} von ${naechte} Nächten in Folge. Noch ${naechte - f.nights === 1 ? "eine Nacht" : `${naechte - f.nights} Nächte`}, dann gibt der Nebel nach.`));
+    else if (f.held < f.need && f.held > 0 && istNeu(g.s)) lines.push(h("p", "dim", `Halten ${f.need} Laternen in derselben Nacht, weicht er weit zurück und gibt neues Land frei.`));
     else if (f.held < f.need && f.held > 0) lines.push(h("p", "dim", `An der Front ${f.held === 1 ? "hielt eine von" : `hielten ${f.held} von`} ${f.need} Laternen, die es braucht.`));
   }
   // Tongues, arrivals and new requests word for word: nothing of it is shown as a toast any more (main.ts)
@@ -147,16 +148,20 @@ export function morgenBericht(g: Game, b: NachtBericht) {
     const neu: (string | Node)[] = [];
     const mats = s.world.materials.filter((m) => m.ring === r);
     const amBrunnen = mats.filter((m) => !m.plant).map((m) => m.name), saat = mats.filter((m) => m.plant).map((m) => m.name);
-    if (amBrunnen.length) neu.push(h("li", "", `Neu am Brunnen: ${amBrunnen.join(", ")}.`));
-    if (saat.length) neu.push(h("li", "", `Neue Saat für den Garten: ${saat.join(", ")}.`));
+    // The first ring of a first run: that there is something new, not every name of it (the places show them)
+    const kurz = istNeu(s);
+    if (amBrunnen.length) neu.push(h("li", "", kurz ? `Am Brunnen ${amBrunnen.length === 1 ? "liegt eine neue Zutat" : `liegen ${amBrunnen.length} neue Zutaten`}.` : `Neu am Brunnen: ${amBrunnen.join(", ")}.`));
+    if (saat.length && !kurz) neu.push(h("li", "", `Neue Saat für den Garten: ${saat.join(", ")}.`));
     const gefaesse = s.world.vessels.map((id) => vesselById(id)).filter((v) => v.ring === r).map((v) => v.name), geschenk = BALANCE.ringGiftCoins[r] ?? 0;
-    if (gefaesse.length || geschenk) neu.push(h("li", "", `${geschenk ? `Die Leute legen ${geschenk} Münzen zusammen, damit du dir neues Werkzeug kaufen kannst.` : ""}${gefaesse.length ? ` Beim Krämer neu: ${gefaesse.join(", ")}.` : ""}`.trim()));
+    if (kurz && geschenk) neu.push(h("li", "", `Die Leute schenken dir ${geschenk} Münzen für neues Werkzeug vom Krämer.`));
+    else if (gefaesse.length || geschenk) neu.push(h("li", "", `${geschenk ? `Die Leute legen ${geschenk} Münzen zusammen, damit du dir neues Werkzeug kaufen kannst.` : ""}${gefaesse.length ? ` Beim Krämer neu: ${gefaesse.join(", ")}.` : ""}`.trim()));
     const stations = STATIONEN.filter((st) => st.fromRing === r);
-    if (stations.length) neu.push(h("li", "", `In der Werkstatt ist das Tuch herunter: ${stations.map((st) => st.name).join(", ")}.`));
+    if (stations.length) neu.push(h("li", "", kurz ? "In der Werkstatt sind neue Geräte frei." : `In der Werkstatt ist das Tuch herunter: ${stations.map((st) => st.name).join(", ")}.`));
     const woke = s.world.axes.filter((a) => !a.hidden && a.wakesAtRing === r).length;
-    if (woke) neu.push(h("li", "", "Die Dinge haben eine Eigenschaft mehr. Alles Bewiesene bleibt wahr, aber manches Rezept wirkt jetzt anders."));
+    if (woke) neu.push(h("li", "", kurz ? "Die Dinge haben eine Eigenschaft mehr: Manches Rezept wirkt jetzt anders." : "Die Dinge haben eine Eigenschaft mehr. Alles Bewiesene bleibt wahr, aber manches Rezept wirkt jetzt anders."));
     const notiz = s.zettel && (s.zettel.ring ?? 0) === r && s.zettel.von ? s.zettel.von : null;
-    if (r < 3) neu.push(h("li", "", notiz
+    if (r < 3 && kurz) neu.push(h("li", "", `Die nächste Front braucht ein anderes Licht. ${notiz ? `${notiz} hat dir aufgeschrieben, welches: Der Zettel liegt an der Werkbank.` : "Am Laternenpfahl steht, welches."}`));
+    else if (r < 3) neu.push(h("li", "", notiz
       ? `Für Ring ${r + 1} brauchst du ein neues Licht, der Nebel an der neuen Front ist anders. ${b.zettel?.length ? b.zettel.join(" ") : `${notiz} hat aufgeschrieben, womit man draußen Licht gemacht hat.`} Der Zettel liegt an der Werkbank.`
       : `Für Ring ${r + 1} brauchst du ein neues Licht: Der Nebel an der neuen Front ist anders. Am Laternenpfahl steht, wie.`));
     lines.push(h("ul", "neu-ring", ...neu));

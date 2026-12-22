@@ -7,8 +7,8 @@ import { geschichteOf } from "./geschichte.ts";
 import { day, type RunState } from "./run.ts";
 import { zaehlerOf } from "./statistik.ts";
 
-/** Still in the first days of the first run? Ends with the first opened ring at the latest. */
-export const istNeu = (s: RunState): boolean => !!s.neuling && s.ring === 0 && day(s) <= BALANCE.einstieg.neulingTage;
+/** Still in the first days of the first run? A ring opened in the very first night does not end it at once. */
+export const istNeu = (s: RunState): boolean => !!s.neuling && day(s) <= (s.ring === 0 ? BALANCE.einstieg.neulingTage : BALANCE.einstieg.neulingRing);
 
 const laterneBrannte = (s: RunState) => (zaehlerOf(s).lampsLit ?? 0) > 0;
 const geholfen = (s: RunState) => s.requests.some((r) => r.status === "done");

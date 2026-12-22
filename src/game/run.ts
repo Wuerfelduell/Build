@@ -625,7 +625,7 @@ export function askMore(s: RunState, c: GameContent, ar: ActiveRequest): { ok: b
   return { ok: true, text: line };
 }
 
-export function deliver(s: RunState, c: GameContent, requestId: number, potionId: number): { ok: boolean; text: string } {
+export function deliver(s: RunState, c: GameContent, requestId: number, potionId: number): { ok: boolean; text: string; /** The same line by line, once the bottle was used; speech in quotes. */ zeilen?: string[] } {
   const ar = s.requests.find((x) => x.id === requestId && x.status === "open");
   const p = s.potions.find((x) => x.id === potionId);
   if (!ar || !p) return { ok: false, text: "Das geht nicht." };
@@ -651,6 +651,7 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
   const res = checkNeeds(s, r, p, phase(s));
   const ding = p.form === "powder" ? "das Pulver" : p.form === "salve" ? "die Salbe" : p.form === "smoke" ? "den Rauch" : p.form === "ward_object" ? "das Bannding" : "die Tinktur";
   const lines: string[] = [];
+  const erzaehlt = new Set<string>();
   const t = speak(s, c, v, "try_item", { Ding: ding });
   if (t) lines.push(t);
   if (res.ok) {
@@ -665,7 +666,7 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
       lines.push(speak(s, c, v, "side_effect", { Nebenwirkung: `${cap(side)}.` }) ?? `Es hat gewirkt, aber ${side}.`);
     } else lines.push(speak(s, c, v, "thanks", {}) ?? "Es hat gewirkt.");
     const story = r.outcomes[p.effect as keyof typeof r.outcomes] ?? r.outcomeOther;
-    if (story) lines.push(story);
+    if (story) { lines.push(story); erzaehlt.add(story); }
     const pay = r.reward.kind === "coin" ? `${lohn} ${lohn === 1 ? "Münze" : "Münzen"}` : r.reward.kind === "goods" ? "einen Korb mit Zutaten" : r.reward.kind === "clarity" ? "ein Versprechen" : "einen Gefallen";
     applyReward(s, { ...r, reward: { ...r.reward, amount: lohn } });
     lines.push(speak(s, c, v, "pay", { Preis: pay }) ?? `Du bekommst ${pay}.`);
@@ -682,7 +683,7 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
     if (res.why === "wirkt nicht") { const learnt = lerneAusFehlschlag(s, p.effect, p.sign, r.needs.anyOf as readonly EffectId[]); if (learnt) lines.push(learnt); }
   }
   ar.lines.push(...lines);
-  return { ok: res.ok, text: lines.join(" ") };
+  return { ok: res.ok, text: lines.join(" "), zeilen: lines.map((x) => (erzaehlt.has(x) || /^[(„]/.test(x) ? x : `„${x}“`)) };
 }
 
 /** What a request pays, in the keeper's words (same numbers as applyReward). */

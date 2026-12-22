@@ -33,3 +33,22 @@ body:has(#panel:not([hidden])) #toast {left:auto;right:calc(var(--u) * 70);top:c
 
 /* Several steps done at once: one per line */
 #toast>div {white-space:pre-line}
+
+/* Talk with the right bottle in hand: the plea first, without repeating who is speaking */
+#panel .gespraech .requests .person-head :is(.bildnis-rahmen,.bildnis-rahmen + div) {display:none}
+#panel .gespraech .requests .person-head {justify-content:flex-end;min-height:0;margin:0}
+#panel .gespraech .requests>[hidden], #panel .gespraech .requests[hidden] {display:none}
+#panel .gespraech.bitte-zuerst {grid-template-areas:"kopf verlauf" "kopf anliegen" "kopf themen"}
+#panel .gespraech .requests {grid-area:anliegen}
+@media (max-width:799px),(max-height:500px) {
+  #panel .gespraech.bitte-zuerst {grid-template-areas:"kopf" "verlauf" "anliegen" "themen"}
+  #panel .lamp-fuel {flex-wrap:wrap}
+  #panel .lamp-fuel .lamp-fuel-text {flex:1 1 100%}
+}
+@media (min-width:800px) and (min-height:501px) {
+  #panel .gespraech .requests .card {position:relative}
+  #panel .gespraech .requests .person-head {position:absolute;right:calc(var(--u) * 6);top:calc(var(--u) * 4)}
+}
+#panel .stock-list {grid-template-columns:repeat(auto-fill,minmax(calc(var(--u) * 54),1fr))}
+/* A mouse and keys need no walking pad, and the books lie on top of it */
+@media (min-width:800px) and (min-height:501px) and (pointer:fine) {.world-controls.expedition {display:none}}

@@ -1,4 +1,4 @@
-import { zettelHinweis } from "../game/einstieg.ts";
+import { zettelAktiv, zettelHinweis } from "../game/einstieg.ts";
 import { fundstueckListe } from "./begegnung.ts";
 import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, MOON_LABEL, POTENCY_LABEL, PROCESS_LABEL, TUNING, VESSELS, WEATHER_LABEL, type EffectId } from "../magic/index.ts";
 import { station, type StationId } from "../game/stationen.ts";
@@ -19,6 +19,7 @@ import { icon, art, letzthofKey } from "./icons.ts";
 const samenBild=(id:string)=>art(letzthofKey("samen:"+id)?"samen:"+id:"mat:"+id,"sprout");
 import { forRecipes } from "./rezeptbuch.ts";
 import { nebelOrtTeile } from "./nebel-ort.ts";
+import { hilftSicher } from "../game/leitfaden.ts";
 import { bannErkannt, frontFor, kompassText, lampGrund, lampenNoetig, lampenRing, naechteNoetig, nebelOf, ringNaechte, ringName } from "../game/nebel.ts";
 import { NEBEL } from "../game/nebel-werte.ts";
 import { channels, potionLabel, potionOptions, potionReading, vesselOptions, type View } from "./views.ts";
@@ -30,7 +31,8 @@ export class Books {
     this.choices.set(key,sel.value);
     return sel;
   }
-  requests(v: View, focus: string|null = null, only = false) {
+  /** `antwort`: within a talk, what the person says to the bottle goes there instead of a passing note. */
+  requests(v: View, focus: string|null = null, only = false, antwort?: (zeilen: string[], ok: boolean) => void) {
     const {g}=v,s=g.s,c=g.c;
     const requestCard=(ar:ActiveRequest,active:boolean)=>{
       const person=villagerOf(c,ar.villager),req=c.requests.find(r=>r.id===ar.request);
@@ -50,9 +52,11 @@ export class Books {
       if(active){
         const fits=(p:Potion)=>!p.effect||!s.knownEffects.includes(p.effect)||!need?"":need.anyOf.includes(p.effect as never)&&p.potency>=need.minPotency?"✓ ":"✗ ";
         const choice=this.selection("delivery-"+ar.id,"Fläschchen für "+(person?.name??"Anliegen"),s.potions.map(p=>[String(p.id),fits(p)+potionLabel(s,p)] as const));
-        node.append(row((()=>{const st=askState(s,c,ar);return st==="gone"?null:button(st==="refused"?"Morgen wieder fragen":"Nachfragen",()=>{const r=askMore(s,c,ar);v.changed(r.ok?undefined:r.text,r.ok?undefined:"voice");},{disabled:st==="refused",key:"ask-"+ar.id});})(),req?.journey?button(ar.journeyDone?"Weg gegangen":"Aufbrechen "+req.journey.nameTo,()=>{v.close();g.onJourney(ar.id);g.save();},{disabled:!!ar.journeyDone,key:"journey-"+ar.id}):null),
-          req?.journey&&!ar.journeyDone?h("p","small "+(s.potions.length?"dim":"danger"),s.potions.length?`Im Nebel hast du nur, was du trägst: ${s.potions.length} ${s.potions.length===1?"Fläschchen":"Fläschchen"}. Wer den Pfad verlässt oder am Ziel auf etwas trifft, kämpft damit.`:"Du trägst kein Fläschchen. Im Nebel wärst du fast wehrlos: brau vorher etwas, das sich werfen, trinken oder auftragen lässt."):"",
-          h("div","form-grid",field("Fläschchen",choice),button("Übergeben",()=>{const r=deliver(s,c,ar.id,Number(choice.value));v.changed(r.text,r.ok?"win":"danger");},{disabled:!s.potions.length,cls:"primary",key:"deliver-"+ar.id})));
+        const fragen=row((()=>{const st=askState(s,c,ar);return st==="gone"?null:button(st==="refused"?"Morgen wieder fragen":"Nachfragen",()=>{const r=askMore(s,c,ar);v.changed(r.ok?undefined:r.text,r.ok?undefined:"voice");},{disabled:st==="refused",key:"ask-"+ar.id});})(),req?.journey?button(ar.journeyDone?"Weg gegangen":"Aufbrechen "+req.journey.nameTo,()=>{v.close();g.onJourney(ar.id);g.save();},{disabled:!!ar.journeyDone,key:"journey-"+ar.id}):null);
+        const weg=req?.journey&&!ar.journeyDone?h("p","small "+(s.potions.length?"dim":"danger"),s.potions.length?`Im Nebel hast du nur, was du trägst: ${s.potions.length} ${s.potions.length===1?"Fläschchen":"Fläschchen"}. Wer den Pfad verlässt oder am Ziel auf etwas trifft, kämpft damit.`:"Du trägst kein Fläschchen. Im Nebel wärst du fast wehrlos: brau vorher etwas, das sich werfen, trinken oder auftragen lässt."):"";
+        const geben=!s.potions.length?h("p","small dim","Du trägst kein Fläschchen. Brau eins an der Werkbank."):h("div","form-grid",field("Fläschchen",choice),button("Übergeben",()=>{const r=deliver(s,c,ar.id,Number(choice.value));if(antwort&&r.zeilen){antwort(r.zeilen,r.ok);v.changed();}else v.changed(r.text,r.ok?"win":"danger");},{disabled:!s.potions.length,cls:"primary",key:"deliver-"+ar.id}));
+        // The right bottle at hand: handing it over comes first
+        node.append(...(s.potions.some(p=>hilftSicher(s,c,ar,p))?[geben,fragen,weg]:[fragen,weg,geben]));
       }
       if(active&&focus===ar.villager)node.classList.add("focus");
       return node;
@@ -135,11 +139,13 @@ export class Books {
   /** A processing station: turn raw ingredients into processed ones (verarbeiten.ts). Only at that station. */
   processing(v:View, id:StationId) {
     const s=v.g.s, st=station(id), proc=st.process!;
-    const raw=Object.entries(s.stock).filter(([,n])=>n>0);
+    // What the note asks for in this form comes first, and says so
+    const zettel=zettelAktiv(s), braucht=(m:string)=>!!zettel?.materials.some((x,j)=>x===m&&zettel.processes?.[j]===proc);
+    const raw=Object.entries(s.stock).filter(([,n])=>n>0).sort((a,b)=>Number(braucht(b[0]))-Number(braucht(a[0])));
     const done=Object.entries(s.processed).filter(([k,n])=>n>0&&unkey(k).process===proc);
     const run=(m:string,n:number)=>{const r=processMaterial(s,m,proc,n);v.changed(r.text,r.ok?"info":"danger");};
-    const cards=raw.map(([m,n])=>card(h("div","item-head",art("mat:"+m,"flask"),h("strong","",matName(s,m)),h("span","dim small",n+" roh")),
-      row(button("1×",()=>run(m,1),{disabled:n<1,key:"proc1-"+m}),button("3×",()=>run(m,3),{disabled:n<3,key:"proc3-"+m}))));
+    const cards=raw.map(([m,n])=>card(h("div","item-head",art("mat:"+m,"flask"),h("strong","",matName(s,m)),h("span","dim small",n+" roh")),braucht(m)?h("p","small hilft","Das will der Zettel an der Werkbank."):null,
+      row(button("1×",()=>run(m,1),{disabled:n<1,cls:braucht(m)?"primary":"",key:"proc1-"+m}),button("3×",()=>run(m,3),{disabled:n<3,key:"proc3-"+m}))));
     const pending=proc==="bury"?s.pending.map(p=>h("span","chip",art("mat:"+p.material,"flask"),`${p.n}× ${matName(s,p.material)} (morgen früh)`)):[];
     return h("section","stores",heading(st.name),h("p","dim",st.hint[0]!.toUpperCase()+st.hint.slice(1)+". Das Ergebnis kommt ins Inventar, die Werkbank nimmt es als eigenen Schritt."),
       h("h3","","Fertig ("+PROCESS_LABEL[proc]+")"),done.length||pending.length?h("div","stock-list",...done.map(([k,n])=>h("span","chip",art("mat:"+unkey(k).material,"flask"),matName(s,unkey(k).material)+" ×"+n)),...pending):empty("Noch nichts."),

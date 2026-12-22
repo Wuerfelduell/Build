@@ -70,7 +70,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   const onSpot = (sp: Spot) => {
     const s = g.s;
     switch (sp.kind) {
-      case "werkstatt": g.toast("Du trittst in die Werkstatt. Es riecht nach Rauch und nassem Glas.", "info"); scene!.showWerkstatt(); if (nebensachen(s)) blattGefunden(g, werkstattBlatt(s), "In einer Schublade der Werkbank, unter Dielen oder hinter dem Kessel: ein Blatt in der engen Schrift des alten Meisters."); break;
+      case "werkstatt": if (!s.facts.length) g.toast("Du trittst in die Werkstatt. Es riecht nach Rauch und nassem Glas.", "info"); scene!.showWerkstatt(); if (nebensachen(s)) blattGefunden(g, werkstattBlatt(s), "In einer Schublade der Werkbank, unter Dielen oder hinter dem Kessel: ein Blatt in der engen Schrift des alten Meisters."); break;
       case "station": {
         const id = sp.station!;
         if (!usable(id, s.ring)) { g.toast(id === "feuer" ? "Die Feuerstelle ist kalt. Mit dem ersten Ring lernst du, eine Flamme zu halten." : `${station(id).name}: noch mit einem Tuch verhängt. Ab Ring ${station(id).fromRing}.`, "fog"); break; }

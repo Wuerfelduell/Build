@@ -2,7 +2,7 @@
 import { generateCheckedWorld } from "./magic/solver/identify.ts";
 import { GENERATOR_VERSION } from "./magic/index.ts";
 import { loadBrowserContent } from "./game/content-browser.ts";
-import { advance, logSeit, newRun, vorwaermen, type LogEntry, type RunState } from "./game/run.ts";
+import { advance, day, logSeit, newRun, vorwaermen, type LogEntry, type RunState } from "./game/run.ts";
 import { clearRun, loadRun, saveRun } from "./game/save.ts";
 import { award, loadKnown, saveKnown } from "./game/knowledge-general.ts";
 import { App, lostScreen, type Game } from "./ui/app.ts";
@@ -170,7 +170,7 @@ async function boot() {
     while (g.s.achievements.length) {
       const a = g.s.achievements.shift()!;
       const e = award(g.known, a);
-      if (e) { g.known = [...g.known, e.id]; saveKnown(g.known); toast(`Lehrbuch: ${e.text}`, "win"); }
+      if (e) { g.known = [...g.known, e.id]; saveKnown(g.known); toast(istNeu(g.s) ? "Du hast etwas gelernt, das in jeder Welt gilt. Es steht im Lehrbuch und bleibt dir für immer." : `Lehrbuch: ${e.text}`, "win"); }
     }
   };
 
@@ -196,7 +196,9 @@ async function boot() {
       // At dawn a dozen lines come at once and only three toasts fit: the morning report says them all instead
       const neu = logSeit(g.s, logVorher);
       const berichtet = g.s.nacht?.day !== nachtVorher && !g.s.lost;
-      if (!berichtet) for (const e of neu) if (e.kind !== "info") toast(e.text, e.kind);
+      // The very first evening stays quiet: rumours and noises are in the log, the banner says that night falls
+      const still = istNeu(g.s) && day(g.s) === 1;
+      if (!berichtet) for (const e of neu) if (e.kind !== "info" && !(still && (e.kind === "voice" || e.kind === "fog"))) toast(e.text, e.kind);
       if (neu.length) app.render();
     }
     // Two steps at once (the first brew often carries a sign too) are one piece of news

@@ -976,14 +976,13 @@ export class WeltSzene extends Phaser.Scene {
     }
   }
 
-  /** Mist, motes, the ground mark and the screen rim, every frame. */
   /** Where the guide's next step happens on this map: the place itself, or the door that leads there. */
   private schrittOrt(): { x: number; y: number; hoch: number } | null {
     const ort = this.g.schrittOrt, p = this.players[0];
     if (!ort || !p || !istNeu(this.g.s) || this.mode === "pfad" || this.hooks.blocking()) return null;
     const drinnen = "station" in ort || ("platz" in ort && ort.platz === "werkstatt");
     const an = (sp: Spot | undefined, hoch: number) => sp ? { x: (sp.x + 0.5) * TILE, y: (sp.y + 0.6) * TILE, hoch } : null;
-    if (this.mode === "werkstatt") return an(this.karte.spots.find((x) => drinnen ? x.station === "werkbank" : x.kind === "ausgang"), drinnen ? 34 : 22);
+    if (this.mode === "werkstatt") return an(this.karte.spots.find((x) => drinnen ? x.station === ("station" in ort ? ort.station : "werkbank") : x.kind === "ausgang"), drinnen ? 34 : 22);
     if (drinnen) return an(this.karte.spots.find((x) => x.kind === "werkstatt"), 40);
     if ("person" in ort) {
       const n = this.npcs.find((x) => x.id === ort.person);
@@ -1013,6 +1012,7 @@ export class WeltSzene extends Phaser.Scene {
     });
   }
 
+  /** Mist, motes, the ground mark and the screen rim, every frame. */
   private stimmung(time: number, dt: number) {
     const s = this.g.s, nacht = this.lighting.lage.grad, p = this.players[0];
     // Until the player chooses: measure the frame rate a while, and go simple once if it stays low

@@ -3,6 +3,7 @@ import "./gespraech.css";
 import { BALANCE } from "../game/balance.ts";
 import { braucht, chronik, faeden, gerufen, geheimnisStand, reden, themen, vertrauenWort, type Antwort } from "../game/gespraech.ts";
 import { whereAt } from "../dorf/routine.ts";
+import { hilftSicher } from "../game/leitfaden.ts";
 import { phase, villagerOf } from "../game/run.ts";
 import { button, card, details, empty, h, heading, meter } from "./dom.ts";
 import { icon } from "./icons.ts";
@@ -20,14 +21,17 @@ export class Gespraech {
   /** Who the keeper is talking to (for the goodbye when walking away). */
   get mit(): string | null { return this.wer; }
   private verlauf: Antwort[] = [];
+  /** Helped in this talk. */
+  private geholfen: string | null = null;
 
   /** A new talk begins (the screen opens): earlier lines go, the greeting and what happened on arrival come first. */
   beginne(villagerId: string, auftakt: readonly Antwort[]) {
     this.wer = villagerId;
     this.verlauf = [...auftakt];
+    this.geholfen = null;
   }
 
-  render(v: View, anliegen: (v: View, focus: string) => HTMLElement): HTMLElement {
+  render(v: View, anliegen: (v: View, focus: string, antwort: (zeilen: string[], ok: boolean) => void) => HTMLElement): HTMLElement {
     const { g } = v, s = g.s, c = g.c;
     const def = this.wer ? villagerOf(c, this.wer) : undefined;
     const vs = this.wer ? s.villagers.find((x) => x.id === this.wer) : undefined;
@@ -52,7 +56,18 @@ export class Gespraech {
         box?.lastElementChild?.scrollIntoView({ block: "nearest" });
       }, { disabled: !t.offen, key: "thema-" + t.id }),
       !t.offen && t.warum ? h("span", "small dim", t.warum) : null)));
-    return h("section", "gespraech", heading("Gespräch"), kopf, verlauf, knöpfe, anliegen(v, def.id));
+    const bitte = anliegen(v, def.id, (zeilen, ok) => {
+      this.verlauf = [{ zeilen: ["Du gibst dein Fläschchen her."], kind: "info" }, { zeilen, kind: ok ? "win" : "danger" }];
+      if (ok) this.geholfen = def.id;
+      requestAnimationFrame(() => document.querySelector(".gespraech-verlauf")?.scrollIntoView({ block: "nearest" }));
+    });
+    // Who was just helped does not want "nothing" from you: the thanks stand alone
+    if (this.geholfen === def.id && !s.requests.some((r) => r.status === "open" && r.villager === def.id)) bitte.hidden = true;
+    // With the right bottle in hand the plea comes before the small talk
+    const passend = s.requests.some((r) => r.status === "open" && r.villager === def.id && s.potions.some((p) => hilftSicher(s, c, r, p)));
+    const root = h("section", "gespraech" + (passend ? " bitte-zuerst" : ""), heading("Gespräch"), kopf, verlauf);
+    root.append(...(passend ? [bitte, knöpfe] : [knöpfe, bitte]));
+    return root;
   }
 }
 
@@ -62,7 +77,7 @@ export function chronikBuch(v: View): HTMLElement {
   const stand = geheimnisStand(s, c);
   const leute = chronik(s, c);
   const L = BALANCE.leute;
-  return h("section", "chronik", heading("Leute", `Geheimnisse: ${stand.known} von ${stand.total}. Hilf den Leuten, rede jeden Tag mit ihnen, und sieh hin, was sie zu welcher Stunde tun.`),
+  return h("section", "chronik", heading("Leute", istNeu(s) && !stand.known ? "Wer dir vertraut, erzählt mehr. Hilf den Leuten und rede jeden Tag mit ihnen." : `Geheimnisse: ${stand.known} von ${stand.total}. Hilf den Leuten, rede jeden Tag mit ihnen, und sieh hin, was sie zu welcher Stunde tun.`),
     (() => {
       const fs = faeden(s, c);
       if (!stand.known && !fs.some((f) => f.known)) return null; // threads mean nothing before the first secret
