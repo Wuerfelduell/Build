@@ -497,7 +497,7 @@ export function dorf(p: Page) {
     async anzuenden() {
       await taste("Anzünden").click();
       await weiter(p, "Einlegen");
-      await expect(fenster.getByText(/2 entzündet/)).toBeVisible();
+      await expect(fenster.getByText(/2 brennen/)).toBeVisible();
     },
     async nacht() {
       await knopf(p, "Bis zum Morgen").click();
