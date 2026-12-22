@@ -1,5 +1,54 @@
 [
   {
+    "datei": "holz_nl-blaetter.png",
+    "schluessel": "holz:nl-blaetter",
+    "b": 128,
+    "h": 80,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_nl-buch.png",
+    "schluessel": "holz:nl-buch",
+    "b": 128,
+    "h": 80,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_nl-leer.png",
+    "schluessel": "holz:nl-leer",
+    "b": 128,
+    "h": 80,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_nl-namen.png",
+    "schluessel": "holz:nl-namen",
+    "b": 128,
+    "h": 80,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_nl-pfand.png",
+    "schluessel": "holz:nl-pfand",
+    "b": 128,
+    "h": 80,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_nl-rasch.png",
+    "schluessel": "holz:nl-rasch",
+    "b": 128,
+    "h": 80,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_nl-urteil.png",
+    "schluessel": "holz:nl-urteil",
+    "b": 128,
+    "h": 80,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
     "datei": "holz_r0-amboss.png",
     "schluessel": "holz:r0-amboss",
     "b": 64,
@@ -417,6 +466,13 @@
     "schluessel": "holz:r4-licht",
     "b": 64,
     "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_sieg-alle.png",
+    "schluessel": "holz:sieg-alle",
+    "b": 128,
+    "h": 80,
     "ordner": "public/art/holzschnitte"
   },
   {
