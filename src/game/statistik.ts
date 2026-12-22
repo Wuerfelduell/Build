@@ -7,6 +7,8 @@ import type { RunState } from "./run.ts";
 export type Zaehler = {
   brews: number; probes: number; backfires: number;
   theoriesStruck: number;
+  /** Mixes foreseen in every sense (entdeckung.ts). */
+  vorhersagen: number;
   failedDeliveries: number;
   fightsWon: number; fightsFled: number; fightsLost: number;
   potionsUsed: number; lampsLit: number;
@@ -41,6 +43,7 @@ export function statistik(s: RunState, lehrbuch?: number): StatZeile[] {
     ["Proben", n("probes")],
     ["Fehlschläge", n("backfires")],
     ["Experimente im Notizbuch", s.facts.length],
+    ["Gebräue richtig vorhergesehen", n("vorhersagen")],
     ["Theorien bewiesen", proven],
     ["Gesetze im Kodex", s.codex.length],
     ["Theorien gestrichen", n("theoriesStruck")],

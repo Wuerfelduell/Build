@@ -1,6 +1,7 @@
 // Meisterschritte: the second list in the Leitfaden, once the Erste Schritte are done. Bigger milestones of a run,
 // each paying BALANCE.meister.lohn coins the first time it comes true (small visible wins between the rings).
 import { BALANCE } from "./balance.ts";
+import { ringVerstanden } from "./entdeckung.ts";
 import { schritteFertig } from "./einstieg.ts";
 import { nebelOf } from "./nebel.ts";
 import { log, type RunState } from "./run.ts";
@@ -20,10 +21,12 @@ export const MEISTER_SCHRITTE: readonly MeisterSchritt[] = [
   { id: "kampf", text: "Ein Ding aus dem Nebel besiegen", done: (s) => (zaehlerOf(s).fightsWon ?? 0) > 0 },
   { id: "anliegen5", text: "Fünf Anliegen erfüllen", done: (s) => s.requests.filter((r) => r.status === "done").length >= 5 },
   { id: "kodex", text: "Ein Gesetz in den Kodex schreiben", done: (s) => s.codex.length > 0 },
+  { id: "vorhersage", text: "Drei Mischungen richtig vorhersehen", done: (s) => (zaehlerOf(s).vorhersagen ?? 0) >= 3 },
   { id: "instrument", text: "Ein Instrument kaufen", done: (s) => s.instruments.length > 0 },
   { id: "ausbau", text: "Die Werkstatt ausbauen (Krämer)", done: (s) => (s.ausbau ?? []).length > 0 },
   { id: "waechter", text: "Einen Wächter am Ziel besiegen", done: (s) => (s.bossesBeaten ?? []).length > 0 },
   { id: "drei", text: "Drei Laternen halten in einer Nacht", done: (s) => heldInOneNight(s) >= 3 },
+  { id: "ringgesetze", text: "Alle Gesetze eines Rings im Kodex haben", done: (s) => [0, 1, 2, 3].some((r) => ringVerstanden(s, r)) },
   { id: "ring3", text: "Ring 3 öffnen", done: (s) => s.ring >= 3 },
   { id: "kompass", text: "Den Nebelkompass finden", done: (s) => nebelOf(s).grenze === "kompass" },
 ];

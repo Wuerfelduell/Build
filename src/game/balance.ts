@@ -122,6 +122,8 @@ export const BALANCE = {
   },
   /** Codex: clarity (fog relief) per confirmed law. */
   codexRelief: 1,
+  /** Discovery (entdeckung.ts): coins per law written into the codex; coins and fog relief once every law of a ring is in it. */
+  entdeckung: { gesetzMuenzen: 3, ringMuenzen: 10, ringNebel: 1 },
   /** First days (einstieg.ts): nights the old master's lamp still burns at the start (0 = none), coins per
    *  "Erster Schritt", extra coins when all are done, and per ring the share of amount guesses on a lamp note (the master's in ring 0, a settler's later) that must
    *  hold a lamp (higher = more amounts written down, easier), and from which day the first path into the fog is offered first.

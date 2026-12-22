@@ -1,0 +1,61 @@
+/* Discovery at the bench and in the notebook (entdeckung.ts): expectation, deviations, puzzles, codex by ring.
+   Loaded after grimoire.css: all sizes on its pixel grid (--u) and type step (--t). */
+.bench-rechts {display:flex;flex-direction:column;min-width:0}
+#panel .bench-rechts>.result {margin:calc(var(--u) * 2) 0}
+#panel .bench-rechts>.mixing {margin-top:calc(var(--u) * 2)}
+@container (min-width:700px) {#panel .bench-controls>.bench-rechts {grid-column:2;grid-row:1/span 2}}
+
+/* What the keeper expects: one line of senses, read like a prescription */
+.erwartung {margin:calc(var(--u) * 4) 0;padding-top:calc(var(--u) * 3);border-top:var(--u) dashed rgba(60,40,15,.35)}
+#panel .erwartung h4,#panel .abweichung h4 {margin:0 0 calc(var(--u) * 2)}
+.erwartung-liste {list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:calc(var(--u) * 2) calc(var(--u) * 7)}
+.erwartung-sinn {display:flex;align-items:center;gap:calc(var(--u) * 2);min-height:calc(var(--u) * 10)}
+#panel .erwartung-name {color:var(--tinte-blass);font-size:calc(var(--t) * 5.5)}
+.erwartung-frage {color:var(--tinte-rot);font-size:calc(var(--t) * 8)}
+.erwartung-sinn.unsicher .sinn {opacity:.55}
+#panel :is(.erwartung,.abweichungen,.einsicht) p {margin:calc(var(--u) * 2) 0 0}
+
+/* Foreseen, or not: the deviation is the clue, so it gets the red pen */
+#panel .getroffen {color:var(--tinte-gruen)}
+.abweichung {margin:calc(var(--u) * 4) 0;padding:calc(var(--u) * 2) 0 calc(var(--u) * 2) calc(var(--u) * 5);border-left:calc(var(--u) * 2) solid var(--tinte-rot)}
+#panel .abweichung h4 {color:var(--tinte-rot);font-size:calc(var(--t) * 7)}
+.abweichungen {list-style:none;margin:calc(var(--u) * 1) 0;padding:0;text-align:left}
+#panel .abweichungen li {color:var(--tinte-rot);font-size:calc(var(--t) * 5.5)}
+#panel .abweichungen li::before {content:"≠ "}
+#panel .abweichung .abweichungen li {font-size:calc(var(--t) * 6.5)}
+.theorie-wandel {margin-top:calc(var(--u) * 4);padding-top:calc(var(--u) * 3);border-top:var(--u) dashed rgba(60,40,15,.35)}
+.theorie-wandel .theory-text {margin:calc(var(--u) * 2) 0}
+.pruefversuch {margin:calc(var(--u) * 2) 0;padding-left:calc(var(--u) * 4);border-left:var(--u) solid var(--tinte-blau)}
+#panel .pruefversuch p {margin:0 0 calc(var(--u) * 2)}
+
+/* Puzzles and the codex by ring */
+#panel .overview-list.raetsel li {border-left-color:var(--tinte-rot)}
+.overview-list.raetsel button {margin-top:calc(var(--u) * 2)}
+.kodex-ring {margin-bottom:calc(var(--u) * 6)}
+#panel .kodex-ring h4 {margin:0 0 calc(var(--u) * 2)}
+#panel .kodex-ring.ganz h4 {color:var(--tinte-gruen)}
+.gesetz-marken {display:flex;gap:calc(var(--u) * 2)}
+.gesetz-marken i {width:calc(var(--u) * 8);height:calc(var(--u) * 4);box-shadow:inset 0 0 0 var(--u) var(--tinte)}
+.gesetz-marken i.voll {background:var(--messing)}
+
+/* The bench stays short, so what you expect and the brew button are on one page: a step is one line, vessel and probe another */
+@container (min-width:700px) {
+  #panel .steps .step {display:flex;align-items:center;gap:calc(var(--u) * 4);padding-block:calc(var(--u) * 2)}
+  #panel .steps .step-head {flex:1 1 auto;min-width:0;margin:0}
+  #panel .steps .step>.row {flex:none;margin:0;flex-wrap:nowrap}
+  #panel .steps .step select {width:calc(var(--u) * 52)}
+}
+.steps {counter-reset:schritt}
+@container (min-width:700px) {
+  #panel .steps .step::before {counter-increment:schritt;content:counter(schritt) ".";color:var(--tinte-gruen);margin-left:calc(var(--u) * -8)}
+  #panel .mixing .form-grid {display:inline-grid;margin:0 calc(var(--u) * 8) 0 0;vertical-align:middle}
+  #panel .mixing .check {display:inline-flex;vertical-align:middle}
+}
+/* Three columns: the codex goes under the theories, where a proven one lands, not under the long list of findings */
+@media (min-width:800px) and (min-height:501px) {
+  @container (min-width:900px) {
+    .notebook-pages {grid-template-rows:auto 1fr}
+    .notebook-page:nth-child(-n+2) {grid-row:1/span 2}
+    .notebook-page:nth-child(4) {grid-column:3;grid-row:2}
+  }
+}

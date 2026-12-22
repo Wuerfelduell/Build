@@ -1,0 +1,429 @@
+// Discovery at the bench: what the keeper can expect from a planned brew, where reality deviates from it (that is
+// where an unknown law hides), and which brew would test a theory.
+//
+// The expectation is the keeper's own arithmetic done for them, never the truth: it uses only what their findings say
+// about each ingredient brewed alone, the additive grammar of every world, and the laws already in their codex. So it
+// is wrong wherever an unknown law acts, and that deviation is the clue. Writing the right law into the codex makes
+// the expectation right and the deviations explain themselves.
+import {
+  CHANNEL_LABEL, CHANNEL_WORDS, HEAT_LABEL, MOON_LABEL, PHASES, PHASE_LABEL, PROCESSES_BY_RING, PROCESS_LABEL, TAG_LABEL, TUNING, WEATHER_LABEL,
+  binOf, observe, stream, obsKey, vesselById, type Channel, type Experiment, type Heat, type Law, type Material, type Observation, type Process, type Reading, type Step, type World,
+} from "../magic/index.ts";
+import { HIDDEN_TAGS } from "../magic/grammar/tags.ts";
+import { BALANCE } from "./balance.ts";
+import { prepareBrewer } from "../magic/engine/brew.ts";
+import { MASKS } from "../magic/grammar/channels.ts";
+import { gesetzform } from "./gesetzformen.ts";
+import { factRing, offeneWelten, type Fact, type Theory, type TheoryStatus } from "./knowledge.ts";
+import { conditions, doBrew, log, theoryStatus, writeCodex, type BrewResult, type RunState } from "./run.ts";
+import { zaehle } from "./statistik.ts";
+import { have } from "./verarbeiten.ts";
+
+// ---------- What the keeper knows about each ingredient ----------
+
+/** An ingredient whose make-up is swapped in place, so one prepared world tries thousands of them. */
+type Probestoff = Omit<Material, "vec"> & { vec: number[] };
+
+type Modell = {
+  /** The world as the keeper knows it: only codex laws. */
+  readonly world: World;
+  /** Per ingredient: every make-up its lone findings allow (missing: never brewed alone). */
+  readonly stoffe: ReadonlyMap<string, readonly (readonly number[])[]>;
+  /** Per ingredient: senses its lone findings say nothing about (they woke later). */
+  readonly offen: ReadonlyMap<string, ReadonlySet<number>>;
+};
+
+const allein = (f: Fact) => f.exp.steps.length === 1;
+const lesbar = (r: Reading | undefined) => !!r && !r.masked;
+const wert = (r: Reading) => (r.exact !== undefined ? `=${r.exact}` : `${r.bin}${r.bin ? (r.sign > 0 ? "+" : "-") : ""}`);
+
+/** Every make-up of an ingredient on these axes with at most `most` properties. */
+function zusammensetzungen(axes: readonly number[], len: number, most: number): number[][] {
+  const out: number[][] = [];
+  const max = TUNING.componentMax;
+  const go = (i: number, left: number, v: number[]) => {
+    if (i === axes.length) { out.push([...v]); return; }
+    for (let x = -max; x <= max; x++) {
+      if (x !== 0 && left === 0) continue;
+      v[axes[i]!] = x;
+      go(i + 1, left - (x !== 0 ? 1 : 0), v);
+    }
+    v[axes[i]!] = 0;
+  };
+  go(0, most, new Array<number>(len).fill(0));
+  return out;
+}
+
+const probestoff = (m: Material): Probestoff => ({ ...m, vec: [...m.vec] });
+const setze = (m: Probestoff, vec: readonly number[]) => { for (let i = 0; i < vec.length; i++) m.vec[i] = vec[i]!; };
+const MASKIERBAR = new Set<Channel>(MASKS.map(([, v]) => v));
+
+/** A test for one lone finding: do its readable senses fit this make-up? */
+function pruefer(world: World, m: Probestoff, f: Fact, ring: number): (vec: readonly number[]) => boolean {
+  const w: World = { ...world, materials: [m] };
+  const go = prepareBrewer(w, ring);
+  const lesungen = f.obs.readings.filter(lesbar).map((r) => ({ r, a: w.axes.find((x) => x.channel === r.channel)!.index }));
+  return (vec) => {
+    setze(m, vec);
+    const o = go(f.exp);
+    let maskiert: Observation | null = null;
+    for (const { r, a } of lesungen) {
+      const v = o.essence[a]!;
+      if (r.exact !== undefined ? v === r.exact : binOf(v) === r.bin && Math.sign(v) === r.sign) continue;
+      // A louder sense may cover this one: then it says nothing against the make-up
+      if (r.exact === undefined && MASKIERBAR.has(r.channel)) {
+        maskiert ??= observe(w, f.exp, o, { ring, instruments: f.opts.instruments });
+        if (maskiert.readings.find((x) => x.channel === r.channel)?.masked) continue;
+      }
+      return false;
+    }
+    return true;
+  };
+}
+
+type Eintrag = { key: string; m: Modell; abw: Map<number, readonly Abweichung[]>; je: Map<string, { n: number; cand: readonly (readonly number[])[] }> };
+const modelle = new WeakMap<readonly Fact[], Eintrag & { basis: string }>();
+
+function modellOf(s: RunState) {
+  const lone = s.facts.reduce((n, f) => n + (allein(f) ? 1 : 0), 0);
+  const basis = `${s.ring}|${s.codex.join(",")}|${s.world.meta.checked ?? 0}`, key = `${basis}|${lone}`;
+  const alt = modelle.get(s.facts);
+  if (alt?.key === key) return alt;
+  const world: World = { ...s.world, laws: s.world.laws.filter((l) => s.codex.includes(l.id)) };
+  const achsen = s.world.axes.filter((a) => a.channel && !a.hidden && a.wakesAtRing <= s.ring);
+  const stoffe = new Map<string, readonly (readonly number[])[]>(), offen = new Map<string, Set<number>>();
+  const je = new Map<string, Fact[]>(), stand: Eintrag["je"] = new Map();
+  for (const f of s.facts) if (allein(f)) { const id = f.exp.steps[0]!.material; je.set(id, [...(je.get(id) ?? []), f]); }
+  // Ingredients have up to three properties, very rarely a fourth. That one is only considered when nothing else can be
+  // the reason any more (every law known), else it would explain away what a law does.
+  const most = TUNING.sparsity.length + (s.world.laws.some((l) => l.ring <= s.ring && !s.codex.includes(l.id)) ? 0 : 1);
+  for (const [id, fs] of je) {
+    const m = s.world.materials.find((x) => x.id === id);
+    if (!m) continue;
+    const vorher = alt?.basis === basis ? alt.je.get(id) : undefined;
+    // Only senses that some lone finding could show; the others stay open
+    const da = achsen.filter((a) => fs.some((f) => lesbar(f.obs.readings.find((r) => r.channel === a.channel))));
+    offen.set(id, new Set(achsen.filter((a) => !da.includes(a)).map((a) => a.index)));
+    if (vorher?.n === fs.length) { stoffe.set(id, vorher.cand); stand.set(id, vorher); continue; }
+    const probe = probestoff(m);
+    let cand: number[][] = zusammensetzungen(da.map((a) => a.index), s.world.axes.length, Math.max(most, ...fs.map((f) => f.obs.readings.filter((r) => lesbar(r) && r.bin > 0).length)));
+    // Raw findings first: they show the thing itself. A finding that fits none of what is left is itself a deviation.
+    for (const f of [...fs].sort((a, b) => Number(a.exp.steps[0]!.process !== "none") - Number(b.exp.steps[0]!.process !== "none") || a.id - b.id)) {
+      const ring = factRing(s.world, f);
+      const rest = cand.filter(pruefer(world, probe, f, ring));
+      if (rest.length) cand = rest;
+    }
+    stoffe.set(id, cand);
+    stand.set(id, { n: fs.length, cand });
+  }
+  const neu = { key, basis, je: stand, m: { world, stoffe, offen }, abw: new Map<number, readonly Abweichung[]>() };
+  modelle.set(s.facts, neu);
+  return neu;
+}
+
+// ---------- Expectation ----------
+
+export type Erwartung = {
+  readonly sinne: readonly {
+    readonly channel: Channel;
+    /** Every reading the keeper's knowledge allows; null: an ingredient's part in it is unknown. */
+    readonly moeglich: readonly Reading[] | null;
+  }[];
+  /** Ingredients never brewed alone. */
+  readonly unbekannt: readonly string[];
+  /** Too much for the vessel: surely, perhaps, or not (null: cannot be told). */
+  readonly zuViel: "sicher" | "vielleicht" | "nein" | null;
+  readonly zeichen: readonly string[];
+  readonly nebelruf: boolean;
+};
+
+const LIMIT = 4000;
+const achsenVon = (l: Law): number[] | "alle" => {
+  if (l.template === "dominance" || (l.template === "vesselMute" && Number(l.params.axis) < 0) || l.template === "crowding") return "alle";
+  return ["axis", "a", "b", "from", "to", "target"].map((k) => l.params[k]).filter((v): v is number => typeof v === "number" && v >= 0);
+};
+
+/** What the keeper's own findings and codex say about a brew. */
+export function erwarte(s: RunState, exp: Experiment, ring = s.ring, instruments: readonly Channel[] = s.instruments): Erwartung {
+  const { world, stoffe, offen } = modellOf(s).m;
+  const ids = [...new Set(exp.steps.map((st) => st.material))];
+  const unbekannt = ids.filter((id) => !stoffe.has(id));
+  const achsen = s.world.axes.filter((a) => a.channel && !a.hidden && a.wakesAtRing <= ring);
+  // A sense is open when some ingredient's part in it is; a codex law that links senses passes that on
+  const zu = new Set<number>();
+  for (const id of ids) for (const a of offen.get(id) ?? []) if (achsen.some((x) => x.index === a)) zu.add(a);
+  for (let geaendert = zu.size > 0; geaendert;) {
+    geaendert = false;
+    for (const l of world.laws) {
+      const ax = achsenVon(l), alle = ax === "alle" ? achsen.map((a) => a.index) : ax;
+      if (alle.some((a) => zu.has(a))) for (const a of alle) if (!zu.has(a)) { zu.add(a); geaendert = true; }
+    }
+  }
+  const nichts: Erwartung = { sinne: achsen.map((a) => ({ channel: a.channel!, moeglich: null })), unbekannt, zuViel: null, zeichen: [], nebelruf: false };
+  if (unbekannt.length || !ids.length) return nichts;
+  const listen = ids.map((id) => stoffe.get(id)!);
+  if (listen.reduce((n, l) => n * l.length, 1) > LIMIT) return nichts;
+  const stoff = ids.map((id) => probestoff(s.world.materials.find((m) => m.id === id)!));
+  const w: World = { ...world, materials: stoff }, go1 = prepareBrewer(w, ring);
+  const seh = new Map<Channel, Map<string, Reading>>(achsen.map((a) => [a.channel!, new Map()]));
+  const zeichen = new Set<string>();
+  let voll = 0, alle = 0, ruf = false;
+  const go = (i: number) => {
+    if (i < ids.length) { for (const vec of listen[i]!) { setze(stoff[i]!, vec); go(i + 1); } return; }
+    const o = go1(exp);
+    alle++;
+    if (o.backfire) voll++;
+    if (o.fogCall) ruf = true;
+    for (const z of o.signs) zeichen.add(z);
+    for (const r of observe(w, exp, o, { ring, instruments }).readings) seh.get(r.channel)?.set(r.masked ? "m" : wert(r), r);
+  };
+  go(0);
+  return {
+    sinne: achsen.map((a) => ({ channel: a.channel!, moeglich: zu.has(a.index) ? null : [...seh.get(a.channel!)!.values()] })),
+    unbekannt,
+    zuViel: zu.size ? null : voll === alle ? "sicher" : voll ? "vielleicht" : "nein",
+    zeichen: [...zeichen],
+    nebelruf: ruf,
+  };
+}
+
+/** One certain reading for every sense: a real prediction. */
+export const sicher = (e: Erwartung): boolean => e.sinne.every((x) => x.moeglich?.length === 1 && !x.moeglich[0]!.masked);
+
+// ---------- Deviations ----------
+
+export type AbweichungsArt = "fehlt" | "dazu" | "gedreht" | "staerker" | "schwaecher" | "zeichen" | "geplatzt";
+export type Abweichung = { readonly fact: number; readonly channel: Channel | null; readonly art: AbweichungsArt; readonly text: string };
+
+/** A reading in one short phrase ("still", "stark rot"). */
+export function leseWort(r: Reading): string {
+  if (r.masked) return "überdeckt";
+  if (r.bin === 0) return "still";
+  const w = CHANNEL_WORDS[r.channel];
+  return `${r.exact !== undefined ? "" : r.bin === 1 ? "schwach " : "stark "}${r.sign > 0 ? w.posWord : w.negWord}${r.exact !== undefined ? ` (genau ${r.exact > 0 ? "+" : ""}${r.exact})` : ""}`;
+}
+
+function vergleiche(e: Erwartung, f: Fact): Abweichung[] {
+  const out: Abweichung[] = [];
+  for (const { channel, moeglich } of e.sinne) {
+    const r = f.obs.readings.find((x) => x.channel === channel);
+    if (!lesbar(r) || !moeglich || moeglich.some((x) => x.masked || wert(x) === wert(r!))) continue;
+    const vor = moeglich[0]!;
+    const art: AbweichungsArt = r!.bin === 0 ? "fehlt" : moeglich.every((x) => x.bin === 0) ? "dazu" : moeglich.every((x) => x.sign !== r!.sign) ? "gedreht"
+      : moeglich.every((x) => (x.exact !== undefined ? Math.abs(x.exact) < Math.abs(r!.exact ?? 0) : x.bin < r!.bin)) ? "staerker" : "schwaecher";
+    out.push({ fact: f.id, channel, art, text: `${CHANNEL_LABEL[channel]}: erwartet ${moeglich.length === 1 ? leseWort(vor) : moeglich.map(leseWort).join(" oder ")}, gesehen ${leseWort(r!)}` });
+  }
+  const offen = e.sinne.some((x) => !x.moeglich);
+  if (!offen && f.obs.signs.some((z) => !e.zeichen.includes(z))) {
+    const z = f.obs.signs.find((x) => !e.zeichen.includes(x))!;
+    out.push({ fact: f.id, channel: null, art: "zeichen", text: `Unerklärtes Zeichen: ${z}` });
+  }
+  if (e.zuViel === "nein" && f.obs.backfire) out.push({ fact: f.id, channel: null, art: "geplatzt", text: "Das hätte das Gefäß aushalten müssen" });
+  return out;
+}
+
+/** Where a finding deviates from what the keeper's knowledge says today. */
+export function abweichungen(s: RunState, f: Fact): readonly Abweichung[] {
+  const c = modellOf(s);
+  let a = c.abw.get(f.id);
+  if (!a) c.abw.set(f.id, a = vergleiche(erwarte(s, f.exp, Math.min(s.ring, factRing(s.world, f)), f.opts.instruments), f));
+  return a;
+}
+
+export type Raetsel = {
+  readonly key: string;
+  readonly titel: string;
+  readonly facts: readonly number[];
+  /** What all of these findings share and most others do not (from two findings on). */
+  readonly gemeinsam: readonly string[];
+};
+
+const ART_TEXT: Record<AbweichungsArt, string> = {
+  fehlt: "verschwindet, wo etwas sein müsste", dazu: "taucht auf, wo nichts sein dürfte", gedreht: "kippt ins Gegenteil",
+  staerker: "ist stärker, als es sein dürfte", schwaecher: "ist schwächer, als es sein müsste", zeichen: "Ein Zeichen, das nichts erklärt", geplatzt: "Ein Gefäß versagt zu früh",
+};
+
+/** The circumstances of a brew a keeper can read off the page. */
+function umstaende(s: RunState, f: Fact): string[] {
+  const e = f.exp, out = [PHASE_LABEL[e.cond.phase], vesselById(e.vessel).name, `Wetter: ${WEATHER_LABEL[e.cond.weather]}`, `Mond: ${MOON_LABEL[e.cond.moon]}`];
+  if (e.heat !== "none") out.push(HEAT_LABEL[e.heat]);
+  for (const st of e.steps) {
+    if (st.process !== "none") out.push(PROCESS_LABEL[st.process]);
+    const m = s.world.materials.find((x) => x.id === st.material);
+    if (m) { out.push(m.name); for (const t of m.tags) if (!HIDDEN_TAGS.includes(t)) out.push(`Merkmal ${TAG_LABEL[t]}`); }
+  }
+  if (e.steps.length > 2) out.push("mehr als zwei Zutaten");
+  return [...new Set(out)];
+}
+
+/** The open puzzles: deviations no codex law explains yet, gathered by sense and kind, biggest first. */
+export function raetsel(s: RunState): Raetsel[] {
+  const g = new Map<string, { a: Abweichung; facts: Set<number> }>();
+  for (const f of s.facts) for (const a of abweichungen(s, f)) {
+    const key = `${a.channel ?? ""}:${a.art}`;
+    const x = g.get(key) ?? { a, facts: new Set<number>() };
+    x.facts.add(f.id);
+    g.set(key, x);
+  }
+  if (!g.size) return [];
+  const um = new Map(s.facts.map((f) => [f.id, umstaende(s, f)]));
+  const anteil = new Map<string, number>();
+  for (const l of um.values()) for (const u of l) anteil.set(u, (anteil.get(u) ?? 0) + 1);
+  return [...g].map(([key, { a, facts }]) => {
+    const ids = [...facts], erste = um.get(ids[0]!)!;
+    const alle = ids.length < 2 ? [] : erste.filter((u) => ids.every((i) => um.get(i)!.includes(u)) && anteil.get(u)! < s.facts.length * 0.8);
+    // A shared ingredient already says its traits
+    const eigen = new Set(s.world.materials.filter((m) => alle.includes(m.name)).flatMap((m) => m.tags.map((t) => `Merkmal ${TAG_LABEL[t]}`)));
+    const gemeinsam = alle.filter((u) => !eigen.has(u));
+    return { key, titel: a.channel ? `${CHANNEL_LABEL[a.channel]} ${ART_TEXT[a.art]}` : ART_TEXT[a.art], facts: ids, gemeinsam };
+  }).sort((x, y) => y.facts.length - x.facts.length);
+}
+
+// ---------- Brewing with eyes open ----------
+
+export type TheorieWandel = { readonly theory: Theory; readonly status: TheoryStatus; readonly lawId?: string };
+export type Befund = {
+  readonly result: BrewResult;
+  readonly erwartung: Erwartung;
+  readonly abweichungen: readonly Abweichung[];
+  /** A certain prediction for a mix never tried like this, and it came true. */
+  readonly getroffen: boolean;
+  readonly theorien: readonly TheorieWandel[];
+};
+
+const wieVorher = (s: RunState, e: Experiment) => {
+  const k = (x: Experiment) => JSON.stringify([x.steps.map((st) => [st.material, st.dose, st.process]), x.vessel, x.heat, x.probe, x.cond.phase]);
+  return s.facts.some((f) => k(f.exp) === k(e));
+};
+
+/** Brews and says what it means: expectation against finding, and which pinned theories it moved. */
+export function braue(s: RunState, input: { steps: Step[]; vessel: string; heat: Heat; probe: boolean }): Befund {
+  const exp: Experiment = { ...input, cond: conditions(s) };
+  const erwartung = erwarte(s, exp), bekannt = wieVorher(s, exp);
+  const vorher = new Map(s.theories.map((t) => [t.id, theoryStatus(s, t).status]));
+  const result = doBrew(s, input);
+  if (!result.ok) return { result, erwartung, abweichungen: [], getroffen: false, theorien: [] };
+  const abw = vergleiche(erwartung, result.fact);
+  const getroffen = !bekannt && exp.steps.length >= 2 && !result.fact.obs.backfire && sicher(erwartung) && !abw.length;
+  if (getroffen) zaehle(s, "vorhersagen");
+  const theorien = s.theories.flatMap((theory): TheorieWandel[] => {
+    const r = theoryStatus(s, theory);
+    return r.status === vorher.get(theory.id) ? [] : [{ theory, status: r.status, ...(r.lawId ? { lawId: r.lawId } : {}) }];
+  });
+  return { result, erwartung, abweichungen: abw, getroffen, theorien };
+}
+
+export const gesetzeImRing = (s: RunState, ring: number) => s.world.laws.filter((l) => l.ring === ring);
+export const ringVerstanden = (s: RunState, ring: number) => gesetzeImRing(s, ring).length > 0 && gesetzeImRing(s, ring).every((l) => s.codex.includes(l.id));
+
+/** Writes a proven law into the codex and counts what it explains; a whole ring understood pays extra. */
+export function schreibeGesetz(s: RunState, t: Theory): { ok: boolean; text: string; erklaert: number; ring: number | null } {
+  const zahl = () => s.facts.filter((f) => abweichungen(s, f).length).length;
+  const vor = zahl();
+  const r = writeCodex(s, t);
+  if (!r.ok) return { ...r, erklaert: 0, ring: null };
+  const erklaert = Math.max(0, vor - zahl());
+  const b = BALANCE.entdeckung;
+  s.coins += b.gesetzMuenzen;
+  const ring = s.world.laws.find((l) => l.id === s.codex.at(-1))!.ring;
+  const fertig = ringVerstanden(s, ring);
+  if (fertig) {
+    s.coins += b.ringMuenzen;
+    s.fog = Math.max(0, s.fog - b.ringNebel);
+    log(s, `Alle Gesetze von Ring ${ring} stehen im Kodex. (+${b.ringMuenzen} Münzen)`, "win");
+  }
+  return { ok: true, text: r.text, erklaert, ring: fertig ? ring : null };
+}
+
+// ---------- How to test a theory ----------
+
+export type Pruefversuch = {
+  readonly exp: Experiment;
+  /** Every open possibility is settled by it. */
+  readonly entscheidet: boolean;
+  /** It may burst: only brews that burst can tell here. */
+  readonly riskant: boolean;
+};
+
+/** Which circumstances a theory talks about, so the search looks there first. */
+function themen(t: Theory) {
+  const o: { phase?: string; vessel?: string; heat?: string; process?: string; tags: string[] } = { tags: [] };
+  if (t.kind === "gate" || t.kind === "shift") o.phase = t.phase;
+  if (t.kind === "vessel") o.vessel = t.vessel;
+  if (t.kind === "catalyst") o.tags.push(t.tag);
+  if (t.kind === "gesetz") {
+    for (const [k, l] of Object.entries(gesetzform(t.form)?.luecken ?? {})) {
+      const v = t.slots[k]!;
+      if (l.art === "stunde") o.phase = v;
+      else if (l.art === "gefaess") o.vessel = v;
+      else if (l.art === "flamme") o.heat = v;
+      else if (l.art === "zubereitung") o.process = v;
+      else if (l.art === "merkmal") o.tags.push(v);
+    }
+  }
+  return o;
+}
+
+const zuerst = <T extends string>(x: string | undefined, list: readonly T[]): T[] => (x && list.includes(x as T) ? [x as T, ...list.filter((y) => y !== x)] : [...list]);
+
+/**
+ * A brew that can tell "true" from "false" for this theory, from what the keeper has: the simplest one that settles it,
+ * else the one that rules out most. It says where to look, never what will be seen. null: nothing in reach can.
+ */
+export function pruefversuch(s: RunState, t: Theory, maxMs = 600): Pruefversuch | null {
+  const w = offeneWelten(t, s.world, s.facts, s.ring);
+  if (!w || !w.wahr.length || !w.falsch.length) return null;
+  const ring = s.ring, jetzt = conditions(s), th = themen(t);
+  const procs = PROCESSES_BY_RING[Math.min(ring, PROCESSES_BY_RING.length - 1)]!;
+  const vorrat = s.world.materials.filter((m) => m.ring <= ring).map((m) => ({ m, passt: th.tags.some((x) => m.tags.includes(x as never)) }));
+  const step = (x: Zutat, dose: 1 | 2 | 3): Step => ({ material: x.id, process: x.process, dose });
+  type Zutat = { id: string; process: Process; n: number; passt: boolean };
+  const zutaten = (ps: readonly Process[]): Zutat[] => ps.flatMap((process) => vorrat.map(({ m, passt }) => ({ id: m.id, process, passt, n: Math.max(have(s, m.id, process), s.stock[m.id] ?? 0) }))).filter((x) => x.n > 0);
+  const rng = stream(s.seed, `pruefversuch-${s.facts.length}`);
+  const max = TUNING.maxSteps[ring] ?? 3;
+  /** Singles, then pairs, then fuller vessels; what carries the theory's traits comes first. */
+  const mische = (haupt: readonly Zutat[], roh: readonly Zutat[]): Step[][] => {
+    const out: Step[][] = [];
+    for (const x of [...haupt].sort((a, b) => Number(b.passt) - Number(a.passt))) for (const d of [1, 2, 3] as const) if (x.n >= d) out.push([step(x, d)]);
+    const paare = rng.shuffle(haupt.flatMap((a) => roh.filter((b) => b.id !== a.id).map((b) => [a, b] as const)))
+      .sort((p, q) => Number(q[0].passt) + Number(q[1].passt) - Number(p[0].passt) - Number(p[1].passt));
+    for (const [a, b] of paare) {
+      out.push([step(a, 1), step(b, 1)], [step(b, 1), step(a, 1)]);
+      if (a.n >= 2) out.push([step(a, 2), step(b, 1)]);
+    }
+    for (let n = 3; n <= max; n++) if (roh.length >= n) for (let i = 0; i < 60; i++) out.push(rng.shuffle([...roh]).slice(0, n).map((x) => step(x, 1)));
+    return out;
+  };
+  const roh = zutaten(["none"]);
+  const phasen = zuerst(jetzt.phase, PHASES), gefaesse = [...s.vessels], heats: Heat[] = ring >= 1 ? ["none", "low", "high"] : ["none"];
+  const eng = {
+    phasen: th.phase ? zuerst(th.phase, phasen) : phasen.slice(0, 1),
+    gefaesse: th.vessel ? gefaesse.filter((v) => v === th.vessel) : [...gefaesse].sort((a, b) => vesselById(b).capacity - vesselById(a).capacity).slice(0, 3),
+    heats: th.heat ? heats.filter((x) => x === th.heat) : heats.slice(0, 1),
+    mix: mische(th.process ? zutaten([th.process as Process]) : roh, roh),
+  };
+  const known = new Set(s.knownEffects);
+  const wahr = w.wahr.slice(0, 6), falsch = w.falsch.slice(0, 12);
+  const blick = [...wahr, ...falsch].map((x) => ({ x, go: prepareBrewer(x, ring) }));
+  let best: Pruefversuch | null = null, meist = 0;
+  const ende = Date.now() + maxMs;
+  const suche = (r: { phasen: readonly Experiment["cond"]["phase"][]; gefaesse: readonly string[]; heats: readonly Heat[]; mix: readonly Step[][] }, riskant: boolean): Pruefversuch | null => {
+    for (const heat of r.heats) for (const steps of r.mix) for (const vessel of r.gefaesse) for (const phase of r.phasen) for (const probe of riskant ? [false] : [false, true]) {
+      if (Date.now() > ende) return null;
+      const exp: Experiment = { steps, vessel, heat, probe, cond: { ...jetzt, phase } };
+      // Never send the keeper into a brew that bursts if one of the possibilities is true, unless nothing else can tell
+      const outs = blick.map((b) => b.go(exp));
+      if (!riskant && outs.some((o) => o.backfire)) continue;
+      const k = outs.map((o, i) => obsKey(observe(blick[i]!.x, exp, o, { ring, instruments: s.instruments, knownEffects: known })));
+      const a = k.slice(0, wahr.length), b = k.slice(wahr.length);
+      const n = b.reduce((c, y) => c + a.filter((l) => l !== y).length, 0);
+      if (n === a.length * b.length) return { exp, entscheidet: w.wahr.length <= 6 && w.falsch.length <= 12, riskant };
+      if (n > meist) { meist = n; best = { exp, entscheidet: false, riskant }; }
+      break; // the same brew as a probe shows less
+    }
+    return null;
+  };
+  const weit = { phasen, gefaesse: zuerst(th.vessel, gefaesse), heats: zuerst(th.heat, heats), mix: eng.mix };
+  return suche(eng, false) ?? suche(eng, true) ?? best ?? suche(weit, false) ?? best
+    ?? suche({ phasen: phasen.slice(0, 1), gefaesse: gefaesse.slice(0, 3), heats, mix: mische(zutaten(procs.filter((p) => p !== "none")), roh) }, false) ?? best;
+}
