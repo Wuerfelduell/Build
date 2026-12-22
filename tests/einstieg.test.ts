@@ -136,7 +136,7 @@ describe("Zettel ergänzen", () => {
       if (!r.ok || !r.potion) throw new Error("brew");
       const out = lightLamp(s, r.potion.id, exp.vessel);
       expect(out.ok).toBe(true);
-      expect(out.text).toContain("verwischte Menge");
+      expect(out.text).toContain("richtige Menge");
       expect(s.zettel!.doses).toEqual(exp.steps.map((st) => st.dose));
       expect(zettelErgaenzen(s, exp)).toBeNull();
     }

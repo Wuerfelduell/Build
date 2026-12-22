@@ -18,7 +18,7 @@ import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./kno
 import { zaehle } from "./statistik.ts";
 import { STATIONEN } from "./stationen.ts";
 import { gatherMinutesOf, lampNightsExtra, sourceMaxOf, sourceRefillOf } from "./ausbau.ts";
-import { lerneAusFehlschlag, meistersErbe, ringZettel, zettelErgaenzen, type NachtBericht, type Zettel } from "./einstieg.ts";
+import { lerneAusFehlschlag, meisterRezept, meistersErbe, ringZettel, zettelErgaenzen, type NachtBericht, type Zettel } from "./einstieg.ts";
 import { folgen, folgenNacht, lohnVon, ruht } from "./folgen.ts";
 import { heimkehr, kehrtZurueck, verschwinden } from "./fort.ts";
 import { blockiert, brewableNow, grenzeNacht, grenzeRuft, naechteNoetig, nebelOf, lampHoldsTonight, lampStaerke, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
@@ -89,6 +89,8 @@ export type RunState = {
   /** Replaced only by the background ring check (earlier rings stay identical). */
   world: World;
   ring: number;
+  /** The keeper's first run ever: things are introduced one after the other (einfuehrung.ts). */
+  neuling?: boolean;
   time: number;
   coins: number;
   stock: Record<string, number>;
@@ -202,7 +204,7 @@ export const villagerOf = (c: GameContent, id: string) => c.villagers.find((v) =
 
 // ---------- New run ----------
 
-export function newRun(seed: string, content: GameContent, opts: { world?: World; ohneErbe?: boolean } = {}): RunState {
+export function newRun(seed: string, content: GameContent, opts: { world?: World; ohneErbe?: boolean; neuling?: boolean } = {}): RunState {
   inhalt = content;
   const world = opts.world ?? generateCheckedWorld(seed).world;
   const start = world.materials.filter((m) => m.ring === 0);
@@ -243,8 +245,11 @@ export function newRun(seed: string, content: GameContent, opts: { world?: World
     usedLines: [],
   };
   log(s, `${content.settlement?.name ?? "Letzthof"}. Der alte Meister ist fort, die Werkstatt ist jetzt deine. Ringsum Nebel.`, "info");
-  for (let i = 0; i < BALANCE.startRequests; i++) offerRequest(s, content);
-  if (!opts.ohneErbe) meistersErbe(s);
+  if (opts.neuling) s.neuling = true;
+  // The first request is one the master's light helps with: the first bottle that works also makes the first person happy
+  const licht = opts.ohneErbe ? null : meisterRezept(s);
+  for (let i = 0; i < BALANCE.startRequests; i++) offerRequest(s, content, i === 0 && licht ? hilftBei(s, licht) : undefined);
+  if (licht) meistersErbe(s, licht);
   return s;
 }
 
@@ -416,8 +421,14 @@ export function checkNeeds(s: RunState, r: Request, p: Potion, at: Phase | "any"
   return { ok: true, why: "" };
 }
 
+/** Requests a bottle of this recipe settles at any hour and in a weak brew too, without a path into the fog. */
+function hilftBei(s: RunState, exp: Experiment): (r: Request) => boolean {
+  const p = potionLike(s, brew(s.world, exp, { ring: s.ring }), exp);
+  return (r) => !r.journey && !r.reveals?.length && r.needs.minPotency <= 1 && !r.constraints.some((k) => k.kind === "useAt") && checkNeeds(s, r, p, "any").ok;
+}
+
 /** A new request comes to the workshop: a content request that fits this world and ring, brought by a fitting villager. */
-export function offerRequest(s: RunState, c: GameContent): ActiveRequest | null {
+export function offerRequest(s: RunState, c: GameContent, zuerst?: (r: Request) => boolean): ActiveRequest | null {
   if (s.requests.filter((r) => r.status === "open").length >= BALANCE.maxOpenRequests) return null;
   const rng = stream(s.seed, `request-${s.nextId}`);
   const taken = new Set(s.requests.map((r) => r.request));
@@ -457,6 +468,7 @@ export function offerRequest(s: RunState, c: GameContent): ActiveRequest | null 
   if (day(s) >= BALANCE.einstieg.reiseAbTag && !s.requests.some((x) => c.requests.find((r) => r.id === x.request)?.journey)) {
     candidates = [...candidates.filter((x) => x.r.journey), ...candidates.filter((x) => !x.r.journey)];
   }
+  if (zuerst) candidates = [...candidates.filter((x) => zuerst(x.r)), ...candidates.filter((x) => !zuerst(x.r))];
   // Plain requests come back once every fresh one is taken, so a slow keeper never runs out of work (no story, no paths)
   const chained = new Set(c.requests.flatMap((r) => r.after ?? []));
   const lastDay = (id: string) => Math.max(...s.requests.filter((x) => x.request === id).map((x) => x.day));

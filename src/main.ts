@@ -9,13 +9,15 @@ import { App, lostScreen, type Game } from "./ui/app.ts";
 import { epilogScreen } from "./ui/nebel-ort.ts";
 import { nebelOf } from "./game/nebel.ts";
 import { startWorld, type WorldView } from "./world/index.ts";
-import { Leitfaden, morgenBericht, willkommen } from "./ui/leitfaden.ts";
+import { ersterLauf, gelernt, Leitfaden, morgenBericht, willkommen } from "./ui/leitfaden.ts";
+import { istNeu } from "./game/einfuehrung.ts";
 import { pruefeSchritte } from "./game/einstieg.ts";
 import { pruefeMeister } from "./game/meisterschritte.ts";
 import { titelbild } from "./ui/titel.ts";
 import "./ui/werkstatt-ui.css"; // layout of the skin, loaded after every module's own CSS
 import "./ui/grimoire.css"; // the grimoire look on top (leather, paper, ink) on the shared pixel grid
 import "./ui/entdeckung.css"; // expectation, deviations, puzzles, codex by ring
+import "./ui/einfuehrung.css"; // first days: books one by one, the brew bar on phones
 import "./ui/raster.ts";
 import { besuch, nachtRuf, nachtZeichen, pruefeFaeden, verlustStimme } from "./game/gespraech.ts";
 
@@ -59,7 +61,7 @@ async function makeRun(content: ReturnType<typeof loadBrowserContent>, wunsch: s
   const seed = wunsch || freshSeed();
   const { world } = generateCheckedWorld(seed);
   loader.hidden = true;
-  return newRun(seed, content, { world });
+  return newRun(seed, content, { world, neuling: ersterLauf() });
 }
 
 async function boot() {
@@ -77,6 +79,9 @@ async function boot() {
   // with a different grammar. Start a new world instead (fully checked old worlds keep going).
   const stale = !!saved && saved.world.version !== GENERATOR_VERSION && (saved.world.meta.checked ?? 0) < 3;
   if (stale) saved = null;
+  // ?neuling: play the first run's introduction once more; whoever played before it existed does not get it
+  if (url.searchParams.has("neuling")) { gelernt(false); url.searchParams.delete("neuling"); history.replaceState(null, "", url); }
+  else if (!saved?.neuling) gelernt(true, true);
   const s = saved ?? (await makeRun(content, wunsch));
   loader.hidden = true;
 
@@ -170,6 +175,7 @@ async function boot() {
   };
 
   let last = performance.now();
+  let neu = true;
   let saveTimer = 0;
   let renderTimer = 0;
   let warm = "";
@@ -193,9 +199,11 @@ async function boot() {
       if (!berichtet) for (const e of neu) if (e.kind !== "info") toast(e.text, e.kind);
       if (neu.length) app.render();
     }
-    for (const x of pruefeSchritte(g.s)) {
-      toast(`✓ ${x.schritt.text} (+${x.lohn} Münzen)${x.alle ? " · Alle ersten Schritte geschafft!" : ""}`, "win");
-      leitfaden.markNeu(x.schritt.id);
+    // Two steps at once (the first brew often carries a sign too) are one piece of news
+    const schritte = pruefeSchritte(g.s);
+    if (schritte.length) {
+      toast(`✓ ${schritte.map((x) => x.schritt.text).join("\n✓ ")} (+${schritte.reduce((n, x) => n + x.lohn, 0)} Münzen)${schritte.some((x) => x.alle) ? " · Alle ersten Schritte geschafft!" : ""}`, "win");
+      for (const x of schritte) leitfaden.markNeu(x.schritt.id);
       app.renderHud();
     }
     for (const x of pruefeMeister(g.s)) {
@@ -210,7 +218,7 @@ async function boot() {
     }
     harvestAchievements();
     renderTimer += dt;
-    if (renderTimer > 0.5) { renderTimer = 0; app.renderHud(); leitfaden.render(); }
+    if (renderTimer > 0.5) { renderTimer = 0; app.renderHud(); leitfaden.render(); if (neu && g.s.neuling && (g.s.lost || !istNeu(g.s))) { neu = false; gelernt(true); } }
     saveTimer += dt;
     if (saveTimer > 10) { saveTimer = 0; g.save(); }
     if (g.s.lost && !lostShown) { lostShown = true; g.save(); lostScreen(g); }

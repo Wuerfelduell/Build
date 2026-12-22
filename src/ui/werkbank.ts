@@ -10,7 +10,8 @@ import { recipeBook } from "./rezeptbuch.ts";
 import { noteRecipe } from "../game/rezepte.ts";
 import { braue, erwarte, type Befund } from "../game/entdeckung.ts";
 import { abweichungsListe, erwartungsLeiste, insKodex, theorieText } from "./entdeckung.ts";
-import { zettelAktiv, zettelText } from "../game/einstieg.ts";
+import { passt, zettelAktiv, zettelText } from "../game/einstieg.ts";
+import { istNeu, werkbankGanz } from "../game/einfuehrung.ts";
 
 export class Bench {
   steps: Step[] = [];
@@ -54,7 +55,7 @@ export class Bench {
   }
 
   render(v: View) {
-    const { g } = v, s = g.s, here = g.where === "werkstatt";
+    const { g } = v, s = g.s, here = g.where === "werkstatt", ganz = werkbankGanz(s), note = zettelAktiv(s);
     const max = TUNING.maxSteps[s.ring] ?? 3;
     // Raw ingredients and the processed ones from the stations: each is its own card, the step keeps its process
     const items: { id: string; process: Process; name: string; tags: string[] }[] = [
@@ -88,6 +89,7 @@ export class Bench {
     vessel.addEventListener("drop", e => { e.preventDefault(); const id = e.dataTransfer?.getData("text/material"); if (id) { const [m, p] = id.split("|"); add(m!, (p ?? "none") as Process); } });
     if (!this.steps.length) vessel.append(empty("Wähl eine Zutat oder zieh sie hierher."));
     const steps = h("ol", "steps");
+    let offen = 0;
     this.steps.forEach((st, i) => {
       const dose = select("Löffel für Schritt " + (i + 1), "dose-" + i, [1,2,3].map(d => [String(d), `${d} Löffel`]), String(st.dose), value => {
         this.steps[i] = { ...st, dose: Number(value) as Step["dose"] }; v.refresh();
@@ -95,10 +97,13 @@ export class Bench {
       const grab=h("span","drag-handle","⠿");
       grab.title="Schritt "+(i+1)+" ziehen";
       grab.setAttribute("aria-hidden","true");grab.draggable=enabled;
+      // An amount the note does not tell: say that this is the one to try out
+      const verwischt = !!note && this.steps.length === note.materials.length && this.steps.every((x, j) => x.material === note.materials[j]) && note.doses?.[i] == null;
+      if (verwischt) { dose.classList.add("verwischt"); offen++; }
       const li = h("li", "step" + (i === this.neuSchritt ? " neu" : ""), h("div","step-head",grab,h("strong", "", matName(s, st.material) + (st.process === "none" ? "" : ", " + PROCESS_LABEL[st.process]))), row(dose,
         button("↑", () => move(i,i-1), { disabled: i === 0, title: "Schritt nach oben", key: "up-" + i }),
         button("↓", () => move(i,i+1), { disabled: i === this.steps.length-1, title: "Schritt nach unten", key: "down-" + i }),
-        button("Entfernen", () => { this.steps.splice(i,1); v.refresh(); }, {key:"rm-"+i})));
+        button("×", () => { this.steps.splice(i,1); v.refresh(); }, {key:"rm-"+i})));
       li.querySelectorAll<HTMLButtonElement>("button").forEach(b=>b.setAttribute("aria-label",b.title?b.title+" "+(i+1):"Schritt "+(i+1)+" entfernen"));
       li.draggable = enabled;
       li.addEventListener("dragstart", e => e.dataTransfer?.setData("text/step", String(i)));
@@ -107,13 +112,14 @@ export class Bench {
       steps.append(li);
     });
     vessel.append(steps);
+    if (offen) vessel.append(h("p", "small verwischt-hinweis", `${offen === 1 ? "Die rote Menge ist" : "Die roten Mengen sind"} auf dem Zettel verwischt. Probier 1, 2 oder 3 Löffel.`));
     // What the keeper's own findings and codex say about this mix (never the world's hidden laws)
-    if (this.steps.length && enabled) vessel.append(erwartungsLeiste(s, erwarte(s, { steps: this.steps, vessel: this.vessel, heat: s.ring >= 1 ? this.heat : "none", probe: this.probe, cond: conditions(s) }), this.vessel));
+    if (this.steps.length && enabled && ganz) vessel.append(erwartungsLeiste(s, erwarte(s, { steps: this.steps, vessel: this.vessel, heat: s.ring >= 1 ? this.heat : "none", probe: this.probe, cond: conditions(s) }), this.vessel));
     this.neuSchritt = -1; this.neuZutat = "";
     const probe = h("input"); probe.type = "checkbox"; probe.checked = this.probe; probe.dataset.control = "probe";
     probe.addEventListener("change", () => { this.probe = probe.checked; v.refresh(); });
     const lack = this.steps.some(st => amount(st.material, st.process) < 0);
-    const brew = button("Brauen", () => {
+    const brauen = () => {
       if (g.where !== "werkstatt" || s.lost) return;
       // Engine speichert die übergebenen Schritte; spätere UI-Änderungen dürfen den Befund nicht ändern.
       this.last = braue(s, { steps: this.steps.map(st => ({...st})), vessel: this.vessel, heat: s.ring >= 1 ? this.heat : "none", probe: this.probe });
@@ -121,11 +127,14 @@ export class Bench {
       this.kodexText.clear();
       if (this.last.result.ok) { this.steps = []; v.changed(); } else v.refresh();
       document.querySelector("#panel .bench-rechts>.result")?.scrollIntoView({ block: "nearest" });
-    }, {disabled: !enabled || !this.steps.length || lack, cls:"primary", key:"brew"});
-    brew.prepend(icon("flask"));
+    };
+    const brauKnopf = (key: string) => { const b = button("Brauen", brauen, {disabled: !enabled || !this.steps.length || lack, cls:"primary", key}); b.prepend(icon("flask")); return b; };
+    const brew = brauKnopf("brew");
+    // Phones: the vessel lies below the shelf, so what is in it and the button stay in reach at the bottom (einfuehrung.css)
+    const leiste = this.steps.length ? h("div", "brau-leiste", h("span", "small", this.steps.map(st => `${st.dose}× ${matName(s, st.material)}`).join(" → ")), brauKnopf("brew-leiste")) : null;
     vessel.append(h("div", "form-grid", field("Gefäß", select("Gefäß", "vessel", s.vessels.map(id => [id, vesselById(id).name + (unlocked(g.known, "cap:"+id) ? ` · trägt ${vesselById(id).capacity}` : "")]), this.vessel, value => {this.vessel=value;})),
       s.ring >= 1 ? h("p", "small dim", "Flamme: " + HEAT_LABEL[this.heat] + " (an der Feuerstelle einstellen)") : null),
-      h("label", "check", probe, "nur eine Probe"),
+      ganz ? h("label", "check", probe, "nur eine Probe") : "",
       lack ? h("p","danger","Dafür reicht dein Vorrat nicht.") : document.createTextNode(""),
       row(brew, button("Leeren", () => { this.steps=[]; v.refresh(); }, {disabled: !this.steps.length, key:"clear"}), h("span","dim small",PHASE_LABEL[phase(s)])));
     // The finding sits where the keeper is looking: above the empty vessel, below it once the next mix is begun
@@ -133,16 +142,18 @@ export class Bench {
     const controls = h("fieldset", "bench-controls", h("legend", "sr-only", "Brauen"), h("h3", "", "Zutaten"), ingredients, rechts);
     controls.disabled = !enabled;
     // The old master's note (einstieg.ts): lays its ingredients out in order, one spoon each; the amounts are the puzzle
-    const z = zettelAktiv(s);
+    const z = note;
     const zettel = z ? h("aside", "zettel", h("strong", "", z.von ? `Zettel von ${z.von}` : "Zettel des Meisters"), h("p", "", zettelText(s)),
       button("Zettel auflegen", () => { this.steps = z.materials.map((material, j) => ({ material, dose: (z.doses?.[j] ?? 1) as Step["dose"], process: (z.processes?.[j] ?? "none") as Process })); if (s.vessels.includes(z.vessel)) this.vessel = z.vessel; if (z.heat) this.heat = z.heat; v.refresh(); },
-        { disabled: !enabled, key: "zettel", title: "Legt die Zutaten in dieser Reihenfolge ins Gefäß, mit den Mengen, die noch lesbar sind. Die verwischten musst du selbst finden." })) : null;
+        { disabled: !enabled, key: "zettel", cls: istNeu(s) && !s.facts.length && !this.steps.length ? "primary" : "", title: "Legt die Zutaten in dieser Reihenfolge ins Gefäß, mit den Mengen, die noch lesbar sind. Die verwischten musst du selbst finden." })) : null;
     const root = h("section", "bench", heading("Werkbank"), here ? null : h("p","notice","Geh in die Werkstatt, um zu brauen."), zettel, controls);
     if (this.last) {
       const r = this.last.result;
       const zeige = (el: HTMLElement) => (this.steps.length ? rechts.append(el) : rechts.prepend(el));
       if (!r.ok) zeige(h("article","result danger",r.error));
       else {
+        // Brewed after the note, and no lamp of one's own burns with it yet: say where to take it
+        const vomZettel = !!z && !!r.potion && passt(z, r.fact.exp) && !s.lamps.some(l => l.ring === s.ring && l.fuel.name !== "Des Meisters Licht");
         const obs = r.fact.obs, colour = obs.readings.find(x => x.channel === "COLOUR" && !x.masked && x.sign), heat = obs.readings.find(x => x.channel === "HEAT" && !x.masked && x.sign);
         const tone = colour?.sign ? (colour.sign > 0 ? "warm" : "cold") : heat?.sign ? (heat.sign > 0 ? "warm" : "cold") : "neutral";
         // Codex brewing signs (public/art/effekte/brau_<channel>_<pos|neg>_0n.png): one per reading that showed, at most three
@@ -155,16 +166,18 @@ export class Bench {
           obs.backfire && obs.warning ? h("p","danger", "Vorsicht: " + obs.warning) : null,
           obs.backfire && obs.signs.length ? h("p","dim", "Zeichen: " + obs.signs.join(" · ")) : null,
           ...this.einsicht(v, this.last),
-          r.potion ? (r.potion.sign ? h("p","sign-yes", `✦ Es trägt ein Zeichen: ${r.potion.sign}. Dieses Fläschchen wirkt auf etwas.`) : h("p","dim","Kein Zeichen. Dieses Fläschchen wirkt auf nichts, aber der Befund hilft beim Verstehen.")) : null,
+          r.potion ? (r.potion.sign ? h("p","sign-yes", `✦ Es trägt ein Zeichen: ${r.potion.sign}.`+(vomZettel ? "" : " Dieses Fläschchen wirkt auf etwas.")) : vomZettel ? null : h("p","dim","Kein Zeichen. Dieses Fläschchen wirkt auf nichts, aber der Befund hilft beim Verstehen.")) : null,
           r.potion ? h("p","success", `Abgefüllt: ${r.potion.name} · ${FORM_NAME[r.potion.form] ?? r.potion.form}`) : !obs.backfire ? h("p","dim","Nur eine Probe. Nichts abgefüllt.") : null,
-          r.potion && s.potions.some(p => p.id === r.potion!.id) ? row(button("Ins Rezeptbuch", () => { const n = noteRecipe(s, r.potion!.id); v.changed(n.text, n.ok ? "win" : "info"); }, { key: "note-recipe" })) : null));
+          vomZettel && s.potions.some(p => p.id === r.potion!.id) ? h("p", "wohin", "Bring es zu einem Laternenpfahl am Dorfrand. Dort siehst du, ob es den Nebel hält.") : null,
+          ganz && r.potion && s.potions.some(p => p.id === r.potion!.id) ? row(button("Ins Rezeptbuch", () => { const n = noteRecipe(s, r.potion!.id); v.changed(n.text, n.ok ? "win" : "info"); }, { key: "note-recipe" })) : null));
       }
     }
-    if (enabled) root.append(recipeBook(v, r => {
+    if (enabled && (ganz || s.recipes.length)) root.append(recipeBook(v, r => {
       this.steps = r.steps.map(st => ({ ...st })); this.vessel = r.vessel; this.heat = r.heat; this.probe = false;
       v.changed(`${r.name} liegt auf der Werkbank.`);
     }));
-    root.append(h("h3","","Fläschchen ("+s.potions.length+")"), s.potions.length ? h("div","bottle-strip", ...s.potions.map(p=>card(icon("flask"), h("strong","",p.name), h("span","dim small", FORM_NAME[p.form] ?? p.form), h("p","",potionReading(s,p))))) : empty("Noch kein Fläschchen abgefüllt."));
+    if (ganz || s.potions.length) root.append(h("h3","","Fläschchen ("+s.potions.length+")"), s.potions.length ? h("div","bottle-strip", ...s.potions.map(p=>card(icon("flask"), h("strong","",p.name), h("span","dim small", FORM_NAME[p.form] ?? p.form), h("p","",potionReading(s,p))))) : empty("Noch kein Fläschchen abgefüllt."));
+    if (leiste) root.append(leiste);
     return root;
   }
 }

@@ -1,6 +1,7 @@
 // Starts the Phaser world and connects it to the game: spots open panel tabs, the gate leads to expeditions, fog off the
 // path starts a fight.
 import Phaser from "phaser";
+import { nebensachen } from "../game/einfuehrung.ts";
 import { rollBoss, spawnBoss, spawnCreature, startFight, tells, type Creature, type Fight } from "../combat/fight.ts";
 import { GRENZE_ID, afterFight, arrive, bossAt, endJourney, find, startGrenze, startJourney } from "../game/journey.ts";
 import { merkmalSehen, nebelOf } from "../game/nebel.ts";
@@ -69,7 +70,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   const onSpot = (sp: Spot) => {
     const s = g.s;
     switch (sp.kind) {
-      case "werkstatt": g.toast("Du trittst in die Werkstatt. Es riecht nach Rauch und nassem Glas.", "info"); scene!.showWerkstatt(); blattGefunden(g, werkstattBlatt(s), "In einer Schublade der Werkbank, unter Dielen oder hinter dem Kessel: ein Blatt in der engen Schrift des alten Meisters."); break;
+      case "werkstatt": g.toast("Du trittst in die Werkstatt. Es riecht nach Rauch und nassem Glas.", "info"); scene!.showWerkstatt(); if (nebensachen(s)) blattGefunden(g, werkstattBlatt(s), "In einer Schublade der Werkbank, unter Dielen oder hinter dem Kessel: ein Blatt in der engen Schrift des alten Meisters."); break;
       case "station": {
         const id = sp.station!;
         if (!usable(id, s.ring)) { g.toast(id === "feuer" ? "Die Feuerstelle ist kalt. Mit dem ersten Ring lernst du, eine Flamme zu halten." : `${station(id).name}: noch mit einem Tuch verhängt. Ab Ring ${station(id).fromRing}.`, "fog"); break; }

@@ -8,6 +8,8 @@ import { clockText, moonOf } from "../game/clock.ts";
 import type { GameContent } from "../game/content.ts";
 import { day, phase, type LogEntry, type RunState } from "../game/run.ts";
 import { button, h } from "./dom.ts";
+import type { Ort } from "../game/leitfaden.ts";
+import { buecher, nachtWichtig } from "../game/einfuehrung.ts";
 import { art, icon, type IconName } from "./icons.ts";
 import { Bench } from "./werkbank.ts";
 import { kettleScreen } from "./rezeptbuch.ts";
@@ -57,6 +59,8 @@ export type Game = {
   leben?: { jetzt: number; max: number };
   /** Open pages (welcome, morning report, help, a found page, the title …) that hold the time and the keeper; a count, so they can lie on top of each other. */
   halte: number;
+  /** Where the guide's next step happens, for the arrow in the world (leitfaden.ts writes it). */
+  schrittOrt?: Ort;
   /** Time speed (1, 2 or 4), T in the world. Real seconds times speed = game seconds. */
   speed: number;
   newRun(): void;
@@ -87,6 +91,19 @@ export class App {
   private waitButton:HTMLButtonElement;
   private lastContext="";
   private archiveOpen=new Set<string>();
+  /** First run: which books are on the belt already (a new one glows until it is opened). */
+  private gezeigt:ReadonlySet<Book>|null=null;
+  private guertel(){
+    const da=buecher(this.s),vorher=this.gezeigt;
+    document.body.classList.toggle("noch-tag",!nachtWichtig(this.s));
+    if(vorher&&vorher.size===da.size&&[...da].every(b=>vorher.has(b)))return;
+    this.gezeigt=da;
+    for(const b of [...this.hotbar.querySelectorAll<HTMLButtonElement>(".slot"),...this.nav.querySelectorAll<HTMLButtonElement>("button")]){
+      const buch=b.dataset.tab as Book;
+      if(vorher&&!vorher.has(buch)&&da.has(buch))b.classList.add("neu");
+      b.hidden=!da.has(buch);
+    }
+  }
   private worldControls:WorldControls;
 
   constructor(private g:Game){
@@ -172,7 +189,7 @@ export class App {
   private faster(){const steps=[1,2,4];this.g.speed=steps[(steps.indexOf(this.g.speed)+1)%steps.length]!;this.renderHud();if(this.g.speed>1)this.notify(`Die Zeit läuft ${this.g.speed}× so schnell.`);}
   private syncRun(){
     if(this.run===this.s)return;
-    this.run=this.s;this.bench=new Bench();this.notebook=new Notebook();this.wireRebrew();this.books=new Books();this.archiveOpen.clear();this.lastContext="";
+    this.run=this.s;this.gezeigt=null;this.bench=new Bench();this.notebook=new Notebook();this.wireRebrew();this.books=new Books();this.archiveOpen.clear();this.lastContext="";
     this.close();this.tab="notizbuch";
   }
   /** Talking to someone: their requests on top, marked. */
@@ -194,7 +211,9 @@ export class App {
     this.syncRun();
     this.panel.classList.toggle("at-station",!!this.station);
     const switched=this.tab!==tab||!this.isOpen();
-    this.worldControls.releaseAll();this.tab=tab;this.panel.hidden=false;this.panel.dataset.tab=tab;
+    this.worldControls.releaseAll();this.tab=tab;this.panel.hidden=false;
+    for(const b of document.querySelectorAll(`.hotbar .slot.neu[data-tab="${tab}"],.book-tabs .neu[data-tab="${tab}"]`))b.classList.remove("neu");
+    this.panel.dataset.tab=tab;
     for(const b of this.hotbar.querySelectorAll<HTMLButtonElement>(".slot"))b.classList.toggle("on",!this.station&&b.dataset.tab===tab);
     this.render();
     if(switched){this.body.scrollTop=0;this.nav.querySelector<HTMLButtonElement>('[data-tab="'+tab+'"]')?.focus({preventScroll:true});}
@@ -225,7 +244,7 @@ export class App {
     return [day(s),phase(s),s.weather,s.ring,this.g.where,s.journey?.requestId??"",this.g.known.join(","),s.lost].join("|");
   }
   renderHud(){
-    this.syncRun();
+    this.syncRun();this.guertel();
     this.worldControls.showExpedition(!!this.s.journey);
     const s=this.s,location=s.journey?(s.journey.requestId===GRENZE_ID?"Grenzpfad":"Pfad im Nebel"):{werkstatt:"Werkstatt",garten:"Garten",dorf:"Letzthof"}[this.g.where];
     const ph=phase(s),moon=moonOf(day(s));
