@@ -63,8 +63,64 @@
     "ordner": "public/art/holzschnitte"
   },
   {
+    "datei": "holz_r2-einwand.png",
+    "schluessel": "holz:r2-einwand",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r2-mutter.png",
+    "schluessel": "holz:r2-mutter",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r2-rechnung.png",
+    "schluessel": "holz:r2-rechnung",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r2-schenkrecht.png",
+    "schluessel": "holz:r2-schenkrecht",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r2-scherbe.png",
+    "schluessel": "holz:r2-scherbe",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
     "datei": "holz_r2-sieb.png",
     "schluessel": "holz:r2-sieb",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r2-steg.png",
+    "schluessel": "holz:r2-steg",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r2-tritt.png",
+    "schluessel": "holz:r2-tritt",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r2-vom-tor.png",
+    "schluessel": "holz:r2-vom-tor",
     "b": 64,
     "h": 48,
     "ordner": "public/art/holzschnitte"
