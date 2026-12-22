@@ -420,8 +420,64 @@
     "ordner": "public/art/holzschnitte"
   },
   {
+    "datei": "holz_sieg-chronik.png",
+    "schluessel": "holz:sieg-chronik",
+    "b": 128,
+    "h": 80,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_sieg-einer.png",
+    "schluessel": "holz:sieg-einer",
+    "b": 128,
+    "h": 80,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_sieg-frueh.png",
+    "schluessel": "holz:sieg-frueh",
+    "b": 128,
+    "h": 80,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_sieg-geschwister.png",
+    "schluessel": "holz:sieg-geschwister",
+    "b": 128,
+    "h": 80,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
     "datei": "holz_sieg-morgen.png",
     "schluessel": "holz:sieg-morgen",
+    "b": 128,
+    "h": 80,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_sieg-seiten.png",
+    "schluessel": "holz:sieg-seiten",
+    "b": 128,
+    "h": 80,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_sieg-urteil.png",
+    "schluessel": "holz:sieg-urteil",
+    "b": 128,
+    "h": 80,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_sieg-verhandlung.png",
+    "schluessel": "holz:sieg-verhandlung",
+    "b": 128,
+    "h": 80,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_sieg-viele.png",
+    "schluessel": "holz:sieg-viele",
     "b": 128,
     "h": 80,
     "ordner": "public/art/holzschnitte"
