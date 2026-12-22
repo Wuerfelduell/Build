@@ -1,3 +1,6 @@
+import { zaehlerOf as kampfstand } from "../../src/game/statistik.ts";
+import { QTE, WINDOW } from "../../src/combat/werte.ts";
+import { makePfad, TILE } from "../../src/world/karte.ts";
 import { test as basis, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import type { App, Game } from "../../src/ui/app.ts";
@@ -244,4 +247,219 @@ export async function zurueck(p: Page) {
 export async function weiter(p: Page, name: string) {
   await ausloesen(dialog(p).getByRole("button", { name, exact:true }));
   await expect(dialog(p)).toBeHidden();
+}
+
+export const kampf = (p: Page) => p.getByRole("dialog", { name: "Kampf im Nebel" });
+export const heimweg = (p: Page) => p.getByText("E: Zurück nach Letzthof", { exact: true });
+export const lehrbuch = (p: Page) => p.evaluate(() => window.spiel.known);
+
+export function nebelAktionen(p: Page) {
+  return {
+    async aufbrechen() {
+      await buch(p, "Anliegen");
+      await knopf(p, /^Aufbrechen /).click();
+      await expect(heimweg(p)).toBeVisible();
+    },
+    schlafen: () => knopf(p, "Bis zum Morgen").click(),
+    ringOffen: () => expect(dialog(p)).toContainText("Ring 1 ist offen"),
+    epilog: () => expect(dialog(p)).toContainText("In dieser Welt bleiben"),
+    bleiben: () => weiter(p, "In dieser Welt bleiben"),
+    async ruhig() {
+      await expect(dialog(p)).toContainText("Der Nebel bleibt, wo er ist");
+      await weiter(p, "Weiter");
+    },
+    verloren: () => expect(dialog(p)).toContainText("Das Lehrbuch bleibt"),
+    neu: () => weiter(p, "Neue Welt"),
+    quittieren: () => knopf(p, "Weiter").click(),
+    einlegen: () => weiter(p, "Einlegen"),
+    leben: async () => Number(await kampf(p).getByRole("meter", { name: "Dein Leben" }).getAttribute("aria-valuenow")),
+  };
+}
+
+export async function bossSuchen(p: Page) {
+  // 1536 × 1280 zeigt den kompletten ersten Pfad samt den vier Randkacheln
+  // der Kamera. Zweimal auf das Ziel klicken, da die Begegnung den Weg stoppt.
+  const s = await zustand(p);
+  const j = s.journey!;
+  const id = s.requests.find(r => r.id === j.requestId)!.request;
+  const task = await p.evaluate(id => window.spiel.c.requests.find(r => r.id === id)!.journey!.task, id);
+  const k = makePfad(s.seed + ":" + j.requestId, j.ring, task);
+  const hin = () => p.mouse.click((k.center.x + 4.5) * 2 * TILE, (k.center.y + 4.5) * 2 * TILE);
+  await expect(heimweg(p)).toBeVisible();
+  expect(await position(p)).toEqual(k.start);
+  await hin();
+  await expect(dialog(p)).toContainText("Nicht antworten", { timeout: 45_000 });
+  await knopf(p, /Nicht antworten/).click();
+  await weiter(p, "Weiter");
+  await hin();
+  await expect(kampf(p)).toContainText("Am Ziel", { timeout: 45_000 });
+  expect((await zustand(p)).kampf?.art).toBe("ziel");
+}
+
+// Das Spiel legt beim ersten Kontakt Ort und Kampfsaat fest. F5 startet
+// laut WEGE.md dieselbe erste Runde. Ein Duell darf so nicht übersprungen werden.
+export async function kampfFortsetzen(p: Page) {
+  const alt = await zustand(p);
+  const kopf = kampf(p).getByRole("heading", { level: 2 }).first();
+  const gegner = await kopf.innerText();
+  await p.keyboard.press("Space");
+  await expect(knopf(p, "Jetzt!")).toBeVisible();
+  await neuLaden(p);
+  await expect(kopf).toHaveText(gegner);
+  await expect(knopf(p, /^Zuschlagen/)).toBeVisible();
+  const neu = await zustand(p);
+  expect(neu.kampf).toEqual(alt.kampf);
+  expect(neu.journey).toEqual(alt.journey);
+  expect(neu.unterwegs).toEqual(alt.unterwegs);
+  expect(neu.stock).toEqual(alt.stock);
+  expect(kampfstand(neu)).toEqual(kampfstand(alt));
+}
+
+/** Mit virtueller Browserzeit die tatsächliche, zufällig platzierte Mitte
+ * treffen. Die Uhr des Kampfs ignoriert Bildpausen über 400 ms. */
+export async function duell(p: Page, gewinnen: boolean, verwunden = false) {
+  await p.clock.pauseAt(new Date(await p.evaluate(() => Date.now()) + 5000));
+  const fertig = knopf(p, "Weiter");
+  try {
+    for (let runde = 1; runde <= 30 && !await fertig.isVisible(); runde++) {
+      const ausweichen = gewinnen && !(verwunden && runde === 1);
+      await p.keyboard.press("Space");
+      const ziel = await kampf(p).getByLabel(/^Timing-Balken/).evaluate(e => {
+        const feld = e.querySelector<HTMLElement>(".perfect")!;
+        return (parseFloat(feld.style.left) + parseFloat(feld.style.width) / 2) / 100;
+      });
+      if (gewinnen) {
+        const t = Math.round(QTE.dur * ziel);
+        for (let rest = t; rest > 0; rest -= 300) await p.clock.fastForward(Math.min(300, rest));
+      }
+      await p.keyboard.press("Space");
+      await expect(kampf(p)).toContainText(gewinnen ? "Meistertreffer!" : "Daneben");
+
+      // Erst wenn der sichtbare Ring den Kern berührt, ausweichen. Ein
+      // Zeitschritt bleibt immer innerhalb des echten Reaktionsfensters.
+      for (let bild = 0; bild < 100; bild++) {
+        await p.clock.fastForward(ausweichen ? WINDOW.dodge - 20 : 320);
+        const phase = await kampf(p).evaluate(el => {
+          const stage = el.querySelector('[aria-label="Kampfhandlung"]')!;
+          if (stage.textContent?.includes("Dein Zug") || stage.textContent?.includes("Weiter")) return "bereit";
+          const ring = stage.querySelector<HTMLElement>(".ring");
+          if (ring?.style.opacity === "1" && new DOMMatrix(getComputedStyle(ring).transform).a <= 1) return "jetzt";
+        });
+        if (phase === "bereit") break;
+        if (ausweichen && phase === "jetzt") await p.keyboard.press("Space");
+      }
+    }
+    await expect(kampf(p)).toContainText(gewinnen ? "Es ist fort." : "Der Nebel hat dich.");
+  } finally { await p.clock.resume(); }
+}
+
+/** Alle sichtbaren Bezeichnungen für die Spielzüge im Dorf. */
+export function dorf(p: Page) {
+  const fenster = panel(p);
+  const taste = (name: string | RegExp) => fenster.getByRole("button", { name, exact: true });
+  const karte = (text: string) => fenster.getByRole("article").filter({ hasText: text });
+  const auswahl = (name: string, value: string) =>
+    fenster.getByRole("combobox", { name, exact: true }).selectOption(value);
+  return {
+    async brauen(zutat: string) {
+      await fenster.getByRole("button").filter({ has: p.getByText(zutat, { exact: true }) }).click();
+      await taste("Brauen").click();
+      await expect(fenster.getByText(/^Abgefüllt:/)).toBeVisible();
+    },
+    async befund(zutat: string) {
+      await buch(p, "Notizbuch");
+      const eintrag = taste(/^Versuch 1\b/);
+      await expect(eintrag).toContainText(zutat);
+      await eintrag.click();
+      await expect(eintrag).toHaveAttribute("aria-pressed", "true");
+    },
+    async anhoeren(symptom: string) {
+      await buch(p, "Anliegen");
+      const bitte = karte(symptom);
+      await expect(bitte).toBeVisible();
+      return bitte;
+    },
+    async fragen(symptom: string) {
+      const bitte = await this.anhoeren(symptom);
+      await bitte.getByRole("button", { name: "Nachfragen" }).click();
+    },
+    async liefern(symptom: string, detail: string, id: number) {
+      const bitte = await this.anhoeren(symptom);
+      await expect(bitte).toContainText(detail);
+      await bitte.getByRole("combobox").selectOption(String(id));
+      await bitte.getByRole("button", { name: "Übergeben" }).click();
+      await expect(fenster.getByText("Erledigt (1)", { exact: true })).toBeVisible();
+    },
+    async saeen(id: string) {
+      await auswahl("Saatgut für Beet 1", id);
+      await taste("Pflanzen").click();
+      await expect(taste("Ernten")).toBeDisabled();
+    },
+    async ernten() {
+      await expect(fenster.getByText("Reif", { exact: true })).toBeVisible();
+      await taste("Ernten").click();
+      await expect(taste("Pflanzen")).toBeEnabled();
+    },
+    async anzuenden() {
+      await taste("Anzünden").click();
+      await weiter(p, "Einlegen");
+      await expect(fenster.getByText(/2 entzündet/)).toBeVisible();
+    },
+    async nacht() {
+      await knopf(p, "Bis zum Morgen").click();
+      await expect(dialog(p)).toContainText("2 Laternen hielten");
+    },
+    async morgen(tag: number) {
+      await expect(dialog(p)).toContainText("Morgen von Tag " + tag);
+      await weiter(p, "Weiter");
+    },
+    kaufen: (name: string) => karte(name).getByRole("button", { name: "Ein Korn kaufen" }).click(),
+    async verkaufen() {
+      await fenster.getByText(/^Einzeln verkaufen/).click();
+      await taste(/^Verkaufen ·/).click();
+      await expect(fenster.getByText(/^Du trägst keine Fläschchen/)).toBeVisible();
+    },
+    mahlen: (name: string) => karte(name).getByRole("button", { name: "1×", exact: true }).click(),
+    async mahlgut() {
+      await buch(p, "Inventar");
+      await expect(fenster).toContainText("Glockenseil, gemahlen ×1");
+    },
+    async flaschennamen(namen: string[]) {
+      await buch(p, "Inventar");
+      const doppelt = [...new Set(namen.filter((n, i) => namen.indexOf(n) !== i))];
+      for (const n of new Set(namen)) {
+        await expect(fenster.getByText(n, { exact: true })).toHaveCount(namen.filter(x => x === n).length);
+      }
+      return doppelt.map(n => "Doppelter Name im Inventar: " + n);
+    },
+    async aufschreiben(name: string) {
+      await taste("Ins Rezeptbuch").click();
+      const feld = fenster.getByRole("textbox", { name: "Name des Rezepts" });
+      await feld.fill(name);
+      await feld.blur();
+    },
+    async kessel(name: string, anzahl: number) {
+      await expect(fenster.getByRole("textbox", { name: "Name des Rezepts" })).toHaveValue(name);
+      await auswahl("Portionen", String(anzahl));
+    },
+    ansetzen: () => taste("Ansetzen").click(),
+    async theorien() {
+      await buch(p, "Notizbuch");
+      await taste("Theorien").click();
+    },
+    async anpinnen() {
+      await this.theorien();
+      await auswahl("Satzbau", "shift");
+      await auswahl("Tageszeit", "dawn");
+      await auswahl("Sinn", "HEAT");
+      await auswahl("Richtung", "-1");
+      await taste("Anpinnen").click();
+      await expect(fenster.getByText("bewiesen", { exact: true })).toBeVisible();
+    },
+    async kodex() {
+      await this.theorien();
+      await taste("In den Kodex schreiben").click();
+      await expect(fenster.getByRole("heading", { name: "Kodex (1)" })).toBeVisible();
+    },
+  };
 }
