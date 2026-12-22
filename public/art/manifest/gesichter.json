@@ -250,5 +250,47 @@
     "b": 40,
     "h": 48,
     "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_wendelin-faehr_angst.png",
+    "schluessel": "gesicht:wendelin-faehr_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_wendelin-faehr_ertappt.png",
+    "schluessel": "gesicht:wendelin-faehr_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_wendelin-faehr_freundlich.png",
+    "schluessel": "gesicht:wendelin-faehr_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_wendelin-faehr_misstrauisch.png",
+    "schluessel": "gesicht:wendelin-faehr_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_wendelin-faehr_ruhig.png",
+    "schluessel": "gesicht:wendelin-faehr_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_wendelin-faehr_zorn.png",
+    "schluessel": "gesicht:wendelin-faehr_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
   }
 ]
