@@ -52,7 +52,7 @@ export function ereignisSeite(g: Game, danach?: () => void) {
   const kopf = [h("p", "er-ort small", `${ORT[e.ort] ?? "Im Dorf"}, ${ZEIT[e.zeit] ?? "heute"}. Man hat dich gerufen.`), h("h2", "", e.titel)];
   const zeige = (...inhalt: (Node | string)[]) => { page.replaceChildren(...inhalt); page.scrollTop = 0; page.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus({ preventScroll: true }); };
 
-  const fragen = () => {
+  const fragen = (daneben?: string) => {
     // A missing flask does not lock an answer while there is one worth trying: nothing here says which sign is right
     const liste = antworten(s, g.c, e).map((a) => {
       const da = angebote(s, a.wahl), nurFlasche = !!da && !a.offen && a.warum.includes("Fläschchen");
@@ -64,7 +64,7 @@ export function ereignisSeite(g: Game, danach?: () => void) {
       return b;
     });
     taste = (n) => { if (n === 0) spaeter(); else if (liste[n - 1]?.offen) nimm(liste[n - 1]!.wahl); };
-    zeige(...kopf, leute((id) => grundAusdruck(s, id)), h("p", "er-text", e.text), h("div", "bg-wahl", ...knoepfe), button("Später entscheiden (Esc)", spaeter, { cls: "er-spaeter", key: "spaeter" }));
+    zeige(...kopf, leute((id) => grundAusdruck(s, id)), h("p", "er-text", e.text), daneben ? h("p", "er-gewaehlt", daneben) : "", h("div", "bg-wahl", ...knoepfe), button("Später entscheiden (Esc)", spaeter, { cls: "er-spaeter", key: "spaeter" }));
   };
   const spaeter = () => { vertagt = { id: e.id, tag: day(s) }; zu(); g.toast("Sie warten auf deine Antwort. Sie steht bei den Anliegen (Q).", "info"); };
 
@@ -76,19 +76,18 @@ export function ereignisSeite(g: Game, danach?: () => void) {
       const daneben = danebenGegriffen(s, w, id);
       if (!daneben) { entschieden(w, id); return; }
       g.save();
-      g.toast(daneben, "danger");
-      fragen();
+      fragen(daneben);
     };
     taste = (n) => { if (n === 0) fragen(); else if (passend[n - 1]) gib(passend[n - 1]!.id); };
     zeige(...kopf, h("p", "", `Welches Fläschchen gibst du her? Gebraucht wird: ${EFFECTS[w.braucht!.wirkung as EffectId].name}.`), passend.some((p) => !s.knownEffects.includes(p.effect!)) ? h("p", "small dim", "Bei unbekannten Zeichen kannst du danebengreifen. Dann ist das Fläschchen weg, aber du weißt etwas mehr.") : "",
       h("div", "bg-wahl", ...passend.map((p, i) => button(`${i + 1}. ${potionLabel(s, p)}`, () => gib(p.id), { key: `trank-${p.id}` }))),
-      button("Zurück (Esc)", fragen, { cls: "er-spaeter" }));
+      button("Zurück (Esc)", () => fragen(), { cls: "er-spaeter" }));
   };
 
   const entschieden = (w: Wahl, trank?: number) => {
     const vorher = new Map(s.villagers.map((v) => [v.id, v.trust]));
     const r = entscheide(s, g.c, w.id, trank);
-    if (!r.ok) { g.toast(r.text, "danger"); fragen(); return; }
+    if (!r.ok) { fragen(r.text); return; }
     vertagt = null;
     g.save();
     // Their faces answer: who thinks better of the keeper now, and who does not
