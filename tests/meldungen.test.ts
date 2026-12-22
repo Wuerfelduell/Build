@@ -17,6 +17,11 @@ describe("Meldungen am Rand", () => {
     expect(naechste([lehre], [win], 3)).toBe(0);
     expect(naechste([lehre], [], 3, true)).toBe(-1);
   });
+  it("lässt über einem offenen Buch nur, was dort gerade passiert ist, und Eiliges", () => {
+    expect(naechste([win], [], 3, true)).toBe(-1);
+    expect(naechste([win, { ...win, imBuch: true }], [], 3, true)).toBe(1);
+    expect(naechste([win, fog], [], 3, true)).toBe(1);
+  });
   it("steht so lange, wie man zum Lesen braucht", () => {
     expect(dauerVon("Kurz.")).toBe(DAUER.min);
     expect(dauerVon("x".repeat(120))).toBeGreaterThan(8000);

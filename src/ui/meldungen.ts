@@ -4,7 +4,8 @@
 import type { LogEntry } from "../game/run.ts";
 
 type Art = LogEntry["kind"];
-type Meldung = { text: string; kind: Art };
+/** imBuch: raised while a book or station was open, so it answers what the player just did there. */
+type Meldung = { text: string; kind: Art; imBuch?: boolean };
 
 /** How long a message stands (ms): by its length, within these limits. */
 export const DAUER = { min: 4500, max: 11000, sockel: 1800, jeZeichen: 55 } as const;
@@ -18,7 +19,7 @@ export function naechste(warten: readonly Meldung[], da: readonly Meldung[], pla
   const eil = warten.findIndex(eilig);
   if (eil >= 0) return eil;
   if (da.length >= platz) return -1;
-  const sonst = warten.findIndex((m) => !lehre(m));
+  const sonst = warten.findIndex((m) => !lehre(m) && (!buchOffen || m.imBuch));
   return sonst >= 0 ? sonst : buchOffen || da.some(lehre) ? -1 : warten.findIndex(lehre);
 }
 
@@ -31,7 +32,7 @@ export class Meldungen {
 
   zeige(text: string, kind: Art = "info") {
     if ([...this.da, ...this.warten].some((m) => m.text === text)) return;
-    this.warten.push({ text, kind });
+    this.warten.push({ text, kind, imBuch: this.buchOffen() });
     this.nachruecken();
   }
   /** A new world: what the old one still had to say is gone. */
@@ -41,6 +42,7 @@ export class Meldungen {
     this.da = [];
   }
 
+  private buchOffen() { return document.getElementById("panel")?.hidden === false; }
   private verdeckt() { return document.hidden || !!document.querySelector(".seite,.kampf,.titel,.lost"); }
   private tick() {
     const jetzt = performance.now(), dt = Math.min(1000, jetzt - this.zuletzt);
@@ -52,8 +54,8 @@ export class Meldungen {
   }
   private nachruecken() {
     const platz = matchMedia("(max-width:799px),(max-height:500px)").matches ? 2 : 3;
-    // An open book or station needs the room itself: lessons come once it is closed
-    const buch = document.getElementById("panel")?.hidden === false;
+    // An open book or station needs the room itself: lessons and older news come once it is closed
+    const buch = this.buchOffen();
     for (let i = naechste(this.warten, this.da, platz, buch); i >= 0; i = naechste(this.warten, this.da, platz, buch)) {
       const [m] = this.warten.splice(i, 1);
       while (this.da.length >= platz) this.da.shift()!.el.remove();
