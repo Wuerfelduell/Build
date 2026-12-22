@@ -1,5 +1,47 @@
 [
   {
+    "datei": "gesicht_agnes-ruoff_angst.png",
+    "schluessel": "gesicht:agnes-ruoff_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_agnes-ruoff_ertappt.png",
+    "schluessel": "gesicht:agnes-ruoff_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_agnes-ruoff_freundlich.png",
+    "schluessel": "gesicht:agnes-ruoff_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_agnes-ruoff_misstrauisch.png",
+    "schluessel": "gesicht:agnes-ruoff_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_agnes-ruoff_ruhig.png",
+    "schluessel": "gesicht:agnes-ruoff_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_agnes-ruoff_zorn.png",
+    "schluessel": "gesicht:agnes-ruoff_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
     "datei": "gesicht_jost-imhof_angst.png",
     "schluessel": "gesicht:jost-imhof_angst",
     "b": 40,
