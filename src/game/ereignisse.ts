@@ -37,6 +37,7 @@ type Stand = {
   ab: number;
   geplant?: { tag: number; id: string };
   offen?: string;
+  /** Zuordnung Ereignis → Wahl. Eine leere ID markiert einen abgebrochenen Dialog. */
   entschieden: Record<string, string>;
   faellig: { tag: number; id: string }[];
 };
@@ -73,7 +74,7 @@ export function pruefeEreignis(s: RunState, c: GameContent): Ereignis | null {
   const z: Stand = ((s as MitEreignissen).ereignisse ??= { ab: W.abTag, entschieden: {}, faellig: [] });
   if (d < z.ab || offenesEreignis(s)) return null;
   // Ein alter Spielstand kann inzwischen einen Sieg oder abwesende Beteiligte enthalten.
-  delete z.offen;
+  if (z.offen) { z.entschieden[z.offen] = ""; delete z.offen; }
   const jetzt = TIMES.indexOf(phase(s));
   let e = z.geplant?.tag === d ? katalog.get(z.geplant.id) : undefined;
   if (!e || TIMES.indexOf(e.zeit) < jetzt || !passt(s, c, z, e)) {
@@ -151,23 +152,30 @@ const plus = (n: number) => n > 0 ? "+" + n : String(n);
 function anwenden(s: RunState, c: GameContent, folgen: readonly Folge[], key: string): string[] {
   const rng = stream(s.seed, key);
   const zeilen: string[] = [];
+  let nebelGeprueft = false;
   for (const f of folgen) {
     if ("muenzen" in f) {
       // Bei Kredit nie weiter ins Minus und auch keine Schulden erlassen.
-      const n = Math.max(Math.min(0, W.kasseMin - s.coins), begrenze(f.muenzen, W.muenzen));
+      const verfuegbar = Math.max(0, s.coins - W.kasseMin);
+      const n = Math.max(-verfuegbar, begrenze(f.muenzen, W.muenzen));
       s.coins += n;
       if (n) zeilen.push(`Münzen ${plus(n)}`);
     } else if ("vertrauen" in f) {
       const alle = f.vertrauen === "alle";
       const n = begrenze(f.um, alle ? W.alle : W.einzeln);
+      let geaendert = false;
       for (const v of s.villagers) {
         if (v.lost || v.fort || (!alle && v.id !== person(f.vertrauen))) continue;
         const alt = v.trust;
         v.trust = begrenze(alt + n, W.vertrauen);
-        if (!alle && v.trust !== alt) zeilen.push(`Vertrauen bei ${villagerOf(c, v.id)?.name ?? f.vertrauen} ${plus(v.trust - alt)}`);
+        if (v.trust === alt) continue;
+        geaendert = true;
+        if (!alle) zeilen.push(`Vertrauen bei ${villagerOf(c, v.id)?.name ?? f.vertrauen} ${plus(v.trust - alt)}`);
       }
-      if (alle) zeilen.push(`Vertrauen im Dorf ${plus(n)}`);
+      if (alle && geaendert) zeilen.push(`Vertrauen im Dorf ${plus(n)}`);
     } else if ("nebel" in f) {
+      if (nebelGeprueft) continue;
+      nebelGeprueft = true;
       const n = nebelAendern(s, f.nebel);
       if (n) zeilen.push(`Nebel ${plus(n)}`);
     } else if ("spur" in f) {
@@ -228,7 +236,10 @@ export function ereignisMorgen(s: RunState, c: GameContent): string[] {
   for (const { id } of heute) {
     const w = katalog.get(id)?.wahl.find(x => x.id === z.entschieden[id]);
     if (!w?.spaeter) continue;
-    const zeilen = anwenden(s, c, w.spaeter.wirkt, `morgen-${id}-${w.id}`);
+    // Auch bei fehlerhaften Daten höchstens ein Anstieg pro Wahl.
+    const schon = w.wirkt.some(f => "nebel" in f && f.nebel > 0);
+    const folgen = w.spaeter.wirkt.filter(f => !schon || !("nebel" in f) || f.nebel <= 0);
+    const zeilen = anwenden(s, c, folgen, `morgen-${id}-${w.id}`);
     log(s, [w.spaeter.text, ...zeilen].join(" · "), "voice");
     out.push(w.spaeter.text);
   }

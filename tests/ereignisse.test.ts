@@ -134,6 +134,50 @@ describe("Dorfereignisse", () => {
     }
   });
 
+  it("lässt bei einer fälligen Morgenfolge die aktuelle Hausgrenze und den Sieg gelten", () => {
+    for (const [fog, sieg, ziel] of [[0, false, 1], [2, false, 2], [3, false, 3], [0, true, 0]] as const) {
+      const s = offen(finde("der-wischlappen"));
+      expect(entscheide(s, c, "abwarten").ok).toBe(true);
+      tag(s, 13);
+      s.fog = fog;
+      nebelOf(s).erinnert = sieg;
+      expect(ereignisMorgen(s, c)).toHaveLength(1);
+      expect(s.fog).toBe(ziel);
+      expect(ereignisMorgen(s, c)).toEqual([]);
+    }
+  });
+
+  it("rechnet auslaufende Anliegen mit und lässt bei ausreichendem Licht einen Anstieg zu", () => {
+    const s = offen(finde("die-fracht-im-schnee"), 1);
+    s.requests = [{ ...start.requests[0]!, deadline: day(s) }];
+    expect(entscheide(s, c, "ziehen").ok).toBe(true);
+    expect(s.fog).toBe(1);
+    const t = offen(finde("die-fracht-im-schnee"), 2);
+    t.ring = 0;
+    t.lamps = structuredClone(start.lamps);
+    const vorher = kopie(t);
+    expect(entscheide(t, c, "ziehen").ok).toBe(true);
+    expect(t.fog).toBe(3);
+    expect(nacht(t)).toEqual(nacht(vorher));
+  });
+
+  it("trennt Spuren von Wissen und zieht nur Vorrat mit dem richtigen Merkmal aus offenen Ringen", () => {
+    const s = offen(finde("der-stuhl-zu-viel"));
+    s.secretsKnown = [];
+    expect(antworten(s, c, offenesEreignis(s)!).find(x => x.wahl.id === "nachlesen")?.offen).toBe(false);
+    expect(entscheide(s, c, "wachen").ok).toBe(true);
+    expect(s.leute?.["bewohner:wendelin-faehr"]?.spuren).toEqual(["die-muenzen"]);
+    expect(s.secretsKnown).toEqual([]);
+    const t = offen(finde("die-fracht-im-schnee"));
+    t.ring = 0;
+    expect(entscheide(t, c, "kufen").ok).toBe(true);
+    const gaben = world.materials.filter(m => t.stock[m.id] !== voll.stock[m.id]);
+    expect(gaben).toHaveLength(1);
+    expect(gaben[0]!.tags).toContain("metal");
+    expect(gaben[0]!.ring).toBe(0);
+    expect(t.stock[gaben[0]!.id]).toBe(voll.stock[gaben[0]!.id]! + 2);
+  });
+
   it("lässt Krämerschulden stehen und nimmt nur das ausdrücklich ausgesuchte passende Fläschchen", () => {
     const s = offen(finde("blanker-ladentisch"));
     s.coins = -12;
@@ -173,6 +217,38 @@ describe("Dorfereignisse", () => {
     t.villagers.find(v => v.id === "bewohner:" + e.leute[0])!.lost = true;
     expect(offenesEreignis(t)).toBeNull();
     expect(entscheide(t, c, e.wahl[0]!.id).ok).toBe(false);
+  });
+
+  it("prüft Wetter, Ring, Geld und Anwesenheit vor der Auswahl erneut", () => {
+    const einziges = (id: string) => {
+      const s = kopie(voll);
+      const entschieden = Object.fromEntries(EREIGNISSE.filter(e => e.id !== id).map(e => [e.id, e.wahl[0]!.id]));
+      return Object.assign(s, { ereignisse: { ab: 2, entschieden, faellig: [] } });
+    };
+    const s = einziges("die-sonnenmiete");
+    tag(s, 4);
+    s.weather = "clear";
+    expect(pruefeEreignis(s, c)).toBeNull();
+    tag(s, 4, "day");
+    s.weather = "rain";
+    expect(pruefeEreignis(s, c)).toBeNull();
+    s.weather = "clear";
+    expect(pruefeEreignis(s, c)?.id).toBe("die-sonnenmiete");
+    const t = einziges("ein-dach-auf-vorrat");
+    tag(t, 8);
+    expect(pruefeEreignis(t, c)).toBeNull();
+    tag(t, 9);
+    t.ring = 2;
+    expect(pruefeEreignis(t, c)).toBeNull();
+    t.ring = 3;
+    t.coins = 0;
+    expect(pruefeEreignis(t, c)).toBeNull();
+    t.coins = 1;
+    const person = t.villagers.find(v => v.id === "bewohner:anselm-feder")!;
+    person.lost = true;
+    expect(pruefeEreignis(t, c)).toBeNull();
+    person.lost = false;
+    expect(pruefeEreignis(t, c)?.id).toBe("ein-dach-auf-vorrat");
   });
 
   it("erreicht jeden Kettenzweig nur nach der richtigen Entscheidung", () => {

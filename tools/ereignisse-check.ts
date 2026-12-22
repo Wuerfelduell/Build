@@ -1,9 +1,10 @@
 // node --experimental-transform-types --no-warnings tools/ereignisse-check.ts
 import { readFileSync } from "node:fs";
 import GESPRAECHE from "../content/dorf/gespraeche.json" with { type: "json" };
-import { formalAddress } from "../src/dorf/check.ts";
+import { formalAddress, norm } from "../src/dorf/check.ts";
 import { loadContent } from "../src/dorf/load.ts";
 import { EFFECTS, FORBIDDEN_PHRASES, MATERIAL_TAGS, PLACES, TIMES } from "../src/dorf/vocab.ts";
+import { BALANCE } from "../src/game/balance.ts";
 import { ARTEN, EREIGNIS_WERTE as W } from "../src/game/ereignisse-werte.ts";
 import type { Ereignis, Folge, Wahl } from "../src/game/ereignisse.ts";
 import { WEATHERS } from "../src/magic/index.ts";
@@ -14,7 +15,6 @@ const geheimnisse = c.villagers.flatMap(v => v.secrets.map(g => v.id.slice("bewo
 const faeden = Object.entries(GESPRAECHE._faeden).filter(([, f]) => typeof f === "object").map(([k]) => k);
 const fehler: string[] = [];
 const pruefe = (ok: unknown, ort: string) => { if (!ok) fehler.push(ort); };
-const norm = (t: string) => t.toLowerCase().replace(/[^\p{L}\d]+/gu, " ").trim();
 const erlaubt = (wert: string, liste: readonly string[], pfad: string) =>
   pruefe(liste.includes(wert), `${pfad} – unbekannt: ${wert}`);
 const zahl = (n: number, min: number, max: number, pfad: string) =>
@@ -34,7 +34,7 @@ function prosa(t: string, min: number, max: number, p: string) {
   pruefe(t === t.trim() && !/[{}\r\n]/.test(t), p + " – Leerraum oder Platzhalter");
   pruefe(!formalAddress(t) && !/\bIhnen\b|\bSie (?:sind|haben|werden|können|müssen) (?:wohl )?der Meister\b/.test(t), p + " – Sie-Anrede");
   pruefe(!FORBIDDEN_PHRASES.some(f => norm(t).includes(norm(f))), p + " – Floskel");
-  pruefe(!/["«»“„”‟‘’‹›]/.test(t.replace(/„[^„“]+“/g, "")), p + " – Anführungszeichen");
+  pruefe(!/["«»“„”‟‘‹›]/.test(t.replace(/„[^„“"«»”‟‘‹›]+“/g, "")), p + " – Anführungszeichen");
 }
 function folgen(fs: readonly Folge[], p: string) {
   liste(fs, p);
@@ -94,6 +94,7 @@ function pruefeWahl(w: Wahl, p: string) {
     felder(w.spaeter, "tage text wirkt", p + ".spaeter");
     zahl(w.spaeter.tage, ...W.spaeter, p + ".tage");
     prosa(w.spaeter.text, 80, 260, p + ".spaeter");
+    pruefe(/^[^.!?]+[.!?]$/u.test(w.spaeter.text), p + " – genau ein Satz im Morgenbericht");
     folgen(w.spaeter.wirkt, p + ".spaeter.wirkt");
   }
   pruefe(alles(w).filter(f => "nebel" in f && f.nebel > 0).length <= 1, p + " – mehrfacher Nebelanstieg");
@@ -116,8 +117,8 @@ function pruefeE(e: Ereignis, p: string) {
     felder(a, "tagMin tagMax nebelMin nebelMax wetter verlorenMin geheimnis faden muenzenMin", p + ".wenn");
     if (a.tagMin !== undefined) zahl(a.tagMin, 1, Infinity, p + ".tagMin");
     if (a.tagMax !== undefined) zahl(a.tagMax, Math.max(W.abTag, a.tagMin ?? 1), Infinity, p + ".tagMax");
-    if (a.nebelMin !== undefined) zahl(a.nebelMin, 0, 9, p + ".nebelMin");
-    if (a.nebelMax !== undefined) zahl(a.nebelMax, a.nebelMin ?? 0, 9, p + ".nebelMax");
+    if (a.nebelMin !== undefined) zahl(a.nebelMin, 0, BALANCE.fogLossLevel - 1, p + ".nebelMin");
+    if (a.nebelMax !== undefined) zahl(a.nebelMax, a.nebelMin ?? 0, BALANCE.fogLossLevel - 1, p + ".nebelMax");
     if (a.verlorenMin !== undefined) zahl(a.verlorenMin, 0, leute.size - e.leute.length, p + ".verlorenMin");
     if (a.muenzenMin !== undefined) zahl(a.muenzenMin, 0, Infinity, p + ".muenzenMin");
     if (a.geheimnis !== undefined) erlaubt(a.geheimnis, geheimnisse, p + ".geheimnis");
@@ -133,6 +134,12 @@ function pruefeE(e: Ereignis, p: string) {
     slug(e.nach.wahl, p + ".nach.wahl");
   }
   prosa(e.text, 180, 520, p + ".text");
+  pruefe(/\b(du|dir|dein\w*|dich)\b/i.test(e.text), p + " – fehlende Ansprache");
+  for (const [id, v] of leute) {
+    const name = v.name.split(" ")[0]!;
+    if (new RegExp("\\b" + name + "(s|n)?\\b").test(JSON.stringify(e)))
+      pruefe(e.leute.includes(id), p + " – " + name + " fehlt unter leute");
+  }
   liste(e.wahl, p + ".wahl", 2, 3);
   e.wahl.forEach((w, i) => pruefeWahl(w, p + ".wahl[" + i + "]"));
   pruefe(new Set(e.wahl.map(w => w.id)).size === e.wahl.length, p + " – Wahl-ID doppelt");
@@ -151,6 +158,7 @@ for (const [i, e] of daten.entries()) {
 }
 const byId = new Map(es.map(e => [e.id, e]));
 pruefe(byId.size === es.length, "Doppelte Ereignis-ID");
+pruefe(new Set(es.map(e => e.titel)).size === es.length, "Doppelter Titel");
 const ketten = new Map<string, Set<string>>();
 for (const e of es) {
   if (e.nach) {
@@ -184,6 +192,17 @@ tabelle("Ereignisse", es.length, 60, "=");
 [24, 14, 12, 10].forEach((n, r) => tabelle("Ring " + r, es.filter(e => e.ring === r).length, n, "="));
 for (const art of ARTEN) tabelle(art, es.filter(e => e.art === art).length, 5);
 for (const [slug, v] of leute) tabelle(v.name, es.filter(e => e.leute.includes(slug)).length, 4);
+// Redaktionelle Zuordnung nach der Leseprobe. Gezählt werden nur vorhandene, verschiedene Texte.
+const ton = (name: string, ids: string[], min: number) =>
+  tabelle(name, new Set(ids.filter(id => byId.has(id))).size, min);
+ton("Komisch", ["der-krumme-nagel", "die-sonnenmiete", "drei-witwen", "zwei-faeustlinge", "die-finderin",
+  "dem-hahn-seine-stunde", "ein-fluch-fuer-alle", "auf-einem-brett", "das-krapfenschnappen", "die-ziege-verlangt-zugabe",
+  "der-bader", "das-loch-im-lohn", "die-trockene-ueberfahrt", "ein-scheffel-fuer-die-gaense", "die-pforte-im-klee"], 10);
+ton("Unheimlich", ["der-stuhl-zu-viel", "die-fracht-im-schnee", "das-sprachrohr", "der-wischlappen", "die-atempausen",
+  "nach-dem-applaus", "der-geruch-der-gaeste", "unter-der-grasnarbe", "der-hueter-draussen", "das-klopfen-der-wache",
+  "die-schwalbentuer", "die-gesichter-im-obst", "der-rasen-loest-sich", "das-grosse-ohr"], 10);
+ton("Schön", ["der-fruehreigen", "der-fang-im-gras", "beim-ersten-gruss", "schwimmen-im-staub",
+  "der-kranz-fuer-die-letzte", "die-nacht-der-geburtstage", "die-kleine-abloesung", "die-kissenwaesche"], 5);
 tabelle("Antworten", wahlen.length, 120);
 tabelle("Vorfälle mit freier Antwort", es.filter(e => e.wahl.some(frei)).length, 60, "=");
 tabelle("Ketten", ketten.size, 10, "=");
