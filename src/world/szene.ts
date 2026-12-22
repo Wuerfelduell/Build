@@ -565,7 +565,7 @@ export class WeltSzene extends Phaser.Scene {
   private pfadNebel(dauer = 0) {
     // Thin beside the path (you see what the fog swallowed), closing within a few tiles; thicker in the outer rings
     const k = this.karte, ab = pfadAbstand(k), plus = Math.min(4, this.pfadRing) * 0.03;
-    this.decke.zeichne(k, (x, y) => { const d = ab[y * k.w + x]!; return d < 0.5 ? 0 : Math.min(0.97, 0.16 + plus + (d - 1) * 0.17); }, 1, dauer);
+    this.decke.zeichne(k, (x, y) => { const d = x < 0 || y < 0 || x >= k.w || y >= k.h ? 9 : ab[y * k.w + x]!; return d < 0.5 ? 0 : Math.min(0.97, 0.16 + plus + (d - 1) * 0.17); }, 1, dauer);
   }
 
   /** Village fog: everything beyond fogRadius(level) on the ellipse is veiled; houses inside it are gone. */

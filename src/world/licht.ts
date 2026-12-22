@@ -32,7 +32,7 @@ export const mix = (a: number, b: number, k: number) => {
 export const LICHT_FARBEN = { nacht: 0x05070a, tag: 0x1a1d1a, daemmerung: 0x2a1820, nebel: 0x0e1612, sturm: 0x06080f };
 
 /** The colour of the hour outdoors: cold rose at dawn, plain day, ember dusk, blue night. */
-export const STUNDEN = { tag: 0x8a8880, morgen: 0x6a6478, abend: 0x7c5a50, nacht: 0x243454, neumond: 0x1a2640, vollmond: 0x3a4f76, pfadTag: 0x6c7672, pfadNacht: 0x43505f };
+export const STUNDEN = { tag: 0x8a8880, morgen: 0x6a6478, abend: 0x7c5a50, nacht: 0x243454, neumond: 0x1a2640, vollmond: 0x3a4f76, pfadTag: 0x5f6966, pfadNacht: 0x43505f };
 const WETTERLICHT: Record<string, [number, number]> = { rain: [0x5c6c72, 0.55], storm: [0x424e5c, 0.7], mist: [0x6e7a74, 0.5], frost: [0x68788a, 0.85] };
 
 /** Outdoor light: `mond` 0 (new) to 1 (full), `morgens` whether the half light is dawn or dusk. */

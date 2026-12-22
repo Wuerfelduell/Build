@@ -59,7 +59,7 @@ export function texSchnee(scene: Phaser.Scene, bild: Bild): string {
   const src = scene.textures.get(von).getSourceImage() as HTMLCanvasElement;
   const c = document.createElement("canvas");
   c.width = src.width; c.height = src.height;
-  const g = c.getContext("2d")!;
+  const g = c.getContext("2d", { willReadFrequently: true })!;
   g.drawImage(src, 0, 0);
   const w = c.width / RES, h = c.height / RES, d = g.getImageData(0, 0, c.width, c.height).data;
   const da = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < h && d[(y * RES * c.width + x * RES) * 4 + 3]! > 40;
