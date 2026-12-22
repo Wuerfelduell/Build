@@ -5,6 +5,7 @@
 // they do at which hour (routine `reveals`: a trace), and once they trust you enough they tell you what they hide.
 // Every secret stays reachable in every world: none of this depends on the magic, only on talking and time.
 // Nothing here gates a request, so solvability (npm run loesbar / anliegen) is untouched.
+import { nebensachen } from "./einfuehrung.ts";
 import { helfen, hilfeThemen, notText } from "./folgen.ts";
 import TEXTE from "../../content/dorf/gespraeche.json" with { type: "json" };
 import { describeLaw, stream, type Phase } from "../magic/index.ts";
@@ -381,6 +382,8 @@ export function begegnung(s: RunState, c: GameContent, villagerId: string, nah: 
   if (!v || !vs || vs.lost) return [];
   if (gerufen(s, villagerId)) return [{ zeilen: [`${first(v.name)} steht mit offenen Augen im Reif und sieht durch dich hindurch, in den Nebel.`], kind: "danger" }];
   const out: Antwort[] = [];
+  // First steps of the first run: a talk is only a talk, secrets and gifts wait until somebody was helped
+  if (!nebensachen(s)) return out;
   // The very first talk of a run: one line on how talking works
   if (!Object.values(s.leute ?? {}).some((x) => x.tag !== undefined || (x.gehoert ?? []).includes("tipp"))) {
     (stand(s, v.id).gehoert ??= []).push("tipp");

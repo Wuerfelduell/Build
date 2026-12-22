@@ -2,16 +2,23 @@
 // only (no DOM), so it never gets out of step with the rules. Shown in the HUD (src/ui/leitfaden.ts).
 import { raetsel } from "./entdeckung.ts";
 import { BALANCE } from "./balance.ts";
-import { conditions, day, lampTest, phase, villagerOf, theoryStatus, type RunState } from "./run.ts";
+import { checkNeeds, conditions, day, lampTest, phase, requestOf, villagerOf, theoryStatus, type ActiveRequest, type Potion, type RunState } from "./run.ts";
+import { vesselById } from "../magic/grammar/vessels.ts";
+import type { Process } from "../magic/types.ts";
 import type { GameContent } from "./content.ts";
 import { lampenNoetig, lampenRing, naechteNoetig, nebelOf, nebelRuhig, ringNaechte } from "./nebel.ts";
 import { GRENZE_ID } from "./journey.ts";
 import { NEBEL } from "./nebel-werte.ts";
-import { meisterBrennt, zettelAktiv, zettelFlasche, zettelText } from "./einstieg.ts";
+import { banntJetzt, meisterBrennt, passt, zettelAktiv, zettelFlasche, zettelText } from "./einstieg.ts";
 import { zaehlerOf } from "./statistik.ts";
+import { STATIONEN, usable, type StationId } from "./stationen.ts";
 import { have } from "./verarbeiten.ts";
 
-export type Schritt = { readonly ziel: string; readonly tipp: string; readonly id: string };
+/** Where in the world the step happens, for the arrow (szene.ts): a place by its kind, a station, or a person. */
+export type Ort = { readonly platz: "werkstatt" | "laterne" | "brunnen" | "beet" | "tor" | "kraemer" } | { readonly station: StationId } | { readonly person: string };
+/** One step: what to do in a few words, how, and the ring's goal behind it. */
+export type Schritt = { readonly id: string; readonly kurz: string; readonly ziel: string; readonly tipp: string; readonly ort?: Ort };
+type Roh = Omit<Schritt, "kurz"> & { readonly kurz?: string };
 
 /** Fog change tonight, as far as the keeper can know it (tongues roll at night and are only hinted). */
 export type Vorschau = { readonly delta: number; readonly teile: readonly string[]; readonly zungen: boolean; readonly hausFaellt: boolean };
@@ -43,80 +50,148 @@ function ziel(s: RunState): string {
   const target = lampenRing(s);
   if (target >= 4) return `Halte die Nebelgrenze: ${lampenNoetig(4)} Grenzlaternen müssen halten.`;
   const naechte = naechteNoetig(target), folge = naechte > 1 ? `, ${naechte} Nächte in Folge (${ringNaechte(s)}/${naechte})` : "";
-  if (s.ring >= 3) return n.grenze === "zu" ? `Halte Ring 3: ${lampenNoetig(3)} Laternen an seiner Front${folge}.` : "Geh durchs Tor zur Nebelgrenze.";
-  return `Öffne Ring ${s.ring + 1}: ${lampenNoetig(target)} Laternen müssen ${naechte > 1 ? `halten${folge}` : "in einer Nacht halten"}. Es ${front(s) === 1 ? "brennt" : "brennen"} ${front(s)}.`;
+  const stand = `${front(s)} von ${lampenNoetig(target)} Laternen brennen${folge}`;
+  if (s.ring >= 3) return n.grenze === "zu" ? `Ring 3 halten: ${stand}.` : "Geh durchs Tor zur Nebelgrenze.";
+  if (naechte === 1 && front(s) >= lampenNoetig(target)) return `Heute Nacht weicht der Nebel, wenn alle halten: ${stand}.`;
+  return `Ring ${s.ring + 1} öffnen: ${stand}.`;
 }
+
+/** The headline of each step. A step may bring its own. */
+const KURZ: Record<string, string> = {
+  verloren: "Letzthof ist verloren", werkstatt: "Geh in die Werkstatt", brauen: "Geh an die Werkbank", unterwegs: "Bleib auf den Steinen",
+  frist: "Heute läuft eine Frist ab", pfad: "Ein Weg in den Nebel", "zettel-pfahl": "Geh zu einem Laternenpfahl", uebergeben: "Hilf jemandem damit",
+  "zettel-fehlt": "Hol Nachschub", zettel: "Brau das Licht vom Zettel", laterne: "Prüf deine Fläschchen am Pfahl", "laterne-brauen": "Brau ein Licht gegen den Nebel",
+  probieren: "Brau weiter", notizbuch: "Schau ins Notizbuch", "grenze-halten": "Halt die Grenze", "mehr-laternen": "Noch mehr Laternen", "grenze-weg": "Geh durchs Tor",
+  "neue-front": "Ein anderer Nebel", garten: "Säe ein Beet", kodex: "Schreib das Gesetz auf", raetsel: "Ein Rätsel im Notizbuch", theorie: "Schreib eine Vermutung auf",
+  anliegen: "Hilf den Leuten", laternen: "Brenn mehr Laternen", warten: "Warte auf den Morgen",
+};
+const ORT: Record<string, Ort> = {
+  werkstatt: { platz: "werkstatt" }, brauen: { station: "werkbank" }, "zettel-pfahl": { platz: "laterne" }, laterne: { platz: "laterne" }, zettel: { station: "werkbank" },
+  "laterne-brauen": { station: "werkbank" }, probieren: { station: "werkbank" }, garten: { platz: "beet" }, "grenze-weg": { platz: "tor" }, "neue-front": { platz: "laterne" },
+};
 
 /** The single most useful next step. `where` is where the keeper stands. */
 export function naechsterSchritt(s: RunState, c: GameContent | null, where: "werkstatt" | "dorf" | "garten"): Schritt {
+  const r = schritt(s, c, where);
+  return { ...r, kurz: r.kurz ?? KURZ[r.id] ?? "Dein nächster Schritt", ...(r.ort || ORT[r.id] ? { ort: r.ort ?? ORT[r.id]! } : {}) };
+}
+
+/** Does this bottle settle this open request, as far as the keeper can know (a known sign, strong enough)? */
+export function hilftSicher(s: RunState, c: GameContent, r: ActiveRequest, p: Pick<Potion, "effect" | "potency">): boolean {
+  const q = r.status === "open" ? requestOf(c, r) : undefined;
+  return !!q && !!p.effect && s.knownEffects.includes(p.effect) && q.needs.anyOf.includes(p.effect as never) && p.potency >= q.needs.minPotency && (!q.journey || !!r.journeyDone);
+}
+
+/**
+ * The first person to help, with the light the keeper can already brew: only before any request was done, and only a
+ * request this light really settles (the first bottle handed over must not fail for a rule nobody has told yet).
+ */
+function ersteHilfe(s: RunState, c: GameContent): { wer: string; name: string; mit: Potion | null; jetzt: boolean } | null {
+  if (s.requests.some((r) => r.status === "done") || !s.knownEffects.includes("ward")) return null;
+  const da = s.potions.filter((p) => p.effect === "ward");
+  const fuel = s.lamps.find((l) => l.ring === s.ring && l.fuel.effect === "ward" && l.fuel.name !== "Des Meisters Licht")?.fuel;
+  for (const p of [...da, ...(fuel ? [fuel] : [])]) {
+    const r = s.requests.find((x) => hilftSicher(s, c, x, p) && !requestOf(c, x)!.constraints.some((k) => k.kind === "useAt") && checkNeeds(s, requestOf(c, x)!, p, "any").ok);
+    if (r) return { wer: r.villager, name: villagerOf(c, r.villager)?.name.split(" ")[0] ?? "Jemand", mit: da.includes(p) ? p : null, jetzt: banntJetzt(s, p.exp) };
+  }
+  return null;
+}
+
+function schritt(s: RunState, c: GameContent | null, where: "werkstatt" | "dorf" | "garten"): Roh {
   const z = ziel(s);
   const d = day(s);
   const done = s.requests.some((r) => r.status === "done");
   const signed = s.potions.filter((p) => p.sign);
   const open = s.requests.filter((r) => r.status === "open");
-  if (s.lost) return { id: "verloren", ziel: z, tipp: "Letzthof ist verloren. Das Lehrbuch bleibt für die nächste Welt." };
-  if (!s.facts.length && where !== "werkstatt") return { id: "werkstatt", ziel: z, tipp: "Geh in die Werkstatt: die Tür in der Mitte des Platzes, dort E drücken (oder hinklicken)." };
-  if (!s.facts.length) return { id: "brauen", ziel: z, tipp: "Geh an die Werkbank (hinten an der Wand) und drück E. Klick zwei, drei Zutaten an, dann Brauen." };
+  if (s.lost) return { id: "verloren", ziel: z, tipp: "Das Lehrbuch bleibt für die nächste Welt." };
+  if (!s.facts.length && where !== "werkstatt") return { id: "werkstatt", ziel: z, tipp: "Die Tür am großen Haus auf dem Platz. Drück davor E oder klick sie an." };
+  if (!s.facts.length) return { id: "brauen", ziel: z, tipp: s.zettel ? "Dort liegt der Zettel des alten Meisters. Leg ihn auf und brau, was darauf steht." : "Sie steht hinten an der Wand. Klick zwei, drei Zutaten an, dann „Brauen“." };
   if (s.journey) {
     const ar = s.requests.find((r) => r.id === s.journey!.requestId);
     const rq = ar && c?.requests.find((x) => x.id === ar.request);
     const ziel = s.journey.requestId === GRENZE_ID ? "zur Nebelgrenze" : rq?.journey?.nameTo ?? "zum Ziel";
     const done = !!ar?.journeyDone || (s.journey.requestId === GRENZE_ID && nebelOf(s).grenze === "kompass");
-    return { id: "unterwegs", ziel: z, tipp: done
-      ? "Am Ziel warst du. Zurück geht es über die Steine zum Tor (E am Tor)."
-      : `Du bist unterwegs ${ziel}. Bleib auf den Steinen: Daneben wartet der Nebel. Was am Wegrand liegt, hebst du mit E auf. Am Ziel drückst du E.` };
+    return done ? { id: "unterwegs", kurz: "Zurück zum Tor", ziel: z, tipp: "Am Ziel warst du. Geh über die Steine zurück nach Letzthof." }
+      : { id: "unterwegs", ziel: z, tipp: `Du gehst ${ziel}. Neben den Steinen wartet der Nebel. Was am Weg liegt, hebst du mit E auf.` };
   }
   const urgent = open.find((r) => r.deadline !== null && r.deadline <= d);
   if (urgent) {
     const who = (c && villagerOf(c, urgent.villager)?.name) ?? "Jemand";
-    return { id: "frist", ziel: z, tipp: `${who} braucht heute noch Hilfe (Q). Läuft die Frist ab, steigt der Nebel.` };
-  }
-  const pfad = open.find((r) => !r.journeyDone && c?.requests.find((x) => x.id === r.request)?.journey);
-  if (pfad && (zaehlerOf(s).journeys ?? 0) === 0 && s.potions.some((p) => !!p.sign)) {
-    const who = (c && villagerOf(c, pfad.villager)?.name) ?? "Jemand";
-    return { id: "pfad", ziel: z, tipp: `${who} schickt dich in den Nebel. Im Anliegen (Q) auf „Aufbrechen“, dann durchs Tor. Bleib auf den Steinen: Wer daneben tritt, muss kämpfen. Nimm Fläschchen mit Zeichen mit, sie sind deine Waffen. Am Ziel wartet ein Wächter; du kannst jederzeit fliehen und wiederkommen.` };
+    return { id: "frist", ziel: z, tipp: `${who} braucht heute noch Hilfe (Q). Läuft die Frist ab, steigt der Nebel.`, ort: { person: urgent.villager } };
   }
   const night = phase(s) === "dusk" || phase(s) === "night";
-  const needed = lampenNoetig(lampenRing(s));
-  const nachZettel = zettelFlasche(s);
-  if (nachZettel && !s.lamps.some((l) => l.ring === s.ring && l.fuel.name !== "Des Meisters Licht")) return { id: "zettel-pfahl", ziel: z, tipp: `„${nachZettel.name}“ ist nach dem Zettel gebraut. Bring es zu einem Laternenpfahl am Rand (E): Dort steht, ob es heute Nacht hält. Wenn nicht, sagt dir der Pfahl, welche verwischte Menge du ändern musst.` };
-  if (!done && signed.length && open.length && s.knownEffects.length === 0) return { id: "uebergeben", ziel: z, tipp: "Du hast ein Fläschchen mit Zeichen. Lies die Anliegen (Q) und gib es jemandem, dessen Leiden dazu passen könnte: Wirkt es, lernst du das Zeichen. Oder zeig es an einem Laternenpfahl am Rand (E): Ein Bann gibt sich dort zu erkennen." };
+  const needed = lampenNoetig(lampenRing(s)), fehlen = needed - front(s);
   const ownLit = (zaehlerOf(s).lampsLit ?? 0) > 0;
   const zettel = zettelAktiv(s);
   const ownFront = s.lamps.some((l) => l.ring === s.ring && l.fuel.name !== "Des Meisters Licht");
-  const fehlt = zettel && front(s) < needed
-    ? zettel.materials.find((m, j) => have(s, m, zettel.processes?.[j] ?? "none") < (zettel.doses?.[j] ?? 1)) : undefined;
-  if (fehlt) {
-    const mat = s.world.materials.find((m) => m.id === fehlt);
-    const name = mat?.name ?? fehlt;
-    const growing = s.beds.some((b) => b.material === fehlt);
-    return { id: "zettel-fehlt", ziel: z, tipp: mat?.plant
-      ? (growing ? `Dir geht ${name} aus. Im Garten wächst schon welches nach; bis dahin hilft Nachfragen und Probieren.`
-        : (s.stock[fehlt] ?? 0) > 0 ? `Dir geht ${name} aus, und der Zettel braucht es. Säe den Rest im Garten (südlich vom Platz): Nach ${BALANCE.growDays} Tagen erntest du ${BALANCE.harvest}.`
-        : `${name} ist alle, und der Zettel braucht es. Morgen früh wächst am Zaun ein Schössling: Säe ihn im Garten (südlich vom Platz).`)
-      : `Dir geht ${name} aus, und der Zettel braucht es. Hol Nachschub am Brunnen (E): Jeden Morgen liegt dort neues bereit.` };
+  // First help: the light just brewed for the lamp settles someone's trouble too
+  const hilfe = c && ownFront ? ersteHilfe(s, c) : null;
+  if (hilfe?.mit) return { id: "uebergeben", kurz: `Hilf ${hilfe.name}`, ziel: z, tipp: `„${hilfe.mit.name}“ bannt, und genau das hilft ${hilfe.name}. Rede mit ${hilfe.name} und übergib es.`, ort: { person: hilfe.wer } };
+  const zettelBraucht = (m: string, p: Process) => zettel!.materials.reduce((n, x, k) => n + (x === m && (zettel!.processes?.[k] ?? "none") === p ? zettel!.doses?.[k] ?? 1 : 0), 0);
+  const knapp = zettel?.materials.find((m, j) => { const p = zettel.processes?.[j] ?? "none"; return have(s, m, p) < zettelBraucht(m, p); });
+  // The note wants something ground or burnt, and it is there raw: that is work at a station, not a trip to the well
+  const roh = zettel && fehlen > 0 ? zettel.materials.map((m, j) => ({ m, p: zettel.processes?.[j] ?? ("none" as Process) }))
+    .find(({ m, p }) => p !== "none" && have(s, m, p) < zettelBraucht(m, p) && (s.stock[m] ?? 0) >= zettelBraucht(m, p) - have(s, m, p) && !s.pending.some((x) => x.material === m)) : undefined;
+  const geraet = roh && STATIONEN.find((x) => x.process === roh.p && usable(x.id, s.ring));
+  if (hilfe?.jetzt && zettel && !knapp) return { id: "nachbrauen", kurz: "Brau das Licht noch einmal", ziel: z, tipp: `Was den Nebel bannt, hilft auch ${hilfe.name}. Auf dem Zettel stehen jetzt die richtigen Mengen.`, ort: { station: "werkbank" } };
+  const pfad = open.find((r) => !r.journeyDone && c?.requests.find((x) => x.id === r.request)?.journey);
+  // In some worlds the light shows its sign only at certain hours: the lamp held, but the bottle looked dead
+  const stumm = !done && zettel && !knapp && !s.knownEffects.includes("ward") ? s.lamps.find((l) => l.ring === s.ring && l.fuel.name !== "Des Meisters Licht" && l.fuel.effect !== "ward")?.fuel : undefined;
+  const zeigt = stumm && zettel ? s.potions.find((p) => p.effect === "ward" && passt(zettel, p.exp)) : undefined;
+  if (zeigt) return { id: "zettel-pfahl", kurz: "Halt es an den Laternenpfahl", ziel: z, tipp: `„${zeigt.name}“ trägt jetzt ein Zeichen. Am Pfahl erfährst du, was es bedeutet.` };
+  if (stumm && banntJetzt(s, stumm.exp)) return { id: "nachbrauen", kurz: "Brau das Licht noch einmal", ziel: z, ort: { station: "werkbank" },
+    tipp: `Deine Laterne hält, aber „${stumm.name}“ trug kein Zeichen dafür. Manches wirkt nur zu bestimmten Stunden. Vielleicht jetzt?` };
+  const nachZettel = zettelFlasche(s);
+  if (nachZettel && !ownFront) return { id: "zettel-pfahl", ziel: z, tipp: `Bring „${nachZettel.name}“ zu einem Pfahl am Dorfrand. Dort steht, ob es den Nebel heute Nacht hält.` };
+  if (!done && signed.length && open.length && s.knownEffects.length === 0) return { id: "uebergeben", ziel: z, tipp: "Lies die Anliegen (Q) und gib dein Fläschchen jemandem, zu dessen Leiden das Zeichen passen könnte. Wirkt es, kennst du das Zeichen." };
+  const fuerHeute = zettel && ownFront && fehlen > 0 ? s.potions.find((p) => s.vessels.some((f) => lampTest(s, p, f))) : undefined;
+  const nochN = `Noch ${fehlen} ${fehlen === 1 ? "Laterne" : "Laternen"}`;
+  if (fuerHeute) return { id: "mehr-laternen", kurz: nochN, ziel: z, tipp: `„${fuerHeute.name}“ hält heute Nacht. Zünd damit an einem Pfahl die nächste an.`, ort: { platz: "laterne" } };
+  // Not before the first own lamp and the first person helped, and lamps for tonight come first: one thing at a time
+  if (pfad && (ownLit || !zettel) && (done || d >= 2) && (fehlen <= 0 || !zettel || d >= 3) && (zaehlerOf(s).journeys ?? 0) === 0 && s.potions.some((p) => !!p.sign)) {
+    const who = (c && villagerOf(c, pfad.villager)?.name.split(" ")[0]) ?? "Jemand";
+    return { id: "pfad", ziel: z, tipp: `Rede mit ${who} und wähl „Aufbrechen“. Fläschchen mit Zeichen sind draußen deine Waffen. Fliehen kannst du jederzeit.`, ort: { person: pfad.villager } };
   }
+  if (roh && geraet && !(roh.p === "moonlight" && phase(s) !== "night")) {
+    const name = s.world.materials.find((m) => m.id === roh.m)?.name ?? roh.m;
+    return { id: "verarbeiten", kurz: `${name} ${geraet.hint.split(",")[0]}`, ziel: z, ort: { station: geraet.id }, tipp: `Der Zettel will ${name} nicht roh. Das geht in der Werkstatt (${geraet.name}). Mach gleich ein paar Löffel auf Vorrat.` };
+  }
+  if (zettel && fehlen > 0 && !s.vessels.includes(zettel.vessel) && s.ring > 0) return { id: "gefaess", kurz: `Kauf: ${vesselById(zettel.vessel).name}`, ziel: z, ort: { platz: "kraemer" }, tipp: `Das Licht vom Zettel braucht dieses Gefäß. Am Krämerstand kostet es ${vesselById(zettel.vessel).price} Münzen.` };
+  if (zettel && fehlen > 0 && knapp) {
+    const mat = s.world.materials.find((m) => m.id === knapp);
+    const name = mat?.name ?? knapp;
+    const growing = s.beds.some((b) => b.material === knapp);
+    if (mat?.plant) return { id: "zettel-fehlt", kurz: growing ? "Im Garten wächst Nachschub" : `Säe ${name}`, ziel: z, ort: { platz: "beet" }, tipp: growing ? `${name} geht dir aus. Bis zur Ernte: Hilf den Leuten und probier andere Zutaten.`
+      : (s.stock[knapp] ?? 0) > 0 ? `${name} geht dir aus, und der Zettel braucht es. Säe den Rest im Garten südlich vom Platz: Nach ${BALANCE.growDays} Tagen erntest du ${BALANCE.harvest}.`
+      : `${name} ist alle, und der Zettel braucht es. Morgen früh wächst am Zaun ein Schössling: Säe ihn im Garten südlich vom Platz.` };
+    if ((s.sources[knapp] ?? 0) > 0) return { id: "zettel-fehlt", ziel: z, tipp: `${name} geht dir aus, und der Zettel braucht es. Am Brunnen liegt welches.`, ort: { platz: "brunnen" } };
+    // Nothing more to fetch today: the rest of the day is free, and the night can be waited out
+    if (night && ownFront) return { id: "warten", ziel: z, tipp: `Im Morgengrauen liegt am Brunnen wieder ${name}. Mit „Bis zum Morgen“ oben (Z) vergeht die Nacht.` };
+  }
+  if (zettel && ownFront && fehlen <= 0 && night && s.ring <= 1) return { id: "warten", ziel: z, tipp: "Alle Laternen brennen. Mit „Bis zum Morgen“ oben (Z) vergeht die Nacht." };
   if (zettel && !ownFront && (s.ring > 0 || !ownLit)) {
     const left = s.lamps.find((l) => l.fuel.name === "Des Meisters Licht")?.nightsLeft ?? 0;
-    const brennt = s.ring === 0 && meisterBrennt(s) ? ` Seine Laterne brennt noch ${left} ${left === 1 ? "Nacht" : "Nächte"}.` : "";
+    const brennt = s.ring === 0 && meisterBrennt(s) ? ` Die Laterne des Meisters brennt noch ${left} ${left === 1 ? "Nacht" : "Nächte"}.` : "";
     const wer = zettel.von ? `Zettel von ${zettel.von}` : "Zettel des Meisters";
-    return { id: "zettel", ziel: z, tipp: `${wer}: ${zettelText(s)} Brau es nach (an der Werkbank: „Zettel auflegen“), probier die Mengen, und prüf die Fläschchen am Laternenpfahl (E).${brennt}` };
+    const probiert = zettel.doses?.some((x) => x == null) && s.facts.some((f) => passt(zettel, f.exp));
+    return { id: "zettel", ziel: z, tipp: (probiert ? "Die Mengen stimmten noch nicht. Ändere an der Werkbank eine verwischte Menge und brau noch einmal." : `${wer}: ${zettelText(s)}`) + brennt };
   }
+  if (zettel && ownFront && !knapp && fehlen > 0) return { id: "mehr-laternen", kurz: nochN, ziel: z, tipp: `Wenn ${needed} in derselben Nacht halten, weicht der Nebel. Brau das Licht vom Zettel nach.`, ort: { station: "werkbank" } };
   if (!s.lamps.some((l) => l.fuel.name !== "Des Meisters Licht") && !ownLit && (night || d >= 2 || s.fog >= 3)) return s.potions.length
-    ? { id: "laterne", ziel: z, tipp: "Der Nebel steigt jede Nacht. Geh zu einem Laternenpfahl am Rand (E) und prüf deine Fläschchen: Dort steht, ob eins gegen die Nebelfront halten wird. Nur ein bannendes Fläschchen mit Zeichen hält." }
-    : { id: "laterne-brauen", ziel: z, tipp: "Der Nebel steigt jede Nacht. Brau Fläschchen, bis welche ein Zeichen tragen, und prüf sie an einem Laternenpfahl am Rand (E). Nur ein bannendes Gebräu hält den Nebel." };
-  if (!done && !signed.length && s.facts.length < 8) return { id: "probieren", ziel: z, tipp: "Brau weiter mit anderen Zutaten, Mengen und Reihenfolgen. Nur ein Fläschchen mit einem Zeichen wirkt bei den Leuten." };
-  if (!done && signed.length && open.length) return { id: "uebergeben", ziel: z, tipp: "Du hast ein Fläschchen mit Zeichen. Lies die Anliegen (Q) und gib es jemandem, dessen Leiden dazu passen könnte. Wirkt es, lernst du das Zeichen." };
-  if (!done && !signed.length) return { id: "notizbuch", ziel: z, tipp: "Noch kein Zeichen? Schau ins Notizbuch (N): Welche Zutat macht was? Probier Paare, die sich ähnlich anfühlen." };
+    ? { id: "laterne", ziel: z, tipp: "Der Nebel steigt jede Nacht. Am Laternenpfahl am Dorfrand steht, ob eins deiner Fläschchen ihn hält." }
+    : { id: "laterne-brauen", ziel: z, tipp: "Der Nebel steigt jede Nacht. Brau, bis ein Fläschchen ein Zeichen trägt, und prüf es an einem Laternenpfahl." };
+  if (!done && !signed.length && s.facts.length < 8) return { id: "probieren", ziel: z, tipp: "Andere Zutaten, andere Mengen, andere Reihenfolge. Nur ein Fläschchen mit Zeichen hilft den Leuten." };
+  if (!done && signed.length && open.length) return { id: "uebergeben", ziel: z, tipp: "Lies die Anliegen (Q) und gib dein Fläschchen jemandem, zu dessen Leiden das Zeichen passen könnte. Wirkt es, kennst du das Zeichen." };
+  if (!done && !signed.length) return { id: "notizbuch", ziel: z, tipp: "Welche Zutat macht was? Probier Paare, die sich ähnlich anfühlen (N)." };
   if (lampenRing(s) >= 4 && front(s) >= needed && !nebelOf(s).erinnert) {
     const n = nebelOf(s).grenzeNaechte, soon = s.lamps.filter((l) => l.ring >= 4 && l.nightsLeft <= 1).length;
     return { id: "grenze-halten", ziel: z, tipp: `Die Grenzlaternen halten (${n} von ${NEBEL.grenzeNaechte} Nächten in Folge). Reißt die Reihe, beginnt sie von vorn.${soon ? ` ${soon === 1 ? "Eine Laterne erlischt" : `${soon} Laternen erlöschen`} nach dieser Nacht: brenn rechtzeitig nach.` : ""}` };
   }
-  if (front(s) < needed && s.lamps.length && night) return { id: "mehr-laternen", ziel: z, tipp: `Erst ${front(s)} von ${needed} Laternen brennen an der Front. Am Pfahl siehst du, welches Fläschchen halten wird; was einmal hält, kannst du nachbrauen.` };
+  if (front(s) < needed && s.lamps.length && night) return { id: "mehr-laternen", ziel: z, tipp: `Erst ${front(s)} von ${needed} brennen. Was einmal hielt, kannst du nachbrauen.` };
   if (nebelOf(s).grenze === "offen" && !s.journey) return { id: "grenze-weg", ziel: z, tipp: "Hinter dem Tor beginnt der Grenzpfad. An seinem Ende wacht der Nebelkern über den Nebelkompass. Nimm starke Fläschchen mit, am besten welche mit bekannter Wirkung; fliehen kannst du jederzeit." };
-  if (s.ring >= 1 && lampenRing(s) <= 3 && front(s) < needed && !s.lamps.some((l) => l.ring === lampenRing(s))) return { id: "neue-front", ziel: z, tipp: `An diesem Ring ist der Nebel anders. Was am letzten hielt, hält hier selten. Am Laternenpfahl (E) steht oben, woraus diese Front gemacht ist, und darunter für jedes deiner Fläschchen, ob es heute Nacht hält. Ein Bann muss genau dagegen stehen.` };
+  if (s.ring >= 1 && lampenRing(s) <= 3 && front(s) < needed && !s.lamps.some((l) => l.ring === lampenRing(s))) return { id: "neue-front", ziel: z, tipp: `Was am letzten Ring hielt, hält hier selten. Am Laternenpfahl steht, woraus diese Front gemacht ist und welches Fläschchen dagegen hält.` };
   const seeds = s.world.materials.filter((m) => m.plant && (s.stock[m.id] ?? 0) > 0);
-  if (seeds.length && s.beds.some((b) => !b.material)) return { id: "garten", ziel: z, tipp: "Im Garten (südlich vom Platz) liegt ein Beet leer. Säen bringt Nachschub an Zutaten." };
+  if (seeds.length && s.beds.some((b) => !b.material)) return { id: "garten", ziel: z, tipp: "Im Garten südlich vom Platz liegt ein Beet leer. Säen bringt Nachschub." };
   const reif = s.theories.some((t) => { const r = theoryStatus(s, t); return r.status === "bewiesen" && !!r.lawId && !s.codex.includes(r.lawId); });
   if (reif) return { id: "kodex", ziel: z, tipp: "Eine deiner Theorien ist bewiesen und ein Gesetz dieser Welt. Schreib sie im Notizbuch (N) in den Kodex: Das drängt den Nebel zurück und macht deine Vorhersagen genauer." };
   const offen = s.codex.length < 2 ? raetsel(s)[0] : undefined;

@@ -1,0 +1,56 @@
+/* The first days (src/game/einfuehrung.ts) and the phone's reach: books that appear one by one, the brew bar, short notes. */
+.hotbar .slot[hidden],.book-tabs button[hidden] {display:none}
+.hotbar .slot.neu::after {content:"Neu";position:absolute;top:calc(var(--u) * -5);right:calc(var(--u) * -3);padding:0 calc(var(--u) * 2);background:var(--tinte-rot);color:var(--papier);
+  font:calc(var(--t) * 5)/1.5 var(--pix);box-shadow:0 var(--u) 0 rgba(0,0,0,.4);animation:neu-buch 1.2s steps(2) infinite}
+@keyframes neu-buch {50% {transform:translateY(calc(var(--u) * -1))}}
+@media (prefers-reduced-motion:reduce) {.hotbar .slot.neu::after {animation:none}}
+/* Weather, moon and the pace of time wait until a lamp of one's own burns */
+.noch-tag :is(.hud-wetter,.speed-button) {display:none}
+.lf-ring {margin-top:calc(var(--u) * 3)!important;padding-top:calc(var(--u) * 2);border-top:var(--u) dashed rgba(60,40,15,.3);font-size:calc(var(--t) * 5.5)}
+
+.lf-schritte li.neu {color:var(--tinte-gruen)}
+#panel .step select.verwischt {color:var(--tinte-rot);box-shadow:inset 0 calc(var(--u) * -1) 0 var(--tinte-rot)}
+#panel .verwischt-hinweis {color:var(--tinte-rot)}
+/* News over an open page: on the empty head of the page, not on the text at its foot */
+body:has(#panel:not([hidden])) #toast {left:auto;right:calc(var(--u) * 70);top:calc(var(--u) * 34);bottom:auto}
+#panel .result .wohin {color:var(--tinte-gruen);font-family:var(--pix)}
+
+/* The brew bar: phones only, stuck to the bottom of the page while the vessel is further down */
+.brau-leiste {display:none}
+@media (max-width:799px),(max-height:500px) {
+  #panel .brau-leiste {display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u) * 4);position:sticky;bottom:0;z-index:2;margin:calc(var(--u) * 4) calc(var(--u) * -2) 0;padding:calc(var(--u) * 3) calc(var(--u) * 4);
+    background:var(--papier);border-top:var(--u) solid var(--tinte)}
+  #panel .brau-leiste .small {min-width:0;line-height:1.25}
+  #panel .brau-leiste button {flex:none;margin:0}
+  /* the bar carries the button: the one inside the vessel would be a second */
+  #panel .bench:has(.brau-leiste) .mixing button[data-control=brew] {display:none}
+  /* news lie flat: across the page head while a page is open, above the walking pad else */
+  #toast {left:calc(var(--u) * 3);right:calc(var(--u) * 3);top:auto;bottom:calc(var(--u) * 88);width:auto;align-items:stretch;gap:calc(var(--u) * 2)}
+  body:has(#panel:not([hidden])) #toast {left:calc(var(--u) * 3);right:calc(var(--u) * 3);top:calc(var(--u) * 3);bottom:auto;width:auto;align-items:stretch;gap:calc(var(--u) * 2)}
+  #toast>div {width:auto;font-size:calc(var(--t) * 5.5);padding:calc(var(--u) * 2) calc(var(--u) * 4);line-height:1.25}
+  #toast>div:nth-last-child(n+3) {display:none}
+}
+
+/* Several steps done at once: one per line */
+#toast>div {white-space:pre-line}
+
+/* Talk with the right bottle in hand: the plea first, without repeating who is speaking */
+#panel .gespraech .requests .person-head :is(.bildnis-rahmen,.bildnis-rahmen + div) {display:none}
+#panel .gespraech .requests .person-head {justify-content:flex-end;min-height:0;margin:0}
+#panel .gespraech .requests>[hidden], #panel .gespraech .requests[hidden] {display:none}
+#panel .gespraech.bitte-zuerst {grid-template-areas:"kopf verlauf" "kopf anliegen" "kopf themen"}
+#panel .gespraech .requests {grid-area:anliegen}
+@media (max-width:799px),(max-height:500px) {
+  #panel .gespraech.bitte-zuerst {grid-template-areas:"kopf" "verlauf" "anliegen" "themen"}
+  #panel .lamp-fuel {flex-wrap:wrap}
+  #panel .lamp-fuel .lamp-fuel-text {flex:1 1 100%}
+}
+@media (min-width:800px) and (min-height:501px) {
+  #panel .gespraech .requests .card {position:relative}
+  #panel .gespraech .requests .person-head {position:absolute;right:calc(var(--u) * 6);top:calc(var(--u) * 4)}
+}
+#panel .stock-list {grid-template-columns:repeat(auto-fill,minmax(calc(var(--u) * 54),1fr))}
+/* A mouse and keys need no walking pad, and the books lie on top of it */
+@media (min-width:800px) and (min-height:501px) and (pointer:fine) {.world-controls.expedition {display:none}}
+/* Help headings: ink on paper, not lamp green */
+.seite .seite-page p.stichwort strong {color:#8a2318}

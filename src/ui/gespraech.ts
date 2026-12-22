@@ -3,9 +3,11 @@ import "./gespraech.css";
 import { BALANCE } from "../game/balance.ts";
 import { braucht, chronik, faeden, gerufen, geheimnisStand, reden, themen, vertrauenWort, type Antwort } from "../game/gespraech.ts";
 import { whereAt } from "../dorf/routine.ts";
+import { hilftSicher } from "../game/leitfaden.ts";
 import { phase, villagerOf } from "../game/run.ts";
 import { button, card, details, empty, h, heading, meter } from "./dom.ts";
 import { icon } from "./icons.ts";
+import { istNeu } from "../game/einfuehrung.ts";
 import { ausdruckNach, beimGruss, bildnis, type Ausdruck } from "./gesicht.ts";
 import type { View } from "./views.ts";
 import { SZENEN, szenenStand } from "../game/szenen.ts";
@@ -20,6 +22,8 @@ export class Gespraech {
   /** Who the keeper is talking to (for the goodbye when walking away). */
   get mit(): string | null { return this.wer; }
   private verlauf: Antwort[] = [];
+  /** Helped in this talk. */
+  private geholfen: string | null = null;
   /** The face after the last answer (null: the one they greet with), and whether it has just changed. */
   private gesicht: Ausdruck | null = null;
   private zuletzt: Ausdruck | null = null;
@@ -28,10 +32,11 @@ export class Gespraech {
   beginne(villagerId: string, auftakt: readonly Antwort[]) {
     this.wer = villagerId;
     this.verlauf = [...auftakt];
+    this.geholfen = null;
     this.gesicht = this.zuletzt = null;
   }
 
-  render(v: View, anliegen: (v: View, focus: string) => HTMLElement): HTMLElement {
+  render(v: View, anliegen: (v: View, focus: string, antwort: (zeilen: string[], ok: boolean) => void) => HTMLElement): HTMLElement {
     const { g } = v, s = g.s, c = g.c;
     const def = this.wer ? villagerOf(c, this.wer) : undefined;
     const vs = this.wer ? s.villagers.find((x) => x.id === this.wer) : undefined;
@@ -47,7 +52,8 @@ export class Gespraech {
       does ? h("p", "small dim", "Gerade: " + does) : null,
     );
     const verlauf = h("div", "speech gespraech-verlauf", ...this.verlauf.flatMap((a) => a.zeilen.map((z) => { const el = zeile(z); el.classList.add("k-" + a.kind); return el; })));
-    const liste = themen(s, c, def.id);
+    // First days: only what can be asked now, not what is still missing for the rest
+    const liste = themen(s, c, def.id).filter((t) => t.offen || !istNeu(s));
     const knöpfe = h("div", "themen", ...liste.map((t) => h("div", "thema",
       button(t.label, () => {
         const a = reden(s, c, def.id, t.id);
@@ -59,7 +65,19 @@ export class Gespraech {
         box?.lastElementChild?.scrollIntoView({ block: "nearest" });
       }, { disabled: !t.offen, key: "thema-" + t.id }),
       !t.offen && t.warum ? h("span", "small dim", t.warum) : null)));
-    return h("section", "gespraech", heading("Gespräch"), kopf, verlauf, knöpfe, anliegen(v, def.id));
+    const bitte = anliegen(v, def.id, (zeilen, ok) => {
+      this.verlauf = [{ zeilen: ["Du gibst dein Fläschchen her."], kind: "info" }, { zeilen, kind: ok ? "win" : "danger" }];
+      this.gesicht = ok ? "freundlich" : "zorn";
+      if (ok) this.geholfen = def.id;
+      requestAnimationFrame(() => document.querySelector(".gespraech-verlauf")?.scrollIntoView({ block: "nearest" }));
+    });
+    // Who was just helped does not want "nothing" from you: the thanks stand alone
+    if (this.geholfen === def.id && !s.requests.some((r) => r.status === "open" && r.villager === def.id)) bitte.hidden = true;
+    // With the right bottle in hand the plea comes before the small talk
+    const passend = s.requests.some((r) => r.status === "open" && r.villager === def.id && s.potions.some((p) => hilftSicher(s, c, r, p)));
+    const root = h("section", "gespraech" + (passend ? " bitte-zuerst" : ""), heading("Gespräch"), kopf, verlauf);
+    root.append(...(passend ? [bitte, knöpfe] : [knöpfe, bitte]));
+    return root;
   }
 }
 
@@ -69,9 +87,10 @@ export function chronikBuch(v: View): HTMLElement {
   const stand = geheimnisStand(s, c);
   const leute = chronik(s, c);
   const L = BALANCE.leute;
-  return h("section", "chronik", heading("Leute", `Geheimnisse: ${stand.known} von ${stand.total}. Hilf den Leuten, rede jeden Tag mit ihnen, und sieh hin, was sie zu welcher Stunde tun.`),
+  return h("section", "chronik", heading("Leute", istNeu(s) && !stand.known ? "Wer dir vertraut, erzählt mehr. Hilf den Leuten und rede jeden Tag mit ihnen." : `Geheimnisse: ${stand.known} von ${stand.total}. Hilf den Leuten, rede jeden Tag mit ihnen, und sieh hin, was sie zu welcher Stunde tun.`),
     (() => {
       const fs = faeden(s, c);
+      if (!stand.known && !fs.some((f) => f.known)) return null; // threads mean nothing before the first secret
       const ganz = fs.filter((f) => f.ganz).length;
       return card(h("h3", "", `Fäden ${ganz}/${fs.length}`), h("p", "small dim", "Manche Geheimnisse gehören zusammen. Kennst du alle Teile, fügt sich ein Faden."),
         ...(() => { const n = fs.filter((f) => !f.ganz && !f.known && !f.gross).length; return n > 1 ? [h("p", "small dim", `${n} Fäden, von denen du noch keinen Teil kennst.`)] : []; })(),
@@ -91,7 +110,7 @@ export function chronikBuch(v: View): HTMLElement {
       if (e.gabe) node.append(h("p", "small hilft", `Hat etwas für dich. Rede mit ${e.name.split(" ")[0]}.`));
       const known = e.geheimnisse.filter((x) => x.known);
       const offen = e.geheimnisse.length - known.length;
-      node.append(h("h4", "", `Geheimnisse ${known.length}/${e.geheimnisse.length}`));
+      if (stand.known) node.append(h("h4", "", `Geheimnisse ${known.length}/${e.geheimnisse.length}`));
       for (const k of known) node.append(h("p", "small geheimnis", k.text));
       for (const f of e.folgen) node.append(h("p", "small hilft", `Da steckt noch etwas drin. Im Gespräch: „${f}“ (${braucht(L.folgeAb)}).`));
       for (const sp of e.spuren) node.append(h("p", "small spur", `Gesehen: ${sp} Was hat das zu bedeuten? (Fragen ${braucht(L.gesehenAb)})`));
@@ -101,7 +120,7 @@ export function chronikBuch(v: View): HTMLElement {
       for (const a of e.ahnungen) node.append(h("p", "small spur", a));
       if (e.behauptung) node.append(h("p", "small " + (e.behauptung.gestanden ? "dim" : e.behauptung.gelogen ? "danger" : ""),
         `Behauptet: „${e.behauptung.text}“ ` + (e.behauptung.gestanden ? "(Hat es zugegeben.)" : e.behauptung.gelogen ? `(Gelogen. Halt es vor, ${braucht(L.beichteAb)}.)` : "")));
-      if (offen && !e.spuren.length) node.append(h("p", "small dim", offen === 1 ? "Da ist noch etwas." : `Da ist noch mehr. ${offen} Dinge.`));
+      if (stand.known && offen && !e.spuren.length) node.append(h("p", "small dim", offen === 1 ? "Da ist noch etwas." : `Da ist noch mehr. ${offen} Dinge.`));
       if (e.hinweise.length) node.append(details(`Über die Magie (${e.hinweise.length})`, e.hinweise.map((x) => h("p", "small " + (x.urteil === "falsch" ? "danger" : x.urteil === "wahr" ? "hilft" : ""), x.text + (x.urteil === "wahr" ? " ✓ stimmt" : x.urteil === "halb" ? " ✓ stimmt, aber nur halb" : x.urteil === "falsch" ? " ✗ stimmt so nicht" : "")))));
       if (e.gehoert.length) node.append(details(`Gehört (${e.gehoert.length})`, e.gehoert.map((x) => h("p", "small", x))));
       const reden = SZENEN.filter((x) => lauschen?.gehoert.includes(x.id) && x.wer.some((w) => `bewohner:${w}` === e.id));

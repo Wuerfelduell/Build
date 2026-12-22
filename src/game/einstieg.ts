@@ -14,7 +14,7 @@ import { stream } from "../magic/rng.ts";
 import type { EffectId, Experiment, Heat, Phase, Process } from "../magic/types.ts";
 import { HEAT_LABEL, PROCESS_LABEL } from "../magic/index.ts";
 import { EFFECTS } from "../magic/grammar/effects.ts";
-import { advance, buyVessel, day, doBrew, gather, harvest, lightLamp, log, plant, matName, newRun, potionLike, vesselKauf, type Lamp, type RunState } from "./run.ts";
+import { advance, buyVessel, conditions, day, doBrew, gather, harvest, lightLamp, log, plant, matName, newRun, potionLike, vesselKauf, type Lamp, type RunState } from "./run.ts";
 import type { GameContent } from "./content.ts";
 import { phaseOf } from "./clock.ts";
 import { have, processMaterial } from "./verarbeiten.ts";
@@ -72,11 +72,23 @@ export function rezeptFuer(s: RunState, ring: number): Experiment | null {
     if (!pool.length) pool = all.filter((e) => tier(e) && safe(e));
     if (pool.length) break;
   }
+  // Ring 0: a light that shows its ward at every hour, so a first brew at dawn is recognised at the lamp post too
+  if (ring === 0) { const bann = pool.filter((e) => immerBann(s, e, ring)); if (bann.length) pool = bann; }
   if (!pool.length) { const most = Math.max(...all.map(safeHours)); pool = all.filter((e) => safeHours(e) === most); }
   // Two or three ingredients make the best puzzle; one ingredient only leaves the amount to find
   const best = Math.min(...pool.map((e) => Math.abs(e.steps.length - 2.5)));
   const pick = pool.filter((e) => Math.abs(e.steps.length - 2.5) === best);
-  return stream(s.seed, ring === 0 ? "meister" : `zettel-${ring}`).pick(pick);
+  const rng = stream(s.seed, ring === 0 ? "meister" : `zettel-${ring}`);
+  if (ring > 0) return rng.pick(pick);
+  // The master's note keeps an amount to find, if any fuel allows it (see verwischt); a few tries are enough
+  const rest = [...pick], erste = rng.pick(rest);
+  for (let e = erste, n = 0; n < 40; n++) {
+    if (verwischt(s, e, 0).includes(null)) return e;
+    rest.splice(rest.indexOf(e), 1);
+    if (!rest.length) break;
+    e = rng.pick(rest);
+  }
+  return erste;
 }
 
 /** Hours of the day at which this fuel can be brewed without bursting, in every weather and moon its lamp faces. */
@@ -84,6 +96,13 @@ export function sichereStunden(s: RunState, e: Experiment, ring: number): Phase[
   const hours = ["dawn", "day", "dusk", "night"] as const;
   return hours.filter((phase) => lampNights(s.world, ring).every((n) => !brew(s.world, { ...e, cond: { ...n, phase } }, { ring }).backfire));
 }
+
+/** Would this brew show the ward if it were made now? (In some worlds a light wards only at certain hours.) */
+export const banntJetzt = (s: RunState, e: Experiment) => brew(s.world, { ...e, cond: conditions(s) }, { ring: s.ring }).effect?.id === "ward";
+
+/** Does this brew ward at every hour of a clear day (not only at night, when the lamp is judged)? */
+const immerBann = (s: RunState, e: Experiment, ring: number) =>
+  (["dawn", "day", "dusk", "night"] as const).every((phase) => brew(s.world, { ...e, cond: { ...e.cond, phase } }, { ring }).effect?.id === "ward");
 
 /** A ring opened: whoever came out of the fog remembers how they made light out there (rings 1-3). */
 export function ringZettel(s: RunState, von: string | null): string | null {
@@ -118,10 +137,9 @@ function zettelAus(s: RunState, exp: Experiment, ring: number, von?: string): Ze
 }
 
 /** Lights the master's lamp on the ring-0 front and writes his note. Called once by newRun. */
-export function meistersErbe(s: RunState): void {
+export function meistersErbe(s: RunState, exp = meisterRezept(s)): void {
   if (BALANCE.einstieg.meisterNaechte <= 0) return;
   const n: number = BALANCE.einstieg.meisterNaechte + (kann(s, "dochtschere") ? BALANCE.handgriffe.meisterNaechte : 0);
-  const exp = meisterRezept(s);
   if (!exp) return;
   const o = brew(s.world, exp, { ring: 0 });
   const fuel = { ...potionLike(s, o, exp), id: s.nextId++, name: "Des Meisters Licht", sign: null, day: 0 };
@@ -136,22 +154,28 @@ export function meistersErbe(s: RunState): void {
 /**
  * Which amounts are smudged: as many as possible, as long as at least BALANCE.einstieg.zettelTreffer of the amount
  * combinations left open still hold every night (so a few tries at the lamp post find one, in every world).
+ * On the first ring, if the fuel shows its ward at every hour, whatever else holds must do so too: the bottle that lights the first lamp then teaches the
+ * sign, and the same note helps the first person.
  */
 export function verwischt(s: RunState, exp: Experiment, ring = 0): (number | null)[] {
   const w = s.world, front = w.fog.fronts[ring]!, k = exp.steps.length;
   const need = BALANCE.einstieg.zettelTreffer[Math.min(ring, BALANCE.einstieg.zettelTreffer.length - 1)]!;
+  const klar = ring === 0 && immerBann(s, exp, ring);
   let best: { hidden: number[]; share: number } = { hidden: [], share: 1 };
   for (let mask = 1; mask < 1 << k; mask++) {
     const hidden = [...Array(k).keys()].filter((j) => mask & (1 << j));
-    let holds = 0, total = 0;
+    let holds = 0, total = 0, stumm = false;
     for (let c = 0; c < 3 ** hidden.length; c++) {
       const steps = exp.steps.map((st, j) => {
         const h = hidden.indexOf(j);
         return h < 0 ? st : { ...st, dose: (1 + (Math.floor(c / 3 ** h) % 3)) as 1 | 2 | 3 };
       });
       total++;
-      if (lampHolds(w, ring, { ...exp, steps }, front)) holds++;
+      if (!lampHolds(w, ring, { ...exp, steps }, front)) continue;
+      holds++;
+      if (klar && !immerBann(s, { ...exp, steps }, ring)) { stumm = true; break; }
     }
+    if (stumm) continue;
     const share = holds / total;
     if (share < need) continue;
     if (hidden.length > best.hidden.length || (hidden.length === best.hidden.length && share > best.share)) best = { hidden, share };
@@ -187,13 +211,13 @@ export type ErsterSchritt = { readonly id: string; readonly text: string; readon
 export const ERSTE_SCHRITTE: readonly ErsterSchritt[] = [
   { id: "brau", text: "Einen Versuch an der Werkbank brauen", done: (s) => s.facts.some((f) => !f.exp.probe) },
   { id: "zeichen", text: "Ein Fläschchen mit Zeichen brauen", done: (s) => s.potions.some((p) => !!p.sign) || s.knownEffects.length > 0 },
-  { id: "nachfragen", text: "Bei jemandem nachfragen (Q)", done: (s) => s.requests.some((r) => (r.told ?? 0) > 0) },
-  { id: "anliegen", text: "Ein Anliegen erfüllen", done: (s) => s.requests.some((r) => r.status === "done") },
-  { id: "rezept", text: "Ein Gebräu ins Rezeptbuch schreiben", done: (s) => s.recipes.length > 0 },
-  { id: "beet", text: "Im Garten ein Beet säen", done: (s) => s.beds.some((b) => !!b.material), geht: (s) => s.world.materials.some((m) => m.plant && m.ring <= s.ring) },
   { id: "laterne", text: "Selbst eine Laterne entzünden", done: (s) => (zaehlerOf(s).lampsLit ?? 0) > 0 },
+  { id: "anliegen", text: "Ein Anliegen erfüllen", done: (s) => s.requests.some((r) => r.status === "done") },
+  { id: "nachfragen", text: "Bei jemandem nachfragen (Q)", done: (s) => s.requests.some((r) => (r.told ?? 0) > 0) },
   { id: "nacht", text: "Die erste Nacht überstehen", done: (s) => day(s) >= 2 },
   { id: "halten", text: "Eine eigene Laterne hält eine Nacht", done: (s) => s.lampNights.some((n) => n.held && n.fuelName !== "Des Meisters Licht") },
+  { id: "rezept", text: "Ein Gebräu ins Rezeptbuch schreiben", done: (s) => s.recipes.length > 0 },
+  { id: "beet", text: "Im Garten ein Beet säen", done: (s) => s.beds.some((b) => !!b.material), geht: (s) => s.world.materials.some((m) => m.plant && m.ring <= s.ring) },
 ];
 
 export const schritteErledigt = (s: RunState): readonly string[] => s.ersteSchritte ?? [];
@@ -340,7 +364,7 @@ export function zettelBot(seed: string, content: GameContent, bisRing = 1, maxTa
 }
 
 /** At the lamp post: a bottle brewed from the note's ingredients that does not hold gets a pointer at the smudged amount. */
-const passt = (z: Zettel, exp: Experiment) => exp.steps.length === z.materials.length
+export const passt = (z: Zettel, exp: Experiment) => exp.steps.length === z.materials.length
   && exp.steps.every((st, j) => st.material === z.materials[j] && st.process === (z.processes?.[j] ?? "none"));
 
 /** A bottle in the bag brewed from the current note's ingredients (the guide sends it to the lamp post first). */
@@ -367,7 +391,7 @@ export function zettelErgaenzen(s: RunState, exp: Experiment): string | null {
   if (!passt(z, exp) || exp.steps.some((st, j) => z.doses![j] != null && z.doses![j] !== st.dose)) return null;
   const found = exp.steps.map((st, j) => (z.doses![j] == null ? `${st.dose} Löffel ${matName(s, st.material)}` : null)).filter(Boolean);
   s.zettel = { ...z, doses: exp.steps.map((st) => st.dose) };
-  const text = `Du trägst die verwischte Menge auf dem Zettel nach: ${found.join(", ")}. Jetzt kannst du dieses Licht nachbrauen, so oft du willst.`;
+  const text = `Auf dem Zettel ${found.length === 1 ? "steht jetzt die richtige Menge" : "stehen jetzt die richtigen Mengen"}: ${found.join(", ")}.`;
   log(s, text, "win");
   return text;
 }

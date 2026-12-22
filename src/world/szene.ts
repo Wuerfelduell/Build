@@ -2,6 +2,8 @@
 // Built after the pattern of Forge's WeltSzene (itself after Nebelakten's WorldScene), new and slim; lighting from
 // Nebelakten (licht.ts). Movement is tile collision without physics. Two players are supported (local co-op later:
 // player 2 walks with the arrow keys and interacts with Enter when the URL has ?koop).
+import { Wegweiser } from "./wegweiser.ts";
+import { istNeu, nebensachen } from "../game/einfuehrung.ts";
 import { raster } from "../ui/raster.ts";
 import Phaser from "phaser";
 import type { Game } from "../ui/app.ts";
@@ -138,6 +140,7 @@ export class WeltSzene extends Phaser.Scene {
   private dunst!: Dunst;
   private irr!: Irrlichter;
   private hinweis!: Hinweis;
+  private wegweiser!: Wegweiser;
   private leben!: Leben;
   private augen!: Augen;
   private spuk!: Spuk;
@@ -169,6 +172,7 @@ export class WeltSzene extends Phaser.Scene {
     this.dunst = new Dunst(this);
     this.irr = new Irrlichter(this);
     this.hinweis = new Hinweis(this);
+    this.wegweiser = new Wegweiser(this);
     this.leben = new Leben(this);
     this.augen = new Augen(this);
     this.spuk = new Spuk(this);
@@ -373,8 +377,8 @@ export class WeltSzene extends Phaser.Scene {
     const want = new Map<string, boolean>();
     for (const r of s.requests) if (r.status === "open") want.set(r.villager, (want.get(r.villager) ?? false) || (r.deadline !== null && r.deadline <= today));
     // A trust gift waiting (gespraech.ts): a "+" over people without a request
-    const asks = new Set(want.keys());
-    for (const v of s.villagers) if (!asks.has(v.id) && gabeWartet(s, v.id)) want.set(v.id, false);
+    const asks = new Set(want.keys()), auchDas = nebensachen(s);
+    if (auchDas) for (const v of s.villagers) if (!asks.has(v.id) && gabeWartet(s, v.id)) want.set(v.id, false);
     // Someone injured or without a roof the keeper can help today (folgen.ts): a red "+"
     const not = new Set(s.villagers.filter((v) => !v.lost && brauchtHilfe(s, v)).map((v) => v.id));
     for (const id of not) if (!want.has(id)) want.set(id, true);
@@ -384,13 +388,13 @@ export class WeltSzene extends Phaser.Scene {
     // Something odd going on right now that the keeper has not noticed yet: a "?"
     const odd = new Set<string>();
     for (const n of this.npcs) {
-      if (want.has(n.id)) continue;
+      if (!auchDas || want.has(n.id)) continue;
       const def = this.g.c.villagers.find((x) => x.id === n.id);
       // Out on the map, or at home doing it (then the "?" sits over the door: knock to see)
       if (def && verdaechtig(s, def) && (n.sprite.visible || whereAt(def, phase(s)).at === "haus")) { odd.add(n.id); want.set(n.id, false); }
     }
     // Something to say to each other, a few steps further on: a quiet "…"
-    const reden = new Set([...this.szenen.hinweis].filter((id) => !want.has(id)));
+    const reden = new Set([...this.szenen.hinweis].filter((id) => !want.has(id) && nebensachen(s)));
     for (const id of reden) want.set(id, false);
     for (const [id, m] of this.marks) if (!want.has(id)) {
       // A request settled: the mark bursts into a few golden sparks instead of just vanishing
@@ -867,7 +871,8 @@ export class WeltSzene extends Phaser.Scene {
     this.nearNpc = null;
     for (const n of this.npcs) {
       if (!n.sprite.visible) continue;
-      const d = Math.hypot(n.sprite.x - p.sprite.x, n.sprite.y - p.sprite.y);
+      // Somebody passing by does not take the door or the post from a keeper who stands right at it
+      const d = Math.hypot(n.sprite.x - p.sprite.x, n.sprite.y - p.sprite.y) + (best && best.kind !== "haus" && n !== this.nearNpc ? 6 : 0);
       if (d < bd) { bd = d; best = n.home; this.nearNpc = n; }
     }
     if (this.nearNpc && best !== this.nearNpc.home) this.nearNpc = null;
@@ -997,7 +1002,25 @@ export class WeltSzene extends Phaser.Scene {
     }
   }
 
-  /** Mist, motes, the ground mark and the screen rim, every frame. */
+  /** Where the guide's next step happens on this map: the place itself, or the door that leads there. */
+  private schrittOrt(): { x: number; y: number; hoch: number } | null {
+    const ort = this.g.schrittOrt, p = this.players[0];
+    if (!ort || !p || !istNeu(this.g.s) || this.mode === "pfad" || this.hooks.blocking()) return null;
+    const drinnen = "station" in ort || ("platz" in ort && ort.platz === "werkstatt");
+    const an = (sp: Spot | undefined, hoch: number) => sp ? { x: (sp.x + 0.5) * TILE, y: (sp.y + 0.6) * TILE, hoch } : null;
+    if (this.mode === "werkstatt") return an(this.karte.spots.find((x) => drinnen ? x.station === ("station" in ort ? ort.station : "werkbank") : x.kind === "ausgang"), drinnen ? 34 : 22);
+    if (drinnen) return an(this.karte.spots.find((x) => x.kind === "werkstatt"), 40);
+    if ("person" in ort) {
+      const n = this.npcs.find((x) => x.id === ort.person);
+      return !n ? null : n.sprite.visible ? { x: n.sprite.x, y: n.sprite.y, hoch: n.sprite.displayHeight + 16 } : an(n.home, 40);
+    }
+    if (!("platz" in ort)) return null;
+    // The nearest of its kind; lamp posts that already burn need nothing
+    const da = this.karte.spots.filter((x) => x.kind === ort.platz && !(ort.platz === "laterne" && (this.g.s.lamps[x.index ?? -1]?.nightsLeft ?? 0) > 0));
+    const d = (x: Spot) => Math.hypot((x.x + 0.5) * TILE - p.sprite.x, (x.y + 0.6) * TILE - p.sprite.y);
+    return an(da.sort((a, b) => d(a) - d(b))[0], ort.platz === "laterne" ? 40 : 26);
+  }
+
   /** Gains (stock, coins, potions) rise over the keeper's head. */
   private fundflug(time: number, s: RunState) {
     if (!this.fund) return;
@@ -1015,6 +1038,7 @@ export class WeltSzene extends Phaser.Scene {
     });
   }
 
+  /** Mist, motes, the ground mark and the screen rim, every frame. */
   private stimmung(time: number, dt: number) {
     const s = this.g.s, nacht = this.lighting.lage.grad, p = this.players[0];
     // Until the player chooses: measure the frame rate a while, and go simple once if it stays low
@@ -1047,6 +1071,7 @@ export class WeltSzene extends Phaser.Scene {
     this.irr.update(time, dt, this.mode, nacht, p ? { x: p.sprite.x, y: p.sprite.y } : undefined);
     const sp = p && !this.hooks.blocking() ? this.nearSpot(p) : null;
     this.hinweis.zeige(sp ? (this.nearNpc ? { x: this.nearNpc.sprite.x, y: this.nearNpc.sprite.y } : { x: (sp.x + 0.5) * TILE, y: (sp.y + 0.85) * TILE }) : null, time);
+    this.wegweiser.zeige(this.schrittOrt(), p ? { x: p.sprite.x, y: p.sprite.y } : null, time);
     let nah = 0;
     if (this.mode === "dorf" && p) {
       const k = this.karte, f = this.feet(p);

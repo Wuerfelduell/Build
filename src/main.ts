@@ -2,7 +2,7 @@
 import { generateCheckedWorld } from "./magic/solver/identify.ts";
 import { GENERATOR_VERSION } from "./magic/index.ts";
 import { loadBrowserContent } from "./game/content-browser.ts";
-import { advance, logSeit, newRun, vorwaermen, type LogEntry, type RunState } from "./game/run.ts";
+import { advance, day, logSeit, newRun, vorwaermen, type LogEntry, type RunState } from "./game/run.ts";
 import { clearRun, loadRun, saveRun } from "./game/save.ts";
 import { award, loadKnown, saveKnown } from "./game/knowledge-general.ts";
 import { HANDGRIFFE, ladeWerk, nachtragen, speichereWerk } from "./game/handgriffe.ts";
@@ -10,7 +10,8 @@ import { App, lostScreen, type Game } from "./ui/app.ts";
 import { epilogScreen } from "./ui/nebel-ort.ts";
 import { nebelOf } from "./game/nebel.ts";
 import { startWorld, type WorldView } from "./world/index.ts";
-import { Leitfaden, morgenBericht, willkommen } from "./ui/leitfaden.ts";
+import { ersterLauf, gelernt, Leitfaden, morgenBericht, willkommen } from "./ui/leitfaden.ts";
+import { istNeu, nebensachen } from "./game/einfuehrung.ts";
 import { pruefeSchritte } from "./game/einstieg.ts";
 import { pruefeMeister } from "./game/meisterschritte.ts";
 import { Meldungen } from "./ui/meldungen.ts";
@@ -19,6 +20,7 @@ import "./ui/werkstatt-ui.css"; // layout of the skin, loaded after every module
 import "./ui/grimoire.css"; // the grimoire look on top (leather, paper, ink) on the shared pixel grid
 import "./ui/entdeckung.css"; // expectation, deviations, puzzles, codex by ring
 import "./ui/kampf-zuege.css"; // the fight stage: fixed panels, moves, creature rules
+import "./ui/einfuehrung.css"; // first days: books one by one, the brew bar on phones
 import "./ui/raster.ts";
 import { pruefeEreignis } from "./game/ereignisse.ts";
 import { ereignisSeite, ereignisWartet } from "./ui/ereignis.ts";
@@ -45,7 +47,7 @@ async function makeRun(content: ReturnType<typeof loadBrowserContent>, wunsch: s
   const seed = wunsch || freshSeed();
   const { world } = generateCheckedWorld(seed);
   loader.hidden = true;
-  return newRun(seed, content, { world, handgriffe: ladeWerk().kann });
+  return newRun(seed, content, { world, neuling: ersterLauf(), handgriffe: ladeWerk().kann });
 }
 
 async function boot() {
@@ -63,6 +65,9 @@ async function boot() {
   // with a different grammar. Start a new world instead (fully checked old worlds keep going).
   const stale = !!saved && saved.world.version !== GENERATOR_VERSION && (saved.world.meta.checked ?? 0) < 3;
   if (stale) saved = null;
+  // ?neuling: play the first run's introduction once more; whoever played before it existed does not get it
+  if (url.searchParams.has("neuling")) { gelernt(false); url.searchParams.delete("neuling"); history.replaceState(null, "", url); }
+  else if (!saved?.neuling) gelernt(true, true);
   const s = saved ?? (await makeRun(content, wunsch));
   loader.hidden = true;
 
@@ -155,7 +160,7 @@ async function boot() {
     while (g.s.achievements.length) {
       const a = g.s.achievements.shift()!;
       const e = award(g.known, a);
-      if (e) { g.known = [...g.known, e.id]; saveKnown(g.known); toast(`Lehrbuch: ${e.text}`, "win"); }
+      if (e) { g.known = [...g.known, e.id]; saveKnown(g.known); toast(istNeu(g.s) ? "Du hast etwas gelernt, das in jeder Welt gilt. Es steht im Lehrbuch und bleibt dir für immer." : `Lehrbuch: ${e.text}`, "win"); }
     }
   };
 
@@ -170,6 +175,7 @@ async function boot() {
   handgriffe();
 
   let last = performance.now();
+  let neu = true;
   let saveTimer = 0;
   let renderTimer = 0;
   let ruhe = 0;
@@ -191,12 +197,16 @@ async function boot() {
       // At dawn a dozen lines come at once and only three toasts fit: the morning report says them all instead
       const neu = logSeit(g.s, logVorher);
       const berichtet = g.s.nacht?.day !== nachtVorher && !g.s.lost;
-      if (!berichtet) for (const e of neu) if (e.kind !== "info") toast(e.text, e.kind);
+      // The very first evening stays quiet: rumours and noises are in the log, the banner says that night falls
+      const still = istNeu(g.s) && day(g.s) === 1;
+      if (!berichtet) for (const e of neu) if (e.kind !== "info" && !(still && (e.kind === "voice" || e.kind === "fog"))) toast(e.text, e.kind);
       if (neu.length) app.render();
     }
-    for (const x of pruefeSchritte(g.s)) {
-      toast(`✓ ${x.schritt.text} (+${x.lohn} Münzen)${x.alle ? " · Alle ersten Schritte geschafft!" : ""}`, "win");
-      leitfaden.markNeu(x.schritt.id);
+    // Two steps at once (the first brew often carries a sign too) are one piece of news
+    const schritte = pruefeSchritte(g.s);
+    if (schritte.length) {
+      toast(`✓ ${schritte.map((x) => x.schritt.text).join("\n✓ ")} (+${schritte.reduce((n, x) => n + x.lohn, 0)} Münzen)${schritte.some((x) => x.alle) ? " · Alle ersten Schritte geschafft!" : ""}`, "win");
+      for (const x of schritte) leitfaden.markNeu(x.schritt.id);
       app.renderHud();
     }
     for (const x of pruefeMeister(g.s)) {
@@ -214,13 +224,13 @@ async function boot() {
       ruhe += dt;
       if (ruhe > 4) {
         ruhe = 0;
-        pruefeEreignis(g.s, content);
+        if (nebensachen(g.s)) pruefeEreignis(g.s, content);
         if (ereignisWartet(g)) ereignisSeite(g, () => { app.renderHud(); app.render(); });
       }
     } else ruhe = 0;
     harvestAchievements();
     renderTimer += dt;
-    if (renderTimer > 0.5) { renderTimer = 0; app.renderHud(); leitfaden.render(); handgriffe(); }
+    if (renderTimer > 0.5) { renderTimer = 0; app.renderHud(); leitfaden.render(); handgriffe(); if (neu && g.s.neuling && (g.s.lost || !istNeu(g.s))) { neu = false; gelernt(true); } }
     saveTimer += dt;
     if (saveTimer > 10) { saveTimer = 0; g.save(); }
     if (g.s.lost && !lostShown) { lostShown = true; g.save(); lostScreen(g); }
