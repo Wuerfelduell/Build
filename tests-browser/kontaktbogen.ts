@@ -1,5 +1,5 @@
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import type { Reporter, TestCase, TestResult } from "@playwright/test/reporter";
+import { appendFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import type { FullResult, Reporter, TestCase, TestResult } from "@playwright/test/reporter";
 
 const dir = "browser-bericht";
 type Bild = { name: string; kennung: string; width: number; height: number; bild: string; funde: string[] };
@@ -7,6 +7,8 @@ const html = (s: string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").r
 
 export default class Kontaktbogen implements Reporter {
   private fehler: string[] = [];
+  private bestaetigt = new Set<string>();
+  private anzahl = 0;
   onBegin() {
     if (process.argv.includes("--list")) return;
     rmSync(dir, {recursive:true, force:true});
@@ -14,10 +16,28 @@ export default class Kontaktbogen implements Reporter {
     this.schreiben();
   }
   onTestEnd(test: TestCase, result: TestResult) {
-    if (result.status !== "passed") this.fehler.push(test.titlePath().join(" / ") + " · " + (result.error?.message ?? result.status));
+    this.anzahl++;
+    for (const a of result.annotations) {
+      if (a.type === "bekannt" && a.description) this.bestaetigt.add(a.description);
+    }
+    if (result.status !== "passed") {
+      const weg = test.titlePath().filter(Boolean).join(" / ");
+      this.fehler.push(weg + " · " + (result.error?.message ?? result.status));
+    }
     this.schreiben();
   }
-  onEnd() { if (!process.argv.includes("--list")) this.schreiben(); }
+  onEnd(result: FullResult) {
+    if (process.argv.includes("--list")) return;
+    const anzahlBilder = this.schreiben();
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      const zeilen = [
+        "### Chromium · " + Math.ceil(result.duration / 1000) + " s",
+        this.anzahl + " Tests · " + this.fehler.length + " fehlgeschlagen · " + this.bestaetigt.size + " Fälle mit bekannten Funden",
+      ];
+      if (anzahlBilder) zeilen.push(anzahlBilder + " Bilder im Artefakt **Kontaktbogen**. ZIP entpacken und `index.html` öffnen.");
+      appendFileSync(process.env.GITHUB_STEP_SUMMARY, zeilen.join("\n\n") + "\n");
+    }
+  }
 
   private schreiben() {
     const bilder: Bild[] = readdirSync(dir).filter(f => f.endsWith(".jpg.json"))
@@ -25,6 +45,7 @@ export default class Kontaktbogen implements Reporter {
     const namen = [...new Set(bilder.map(b => b.name))].sort((a,b) => a.localeCompare(b,"de"));
     const groessen = [...new Set(bilder.map(b => b.width))].sort((a,b) => b-a);
     const funde = bilder.filter(b => b.funde.length);
+    const weitere = [...this.bestaetigt].filter(f => !bilder.some(b => f.startsWith(b.kennung + " · ")));
     const zeilen = namen.map(name => {
       const zellen = groessen.map(w => {
         const b = bilder.find(b => b.width === w && b.name === name);
@@ -45,7 +66,9 @@ h2{font-size:1.2em;margin-bottom:.3em}h1{margin-bottom:0}
 .rot{background:#591e20;border-color:#ff7976;padding:.6em}summary{cursor:pointer}pre{white-space:pre-wrap}
 </style><h1>Letzthof · Kontaktbogen</h1>
 <p>${bilder.length} Bilder · ${funde.length} Bilder mit Funden, einschließlich bekannter Fehler. Klick öffnet die Originalgröße.</p>
+${weitere.map(f => '<p class="rot">'+html(f)+'</p>').join("")}
 ${this.fehler.map(f => '<pre class="rot">'+html(f)+'</pre>').join("")}
 ${zeilen.join("")}</html>`);
+    return bilder.length;
   }
 }
