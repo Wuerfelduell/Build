@@ -2159,5 +2159,171 @@
       {"wer": "ulrich-karg", "text": "Die Hand zählt nicht. Gelten tut bloß der Kopf!"},
       {"wer": "dietrich-gassner", "text": "Dann lang dir an die Nase. Die hat dir doch zur ersten Mahd auch so gejuckt."}
     ]
+  },
+  {
+    "id": "zwei-woerter",
+    "wer": ["anselm-feder", "gerlinde-haas"],
+    "ort": "schaenke",
+    "zeit": ["dawn"],
+    "ring": 3,
+    "nach": [],
+    "spur": "anselm-feder#der-sand",
+    "zeilen": [
+      {"wer": "anselm-feder", "text": "Die Zeche belief sich auf acht … Einen Augenblick, Haas. Das Blatt ist zu Ende."},
+      {"wer": "gerlinde-haas", "text": "Dreh doch den Brief um, Schätzchen. Hinten ist noch Platz für zwei Wörter."},
+      {"regie": "Gerlinde hält den Scheuereimer schräg. Anselms Zeigefinger knirscht auf dem Papier."},
+      {"wer": "anselm-feder", "text": "Auf acht Heller für jeden."},
+      {"wer": "gerlinde-haas", "text": "Siehst, wie sauber du die zwei letzten Wörter liest, wenn ich dir die Lampe halte?"}
+    ]
+  },
+  {
+    "id": "das-lineal",
+    "wer": ["anselm-feder", "hieronymus-strobl"],
+    "ort": "kraemer",
+    "zeit": ["dusk"],
+    "ring": 3,
+    "nach": [],
+    "spur": "anselm-feder#die-hand",
+    "zeilen": [
+      {"wer": "hieronymus-strobl", "text": "Hiermit wird festgestellt, dass der Ladentisch auch bei voller Belastung …"},
+      {"wer": "anselm-feder", "text": "Der Tisch steht fest. Gestern stand er fest. Damals auch."},
+      {"regie": "Unter Anselms Fingern klappert das Lineal. Hieronymus zieht beide Hände an die Brust."},
+      {"wer": "hieronymus-strobl", "text": "Die Aussage wird dem Zeugen zur nochmaligen Erwägung vorgelegt."},
+      {"wer": "anselm-feder", "text": "Diesmal ziehst du deinen Strich allein, Strobl."}
+    ]
+  },
+  {
+    "id": "der-eigene-bote",
+    "wer": ["anselm-feder", "hieronymus-strobl"],
+    "ort": "tor",
+    "zeit": ["night"],
+    "ring": 3,
+    "nach": [],
+    "spur": "anselm-feder#das-kreuz",
+    "zeilen": [
+      {"wer": "hieronymus-strobl", "text": "Zur Nachtzeit ist die Pforte für den Boten des Gerichts unverzüglich zu öffnen!"},
+      {"wer": "anselm-feder", "text": "Der Bote ist fort. Genauer, ich hab ihn fortgeschickt."},
+      {"regie": "Anselm zieht einen scharf gezackten Papierstreifen unter dem Tor hervor."},
+      {"wer": "hieronymus-strobl", "text": "Und weshalb, Zusteller Feder, ist der Empfang auf der Rückseite bereits bestätigt?"},
+      {"wer": "anselm-feder", "text": "Die Schrift ist von mir. Der Daumenabdruck daneben ist noch nass."}
+    ]
+  },
+  {
+    "id": "eine-straehne",
+    "wer": ["hieronymus-strobl", "gerlinde-haas"],
+    "ort": "schaenke",
+    "zeit": ["night"],
+    "ring": 3,
+    "nach": [],
+    "spur": "hieronymus-strobl#das-urteil",
+    "zeilen": [
+      {"wer": "gerlinde-haas", "text": "Schätzchen, wozu brauchst du um die Stunde eine blonde Strähne?"},
+      {"wer": "hieronymus-strobl", "text": "Zur Sicherung des Schriftverkehrs. Dem Antrag wird, da die Wirtin zögert …"},
+      {"wer": "gerlinde-haas", "text": "Ich hab eine in meinem Buch. Die lässt du schön, wo sie ist."},
+      {"regie": "Gerlinde zieht ein helles Haar aus dem roten Wachs auf dem obersten Blatt."},
+      {"wer": "gerlinde-haas", "text": "Aber das da ist auch von mir. Wie lang schläfst du denn schon drauf?"},
+      {"wer": "hieronymus-strobl", "text": "Seit dem siebenunddreißigsten … Gib her."}
+    ]
+  },
+  {
+    "id": "ganz-unten",
+    "wer": ["hieronymus-strobl", "ottilie-brandauer"],
+    "ort": "kraemer",
+    "zeit": ["dusk"],
+    "ring": 3,
+    "nach": [],
+    "spur": "hieronymus-strobl#die-zweite-abschrift",
+    "zeilen": [
+      {"wer": "ottilie-brandauer", "text": "Zwei Blätter, und beim Vorlesen überspringst du mir jedes Mal den letzten Ort."},
+      {"wer": "hieronymus-strobl", "text": "Der untenstehende Eintrag wird bis zur Klärung eines allfälligen Schreibfehlers …"},
+      {"wer": "ottilie-brandauer", "text": "Leg den Finger auf den ersten Buchstaben. Gut. Ab jetzt sag ich dir den Rest an."},
+      {"regie": "Hieronymus schiebt das zweite Blatt unter die Waagschale."},
+      {"wer": "hieronymus-strobl", "text": "Leiser, Ottilie Brandauer. Draußen an der Ladentür steht der ganze Ort."},
+      {"wer": "ottilie-brandauer", "text": "Dann geh hinaus und frag, wie man's schreibt."}
+    ]
+  },
+  {
+    "id": "die-linke-reihe",
+    "wer": ["hieronymus-strobl", "anselm-feder", "salome-gruber"],
+    "ort": "kapelle",
+    "zeit": ["day"],
+    "ring": 3,
+    "wenn": {"boss": 3},
+    "nach": [],
+    "zeilen": [
+      {"wer": "salome-gruber", "text": "Der Spiegelmann war gut untergebracht. Jetzt soll ich zwei Gräber für ihn schaufeln."},
+      {"wer": "hieronymus-strobl", "text": "Der Verstorbene ist den Akten zufolge einmal links und einmal rechts der Kapelle beizusetzen."},
+      {"wer": "anselm-feder", "text": "Zeig mir die zweite Verfügung. Genauer, das Blatt dahinter."},
+      {"regie": "Anselm trennt zwei hauchdünne Blätter. Hieronymus hält sich die Finger vor die Augen."},
+      {"wer": "anselm-feder", "text": "Da hat die Tinte abgefärbt, Strobl."},
+      {"wer": "salome-gruber", "text": "Gut. Dann darfst die rechte Grube wieder zuschaufeln. Den Spaten hol ich dir."}
+    ]
+  },
+  {
+    "id": "fragezeichen",
+    "wer": ["hieronymus-strobl", "ambros-zehnder"],
+    "ort": "friedhof",
+    "zeit": ["day"],
+    "ring": 3,
+    "wenn": {"faden": "urteil"},
+    "nach": [],
+    "zeilen": [
+      {"wer": "ambros-zehnder", "text": "Strobl, weg mit dem Haken hinter „Hier ruht“! Sofort! Der Mann hat Ruh verdient."},
+      {"wer": "hieronymus-strobl", "text": "Der Zeuge wird ersucht, dies unter Angabe seines vollständigen Taufnamens zu bestätigen."},
+      {"regie": "Ambros reibt mit dem Daumen an dem Fragezeichen, bis ihm die Tinte am Nagel klebt."},
+      {"wer": "ambros-zehnder", "text": "Einmal hab ich dir meinen Namen gesagt. Hat dir das noch nicht gereicht?"},
+      {"wer": "hieronymus-strobl", "text": "Ich ziehe die Frage zurück."},
+      {"wer": "ambros-zehnder", "text": "Die da auch. Reib selber."}
+    ]
+  },
+  {
+    "id": "echter-besuch",
+    "wer": ["anselm-feder", "salome-gruber", "hedwig-saumer"],
+    "ort": "kapelle",
+    "zeit": ["day"],
+    "ring": 3,
+    "wenn": {"faden": "fremde"},
+    "nach": [],
+    "zeilen": [
+      {"wer": "hedwig-saumer", "text": "Als ich das letzte Mal hier vorn gestanden bin, da war die ganze Gasse voll, weißt noch?"},
+      {"wer": "salome-gruber", "text": "Eine lange Gasse war das. Jetzt krieg ich sie mit sechs Zetteln in die Schürzentasche."},
+      {"wer": "anselm-feder", "text": "Ich bin da, Saumer. Und ich schreib, was du mir sagst."},
+      {"regie": "Salome legt Hedwig sechs schmale Zettel hin. Hedwig dreht die leeren Seiten nach oben."},
+      {"wer": "hedwig-saumer", "text": "Schreib auf den ersten, wie ich heiß. Für die anderen fünf gehst du fragen."},
+      {"wer": "anselm-feder", "text": "Ich geh."}
+    ]
+  },
+  {
+    "id": "stumpf-genug",
+    "wer": ["anselm-feder", "leonhard-eisele"],
+    "ort": "schmiede",
+    "zeit": ["night"],
+    "ring": 3,
+    "wenn": {"boss": 4},
+    "nach": [],
+    "spur": "anselm-feder#das-kreuz",
+    "zeilen": [
+      {"wer": "leonhard-eisele", "text": "STUMPFER? Noch stumpfer? Damit schabst du nicht einmal Ruß von der Pfanne!"},
+      {"wer": "anselm-feder", "text": "Seit der Nebelkern weg ist, bring ich die alten Zettel in Ordnung. In die alte Ordnung, genauer."},
+      {"regie": "Anselm zieht die Klinge über ein Kreuz. Beide Striche bleiben stehen."},
+      {"wer": "leonhard-eisele", "text": "Ein Griff aus Horn, eine Klinge aus bestem Stahl, und was hast du? Einen Löffel!"},
+      {"wer": "anselm-feder", "text": "Eine saubere Schneide. Jetzt muss ich den richtigen Namen daneben schreiben."}
+    ]
+  },
+  {
+    "id": "der-nebel-als-bote",
+    "wer": ["anselm-feder", "salome-gruber"],
+    "ort": "tor",
+    "zeit": ["dusk"],
+    "ring": 3,
+    "wenn": {"nebelMin": 5},
+    "nach": [],
+    "zeilen": [
+      {"wer": "salome-gruber", "text": "Eilig hatte es der Bote. Jetzt wartet er im Nebel am Tor. Schau, da hängt seine Hand."},
+      {"wer": "anselm-feder", "text": "Ein Ärmel. Genauer, ein Stück grauer Stoff, das sich am Tor verfangen hat."},
+      {"regie": "Salome hält das Blatt ihrer Schaufel unter den Ärmel. Ein gefalteter Brief fällt darauf."},
+      {"wer": "salome-gruber", "text": "Die Post ist für dich, Feder. Aufmachen kannst du selber."},
+      {"wer": "anselm-feder", "text": "Mein Siegel. Noch weich. Salome, wo war ich grad?"}
+    ]
   }
 ]
