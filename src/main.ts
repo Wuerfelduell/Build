@@ -2,7 +2,7 @@
 import { generateCheckedWorld } from "./magic/solver/identify.ts";
 import { GENERATOR_VERSION } from "./magic/index.ts";
 import { loadBrowserContent } from "./game/content-browser.ts";
-import { advance, logSeit, newRun, type LogEntry, type RunState } from "./game/run.ts";
+import { advance, logSeit, newRun, vorwaermen, type LogEntry, type RunState } from "./game/run.ts";
 import { clearRun, loadRun, saveRun } from "./game/save.ts";
 import { award, loadKnown, saveKnown } from "./game/knowledge-general.ts";
 import { App, lostScreen, type Game } from "./ui/app.ts";
@@ -44,8 +44,6 @@ function toast(text: string, kind: LogEntry["kind"] = "info") {
 }
 
 function freshSeed(): string {
-  const url = new URLSearchParams(location.search).get("seed");
-  if (url) return url;
   const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ";
   let s = "";
   for (let i = 0; i < 4; i++) s += abc[Math.floor(Math.random() * abc.length)];
@@ -54,11 +52,11 @@ function freshSeed(): string {
 
 const nextFrame = () => new Promise<void>((r) => setTimeout(r, 30));
 
-async function makeRun(content: ReturnType<typeof loadBrowserContent>): Promise<RunState> {
+async function makeRun(content: ReturnType<typeof loadBrowserContent>, wunsch: string | null = null): Promise<RunState> {
   loader.hidden = false;
   loader.textContent = "Die Welt wird gewürfelt und geprüft …";
   await nextFrame();
-  const seed = freshSeed();
+  const seed = wunsch || freshSeed();
   const { world } = generateCheckedWorld(seed);
   loader.hidden = true;
   return newRun(seed, content, { world });
@@ -67,17 +65,24 @@ async function makeRun(content: ReturnType<typeof loadBrowserContent>): Promise<
 async function boot() {
   const content = loadBrowserContent();
   if (content.issues.length) console.warn("Inhaltsfehler", content.issues);
-  const fresh = new URLSearchParams(location.search).has("neu");
+  const url = new URL(location.href), fresh = url.searchParams.has("neu"), wunsch = url.searchParams.get("seed");
+  // ?neu and ?seed ask for one new world: a reload (F5) after that goes on with it, and a lost run gets a world of its own
+  if (fresh || wunsch) {
+    url.searchParams.delete("neu");
+    url.searchParams.delete("seed");
+    history.replaceState(null, "", url);
+  }
   let saved = fresh ? null : loadRun();
   // A run from an older generator whose outer rings are not checked yet cannot be finished: its rings would be rolled
   // with a different grammar. Start a new world instead (fully checked old worlds keep going).
   const stale = !!saved && saved.world.version !== GENERATOR_VERSION && (saved.world.meta.checked ?? 0) < 3;
   if (stale) saved = null;
-  const s = saved ?? (await makeRun(content));
+  const s = saved ?? (await makeRun(content, wunsch));
   loader.hidden = true;
 
   let view: WorldView | null = null;
   let lostShown = false;
+  let speichert = true;
   let nachtGezeigt = s.nacht?.day ?? 0;
   const g: Game = {
     s,
@@ -85,16 +90,22 @@ async function boot() {
     known: loadKnown(),
     where: "dorf",
     paused: false,
+    halte: 0,
     speed: 1,
-    save: () => saveRun(g.s),
+    save: () => {
+      const ok = saveRun(g.s);
+      if (!ok && speichert) toast("Der Browser lässt nichts mehr speichern (Speicher voll oder gesperrt). Das Spiel läuft weiter, aber dieser Stand geht beim Schließen verloren.", "danger");
+      speichert = ok;
+    },
     toast,
     onJourney: (id) => view?.startJourney(id),
     move: (dx, dy) => view?.setMove(dx, dy),
     use: () => view?.useNearby(),
     debugAdvance: (seconds) => {
-      const letzter = g.s.log.at(-1);
+      const letzter = g.s.log.at(-1), nacht = g.s.nacht?.day;
       advance(g.s, seconds, content);
-      for (const e of logSeit(g.s, letzter).slice(-3)) if (e.kind !== "info") toast(e.text, e.kind);
+      // A night that passed is told by the morning report, not by toasts (as in tick)
+      if (g.s.nacht?.day === nacht || g.s.lost) for (const e of logSeit(g.s, letzter).slice(-3)) if (e.kind !== "info") toast(e.text, e.kind);
       g.save();
       app.renderHud();
       app.render();
@@ -103,6 +114,9 @@ async function boot() {
       clearRun();
       g.s = await makeRun(content);
       lostShown = false;
+      nachtGezeigt = 0;
+      g.where = "dorf";
+      g.paused = false;
       g.save();
       view?.reset();
       app.renderHud();
@@ -135,7 +149,11 @@ async function boot() {
       g.s.world = e.data.world;
       g.save();
       if (!e.data.ok) console.warn(`Ring ${e.data.ring} ohne bestandene Prüfung`, e.data.reasons);
+      // Nothing left to check: give the worker's memory back
+      if (!e.data.ok || e.data.ring >= 3) { worker?.terminate(); worker = null; }
     };
+    // A worker that dies (memory, a blocked script) would leave the next ring closed for good: try again later
+    worker.onerror = (e) => { console.warn("Ringprüfung abgebrochen", e.message); setTimeout(() => { if (g.s.seed === seed) checkOuterRings(); }, 60_000); };
     worker.postMessage({ world: g.s.world });
   };
   checkOuterRings();
@@ -154,10 +172,14 @@ async function boot() {
   let last = performance.now();
   let saveTimer = 0;
   let renderTimer = 0;
-  const tick = (now: number) => {
+  let warm = "";
+  const schritt = (now: number) => {
+    // After a start and after a ring opened: the heavy sums for this ring now, behind the title or the morning report
+    const stand = `${g.s.world.seed}:${g.s.world.meta.checked ?? 0}:${g.s.ring}`;
+    if (stand !== warm && (g.halte > 0 || g.paused)) { warm = stand; setTimeout(() => vorwaermen(g.s), 50); }
     const dt = Math.min(1, (now - last) / 1000);
     last = now;
-    if (!g.paused && !g.s.lost && !view?.blocking()) {
+    if (!g.paused && !g.halte && !g.s.lost && !view?.blocking()) {
       const logVorher = g.s.log.at(-1), nachtVorher = g.s.nacht?.day;
       advance(g.s, dt * g.speed, content);
       besuch(g.s, content); // at dusk someone may knock at the workshop (gespraech.ts)
@@ -193,10 +215,21 @@ async function boot() {
     if (saveTimer > 10) { saveTimer = 0; g.save(); }
     if (g.s.lost && !lostShown) { lostShown = true; g.save(); lostScreen(g); }
     if (nebelOf(g.s).epilog === "offen" && !document.querySelector(".lost")) { g.save(); epilogScreen(g); }
+  };
+  // One failing frame must not stop the clock for good: the next frame is asked for first, each error is logged once
+  const gemeldet = new Set<string>();
+  const tick = (now: number) => {
     requestAnimationFrame(tick);
+    try { schritt(now); } catch (e) {
+      const text = String(e);
+      if (!gemeldet.has(text)) { gemeldet.add(text); console.error("Fehler im Spieltakt", e); }
+    }
   };
   requestAnimationFrame(tick);
   window.addEventListener("beforeunload", () => g.save());
+  // Phones close a page in the background without asking: save as soon as it is out of sight
+  window.addEventListener("pagehide", () => g.save());
+  document.addEventListener("visibilitychange", () => { if (document.hidden) g.save(); });
   (window as unknown as { spiel: Game }).spiel = g; // for debugging and Playwright checks
   (window as unknown as { app: App }).app = app; // talk screen checks (Playwright)
 }

@@ -56,6 +56,17 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     keys?.(e);
   };
   window.addEventListener("keydown",keyHandler,true);
+  /**
+   * The fight's own clock: it stands still while no frames come (another tab, a locked phone, a hiccup), so no blow lands
+   * unseen. uhr() is asked every frame of a timing bar or an attack; `frisch` starts a new one.
+   */
+  let versatz=0,letztesBild=0;
+  const uhr=(frisch=false)=>{
+    const roh=performance.now();
+    if(!frisch&&roh-letztesBild>400)versatz+=roh-letztesBild;
+    letztesBild=roh;
+    return roh-versatz;
+  };
   const draw=()=>{
     const k=f.keeper,c=f.creature;
     if(c.hp<lastHp){hitUntil=Date.now()+450;foeImg.src=kreaturBild(c.id,frame,true,c.hp);ruck(foeImg,c.hp<=0?"zerfall":"zuck");zahl(foeImg,`−${lastHp-c.hp}`,"schaden");}
@@ -117,7 +128,8 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     const next=button("Weiter",close,{cls:"primary"});
     const st=f.stats, sauber=f.outcome==="won"&&st.taken===0;
     const zeilen=[`${f.round} ${f.round===1?"Runde":"Runden"}`,`${st.dealt} Schaden ausgeteilt`,`${st.taken} eingesteckt`,st.parries?`${st.parries} pariert`:"",st.ripostes?`${st.ripostes}× Gegenschlag`:"",st.precise?`${st.precise} genaue Treffer`:""].filter(Boolean);
-    display(h("div","fight-result "+(f.outcome??""),h("h2","",title),
+    display(h("div","fight-result "+(f.outcome==="lost"?"niederlage":f.outcome??""), // not "lost": that is the page of a lost run
+      h("h2","",title),
       ...(sauber?[h("p","sauber","Sauberer Sieg: nicht ein Kratzer. Mehr Beute.")]:[]),
       ...(f.outcome==="won"&&st.finish?[h("p","sauber",`${STIL[st.finish]}: mehr Beute.`)]:[]),
       h("p","small dim",zeilen.join(" · ")),
@@ -170,7 +182,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     function stop(){
       if(stopped||closed)return;
       stopped=true;keys=null;cancelAnimationFrame(raf);
-      const pos=(performance.now()-t0)/QTE.dur;
+      const pos=(uhr()-t0)/QTE.dur;
       const grade=judgeTiming(pos<=1?pos:null,zone);
       display(h("p","timing-result "+grade,gradeText[grade]));
       if(grade==="perfect"||grade==="meister")ruck(box,"genau");
@@ -178,11 +190,11 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     }
     display(h("h3","","Triff die helle Mitte"),qte,h("p","small dim","Drück die Leertaste oder tipp auf den Balken, wenn die Marke das helle Feld erreicht."),hit);
     qte.addEventListener("pointerdown",e=>{e.preventDefault();stop();});
-    focus(hit);t0=performance.now();
+    focus(hit);t0=uhr(true);
     keys=e=>{if(e.key===" "){stopKey(e);stop();}};
     const frame=()=>{
       if(stopped||closed)return;
-      const pos=(performance.now()-t0)/QTE.dur;
+      const pos=(uhr()-t0)/QTE.dur;
       if(pos>=1){stop();return;}
       mark.style.left=pos*100+"%";raf=requestAnimationFrame(frame);
     };
@@ -211,7 +223,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
       h("p","dim small",`Leertaste: ausweichen (±${WINDOW.dodge} ms) · F: parieren (±${WINDOW.parry} ms, gibt Sammlung und Konter). Alles pariert: Gegenschlag.`),row(dodge,parry));
     focus(root);
     // Timeline: each ring appears after the previous impact (gap), then closes over its lead
-    const start=performance.now()+KAMPF.telegraph;
+    const start=uhr(true)+KAMPF.telegraph;
     const plan:{appear:number;impact:number;done:boolean}[]=[];
     let t=start;
     for(const [i,a] of attacks.entries()){
@@ -239,7 +251,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     };
     function press(kind:"parry"|"dodge"){
       if(closed||cur>=attacks.length)return;
-      const p=plan[cur]!,offset=performance.now()-p.impact;
+      const p=plan[cur]!,offset=uhr()-p.impact;
       if(offset< -KAMPF.earlyLimit)return; // zu früh: zählt noch nicht
       const d=judgeDefense(kind,offset);
       if(d==="miss"){ringWrap.classList.add("attempted");}
@@ -248,7 +260,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     keys=e=>{if(e.key===" "){stopKey(e);press("dodge");}else if(e.key==="f"||e.key==="F"){stopKey(e);press("parry");}};
     const frame=()=>{
       if(closed||cur>=attacks.length)return;
-      const now=performance.now(),p=plan[cur]!,a=attacks[cur]!;
+      const now=uhr(),p=plan[cur]!,a=attacks[cur]!;
       if(now<p.appear){ring.style.opacity="0";label.textContent=cur?"":"…";}
       else{
         if(shown!==cur){shown=cur;ringWrap.classList.toggle("schwer",a.unparryable);ringWrap.classList.toggle("echo",a.kind==="echo");ringWrap.classList.remove("attempted");ruck(foeImg,a.unparryable?"ansturm-schwer":"ansturm");}

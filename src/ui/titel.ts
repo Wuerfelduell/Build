@@ -26,8 +26,7 @@ export function titelbild(g: Game, zeile: string): Promise<void> {
         <p class="titel-taste">Drück eine Taste</p>
       </div>`;
     root.querySelector(".titel-zeile")!.textContent = zeile;
-    const pausedBefore = g.paused;
-    g.paused = true;
+    g.halte++;
     document.body.append(root);
     root.focus({ preventScroll: true });
     let weg = false;
@@ -40,7 +39,7 @@ export function titelbild(g: Game, zeile: string): Promise<void> {
       weg = true;
       window.removeEventListener("keydown", go, true);
       root.classList.add("weg");
-      g.paused = pausedBefore;
+      g.halte--;
       setTimeout(() => { root.remove(); done(); }, 700);
     };
     window.addEventListener("keydown", go, true);
