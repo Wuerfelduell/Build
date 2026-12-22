@@ -106,9 +106,7 @@ export async function buch(p: Page, name: string) {
   await expect(panel(p).getByRole("button", { name, exact: true })).toHaveAttribute("aria-pressed", "true");
 }
 export async function schliessen(p: Page) {
-  const x = panel(p).getByRole("button", { name: "Schließen", exact: true });
-  if (await x.isVisible()) await ausloesen(x);
-  else await p.keyboard.press("Escape"); // Gespräche ohne Kopfzeile
+  await ausloesen(panel(p).getByRole("button", { name: "Schließen", exact: true }));
   await expect(panel(p)).toBeHidden();
 }
 
@@ -345,8 +343,13 @@ export async function bilderBereit(root: Locator) {
   await root.evaluate(async el => {
     await Promise.all([...el.querySelectorAll("img")].map(async img => {
       if (!img.complete) await new Promise<void>(resolve => {
-        img.addEventListener("load", () => resolve(), {once:true});
-        img.addEventListener("error", () => resolve(), {once:true});
+        const ende = () => {
+          img.removeEventListener("load", ende);
+          img.removeEventListener("error", ende);
+          resolve();
+        };
+        img.addEventListener("load", ende);
+        img.addEventListener("error", ende);
       });
       if (!img.naturalWidth) throw Error("Bild fehlt oder unlesbar: " + img.src);
     }));
@@ -398,7 +401,8 @@ export async function duell(p: Page, gewinnen: boolean, verwunden = false) {
         const phase = await kampf(p).evaluate(el => {
           const stage = el.querySelector('[aria-label="Kampfhandlung"]')!;
           if (stage.textContent?.includes("Dein Zug") || stage.textContent?.includes("Weiter")) return "bereit";
-          const ring = stage.querySelector<HTMLElement>(".ring");
+          // Seit der Überarbeitung gibt es zusätzlich einen festen Zielring.
+          const ring = stage.querySelector<HTMLElement>(".ring:not(.ring-ziel)");
           if (ring?.style.opacity === "1" && new DOMMatrix(getComputedStyle(ring).transform).a < 1) return "jetzt";
         });
         if (phase === "bereit") break;

@@ -31,7 +31,7 @@ jobs:
           path: |
             tools/.cache/pruefstand
             tests-browser/.cache
-          key: browser-${{ hashFiles('src/**', 'content/**', 'tools/pruefstand/**', 'tools/lauf-cli.ts', 'tests-browser/**', 'package-lock.json') }}
+          key: browser-${{ hashFiles('src/**', 'content/**', 'tools/pruefstand/**', 'tools/lauf-cli.ts', 'tests-browser/vorbereiten.ts', 'tests-browser/hilfe/*-stand.ts', 'tests-browser/hilfe/nebel-bot.ts', 'package-lock.json') }}
       - run: npx playwright install --with-deps chromium --only-shell
       - name: Alle Fenster und vier Bildschirmgrößen
         if: matrix.gruppe == 'Bildschirme'

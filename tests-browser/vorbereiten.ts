@@ -10,14 +10,14 @@ import { saveRun } from "../src/game/save.ts";
 const cache = "tests-browser/.cache";
 mkdirSync(cache, { recursive: true });
 const hash = createHash("sha256");
-for (const dir of ["src", "content", "tools/pruefstand", "tests-browser"]) {
+for (const dir of ["src", "content", "tools/pruefstand"]) {
   for (const name of readdirSync(dir, { recursive: true, encoding: "utf8" }).sort()) {
-    if (name.startsWith(".cache/")) continue;
     const file = dir + "/" + name;
     if (statSync(file).isFile()) hash.update(file).update("\0").update(readFileSync(file));
   }
 }
-hash.update(readFileSync("tools/lauf-cli.ts"));
+for (const datei of ["tools/lauf-cli.ts", "tests-browser/vorbereiten.ts", "tests-browser/hilfe/dorf-stand.ts",
+  "tests-browser/hilfe/nebel-stand.ts", "tests-browser/hilfe/nebel-bot.ts"]) hash.update(readFileSync(datei));
 const key = hash.digest("hex");
 const manifest = cache + "/staende.json";
 if (!existsSync(manifest) || JSON.parse(readFileSync(manifest, "utf8")).key !== key) {

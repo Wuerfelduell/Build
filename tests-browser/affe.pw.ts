@@ -45,8 +45,9 @@ async function blick(p: Page, n: number, wahl: number, uhr: boolean) {
     const auswahl = alle(ui.auswahl) as HTMLSelectElement[];
     const felder = auswahl.filter(el => root.contains(el) && sichtbar(el) && el.options.length);
     const feld = felder[Math.floor(wahl * felder.length)];
+    knopf?.scrollIntoView({block: "nearest", inline: "nearest", behavior: "instant"});
     const rect = knopf?.getBoundingClientRect();
-    const erreichbar = rect && rect.left < innerWidth && rect.right > 0 && rect.top < innerHeight && rect.bottom > 0;
+    const erreichbar = rect && knopf?.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
     return {
       fehler, zeit: s.time, pause: g.paused, karte: ort, kampf: !!kampf.length,
       entscheidung: !!oben, offen: !!document.querySelector(ui.offen),
