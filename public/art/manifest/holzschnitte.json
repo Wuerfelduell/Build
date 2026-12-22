@@ -1,7 +1,63 @@
 [
   {
+    "datei": "holz_r0-die-linke.png",
+    "schluessel": "holz:r0-die-linke",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r0-gegenprobe.png",
+    "schluessel": "holz:r0-gegenprobe",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r0-glas.png",
+    "schluessel": "holz:r0-glas",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
     "datei": "holz_r0-kerzen.png",
     "schluessel": "holz:r0-kerzen",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r0-kreis.png",
+    "schluessel": "holz:r0-kreis",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r0-kruste.png",
+    "schluessel": "holz:r0-kruste",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r0-loeffel.png",
+    "schluessel": "holz:r0-loeffel",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r0-oese.png",
+    "schluessel": "holz:r0-oese",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r0-speicher.png",
+    "schluessel": "holz:r0-speicher",
     "b": 64,
     "h": 48,
     "ordner": "public/art/holzschnitte"
