@@ -56,7 +56,7 @@ test("E @tempo · Erste Bewegung und Bildrate beim Weg über den Dorfplatz", asy
 
 test("E @tempo · Jedes Buch und jede Station 40-mal öffnen und schließen", async ({ page }) => {
   test.setTimeout(600_000);
-  await laden(page, "ring3");
+  await laden(page, "ausbau");
   await page.keyboard.press("Shift+Space"); // Tageszeit und damit die Bewohner am selben Ort halten
   const cdp = await page.context().newCDPSession(page);
   const messungen: Messung[] = [];

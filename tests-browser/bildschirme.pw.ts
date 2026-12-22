@@ -9,7 +9,7 @@ for (const [width, height] of [[1366, 768], [390, 844], [844, 390], [1920, 1080]
     for (const ort of ["Bücher", "werkstatt", "dorf"]) {
       test(ort, async ({page}) => {
         test.setTimeout(300_000);
-        await laden(page, "ring3");
+        await laden(page, ort === "Bücher" ? "ring3" : "ausbau");
         await page.keyboard.press("Shift+Space");
         const liste = ort === "Bücher" ? buecher : STATIONEN.filter(s => s.where === ort);
         for (const eintrag of liste) {
@@ -19,6 +19,11 @@ for (const [width, height] of [[1366, 768], [390, 844], [844, 390], [1920, 1080]
             else await station(page, eintrag.id, eintrag.id === "haus" ? 2 : undefined);
             await expect(meldungen(page)).toHaveCount(0);
             await abbild(page, name, panel(page));
+            if (typeof eintrag !== "string" && eintrag.id === "kraemer") for (const reiter of [/^Ausbau/, "Verkaufen"]) {
+              const el = panel(page).getByRole("button", { name: reiter, exact: true });
+              await ausloesen(el);
+              await abbild(page, name + " " + (reiter === "Verkaufen" ? reiter : "Ausbau"), panel(page));
+            }
             await schliessen(page);
             await bewegen(page);
           });

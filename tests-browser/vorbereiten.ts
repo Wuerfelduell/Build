@@ -28,7 +28,7 @@ if (!existsSync(manifest) || JSON.parse(readFileSync(manifest, "utf8")).key !== 
   const morgen = structuredClone(start);
   advance(morgen, 600, c);
   const nebel = nebelStaende(welten("PRUEF-2")[3]!.world);
-  const runs: Record<string, RunState> = { start, morgen, ...nebel, ...dorfStaende(start, nebel.ring1!) };
+  const runs: Record<string, RunState> = { start, morgen, ...nebel, ...dorfStaende(start, nebel.ring1!, nebel.ring3!) };
   const staende: Record<string, Record<string, string>> = {};
   for (const [name, s] of Object.entries(runs)) {
     const daten: Record<string, string> = {};

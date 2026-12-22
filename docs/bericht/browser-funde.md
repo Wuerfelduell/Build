@@ -2,6 +2,8 @@
 
 Stand 22. Dezember 2026. Die Fälle wurden in Chromium gegen den Produktionsbuild beobachtet. Die folgenden Tests prüfen sie bei jedem PR weiter. [Anleitung und Kontaktbogen](../BROWSER.md) erklären die Bedienung. In `tests-browser/bekannt.json` stehen die einzelnen Texte und Bildschirmgrößen.
 
+**Nachtrag, 22. Dezember 2026:** Die Funde 1 bis 4 und fast alles unter 5 sind im Spiel behoben (PR 171). In `bekannt.json` steht nur noch das Notizbuch bei 844 × 390: Drei Versuche sind höher als der Bildschirm und lassen sich nur durch Scrollen ganz lesen. Der Bericht bleibt als Beleg stehen.
+
 ## 1. Neuladen nach dem Sieg verschluckt die Verletzung und das Blatt
 
 **Auswirkung** — Der Kampf zählt als gewonnen. Die Beute bleibt, die verlorenen Lebenspunkte sind wieder da und das Blatt des alten Meisters fehlt.

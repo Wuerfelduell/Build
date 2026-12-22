@@ -164,8 +164,11 @@ export async function gehen(p: Page, weg: Punkt[]) {
 }
 
 async function karte(p: Page): Promise<Karte> {
-  const { seed, villagers, beds } = await zustand(p);
-  return await p.evaluate(() => window.spiel.where === "werkstatt") ? makeWerkstatt() : makeLetzthof(seed, villagers.length, beds.length);
+  // Wie WeltSzene: gekaufte Ausbauten stehen als feste Kacheln und eigene Orte auf der Karte.
+  const { seed, villagers, beds, ausbau, garten } = await zustand(p);
+  return await p.evaluate(() => window.spiel.where === "werkstatt")
+    ? makeWerkstatt(ausbau, Object.keys(garten?.geerntet ?? {}).length > 0)
+    : makeLetzthof(seed, villagers.length, beds.length, undefined, ausbau);
 }
 async function route(p: Page, k: Karte, ziel: Punkt) {
   const von = await position(p), frei = freieWege(k), nebel = fogRadius((await zustand(p)).fog);
@@ -471,14 +474,14 @@ export function dorf(p: Page) {
       await expect(fenster.getByText("Erledigt (1)", { exact: true })).toBeVisible();
     },
     async saeen(id: string) {
-      await auswahl("Saatgut für Beet 1", id);
-      await taste("Pflanzen").click();
-      await expect(taste("Ernten")).toBeDisabled();
+      const name = (await zustand(p)).world.materials.find(m => m.id === id)!.name;
+      await fenster.getByRole("button").filter({ has: p.getByText(name, { exact: true }) }).click();
+      await expect(fenster.getByText(/^noch \d+ Tage?$/)).toBeVisible();
     },
     async ernten() {
       await expect(fenster.getByText("Reif", { exact: true })).toBeVisible();
-      await taste("Ernten").click();
-      await expect(taste("Pflanzen")).toBeEnabled();
+      await taste(/^Ernten/).click();
+      await expect(fenster.getByRole("heading", { name: "Säen" })).toBeVisible();
     },
     async anzuenden() {
       await taste("Anzünden").click();
@@ -495,6 +498,7 @@ export function dorf(p: Page) {
     },
     kaufen: (name: string) => karte(name).getByRole("button", { name: "Ein Korn kaufen" }).click(),
     async verkaufen() {
+      await taste("Verkaufen").click();
       await fenster.getByText(/^Einzeln verkaufen/).click();
       await taste(/^Verkaufen ·/).click();
       await expect(fenster.getByText(/^Du trägst keine Fläschchen/)).toBeVisible();
