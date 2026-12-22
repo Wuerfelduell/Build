@@ -8,7 +8,7 @@
 - Alle vier weiteren Profile wurden auf zehn Welten durchgespielt und nach Sichtung der Verläufe überarbeitet. Unter anderem nehmen sie jetzt die Begegnungen am Weg, den Wächter vor dem Ziel und Ausgaben für Saatgut mit.
 - Die drei Zahlenmodule liefern auf dem Messstand 288 Stellwerte. Die Prozessproben für Tageslänge, Sammeldauer, Laternen und das Paradefenster sind bestanden.
 - Alle sechs Befehle sind angelegt. Neun Labortests und der Typcheck sind grün. Eine unterbrochene Suche wurde mit 50 Grundläufen und 344 Varianten fortgesetzt. Nach der Korrektur des Messendes und dem Schutz für schreibgeschützte Exporte wurde eine neue Reihe mit eigenem Fingerabdruck begonnen. Nach einem Abbruch denselben Befehl im selben Checkout wiederholen. Erst die fertige Suche ersetzt die Berichtsdateien.
-- HTML und Markdown werden aus demselben Datenbestand gebaut. Der Generator hat deutsche Erläuterungen zu allen 288 Zahlen. Als Nächstes folgen der Abschluss der Grobsuche, die Feinsuche und die gemeinsame Messung der drei Vorschläge.
+- HTML und Markdown werden aus demselben Datenbestand gebaut. Der Generator hat deutsche Erläuterungen zu allen 288 Zahlen. Die Grobsuche ist mit 2.304 Varianten abgeschlossen. Bei 92 Zahlen änderte sich eine der vier Hauptgrößen, bei 45 nur ein anderer Wert. Bei 151 Zahlen war das gesamte gemessene Protokoll gleich. Die Feinsuche läuft mit 5.000 Messpunkten einschließlich 1.160 bereits gemessener Werte. Danach folgen drei gemeinsame Änderungen.
 
 ## Benutzung
 
@@ -67,3 +67,5 @@ Für jedes Profil werden die Differenzen gleicher Seeds mit Zurücklegen 2.000-m
 ## Kontrollen
 
 Ein Vergleich mit derselben Spielrevision und die Probe `zahl balance.fogBase 1` ergeben in allen fünf Profilen null Abweichung. Das Zeitlimit lässt sich zum Beispiel mit `--stunden=0` prüfen. Bei einer Fortsetzung schätzt das Labor jede Stufe noch einmal anhand der Zahl tatsächlich fehlender Läufe. Es wartet vor dem Löschen des temporären Spielstands auf alle begonnenen Prozesse.
+
+Im separaten Gegencheck auf `ac801eb` erfasste das Verzeichnis 322 Werte. Die neue Konstante `WIEDERHOLUNG` blieb sichtbar und wurde als schreibgeschützt gemeldet. Die Probe auf PRUEF-0 lief auch mit dem Startabbild durch. Der Bericht bezieht sich durchgehend auf den oben genannten Ausgangspunkt.
