@@ -126,6 +126,48 @@
     "ordner": "public/art/gesichter"
   },
   {
+    "datei": "gesicht_kunigunde-pfister_angst.png",
+    "schluessel": "gesicht:kunigunde-pfister_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kunigunde-pfister_ertappt.png",
+    "schluessel": "gesicht:kunigunde-pfister_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kunigunde-pfister_freundlich.png",
+    "schluessel": "gesicht:kunigunde-pfister_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kunigunde-pfister_misstrauisch.png",
+    "schluessel": "gesicht:kunigunde-pfister_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kunigunde-pfister_ruhig.png",
+    "schluessel": "gesicht:kunigunde-pfister_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kunigunde-pfister_zorn.png",
+    "schluessel": "gesicht:kunigunde-pfister_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
     "datei": "gesicht_leonhard-eisele_angst.png",
     "schluessel": "gesicht:leonhard-eisele_angst",
     "b": 40,
