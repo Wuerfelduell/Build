@@ -4,12 +4,12 @@ const baseURL = "http://127.0.0.1:4173";
 export default defineConfig({
   testDir: "./tests-browser",
   testMatch: "**/*.pw.ts",
-  workers: 2,
+  workers: 2, fullyParallel: true,
   retries: 0,
   forbidOnly: !!process.env.CI,
   timeout: 90_000,
   expect: { timeout: 10_000 },
-  reporter: [["list"], ["html", { open: "never" }]],
+  reporter: [["list"], ["./tests-browser/kontaktbogen.ts"], ["html", { open: "never" }]],
   use: {
     baseURL, browserName: "chromium", viewport: { width: 1366, height: 768 },
     launchOptions: { executablePath: process.env.BROWSER_PFAD, args: ["--disable-webgl"] },
