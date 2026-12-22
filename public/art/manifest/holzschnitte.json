@@ -595,6 +595,55 @@
     "ordner": "public/art/holzschnitte"
   },
   {
+    "datei": "holz_traum-33.png",
+    "schluessel": "holz:traum-33",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_traum-34.png",
+    "schluessel": "holz:traum-34",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_traum-35.png",
+    "schluessel": "holz:traum-35",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_traum-36.png",
+    "schluessel": "holz:traum-36",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_traum-37.png",
+    "schluessel": "holz:traum-37",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_traum-38.png",
+    "schluessel": "holz:traum-38",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_traum-39.png",
+    "schluessel": "holz:traum-39",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
     "datei": "holz_traum-40.png",
     "schluessel": "holz:traum-40",
     "b": 64,
