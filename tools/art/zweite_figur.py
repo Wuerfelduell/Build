@@ -1,32 +1,29 @@
-"""Zeichnet die zweite Hüterfigur (Spielmodus zu zweit) aus der ersten: gleiche Bilder, roter statt grüner Mantel.
+"""Zeichnet die zweite Hüterfigur (Spielmodus zu zweit) aus der ersten: gleiche Textquellen, roter statt grüner Mantel.
 
-Codex hat hueter2 nur stehend und nach unten gehend gezeichnet, mit genau zwei getauschten Farben. Dieses Skript tauscht
-sie in allen Bildern hueter_* (Gehen, Gesten, Kampf), ergänzt das Manifest und lässt vorhandene hueter2-Bilder in Ruhe.
-Danach: python3 tools/art/atlas.py figuren
+Codex hat hueter2 nur stehend und nach unten gehend gezeichnet, mit genau zwei getauschten Farben (m, M -> r, R). Dieses
+Skript schreibt die fehlenden Textquellen (Gehen, Gesten, Kampf) und ihre Zeilen in der Liste; vorhandene bleiben.
 
-    python3 tools/art/zweite_figur.py
+    python3 tools/art/zweite_figur.py && python3 tools/art/pixel.py figuren && python3 tools/art/atlas.py figuren
 """
-import json
 from pathlib import Path
-from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[2]
-MANIFEST = ROOT / "public/art/manifest/figuren.json"
-FARBEN = {(52, 80, 58): (74, 36, 32), (79, 122, 69): (168, 72, 58)}
-
-eintraege = json.loads(MANIFEST.read_text(encoding="utf8"))
-da = {e["datei"] for e in eintraege}
+ART = Path(__file__).resolve().parent
+LISTE = ART / "listen/figuren.tsv"
+zeilen = LISTE.read_text(encoding="utf8").splitlines()
+da = {z.split("\t")[0] for z in zeilen}
 neu = []
-for e in eintraege:
-    if not e["datei"].startswith("hueter_"):
+for z in zeilen:
+    datei, groesse, text = z.split("\t")[:3]
+    if not datei.startswith("hueter_"):
         continue
-    ziel = e["datei"].replace("hueter_", "hueter2_", 1)
+    ziel = datei.replace("hueter_", "hueter2_", 1)
     if ziel in da:
         continue
-    img = Image.open(ROOT / e["ordner"] / e["datei"]).convert("RGBA")
-    img.putdata([(*FARBEN.get(p[:3], p[:3]), p[3]) for p in img.getdata()])
-    img.save(ROOT / e["ordner"] / ziel)
-    neu.append({**e, "datei": ziel})
+    kopf, *raster = (ART / "quellen/figuren" / datei).with_suffix(".txt").read_text(encoding="utf8").splitlines()
+    raster = [r.translate(str.maketrans("mM", "rR")) for r in raster]
+    kopf = kopf.replace("hueter_", "hueter2_", 1)
+    (ART / "quellen/figuren" / ziel).with_suffix(".txt").write_text("\n".join([kopf, *raster]) + "\n", encoding="utf8")
+    neu.append(f"{ziel}\t{groesse}\tKoop: {text}")
 if neu:
-    MANIFEST.write_text(json.dumps(eintraege + neu, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+    LISTE.write_text("\n".join(zeilen + neu) + "\n", encoding="utf8")
 print(f"{len(neu)} Bilder ergänzt")
