@@ -227,7 +227,7 @@ export function haelfteStarten(g: Game, app: App, view: WorldView, neueWelt: () 
     const f = p.szene();
     if (p.kaempft()) return "kämpft im Nebel";
     if (f?.mode === "pfad") return "ist auf dem Pfad";
-    if (p.app.isOpen() && p.app.station) return { werkbank: "steht an der Werkbank", gespraech: "redet mit jemandem", beet: "gräbt im Beet", sammeln: "schöpft am Brunnen", laden: "feilscht beim Krämer", laternen: "steht am Laternenpfahl", kessel: "rührt im Kessel" }[p.app.tab as string] ?? "arbeitet";
+    if (p.app.isOpen() && p.app.station) return { werkbank: "steht an der Werkbank", gespraech: "redet mit jemandem", beet: "gräbt im Beet", sammeln: "schöpft am Brunnen", laden: "feilscht beim Krämer", laternen: "steht am Laternenpfahl", kessel: "rührt im Kessel", kompost: "steht am Komposthaufen", blueten: "steht am Trockengestell", lehrling: "schreibt am Lehrlingspult" }[p.app.tab as string] ?? "arbeitet";
     if (p.app.isOpen()) return "liest";
     return f?.mode === "werkstatt" ? "ist in der Werkstatt" : p.g.where === "garten" ? "ist im Garten" : "ist im Dorf";
   };

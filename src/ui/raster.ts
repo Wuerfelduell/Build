@@ -10,6 +10,7 @@ export function rasterSetzen(): number {
   const u = raster();
   document.documentElement.style.setProperty("--u", u + "px");
   document.documentElement.style.setProperty("--t", Math.max(u, 2.6) + "px");
+  document.documentElement.style.setProperty("--g", Math.round(u / 2) + "px"); // half grid, whole pixels: faces in lists
   document.documentElement.dataset.raster = String(u);
   return u;
 }

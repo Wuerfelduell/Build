@@ -7,10 +7,12 @@ import { clearRun, loadRun, saveRun } from "./game/save.ts";
 import { award, loadKnown, saveKnown } from "./game/knowledge-general.ts";
 import { App, type Game } from "./ui/app.ts";
 import { Ereignisse } from "./ui/ereignisse.ts";
+import { HANDGRIFFE, ladeWerk, nachtragen, speichereWerk } from "./game/handgriffe.ts";
 import { startWorld, type WorldView } from "./world/index.ts";
 import { Leitfaden, willkommen } from "./ui/leitfaden.ts";
 import { pruefeSchritte } from "./game/einstieg.ts";
 import { pruefeMeister } from "./game/meisterschritte.ts";
+import { Meldungen } from "./ui/meldungen.ts";
 import { titelbild } from "./ui/titel.ts";
 import "./ui/werkstatt-ui.css"; // layout of the skin, loaded after every module's own CSS
 import "./ui/grimoire.css"; // the grimoire look on top (leather, paper, ink) on the shared pixel grid
@@ -24,28 +26,9 @@ import { spielTeilen } from "./koop/teilen.ts";
 import { starteSchale } from "./koop/schale.ts";
 
 const loader = document.getElementById("laden")!;
-const toastBox = document.getElementById("toast")!;
 
-function toast(text: string, kind: LogEntry["kind"] = "info") {
-  const d = document.createElement("div");
-  d.textContent = text;
-  d.dataset.kind = kind;
-  // Codex event signs (public/art/effekte/ereignis_*): what kind of news this is, four frames cycling in CSS
-  const ereignis = ({ win: "erkenntnis", fog: "nebelstoss", danger: "verlust" } as Record<string, string>)[kind];
-  if (ereignis) {
-    const span = document.createElement("span");
-    span.className = "ereignis-anim";
-    for (let i = 1; i <= 4; i++) {
-      const img = document.createElement("img");
-      img.src = `${import.meta.env.BASE_URL}art/effekte/ereignis_${ereignis}_0${i}.png`;
-      img.alt = "";
-      span.append(img);
-    }
-    d.prepend(span);
-  }
-  toastBox.appendChild(d);
-  setTimeout(() => d.remove(), 4500);
-}
+const meldungen = new Meldungen(document.getElementById("toast")!);
+const toast = (text: string, kind: LogEntry["kind"] = "info") => meldungen.zeige(text, kind);
 
 function freshSeed(): string {
   const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ";
@@ -69,7 +52,7 @@ async function makeRun(content: ReturnType<typeof loadBrowserContent>, wunsch: s
   const seed = wunsch || freshSeed();
   const { world } = generateCheckedWorld(seed);
   loader.hidden = true;
-  return newRun(seed, content, { world });
+  return newRun(seed, content, { world, handgriffe: ladeWerk().kann });
 }
 
 async function boot() {
@@ -121,6 +104,7 @@ async function boot() {
     },
     newRun: async () => {
       clearRun();
+      meldungen.leere();
       g.s = await makeRun(content);
       neueWelt();
       partner()?.neueWelt();
@@ -142,6 +126,9 @@ async function boot() {
   else void titelbild(g, saved ? `Weiter in Welt ${s.seed} · Tag ${Math.floor(s.time / 600) + 1}` : `Neue Welt ${s.seed}`).then(() => willkommen(g));
   if (stale) toast("Der Spielstand stammt aus einer älteren Fassung der Welt. Eine neue Welt beginnt.", "fog");
   toast(saved ? `Weiter in Welt ${s.seed}, Tag ${Math.floor(s.time / 600) + 1}.` : `Welt ${s.seed}. Die Leute von Letzthof warten.`);
+  // A new world: say what the hands brought along from the last ones
+  const mit = HANDGRIFFE.filter((x) => s.handgriffe?.includes(x.id)).map((x) => x.name);
+  if (!saved && mit.length) toast(`Deine Hände wissen noch: ${mit.join(", ")}.`, "win");
 
   // Rings 1-3 are checked in the background; the next ring opens only once it has passed (src/magic/worker.ts)
   let worker: Worker | null = null;
@@ -177,6 +164,16 @@ async function boot() {
     }
   };
 
+  // Handgriffe: what the keeper has done over all worlds (handgriffe.ts), looked at a few times a minute
+  const werk = ladeWerk();
+  let werkStand = "";
+  const handgriffe = () => {
+    const neu = nachtragen(werk, g.s), stand = JSON.stringify(werk);
+    if (stand !== werkStand) { werkStand = stand; speichereWerk(werk); }
+    for (const x of neu) melde(`Handgriff gelernt: ${x.name}. ${x.hilft}${x.ab === "naechste" ? " Ab der nächsten Welt." : ""}`, "win");
+  };
+  handgriffe();
+
   let last = performance.now();
   let saveTimer = 0;
   let renderTimer = 0;
@@ -211,10 +208,10 @@ async function boot() {
       leitfaden.markNeu(x.schritt.id);
       app.renderHud();
     }
-    ereignisse.morgen();
+    if (!ereignisse.morgen()) ereignisse.dorf(dt, app);
     harvestAchievements();
     renderTimer += dt;
-    if (renderTimer > 0.5) { renderTimer = 0; app.renderHud(); leitfaden.render(); }
+    if (renderTimer > 0.5) { renderTimer = 0; app.renderHud(); leitfaden.render(); handgriffe(); }
     saveTimer += dt;
     if (saveTimer > 10) { saveTimer = 0; g.save(); }
     ereignisse.ende();
@@ -235,12 +232,14 @@ async function boot() {
   document.addEventListener("visibilitychange", () => { if (document.hidden) g.save(); });
   (window as unknown as { spiel: Game }).spiel = g; // for debugging and Playwright checks
   (window as unknown as { app: App }).app = app; // talk screen checks (Playwright)
+  (window as unknown as { meldungen: Meldungen }).meldungen = meldungen; // clears the edge messages before a picture (Playwright)
 }
 
 /** A new world: the screens of the old one go, the keeper stands in the new village. */
 function frisch(g: Game, app: App, view: WorldView, ereignisse: Ereignisse) {
   for (const el of document.querySelectorAll(".lost")) el.remove();
   for (const id of ["hud", "panel", "spiel"]) document.getElementById(id)!.inert = false;
+  meldungen.leere();
   ereignisse.neueWelt();
   g.where = "dorf";
   g.paused = false;
@@ -269,8 +268,10 @@ async function zweiteHaelfte() {
   leitfaden.render();
   schale()!.bereit(haelfteStarten(g, app, view, () => frisch(g, app, view!, ereignisse)));
   let seit = 0;
+  let last = performance.now();
   const tick = (now: number) => {
-    ereignisse.morgen();
+    if (!ereignisse.morgen()) ereignisse.dorf(Math.min(1, (now - last) / 1000), app);
+    last = now;
     ereignisse.ende();
     if (now - seit > 500) { seit = now; app.renderHud(); leitfaden.render(); }
     requestAnimationFrame(tick);

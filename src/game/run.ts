@@ -1,5 +1,6 @@
 // One run of the game: the whole state as plain JSON plus the actions that change it. No DOM, no Phaser.
 // The browser (src/ui, src/world) calls these and renders the state; tests call them directly.
+import { ereignisMorgen } from "./ereignisse.ts";
 import {
   ARCHETYPES, EFFECTS, PHASE_LABEL, PROCESS_LABEL, brew, describeObservation, observe, obsKey, stream, vesselById,
   type Channel, type EffectId, type Experiment, type Weather, type Outcome, type Phase, type Process, type Step, type World,
@@ -17,7 +18,9 @@ import { gesetzText } from "./gesetzformen.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
 import { zaehle } from "./statistik.ts";
 import { STATIONEN } from "./stationen.ts";
-import { gatherMinutesOf, lampNightsExtra, sourceMaxOf, sourceRefillOf } from "./ausbau.ts";
+import { brewMinutesOf, deadlineExtra, gatherMinutesOf, hatAusbau, lampNightsExtra, probeMinutesOf, sellExtra, sourceMaxOf, sourceRefillOf, stelleAuf } from "./ausbau.ts";
+import { ernte, gartenMorgen, gesaet } from "./garten.ts";
+import { kann, type HandgriffId } from "./handgriffe.ts";
 import { lerneAusFehlschlag, meistersErbe, ringZettel, zettelErgaenzen, type NachtBericht, type Zettel } from "./einstieg.ts";
 import { folgen, folgenNacht, lohnVon, ruht } from "./folgen.ts";
 import { heimkehr, kehrtZurueck, verschwinden } from "./fort.ts";
@@ -63,10 +66,12 @@ export type ActiveRequest = {
   refusedDay?: number;
 };
 
-export type Lamp = { readonly id: number; readonly ring: number; readonly frame: string; readonly fuel: Potion; nightsLeft: number; lastNight: boolean | null };
+export type Lamp = { readonly id: number; readonly ring: number; readonly frame: string; readonly fuel: Potion; nightsLeft: number; lastNight: boolean | null; /** The lantern stand already spared it a flickering night (ausbau.ts). */ geschont?: boolean };
 /** What one lamp did on one night; kept after it burns out (UI wish 6). */
 export type LampNightResult = { readonly lampId: number; readonly ring: number; readonly frame: string; readonly fuelName: string; readonly held: boolean; readonly burnedOut: boolean; readonly day: number };
-export type Bed = { material: string | null; planted: number };
+export type Bed = { material: string | null; planted: number;
+  /** Soil points; waterings of what grows here now, and the day of the last one (garten.ts). Optional for older saves. */
+  boden?: number; guss?: number; nass?: number };
 export type VillagerState = { readonly id: string; trust: number; patience: number; lost: boolean; readonly house: number;
   /** Vanished after a missed request (fort.ts): since that day, back on day `bis` (null: for good). Not set when the fog took the house. */
   fort?: { readonly seit: number; readonly bis: number | null };
@@ -106,6 +111,10 @@ export type RunState = {
   codex: string[];
   /** Ausbau der Werkstatt bought in this world (ausbau.ts). */
   ausbau?: string[];
+  /** Soil, compost, fog blossoms, the Krämer's orders, apprentices (garten.ts). */
+  garten?: import("./garten.ts").GartenStand;
+  /** Handgriffe the keeper knows in this run (handgriffe.ts). */
+  handgriffe?: HandgriffId[];
   knownEffects: EffectId[];
   instruments: Channel[];
   vessels: string[];
@@ -202,7 +211,7 @@ export const villagerOf = (c: GameContent, id: string) => c.villagers.find((v) =
 
 // ---------- New run ----------
 
-export function newRun(seed: string, content: GameContent, opts: { world?: World; ohneErbe?: boolean } = {}): RunState {
+export function newRun(seed: string, content: GameContent, opts: { world?: World; ohneErbe?: boolean; handgriffe?: readonly HandgriffId[] } = {}): RunState {
   inhalt = content;
   const world = opts.world ?? generateCheckedWorld(seed).world;
   const start = world.materials.filter((m) => m.ring === 0);
@@ -244,8 +253,20 @@ export function newRun(seed: string, content: GameContent, opts: { world?: World
   };
   log(s, `${content.settlement?.name ?? "Letzthof"}. Der alte Meister ist fort, die Werkstatt ist jetzt deine. Ringsum Nebel.`, "info");
   for (let i = 0; i < BALANCE.startRequests; i++) offerRequest(s, content);
+  if (opts.handgriffe?.length) mitHandgriffen(s, opts.handgriffe);
   if (!opts.ohneErbe) meistersErbe(s);
   return s;
+}
+
+/** What the keeper knows by heart from earlier worlds (handgriffe.ts) changes how this one begins. */
+function mitHandgriffen(s: RunState, known: readonly HandgriffId[]) {
+  const H = BALANCE.handgriffe;
+  s.handgriffe = [...known];
+  if (kann(s, "erdhand")) for (const b of s.beds) b.boden = H.erde;
+  if (kann(s, "viertesBeet")) stelleAuf(s, "beet4");
+  if (kann(s, "volleRegale")) for (const k of Object.keys(s.stock)) s.stock[k]! += H.vorrat;
+  if (kann(s, "handschlag")) s.coins += H.muenzen;
+  if (kann(s, "guterRuf")) for (const v of s.villagers) v.trust = Math.min(100, v.trust + H.vertrauen);
 }
 
 // ---------- Brewing ----------
@@ -255,6 +276,12 @@ export function conditions(s: RunState) {
 }
 
 export type BrewResult = { ok: true; fact: Fact; potion: Potion | null; outcome: Outcome } | { ok: false; error: string };
+
+/** The number of the next bottle: brews so far, or the next one free (a kettle fills several bottles in one brew). */
+export function flaschenNummer(s: RunState): number {
+  const hoechste = Math.max(0, ...s.potions.map((p) => Number(/ Nr\. (\d+)$/.exec(p.name)?.[1] ?? 0)));
+  return Math.max(s.facts.filter((f) => !f.exp.probe).length, hoechste + 1);
+}
 
 export function doBrew(s: RunState, input: { steps: Step[]; vessel: string; heat?: Experiment["heat"]; probe?: boolean }): BrewResult {
   if (s.lost) return { ok: false, error: "Die Werkstatt ist verloren." };
@@ -276,7 +303,7 @@ export function doBrew(s: RunState, input: { steps: Step[]; vessel: string; heat
   s.facts.push(fact);
   zaehle(s, input.probe ? "probes" : "brews");
   if (outcome.backfire) zaehle(s, "backfires");
-  advance(s, (input.probe ? BALANCE.probeMinutes : BALANCE.brewMinutes) * SECONDS_PER_MINUTE, null);
+  advance(s, (input.probe ? probeMinutesOf(s) : brewMinutesOf(s)) * SECONDS_PER_MINUTE, null);
   let potion: Potion | null = null;
   if (outcome.backfire) {
     s.backfires++;
@@ -286,8 +313,7 @@ export function doBrew(s: RunState, input: { steps: Step[]; vessel: string; heat
     const tags = [...new Set(input.steps.flatMap((st) => s.world.materials.find((m) => m.id === st.material)?.tags ?? []))];
     potion = {
       id: s.nextId++,
-      // Numbered by brews so far, so two bottles never share a name once some are used up
-      name: `${outcome.form} Nr. ${s.facts.filter((f) => !f.exp.probe).length}`,
+      name: `${outcome.form} Nr. ${flaschenNummer(s)}`,
       exp,
       effect: outcome.effect?.id ?? null,
       potency: outcome.effect?.potency ?? 0,
@@ -467,7 +493,7 @@ export function offerRequest(s: RunState, c: GameContent): ActiveRequest | null 
     const stance = v.problemHonesty === "often" ? "lying" : v.problemHonesty === "sometimes" && rng.chance(0.5) ? "hiding" : "honest";
     const line = speak(s, c, v, "bring_problem", { Symptom: symptom }, stance) ?? symptom;
     const adapt = adaptRequest(s, r);
-    const ar: ActiveRequest = { id: s.nextId++, request: r.id, villager: v.id, symptom, day: day(s), deadline: r.deadlineDays === null ? null : day(s) + r.deadlineDays, status: "open", lines: [line], ...(adapt ? { adapt } : {}) };
+    const ar: ActiveRequest = { id: s.nextId++, request: r.id, villager: v.id, symptom, day: day(s), deadline: r.deadlineDays === null ? null : day(s) + r.deadlineDays + deadlineExtra(s), status: "open", lines: [line], ...(adapt ? { adapt } : {}) };
     s.requests.push(ar);
     log(s, `${v.name} kommt zur Werkstatt: „${line}“`, "voice");
     return ar;
@@ -726,16 +752,12 @@ export function plant(s: RunState, bed: number, material: string): boolean {
   s.stock[material]!--;
   b.material = material;
   b.planted = day(s);
+  gesaet(s, b);
   return true;
 }
 
 export function harvest(s: RunState, bed: number): number {
-  if (blockiert(s, `beet:${bed}`)) return 0;
-  const b = s.beds[bed];
-  if (!b?.material || day(s) - b.planted < BALANCE.growDays) return 0;
-  s.stock[b.material] = (s.stock[b.material] ?? 0) + BALANCE.harvest;
-  b.material = null;
-  return BALANCE.harvest;
+  return ernte(s, bed)?.n ?? 0;
 }
 
 export const INSTRUMENT_FOR: Record<Channel, { name: string; price: number }> = {
@@ -754,7 +776,7 @@ export function buyInstrument(s: RunState, ch: Channel): boolean {
 }
 
 /** What the Krämer pays for a bottle. */
-export const sellPrice = (p: Potion): number => (p.effect ? BALANCE.sellSigned : BALANCE.sellPlain);
+export const sellPrice = (p: Potion, s?: RunState): number => (p.effect ? BALANCE.sellSigned : BALANCE.sellPlain) + (s ? sellExtra(s) : 0);
 
 /** The plants the Krämer has seeds of: every garden plant of the rings open so far. */
 export function seedsForSale(s: RunState) {
@@ -782,7 +804,7 @@ export function sellPotions(s: RunState, ids: readonly number[]): number {
   for (const id of ids) {
     const i = s.potions.findIndex((p) => p.id === id);
     if (i < 0) continue;
-    coins += sellPrice(s.potions[i]!);
+    coins += sellPrice(s.potions[i]!, s);
     s.potions.splice(i, 1);
   }
   s.coins += coins;
@@ -887,7 +909,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   digUp(s);
   const fogBefore = s.fog, callsBefore = s.fogCalls, backfiresBefore = s.backfires;
   const lostNames: string[] = [], neue: string[] = [];
-  const zungen: string[] = [], ankunft: string[] = [], bitten: string[] = [], verpasst: string[] = [], grenze: string[] = [], zettel: string[] = [];
+  const zungen: string[] = [], ankunft: string[] = [], bitten: string[] = [], garten: string[] = [], verpasst: string[] = [], grenze: string[] = [], zettel: string[] = [];
   /** Runs one part of the dawn and keeps what it wrote into the log, so the morning report can say it in full. */
   const mitschreiben = <X>(wohin: string[], teil: () => X): X => {
     const letzter = s.log.at(-1), r = teil();
@@ -910,7 +932,8 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   for (const l of s.lamps) {
     l.lastNight = lampTest(s, l.fuel, l.frame, { ...conditions(s), phase: "night" }, l.ring);
     if (l.lastNight) { working++; if (l.ring === target) front++; }
-    l.nightsLeft--;
+    if (!l.lastNight && !l.geschont && hatAusbau(s, "staender")) l.geschont = true;
+    else l.nightsLeft--;
     s.lampNights.push({ lampId: l.id, ring: l.ring, frame: l.frame, fuelName: l.fuel.name, held: l.lastNight, burnedOut: l.nightsLeft <= 0, day: d - 1 });
   }
   s.lampNights = s.lampNights.slice(-24);
@@ -951,7 +974,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   if (nebelRuhig(s)) teile.splice(0, teile.length);
   const bericht = (): NachtBericht => ({
     day: d, fogBefore, fogAfter: s.fog, teile, lampsHeld: working, lampsFlickered: s.lampNights.filter((n) => n.day === d - 1 && !n.held).length,
-    burnedOut, lost: lostNames, ringOpened, expired: overdue.length, neue, ankunft, bitten, zungen, verpasst, grenze, zettel,
+    burnedOut, lost: lostNames, ringOpened, expired: overdue.length, neue, ankunft, bitten, garten, zungen, verpasst, grenze, zettel,
     front: { ring: target, held: front, need: lampenNoetig(target), nights: nebel.ringNaechte ?? 0 },
   });
   s.nacht = bericht();
@@ -1012,13 +1035,17 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     if ((s.stock[m.id] ?? 0) === 0 && !s.beds.some((b) => b.material === m.id)) { s.stock[m.id] = 1; log(s, `Am Zaun wächst ein Schössling: ${m.name}.`, "info"); }
   }
   s.weather = wetterAm(s, d);
+  garten.push(...gartenMorgen(s));
   if (c) mitschreiben(ankunft, () => { heimkehr(s, c); folgenNacht(s, c); });
   if (c && ringOpened === null) neue.push(...mitschreiben(ankunft, () => settle(s, c, unterwegs(s, c).length >= BALANCE.settlersTwoFrom ? 2 : 1)));
   if (c) mitschreiben(bitten, () => {
     for (let i = 0; i < BALANCE.requestsPerDawn; i++) offerRequest(s, c);
     if (s.ring >= 1 && s.requests.filter((r) => r.status === "open").length <= BALANCE.secondRequestUpTo) offerRequest(s, c);
   });
-  s.nacht = bericht();
+  // Decisions about the village come back (ereignisse.ts); what they do to the fog is part of the report's sum
+  const vorEreignis = s.fog, ereignisse = c ? ereignisMorgen(s, c) : [];
+  if (s.fog !== vorEreignis) teile.push({ text: "Was du im Dorf entschieden hast", n: s.fog - vorEreignis });
+  s.nacht = { ...bericht(), ereignisse };
   log(s, `Tag ${d}. ${({ clear: "Klarer Himmel.", rain: "Es regnet.", mist: "Dunst liegt über den Feldern.", frost: "Frost auf den Fenstern.", storm: "Sturm." } as const)[s.weather]}`, "info");
 }
 

@@ -209,6 +209,7 @@ describe("Gespräche", () => {
 });
 
 import { geruecht, stimmte } from "../src/game/geruechte.ts";
+import { VESSELS, imGefaess } from "../src/magic/grammar/vessels.ts";
 import { describeLaw } from "../src/magic/index.ts";
 
 describe("Gerüchte über die Magie", () => {
@@ -311,5 +312,13 @@ describe("Gerüchte über die Magie", () => {
     let bye = 0;
     for (let k = 0; k < 20; k++) { s.nextId++; if (abschied(s, content, v.id)) bye++; }
     expect(bye).toBeGreaterThan(0);
+  });
+});
+
+describe("Gefäße im Satz", () => {
+  it("steht jedes Gefäß mit dem richtigen Artikel", () => {
+    expect(VESSELS.map((v) => imGefaess(v.name))).toEqual([
+      "In der Tonschale", "Im Eisentopf", "Im Glaskolben", "Im Knochenbecher", "Im Kupferkessel", "Im Zinnkrug", "In der Steinschale", "In der Silberschale", "In der Bernsteinphiole",
+    ]);
   });
 });

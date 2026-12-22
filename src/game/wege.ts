@@ -11,6 +11,7 @@ import type { GameContent } from "./content.ts";
 import { day, log, matName, villagerOf, type Potion, type RunState } from "./run.ts";
 import { zaehle } from "./statistik.ts";
 import { WEGE } from "./wege-werte.ts";
+import { lebenPlus } from "./ausbau.ts";
 
 export type LageId = "still" | "horchen" | "folgt" | "lichter" | "schwaden";
 export type GabeId = "leben" | "sammlung" | "stock" | "flucht" | "beute" | "horchen" | "sammler";
@@ -219,4 +220,4 @@ export function gabe(s: RunState, id: GabeId): number {
   return Math.min(WEGE.gaben[id].max, n * WEGE.gaben[id].wert);
 }
 export const gabeText = (id: GabeId) => WEGE_TEXT.gaben[id].replace("{n}", String(WEGE.gaben[id].wert));
-export const lebenMax = (s: RunState) => KAMPF.keeperHp + gabe(s, "leben");
+export const lebenMax = (s: RunState) => KAMPF.keeperHp + gabe(s, "leben") + lebenPlus(s);

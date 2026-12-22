@@ -7,6 +7,7 @@ import { merkmalSehen, nebelOf } from "../game/nebel.ts";
 import { begegnungsSeite } from "../ui/begegnung.ts";
 import { WEGE_TEXT, beuteNehmen, begegnungAn, gabe, lebenMax, type Folge, type Slot } from "../game/wege.ts";
 import { WEGE } from "../game/wege-werte.ts";
+import { KAMPF } from "../combat/werte.ts";
 import { conditions, speak, toCombatPotion, villagerOf, type KampfAnlass } from "../game/run.ts";
 import { begegnung, gruss, nichtDaheim } from "../game/gespraech.ts";
 import { station, usable } from "../game/stationen.ts";
@@ -87,6 +88,16 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
         const id = sp.station!;
         if (!usable(id, s.ring)) { g.toast(id === "feuer" ? "Die Feuerstelle ist kalt. Mit dem ersten Ring lernst du, eine Flamme zu halten." : `${station(id).name}: noch mit einem Tuch verhängt. Ab Ring ${station(id).fromRing}.`, "fog"); break; }
         app.openStation(id, sp);
+        break;
+      }
+      case "moebel": {
+        const id = sp.moebel!;
+        if (id === "pinnwand") { app.open("anliegen"); break; }
+        if (id === "bett") { if (!app.untilDawn()) g.toast("Noch ist es zu hell zum Schlafen. Ab der Dämmerung geht es.", "info"); break; }
+        const n = s.lamps.length;
+        g.toast(id === "schrein" ? `Im Kodex stehen ${s.codex.length} ${s.codex.length === 1 ? "Gesetz" : "Gesetze"}. ${s.codex.length ? "Die Tinte ist noch warm." : "Die Seiten warten."}`
+          : id === "staender" ? (n ? `${n} ${n === 1 ? "Laterne brennt" : "Laternen brennen"} draußen am Rand. Für jede hängt hier ein Zwilling.` : "Kein Licht am Ständer. Draußen brennt keine Laterne.")
+          : `In der Truhe liegen ${s.potions.length} Fläschchen, jedes in Stroh gewickelt.`, "info");
         break;
       }
       case "ausgang": {
@@ -212,7 +223,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   };
   const kaempfe = (c: Creature, after: (done: Fight) => void, lohn?: () => string[]) => {
     const s = g.s;
-    const f = startFight(s.world, c.ring, c, keeperHp, (merkt && s.kampf?.saat) || `${s.seed}:${s.time}`, { leben: gabe(s, "leben"), sammlung: gabe(s, "sammlung") + mut, stock: gabe(s, "stock"), flucht: gabe(s, "flucht") > 0 });
+    const f = startFight(s.world, c.ring, c, keeperHp, (merkt && s.kampf?.saat) || `${s.seed}:${s.time}`, { leben: lebenMax(s) - KAMPF.keeperHp, sammlung: gabe(s, "sammlung") + mut, stock: gabe(s, "stock"), flucht: gabe(s, "flucht") > 0 });
     mut = 0;
     const potions = s.potions.map((p) => toCombatPotion(s, p));
     // Co-op: what the other keeper brews (or gives away) during the fight is there from the next turn on
@@ -221,14 +232,25 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
       for (let i = potions.length - 1; i >= 0; i--) if (!s.potions.some((p) => p.id === potions[i]!.id)) potions.splice(i, 1);
     };
     let booked = false;
-    const book = (done: Fight) => { if (booked) return []; booked = true; if (merkt) delete s.kampf; nachschub = null; return [...afterFight(s, done), ...(done.outcome === "won" ? lohn?.() ?? [] : [])]; };
-    runFightUi(f, potions, (done) => {
-      fighting = false;
+    let blatt: ReturnType<typeof kampfBlatt> = null;
+    // Everything the fight changed is booked and saved while its result still shows: a reload there forgets no wound and no page
+    const book = (done: Fight) => {
+      if (booked) return [];
+      booked = true;
+      if (merkt) delete s.kampf;
+      nachschub = null;
+      const zeilen = [...afterFight(s, done), ...(done.outcome === "won" ? lohn?.() ?? [] : [])];
+      if (done.outcome === "won") blatt = kampfBlatt(s);
       keeperHp = Math.max(1, done.keeper.hp);
       zeigeLeben();
+      g.save();
+      return zeilen;
+    };
+    runFightUi(f, potions, (done) => {
+      fighting = false;
       book(done);
       after(done);
-      if (done.outcome === "won") blattGefunden(g, kampfBlatt(g.s), "Wo das Wesen stand, liegt ein Blatt im Matsch, als hätte es das bei sich getragen.");
+      if (done.outcome === "won") blattGefunden(g, blatt, "Wo das Wesen stand, liegt ein Blatt im Matsch, als hätte es das bei sich getragen.");
       if (done.outcome === "lost") { aufbruch(); zumTor(); }
       app.renderHud();
       app.render();

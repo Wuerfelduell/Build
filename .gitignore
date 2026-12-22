@@ -2,3 +2,7 @@ node_modules
 dist
 *.log
 tools/.cache
+/test-results/
+/playwright-report/
+/browser-bericht/
+/tests-browser/.cache/

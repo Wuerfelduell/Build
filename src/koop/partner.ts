@@ -35,6 +35,8 @@ export type Schale = {
   /** Every key press of the page and both halves comes here first. True: handled, the caller stops it. */
   leite(e: KeyboardEvent, haelfte: 0 | Spieler): boolean;
   fokusWeg(): void;
+  /** The village event put off for today (ereignis.ts). */
+  vertagt?: { id: string; tag: number } | null;
 };
 
 const param = typeof location === "undefined" ? null : new URLSearchParams(location.search).get("haelfte");

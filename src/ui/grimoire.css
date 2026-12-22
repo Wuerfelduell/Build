@@ -181,14 +181,16 @@ body:has(#panel:not([hidden]))::after {background:rgba(8,5,4,.6)}
 #panel .log-line time {color:var(--tinte-blass)}
 
 /* ingredients and stock: drawn into the book, a picture and a name, no slot */
-#panel .ingredient-grid {grid-template-columns:repeat(auto-fill,minmax(calc(var(--u) * 50),1fr));gap:calc(var(--u) * 2)}
+#panel .ingredient-grid {grid-template-columns:repeat(auto-fill,minmax(max(calc(var(--u) * 50),calc(var(--t) * 48)),1fr));gap:calc(var(--u) * 2)}
 #panel .ingredient {background:none;border:calc(var(--u) * 4) solid transparent;border-image:none;box-shadow:none;min-height:0;padding:calc(var(--u) * 2) 0;color:var(--tinte)}
 #panel .ingredient .icon,#panel .ingredient .icon.pix {width:calc(var(--u) * 32);height:calc(var(--u) * 32);--size:calc(var(--u) * 32);filter:none}
 #panel .ingredient strong {font-size:calc(var(--t) * 6.5);font-weight:600;color:var(--tinte)}
 #panel .ingredient .tags {font-size:calc(var(--t) * 5);color:var(--tinte-blass)}
 #panel .ingredient .quantity {top:0;right:calc(var(--u) * 4);background:none;box-shadow:none;color:var(--tinte-blass);font-size:calc(var(--t) * 6)}
 @media (hover:hover) {#panel .ingredient:hover:not(:disabled) {border-image:url(/ui/grimoire/tinte-rot.png) 4 / calc(var(--u) * 4) stretch;color:var(--tinte-rot)}}
-#panel .stock-list {grid-template-columns:repeat(auto-fill,minmax(calc(var(--u) * 40),1fr))}
+/* Cells as wide as the longest usual name in this type size; a longer one breaks instead of running into its neighbour */
+#panel .stock-list {grid-template-columns:repeat(auto-fill,minmax(max(calc(var(--u) * 40),calc(var(--t) * 42)),1fr))}
+#panel .stock-list .chip {hyphens:auto;overflow-wrap:anywhere;min-width:0}
 #panel .stock-list .chip {border-image:none;border-color:transparent;font-size:calc(var(--t) * 5.5)}
 #panel .stock-list .chip .icon,#panel .stock-list .chip .icon.pix {width:calc(var(--u) * 24);height:calc(var(--u) * 24)}
 #panel .item-head .icon,#panel .item-head .icon.pix {width:calc(var(--u) * 24);height:calc(var(--u) * 24);background:none;border:0;box-shadow:none}
@@ -279,7 +281,15 @@ body:has(#panel:not([hidden])) #toast {left:auto;right:calc(var(--u) * 12);botto
 .leitfaden .lf-nacht strong {color:inherit}
 #panel .ingredient-grid {align-content:start}
 #panel .bench-controls>.ingredient-grid,#panel .bench-controls>h3 {align-self:start}
-#panel .ingredient strong {overflow-wrap:normal;word-break:keep-all;hyphens:manual}
+#panel .ingredient {grid-template-columns:minmax(0,1fr)}
+#panel .ingredient strong {overflow-wrap:break-word;hyphens:auto;max-width:100%}
+#panel .ingredient .tags {hyphens:auto;overflow-wrap:break-word;max-width:100%}
+#panel .item-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,max(190px,calc(var(--t) * 96))),1fr))}
+#panel .item-head strong {overflow-wrap:break-word}
+@media (max-width:799px) {
+  #panel .ingredient-grid {grid-template-columns:repeat(auto-fill,minmax(calc(var(--t) * 41),1fr))}
+  #panel .ingredient strong {font-size:calc(var(--t) * 5.5)}
+}
 @container (min-width:700px) {#panel .bench-controls {grid-template-rows:auto 1fr}}
 
 /* fight: the figures on whole pixels, twice the grid (32 px art -> 64 u), the boss three times */
@@ -302,7 +312,7 @@ body:has(#panel:not([hidden])) #toast {left:auto;right:calc(var(--u) * 12);botto
 .lost .ende-text {font:italic calc(var(--t) * 7.5)/1.55 var(--hand);color:var(--tinte);max-width:none}
 .lost .dim {color:var(--tinte-blass)}
 .lost .stats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr) auto);background:none;max-height:none;gap:var(--u) calc(var(--u) * 6);width:100%;box-sizing:border-box;margin:0;padding:calc(var(--u) * 4) calc(var(--u) * 6);border:calc(var(--u) * 4) solid transparent;border-image:url(/ui/grimoire/tinte.png) 4 / calc(var(--u) * 4) stretch;text-align:left}
-.lost .stats dt {text-align:left;color:var(--tinte-blass);font:calc(var(--t) * 5.5) var(--pix)}
+.lost .stats dt {hyphens:auto;overflow-wrap:break-word;min-width:0;text-align:left;color:var(--tinte-blass);font:calc(var(--t) * 5.5) var(--pix)}
 .lost .stats dd {margin:0;color:var(--tinte);font:700 calc(var(--t) * 6.5) var(--pix);text-align:right}
 @media (max-width:560px) {.lost .stats {grid-template-columns:minmax(0,1fr) auto} .lost-page {padding:calc(var(--u) * 5) calc(var(--u) * 6)}}
 /* the world being rolled: one slip of paper in the dark */
@@ -408,3 +418,25 @@ body:has(#panel:not([hidden])) #toast {left:auto;right:calc(var(--u) * 12);botto
 @media (max-width:1100px) {.hud-phase,.hud-wetter {display:none}}
 /* coins on credit: red ink on the brass */
 .hud-muenzen.schuld strong {color:#ff7a62}
+
+/* notebook: two filters a row where four would run into each other, page tabs as wide as their word */
+#panel .form-grid.filters {grid-template-columns:repeat(auto-fit,minmax(calc(var(--t) * 42),1fr))}
+@media (max-width:799px) {
+  #panel .subtabs {display:grid;grid-template-columns:repeat(4,auto)}
+  #panel .subtabs button {min-width:0;padding:0 var(--u);font-size:calc(var(--t) * 5.5)}
+}
+/* The morning report is long on some days: its button stays in reach at the lower edge */
+.seite.morgen .seite-page>button.primary {display:block;width:100%;position:sticky;bottom:-6px;z-index:1}
+/* Upright phones: a long trade ("Gerichtsschreiber für Zustellungen") keeps its line, the deadline moves below it */
+@media (max-width:500px) {
+  #panel .person-head>div {flex:1 1 62%;hyphens:auto;overflow-wrap:break-word}
+  /* the prompt often takes two lines here */
+  #toast {bottom:calc(var(--u) * 36)}
+}
+/* With mouse and keys the pad is not needed (WASD, or a click on the path): on journeys it lay under the belt of books.
+   Tablets keep it, at the right edge where nothing else stands. */
+@media (min-width:800px) and (min-height:501px) {
+  .world-controls {left:auto;right:calc(var(--u) * 8);bottom:calc(var(--u) * 26)}
+  #prompt {right:auto}
+  @media (pointer:fine) {.world-controls,.world-controls.expedition {display:none}}
+}
