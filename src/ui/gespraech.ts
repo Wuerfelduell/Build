@@ -8,6 +8,7 @@ import { button, card, details, empty, h, heading, meter } from "./dom.ts";
 import { icon } from "./icons.ts";
 import { ausdruckNach, beimGruss, bildnis, type Ausdruck } from "./gesicht.ts";
 import type { View } from "./views.ts";
+import { SZENEN, szenenStand } from "../game/szenen.ts";
 
 const TIME = { dawn: "dawn", day: "day", dusk: "dusk", night: "night" } as const;
 
@@ -94,12 +95,18 @@ export function chronikBuch(v: View): HTMLElement {
       for (const k of known) node.append(h("p", "small geheimnis", k.text));
       for (const f of e.folgen) node.append(h("p", "small hilft", `Da steckt noch etwas drin. Im Gespräch: „${f}“ (${braucht(L.folgeAb)}).`));
       for (const sp of e.spuren) node.append(h("p", "small spur", `Gesehen: ${sp} Was hat das zu bedeuten? (Fragen ${braucht(L.gesehenAb)})`));
+      // Overheard in the village (szenen.ts): what gave something away, until the secret is known
+      const lauschen = szenenStand(s);
+      for (const x of lauschen?.spuren ?? []) if (`bewohner:${x.spur.split("#")[0]}` === e.id && !(s.secretsKnown ?? []).includes(`bewohner:${x.spur}`)) node.append(h("p", "small spur", `Belauscht: ${x.text}`));
       for (const a of e.ahnungen) node.append(h("p", "small spur", a));
       if (e.behauptung) node.append(h("p", "small " + (e.behauptung.gestanden ? "dim" : e.behauptung.gelogen ? "danger" : ""),
         `Behauptet: „${e.behauptung.text}“ ` + (e.behauptung.gestanden ? "(Hat es zugegeben.)" : e.behauptung.gelogen ? `(Gelogen. Halt es vor, ${braucht(L.beichteAb)}.)` : "")));
       if (offen && !e.spuren.length) node.append(h("p", "small dim", offen === 1 ? "Da ist noch etwas." : `Da ist noch mehr. ${offen} Dinge.`));
       if (e.hinweise.length) node.append(details(`Über die Magie (${e.hinweise.length})`, e.hinweise.map((x) => h("p", "small " + (x.urteil === "falsch" ? "danger" : x.urteil === "wahr" ? "hilft" : ""), x.text + (x.urteil === "wahr" ? " ✓ stimmt" : x.urteil === "halb" ? " ✓ stimmt, aber nur halb" : x.urteil === "falsch" ? " ✗ stimmt so nicht" : "")))));
       if (e.gehoert.length) node.append(details(`Gehört (${e.gehoert.length})`, e.gehoert.map((x) => h("p", "small", x))));
+      const reden = SZENEN.filter((x) => lauschen?.gehoert.includes(x.id) && x.wer.some((w) => `bewohner:${w}` === e.id));
+      if (reden.length) node.append(details(`Belauscht (${reden.length})`, reden.map((x) => h("div", "small belauscht", ...x.zeilen.map((z) => "regie" in z
+        ? h("p", "dim", `(${z.regie})`) : h("p", "", h("strong", "", `${c.villagers.find((q) => q.id === `bewohner:${z.wer}`)?.name.split(" ")[0] ?? ""}: `), z.text))))));
       return node;
     }),
     leute.length ? null : empty("Niemand. Nur Nebel."));

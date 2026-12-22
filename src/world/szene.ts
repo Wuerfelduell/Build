@@ -406,7 +406,7 @@ export class WeltSzene extends Phaser.Scene {
       // A Text draws itself anew on every setColor: only when something changed
       if (m.text !== zeichen) m.setText(zeichen);
       if (m.style.color !== farbe) m.setColor(farbe);
-      m.setVisible(true);
+      m.setVisible(!this.szenen.redet(n.id));
       const bob = Math.sin(this.time.now / 300) * 1.2;
       if (n.sprite.visible) m.setPosition(n.sprite.x, n.sprite.y - n.sprite.displayHeight - 1 + bob);
       else m.setPosition((n.home.x + 0.5) * TILE, (n.home.y - 1) * TILE + bob);

@@ -23,6 +23,15 @@
   #panel .gespraech>.card:first-of-type .bildnis-rahmen.gesicht {width:calc(var(--u) * 44);height:calc(var(--u) * 50)}
   .er-leute {gap:calc(var(--u) * 3)}
 }
+@media (max-height:500px) {
+  /* short screens: the faces beside the title, so the answers stay in view */
+  .ereignis .seite-page {position:relative;max-height:calc(100vh - var(--u) * 4);gap:calc(var(--u) * 2)}
+  .ereignis .er-ort,.ereignis h2 {padding-right:calc(var(--u) * 78)}
+  .ereignis .er-leute {position:absolute;top:calc(var(--u) * 3);right:calc(var(--u) * 4);margin:0;gap:calc(var(--u) * 2)}
+  .ereignis .er-leute .bildnis-rahmen {width:calc(var(--g) * 42);height:calc(var(--g) * 49)}
+  .ereignis .er-leute .gesicht img.bildnis {width:calc(var(--g) * 40);height:calc(var(--g) * 48)}
+  .ereignis figcaption {display:none}
+}
 @media (prefers-reduced-motion:reduce) {.gespraech .gesicht.regt img {animation:none}}
 
 /* Woodcuts (src/ui/holzschnitt.ts): 64x48 for pages and dreams, 128x80 for the endings */

@@ -27,7 +27,9 @@ export type Dorf<N extends Spieler> = {
 };
 
 /** How close (tiles) the keeper must be for a scene to begin, to stay, and how far people come over for it. */
-const NAH = 6, FORT = 9, WEIT = 16;
+const NAH = 8, FORT = 11, WEIT = 32;
+/** Seconds a walk of one tile takes, with room for a corner (szene.ts SPEED). */
+const SCHRITT = 0.45;
 const lesezeit = (t: string) => 1500 + t.length * 52;
 const bewohner = (slug: string) => (slug.startsWith("bewohner:") ? slug : `bewohner:${slug}`);
 const feld = (n: Spieler): Punkt => ({ x: Math.floor(n.sprite.x / TILE), y: Math.floor((n.sprite.y - 3) / TILE) });
@@ -35,6 +37,7 @@ const feld = (n: Spieler): Punkt => ({ x: Math.floor(n.sprite.x / TILE), y: Math
 export class Dorfszenen<N extends Spieler> {
   private jetzt: { szene: Szene; mit: N[]; zeile: number; rest: number; frist: number } | null = null;
   private text: Phaser.GameObjects.Text | null = null;
+  private zipfel: Phaser.GameObjects.Triangle | null = null;
   private sprecher: N | null = null;
   private pruefung = 2;
   /** Scenes that could not start (nobody got there) or were left: not again for a while (id -> seconds left). */
@@ -45,11 +48,14 @@ export class Dorfszenen<N extends Spieler> {
   constructor(private scene: Phaser.Scene, private gehoert: (satz: string) => void) {}
 
   get laeuft() { return this.jetzt !== null; }
+  /** Talking right now: no mark hangs over this head (it would sit in the bubble). */
+  redet(id: string) { return !!this.text && !!this.jetzt?.mit.some((n) => n.id === id); }
 
   /** `still`: the game is paused, a window or page is open: everything holds and goes on after. */
   update(dt: number, s: RunState, c: GameContent, dorf: Dorf<N>, keeper: Punkt | null, still: boolean) {
     this.platz();
     this.text?.setVisible(!still);
+    this.zipfel?.setVisible(!still && !!this.sprecher);
     if (still || !keeper) return;
     for (const [id, t] of this.pause) if (t <= dt) this.pause.delete(id); else this.pause.set(id, t - dt);
     const j = this.jetzt;
@@ -67,7 +73,9 @@ export class Dorfszenen<N extends Spieler> {
       return;
     }
     j.rest -= dt * 1000;
-    if (this.text) this.text.setAlpha(Math.max(0, Math.min(1, j.rest / 250)));
+    const blass = Math.max(0, Math.min(1, j.rest / 250));
+    this.text?.setAlpha(blass);
+    this.zipfel?.setAlpha(blass * 0.8);
     if (j.rest > 0) return;
     if (j.zeile + 1 < j.szene.zeilen.length) { this.zeile(j.zeile + 1); return; }
     const satz = szeneGehoert(s, c, j.szene.id);
@@ -102,29 +110,32 @@ export class Dorfszenen<N extends Spieler> {
       const erster = hier.find((n) => mit.includes(n));
       if (!erster || mit.length !== z.wer.length) continue;
       if (abstand(erster) > NAH) { this.hinweis.add(erster.id); continue; }
-      if (this.stelle(dorf, erster, mit)) {
+      const weit = this.stelle(dorf, erster, mit);
+      if (weit !== null) {
         this.hinweis.clear();
-        this.jetzt = { szene: z, mit: [erster, ...mit.filter((n) => n !== erster)], zeile: -1, rest: 0, frist: 16 };
+        this.jetzt = { szene: z, mit: [erster, ...mit.filter((n) => n !== erster)], zeile: -1, rest: 0, frist: 5 + weit * SCHRITT };
         return;
       }
       this.pause.set(z.id, 120);
     }
   }
 
-  /** The first one stays, the others get a tile beside them. False: someone cannot get there. */
-  private stelle(dorf: Dorf<N>, erster: N, mit: readonly N[]): boolean {
+  /** The first one stays, the others get a tile beside them. Returns the longest way in tiles, null: someone cannot get there. */
+  private stelle(dorf: Dorf<N>, erster: N, mit: readonly N[]): number | null {
+    let weit = 0;
     const o = feld(erster), belegt = new Set([`${o.x},${o.y}`]), ziel = new Map<N, Punkt>([[erster, o]]);
     for (const n of mit) {
       if (n === erster) continue;
       const rechts = n.sprite.x >= erster.sprite.x ? 1 : -1;
       const platz = [[rechts * 2, 0], [-rechts * 2, 0], [rechts, 1], [-rechts, 1], [rechts, 0], [-rechts, 0], [rechts, -1], [-rechts, -1]]
         .map(([dx, dy]) => ({ x: o.x + dx!, y: o.y + dy! })).find((p) => !belegt.has(`${p.x},${p.y}`) && dorf.frei(p) && dorf.weg(n, p) !== null);
-      if (!platz) return false;
+      if (!platz) return null;
+      weit = Math.max(weit, dorf.weg(n, platz)!);
       belegt.add(`${platz.x},${platz.y}`);
       ziel.set(n, platz);
     }
     for (const [n, p] of ziel) { n.szene = p; n.path = []; n.wait = 0; }
-    return true;
+    return weit;
   }
 
   private dreh(mit: readonly N[]) {
@@ -140,6 +151,8 @@ export class Dorfszenen<N extends Spieler> {
     this.sprecher = wer ? j.mit.find((n) => n.id === wer) ?? null : null;
     j.rest = lesezeit(t);
     this.text = blase(this.scene, t, 130);
+    // The tip of the bubble shows who is speaking, also where the bubble had to move aside
+    this.zipfel ??= this.scene.add.triangle(0, 0, 0, 0, 7, 0, 3.5, 4, 0x0c120e).setOrigin(0.5, 0).setDepth(this.text.depth);
     this.platz();
   }
 
@@ -148,8 +161,10 @@ export class Dorfszenen<N extends Spieler> {
     const j = this.jetzt;
     if (!this.text || !j) return;
     const wer = this.sprecher ? [this.sprecher] : j.mit;
-    const x = wer.reduce((a, n) => a + n.sprite.x, 0) / wer.length, y = Math.min(...wer.map((n) => n.sprite.y - n.sprite.displayHeight)) - 4;
+    const x = wer.reduce((a, n) => a + n.sprite.x, 0) / wer.length, y = Math.min(...wer.map((n) => n.sprite.y - n.sprite.displayHeight)) - 2;
     setze(this.scene, this.text, x, y);
+    const t = this.text, halb = t.displayWidth / 2 - 6;
+    this.zipfel?.setPosition(Math.max(t.x - halb, Math.min(t.x + halb, x)), t.y).setVisible(!!this.sprecher && t.visible);
   }
 
   private abbruch(sekunden: number) { if (this.jetzt) this.pause.set(this.jetzt.szene.id, sekunden); this.ende(); }
@@ -160,6 +175,8 @@ export class Dorfszenen<N extends Spieler> {
     this.sprecher = null;
     this.text?.destroy();
     this.text = null;
+    this.zipfel?.destroy();
+    this.zipfel = null;
     this.pruefung = 4;
   }
 
