@@ -16,6 +16,7 @@ import { titelbild } from "./ui/titel.ts";
 import "./ui/werkstatt-ui.css"; // layout of the skin, loaded after every module's own CSS
 import "./ui/grimoire.css"; // the grimoire look on top (leather, paper, ink) on the shared pixel grid
 import "./ui/entdeckung.css"; // expectation, deviations, puzzles, codex by ring
+import "./ui/kampf-zuege.css"; // the fight stage: fixed panels, moves, creature rules
 import "./ui/raster.ts";
 import { pruefeEreignis } from "./game/ereignisse.ts";
 import { ereignisSeite, ereignisWartet } from "./ui/ereignis.ts";

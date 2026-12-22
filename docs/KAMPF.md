@@ -16,7 +16,7 @@ Der Ablauf folgt Nebelakten (`src/core/Combat.js`, `CombatGegner.js`, `kampfWert
 
 - **Dein Zug:** Zuschlagen (Leertaste) läuft über den Taktbalken. Dunkelgrün gut, hellgrün genau, der kleine rote Kern in der Mitte ist ein **Meistertreffer** (× `GRADE_MULT.meister`). Ein Schlag gibt `apPerStrike` Sammlung, ein genauer oder Meistertreffer `apPerPerfect`. Fläschchen kosten Sammlung.
 - **Ansage:** Über dem Wesen steht, was es als Nächstes tut, wie in Nebelakten mit Namen der Attacke, Zahl der Schläge, Schadensart und Schaden je Schlag („Als Nächstes: Nasser Griff (2 Schläge) · Glut 3 · Frost 2“) und Warnungen („⚠ nicht parierbar, ausweichen!“, „in Rage: setzt nach!“, „Treffer heilen es“). Die Anzeige ist immer der aktuelle Stand: Wirfst du Besänftigen, steht dort, dass es sich nicht rührt. Hast du etwas getrunken, steht bei jedem Schlag, ob dein Trank ihn **fängt** (gleiches Vorzeichen) oder **schlimmer macht** (Gegenpol). Das macht Trinken zu einer echten Entscheidung.
-- **Gegnerzug am Stück:** Ansage, kurze Pause (`telegraph`), dann ein Ring je Schlag. Ein Ring erscheint erst, wenn der vorige eingeschlagen hat (`ringGap`). Jeder Ring schließt sich mit eigener Kurve (`RING_CURVES`: linear, schnell-langsam, stocken, Finte …). Gewöhnliche Wesen nutzen die sanften fünf (`RING_CURVES_SANFT`), Bosse alle und wechselnde Takte (`RHYTHMS`: anziehen, bremsen, zögern, Salve). Vorlauf: erster Ring `ringLeadFirst`, Folgeringe `ringLeadFollow`, Locken verlängert ihn.
+- **Gegnerzug am Stück:** Ansage, kurze Pause (`telegraph`), dann ein Ring je Schlag (`telegraph`: ab Runde 3 kürzer). Ein Ring erscheint erst, wenn der vorige eingeschlagen hat (`ringGap`). Jeder Ring schließt sich mit eigener Kurve (`RING_CURVES`: linear, schnell-langsam, stocken, Finte …). Gewöhnliche Wesen nutzen die sanften fünf (`RING_CURVES_SANFT`), Bosse alle und wechselnde Takte (`RHYTHMS`: anziehen, bremsen, zögern, Salve). Vorlauf: erster Ring `ringLeadFirst`, Folgeringe `ringLeadFollow`, Locken verlängert ihn.
 - **Abwehr wie in Nebelakten:** **Leertaste weicht aus** (± `WINDOW.dodge`), **F pariert** (± `WINDOW.parry`, gibt Sammlung und einen kleinen Konter). Zu frühe Drücke (mehr als `earlyLimit` vor dem Einschlag) zählen noch nicht.
 - **Der schwere Schlag** (nach „holt aus“) kommt als langer, gerader, goldener Ring (`heavyLead`) und ist **nicht parierbar**: nur Ausweichen, Besänftigen/Abwehren/Vergessen vorher, oder einstecken.
 - **Gegenschlag:** Alle Schläge einer Runde pariert (auch vom Bann abgehalten) → am Rundenende ein voller Schlag (`riposteMult`), mit Salbe, wenn der Stock gesalbt ist.
@@ -28,6 +28,53 @@ Der Ablauf folgt Nebelakten (`src/core/Combat.js`, `CombatGegner.js`, `kampfWert
 - **Ergebnis:** Nach dem Kampf stehen Runden, ausgeteilter und eingesteckter Schaden, Paraden, Gegenschläge und die Beute. Ein **sauberer Sieg** (kein Schaden eingesteckt) lässt `BEUTE.cleanBonus` mehr von der ersten Zutat liegen.
 
 Attackennamen: `strike` je Wesen in `wesen.ts`, sonst `ATTACK_NAME` je Absicht.
+
+## Eigenarten: jedes Wesen will etwas anderes (2026-12-22)
+
+Jede Art hat genau eine eigene Regel (`eigen` in `wesen.ts`, Text in `EIGEN_TEXT`, Zahlen in `werte.ts` `EIGENART`, Regeln in `fight.ts` `eigenEnde`/`eigenMult`). Sie steht im Kampf unter der Ansage, mit der Antwort darauf. Jede Antwort geht auch ohne Trank.
+
+| Wesen | Eigenart | Antwort |
+|---|---|---|
+| Ertrunkene | nach einem Treffer läuft dein nächster Takt schneller | nicht treffen lassen |
+| Hohle | ein genauer Schlag lässt ihn wanken | genau zielen |
+| Wollkind | dein Konter beim Parieren zählt doppelt | parieren |
+| Glockenbock | läuft beim schweren Schlag ins Leere, wenn du ausweichst: benommen | dem schweren Schlag ausweichen |
+| Ofenkachel | ein genauer Schlag sprengt die Kruste | genau zielen |
+| Nachhallding | derselbe Zug zweimal wirkt nur halb | abwechseln |
+| Lichtfresserin | ihre Ringe verlöschen auf halbem Weg, kommen aber immer gleich schnell | mitzählen, Enthüllen |
+| Hunger | nährt ihn ein Trank, verdaut er eine Runde lang | auch der falsche Trank hilft |
+| Bienenkorb | Rauch betäubt ihn eine Runde | Rauch |
+| Garnwinde | Fläschchen kosten 1 Sammlung mehr | eine Parade reißt den Faden ab (bis zur nächsten Gestalt) |
+| Vergessene | kommst du ohne Wunde durch, vergisst sie dich eine Runde | sauber abwehren |
+| Gesichtsloser | du siehst nur die Zahl der Schläge | genauer Schlag, Enthüllen; ab Gestalt 2 lesbar |
+| Zählender | ein Schlag, zwei, drei, von vorn | alle parieren: zurück auf eins |
+| Vorkosterin | erster Trank je Gestalt halb, danach × 1,3 | den schwächsten zuerst |
+| Grabspaten | drei Runden mit Wunde: du rutschst ins Grab | Runden ohne Wunde schütten es zu |
+| Leichenmotte | das helle Feld in deinem Takt wandert | mitgehen, Enthüllen |
+| Gliederbündel | ein Treffer ab 5 schlägt ein Glied ab (ein Schlag weniger) | kräftig zuschlagen |
+| Richtwaage | Wurf nach Schlag × 1,4, Schlag nach Wurf + 3 | abwechseln |
+| Büttel | trifft der letzte Schlag, hängt ein Fläschchen am Haken | eine Parade holt es zurück; nach dem Kampf hast du es in jedem Fall wieder |
+| Mühlrad | dreht alle drei Runden seine stärkste Achse um | Zähler beachten, Verankern |
+| **Flutmutter** | das Wasser steigt, bei 4 kommt die Flutwelle | genaue Schläge und Tränke drücken es zurück |
+| **Stimmlose** | hinter Echos nimmt sie nur halben Schaden | Echos parieren, Rauch |
+| **Krähenmutter** | alles pariert: die Krähen stieben auf, sie ist enthüllt | parieren |
+| **Spiegelmann** | jeder zweite Ring wächst von innen nach außen | auf den gestrichelten Kreis achten |
+| **Nebelkern** | trägt je Gestalt eine bekannte Eigenart: Nachhall, Licht, Gesicht, Zählen | was du unterwegs gelernt hast |
+
+**Takt:** Jede Art schlägt immer mit denselben Ringkurven und demselben Rhythmus (`takt` in `wesen.ts`), damit man sie kennenlernen kann. Nur Bosse wechseln.
+
+**Keine Wiederholung:** Kruste und Schwinden kommen nie zweimal hintereinander, wenn das Wesen etwas anderes kann; dreimal dasselbe ist selten (`WIEDERHOLUNG`).
+
+## Zwei weitere Züge und das Wanken
+
+- **Voller Schwung** (Taste 2, `KAMPF.schwung`): kostet 3 Sammlung, macht 6/8/11 Schaden, bricht Krusten, lässt das Wesen wanken. Die Marke läuft schneller. Damit hat Sammlung auch ohne Fläschchen einen Zweck.
+- **Wappnen** (Taste 3, `KAMPF.wappnen`): kein eigener Schlag, dafür breitere Fenster, halbe Wunden, +1 Sammlung.
+- **Wanken** (`KAMPF.wanken`): Ein Wurf, der den **Gegenpol** der stärksten Achse mit mindestens 6 Schaden trifft, oder ein Voller Schwung nimmt dem Wesen die gesammelte Kraft und einen Schlag (ein einzelner Schlag trifft halb). Danach steht es 1 Runde fest, Bosse 2.
+- **Parierte Echos zerfallen.** Der schwere Schlag nimmt höchstens `heavyMax` (halbes Leben).
+- Tasten 4 bis 9 greifen zu den Fläschchen. Auf dem Knopf steht, was dieser Sud eben bewirkt hat. Das Protokoll nennt die Pole („Flut gegen Dürre: doppelt“).
+- Im allerersten Kampf eines Spielers kommen die zwei neuen Züge erst ab Runde 3 dazu.
+
+**Messen wie ein Mensch:** `node --experimental-transform-types --no-warnings tools/kampf-spieler.ts [Welten] [Fläschchen] [Kämpfe je Art]` spielt mit Fehlern statt perfekt.
 
 ## Wer was kann (neue Bewegungen, 2026-12-20)
 
