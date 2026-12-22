@@ -546,6 +546,48 @@
     "ordner": "public/art/gesichter"
   },
   {
+    "datei": "gesicht_salome-gruber_angst.png",
+    "schluessel": "gesicht:salome-gruber_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_salome-gruber_ertappt.png",
+    "schluessel": "gesicht:salome-gruber_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_salome-gruber_freundlich.png",
+    "schluessel": "gesicht:salome-gruber_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_salome-gruber_misstrauisch.png",
+    "schluessel": "gesicht:salome-gruber_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_salome-gruber_ruhig.png",
+    "schluessel": "gesicht:salome-gruber_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_salome-gruber_zorn.png",
+    "schluessel": "gesicht:salome-gruber_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
     "datei": "gesicht_trude-moos_angst.png",
     "schluessel": "gesicht:trude-moos_angst",
     "b": 40,
