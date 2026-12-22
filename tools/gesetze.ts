@@ -30,7 +30,7 @@ export function pruefeGesetze(world: World, content: GameContent) {
       const t = addTheory(s, idee);
       let n = 0;
       for (; n < 30 && theoryStatus(s, t).status !== "bewiesen"; n++) {
-        const p = pruefversuch(s, t, 3000);
+        const p = pruefversuch(s, t);
         if (!p) break;
         braueFrei(s, { ...p.exp, phase: p.exp.cond.phase });
       }

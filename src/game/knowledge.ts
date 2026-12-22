@@ -1,7 +1,7 @@
 // The notebook's reasoning (MAGIC.md 10): facts are logged observations, theories are law-shaped guesses with a
 // computed status. A theory is a predicate on worlds; its status comes from which nearby worlds (the truth and
 // single changes of it) are still consistent with every fact the keeper has logged.
-import { TAG_LABEL, brew, observe, obsKey, templateOf, vesselById, type Channel, type EffectId, type Experiment, type Law, type Observation, type Phase, type World } from "../magic/index.ts";
+import { CHANNEL_WORDS, TAG_LABEL, brew, observe, obsKey, templateOf, vesselById, type Channel, type EffectId, type Experiment, type Law, type Observation, type Phase, type World } from "../magic/index.ts";
 import { formFuer, formSatz, gesetzform, type Slots } from "./gesetzformen.ts";
 
 export type FactOptions = { readonly instruments: readonly Channel[]; readonly known: readonly EffectId[] };
@@ -202,7 +202,7 @@ export function offeneWelten(t: Theory, world: World, facts: readonly Fact[], ri
 
 export function describeTheory(t: Theory, world: World, label: (ch: Channel) => string, matName: (id: string) => string): string {
   const phase = (p: Phase) => ({ dawn: "Morgengrauen", day: "Tag", dusk: "Abenddämmerung", night: "Nacht" })[p];
-  const sign = (s: number, ch: Channel) => `${label(ch)} ${s > 0 ? "+" : s < 0 ? "−" : "keins"}`;
+  const sign = (s: number, ch: Channel) => `${label(ch)} (${s > 0 ? CHANNEL_WORDS[ch].posWord : CHANNEL_WORDS[ch].negWord})`;
   switch (t.kind) {
     case "note": return t.text;
     case "prop": return `${matName(t.material)} hat ${t.sign === 0 ? `kein ${label(t.channel)}` : sign(t.sign, t.channel)}.`;

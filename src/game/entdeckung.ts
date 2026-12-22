@@ -370,7 +370,7 @@ const zuerst = <T extends string>(x: string | undefined, list: readonly T[]): T[
  * A brew that can tell "true" from "false" for this theory, from what the keeper has: the simplest one that settles it,
  * else the one that rules out most. It says where to look, never what will be seen. null: nothing in reach can.
  */
-export function pruefversuch(s: RunState, t: Theory, maxMs = 600): Pruefversuch | null {
+export function pruefversuch(s: RunState, t: Theory, budget = 60_000): Pruefversuch | null {
   const w = offeneWelten(t, s.world, s.facts, s.ring);
   if (!w || !w.wahr.length || !w.falsch.length) return null;
   const ring = s.ring, jetzt = conditions(s), th = themen(t);
@@ -398,7 +398,7 @@ export function pruefversuch(s: RunState, t: Theory, maxMs = 600): Pruefversuch 
   const phasen = zuerst(jetzt.phase, PHASES), gefaesse = [...s.vessels], heats: Heat[] = ring >= 1 ? ["none", "low", "high"] : ["none"];
   const eng = {
     phasen: th.phase ? zuerst(th.phase, phasen) : phasen.slice(0, 1),
-    gefaesse: th.vessel ? gefaesse.filter((v) => v === th.vessel) : [...gefaesse].sort((a, b) => vesselById(b).capacity - vesselById(a).capacity).slice(0, 3),
+    gefaesse: th.vessel ? gefaesse.filter((v) => v === th.vessel) : gefaesse.map((id) => ({ id, traegt: vesselById(id).capacity })).sort((a, b) => b.traegt - a.traegt).slice(0, 3).map((x) => x.id),
     heats: th.heat ? heats.filter((x) => x === th.heat) : heats.slice(0, 1),
     mix: mische(th.process ? zutaten([th.process as Process]) : roh, roh),
   };
@@ -406,10 +406,12 @@ export function pruefversuch(s: RunState, t: Theory, maxMs = 600): Pruefversuch 
   const wahr = w.wahr.slice(0, 6), falsch = w.falsch.slice(0, 12);
   const blick = [...wahr, ...falsch].map((x) => ({ x, go: prepareBrewer(x, ring) }));
   let best: Pruefversuch | null = null, meist = 0;
-  const ende = Date.now() + maxMs;
+  // Counted in brews tried, not in time, so the same notebook always gets the same answer
+  let rest = budget;
   const suche = (r: { phasen: readonly Experiment["cond"]["phase"][]; gefaesse: readonly string[]; heats: readonly Heat[]; mix: readonly Step[][] }, riskant: boolean): Pruefversuch | null => {
     for (const heat of r.heats) for (const steps of r.mix) for (const vessel of r.gefaesse) for (const phase of r.phasen) for (const probe of riskant ? [false] : [false, true]) {
-      if (Date.now() > ende) return null;
+      if (rest <= 0) return null;
+      rest -= blick.length;
       const exp: Experiment = { steps, vessel, heat, probe, cond: { ...jetzt, phase } };
       // Never send the keeper into a brew that bursts if one of the possibilities is true, unless nothing else can tell
       const outs = blick.map((b) => b.go(exp));
