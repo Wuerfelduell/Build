@@ -42,6 +42,48 @@
     "ordner": "public/art/gesichter"
   },
   {
+    "datei": "gesicht_ambros-zehnder_angst.png",
+    "schluessel": "gesicht:ambros-zehnder_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ambros-zehnder_ertappt.png",
+    "schluessel": "gesicht:ambros-zehnder_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ambros-zehnder_freundlich.png",
+    "schluessel": "gesicht:ambros-zehnder_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ambros-zehnder_misstrauisch.png",
+    "schluessel": "gesicht:ambros-zehnder_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ambros-zehnder_ruhig.png",
+    "schluessel": "gesicht:ambros-zehnder_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ambros-zehnder_zorn.png",
+    "schluessel": "gesicht:ambros-zehnder_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
     "datei": "gesicht_anselm-feder_angst.png",
     "schluessel": "gesicht:anselm-feder_angst",
     "b": 40,
