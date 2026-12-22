@@ -6,28 +6,63 @@
     "ring": 0,
     "zeit": "night",
     "ort": "schaenke",
-    "leute": ["gerlinde-haas", "wendelin-faehr", "ambros-zehnder"],
+    "leute": [
+      "gerlinde-haas",
+      "wendelin-faehr",
+      "ambros-zehnder"
+    ],
     "text": "Zur Totenwache bringt jedes Haus einen Stuhl. Du zählst die Lehnen, Gerlinde die Gäste. Ein Stuhl zu viel, und auf dem sitzt einer. Alle kennen ihn vom Sehen. Keiner will ihn mit heimnehmen. Ambros verlangt, dass er aufsteht und seinen Namen sagt. Wendelin hält ihm unter dem Tisch die Hand.",
     "wahl": [
       {
         "id": "wachen",
         "text": "Dich zu den beiden setzen und mit ihnen wachen.",
-        "ergebnis": "Der Gast hat die ganze Nacht die Augen auf. Beim ersten Hahnenschrei klappt er sie zu. Auf jede legt ihm Wendelin eine Münze. Dann könnt ihr den Stuhl forttragen. Zu dritt.",
-        "wirkt": [{"vertrauen": "wendelin-faehr", "um": 5}, {"spur": "wendelin-faehr#die-muenzen"}]
+        "ergebnis": "Der Gast hat die ganze Nacht die Augen auf. Beim ersten Hahnenschrei klappt er sie zu. Auf jedes Lid legt ihm Wendelin eine Münze. Dann könnt ihr den Stuhl forttragen. Zu dritt.",
+        "wirkt": [
+          {
+            "vertrauen": "wendelin-faehr",
+            "um": 5
+          },
+          {
+            "spur": "wendelin-faehr#die-muenzen"
+          }
+        ]
       },
       {
         "id": "aufrufen",
-        "text": "Aufrufen lassen, wer heute einen Stuhl gebracht hat.",
+        "text": "Dich neben Ambros stellen und jedes Haus einzeln aufrufen.",
         "ergebnis": "Ambros brüllt die Häuser aus. Als er die Schänke ruft, stehen zwei auf. Gerlinde starrt den Mann an. „Schätzchen. Du hast ja noch die Schürze von meiner Mutter um.“",
-        "wirkt": [{"vertrauen": "ambros-zehnder", "um": 6}],
-        "spaeter": {"tage": 2, "text": "Am Schankfenster hängt eine gewaschene Schürze, und aus dem Saum hat die Wirtin deinen Lohn fürs Ausrufen getrennt.", "wirkt": [{"muenzen": 2}]}
+        "wirkt": [
+          {
+            "vertrauen": "ambros-zehnder",
+            "um": 6
+          }
+        ],
+        "spaeter": {
+          "tage": 2,
+          "text": "Am Schankfenster hängt eine gewaschene Schürze, und aus dem Saum hat die Wirtin deinen Lohn fürs Ausrufen getrennt.",
+          "wirkt": [
+            {
+              "muenzen": 2
+            }
+          ]
+        }
       },
       {
         "id": "nachlesen",
         "text": "Nachsehen, wem Gerlinde früher den Platz freigehalten hat.",
-        "braucht": {"geheimnis": "gerlinde-haas#das-schankbuch"},
+        "braucht": {
+          "geheimnis": "gerlinde-haas#das-schankbuch"
+        },
         "ergebnis": "Du hältst den Daumen auf die Zeile, bis der Mann gegangen ist. Gerlinde liest sie ein zweites Mal. „Und ich hab immer gemeint, das hätt ich mir bloß gewünscht.“ Das Blatt bleibt drin.",
-        "wirkt": [{"vertrauen": "gerlinde-haas", "um": 8}, {"saat": 2}]
+        "wirkt": [
+          {
+            "vertrauen": "gerlinde-haas",
+            "um": 8
+          },
+          {
+            "saat": 2
+          }
+        ]
       }
     ]
   },
@@ -38,22 +73,50 @@
     "ring": 0,
     "zeit": "dawn",
     "ort": "kraemer",
-    "leute": ["ottilie-brandauer", "jost-imhof", "walburga-imhof"],
+    "leute": [
+      "ottilie-brandauer",
+      "jost-imhof",
+      "walburga-imhof"
+    ],
     "text": "Ottilies Stand ist leer. Du siehst im Staub die Ränder der Töpfe und eine breite Spur zum Imhof. Jost sagt, die Krämerin habe ihn fürs Ausräumen bezahlt. Ottilie nennt ihn einen Dieb. Hinter Walburga warten alle, die vor dem Winter etwas bei der Krämerin hinterlegt haben. Keiner rückt von der Hoftür.",
     "wahl": [
       {
         "id": "tragen",
         "text": "Dich neben Jost stellen und mit ihm alles zurücktragen.",
         "ergebnis": "Jost kennt zu jedem Topf den kürzesten Weg. Am vierten Gang macht Walburga die Tür ganz auf. Dahinter steht der Ladentisch vom letzten Winter. Auf beiden fehlt an derselben Ecke ein Span.",
-        "wirkt": [{"vertrauen": "jost-imhof", "um": 5}, {"zutat": "organic", "menge": 2}]
+        "wirkt": [
+          {
+            "vertrauen": "jost-imhof",
+            "um": 5
+          },
+          {
+            "zutat": "organic",
+            "menge": 2
+          }
+        ]
       },
       {
         "id": "pfand",
         "text": "Bürgen, bis jeder sein Pfand vor Ottilie benannt hat.",
-        "braucht": {"muenzen": 2},
+        "braucht": {
+          "muenzen": 2
+        },
         "ergebnis": "Ottilie lässt die Leute einzeln vortreten. Ein Mädchen beschreibt die Beule im Boden eines Kessels so genau, dass die Krämerin ihr noch den Deckel sucht. Der letzte Topf bleibt bei Jost.",
-        "wirkt": [{"vertrauen": "alle", "um": 1}],
-        "spaeter": {"tage": 1, "text": "Die Bürgschaft liegt auf deinem Fensterbrett, mit einem zusätzlichen Heller in einem Fingerhut.", "wirkt": [{"muenzen": 3}]}
+        "wirkt": [
+          {
+            "vertrauen": "alle",
+            "um": 1
+          }
+        ],
+        "spaeter": {
+          "tage": 1,
+          "text": "Die Bürgschaft liegt auf deinem Fensterbrett, mit einem zusätzlichen Heller in einem Fingerhut.",
+          "wirkt": [
+            {
+              "muenzen": 3
+            }
+          ]
+        }
       }
     ]
   },
@@ -64,20 +127,44 @@
     "ring": 0,
     "zeit": "dusk",
     "ort": "tor",
-    "leute": ["kunigunde-pfister", "leonhard-eisele", "kaspar-imhof"],
+    "leute": [
+      "kunigunde-pfister",
+      "leonhard-eisele",
+      "kaspar-imhof"
+    ],
     "text": "Ein Fuhrwerk rollt aus dem Weißen. Auf dem Bock liegt Schnee, dir rinnt der Schweiß den Rücken hinunter. Die ganze Ladefläche ist voll mit Schlitten. Kaspar zeigt auf die Hauszeichen an den Kufen. Für jeden Hof einer. Kunigunde will gleich austeilen. Leonhard will wissen, wer auf der Rückfahrt draufliegen soll.",
     "wahl": [
       {
         "id": "kufen",
-        "text": "Abschrauben lassen, was die Schlitten zum Gleiten bringt.",
+        "text": "Abnehmen lassen, was an Eisen unter den Kufen sitzt.",
         "ergebnis": "Leonhard legt das Eisen in den Sand. Aus den niedrigen Bänken wird vor der Backstube eine lange Tafel. Kaspar rutscht bis ans Ende und macht noch ein Stück Platz für dich.",
-        "wirkt": [{"vertrauen": "leonhard-eisele", "um": 4}, {"zutat": "metal", "menge": 2}]
+        "wirkt": [
+          {
+            "vertrauen": "leonhard-eisele",
+            "um": 4
+          },
+          {
+            "zutat": "metal",
+            "menge": 2
+          }
+        ]
       },
       {
         "id": "ziehen",
         "text": "Dich als Erster vor einen Schlitten spannen.",
         "ergebnis": "Kunigunde setzt ihren Mehlsack drauf. Das halbe Dorf läuft mit zum Brunnen. Hinter euch her zieht sich eine weiße Bahn bis ans Tor, und unter den Kufen knirscht es wie im tiefsten Winter.",
-        "wirkt": [{"vertrauen": "kaspar-imhof", "um": 7}, {"muenzen": 3}, {"nebel": 1}]
+        "wirkt": [
+          {
+            "vertrauen": "kaspar-imhof",
+            "um": 7
+          },
+          {
+            "muenzen": 3
+          },
+          {
+            "nebel": 1
+          }
+        ]
       }
     ]
   },
@@ -88,27 +175,404 @@
     "ring": 0,
     "zeit": "day",
     "ort": "schmiede",
-    "leute": ["leonhard-eisele", "kaspar-imhof", "walburga-imhof", "gerlinde-haas"],
+    "leute": [
+      "leonhard-eisele",
+      "kaspar-imhof",
+      "walburga-imhof",
+      "gerlinde-haas"
+    ],
     "text": "Ein Kranz aus Wurst hängt am Blasebalg. Wer den krummsten Nagel schmiedet, gewinnt ihn für sein Haus. Du sollst richten. Kaspar legt einen Knoten aus Holz neben das Eisen. Walburga nickt. Leonhard brüllt, das sei kein Nagel. Gerlinde beißt schon einmal in den Preis, damit sich die Sache nicht zieht.",
     "wahl": [
       {
         "id": "einschlagen",
         "text": "Einschlagen lassen, was jeder für einen Nagel hält.",
         "ergebnis": "Der Knoten sitzt im Astloch wie angegossen. Leonhard versucht es mit der Zange. Dann mit zwei Zangen. „GUT“, brüllt er zum Brett, als wären sie endlich unter sich.",
-        "wirkt": [{"vertrauen": "kaspar-imhof", "um": 5}, {"vertrauen": "walburga-imhof", "um": 3}]
+        "wirkt": [
+          {
+            "vertrauen": "kaspar-imhof",
+            "um": 5
+          },
+          {
+            "vertrauen": "walburga-imhof",
+            "um": 3
+          }
+        ]
       },
       {
         "id": "biegen",
         "text": "Dich mit dem Schmied im Biegen messen.",
         "ergebnis": "Du biegst den Nagel um den Daumen. Leonhard macht aus seinem einen Haken, angelt sich die Wurst und hängt sie dir ans Ohr. Für den Anblick geht die Mütze herum.",
-        "wirkt": [{"vertrauen": "leonhard-eisele", "um": 4}, {"muenzen": 2}]
+        "wirkt": [
+          {
+            "vertrauen": "leonhard-eisele",
+            "um": 4
+          },
+          {
+            "muenzen": 2
+          }
+        ]
       },
       {
         "id": "wurst",
         "text": "Flicken, wo Gerlinde den Kranz angebissen hat.",
-        "braucht": {"wirkung": "mend"},
+        "braucht": {
+          "wirkung": "mend"
+        },
         "ergebnis": "Die Wurst ist wieder ganz. Gerlinde beißt versuchsweise noch einmal hinein. Alle sehen dich an. Du hältst das leere Fläschchen gegen die Sonne, bis auch der Letzte lacht.",
-        "wirkt": [{"vertrauen": "gerlinde-haas", "um": 9}, {"saat": 3}]
+        "wirkt": [
+          {
+            "vertrauen": "gerlinde-haas",
+            "um": 9
+          },
+          {
+            "saat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "der-fruehreigen",
+    "titel": "Der Frühreigen",
+    "art": "fest",
+    "ring": 0,
+    "zeit": "dawn",
+    "ort": "kapelle",
+    "leute": [
+      "ambros-zehnder",
+      "leonhard-eisele",
+      "kaspar-imhof"
+    ],
+    "text": "Zur ersten Stunde holt einer den andern zum Tanz. So geht das, bis auch der letzte Hof wach ist. Vor der Kapelle reißt dir die Kette ab. Leonhard bleibt auf dem hölzernen Vorbau stehen. Bloß hier spürt er den Takt. Ambros zeigt auf die vielen geschlossenen Läden. Kaspar hält noch immer die Hand des Schmieds.",
+    "wahl": [
+      {
+        "id": "stampfen",
+        "text": "Stampfen, bis der ganze Vorbau mittanzt.",
+        "ergebnis": "Leonhard gibt den Takt mit dem Absatz an. Kaum gerät er ins Humpeln, humpelt die ganze Reihe. Er probiert es mit einem Hüpfer. Aus der Kapelle hüpft Ambros hinterher.",
+        "wirkt": [
+          {
+            "vertrauen": "leonhard-eisele",
+            "um": 5
+          },
+          {
+            "vertrauen": "kaspar-imhof",
+            "um": 3
+          }
+        ]
+      },
+      {
+        "id": "ziehen",
+        "text": "Dich bei Ambros einhängen und von Tür zu Tür ziehen.",
+        "ergebnis": "Hinter jedem Laden wartet schon einer in Schuhen. Am letzten Haus musst du dich weit zum Fenster hineinbeugen. Die Alte im Bett will wissen, ob sie dich führen darf.",
+        "wirkt": [
+          {
+            "vertrauen": "ambros-zehnder",
+            "um": 5
+          }
+        ],
+        "spaeter": {
+          "tage": 1,
+          "text": "In deinem Schuh stecken zwei Heller, sorgsam in ein Stück von der Bettdecke deiner Tänzerin gewickelt.",
+          "wirkt": [
+            {
+              "muenzen": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "die-sonnenmiete",
+    "titel": "Eine Handbreit Sonne",
+    "art": "handel",
+    "ring": 0,
+    "zeit": "day",
+    "ort": "schaenke",
+    "leute": [
+      "gerlinde-haas",
+      "kunigunde-pfister",
+      "ottilie-brandauer"
+    ],
+    "wenn": {
+      "wetter": [
+        "clear"
+      ]
+    },
+    "text": "Am einzigen klaren Fenster der Schänke sitzen die Alten und flicken für die ganze Gasse. Seit Gerlinde die Plätze vermietet, rückt Ottilie mit dem Sonnenfleck von Bank zu Bank. Bezahlt hat sie einmal. Kunigunde schiebt einen Korb voll zerrissener Strümpfe vor deine Füße. „Bis die fertig ist mit ihren Büchern, ist Winter.“",
+    "wahl": [
+      {
+        "id": "bank",
+        "text": "Abkassieren, sobald Ottilie die Bank wechselt.",
+        "ergebnis": "Gerlinde steckt dir für jede neue Zeche was zu. Bei der dritten Bank hat Ottilie den Bogen heraus. Jetzt legt sie sich der Länge nach hin und schiebt nur noch das Buch weiter.",
+        "wirkt": [
+          {
+            "vertrauen": "gerlinde-haas",
+            "um": 4
+          },
+          {
+            "muenzen": 3
+          },
+          {
+            "vertrauen": "ottilie-brandauer",
+            "um": -3
+          }
+        ]
+      },
+      {
+        "id": "wette",
+        "text": "Wetten, dass du alle zugleich in den Fleck bringst.",
+        "ergebnis": "Auf deinem Rücken liegt das Buch. Links und rechts davon halten fünf Paar Hände Strümpfe hoch. Eine Nadel fällt dir in den Kragen. „Bleib so“, sagt Ottilie. „Jetzt seh ich dich auch in der Rechnung.“",
+        "wirkt": [
+          {
+            "vertrauen": "ottilie-brandauer",
+            "um": 5
+          },
+          {
+            "saat": 2
+          }
+        ]
+      },
+      {
+        "id": "pause",
+        "text": "Mieten, was vom Nachmittag übrig ist, und die Arbeit weglegen.",
+        "braucht": {
+          "muenzen": 2
+        },
+        "ergebnis": "Du lässt den Korb unterm Tisch verschwinden. Eine alte Frau macht die Augen zu und das Gesicht ganz glatt. Kunigunde legt ihr die Schürze über die Knie. Die Beine wippen noch ein Weilchen.",
+        "wirkt": [
+          {
+            "vertrauen": "alle",
+            "um": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eine-gasse-voll-kerben",
+    "titel": "Eine Gasse voll Kerben",
+    "art": "streit",
+    "ring": 0,
+    "zeit": "dusk",
+    "ort": "backstube",
+    "leute": [
+      "jost-imhof",
+      "walburga-imhof",
+      "kunigunde-pfister"
+    ],
+    "text": "Du kommst kaum in die Backstube. Der Hof steckt voll alter Türpfosten, an denen die Kinder gemessen wurden. Kunigunde will jedes Stück seiner Familie geben. Seit einer mit dem Messer seinen Namen auf drei Pfosten setzt, gibt Walburga keinen mehr heraus. Jost fährt mit dem Daumen von einer Kerbe zur nächsten. „Da bin ich … klein.“",
+    "wahl": [
+      {
+        "id": "hof",
+        "text": "Dich mit Walburga für einen Zaun aus den Pfosten einsetzen.",
+        "ergebnis": "An der Gasse stehen die Kerben einwärts. Wer wissen will, wie klein er einmal war, muss in den Hof. Walburga drückt Jost den Rücken gerade und schneidet ganz oben einen neuen Strich.",
+        "wirkt": [
+          {
+            "vertrauen": "walburga-imhof",
+            "um": 6
+          },
+          {
+            "saat": 1
+          }
+        ]
+      },
+      {
+        "id": "probe",
+        "text": "Anprobieren lassen, wessen Kopf noch unter welchen Strich passt.",
+        "ergebnis": "Das halbe Dorf steht mit eingezogenem Hals im Hof. Dem mit dem Messer passen alle drei Pfosten. Kunigunde gibt ihm den kürzesten. Bei den übrigen fällt ihr das Austeilen schon leichter.",
+        "wirkt": [
+          {
+            "vertrauen": "kunigunde-pfister",
+            "um": 4
+          }
+        ],
+        "spaeter": {
+          "tage": 2,
+          "text": "Mitten auf dem Platz misst einer gegen Bezahlung nach, wie viel jeder seither geschrumpft ist, und gibt dir die Hälfte ab.",
+          "wirkt": [
+            {
+              "muenzen": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "lehm",
+        "text": "Nachzeichnen, wo die Pfosten früher gestanden haben.",
+        "braucht": {
+          "geheimnis": "jost-imhof#die-karten"
+        },
+        "ergebnis": "Du ziehst die Wege aus Josts Küchenboden im Mehl nach. Am ersten Knick riecht er an einem Pfosten und stellt ihn auf. Die andern bringen ihre Stücke dazu. Bis zum letzten Haus geht Jost allein.",
+        "wirkt": [
+          {
+            "vertrauen": "jost-imhof",
+            "um": 9
+          },
+          {
+            "zutat": "organic",
+            "menge": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "das-sprachrohr",
+    "titel": "Schlaf du schon mal vor",
+    "art": "fund",
+    "ring": 0,
+    "zeit": "night",
+    "ort": "tor",
+    "leute": [
+      "wendelin-faehr",
+      "ambros-zehnder"
+    ],
+    "text": "Unter dem Torstein kommt ein kupfernes Rohr zum Vorschein. Aus der Mündung hörst du Betten knarren. Für jedes Haus im Dorf zählt Wendelin die Schläfer am Atem ab. In deinem Bett liegt auch einer. Ambros reicht dir einen Pfropfen. Der Alte hält die Mündung zu sich hin. „Und wer hält drüben Wache?“",
+    "wahl": [
+      {
+        "id": "stopfen",
+        "text": "Zustopfen und mit Ambros in jedem Haus nach dem Rechten sehen.",
+        "ergebnis": "Alle liegen friedlich auf der Seite, eine Hand am Ohr. Dein Bett ist leer. Unter dem Kopfkissen steckt der Pfropfen, und aus dem Rohr hörst du Ambros schnarchen. Er steht neben dir.",
+        "wirkt": [
+          {
+            "vertrauen": "ambros-zehnder",
+            "um": 6
+          },
+          {
+            "zutat": "metal",
+            "menge": 1
+          }
+        ]
+      },
+      {
+        "id": "rufen",
+        "text": "Hineinrufen, dass die Wache jetzt abgelöst wird.",
+        "ergebnis": "„Schlaf du schon mal vor“, sagt deine Stimme. Wendelin nimmt die Mütze ab. Eine Hand schiebt den Lohn für die Wache heraus. Noch lange steht ihr im feuchten Atem, der euch bis an die Knie reicht.",
+        "wirkt": [
+          {
+            "vertrauen": "wendelin-faehr",
+            "um": 6
+          },
+          {
+            "muenzen": 3
+          },
+          {
+            "nebel": 1
+          }
+        ]
+      },
+      {
+        "id": "sehen",
+        "text": "Nachsehen, wer da in deinem Bett liegt.",
+        "braucht": {
+          "wirkung": "reveal"
+        },
+        "ergebnis": "Im blanken Rand siehst du zwei Fersen mit Blasen und einem Pflaster quer über der linken. Du kennst den Flicken. Als du den Schuh ausziehst, hast du ihn rechts.",
+        "wirkt": [
+          {
+            "vertrauen": "alle",
+            "um": 1
+          }
+        ],
+        "spaeter": {
+          "tage": 3,
+          "text": "Vor deiner Tür stehen die alten Schuhe der Nachtwache, in jedem linken ein zusammengerollter Strumpf voll Samen.",
+          "wirkt": [
+            {
+              "saat": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "die-dritte-hand",
+    "titel": "Die dritte Hand",
+    "art": "werkstatt",
+    "ring": 0,
+    "zeit": "night",
+    "ort": "werkstatt",
+    "leute": [
+      "jost-imhof",
+      "leonhard-eisele",
+      "ottilie-brandauer"
+    ],
+    "text": "Beim Treten des großen Blasebalgs wechselt sich das Dorf ab. Heute hat Ottilie alle zur Abrechnung bestellt. Auf der Liste steht bei jeder Schicht unten noch eine kleine Axt. Leonhard schwört, er war immer allein. Jost geht um den Balg herum. „Allein. Ja. Mich sieht man von da vorn … schlecht.“",
+    "wahl": [
+      {
+        "id": "vorzeigen",
+        "text": "Vormachen lassen, was Jost hinter dem Balg tut.",
+        "ergebnis": "Er stemmt den Rücken gegen den Fuß der Bank. Als er aufsteht, rutscht die Bank mit jedem Tritt ein Stück zur Wand. Leonhard geht mit dem Hut herum. Als er ihn vor Ottilie ausleert, streicht sie Josts Schulden durch.",
+        "wirkt": [
+          {
+            "vertrauen": "jost-imhof",
+            "um": 6
+          },
+          {
+            "vertrauen": "leonhard-eisele",
+            "um": 2
+          }
+        ]
+      },
+      {
+        "id": "verrechnen",
+        "text": "Nachfragen, was die Axt in Ottilies Rechnung kostet.",
+        "ergebnis": "„Vier Scheite je Schicht.“ Ottilie blättert zurück. Das Zeichen galt dem Brennholz. Den Rest vom Holzgeld gibt sie dir zurück. Beim Zählen setzt sich Jost wieder hinter die Bank.",
+        "wirkt": [
+          {
+            "vertrauen": "ottilie-brandauer",
+            "um": 4
+          },
+          {
+            "muenzen": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "der-lohnkringel",
+    "titel": "Ein Bissen Lohn",
+    "art": "handel",
+    "ring": 0,
+    "zeit": "dawn",
+    "ort": "backstube",
+    "leute": [
+      "kunigunde-pfister",
+      "ottilie-brandauer",
+      "walburga-imhof"
+    ],
+    "text": "Für einen Tag Arbeit auf den Höfen gibt es jetzt einen harten Kringel. Abends tauscht Ottilie ihn gegen einen Sack Rüben. Vor dir auf dem Backbrett liegen lauter Halbmonde. Walburga will dafür einen halben Sack geben. Kunigunde hält ihr den Bauch hin. „Die andere Hälfte hat doch auch gearbeitet.“",
+    "wahl": [
+      {
+        "id": "loch",
+        "text": "Zählen, wie viele Löcher die Leute an der Schnur heimbringen.",
+        "ergebnis": "Du fädelst die Halbmonde auf eine Schnur und schließt jeden Bogen mit einem Halm. Walburga zählt die Löcher noch einmal nach. Beim letzten beißt sie selber ein Stück ab. „Schwer verdient.“",
+        "wirkt": [
+          {
+            "vertrauen": "kunigunde-pfister",
+            "um": 6
+          },
+          {
+            "saat": 2
+          }
+        ]
+      },
+      {
+        "id": "teilen",
+        "text": "Teilen, wie Walburga es vorschlägt, und das Mittagessen ändern.",
+        "ergebnis": "Walburga teilt die Säcke. Aus dem, was übrig ist, kocht sie für morgen einen Kessel voll Suppe. Ottilie bezahlt dir das Holz. Beim Umrühren klappert es unten. Da ist einer seinen ganzen Lohn los.",
+        "wirkt": [
+          {
+            "vertrauen": "walburga-imhof",
+            "um": 5
+          },
+          {
+            "muenzen": 2
+          }
+        ]
       }
     ]
   }
