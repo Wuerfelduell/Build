@@ -1,7 +1,7 @@
 // Dorfereignisse. Die Uhr und das Fenster steuert der Aufrufer (docs/EREIGNISSE.md).
 import DATEN from "../../content/dorf/ereignisse.json" with { type: "json" };
 import { TIMES, type Effect, type MaterialTag, type Place, type TimeOfDay } from "../dorf/vocab.ts";
-import { stream } from "../magic/index.ts";
+import { EFFECTS, stream } from "../magic/index.ts";
 import { BALANCE } from "./balance.ts";
 import type { GameContent } from "./content.ts";
 import { ARTEN, EREIGNIS_WERTE as W } from "./ereignisse-werte.ts";
@@ -198,6 +198,25 @@ function anwenden(s: RunState, c: GameContent, folgen: readonly Folge[], key: st
   return zeilen;
 }
 
+/**
+ * What the keeper may offer for an answer that takes a flask: everything with a sign, except signs known to mean something
+ * else. Which one is right is not said (that would give the sign away). null: the answer needs no flask.
+ */
+export function angebote(s: RunState, w: Wahl): RunState["potions"] | null {
+  const wirkung = w.braucht?.wirkung;
+  return wirkung ? s.potions.filter(p => p.effect && (p.effect === wirkung || !s.knownEffects.includes(p.effect))) : null;
+}
+
+/** The offered flask does something else: it is used up, the answer stays open. False: it is the right one, or none. */
+export function danebenGegriffen(s: RunState, w: Wahl, potionId: number): string | null {
+  const p = s.potions.find(x => x.id === potionId);
+  if (!p || !w.braucht?.wirkung || p.effect === w.braucht.wirkung) return null;
+  s.potions.splice(s.potions.indexOf(p), 1);
+  zaehle(s, "potionsUsed");
+  log(s, `${p.name} hat hier nichts geholfen. „${p.sign ?? "Das Zeichen"}“ bedeutet nicht ${EFFECTS[w.braucht.wirkung].name}.`, "info");
+  return `${p.name} ist verbraucht und hat nichts geholfen. „${p.sign ?? "Das Zeichen"}“ bedeutet nicht ${EFFECTS[w.braucht.wirkung].name}.`;
+}
+
 export function entscheide(s: RunState, c: GameContent, wahlId: string, potionId?: number) {
   const e = offenesEreignis(s), z = zustand(s);
   const w = e?.wahl.find(x => x.id === wahlId);
@@ -212,6 +231,11 @@ export function entscheide(s: RunState, c: GameContent, wahlId: string, potionId
     s.potions.splice(s.potions.indexOf(p), 1);
     zaehle(s, "potionsUsed");
     zeilen.push(`${p.name} abgegeben`);
+    // It did what was asked: now the keeper knows what this sign means (as in run.ts deliver)
+    if (p.effect && !s.knownEffects.includes(p.effect)) {
+      s.knownEffects.push(p.effect);
+      zeilen.push(`Du weißt jetzt, was das Zeichen „${p.sign}“ bedeutet: ${EFFECTS[p.effect].name}`);
+    }
   }
   if (preis(w)) {
     s.coins -= preis(w);
@@ -241,7 +265,7 @@ export function ereignisMorgen(s: RunState, c: GameContent): string[] {
     const folgen = w.spaeter.wirkt.filter(f => !schon || !("nebel" in f) || f.nebel <= 0);
     const zeilen = anwenden(s, c, folgen, `morgen-${id}-${w.id}`);
     log(s, [w.spaeter.text, ...zeilen].join(" · "), "voice");
-    out.push(w.spaeter.text);
+    out.push(zeilen.length ? `${w.spaeter.text} (${zeilen.join(" · ")})` : w.spaeter.text);
   }
   return out;
 }

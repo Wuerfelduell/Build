@@ -78,7 +78,7 @@ export class Dorfszenen<N extends Spieler> {
     this.zipfel?.setAlpha(blass * 0.8);
     if (j.rest > 0) return;
     if (j.zeile + 1 < j.szene.zeilen.length) { this.zeile(j.zeile + 1); return; }
-    const satz = szeneGehoert(s, c, j.szene.id);
+    const satz = szeneGehoert(s, c, j.szene.id, true);
     this.ende();
     if (satz) this.gehoert(satz);
   }

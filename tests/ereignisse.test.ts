@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { loadContent } from "../src/dorf/load.ts";
 import { EFFECTS, TIMES } from "../src/dorf/vocab.ts";
 import { BALANCE } from "../src/game/balance.ts";
-import { EREIGNISSE, antworten, entscheide, ereignisMorgen, offenesEreignis, pruefeEreignis, type Ereignis } from "../src/game/ereignisse.ts";
+import { EREIGNISSE, angebote, antworten, danebenGegriffen, entscheide, ereignisMorgen, offenesEreignis, pruefeEreignis, type Ereignis } from "../src/game/ereignisse.ts";
 import { nebelOf } from "../src/game/nebel.ts";
 import { day, newRun, phase, resolveNight, settle, type RunState } from "../src/game/run.ts";
 import { loadRun, saveRun } from "../src/game/save.ts";
@@ -88,7 +88,9 @@ describe("Dorfereignisse", () => {
         expect(ereignisMorgen(s, c)).toEqual([]);
         tag(s, 12 + (w.spaeter?.tage ?? 4));
         const morgens = w.spaeter ? geladen(s) : s;
-        expect(ereignisMorgen(morgens, c)).toEqual(w.spaeter ? [w.spaeter.text] : []);
+        const spaet = ereignisMorgen(morgens, c);
+        expect(spaet.length).toBe(w.spaeter ? 1 : 0);
+        if (w.spaeter) expect(spaet[0]!.startsWith(w.spaeter.text)).toBe(true);
         expect(ereignisMorgen(morgens, c)).toEqual([]);
         for (const [k, n] of Object.entries(voll.stock)) expect(morgens.stock[k]).toBeGreaterThanOrEqual(n);
         expect(morgens.vessels).toEqual(voll.vessels);
@@ -282,6 +284,22 @@ describe("Dorfereignisse", () => {
     expect(a[0]![0]).toBe(2);
     expect(new Set(a.map(x => x[1])).size).toBe(a.length);
     a.slice(1).forEach(([d], i) => expect([2, 3]).toContain(d - a[i]![0]));
+  });
+
+  it("ein unbekanntes Zeichen verrät sich nicht vor der Wahl, und ein falsches Fläschchen ist verbraucht", () => {
+    const s = newRun("TEST-1", c, { world, ohneErbe: true });
+    const e = EREIGNISSE.find(x => x.wahl.some(w => w.braucht?.wirkung))!, w = e.wahl.find(x => x.braucht?.wirkung)!;
+    const p = (id: number, effect: string) => ({ id, name: `Probe ${id}`, sign: "x", effect, potency: 2, form: "liquid", sides: [] }) as unknown as typeof s.potions[number];
+    const andere = w.braucht!.wirkung === "calm" ? "mend" : "calm";
+    s.knownEffects = [];
+    s.potions = [p(1, w.braucht!.wirkung!), p(2, andere)];
+    expect(angebote(s, w)!.map(x => x.id)).toEqual([1, 2]);
+    expect(danebenGegriffen(s, w, 1)).toBeNull();
+    expect(danebenGegriffen(s, w, 2)).toContain("nicht");
+    expect(s.potions.map(x => x.id)).toEqual([1]);
+    s.potions.push(p(3, andere));
+    s.knownEffects.push(andere as typeof s.knownEffects[number]);
+    expect(angebote(s, w)!.map(x => x.id)).toEqual([1]);
   });
 });
 

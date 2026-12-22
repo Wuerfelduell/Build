@@ -2,7 +2,7 @@
 // Rules in src/game/ereignisse.ts. Nothing runs on while the page is open. "Später" keeps it open: it waits in the
 // book of requests (Q) and asks again the next morning, so there is time to brew what an answer needs.
 import "./ereignis.css";
-import { antworten, entscheide, offenesEreignis, type Wahl } from "../game/ereignisse.ts";
+import { angebote, antworten, danebenGegriffen, entscheide, offenesEreignis, type Wahl } from "../game/ereignisse.ts";
 import { EFFECTS, type EffectId } from "../magic/index.ts";
 import { day, villagerOf } from "../game/run.ts";
 import type { Game } from "./app.ts";
@@ -50,10 +50,14 @@ export function ereignisSeite(g: Game, danach?: () => void) {
     return v ? [h("figure", "", bildnis(v.id, v as { sex?: string; age?: number }, gesicht(v.id)), h("figcaption", "small", v.name.split(" ")[0]!))] : [];
   }));
   const kopf = [h("p", "er-ort small", `${ORT[e.ort] ?? "Im Dorf"}, ${ZEIT[e.zeit] ?? "heute"}. Man hat dich gerufen.`), h("h2", "", e.titel)];
-  const zeige = (...inhalt: Node[]) => { page.replaceChildren(...inhalt); page.scrollTop = 0; page.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus({ preventScroll: true }); };
+  const zeige = (...inhalt: (Node | string)[]) => { page.replaceChildren(...inhalt); page.scrollTop = 0; page.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus({ preventScroll: true }); };
 
   const fragen = () => {
-    const liste = antworten(s, g.c, e);
+    // A missing flask does not lock an answer while there is one worth trying: nothing here says which sign is right
+    const liste = antworten(s, g.c, e).map((a) => {
+      const da = angebote(s, a.wahl), nurFlasche = !!da && !a.offen && a.warum.includes("Fläschchen");
+      return da && (a.offen || nurFlasche) ? { ...a, offen: da.length > 0, warum: da.length ? "" : a.warum } : a;
+    });
     const knoepfe = liste.map(({ wahl, offen, warum }, i) => {
       const b = button("", () => nimm(wahl), { disabled: !offen, key: `wahl-${wahl.id}` });
       b.append(h("span", "", `${i + 1}. ${wahl.text}`), h("span", "bg-preis", preis(wahl, warum)));
@@ -66,13 +70,18 @@ export function ereignisSeite(g: Game, danach?: () => void) {
 
   /** An answer that takes a flask: which one is the keeper's choice. */
   const nimm = (w: Wahl) => {
-    const wirkung = w.braucht?.wirkung;
-    if (!wirkung) { entschieden(w); return; }
-    const passend = s.potions.filter((p) => p.effect === wirkung);
-    if (passend.length <= 1) { entschieden(w, passend[0]?.id); return; }
-    taste = (n) => { if (n === 0) fragen(); else if (passend[n - 1]) entschieden(w, passend[n - 1]!.id); };
-    zeige(...kopf, h("p", "", "Welches Fläschchen gibst du her?"),
-      h("div", "bg-wahl", ...passend.map((p, i) => button(`${i + 1}. ${potionLabel(s, p)}`, () => entschieden(w, p.id), { key: `trank-${p.id}` }))),
+    const passend = angebote(s, w);
+    if (!passend) { entschieden(w); return; }
+    const gib = (id: number) => {
+      const daneben = danebenGegriffen(s, w, id);
+      if (!daneben) { entschieden(w, id); return; }
+      g.save();
+      g.toast(daneben, "danger");
+      fragen();
+    };
+    taste = (n) => { if (n === 0) fragen(); else if (passend[n - 1]) gib(passend[n - 1]!.id); };
+    zeige(...kopf, h("p", "", `Welches Fläschchen gibst du her? Gebraucht wird: ${EFFECTS[w.braucht!.wirkung as EffectId].name}.`), passend.some((p) => !s.knownEffects.includes(p.effect!)) ? h("p", "small dim", "Bei unbekannten Zeichen kannst du danebengreifen. Dann ist das Fläschchen weg, aber du weißt etwas mehr.") : "",
+      h("div", "bg-wahl", ...passend.map((p, i) => button(`${i + 1}. ${potionLabel(s, p)}`, () => gib(p.id), { key: `trank-${p.id}` }))),
       button("Zurück (Esc)", fragen, { cls: "er-spaeter" }));
   };
 

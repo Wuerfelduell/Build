@@ -112,10 +112,11 @@ export function naechsteSzene(s: RunState, c: GameContent, ort: Place, anwesend:
     .pick(wahl.filter((_, i) => haeufigkeit[i] === min));
 }
 
-/** Nach der letzten Zeile. Eine Beobachtung bleibt von den aufgedeckten Geheimnissen getrennt. */
-export function szeneGehoert(s: RunState, c: GameContent, id: string): string | null {
+/** Nach der letzten Zeile. `begonnen`: die Welt hat die Szene geprüft, als sie anfing; dann zählt sie auch, wenn
+ * inzwischen die Stunde, der Tag oder das Wetter gewechselt hat. Eine Beobachtung bleibt von den aufgedeckten Geheimnissen getrennt. */
+export function szeneGehoert(s: RunState, c: GameContent, id: string, begonnen = false): string | null {
   const x = nachId.get(id);
-  if (!x || !moeglicheSzenen(s, c, x.ort).includes(x)) return null;
+  if (!x || szenenStand(s)?.gehoert.includes(id) || (!begonnen && !moeglicheSzenen(s, c, x.ort).includes(x))) return null;
   const tag = day(s);
   const stand: SzenenStand = ((s as MitSzenen).szenen ??= { gehoert: [], tag, heute: 0, zuletzt: s.time, spuren: [] });
   stand.gehoert.push(id);
