@@ -119,8 +119,43 @@
     "ordner": "public/art/holzschnitte"
   },
   {
+    "datei": "holz_r2-asche.png",
+    "schluessel": "holz:r2-asche",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r2-brunnenschacht.png",
+    "schluessel": "holz:r2-brunnenschacht",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
     "datei": "holz_r2-einwand.png",
     "schluessel": "holz:r2-einwand",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r2-haken.png",
+    "schluessel": "holz:r2-haken",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r2-im-glas.png",
+    "schluessel": "holz:r2-im-glas",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r2-liste.png",
+    "schluessel": "holz:r2-liste",
     "b": 64,
     "h": 48,
     "ordner": "public/art/holzschnitte"
@@ -177,6 +212,27 @@
   {
     "datei": "holz_r2-vom-tor.png",
     "schluessel": "holz:r2-vom-tor",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r3-fach.png",
+    "schluessel": "holz:r3-fach",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r3-schreiber.png",
+    "schluessel": "holz:r3-schreiber",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r3-stufen.png",
+    "schluessel": "holz:r3-stufen",
     "b": 64,
     "h": 48,
     "ordner": "public/art/holzschnitte"
