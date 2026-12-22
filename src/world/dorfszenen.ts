@@ -162,9 +162,9 @@ export class Dorfszenen<N extends Spieler> {
     if (!this.text || !j) return;
     const wer = this.sprecher ? [this.sprecher] : j.mit;
     const x = wer.reduce((a, n) => a + n.sprite.x, 0) / wer.length, y = Math.min(...wer.map((n) => n.sprite.y - n.sprite.displayHeight)) - 2;
-    setze(this.scene, this.text, x, y);
+    const unten = setze(this.scene, this.text, x, y, Math.max(...wer.map((n) => n.sprite.y)));
     const t = this.text, halb = t.displayWidth / 2 - 6;
-    this.zipfel?.setPosition(Math.max(t.x - halb, Math.min(t.x + halb, x)), t.y).setVisible(!!this.sprecher && t.visible);
+    this.zipfel?.setPosition(Math.max(t.x - halb, Math.min(t.x + halb, x)), unten ? t.y - t.displayHeight : t.y).setScale(1, unten ? -1 : 1).setVisible(!!this.sprecher && t.visible);
   }
 
   private abbruch(sekunden: number) { if (this.jetzt) this.pause.set(this.jetzt.szene.id, sekunden); this.ende(); }
