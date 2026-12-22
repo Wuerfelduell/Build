@@ -1522,5 +1522,163 @@
       {"regie": "Kaspar klopft zweimal. Leonhard legt den Hammer weg. Bleß bringt ihn zurück."},
       {"wer": "leonhard-eisele", "text": "Einmal noch! Ich will sehen, wie er die Zange packt."}
     ]
+  },
+  {
+    "id": "wache-der-finger",
+    "wer": ["trude-moos", "mechthild-raitz"],
+    "ort": "rand",
+    "zeit": ["dusk"],
+    "ring": 2,
+    "nach": [],
+    "spur": "trude-moos#die-fibel",
+    "zeilen": [
+      {"wer": "trude-moos", "text": "Du bist dran mit Aufpassen. Den da darfst du nicht aus den Augen lassen."},
+      {"wer": "mechthild-raitz", "text": "Den langen?"},
+      {"wer": "trude-moos", "text": "Den daneben. Der weiß schon wieder was, das ich noch gar nicht weiß."},
+      {"regie": "Trudes Zeigefinger zieht einen Bogen in den Ruß. Mechthild hält die Hand darunter."},
+      {"wer": "mechthild-raitz", "text": "Auf der Haut geht's leichter ab. Hier, nimm die linke."}
+    ]
+  },
+  {
+    "id": "wache-zwei-betten",
+    "wer": ["trude-moos", "mechthild-raitz"],
+    "ort": "werkstatt",
+    "zeit": ["day"],
+    "ring": 2,
+    "nach": ["wache-der-finger"],
+    "zeilen": [
+      {"wer": "mechthild-raitz", "text": "Zwei Fäustlinge. In den kleinen kommt der Ausreißer."},
+      {"wer": "trude-moos", "text": "Und wenn er mir nachts ausbüxt? Beim Schlafen gilt die Wache auch."},
+      {"wer": "mechthild-raitz", "text": "Darum der große. Da passen beide Hände rein."},
+      {"wer": "trude-moos", "text": "Dann muss ich mir ja selber die Hand geben."},
+      {"wer": "mechthild-raitz", "text": "Probier's mal aus."}
+    ]
+  },
+  {
+    "id": "wache-am-pfahl",
+    "wer": ["trude-moos", "mechthild-raitz"],
+    "ort": "rand",
+    "zeit": ["dawn"],
+    "ring": 2,
+    "nach": ["wache-zwei-betten"],
+    "zeilen": [
+      {"wer": "trude-moos", "text": "Halt! Am letzten Pfosten muss die Wache wechseln. Hast du selber gesagt."},
+      {"wer": "mechthild-raitz", "text": "Zehn sind fest. Zwei wackeln. Einer fehlt noch."},
+      {"regie": "Trude zieht den großen Fäustling über ihre Hand und die von Mechthild."},
+      {"wer": "mechthild-raitz", "text": "Dein Finger ist doch ganz brav heut."},
+      {"wer": "trude-moos", "text": "Eben. Der passt jetzt auf dich auf."}
+    ]
+  },
+  {
+    "id": "wegzoll-aufsperren",
+    "wer": ["salome-gruber", "wendelin-faehr"],
+    "ort": "friedhof",
+    "zeit": ["dawn"],
+    "ring": 2,
+    "nach": [],
+    "spur": "salome-gruber#der-sechser",
+    "zeilen": [
+      {"wer": "salome-gruber", "text": "Flink war er auf den Füßen, der Fähr. Heut steht er mir auf dem Geld."},
+      {"wer": "wendelin-faehr", "text": "Fährgeld. Lag schon da, Gruber."},
+      {"wer": "salome-gruber", "text": "Heb den Stiefel. Am Rand merk ich schon, ob's deins ist."},
+      {"regie": "Salome schiebt den Spaten quer durch die schmale Friedhofspforte."},
+      {"wer": "salome-gruber", "text": "Und ab morgen kost's Eintritt."}
+    ]
+  },
+  {
+    "id": "wegzoll-anschreiben",
+    "wer": ["salome-gruber", "wendelin-faehr"],
+    "ort": "brunnen",
+    "zeit": ["day"],
+    "ring": 2,
+    "nach": ["wegzoll-aufsperren"],
+    "zeilen": [
+      {"wer": "wendelin-faehr", "text": "Was kostet der Friedhof, Gruber?"},
+      {"wer": "salome-gruber", "text": "Der Eintritt einen Heller. Fürs Rausgehen zahlst du zwei."},
+      {"wer": "wendelin-faehr", "text": "Machst ein teures Ufer auf."},
+      {"wer": "salome-gruber", "text": "Treu war meine Kundschaft zeitlebens. Kein einziger hat je hinausverlangt."},
+      {"wer": "wendelin-faehr", "text": "Schreib mich an. Für hin und zurück."}
+    ]
+  },
+  {
+    "id": "wegzoll-voraus",
+    "wer": ["salome-gruber", "wendelin-faehr"],
+    "ort": "friedhof",
+    "zeit": ["dawn"],
+    "ring": 2,
+    "nach": ["wegzoll-anschreiben"],
+    "zeilen": [
+      {"regie": "Wendelin legt drei Heller auf das Spatenblatt und schiebt den vierten nach."},
+      {"wer": "salome-gruber", "text": "Kopfrechnen konntest du. Drei hätt ich gern."},
+      {"wer": "wendelin-faehr", "text": "Einer kommt später. Der will bloß rein."},
+      {"wer": "salome-gruber", "text": "Sag mir, wo ich ihm aufmachen soll."},
+      {"wer": "wendelin-faehr", "text": "Von unten, Gruber. Klopfen wird er schon."}
+    ]
+  },
+  {
+    "id": "muetze-mit-zipfel",
+    "wer": ["trude-moos", "kaspar-imhof"],
+    "ort": "beet",
+    "zeit": ["day"],
+    "ring": 2,
+    "nach": [],
+    "spur": "trude-moos#die-gaense",
+    "zeilen": [
+      {"wer": "kaspar-imhof", "text": "Also, die rote mit dem Zipfel gehört eigentlich … Trude, pack die Gans am Schnabel!"},
+      {"wer": "trude-moos", "text": "Finger weg. Wenn einer da ist, muss er selber sagen, was ihm fehlt."},
+      {"wer": "kaspar-imhof", "text": "Der kommt bestimmt nimmer. Seit vorigem Winter hängt die Mütze dort."},
+      {"regie": "Unter dem Gänseflügel schiebt sich ein roter Wollzipfel hervor."},
+      {"wer": "trude-moos", "text": "Dann erzähl halt du mir, wie er war."}
+    ]
+  },
+  {
+    "id": "ruf-unter-den-bohlen",
+    "wer": ["trude-moos", "veit-reiter"],
+    "ort": "tor",
+    "zeit": ["dawn"],
+    "ring": 2,
+    "nach": [],
+    "spur": "trude-moos#der-welpe",
+    "zeilen": [
+      {"wer": "trude-moos", "text": "Jetzt spiel ich Verstecken mit dem Bleß. Halt ihm die Augen zu."},
+      {"wer": "veit-reiter", "text": "Leg den Kopf her, Bursch. Sachte, die Trude muss erst fort."},
+      {"regie": "Trude flüstert in einen Astspalt. Veits Hände schnellen hoch wie zwei spitze Ohren."},
+      {"wer": "veit-reiter", "text": "Da wär er mir bald durch die Finger. Sag, wer hat dir denn das Wort verraten?"},
+      {"wer": "trude-moos", "text": "Gilt noch nicht! Ich hab's doch bloß dem unterm Tor gesagt."}
+    ]
+  },
+  {
+    "id": "lob-im-kanon",
+    "wer": ["salome-gruber", "ambros-zehnder"],
+    "ort": "kapelle",
+    "zeit": ["day"],
+    "ring": 2,
+    "nach": [],
+    "spur": "salome-gruber#das-lob",
+    "zeilen": [
+      {"wer": "ambros-zehnder", "text": "Gruber! Auf welche Weise hat sich der Selige hervorgetan?"},
+      {"wer": "salome-gruber", "text": "Ein guter Sänger war er. Für heut geht auch fleißig."},
+      {"wer": "ambros-zehnder", "text": "Den hab ich selber singen hören. Fleißig ist recht."},
+      {"regie": "Salome schiebt ihren Daumen am Spatenstiel eine Kerbe weiter."},
+      {"wer": "salome-gruber", "text": "Gib acht beim Umblättern. Sonst singt dir der am Sonntag gleich noch einmal."}
+    ]
+  },
+  {
+    "id": "lauter-lesen",
+    "wer": ["salome-gruber", "mechthild-raitz", "trude-moos"],
+    "ort": "werkstatt",
+    "zeit": ["day"],
+    "ring": 2,
+    "wenn": {"nebelMin": 5},
+    "nach": [],
+    "spur": "salome-gruber#die-leerstellen",
+    "zeilen": [
+      {"wer": "salome-gruber", "text": "Das Mädel las wie der Pfarrer. Rück ins Trockene, die Seite wird schon ganz grau."},
+      {"wer": "mechthild-raitz", "text": "Vom Nebel. Drei Stufen noch, dann ist er hier."},
+      {"wer": "trude-moos", "text": "Jetzt les ich dir die Zahlen vor. Falsch gilt auch, wenn du mich nicht gleich stupst."},
+      {"regie": "Salomes große Zehe rückt mit jeder Zahl näher an Trudes Schuh."},
+      {"wer": "trude-moos", "text": "Sechs Fuß. Fünf Fuß. Und da ist bloß Papier. Wie tief soll ich da sagen?"},
+      {"wer": "salome-gruber", "text": "Da holst bloß Luft. Schön langsam. Ich blätter um."}
+    ]
   }
 ]
