@@ -161,6 +161,7 @@
     },
     "bleibt": "Der Nebel auf {Ort} ist geblieben und hat Nachschub gerufen.",
     "vertrieben": "Der Nebel zieht sich von {Ort} zurück wie eine Hand, die sich verbrannt hat.",
+    "laesstLos": "Der Nebel auf {Ort} hat gefunden, was er suchte, oder das Warten satt. Am Morgen ist er fort.",
     "falsch": "Der Nebel auf {Ort} rührt sich nicht. Das war nicht, was er fürchtet.",
     "zuSchwach": "Der Nebel auf {Ort} weicht ein Stück und kommt zurück. Die Wirkung war richtig, aber zu schwach.",
     "blockiert": "Auf {Ort} liegt Nebel. Erst muss er weg.",
@@ -199,6 +200,11 @@
     "ward": "Er ist der Nebel selbst, nichts weiter. Nur was bannt, hilft.",
     "sever": "Er hat sich festgesaugt. Man müsste ihn abtrennen."
   },
+  "zurueck": [
+    "Im Morgengrauen steht {Name} am Tor, barfuß, und fragt, warum ihr alle so schaut.",
+    "{Name} ist wieder da. Die Haustür war von innen verriegelt, und niemand hat jemanden kommen hören.",
+    "In der Früh brennt bei {Name} wieder Licht. Auf die Frage nach den letzten Tagen sagt {Name}: „Ich war die ganze Zeit hier.“"
+  ],
   "epilog": {
     "titel": "Letzthof erinnert sich.",
     "text": "Am Morgen steht der Nebel am Horizont wie eine Wand, die müde geworden ist. Wo gestern noch nichts war, stehen Häuser. In der Kapelle läutet eine Glocke, die keiner aufgehängt hat. Die Leute nennen Namen, die sie seit Jahren nicht gesagt haben, und einer davon ist deiner. Der alte Meister hat es nicht geschafft. Du schon.",

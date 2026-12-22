@@ -138,6 +138,7 @@ export function checkContent(c: Content, opts: { target?: number } = {}) {
     if (r.ring === 0 && r.needs.minPotency > 2) add("error", "POTENCY_RING0", w, "Ring 0: minPotency höchstens 2.");
     if (r.ring === 0 && r.constraints.some((k) => (k.kind === "forbidTag" || k.kind === "requireTag") && HIDDEN_TAGS.includes(k.tag))) add("warning", "HIDDEN_TAG_RING0", w, "Ring 0 mit verborgenem Tag: sehr schwer.");
     if (r.constraints.length > 3) add("warning", "TOO_STRICT", w, "Mehr als 3 Bedingungen: kaum lösbar.");
+    for (const k of ["gone", "hurt", "house"] as const) for (const v of r.ifIgnored[k] ?? []) if (!ids.has(v)) add("error", "UNKNOWN_PERSON", w, `ifIgnored.${k}: ${v} gibt es nicht.`);
     for (const v of r.askers.villagers ?? []) if (!ids.has(v)) add("warning", "UNKNOWN_PERSON", w, `askers: ${v} gibt es (noch) nicht.`);
     if (r.journey !== undefined && r.journey.ring < r.ring) add("error", "JOURNEY_RING", w, "Das Ziel liegt in einem inneren Ring als das Anliegen selbst.");
     if (r.deadlineDays === null && r.ifIgnored.consequence !== "none" && r.ifIgnored.consequence !== "trust_loss") add("warning", "NO_DEADLINE", w, "Schwere Folge ohne Frist.");

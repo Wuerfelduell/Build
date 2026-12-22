@@ -54,7 +54,7 @@ export type Game = {
   /** Testing only: let time pass with all phase events (nights resolve, beds grow). */
   debugAdvance(seconds: number): void;
   paused: boolean;
-  /** Open pages (welcome, morning report, a found page …) that hold the time; a count, because in co-op each half has its own. */
+  /** Open pages (welcome, morning report, help, a found page, the title …) that hold the time and the keeper; a count, so they can lie on top of each other. */
   halte: number;
   /** Whether this keeper is out on the journey (in co-op the other one may have stayed at home). Set by the world. */
   aufPfad?(): boolean;
@@ -136,7 +136,7 @@ export class App {
       if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||(e.target instanceof HTMLElement && (e.target.closest("input,textarea,select,[contenteditable=true]"))))return;
       if(e.key.toLowerCase()==="t"){e.preventDefault();this.faster();return;}
       if(e.key.toLowerCase()==="z"){e.preventDefault();this.untilDawn();return;}
-      const t=TABS.find(([, ,key])=>key.toLowerCase()===e.key.toLowerCase())??(e.key.toLowerCase()==="v"?TABS[2]:undefined);
+      const t=TABS.find(([, ,key])=>key.toLowerCase()===e.key.toLowerCase())??(e.key.toLowerCase()==="v"?TABS.find(([b])=>b==="inventar"):undefined);
       if(t){e.preventDefault();this.open(t[0]);}
     });
     // Bei Texteingaben erhalten native Felder die Zeichen, nicht die Welt.
@@ -245,7 +245,7 @@ export class App {
     marks.setAttribute("role","meter");marks.setAttribute("aria-label","Nebelstufe");marks.setAttribute("aria-valuemin","0");marks.setAttribute("aria-valuemax",String(max));marks.setAttribute("aria-valuenow",String(f));
     this.nebel.classList.toggle("hoch",s.fog>=max-3);
     this.nebel.replaceChildren(h("div","nebel-kopf",h("span","hud-label","Nebel"),h("strong","",f+" / "+max)),marks,h("div","nebel-fuss",h("span","",nebelOf(s).grenze==="kompass"?"An der Grenze":"Ring "+s.ring)));
-    const coins=h("span","hud-pill hud-muenzen",art("ui:coin","log"),h("strong","",s.coins));coins.title="Münzen";
+    const coins=h("span","hud-pill hud-muenzen",art("ui:coin","log"),h("strong","",s.coins));coins.title=s.coins<0?"Schulden beim Krämer":"Münzen";coins.classList.toggle("schuld",s.coins<0);
     const ort=h("span","hud-pill hud-ort",art(this.weg?"nebel:dense":this.g.where==="werkstatt"?"ui:werkbank":this.g.where==="garten"?"ui:garten":"ui:dorf","eye"),h("span","",location));ort.title="Ort";
     this.rechts.replaceChildren(coins,ort);
     this.pauseButton.replaceChildren(h("span","hud-knopf-zeichen",this.g.paused?"▶":"❚❚"));

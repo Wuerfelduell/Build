@@ -40,6 +40,8 @@ export type NebelState = {
   /** The fog's own front the border lamps must hold, and the lamp strength it needs (fixed when the compass is found, always holdable). */
   grenzFront: number[] | null;
   grenzStaerke?: number;
+  /** Nights in a row enough lamps held the current ring's front (starts over when a ring opens). */
+  ringNaechte?: number;
   /** Nights in a row the border lamps held. */
   grenzeNaechte: number;
   /** Day of the last visit to the fog wall (it gives once a day). */
@@ -132,17 +134,27 @@ export function nebelNacht(s: RunState, d: number): number {
   const n = nebelOf(s);
   if (n.erinnert) return 0;
   let delta = 0;
+  // A tongue that lay long enough lets go: a cure whose ingredients are used up must never lock a place for good
+  for (const z of n.zungen.filter((x) => NEBEL.zungeNaechteMax > 0 && d - x.day > NEBEL.zungeNaechteMax)) {
+    n.zungen = n.zungen.filter((x) => x !== z);
+    log(s, fill(T.zungen.laesstLos, { Ort: ortName(z.ort) }), "fog");
+  }
   for (const z of n.zungen) delta += zungeNacht(s, z);
   for (const b of n.banne) {
     b.naechte--;
     if (b.naechte <= 0) log(s, fill(T.zungen.bannAus, { Ort: ortName(b.ort) }), "fog");
   }
   n.banne = n.banne.filter((b) => b.naechte > 0);
-  if (s.fog >= NEBEL.zungenAbStufe && n.zungen.length < NEBEL.zungenMax) {
+  // A keeper who holds the fog down still meets it: a quiet night brings one tongue now and then, and the border fights back
+  const ruhig = s.fog < NEBEL.zungenAbStufe;
+  // The shop stays open while the next frame may be the only way on: until ring 3 on quiet nights, and whenever the front has no lamp
+  const ladenOffen = (ruhig && s.ring < 3) || !s.lamps.some((l) => l.ring === s.ring);
+  if (n.zungen.length < (ruhig ? 1 : NEBEL.zungenMax)) {
     const rng = stream(s.seed, `zunge-${d}`);
-    const chance = NEBEL.zungenChance + (s.fog - NEBEL.zungenAbStufe) * NEBEL.zungenChanceProStufe;
+    const chance = !ruhig ? NEBEL.zungenChance + (s.fog - NEBEL.zungenAbStufe) * NEBEL.zungenChanceProStufe
+      : n.grenze === "kompass" ? NEBEL.zungenChanceGrenze : NEBEL.zungenChanceRuhig[Math.min(s.ring, NEBEL.zungenChanceRuhig.length - 1)] ?? 0;
     if (rng.chance(Math.min(1, chance))) {
-      const frei = orte(s).filter((o) => !zungeAn(s, o));
+      const frei = orte(s).filter((o) => !zungeAn(s, o) && !(ruhig && (o === "laterne" || o === "brunnen")) && !(ladenOffen && o === "kraemer"));
       // Never block every bed and the well at once: some material must always stay reachable
       const beds = s.beds.length, bedsBlocked = n.zungen.filter((z) => kind(z.ort) === "beet").length;
       const ok = frei.filter((o) => !(kind(o) === "brunnen" && bedsBlocked >= beds - 1) && !(kind(o) === "beet" && zungeAn(s, "brunnen") && bedsBlocked + 1 >= beds));
@@ -151,7 +163,7 @@ export function nebelNacht(s: RunState, d: number): number {
       else if (target) {
         const cure = chooseCure(s, target, `zunge-heil-${d}`);
         if (cure) {
-          const art = rng.pick(NEBEL.zungenArten as readonly ZungenArt[]);
+          const art = rng.pick((NEBEL.zungenArten as readonly ZungenArt[]).filter((a) => !ruhig || a !== "ruft"));
           n.zungen.push({ id: s.nextId++, ort: target, effect: cure.effect, potency: cure.potency, day: d, art });
           const kommt = rng.pick((T.zungen.kommt as Record<OrtArt, string[]>)[kind(target)]);
           log(s, `${fill(kommt, { Ort: ortName(target) })} ${T.zungen.art[art]} ${zungenHinweis(cure.effect)}`, "danger");
@@ -172,7 +184,7 @@ function zungeNacht(s: RunState, z: Zunge): number {
   const k = kind(z.ort);
   if (k === "beet") { const b = s.beds[Number(z.ort.split(":")[1])]; if (b?.material) b.planted += NEBEL.zehrtWachstumTage; }
   else if (k === "brunnen") for (const m of Object.keys(s.sources)) s.sources[m] = Math.max(0, (s.sources[m] ?? 0) - NEBEL.zehrtQuelle);
-  else if (k === "kraemer") s.coins = Math.max(0, s.coins - NEBEL.zehrtMuenzen);
+  else if (k === "kraemer") s.coins = Math.min(s.coins, Math.max(0, s.coins - NEBEL.zehrtMuenzen)); // a debt stays as it is
   else if (k === "laterne") for (const l of s.lamps) l.nightsLeft = Math.max(1, l.nightsLeft - NEBEL.zehrtLaterne);
   log(s, fill(T.zungen.zehrt[k], { Ort }), "fog");
   return 0;
@@ -244,6 +256,11 @@ export function lampHoldsTonight(s: RunState, ring: number, fuel: Potion, frame:
   return lampOK(o, frontFor(s, ring), ring >= 4 ? (nebelOf(s).grenzStaerke ?? NEBEL.grenzeMinStaerke) - 1 : r, vesselById(frame).capacity);
 }
 
+/** How strong this fuel burns in this frame at night: the lamp's own strength, whatever the hour it was brewed at. */
+export function lampStaerke(s: RunState, fuel: Potion, frame: string, cond: Experiment["cond"]): number {
+  return brew(s.world, { ...fuel.exp, vessel: frame, cond: { ...cond, phase: "night" } }, { ring: s.ring }).effect?.potency ?? 0;
+}
+
 /** Why a lamp will not hold tonight, in the keeper's words (null: it holds). Same checks as lampOK, in its order. */
 export function lampGrund(s: RunState, ring: number, fuel: Potion, frame: string, cond: Experiment["cond"]): string | null {
   if (lampHoldsTonight(s, ring, fuel, frame, cond)) return null;
@@ -267,6 +284,11 @@ export function bannErkannt(s: RunState, potions: readonly Potion[]): string | n
   log(s, text, "win");
   return text;
 }
+
+/** Nights in a row the lamps of a ring must hold before it gives way. */
+export const naechteNoetig = (ring: number) => NEBEL.naechteFuerRing[Math.min(ring, NEBEL.naechteFuerRing.length - 1)] ?? 1;
+/** Nights in a row the current front has held so far. */
+export const ringNaechte = (s: RunState): number => nebelOf(s).ringNaechte ?? 0;
 
 /** Lamps needed to push on from a ring (4 = to win at the border, counted over grenzeNaechte nights). */
 export const lampenNoetig = (ring: number) => NEBEL.lampenFuerRing[Math.min(ring, NEBEL.lampenFuerRing.length - 1)] ?? 3;

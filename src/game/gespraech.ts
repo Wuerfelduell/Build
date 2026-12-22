@@ -5,8 +5,9 @@
 // they do at which hour (routine `reveals`: a trace), and once they trust you enough they tell you what they hide.
 // Every secret stays reachable in every world: none of this depends on the magic, only on talking and time.
 // Nothing here gates a request, so solvability (npm run loesbar / anliegen) is untouched.
+import { helfen, hilfeThemen, notText } from "./folgen.ts";
 import TEXTE from "../../content/dorf/gespraeche.json" with { type: "json" };
-import { describeLaw, stream } from "../magic/index.ts";
+import { describeLaw, stream, type Phase } from "../magic/index.ts";
 import type { TimeOfDay } from "../dorf/vocab.ts";
 import { whereAt } from "../dorf/routine.ts";
 import { geruecht, stimmte, type Hinweis } from "./geruechte.ts";
@@ -147,6 +148,7 @@ export function themen(s: RunState, c: GameContent, villagerId: string): Thema[]
   const t: Thema[] = [];
   // Called by the fog tonight: first wake them, nothing else matters
   if (gerufen(s, villagerId)) return [{ id: "wecken", label: `${first(v.name)} wecken`, offen: true }];
+  t.push(...hilfeThemen(s, vs));
   t.push({ id: "befinden", label: "Wie geht's dir?", offen: !used("befinden"), ...(used("befinden") ? { warum: "Heute schon gefragt." } : {}) });
   t.push({ id: "tratsch", label: "Was erzählt man sich?", offen: !used("tratsch"), ...(used("tratsch") ? { warum: "Für heute ist alles erzählt." } : {}) });
   {
@@ -218,6 +220,7 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
   const name = first(v.name);
   const rng = stream(s.seed, `gespraech-${villagerId}-${day(s)}-${themaId}`);
   if (themaId === "wecken") return wecken(s, v, vs);
+  if (themaId.startsWith("hilfe:")) return helfen(s, v, vs, themaId);
 
   if (themaId === "befinden") {
     const z: string[] = [];
@@ -513,6 +516,10 @@ export type ChronikEintrag = {
   readonly name: string;
   readonly trade: string;
   readonly lost: boolean;
+  /** Vanished after a missed request (fort.ts), not taken with the house. */
+  readonly fort: boolean;
+  /** Injured or without a roof (folgen.ts): one line on it, and how to help. */
+  readonly not: readonly string[];
   readonly trust: number;
   readonly wort: string;
   readonly geheimnisse: readonly { readonly text: string; readonly known: boolean }[];
@@ -552,7 +559,7 @@ export function chronik(s: RunState, c: GameContent): ChronikEintrag[] {
     });
     const spuren = (st.spuren ?? []).filter((sec) => !known(s, v.id, sec)).map((sec) => Object.values(v.routine ?? {}).find((r) => r?.reveals === sec)?.does ?? "").filter(Boolean);
     return [{
-      id: v.id, name: vs.lost ? verblasst(v.name, s.seed) : v.name, trade: v.trade, lost: vs.lost, trust: vs.trust, wort: vertrauenWort(vs.trust),
+      id: v.id, name: vs.lost ? verblasst(v.name, s.seed) : v.name, trade: v.trade, lost: vs.lost, fort: !!vs.fort, not: notText(s, vs), trust: vs.trust, wort: vertrauenWort(vs.trust),
       geheimnisse: v.secrets.map((x) => ({ text: x.text, known: known(s, v.id, x.id) })),
       spuren, ahnungen,
       behauptung: lie && st.luege ? { text: lie.claim, gelogen: known(s, v.id, lie.protects), gestanden: !!st.beichte } : null,
@@ -697,6 +704,10 @@ const FAEDEN: [string, FadenDef][] = Object.entries((TEXTE as unknown as { _faed
 
 export type Faden = { readonly id: string; readonly name: string; readonly known: number; readonly total: number; readonly ganz: boolean; readonly gross: boolean; readonly wer: readonly string[]; readonly erkenntnis: string | null; readonly naechst: string | null };
 
+/** Does an unfinished thread still need a secret of this person? */
+export const fadenBraucht = (s: RunState, id: string): boolean =>
+  FAEDEN.some(([f, d]) => !(s.faeden ?? []).includes(f) && d.teile.some((x) => x.startsWith(`${id}#`) && !(s.secretsKnown ?? []).includes(x)));
+
 /** All story threads with progress. Who is involved shows only for parts already known. */
 export function faeden(s: RunState, c: GameContent): Faden[] {
   const done = s.faeden ?? [];
@@ -731,24 +742,41 @@ export function pruefeFaeden(s: RunState, c: GameContent): string[] {
 // ---------- Nachtzeichen: the village at night points at what is still hidden ----------
 
 /**
- * Once a night, a sign in the village that points at a secret still hidden from the keeper (content
- * `_nachtzeichen` per secret): where to look, at which hour. Logged as "fog" (the browser shows it). Call every tick.
+ * Once a day, a sign in the village that points at a secret still hidden from the keeper (content
+ * `_nachtzeichen` per secret): where to look, at which hour, shown at that hour. Logged as "fog" (the browser shows it). Call every tick.
  */
 export function nachtZeichen(s: RunState, c: GameContent): string | null {
-  if (phase(s) !== "night" || s.zeichenTag === day(s) || s.lost) return null;
-  s.zeichenTag = day(s);
+  if (s.lost) return null;
+  if (s.zeichenTag !== day(s)) { s.zeichenTag = day(s); s.zeichen = planeZeichen(s); }
+  // The sentence names its hour ("Im Morgengrauen …", "Mittags …"), so it comes at that hour
+  const plan = s.zeichen;
+  if (!plan || plan.phase !== phase(s)) return null;
+  delete s.zeichen;
+  log(s, plan.text, "fog");
+  void c;
+  return plan.text;
+}
+
+/** The hour a night sign speaks of; most name it, the rest belong to the night. */
+export function zeichenStunde(text: string): Phase {
+  if (/morgengrau|ersten? (licht|grau|hahnenschrei)|tagesanbruch|sonnenaufgang|frühstück|\bfrüh\b|\bmorgens\b|am morgen\b|morgenlicht|morgendunst|sobald es hell|vor dem (ersten eimer|anheizen)|\bim tau\b|der tau\b/i.test(text)) return "dawn";
+  if (/mittag|tagsüber|hellen tag|\bam tag\b/i.test(text)) return "day";
+  if (/dämmerung|abend|letzte[ns] licht|ladenschluss|eindunkeln|einnachten|sonnenuntergang|bevor es dunkel/i.test(text)) return "dusk";
+  return "night";
+}
+
+/** Today's sign: a secret of someone living here that is still hidden, and the hour its sentence belongs to. */
+function planeZeichen(s: RunState): { text: string; phase: Phase } | undefined {
   // One sentence per secret, or a list of variants (one is picked)
   const Z = (TEXTE as unknown as { _nachtzeichen?: Record<string, string | string[]> })._nachtzeichen ?? {};
   const here = s.villagers.filter((x) => !x.lost).map((x) => x.id);
   const open = Object.keys(Z).filter((k) => k !== "_info" && here.includes(k.split("#")[0]!) && !(s.secretsKnown ?? []).includes(k));
-  if (!open.length) return null;
+  if (!open.length) return undefined;
   const rng = stream(s.seed, `nachtzeichen-${day(s)}`);
-  if (!rng.chance(G.zeichenChance)) return null;
+  if (!rng.chance(G.zeichenChance)) return undefined;
   const z = Z[rng.pick(open)]!;
   const text = Array.isArray(z) ? rng.pick(z) : z;
-  log(s, text, "fog");
-  void c;
-  return text;
+  return { text, phase: zeichenStunde(text) };
 }
 
 // ---------- Der Ruf: the forgotten calls a sleeper to the fog edge ----------
@@ -788,9 +816,10 @@ export function nachtRuf(s: RunState, c: GameContent): string | null {
   }
   if (ph !== "night" || s.ruf || s.rufTag === day(s) || day(s) < G.rufAbTag) return null;
   s.rufTag = day(s);
-  if (s.fog < G.rufNebel) return null;
+  const nah = s.fog >= G.rufNebel;
+  if (!nah && s.ring < 1) return null;
   const rng = stream(s.seed, `ruf-${day(s)}`);
-  if (!rng.chance(G.rufChance)) return null;
+  if (!rng.chance(nah ? G.rufChance : G.rufChanceRuhig)) return null;
   const here = s.villagers.filter((x) => !x.lost && c.villagers.some((v) => v.id === x.id));
   if (!here.length) return null;
   const vs = rng.pick(here);

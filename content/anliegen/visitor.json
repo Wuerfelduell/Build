@@ -93,7 +93,8 @@
     "deadlineDays": 3,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "In der dritten Nacht macht Kunigunde den Ofen auf. Am Morgen hat sie Brandblasen an beiden Händen, und der Ofen ist kalt. Sie riecht seitdem nichts mehr."
+      "text": "In der dritten Nacht macht Kunigunde den Ofen auf. Am Morgen hat sie Brandblasen an beiden Händen, und der Ofen ist kalt. Sie riecht seitdem nichts mehr.",
+      "hurt": ["bewohner:kunigunde-pfister"]
     },
     "outcomes": {
       "ward": "Das Kratzen hört auf, der Ofen bleibt kalt und leer. Kunigunde legt weiter jede Nacht ein kleines Brot hinein. Es bleibt liegen. Sie weint jedes Mal ein bisschen, wenn sie es morgens wegwirft.",
@@ -173,7 +174,8 @@
     "deadlineDays": 6,
     "ifIgnored": {
       "consequence": "fog_gain",
-      "text": "Am sechsten Morgen ist Hieronymus fort. Sein Hinterzimmer ist leer bis auf eine einzige Seite, gesiegelt: das Urteil über Letzthof. Das Siegel ist gebrochen."
+      "text": "Am sechsten Morgen ist Hieronymus fort. Sein Hinterzimmer ist leer bis auf eine einzige Seite, gesiegelt: das Urteil über Letzthof. Das Siegel ist gebrochen.",
+      "gone": ["bewohner:hieronymus-strobl"]
     },
     "outcomes": {
       "seal": "Das Siegel liegt jetzt in der Werkstatt, unter einer Kruste, die nichts aufbricht. Der Nebel weicht vom Werkstattzaun einen Schritt zurück und kommt nie wieder näher als bis dahin. Hieronymus schreibt einen Vermerk und weint dabei.",
@@ -378,7 +380,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Leonhard nimmt den Krug mit beiden Händen. Zwei feine Schnitte laufen quer über die Handballen. Gerlinde hält ihm den Krug an den Mund."
+      "text": "Leonhard nimmt den Krug mit beiden Händen. Zwei feine Schnitte laufen quer über die Handballen. Gerlinde hält ihm den Krug an den Mund.",
+      "hurt": ["bewohner:leonhard-eisele"]
     },
     "outcomes": {
       "mend": "Die Griffe werden rund und glatt. Der Schleifer fährt prüfend über die Schneide seines Messers. Die hat jetzt die Breite eines Hammerstiels.",
@@ -629,7 +632,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Mitten im Schlag nickt Leonhard ein. Das heiße Eisen landet auf dem Schurz und brennt ihm einen schmalen Strich ins Bein."
+      "text": "Mitten im Schlag nickt Leonhard ein. Das heiße Eisen landet auf dem Schurz und brennt ihm einen schmalen Strich ins Bein.",
+      "hurt": ["bewohner:leonhard-eisele"]
     },
     "outcomes": {
       "quicken": "Der Wächter ist hellwach und läuft seine Runde. Leonhard schlägt mühelos bis zum Morgen durch. Beim Frühstück schlafen beide über derselben Schüssel ein.",
@@ -958,6 +962,124 @@
     "askers": {
       "villagers": [
         "bewohner:hieronymus-strobl"
+      ]
+    }
+  },
+  {
+    "id": "die-leine-am-erlenhof",
+    "domain": "visitor",
+    "ring": 1,
+    "symptoms": [
+      "Am Tor, da steht ein Bündel Wäsche. Meine eigene, die vom Erlenhof. Frisch gewaschen, und ich war das nicht.",
+      "Jeden dritten Tag bringt mir einer meine alten Hemden ans Tor. Gestärkt. Die, die hab ich damals nass an der Leine gelassen.",
+      "Wer mir da die Wäsche macht, der macht sie besser als ich. Vom Erlenhof kommt sie, und am Erlenhof ist keiner mehr."
+    ],
+    "details": [
+      "In jedem Hemd, da steckt ein Zettel zwischen den Knöpfen. Leer ist er. Aber er ist mit dem Daumen glattgestrichen.",
+      "Der Stich am Saum, der ist von meiner Mutter. Der war gestern noch nicht da.",
+      "Beim letzten Bündel war eine Schürze dabei, die ich erst nächsten Winter nähen wollt."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "sever",
+        "reveal",
+        "calm"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "farm",
+      "name": "der Erlenhof",
+      "nameTo": "zum Erlenhof",
+      "nameAt": "am Erlenhof",
+      "ring": 1,
+      "task": "witness",
+      "goal": "Nachsehen, wer am Erlenhof die Wäsche aufhängt.",
+      "directions": [
+        "Hinterm Tor den Erlen nach, immer dort, wo das Gras nach Seife riecht.",
+        "Kommst du an einen Steg mit einem zerrissenen Laken am Geländer, geh drüber und schau nicht hinunter."
+      ],
+      "atDestination": "Der Hof steht offen. Auf der Leine hängen elf Hemden und tropfen, obwohl es seit Tagen nicht geregnet hat. Hinter dem letzten sieht man zwei Hände, die eine Klammer setzen. Als du herumgehst, steht dort nur der Korb."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Heute war im Bündel kein Hemd. Es war eins um einen herum. Er steht am Tor, frisch gewaschen, und wartet, dass ihn jemand auspackt."
+    },
+    "outcomes": {
+      "ward": "Das nächste Bündel bleibt drei Schritte vor dem Tor liegen. Elsbeth holt es nicht. Am Abend ist es wieder fort, gefaltet, das hört man.",
+      "sever": "Die Leine am Erlenhof reißt. Elsbeth hört es bis hierher und hält sich die Schere an die Brust. Es kommt nichts mehr, und das macht sie auch nicht froh.",
+      "reveal": "Auf dem Zettel steht jetzt etwas: eine Rechnung über elf Hemden. Elsbeth zahlt und legt das Geld ans Tor. Am Morgen liegt das Wechselgeld da.",
+      "calm": "Das letzte Bündel ist nicht mehr gestärkt. Es riecht nach Feierabend. Zuoberst liegt der Waschschlägel, den sie nicht mehr braucht."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:elsbeth-reiter"
+      ]
+    }
+  },
+  {
+    "id": "der-brief-ohne-gesicht",
+    "domain": "visitor",
+    "ring": 3,
+    "symptoms": [
+      "Am Tor steht einer und will seinen Brief. Seinen ist gut. Auf dem Umschlag steht kein Name, und er hat kein Gesicht, mit dem ich ihn vergleichen könnte.",
+      "Ich habe eine Sendung, die sich nicht zustellen lässt. Der Empfänger steht daneben. Er klopft, ich mache auf, er war nicht daheim. In sich nicht daheim.",
+      "Er kommt jede Nacht zur selben Zeit und hält mir die Hand hin. Eine Hand. Ein Handschuh ist es, wenn ich genau bin."
+    ],
+    "details": [
+      "Der Brief wird schwerer, je länger ich ihn habe. Inzwischen brauche ich beide Arme. Und Strobl.",
+      "Ich hab gefragt, wie er heißt. Er hat auf den Umschlag gezeigt. Ich habe auf den Umschlag gezeigt. So ging das bis zum Morgen.",
+      "Abgeschickt wurde das vom Botenlager vor dem Gericht. Dort nahm man alles an. Auch Annahmen."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "ward",
+        "sever",
+        "calm"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "camp",
+      "name": "das Botenlager vor dem Gericht",
+      "nameTo": "zum Botenlager vor dem Gericht",
+      "nameAt": "im Botenlager vor dem Gericht",
+      "ring": 3,
+      "task": "find_person",
+      "goal": "Im Lager den finden, der den Brief aufgegeben hat.",
+      "directions": [
+        "Den Meilensteinen nach, auf denen die Zahl kleiner wird und das Gericht trotzdem nicht näher kommt.",
+        "Wo Stiefel in einer Reihe stehen, ohne dass einer drinsteckt, bist du am Lager. Stell deine nicht dazu."
+      ],
+      "atDestination": "Zwölf Zelte, zwölf Pritschen, zwölf Taschen voll Post. Alle Boten sind fort bis auf einen. Er sitzt am Feuer und klebt Umschläge zu. Als er aufsieht, ist da, wo das Gesicht hingehört, ein weißes Feld mit einer Linie zum Unterschreiben."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Er hat aufgehört zu klopfen. Er wohnt jetzt im Torhaus, unter Anselms Pult, und wenn jemand fragt, sagen beide: Niemand daheim."
+    },
+    "outcomes": {
+      "reveal": "Auf dem Umschlag kommt eine Schrift hoch wie ein blauer Fleck. Der am Tor liest seinen Namen und bekommt davon ein Gesicht. Es ist ein müdes. Er bedankt sich mit dem Mund, den er seit eben hat.",
+      "ward": "Er bleibt vor dem Tor. Anselm schiebt den Brief mit einer Stange hinaus. Er wird geöffnet, gelesen, wieder zugeklebt und zurückgeschoben. Annahme verweigert.",
+      "sever": "Der Brief ist wieder leicht. Er gehört niemandem. Der am Tor schaut seinen Handschuh an und geht, erst in die eine Richtung, dann in die andere, gleichzeitig.",
+      "calm": "Er setzt sich neben das Tor und wartet. Er wartet sehr höflich. Anselm bringt ihm abends eine Suppe hinaus, und morgens ist der Teller gespült."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 8
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:anselm-feder"
       ]
     }
   }

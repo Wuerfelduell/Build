@@ -9,7 +9,7 @@ export class Ereignisse {
   private lostShown = false;
   constructor(private g: Game, private blockiert: () => boolean) { this.nachtGezeigt = g.s.nacht?.day ?? 0; }
 
-  neueWelt() { this.lostShown = false; }
+  neueWelt() { this.lostShown = false; this.nachtGezeigt = 0; }
 
   /** Morning report once per night, when nothing else is on screen (not during a fight or journey). */
   morgen() {

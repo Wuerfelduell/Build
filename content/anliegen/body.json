@@ -33,7 +33,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Am vierten Morgen kommen Kunigundes Hände nicht mehr vom Teig los. Sie backt sie mit. Das Brot an dem Tag ist das beste, das je in Letzthof gebacken wurde, und keiner isst es."
+      "text": "Am vierten Morgen kommen Kunigundes Hände nicht mehr vom Teig los. Sie backt sie mit. Das Brot an dem Tag ist das beste, das je in Letzthof gebacken wurde, und keiner isst es.",
+      "hurt": ["bewohner:kunigunde-pfister"]
     },
     "outcomes": {
       "calm": "Die Hände werden ruhig und schmal. Kunigunde knetet wieder, langsamer als früher. Manchmal hört sie mitten im Teig auf und lauscht auf den Ofen.",
@@ -130,7 +131,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Beim Lösen des Zopfs geht ein Stück Haut mit. Kunigunde trägt die Haube jetzt auch auf dem Ofen, fest unter dem Kinn verschnürt."
+      "text": "Beim Lösen des Zopfs geht ein Stück Haut mit. Kunigunde trägt die Haube jetzt auch auf dem Ofen, fest unter dem Kinn verschnürt.",
+      "hurt": ["bewohner:kunigunde-pfister"]
     },
     "outcomes": {
       "purge": "Ein weißer Strang rutscht aus dem Zopf. Kunigunde hängt ihn in die Küche. Die Suppe salzt sie jetzt mit der Schere.",
@@ -181,7 +183,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Kunigunde steht zu rasch auf. Die Haut bleibt an der Kachel. Den ganzen Schub holt sie auf einem Bein aus dem Ofen."
+      "text": "Kunigunde steht zu rasch auf. Die Haut bleibt an der Kachel. Den ganzen Schub holt sie auf einem Bein aus dem Ofen.",
+      "hurt": ["bewohner:kunigunde-pfister"]
     },
     "outcomes": {
       "mend": "Die Kachel zieht sich glatt und das Knie wird warm. Im Lehm bleibt ein Abdruck, in dem Kunigundes Bein genau Platz hat.",
@@ -329,7 +332,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "villager_lost",
-      "text": "Kunigunde folgt der Spur über den Zaun. Der letzte warme Laib im Fenster riecht nach gelöschter Kohle."
+      "text": "Kunigunde folgt der Spur über den Zaun. Der letzte warme Laib im Fenster riecht nach gelöschter Kohle.",
+      "gone": ["bewohner:kunigunde-pfister"]
     },
     "outcomes": {
       "bind": "Die Nase zerfällt. Kunigunde riecht sich wieder und trägt dem Köhler von nun an Brot ans Tor. Den Weg findet er im Dunkeln.",
@@ -380,7 +384,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Agnes prüft den eigenen Puls, bis ihre Finger taub sind. Beim nächsten Verband braucht sie Kunigunde für den Knoten."
+      "text": "Agnes prüft den eigenen Puls, bis ihre Finger taub sind. Beim nächsten Verband braucht sie Kunigunde für den Knoten.",
+      "hurt": ["bewohner:agnes-ruoff"]
     },
     "outcomes": {
       "sever": "Ein einziger Schlag fährt durch die Schale und spaltet sie. Agnes nimmt deinen Puls. Sie nennt die Zahl und sagt, du sollst dich setzen.",
@@ -496,7 +501,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Der Backenzahn springt quer durch. Agnes legt die beiden Hälften auf die Fensterbank. Beim nächsten Tropfen springt das Glas."
+      "text": "Der Backenzahn springt quer durch. Agnes legt die beiden Hälften auf die Fensterbank. Beim nächsten Tropfen springt das Glas.",
+      "hurt": ["bewohner:agnes-ruoff"]
     },
     "outcomes": {
       "silence": "Die Höhle tropft geräuschlos. Agnes beißt in einen Apfel. Sie hat nicht gemerkt, wie laut sie seit Tagen gesprochen hat.",
@@ -547,7 +553,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Die Achse bricht im Moor. Kunigunde liegt zwischen zwei Säcken. Beim Aufrichten knackt es in ihrem Kreuz, und weißer Staub fällt von der Decke."
+      "text": "Die Achse bricht im Moor. Kunigunde liegt zwischen zwei Säcken. Beim Aufrichten knackt es in ihrem Kreuz, und weißer Staub fällt von der Decke.",
+      "hurt": ["bewohner:kunigunde-pfister"]
     },
     "outcomes": {
       "mend": "Die Radspuren wachsen zu. Draußen rollt der Karren auf einer neuen Achse. Bei jedem Umlauf kitzelt es Kunigunde unter dem linken Schulterblatt.",
@@ -664,7 +671,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "villager_lost",
-      "text": "Der Arm geht voraus. Agnes folgt ihm steif durch das Tor. Am nächsten Tag hat der steinerne Arm draußen eine zweite Hand, die ihm den Puls nimmt."
+      "text": "Der Arm geht voraus. Agnes folgt ihm steif durch das Tor. Am nächsten Tag hat der steinerne Arm draußen eine zweite Hand, die ihm den Puls nimmt.",
+      "gone": ["bewohner:agnes-ruoff"]
     },
     "outcomes": {
       "sever": "Die Binde springt auf, Agnes senkt die Hand. Der Eid läuft draußen zu Ende. Zum Schluss hustet wieder einer.",
@@ -707,7 +715,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Kunigunde muss auf den Schemel steigen. Als der wieder wächst, rutscht sie ab und verstaucht sich beide Handgelenke. Das Brot bleibt im Ofen."
+      "text": "Kunigunde muss auf den Schemel steigen. Als der wieder wächst, rutscht sie ab und verstaucht sich beide Handgelenke. Das Brot bleibt im Ofen.",
+      "hurt": ["bewohner:kunigunde-pfister"]
     },
     "outcomes": {
       "anchor": "Der Strich hält. Kunigunde sägt den Schemel zurecht. Die abgesägten Stücke setzt sie jeden Morgen probeweise unter die Schuhe.",
@@ -721,6 +730,60 @@
     "askers": {
       "villagers": [
         "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "ein-spatenstich-kuerzer",
+    "domain": "body",
+    "ring": 2,
+    "symptoms": [
+      "Eine große Frau war ich. Mit jedem Grab werd ich um einen Spatenstich kürzer. Der Rock schleift schon.",
+      "Zeitlebens hat mir die Schaufel bis zur Brust gereicht. Heut reicht sie mir ans Kinn, und die Schaufel ist dieselbe.",
+      "Was ich aushebe, das fehlt mir hinterher. Miss nach, am Türstock ist ein Strich vom letzten Monat. Bis an den komm ich nimmer."
+    ],
+    "details": [
+      "Der Knochen wird nicht dünner. Er wird weniger. Die Ruoff hat's befühlt und dann die Hände gewaschen.",
+      "In dem Grab von gestern lag der Tote höher, als ich gegraben hab. Unter ihm war es aufgefüllt. Mit mir, wenn du mich fragst.",
+      "Wenn ich zuschaufle, wird's um ein Haar besser. Aber die Leute sterben halt schneller, als ich zuschaufeln kann."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "anchor",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "bone",
+        "clues": [
+          "Nichts mit Knochen. Davon hatte ich mehr als genug, und wo die herkamen, will ich dann wissen."
+        ]
+      }
+    ],
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Salome reicht nicht mehr aus der Grube heraus. Sie gräbt jetzt im Sitzen und lässt sich abends herausheben. Leicht war sie zu tragen.",
+      "hurt": ["bewohner:salome-gruber"]
+    },
+    "outcomes": {
+      "mend": "Salome steht am Morgen wieder am Strich im Türstock, einen Finger darüber. Unten am Friedhof haben sich drei Hügel gesetzt.",
+      "anchor": "Sie wird nicht mehr kürzer. Sie wird nur beim Graben so schwer, dass der Boden ihr entgegenkommt. Das spart Arbeit.",
+      "sever": "Was in den Gräbern liegt, gehört jetzt den Gräbern. Salome näht den Rock um und vermisst die obersten Regalbretter.",
+      "ward": "Die Erde nimmt nur noch Erde. Beim ersten Stich zuckt sie zurück, dann hält sie still. Salome entschuldigt sich seither, bevor sie anfängt."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:salome-gruber"
       ]
     }
   }

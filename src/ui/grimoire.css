@@ -229,6 +229,7 @@ body:has(#panel[data-tab=gespraech]:not([hidden]))::after {background:linear-gra
 .seite-page .dim {color:var(--tinte-blass)}
 .seite-page blockquote {color:var(--tinte);background:none;border-left:var(--u) solid var(--tinte-blass)}
 .seite.blatt-fund blockquote.blatt-text {background:none;border:0;box-shadow:none;padding:0;font-size:calc(var(--t) * 7.5)}
+.morgen .teile .fall {color:var(--tinte-gruen)} .morgen .teile .rise {color:var(--tinte-rot)}
 .morgen .traum-kopf {color:var(--tinte-blau)} .morgen blockquote.traum {color:var(--tinte-blau);background:none;border-left-color:var(--tinte-blau)}
 
 /* ==========================================================================
@@ -399,3 +400,11 @@ body:has(#panel:not([hidden])) #toast {left:auto;right:calc(var(--u) * 12);botto
 #panel .gespraech>.card:first-of-type {max-height:calc(min(calc(var(--u) * 180),calc(100vh - var(--u) * 40)) - var(--u) * 24);overflow:auto}
 /* the title asks for a tap where there are no keys */
 @media (pointer:coarse) {.titel-taste {font-size:0} .titel-taste::after {content:"Tipp, um anzufangen";font-size:calc(var(--t) * 7)}}
+
+/* the strap never wraps a label; on middle widths the less needed parts give way first */
+#hud,#hud * {white-space:nowrap}
+.hud-stats {flex-wrap:nowrap;min-width:0}
+@media (max-width:1400px) {.hud-tagbogen,.nebel-kopf {display:none}}
+@media (max-width:1100px) {.hud-phase,.hud-wetter {display:none}}
+/* coins on credit: red ink on the brass */
+.hud-muenzen.schuld strong {color:#ff7a62}

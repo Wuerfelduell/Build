@@ -62,7 +62,7 @@ export function epilogScreen(g: Game): void {
   const fresh = button(T.epilog.neu, () => { close(); g.newRun(); });
   page.append(row(stay, fresh));
   document.body.append(root);
-  stay.focus();
+  stay.focus({ preventScroll: true }); // the page starts at its title, not at the button
 }
 
 /** The end stats as a two-column list (epilogue and lost screen). */

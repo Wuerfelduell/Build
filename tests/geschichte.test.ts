@@ -77,7 +77,7 @@ describe("Geschichte des alten Meisters", () => {
     }
     expect(seen.size).toBe(TRAEUME.filter((t) => t.ring === 0).length);
     const low = fresh();
-    for (let n = 2; n < 40; n++) { const t = traumDerNacht(low, n, 2); if (t) expect(t.nebelAb).toBeLessThanOrEqual(2); }
+    for (let n = 2; n < 40; n++) { const t = traumDerNacht(low, n, 2); if (t) expect(t.nebelAb).toBeLessThanOrEqual(2 + Math.floor(n * BALANCE.geschichte.traumNaeher)); }
   });
   it("endings: the first fitting variant, the master's own ending with the verdict and 40 pages, always one", () => {
     const s = fresh();

@@ -1,10 +1,10 @@
-import { nebelRuhig } from "../game/nebel.ts";
+import { naechteNoetig, nebelOf, nebelRuhig } from "../game/nebel.ts";
 import { traumDerNacht } from "../game/geschichte.ts";
 // Leitfaden box (top left, under the HUD): the goal, the next step, tonight's fog. Plus the welcome page on the very
 // first start and the help page (H). Rules come from src/game/leitfaden.ts; this only draws them.
 import { naechsterSchritt, nachtVorschau } from "../game/leitfaden.ts";
-import { day, wetterMorgen } from "../game/run.ts";
-import { MOON_LABEL, WEATHER_LABEL } from "../magic/index.ts";
+import { day, wetterMorgen, unterwegs } from "../game/run.ts";
+import { MOON_LABEL, vesselById, WEATHER_LABEL } from "../magic/index.ts";
 import { moonOf } from "../game/clock.ts";
 import { BALANCE } from "../game/balance.ts";
 import { STATIONEN } from "../game/stationen.ts";
@@ -104,6 +104,7 @@ export function morgenBericht(g: Game, b: NachtBericht) {
   const delta = b.fogAfter - b.fogBefore;
   const bilanz = delta > 0 ? `Der Nebel kam näher: ${b.fogBefore} → ${b.fogAfter} von ${BALANCE.fogLossLevel}.`
     : delta < 0 ? `Der Nebel ist zurückgewichen: ${b.fogBefore} → ${b.fogAfter} von ${BALANCE.fogLossLevel}.`
+    : b.fogAfter === 0 ? "Der Nebel bleibt draußen am Zaun. Mehr weichen kann er nicht."
     : `Der Nebel steht still bei ${b.fogAfter} von ${BALANCE.fogLossLevel}.`;
   const teile = h("ul", "teile", ...b.teile.map((t) => h("li", "", h("span", "", t.text), h("strong", t.n > 0 ? "rise" : "fall", t.n > 0 ? `+${t.n}` : String(t.n)))));
   const lines: (string | Node)[] = [];
@@ -114,30 +115,47 @@ export function morgenBericht(g: Game, b: NachtBericht) {
   if (nebelRuhig(g.s)) lines.push("Letzthof erinnert sich. Der Nebel bleibt, wo er ist, auch ohne Laternen.");
   if (b.lampsFlickered) lines.push(`${b.lampsFlickered === 1 ? "Eine Laterne flackerte und half nicht" : `${b.lampsFlickered} Laternen flackerten und halfen nicht`}. Am Pfahl steht, warum.`);
   if (b.burnedOut) lines.push(`${b.burnedOut === 1 ? "Eine Laterne ist" : `${b.burnedOut} Laternen sind`} heruntergebrannt.`);
+  for (const x of b.verpasst ?? []) lines.push(h("p", "danger", x));
   if (b.expired) lines.push("Wer zu lange wartet, verliert das Vertrauen. Achte auf die roten Ausrufezeichen.");
   if (b.lost.length) lines.push(h("p", "danger", `Fort im Nebel: ${b.lost.join(", ")}.`));
+  if (b.front && b.ringOpened === null && b.front.ring <= 3 && nebelOf(g.s).grenze === "zu") {
+    const f = b.front, naechte = naechteNoetig(f.ring);
+    if (f.held >= f.need && f.nights < naechte) lines.push(h("p", "success", `Die Front hält: ${f.nights} von ${naechte} Nächten in Folge. Noch ${naechte - f.nights === 1 ? "eine Nacht" : `${naechte - f.nights} Nächte`}, dann gibt der Nebel nach.`));
+    else if (f.held < f.need && f.held > 0) lines.push(h("p", "dim", `An der Front ${f.held === 1 ? "hielt eine von" : `hielten ${f.held} von`} ${f.need} Laternen, die es braucht.`));
+  }
+  // Tongues, arrivals and new requests word for word: nothing of it is shown as a toast any more (main.ts)
+  for (const x of b.grenze ?? []) lines.push(h("p", "grenze", x));
+  for (const z of b.zungen ?? []) lines.push(h("p", "zunge", z));
   if (b.ringOpened !== null) {
     const r = b.ringOpened, s = g.s;
     lines.push(h("p", "success", `Ring ${r} ist offen. Der Nebel weicht zurück.`));
     const neu: (string | Node)[] = [];
     const mats = s.world.materials.filter((m) => m.ring === r);
-    if (mats.length) neu.push(h("li", "", `Neue Zutaten: ${mats.map((m) => m.name + (m.plant ? " (Saat für den Garten)" : "")).join(", ")}. Was keine Pflanze ist, liegt am Brunnen bereit.`));
+    const amBrunnen = mats.filter((m) => !m.plant).map((m) => m.name), saat = mats.filter((m) => m.plant).map((m) => m.name);
+    if (amBrunnen.length) neu.push(h("li", "", `Neu am Brunnen: ${amBrunnen.join(", ")}.`));
+    if (saat.length) neu.push(h("li", "", `Neue Saat für den Garten: ${saat.join(", ")}.`));
+    const gefaesse = s.world.vessels.map((id) => vesselById(id)).filter((v) => v.ring === r).map((v) => v.name), geschenk = BALANCE.ringGiftCoins[r] ?? 0;
+    if (gefaesse.length || geschenk) neu.push(h("li", "", `${geschenk ? `Die Leute legen ${geschenk} Münzen zusammen, damit du dir neues Werkzeug kaufen kannst.` : ""}${gefaesse.length ? ` Beim Krämer neu: ${gefaesse.join(", ")}.` : ""}`.trim()));
     const stations = STATIONEN.filter((st) => st.fromRing === r);
     if (stations.length) neu.push(h("li", "", `In der Werkstatt ist das Tuch herunter: ${stations.map((st) => st.name).join(", ")}.`));
-    const settlers = g.c.villagers.filter((v) => v.ring === r);
-    if (settlers.length) neu.push(h("li", "", `Aus dem Nebel gekommen: ${settlers.map((v) => `${v.name} (${v.trade})`).join(", ")}.`));
     const woke = s.world.axes.filter((a) => !a.hidden && a.wakesAtRing === r).length;
     if (woke) neu.push(h("li", "", "Die Dinge haben eine Eigenschaft mehr. Alles Bewiesene bleibt wahr, aber manches Rezept wirkt jetzt anders."));
     const notiz = s.zettel && (s.zettel.ring ?? 0) === r && s.zettel.von ? s.zettel.von : null;
     if (r < 3) neu.push(h("li", "", notiz
-      ? `Für Ring ${r + 1} brauchst du ein neues Licht, der Nebel an der neuen Front ist anders. ${notiz} hat aufgeschrieben, womit man draußen Licht gemacht hat: Der Zettel liegt an der Werkbank.`
+      ? `Für Ring ${r + 1} brauchst du ein neues Licht, der Nebel an der neuen Front ist anders. ${b.zettel?.length ? b.zettel.join(" ") : `${notiz} hat aufgeschrieben, womit man draußen Licht gemacht hat.`} Der Zettel liegt an der Werkbank.`
       : `Für Ring ${r + 1} brauchst du ein neues Licht: Der Nebel an der neuen Front ist anders. Am Laternenpfahl steht, wie.`));
     lines.push(h("ul", "neu-ring", ...neu));
   }
-  else if (!b.lost.length && b.fogAfter < BALANCE.fogLossLevel && !nebelRuhig(g.s)) {
+  else if (!b.lost.length && b.fogAfter > 0 && b.fogAfter < BALANCE.fogLossLevel && !nebelRuhig(g.s)) {
     const rest = BALANCE.fogLossLevel - b.fogAfter;
     lines.push(h("p", "dim small", `Bis zur Werkstatt: noch ${rest} ${rest === 1 ? "Stufe" : "Stufen"}. Jede Laterne, die hält, nimmt eine Stufe weg.`));
   }
+  if (b.neue?.length || b.ankunft?.length) {
+    const mehr = unterwegs(g.s, g.c).length;
+    for (const x of b.ankunft?.length ? b.ankunft : [`Aus dem Nebel gekommen: ${(b.neue ?? []).join(", ")}.`]) lines.push(h("p", "ankunft", x));
+    if (mehr) lines.push(h("p", "dim small", "Draußen am Rand siehst du noch Lichter: Es kommen mehr."));
+  }
+  if (b.bitten?.length) lines.push(h("h3", "", b.bitten.length === 1 ? "Jemand bittet dich um Hilfe" : "Man bittet dich um Hilfe"), ...b.bitten.map((x) => h("p", "bitte", x)), h("p", "dim small", "Alle Anliegen stehen im Buch (Q)."));
   seite(g, `Morgen von Tag ${b.day}`, lines, "morgen", "Weiter");
 }
 
@@ -167,9 +185,12 @@ export function willkommen(g: Game) {
   ]);
 }
 
+/** Closes the open help page (H again), null while there is none. */
+let hilfeZu: (() => void) | null = null;
+
 export function hilfe(g: Game) {
-  if (document.querySelector(".hilfe")) { document.querySelector(".hilfe")!.remove(); return; }
-  seite(g, "Hilfe", [
+  if (hilfeZu) { hilfeZu(); return; }
+  hilfeZu = seite(g, "Hilfe", [
     "Gehen: WASD oder Pfeiltasten, oder hinklicken. Benutzen: E (oder auf den Ort klicken).",
     "Bücher: N Notizbuch · Q Anliegen · L Leute · M Blätter des Meisters · I Inventar · P Protokoll · Esc schließt.",
     "Leute: E bei jemandem öffnet ein Gespräch. Rede jeden Tag, hilf ihnen, und sieh hin, was sie zu welcher Stunde tun (? über dem Kopf). Wer dir vertraut, erzählt mehr und bringt dir etwas (+).",
@@ -184,7 +205,7 @@ export function hilfe(g: Game) {
     "Zeichen lernen: Gib ein Fläschchen mit Zeichen einer Person, deren Leiden passen könnte. Wirkt es, weißt du, was das Zeichen bedeutet.",
     "Nebel: steigt jede Nacht um 1, mehr für abgelaufene Anliegen. Jede Laterne, die nachts hält, senkt ihn um 1. Halten genug, öffnet sich der nächste Ring.",
     "Der Leitfaden oben links sagt dir immer den nächsten sinnvollen Schritt. G klappt ihn ein.",
-  ].map(stichwort), "hilfe", "Schließen");
+  ].map(stichwort), "hilfe", "Schließen", () => { hilfeZu = null; });
 }
 
 /** Help lines read as a list: the short word before the first colon becomes a heading in the margin. */
@@ -194,11 +215,19 @@ function stichwort(line: string): string | Node {
   return h("p", "stichwort", h("strong", "", line.slice(0, i)), h("span", "", line.slice(i + 2)));
 }
 
-export function seite(g: Game, title: string, lines: (string | Node)[], cls = "", okText = "Los geht's", after?: () => void) {
+export function seite(g: Game, title: string, lines: (string | Node)[], cls = "", okText = "Los geht's", after?: () => void): () => void {
   g.halte++;
   const root = h("div", `seite ${cls}`);
-  const close = () => { root.remove(); g.halte--; window.removeEventListener("keydown", esc, true); after?.(); };
-  const esc = (e: KeyboardEvent) => { if (e.key === "Escape" || e.key === "Enter") { e.preventDefault(); e.stopPropagation(); close(); } };
+  let zu = false;
+  const close = () => { if (zu) return; zu = true; root.remove(); g.halte--; window.removeEventListener("keydown", esc, true); after?.(); };
+  // Pages can lie on top of each other: one key press closes only the top one (and a held key none)
+  const esc = (e: KeyboardEvent) => {
+    if (e.key !== "Escape" && e.key !== "Enter") return;
+    if ([...document.querySelectorAll(".seite")].at(-1) !== root) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (!e.repeat) close();
+  };
   window.addEventListener("keydown", esc, true);
   const ok = button(okText, close, { cls: "primary" });
   root.append(h("section", "seite-page", h("h2", "", title), ...lines.map((l) => typeof l === "string" ? h("p", "", l) : l), ok));
@@ -207,4 +236,5 @@ export function seite(g: Game, title: string, lines: (string | Node)[], cls = ""
   root.addEventListener("click", (e) => { if (e.target === root) close(); });
   document.body.append(root);
   ok.focus({ preventScroll: true });
+  return close;
 }

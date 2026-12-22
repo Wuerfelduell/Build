@@ -408,7 +408,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Die Fingerknöchel knacken der Reihe nach. Leonhard führt den Hammer links und trifft nur jeden zweiten Nagel."
+      "text": "Die Fingerknöchel knacken der Reihe nach. Leonhard führt den Hammer links und trifft nur jeden zweiten Nagel.",
+      "hurt": ["bewohner:leonhard-eisele"]
     },
     "outcomes": {
       "mend": "Die gequetschten Finger werden gerade. Mit der freien Hand schlägt Leonhard den hundertsten Nagel. Der Handschuh steckt ihn ein und kriecht vom Tisch.",
@@ -611,7 +612,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "house_lost",
-      "text": "Der Käufer fährt mit dem Schuppen davon. In Josts Hand liegt noch der Schlüssel. Als er ihn umdreht, bellt der alte Hofhund irgendwo zwischen den Brettern."
+      "text": "Der Käufer fährt mit dem Schuppen davon. In Josts Hand liegt noch der Schlüssel. Als er ihn umdreht, bellt der alte Hofhund irgendwo zwischen den Brettern.",
+      "house": ["bewohner:jost-imhof"]
     },
     "outcomes": {
       "anchor": "Die Pfosten stehen fest. Der Käufer zerrt so lange an den Zügeln, bis er mit dem leeren Karren dasteht. Die Tür geht jetzt nach beiden Seiten auf.",
@@ -668,7 +670,8 @@
     "deadlineDays": 6,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Ottilie zieht mit beiden Händen am Ärmel. Die Haut geht bis zum Ellenbogen mit. Zum Zuknöpfen holt sie Gerlinde."
+      "text": "Ottilie zieht mit beiden Händen am Ärmel. Die Haut geht bis zum Ellenbogen mit. Zum Zuknöpfen holt sie Gerlinde.",
+      "hurt": ["bewohner:ottilie-brandauer"]
     },
     "outcomes": {
       "open": "Die Naht springt auf, das alte Hemd fällt ab. In der Tasche des neuen liegt eine Rechnung über sechs Ellen Haut. Ottilie steckt sie dem Boten unters Hemd.",
@@ -880,7 +883,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "house_lost",
-      "text": "Der letzte Tisch gleitet aus der Schänke. Die Wände folgen ihm wie vier eilige Kellner. Gerlinde steht mit einem Tablett voll Krüge im Gras."
+      "text": "Der letzte Tisch gleitet aus der Schänke. Die Wände folgen ihm wie vier eilige Kellner. Gerlinde steht mit einem Tablett voll Krüge im Gras.",
+      "house": ["bewohner:gerlinde-haas"]
     },
     "outcomes": {
       "silence": "Beim dritten Aufruf bewegt der Ausrufer bloß den Mund. Die Möbel rücken zurück. Gerlinde führt die ganze Woche eine Schänke ohne Namen.",
@@ -895,6 +899,165 @@
     "askers": {
       "villagers": [
         "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "das-tuch-kommt-heim",
+    "domain": "trade",
+    "ring": 1,
+    "symptoms": [
+      "Was ich verkauf, liegt am nächsten Morgen wieder bei mir, weißt ja, wie das ist. Nur ist jetzt immer noch was drin eingewickelt.",
+      "Am Montag hab ich dir doch von dem Käse erzählt. Heut war im zurückgekommenen Tuch ein Großvater. Er schläft noch.",
+      "Meine Ware mag nicht fort. Wir haben doch beide immer gesagt, ich web zu fest. Jetzt bringt sie mir die Sachen der Leute mit nach Haus."
+    ],
+    "details": [
+      "Bezahlt ist alles. Das Geld bleibt auch da. Es ist bloß unangenehm, wenn einer beim Frühstück fragt, wo er ist.",
+      "Das Tuch kommt zu Fuß. An den Fransen klebt Lehm.",
+      "Beim Himmelblauen, das ich dir verkauft hab, hast du doch auch schon gemeint, es zieht nach der Tür hin."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "sever",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Nichts Nasses, das weißt du doch. Mir läuft die ganze Ware ein, mitsamt den Leuten."
+        ]
+      }
+    ],
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Der Großvater ist aufgewacht. Es war niemandes Großvater. Er hat Hedwigs Bett genommen und schickt sie um Holz."
+    },
+    "outcomes": {
+      "anchor": "Verkauft bleibt verkauft. Die Tücher liegen schwer bei den Leuten, so schwer, dass Walburga ihres vom Tisch nicht mehr herunterbringt.",
+      "sever": "Hedwig hört die Fäden reißen, einen nach dem andern, bis in den Morgen. Der Großvater ist jetzt der einzige, der noch zu Besuch kommt. Er kommt freiwillig.",
+      "reveal": "In der Webkante steht ein Name, immer derselbe, und es ist ihrer. Sie trennt ihn heraus. Ab jetzt verkauft sie Tuch ohne Unterschrift.",
+      "ward": "Die Tücher kommen bis vor Hedwigs Stube und legen sich dort ab. Wer seins vermisst, weiß jetzt, wo er fragen muss. Sie nimmt eine kleine Gebühr."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:hedwig-saumer"
+      ]
+    }
+  },
+  {
+    "id": "drei-ohren",
+    "domain": "trade",
+    "ring": 2,
+    "symptoms": [
+      "Ich hab mit einer Krähe gewettet, dass ich morgen noch beide Ohren hab. Gewonnen, Meister. Jetzt hab ich drei.",
+      "Rat, wie viele Ohren ich hab. Um einen Heller. Zwei ist falsch, das wär auch mir lieber.",
+      "Eine Krähe hat gegen mich gesetzt und verloren. Bezahlt hat sie. Der Gewinn sitzt mir im Nacken und hört mit."
+    ],
+    "details": [
+      "Mit dem dritten hör ich, was die Krähen reden. Sie reden über den Einsatz vom nächsten Mal.",
+      "Es ist kein Krähenohr. Es ist ein Ohr von einem, der viel gelauscht hat, es ist ganz platt.",
+      "Zurückgeben gilt nicht, sagt sie. Außer einer nimmt's mir ab, der nicht mitgewettet hat."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "seal",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "glass",
+        "clues": [
+          "Kein Glas, um alles in der Welt. Das Ohr hört Glas, bevor es bricht, und dann hör ich's auch."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Ulrich hat verdoppelt. Er trägt jetzt einen Hut, einen großen, und wer in der Schänke flüstert, sieht ihn darunter nicken."
+    },
+    "outcomes": {
+      "sever": "Das Ohr fällt in den Mehlstaub und will noch etwas hören. Eine Krähe holt es ab. Sie nickt dabei, das war ein ehrliches Geschäft.",
+      "seal": "Das Ohr wächst zu. Übrig bleibt eine kleine Falte im Nacken, die sich bei Lügen rötet. Ulrich trägt jetzt den Kragen hoch.",
+      "reveal": "Ulrich erkennt, wem es gehört hat. Er geht zu ihm hin und sagt ihm alles ins Gesicht, was das Ohr gehört hat. Am Abend ist es fort, und der andere hört wieder zu.",
+      "ward": "Die Krähen setzen nicht mehr gegen ihn. Das Ohr verkümmert vor Langeweile. Ulrich bietet jetzt den Hühnern Wetten an."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ulrich-karg"
+      ]
+    }
+  },
+  {
+    "id": "der-nachgetragene-posten",
+    "domain": "trade",
+    "ring": 3,
+    "symptoms": [
+      "In meinem Zustellbuch steht jeden Morgen eine Zeile zu viel. Zu viel ist falsch. Zu früh. Sie ist von morgen.",
+      "Jemand trägt mir Sendungen ein. In meiner Hand. Meiner Schrift, die Hand lag unter der Decke.",
+      "Ich habe heute einen Brief abgeliefert. Abgeliefert laut Buch. Geschrieben wird er erst am Donnerstag."
+    ],
+    "details": [
+      "Der Empfänger von gestern war noch nicht geboren. Noch nicht ist zu genau. Er hat unterschrieben, ein Strich nur.",
+      "Lasse ich eine Zeile offen, steht am Abend dahinter: verweigert. Dann tut mir die rechte Hand weh.",
+      "Für übermorgen steht die Werkstatt drin. Als Absender, nicht als Empfänger. Das beruhigt mich. Beruhigt ist gelogen."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "seal",
+        "forget",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Keine Flüssigkeit in die Nähe des Buchs. Der Tinte, meine ich. Sie nimmt alles an."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Im Buch steht für heute: Letzthof, vollzählig, zugestellt. Anselm hat die Zeile abgeschabt. Darunter steht dasselbe."
+    },
+    "outcomes": {
+      "reveal": "Unter der Zeile steht eine zweite, blasser, und darunter eine dritte. Anselm liest bis zum Ende der Seite. Dann bindet er das Buch zu und behält die Schnur in der Hand.",
+      "seal": "Das Buch geht nur noch bis heute. Die Seiten dahinter kleben. Anselm hält sie gegen das Licht und legt sie wieder hin.",
+      "forget": "Das Buch weiß nicht mehr, was kommt. Es trägt jetzt aus Verlegenheit alte Sachen nach. Darunter eine Zustellung, bei der sehr wohl jemand daheim war.",
+      "ward": "Es kommt keine Zeile mehr dazu. Am Rand sieht man den Abdruck einer Feder, die es versucht. Die Feder ist geduldig. Hartnäckig ist genauer."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 7
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:anselm-feder"
       ]
     }
   }

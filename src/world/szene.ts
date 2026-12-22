@@ -24,6 +24,7 @@ import { kunstDa, malen, preloadKunst, tex } from "./kunst.ts";
 import { Wetter } from "./wetter.ts";
 import { Leben } from "./leben.ts";
 import { Augen, Bildrand, Dunst, Fundflug, GRAFIK, Hinweis, Irrlichter, NebelDecke, funken, rauch, staub, stimmungsTexturen } from "./stimmung.ts";
+import { brauchtHilfe } from "../game/folgen.ts";
 import { STATION_BILD, bühneDorf, bühnePfad, bühneWerkstatt, figurOf, fundBild, hüterBild, merkmalBild, pfadKachel, type Bild, type Bühne, type Richtung } from "./kunst-wahl.ts";
 
 const SPEED = 64; // world units per second
@@ -48,6 +49,9 @@ export class WeltSzene extends Phaser.Scene {
   app!: App;
   hooks!: SceneHooks;
   karte!: Karte;
+  private bauBilder: Phaser.GameObjects.GameObject[] = [];
+  private bauStand = "";
+  private bauOrt: Karte | null = null;
   mode: "dorf" | "pfad" | "werkstatt" = "dorf";
   players: Player[] = [];
   npcs: Npc[] = [];
@@ -186,7 +190,10 @@ export class WeltSzene extends Phaser.Scene {
     for (const o of this.props) o.destroy();
     this.props = [];
     this.anim = [];
+    const alterBoden = this.ground?.texture.key;
     this.ground?.destroy();
+    // The painted ground is as big as the map (7 MB for the village): without this every change of place would keep one
+    if (alterBoden) this.textures.remove(alterBoden);
     for (const o of this.spotSprites) o.destroy();
     this.spotSprites = [];
     for (const n of this.npcs) n.sprite.destroy();
@@ -260,6 +267,9 @@ export class WeltSzene extends Phaser.Scene {
     // A trust gift waiting (gespraech.ts): a "+" over people without a request
     const asks = new Set(want.keys());
     for (const v of s.villagers) if (!asks.has(v.id) && gabeWartet(s, v.id)) want.set(v.id, false);
+    // Someone injured or without a roof the keeper can help today (folgen.ts): a red "+"
+    const not = new Set(s.villagers.filter((v) => !v.lost && brauchtHilfe(s, v)).map((v) => v.id));
+    for (const id of not) if (!want.has(id)) want.set(id, true);
     // Called by the fog: a pale "!" that matters more than anything else tonight
     const ruf = s.ruf && gerufen(s, s.ruf.villager) ? s.ruf.villager : null;
     if (ruf) want.set(ruf, true);
@@ -286,7 +296,12 @@ export class WeltSzene extends Phaser.Scene {
         m = this.add.text(0, 0, "!", { fontFamily: "\"Pixelify Sans\", Georgia, serif", fontStyle: "bold", fontSize: "10px", color: "#d9c56a", stroke: "#060907", strokeThickness: 3, resolution: 4 }).setOrigin(0.5, 1).setDepth(DEPTH.ui);
         this.marks.set(n.id, m);
       }
-      m.setText(n.id === ruf ? "!" : asks.has(n.id) ? "!" : odd.has(n.id) ? "?" : "+").setColor(n.id === ruf ? "#b9c8ff" : urgent ? "#e0705f" : asks.has(n.id) ? "#d9c56a" : odd.has(n.id) ? "#8aa89b" : "#a7e3a0").setVisible(true);
+      const zeichen = n.id === ruf ? "!" : asks.has(n.id) ? "!" : odd.has(n.id) ? "?" : "+";
+      const farbe = n.id === ruf ? "#b9c8ff" : not.has(n.id) && !asks.has(n.id) ? "#e0705f" : urgent ? "#e0705f" : asks.has(n.id) ? "#d9c56a" : odd.has(n.id) ? "#8aa89b" : "#a7e3a0";
+      // A Text draws itself anew on every setColor: only when something changed
+      if (m.text !== zeichen) m.setText(zeichen);
+      if (m.style.color !== farbe) m.setColor(farbe);
+      m.setVisible(true);
       const bob = Math.sin(this.time.now / 300) * 1.2;
       if (n.sprite.visible) m.setPosition(n.sprite.x, n.sprite.y - n.sprite.displayHeight - 1 + bob);
       else m.setPosition((n.home.x + 0.5) * TILE, (n.home.y - 1) * TILE + bob);
@@ -329,7 +344,7 @@ export class WeltSzene extends Phaser.Scene {
         img.setData("slot", sp.index);
         this.spotSprites.push(img);
       }
-      if (sp.kind === "haus") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 1) * TILE, radius: 26, intensity: 0.6, color: 0xffa860, glowAlpha: 0.2, flicker: 0.05, nacht: 1, active: () => !this.g.s.villagers.find((v) => v.house === sp.index)?.lost });
+      if (sp.kind === "haus") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 1) * TILE, radius: 26, intensity: 0.6, color: 0xffa860, glowAlpha: 0.2, flicker: 0.05, nacht: 1, active: () => !this.g.s.villagers.find((v) => v.house === sp.index && (v.lost || v.bau)) });
       if (sp.kind === "werkstatt") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 1) * TILE, radius: 40, intensity: 0.85, color: 0xffb860, glowAlpha: 0.28, flicker: 0.15, nacht: 0.7 });
     }
     s.villagers.forEach((v, i) => {
@@ -581,6 +596,7 @@ export class WeltSzene extends Phaser.Scene {
       if (!HAELFTE || !this.folgeLeuten()) this.updateNpcs(dt);
       this.updateLamps();
       this.updateHaeuser();
+      this.updateBau();
       this.updateBeete();
       const k = this.karte, r = fogRadius(s.fog);
       for (const img of this.fogPuffs) {
@@ -809,10 +825,15 @@ export class WeltSzene extends Phaser.Scene {
     const passable = (t: number, x: number, y: number) => !SOLID.has(t) && t !== T.nebel && !this.inVillageFog(x, y);
     let target = { x: tx, y: ty };
     const spot = this.karte.spots.find((s) => Math.abs(s.x - tx) <= 0 && Math.abs(s.y - ty) <= 1) ?? null;
+    // A person walking about: go to them and talk
+    const wer = spot ? null : this.npcs.find((n) => n.sprite.visible && Math.abs(n.sprite.x - ptr.worldX) < TILE * 0.7 && ptr.worldY < n.sprite.y + 4 && ptr.worldY > n.sprite.y - n.sprite.displayHeight - 4) ?? null;
     if (spot) target = { x: spot.x, y: spot.y };
+    else if (wer) target = { x: Math.floor(wer.sprite.x / TILE), y: Math.floor((wer.sprite.y - 3) / TILE) };
     if (!passable(tileAt(this.karte, target.x, target.y), target.x, target.y) && !spot) return;
     p.path = findPath(this.karte, from, target, passable);
-    (p as Player & { goal?: Spot | null }).goal = spot;
+    (p as Player & { goal?: Spot | null }).goal = spot ?? wer?.home ?? null;
+    // Already standing there: nothing to walk, use it at once
+    if (!p.path.length && (spot || wer) && from.x === target.x && from.y === target.y) this.arrive(p);
   }
 
   private arrive(p: Player) {
@@ -943,7 +964,7 @@ export class WeltSzene extends Phaser.Scene {
       if (!v || v.lost) { n.sprite.setVisible(false); continue; }
       const def = this.g.c.villagers.find((x) => x.id === n.id);
       // Called by the fog tonight (gespraech.ts nachtRuf): asleep on the way to a lamp post at the edge
-      const step = gerufen(s, n.id) ? { at: "rand" as Place, does: "schläft im Gehen" } : def ? whereAt(def, ph) : { at: "haus" as Place, does: "" };
+      const step = gerufen(s, n.id) ? { at: "rand" as Place, does: "schläft im Gehen" } : v.wunde ? { at: "haus" as Place, does: "ruht sich aus" } : def ? whereAt(def, ph) : { at: "haus" as Place, does: "" };
       const target = this.placeTile(n, step.at);
       const goal = target ?? { x: n.home.x, y: n.home.y };
       if (!n.path.length) {
@@ -1052,6 +1073,24 @@ export class WeltSzene extends Phaser.Scene {
       this.tweens.add({ targets: tot, radius: 0, intensity: 0, duration: 1400, ease: "Quad.easeIn", onComplete: () => this.lighting.remove(tot) });
       rauch(this, x, y, 12, 0x66706b);
       if (this.cameras.main.worldView.contains(x, y)) { this.cameras.main.shake(260, 0.004); this.rand?.biss(); }
+    }
+  }
+
+  /** Houses lost after a missed request (folgen.ts): the broken part of the roof is dark with rubble before it, and shrinks with every part rebuilt. */
+  private updateBau() {
+    const stand = this.g.s.villagers.map((v) => (v.bau ? `${v.house}:${v.bau.stufe}` : "")).join("|");
+    if (stand === this.bauStand && this.bauOrt === this.karte) return;
+    this.bauStand = stand;
+    this.bauOrt = this.karte;
+    for (const o of this.bauBilder) o.destroy();
+    this.bauBilder = [];
+    for (const v of this.g.s.villagers) {
+      const sp = v.bau && this.karte.spots.find((x) => x.kind === "haus" && x.index === v.house);
+      if (!v.bau || !sp) continue;
+      // The roof lies over the two rows above the wall, four tiles wide; the door is the second or third tile (karte.ts)
+      const x0 = sp.x - 1 - (v.house % 2), offen = 4 * (1 - v.bau.stufe / BALANCE.folgen.bauStufen), tiefe = (sp.y + 0.05) * TILE;
+      this.bauBilder.push(this.add.rectangle(x0 * TILE, (sp.y - 3) * TILE, offen * TILE, 2 * TILE, 0x0c0b0a, 0.82).setOrigin(0, 0).setDepth(tiefe));
+      for (let i = 0; i < Math.ceil(offen); i++) this.bauBilder.push(this.add.image((x0 + i + 0.5) * TILE, (sp.y - 1 + (i % 2) * 0.3) * TILE, this.bild({ a: "nebel", f: "ruinen-deko_geroell" }, "laterne")).setOrigin(0.5, 1).setScale(SCALE).setDepth(tiefe + 1));
     }
   }
 
