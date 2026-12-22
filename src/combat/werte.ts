@@ -39,6 +39,12 @@ export const KAMPF = {
   /** Wucht: the walking stick. Weak against most fog things (MAGIC.md 18.1). */
   strikeBase: 3,
   wuchtMult: 0.5,
+  /** Extra damage of a well-timed strike with the stick (on top of GRADE_MULT, which rounds away at the stick's small numbers). */
+  strikeExtra: { meister: 3, perfect: 1, good: 0, miss: 0 } as Record<"meister" | "perfect" | "good" | "miss", number>,
+  /** Blöße: got through a round unhurt (dodged or parried, not all parried: that is the Gegenschlag)? The next strike does this much more. */
+  bloesse: 2,
+  /** Zerfasern: a long fight wears a fog thing out. From this round on every strike does 1 more, and 1 more again every `alle` rounds. */
+  zerfasern: { ab: 7, alle: 3 },
   /** Hit table (MAGIC.md 18.3): opposing sign ×2, neutral ×1, same sign heals ×1. */
   opposeMult: 2,
   neutralMult: 1,

@@ -118,7 +118,11 @@ export type RunState = {
   nextId: number;
   weather: "clear" | "rain" | "storm" | "frost" | "mist";
   /** Active assignment into the fog (journeys), see src/world/expedition. */
-  journey: { readonly requestId: number; readonly ring: number; readonly destination: string } | null;
+  journey: { readonly requestId: number; readonly ring: number; readonly destination: string; readonly weg?: string } | null;
+  /** The fog paths walked in this run (wege.ts), encounters met, keepsakes found. Optional for older saves. */
+  wege?: Record<string, import("./wege.ts").WegStand>;
+  begegnet?: string[];
+  fundstuecke?: string[];
   /** Things the UI should celebrate (General Knowledge hooks): quest, lamp, codex, ring. */
   achievements: string[];
   usedLines: string[];

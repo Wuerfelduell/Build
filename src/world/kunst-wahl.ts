@@ -3,17 +3,18 @@
 // which frame of which atlas lands on which tile. Map generation stays untouched: same seed, same village.
 import { stream } from "../magic/index.ts";
 import type { StationId } from "../game/stationen.ts";
+import type { Schatten } from "./boden.ts";
 import { T, fogDist, tileAt, type Karte, type Spot } from "./karte.ts";
 
 /** Atlases in public/art/atlas (tools/art/atlas.py). */
-export const ATLANTEN = { dorf: "kacheln-dorf", nebel: "kacheln-nebel", werk: "werkstatt", fig: "figuren", fx: "effekte", garten: "garten" } as const;
+export const ATLANTEN = { dorf: "kacheln-dorf", nebel: "kacheln-nebel", werk: "werkstatt", fig: "figuren", fx: "effekte", garten: "garten", bau: "bauten" } as const;
 export type Atlas = keyof typeof ATLANTEN;
 /** A picture: atlas and frame (the PNG's file name without .png). */
 export type Bild = { readonly a: Atlas; readonly f: string };
 /** Drawn into the ground canvas: at tile (x, y), shifted by dx/dy pixels (art pixels, 16 per tile). */
 export type Decal = Bild & { readonly x: number; readonly y: number; readonly dx?: number; readonly dy?: number };
 /** A standing thing, drawn as a sprite sorted by its foot: px/py is the bottom centre in art pixels. */
-export type Prop = Bild & { readonly px: number; readonly py: number; readonly tint?: number; readonly station?: StationId };
+export type Prop = Bild & { readonly px: number; readonly py: number; readonly tint?: number; readonly station?: StationId; readonly haus?: number; readonly gebäude?: "werkstatt" | "kapelle" };
 export type Bühne = { readonly ground: Decal[]; readonly props: Prop[] };
 
 const b = (a: Atlas, f: string): Bild => ({ a, f });
@@ -27,124 +28,57 @@ const bit = (v: boolean) => (v ? "1" : "0");
 
 // ---------- Letzthof ----------
 
-/** Connected tiles of one type (4-neighbourhood), for roofs and walls: each building gets its own 9-slice. */
-function components(k: Karte, types: Set<number>): Map<number, { id: number; minX: number; maxX: number; minY: number; maxY: number }> {
-  const out = new Map<number, { id: number; minX: number; maxX: number; minY: number; maxY: number }>();
-  let next = 0;
-  for (let i = 0; i < k.tiles.length; i++) {
-    if (!types.has(k.tiles[i]!) || out.has(i)) continue;
-    const t = k.tiles[i]!;
-    const c = { id: next++, minX: k.w, maxX: 0, minY: k.h, maxY: 0 };
-    const q = [i];
-    out.set(i, c);
-    while (q.length) {
-      const j = q.pop()!, x = j % k.w, y = (j - x) / k.w;
-      c.minX = Math.min(c.minX, x); c.maxX = Math.max(c.maxX, x); c.minY = Math.min(c.minY, y); c.maxY = Math.max(c.maxY, y);
-      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
-        const nx = x + dx, ny = y + dy, n = ny * k.w + nx;
-        if (nx < 0 || ny < 0 || nx >= k.w || ny >= k.h || out.has(n) || k.tiles[n] !== t) continue;
-        out.set(n, c);
-        q.push(n);
-      }
-    }
+/** House styles (tools/art/bauten.py): every house gets one, in turn, so neighbours never look alike. */
+export const BAUARTEN = ["stroh", "fachwerk", "schindel", "moos", "ziegel", "giebel"] as const;
+export type Hausstand = "heil" | "frost" | "leer" | "kaputt";
+const dorfSalz = (seed: string) => Math.floor(stream(seed, "letzthof-kunst").next() * 1000);
+/** House 9 stands right behind the garden: always a low roof, so it hides no bed. */
+export const bauartOf = (index: number, seed: string) => index === 8 ? "stroh" : BAUARTEN[(index * 5 + dorfSalz(seed)) % BAUARTEN.length]!;
+/** The picture of a house: style by place, door side by index (karte.ts: second or third tile), state by what happened to it. */
+export const hausBild = (index: number, seed: string, stand: Hausstand | "licht"): Bild => b("bau", `haus_${bauartOf(index, seed)}_${index % 2 ? "r" : "l"}_${stand}`);
+/** Foot of a house in art pixels (bottom centre of its four tiles), from its door spot. */
+export const hausFuß = (sp: { x: number; y: number; index?: number }) => ({ px: (sp.x + 1 - (sp.index ?? 0) % 2) * 16, py: sp.y * 16 });
+/** Where the smoke leaves a chimney, from the foot of the house. */
+export const kaminOf = (index: number, seed: string) => ({ stroh: { x: 17, y: -63 }, moos: { x: 17, y: -63 }, schindel: { x: -17, y: -63 }, ziegel: { x: -17, y: -63 }, fachwerk: { x: 15, y: -59 }, giebel: { x: -17, y: -59 } })[bauartOf(index, seed)];
+export const KAMIN_WERKSTATT = { x: 35, y: -96 };
+
+/** Shadows the buildings throw on the ground (boden.ts), in art pixels. */
+export function schattenDorf(k: Karte): Schatten[] {
+  const out: Schatten[] = [];
+  for (const sp of k.spots) {
+    if (sp.kind === "haus") { const f = hausFuß(sp); out.push({ x0: f.px - 32, x1: f.px + 32, fuß: f.py, h: 40 }); }
+    if (sp.kind === "werkstatt") out.push({ x0: (sp.x + 0.5) * 16 - 56, x1: (sp.x + 0.5) * 16 + 56, fuß: sp.y * 16, h: 56 });
+    if (sp.kind === "kapelle") out.push({ x0: (sp.x + 0.5) * 16 - 40, x1: (sp.x + 0.5) * 16 + 40, fuß: (sp.y - 1) * 16, h: 70 });
   }
   return out;
 }
 
-/** 9-slice name suffix of (x, y) inside a box: ol o or / l m r / ul u ur. A box one tile high uses the middle row. */
-function slice(x: number, y: number, c: { minX: number; maxX: number; minY: number; maxY: number }) {
-  const h = c.minX === c.maxX ? "" : x === c.minX ? "l" : x === c.maxX ? "r" : "";
-  const v = c.minY === c.maxY ? "" : y === c.minY ? "o" : y === c.maxY ? "u" : "";
-  return v + h || "m";
-}
-
 const TREES = ["baum_tanne", "baum_tanne", "baum_tanne", "baum_eiche", "baum_eiche", "baum_birke", "baum_kahl"];
 
+/** What stands and lies in Letzthof. The ground itself is painted by boden.ts. */
 export function bühneDorf(k: Karte, seed: string): Bühne {
-  const ground: Decal[] = [], props: Prop[] = [], late: Decal[] = [];
+  const props: Prop[] = [], late: Decal[] = [];
   const t = (x: number, y: number) => tileAt(k, x, y);
-  const isWeg = (x: number, y: number) => x >= 0 && y >= 0 && x < k.w && y < k.h && (t(x, y) === T.weg || t(x, y) === T.tuer && t(x, y - 1) !== T.mauer);
-  const roofs = components(k, new Set([T.dach]));
-  const walls = components(k, new Set([T.mauer]));
-  const chapel = components(k, new Set([T.kapelle]));
-  /** Wide buildings are the workshop (shingles and stone), the rest are houses (thatch and planks). */
-  const big = (c: { minX: number; maxX: number }) => c.maxX - c.minX >= 5;
-  const rng = stream(seed, "letzthof-kunst");
-  const salt = Math.floor(rng.next() * 1000);
+  const salt = dorfSalz(seed);
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
-    const tile = t(x, y), i = y * k.w + x, r = hash(x, y, salt);
-    const grass = () => {
-      const edge = fogDist(k, x + 0.5, y + 0.5) > 17;
-      ground.push({ ...b("dorf", edge && r < 0.35 ? pick(["gras-dunkel_01", "gras-dunkel_02"], r * 3) : pick(["gras_01", "gras_01", "gras_02", "gras_03", "gras_04"], r)), x, y });
-    };
-    switch (tile) {
-      case T.gras: case T.baum: case T.brunnen: case T.zaun: {
-        // Earth spreads into the grass at the corners (corner set: oben-links, oben-rechts, unten-links, unten-rechts)
-        const m = bit(isWeg(x - 1, y) || isWeg(x, y - 1) || isWeg(x - 1, y - 1)) + bit(isWeg(x + 1, y) || isWeg(x, y - 1) || isWeg(x + 1, y - 1))
-          + bit(isWeg(x - 1, y) || isWeg(x, y + 1) || isWeg(x - 1, y + 1)) + bit(isWeg(x + 1, y) || isWeg(x, y + 1) || isWeg(x + 1, y + 1));
-        if (m === "0000" || tile !== T.gras) grass();
-        else if (m === "1111") ground.push({ ...b("dorf", pick(["weg_01", "weg_02", "weg_03", "weg_04"], r)), x, y });
-        else ground.push({ ...b("dorf", `ue-gras-weg_${m}`), x, y });
-        if (tile === T.baum) props.push({ ...b("dorf", pick(TREES, hash(x, y, salt + 7))), px: (x + 0.5) * 16 + (r - 0.5) * 6, py: (y + 1) * 16 });
-        if (tile === T.brunnen) props.push({ ...b("dorf", "brunnen_dach"), px: (x + 0.5) * 16, py: (y + 1) * 16 });
-        if (tile === T.zaun) {
-          const z = (nx: number, ny: number) => t(nx, ny) === T.zaun;
-          ground.push({ ...b("dorf", `zaun_${bit(z(x, y - 1))}${bit(z(x + 1, y))}${bit(z(x, y + 1))}${bit(z(x - 1, y))}`), x, y });
-        }
-        if (tile === T.gras && m === "0000") {
-          const d = fogDist(k, x + 0.5, y + 0.5), rr = hash(x, y, salt + 3);
-          if (d > 8 && d < 17 && rr < 0.025) ground.push({ ...b("dorf", pick(["busch_gruen", "busch_gruen", "busch_beeren", "busch_dorn", "fels_klein", "stumpf_alt"], rr * 40)), x, y });
-        }
-        break;
-      }
-      case T.weg: ground.push({ ...b("dorf", pick(["weg_01", "weg_02", "weg_03", "weg_04"], r)), x, y }); break;
-      case T.beet: ground.push({ ...b("dorf", "beet_gehackt"), x, y }); break;
-      case T.wasser: ground.push({ ...b("dorf", pick(["wasser_01", "wasser_02", "wasser_03"], r)), x, y }); break;
-      case T.werkbank:
-        ground.push({ ...b("dorf", pick(["weg_01", "weg_02"], r)), x, y });
-        props.push({ ...b("dorf", "stand_offen"), px: (x + 0.5) * 16, py: (y + 1) * 16 });
-        break;
-      case T.dach: {
-        const c = roofs.get(i)!;
-        ground.push({ ...b("dorf", `${big(c) ? "schindeldach" : "strohdach"}_${slice(x, y, c)}`), x, y });
-        break;
-      }
-      case T.mauer: case T.tuer: {
-        const above = t(x, y - 1);
-        if (tile === T.tuer && above !== T.mauer && above !== T.dach) {
-          // The chapel door stands below the chapel block
-          ground.push({ ...b("dorf", pick(["weg_01", "weg_02"], r)), x, y });
-          late.push({ ...b("dorf", above === T.kapelle ? "tuer_kapelle" : "tuer_zu"), x, y, dy: -16 });
-          break;
-        }
-        const c = walls.get(i) ?? walls.get(i - 1) ?? walls.get(i + 1);
-        const wide = c ? big(c) : false;
-        const kind = wide ? "steinwand" : "holzwand";
-        ground.push({ ...b("dorf", `${kind}_${c ? slice(x, y, c) : "m"}`), x, y });
-        if (tile === T.tuer) late.push({ ...b("dorf", "tuer_zu"), x, y, dy: -16 });
-        else if (c && y === c.maxY && (wide ? Math.abs(x - (c.minX + c.maxX) / 2) === 2 : t(x - 2, y) === T.tuer || t(x + 2, y) === T.tuer))
-          late.push({ ...b("dorf", wide ? "fenster_laden" : "fenster_licht"), x, y });
-        break;
-      }
-      case T.kapelle: {
-        const c = chapel.get(i)!;
-        ground.push({ ...b("dorf", `steinwand_${slice(x, y, c)}`), x, y });
-        if (y === c.maxY && Math.abs(x - (c.minX + c.maxX) / 2) === 1.5) late.push({ ...b("dorf", "fenster_kapelle-licht"), x, y, dy: -16 });
-        break;
-      }
-      default: grass();
+    const tile = t(x, y), r = hash(x, y, salt), px = (x + 0.5) * 16, py = (y + 1) * 16;
+    if (tile === T.baum) props.push({ ...b("dorf", pick(TREES, hash(x, y, salt + 7))), px: px + Math.round((r - 0.5) * 8), py: py - Math.round(hash(x, y, salt + 8) * 5) });
+    if (tile === T.brunnen) props.push({ ...b("dorf", "brunnen_dach"), px, py });
+    if (tile === T.werkbank) props.push({ ...b("dorf", "stand_offen"), px, py });
+    if (tile === T.zaun) {
+      const z = (nx: number, ny: number) => t(nx, ny) === T.zaun;
+      props.push({ ...b("dorf", `zaun_${bit(z(x, y - 1))}${bit(z(x + 1, y))}${bit(z(x, y + 1))}${bit(z(x - 1, y))}`), px, py });
+    }
+    if (tile === T.gras) {
+      const d = fogDist(k, x + 0.5, y + 0.5), rr = hash(x, y, salt + 3);
+      const amWeg = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => t(x + dx!, y + dy!) === T.weg);
+      if (!amWeg && d > 8 && d < 17 && rr < 0.03) late.push({ ...b("dorf", pick(["busch_gruen", "busch_gruen", "busch_beeren", "busch_dorn", "fels_klein", "stumpf_alt"], rr / 0.03)), x, y });
     }
   }
-  // Buildings: chimney on the workshop, tower on the chapel
-  const done = new Set<number>();
-  for (const [i, c] of roofs) {
-    if (done.has(c.id) || !big(c)) continue;
-    done.add(c.id);
-    void i;
-    props.push({ ...b("dorf", "kamin_rauch"), px: (c.maxX - 0.5) * 16, py: (c.minY + 1) * 16 });
-  }
-  for (const c of new Set(chapel.values())) {
-    props.push({ ...b("dorf", "kapelle_turm"), px: ((c.minX + c.maxX) / 2 + 0.5) * 16, py: (c.minY + 2) * 16 });
+  for (const sp of k.spots) {
+    if (sp.kind === "haus") props.push({ ...hausBild(sp.index!, seed, "heil"), ...hausFuß(sp), haus: sp.index! });
+    if (sp.kind === "werkstatt") props.push({ ...b("bau", "werkstatt_heil"), px: (sp.x + 0.5) * 16, py: sp.y * 16, gebäude: "werkstatt" });
+    if (sp.kind === "kapelle") props.push({ ...b("bau", "kapelle_heil"), px: (sp.x + 0.5) * 16, py: (sp.y - 1) * 16, gebäude: "kapelle" });
   }
   // Small things where people work: bucket at the well, goods at the stall, graves behind the chapel, a scarecrow
   const free = (x: number, y: number) => t(x, y) === T.gras;
@@ -158,7 +92,7 @@ export function bühneDorf(k: Karte, seed: string): Bühne {
   if (beds.length) { const f = beds[0]!; if (free(f.x - 2, f.y + 1) && free(f.x - 2, f.y + 2)) props.push({ ...b("dorf", "vogelscheuche"), px: (f.x - 1.5) * 16, py: (f.y + 3) * 16 }); }
   const tor = spot("tor"); if (tor && free(tor.x - 1, tor.y - 1)) props.push({ ...b("dorf", "schild_rechts"), px: (tor.x - 0.5) * 16, py: tor.y * 16 });
   for (const h of k.spots.filter((s) => s.kind === "haus")) if (h.index! % 3 === 0) at(pick(["holzstapel", "fass", "regentonne", "hackklotz"], (h.index! / 3) % 1 + hash(h.x, h.y) * 0.99), h.x + 2, h.y - 1);
-  return { ground: [...ground, ...late], props };
+  return { ground: late, props };
 }
 
 // ---------- Fog path ----------
@@ -171,41 +105,58 @@ const LAND: Record<number, string[]> = {
   3: ["ruinen-deko_geroell", "ruinen-deko_mauerstumpf", "ruinen-deko_saeule", "ruinen-deko_bogen", "ruinen-deko_kette"],
   4: ["nebelland-deko_stuhl", "nebelland-deko_tuer", "nebelland-deko_spiegel", "nebelland-deko_glocke", "nebelland-deko_treppe", "nebelland-deko_schatten"],
 };
-const FOG: Record<number, string[]> = {
-  0: ["nebel_01", "nebel_01", "nebel_01", "nebel_02", "nebel_03", "nebel_04"],
-  1: ["nebel_01", "nebel_01", "nebel_01", "nebel_02", "nebel_03", "nebel_04"],
-  2: ["nebel-dicht_01", "nebel-dicht_01", "nebel-dicht_02"],
-  3: ["nebel-erdrueckend_01", "nebel-erdrueckend_01", "nebel-erdrueckend_02"],
-  4: ["nebel-erdrueckend_01", "nebel-erdrueckend_01", "nebel-erdrueckend_02"],
-};
-/** Ring 4: the fog follows laws of its own; now and then one of its signs shows in the ground. */
-const RING4 = ["ring4_01", "ring4_02", "ring4_03", "ring4_04", "ring4_05", "ring4_06", "ring4_07", "ring4_08", "ring4_09", "ring4_10", "ring4_11", "ring4_12"];
 export const FUNDSTELLEN = ["kraut", "pilze", "rinde", "beeren", "knochen", "harz", "torf", "kreide", "salz", "glas", "eisen", "muschel", "wollgras", "asche", "glimmer", "fragment"] as const;
 export const ZIELE = ["ruin", "grave", "well", "grove", "bog", "shrine", "farm", "camp", "wreck", "bridge", "mill", "cave"] as const;
 
-/** One fog tile (also used when a fight clears a tile and it becomes path). */
-export function pfadKachel(k: Karte, x: number, y: number, ring: number): Decal[] {
-  const r = hash(x, y, ring), tile = tileAt(k, x, y);
-  const open = (nx: number, ny: number) => { const t = tileAt(k, nx, ny); return t === T.pfad || t === T.ziel; };
-  const out: Decal[] = [];
-  if (tile === T.pfad || tile === T.ziel) {
-    out.push({ ...b("nebel", `pfad_${bit(open(x, y - 1))}${bit(open(x + 1, y))}${bit(open(x, y + 1))}${bit(open(x - 1, y))}`), x, y });
-    return out;
+const offen = (k: Karte, x: number, y: number) => { const t = tileAt(k, x, y); return t === T.pfad || t === T.ziel; };
+/** Tiles to the nearest path tile, up to `max` (the fog is thin beside the path and closes further out). */
+export function pfadAbstand(k: Karte, max = 6): Float32Array {
+  const out = new Float32Array(k.w * k.h).fill(max);
+  for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
+    if (!offen(k, x, y)) continue;
+    for (let dy = -max; dy <= max; dy++) for (let dx = -max; dx <= max; dx++) {
+      const nx = x + dx, ny = y + dy;
+      if (nx >= 0 && ny >= 0 && nx < k.w && ny < k.h) out[ny * k.w + nx] = Math.min(out[ny * k.w + nx]!, Math.hypot(dx, dy));
+    }
   }
-  const r4 = hash(x, y, 77);
-  out.push({ ...b("nebel", ring >= 4 && r4 < 0.06 ? pick(RING4, r4 / 0.06) : pick(FOG[Math.max(0, Math.min(4, ring))]!, r)), x, y });
-  if (tile === T.stein) { out.push({ ...b("nebel", pick(["pfad-deko_steinmaennchen", "pfad-deko_pflock", "pfad-deko_zweigkreuz", "pfad-deko_laternenrest"], r)), x, y }); return out; }
-  // Near the path the land the fog swallowed still shows through
-  let near = false;
-  for (let dy = -2; dy <= 2 && !near; dy++) for (let dx = -2; dx <= 2; dx++) if (open(x + dx, y + dy)) { near = true; break; }
-  const rr = hash(x, y, ring + 11);
-  if (near && rr < 0.13) out.push({ ...b("nebel", pick(LAND[Math.max(0, Math.min(4, ring))]!, rr / 0.13)), x, y });
   return out;
 }
 
+/** What lies on one tile of a fog path (also used when a fight clears a tile and it becomes path). The ground is boden.ts. */
+export function pfadKachel(k: Karte, x: number, y: number, ring: number): Decal[] {
+  const tile = tileAt(k, x, y), out: Decal[] = [];
+  if (offen(k, x, y) || x < 0 || y < 0 || x >= k.w || y >= k.h) return out;
+  if (tile === T.stein) return [{ ...b("nebel", pick(["pfad-deko_steinmaennchen", "pfad-deko_pflock", "pfad-deko_zweigkreuz", "pfad-deko_laternenrest"], hash(x, y, ring))), x, y }];
+  // The land the fog swallowed: closer to the path you see more of it
+  let nah = 9;
+  for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) if (offen(k, x + dx, y + dy)) nah = Math.min(nah, Math.max(Math.abs(dx), Math.abs(dy)));
+  const rr = hash(x, y, ring + 11), p = nah <= 1 ? 0.2 : nah <= 3 ? 0.16 : 0.05;
+  // Shifted a little off the grid, but never onto the path
+  const weg = (r: number, dx: number, dy: number) => { const v = Math.round((r - 0.5) * 6); return offen(k, x + Math.sign(v) * dx, y + Math.sign(v) * dy) ? -v : v; };
+  if (rr < p) out.push({ ...b("nebel", pick(LAND[Math.max(0, Math.min(4, ring))]!, rr / p)), x, y, dx: weg(hash(x, y, ring + 12), 1, 0), dy: weg(hash(x, y, ring + 13), 0, 1) });
+  return out;
+}
+
+/** Trees and dead trunks beside the paths, by ring: which, and how many of the free tiles carry one. */
+const BÄUME: Record<number, { f: string[]; p: number }> = {
+  0: { f: ["baum_tanne", "baum_tanne", "baum_eiche", "baum_birke", "baum_kahl"], p: 0.17 },
+  1: { f: ["baum_kahl", "baum_kahl", "baum_birke"], p: 0.05 },
+  2: { f: ["baum_tanne", "baum_tanne", "baum_tanne", "baum_kahl"], p: 0.27 },
+  3: { f: ["baum_kahl"], p: 0.03 },
+  4: { f: ["baum_kahl"], p: 0.05 },
+};
+
 export function bühnePfad(k: Karte, ring: number, destination?: string): Bühne {
   const ground: Decal[] = [], props: Prop[] = [];
-  for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) ground.push(...pfadKachel(k, x, y, ring));
+  const wald = BÄUME[Math.max(0, Math.min(4, ring))]!;
+  for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
+    ground.push(...pfadKachel(k, x, y, ring));
+    // A tree is three tiles tall and two wide: only where it hides no piece of the path
+    if (tileAt(k, x, y) !== T.nebel || hash(x, y, ring + 21) >= wald.p) continue;
+    let verdeckt = false;
+    for (let dy = -3; dy <= 0 && !verdeckt; dy++) for (let dx = -1; dx <= 1; dx++) if (offen(k, x + dx, y + dy) || tileAt(k, x + dx, y + dy) === T.stein) { verdeckt = true; break; }
+    if (!verdeckt) props.push({ ...b("dorf", pick(wald.f, hash(x, y, ring + 22))), px: (x + 0.5) * 16, py: (y + 1) * 16 - Math.round(hash(x, y, ring + 23) * 5), tint: ring >= 4 ? 0xb8a8d0 : undefined });
+  }
   const ziel = k.spots.find((s) => s.kind === "ziel");
   if (ziel) {
     const dest = (ZIELE as readonly string[]).includes(destination ?? "") ? destination! : pick(ZIELE, hash(ziel.x, k.h));
@@ -312,17 +263,15 @@ export function hüterBild(n: 1 | 2, dir: Richtung, schritt: number | null): str
 /** Every picture this file can name (for the manifest test). */
 export function alleNamen(): Bild[] {
   const out: Bild[] = [];
-  for (const f of [...TREES, "brunnen_dach", "stand_offen", "kamin_rauch", "kapelle_turm", "vogelscheuche", "schild_rechts", "tuer_zu", "tuer_kapelle", "fenster_laden", "fenster_licht", "fenster_kapelle-licht", "eimer", "trog", "fass", "sack", "kiste", "holzstapel", "regentonne", "hackklotz", "grab_stein", "grab_kreuz", "grab_alt", "grab_schief", "grab_frisch", "beet_gehackt", "busch_gruen", "busch_beeren", "busch_dorn", "fels_klein", "stumpf_alt", "gras-dunkel_01", "gras-dunkel_02"])
+  for (const f of [...TREES, "brunnen_dach", "stand_offen", "vogelscheuche", "schild_rechts", "eimer", "trog", "fass", "sack", "kiste", "holzstapel", "regentonne", "hackklotz", "grab_stein", "grab_kreuz", "grab_alt", "grab_schief", "grab_frisch", "busch_gruen", "busch_beeren", "busch_dorn", "fels_klein", "stumpf_alt"])
     out.push(b("dorf", f));
-  for (const p of ["gras_0", "weg_0"]) for (let i = 1; i <= 4; i++) out.push(b("dorf", p + i));
-  for (let i = 1; i <= 3; i++) out.push(b("dorf", `wasser_0${i}`));
-  for (const kind of ["schindeldach", "strohdach", "steinwand", "holzwand"]) for (const s of ["ol", "o", "or", "l", "m", "r", "ul", "u", "ur"]) out.push(b("dorf", `${kind}_${s}`));
+  for (const art of BAUARTEN) for (const s of ["l", "r"]) for (const st of ["heil", "frost", "leer", "kaputt", "licht"]) out.push(b("bau", `haus_${art}_${s}_${st}`));
+  for (const g of ["werkstatt", "kapelle"]) for (const st of ["heil", "frost", "licht"]) out.push(b("bau", `${g}_${st}`));
   for (let m = 0; m < 16; m++) {
     const s = m.toString(2).padStart(4, "0");
-    out.push(b("dorf", `zaun_${s}`), b("nebel", `pfad_${s}`));
-    if (s !== "0000" && s !== "1111") out.push(b("dorf", `ue-gras-weg_${s}`));
+    out.push(b("dorf", `zaun_${s}`));
   }
-  for (const list of [...Object.values(LAND), ...Object.values(FOG), RING4]) for (const f of list) out.push(b("nebel", f));
+  for (const list of Object.values(LAND)) for (const f of list) out.push(b("nebel", f));
   for (const f of ["pfad-deko_steinmaennchen", "pfad-deko_pflock", "pfad-deko_zweigkreuz", "pfad-deko_laternenrest", merkmalBild.f]) out.push(b("nebel", f));
   for (const z of ZIELE) out.push(b("nebel", `ziel_${z}`));
   for (const f of FUNDSTELLEN) out.push(b("nebel", `fundstelle_${f}_voll`), b("nebel", `fundstelle_${f}_leer`));

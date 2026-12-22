@@ -1,7 +1,7 @@
 import { EFFECTS, vesselById } from "../magic/index.ts";
 import { KAMPF, QTE, WINDOW, type Grade } from "../combat/werte.ts";
 import { RING_CURVES } from "../combat/werte.ts";
-import { STIL, attackName, blowType, isMirroring, canAct, endRound, enemyPlan, enemyResolve, fightTells, intentOf, judgeDefense, judgeTiming, makeZone, playerAct, potionAction, statusList, type Action, type Attack, type Fight, type PotionLike, type Telegraph } from "../combat/fight.ts";
+import { STIL, attackName, blowType, isMirroring, canAct, endRound, enemyPlan, enemyResolve, fightTells, intentOf, strikeBonus, judgeDefense, judgeTiming, makeZone, playerAct, potionAction, statusList, type Action, type Attack, type Fight, type PotionLike, type Telegraph } from "../combat/fight.ts";
 import { button, empty, h, meter, row } from "./dom.ts";
 import { art, icon } from "./icons.ts";
 import "./kampf-juice.css";
@@ -76,7 +76,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     const concentration=h("div","concentration",...Array.from({length:KAMPF.apMax},(_,i)=>h("span",i<k.ap?"filled":"")));
     concentration.setAttribute("aria-label",`Sammlung ${k.ap} von ${KAMPF.apMax}`);
     const st=statusList(f),intent=intentOf(f);
-    const status=[f.salve?`Gesalbter Stock · ${f.salve.strikes} Schläge`:"",f.smoke?`Rauch · ${f.smoke.turns} Runden`:"",f.ward?`Bann · ${f.ward.turns} Runden`:"",k.kTurns?`Trankwirkung · ${k.kTurns} Runden`:"",...st.keeper].filter(Boolean);
+    const status=[f.open?`Blöße · nächster Schlag +${KAMPF.bloesse}`:"",strikeBonus(f)-(f.open?KAMPF.bloesse:0)>0?`Stock +${strikeBonus(f)-(f.open?KAMPF.bloesse:0)}`:"",f.salve?`Gesalbter Stock · ${f.salve.strikes} Schläge`:"",f.smoke?`Rauch · ${f.smoke.turns} Runden`:"",f.ward?`Bann · ${f.ward.turns} Runden`:"",k.kTurns?`Trankwirkung · ${k.kTurns} Runden`:"",...st.keeper].filter(Boolean);
     const an=intent?ansage(intent):null;
     const plan=h("div","intent"+(intent?.behaviour==="schwer"||intent?.behaviour==="sammeln"?" danger":""),
       h("strong","",an?`Als Nächstes: ${an.titel}`:f.outcome?"":"Du weißt nicht, was es vorhat."),

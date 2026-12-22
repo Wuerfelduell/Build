@@ -15,7 +15,7 @@
 .ring {transition:opacity .08s}
 .qte .meister {position:absolute;top:0;bottom:0;background:#d8483a;box-shadow:0 0 6px #d8483a}
 .timing-result.meister {color:#ff6a55}
-.fight-result .sauber {color:var(--accent);font-weight:bold}
+.fight-result .sauber {color:#2f6b3a;font-weight:bold}
 .fight-result .beute {list-style:none;padding:0;margin:4px 0 12px}
 .fight-result .beute li::before {content:"◆ ";color:var(--accent)}
 .potion-action.gefahr {border-color:#e0705f;box-shadow:inset 0 0 0 1px #e0705f55}
