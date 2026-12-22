@@ -238,7 +238,7 @@ export class App {
     marks.setAttribute("role","meter");marks.setAttribute("aria-label","Nebelstufe");marks.setAttribute("aria-valuemin","0");marks.setAttribute("aria-valuemax",String(max));marks.setAttribute("aria-valuenow",String(f));
     this.nebel.classList.toggle("hoch",s.fog>=max-3);
     this.nebel.replaceChildren(h("div","nebel-kopf",h("span","hud-label","Nebel"),h("strong","",f+" / "+max)),marks,h("div","nebel-fuss",h("span","",nebelOf(s).grenze==="kompass"?"An der Grenze":"Ring "+s.ring)));
-    const coins=h("span","hud-pill hud-muenzen",art("ui:coin","log"),h("strong","",s.coins));coins.title="Münzen";
+    const coins=h("span","hud-pill hud-muenzen",art("ui:coin","log"),h("strong","",s.coins));coins.title=s.coins<0?"Schulden beim Krämer":"Münzen";coins.classList.toggle("schuld",s.coins<0);
     const ort=h("span","hud-pill hud-ort",art(s.journey?"nebel:dense":this.g.where==="werkstatt"?"ui:werkbank":this.g.where==="garten"?"ui:garten":"ui:dorf","eye"),h("span","",location));ort.title="Ort";
     this.rechts.replaceChildren(coins,ort);
     this.pauseButton.replaceChildren(h("span","hud-knopf-zeichen",this.g.paused?"▶":"❚❚"));

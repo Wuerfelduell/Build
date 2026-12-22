@@ -8,7 +8,7 @@ import { GK_POOL } from "../game/knowledge-general.ts";
 import { AUSBAU, gatherMinutesOf, hatAusbau, kaufeAusbau, priceOf } from "../game/ausbau.ts";
 import { laternenBlatt } from "../game/geschichte.ts";
 import { blattGefunden } from "./geschichte.ts";
-import { INSTRUMENT_FOR, rewardText, wetterMorgen, conditions, sellPotions, sellPrice, seedsForSale, seedPrice, buySeed, askMore, askState, buyInstrument, buyVessel, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
+import { INSTRUMENT_FOR, rewardText, wetterMorgen, conditions, sellPotions, sellPrice, seedsForSale, seedPrice, buySeed, askMore, askState, buyInstrument, buyVessel, vesselKauf, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
 import { bildnis } from "./gespraech.ts";
 import { icon, art, letzthofKey } from "./icons.ts";
@@ -16,7 +16,7 @@ import { icon, art, letzthofKey } from "./icons.ts";
 const samenBild=(id:string)=>art(letzthofKey("samen:"+id)?"samen:"+id:"mat:"+id,"sprout");
 import { forRecipes } from "./rezeptbuch.ts";
 import { nebelOrtTeile } from "./nebel-ort.ts";
-import { bannErkannt, frontFor, kompassText, lampGrund, lampenNoetig, lampenRing, nebelOf, ringName } from "../game/nebel.ts";
+import { bannErkannt, frontFor, kompassText, lampGrund, lampenNoetig, lampenRing, naechteNoetig, nebelOf, ringNaechte, ringName } from "../game/nebel.ts";
 import { NEBEL } from "../game/nebel-werte.ts";
 import { channels, potionLabel, potionOptions, potionReading, vesselOptions, type View } from "./views.ts";
 
@@ -33,7 +33,7 @@ export class Books {
       const person=villagerOf(c,ar.villager),req=c.requests.find(r=>r.id===ar.request);
       const left=ar.deadline===null?null:ar.deadline-day(s), status={open:"Offen",done:"Erledigt",failed:"Gescheitert",expired:"Verfallen"}[ar.status];
       const node=card(h("div","person-head",person?bildnis(person.id,person as {sex?:string;age?:number}):icon("hand"),h("div","",h("h3","",person?.name??"Unbekannt"),h("span","dim",person?.trade??"")),h("span",left!==null&&left<=1&&active?"danger small":"small dim",active ? left===null?"Ohne Frist":left<=0?"Frist: heute Nacht":`Noch ${left} ${left===1?"Tag":"Tage"}`:status)),
-        ...(ar.lines.some(line=>line.startsWith(ar.symptom.trim()))?[]:[h("p","symptom",ar.symptom)]),h("div","speech",...ar.lines.map(line=>h("blockquote","","„"+line+"“"))));
+        ...(ar.lines.some(line=>line.includes(ar.symptom.trim()))?[]:[h("p","symptom",ar.symptom)]),h("div","speech",...ar.lines.map(line=>h("blockquote","","„"+line+"“"))));
       const need=requestOf(c,ar)?.needs;
       // Story steps (reveals / chains): a hint that there is more behind it (gespraech.ts, Leute book)
       if(req&&(req.reveals?.length||req.after?.length))node.append(h("p","small spur-hinweis",ar.status==="done"&&req.reveals?.length?"Dahinter steckte mehr. Steht jetzt im Buch Leute (L).":"Das hängt mit etwas zusammen, das hier keiner ausspricht."));
@@ -111,9 +111,9 @@ export class Books {
   /** The shopkeeper's stall: buying, only there. */
   shop(v:View) {
     const s=v.g.s;
-    const buy=(name:string,description:string,price:number,owned:boolean,action:()=>void,key:string,pic?:Element)=>card(h("div","item-head",pic??null,h("strong","",name),h("span","dim",owned?"✓ Gekauft":price+" Münzen")),h("p","small dim",description),!owned?button("Kaufen",action,{disabled:s.coins<price,key}):null);
+    const buy=(name:string,description:string,price:number,owned:boolean,action:()=>void,key:string,pic?:Element,kredit=false)=>card(h("div","item-head",pic??null,h("strong","",name),h("span","dim",owned?"✓ Gekauft":price+" Münzen")),h("p","small dim",description),!owned?button(kredit?`Anschreiben lassen (${price-s.coins} Schulden)`:"Kaufen",action,{disabled:s.coins<price&&!kredit,key}):null);
     const instruments=channels(s).map(ch=>buy(INSTRUMENT_FOR[ch].name,"Zeigt "+CHANNEL_LABEL[ch]+" genau.",INSTRUMENT_FOR[ch].price,s.instruments.includes(ch),()=>{if(buyInstrument(s,ch))v.changed("Neues Instrument: "+INSTRUMENT_FOR[ch].name+". Es steht jetzt auf dem Messtisch.","win");},"instrument-"+ch,art("ins:"+ch,"eye")));
-    const vessels=VESSELS.filter(x=>x.ring<=s.ring&&s.world.vessels.includes(x.id)).map(x=>buy(x.name,"Gefäß für die Werkbank",x.price,s.vessels.includes(x.id),()=>{if(buyVessel(s,x.id))v.changed("Neues Gefäß: "+x.name+".","win");},"buy-"+x.id,art("ves:"+x.id,"flask")));
+    const vessels=VESSELS.filter(x=>x.ring<=s.ring&&s.world.vessels.includes(x.id)).map(x=>buy(x.name,"Gefäß für die Werkbank",x.price,s.vessels.includes(x.id),()=>{if(buyVessel(s,x.id))v.changed("Neues Gefäß: "+x.name+"."+(s.coins<0?` Der Krämer schreibt ${-s.coins} an. Was du verdienst, geht zuerst dorthin.`:""),"win");},"buy-"+x.id,art("ves:"+x.id,"flask"),vesselKauf(s,x.id)==="kredit"));
     const seeds=seedsForSale(s).map(m=>{const pr=seedPrice(s,m.id);return card(h("div","item-head",samenBild(m.id),h("strong","",m.name),h("span","dim",pr+" Münzen")),h("p","small dim",`Hast du: ${s.stock[m.id]??0}. Säen im Garten.`),button("Ein Korn kaufen",()=>{if(buySeed(s,m.id))v.changed(`Saatgut: ${m.name}. Säen kannst du im Garten.`,"info");},{disabled:s.coins<pr,key:"seed-"+m.id}));});
     const n=nebelOrtTeile(v,"kraemer");
     // Selling: the Krämer takes bottles off the shelf. Träge ones (no sign) first, all of them in one go.
@@ -170,9 +170,10 @@ export class Books {
     progress.setAttribute("role","img");
     progress.setAttribute("aria-label",`${lamps.length} entzündet, ${working} hielten letzte Nacht. Ziel: ${count}`);
     const lampCard=(l:typeof s.lamps[number])=>card(h("div","item-head",icon("lantern"),h("strong","","Laterne im "+VESSELS.find(x=>x.id===l.frame)?.name+"-Gestell")),h("p","",l.fuel.name+" · "+potionReading(s,l.fuel)),h("p","dim",`Ring ${l.ring} · noch ${l.nightsLeft} ${l.nightsLeft===1?"Nacht":"Nächte"}`),h("p",l.lastNight===true?"success":l.lastNight===false?"danger":"dim","Letzte Nacht: "+(l.lastNight===null?"noch nicht erprobt":l.lastNight?"hielt":"flackerte")));
+    const naechte=target<4?naechteNoetig(target):1,folge=naechte>1?`, ${naechte} Nächte in Folge (bisher ${ringNaechte(s)}),`:"";
     const grenzNaechte=target>=4?h("p","small "+(nebelOf(s).grenzeNaechte?"success":"dim"),`Nächte in Folge gehalten: ${nebelOf(s).grenzeNaechte} von ${NEBEL.grenzeNaechte}`):null;
     return h("section","lamps",heading("Nebellaternen"),nebelOrtTeile(v,"laterne").oben,card(h("h3","",`Der Nebel an diesem Ring · ${ringName(target)}`),front.length?h("ul","front",...front):empty("Still.")),
-      card(progress,h("p","",target>=4?`${count} Laternen an der Grenze, ${NEBEL.grenzeNaechte} Nächte in Folge: dann gibt der Nebel zurück, was er genommen hat.`:target===3?`${count} brennende Laternen hier zeigen den Weg zur Nebelgrenze.`:`${count} brennende Laternen öffnen den nächsten Ring.`),h("p","small dim",`${lamps.length} entzündet · ${working} hielten letzte Nacht. Sie müssen in derselben Nacht halten.`),grenzNaechte),
+      card(progress,h("p","",target>=4?`${count} Laternen an der Grenze, ${NEBEL.grenzeNaechte} Nächte in Folge: dann gibt der Nebel zurück, was er genommen hat.`:target===3?`${count} Laternen hier${folge} zeigen den Weg zur Nebelgrenze.`:`${count} Laternen${folge} öffnen den nächsten Ring.`),h("p","small dim",`${lamps.length} entzündet · ${working} hielten letzte Nacht. Sie müssen in derselben Nacht halten.`),grenzNaechte),
       h("h3","","Brennende Laternen"),...s.lamps.filter(l=>l.ring===target).map(lampCard),
       s.lamps.some(l=>l.ring!==target)?details(`Laternen früherer Ringe (${s.lamps.filter(l=>l.ring!==target).length}) · drücken den Nebel zurück, öffnen aber nichts mehr`,s.lamps.filter(l=>l.ring!==target).map(lampCard)):null,
       s.lamps.some(l=>l.ring===target)?null:empty("An dieser Front brennt keine Laterne."),

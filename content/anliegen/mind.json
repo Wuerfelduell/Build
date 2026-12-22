@@ -834,5 +834,162 @@
         "bewohner:hieronymus-strobl"
       ]
     }
+  },
+  {
+    "id": "der-sturz-vom-birnbaum",
+    "domain": "mind",
+    "ring": 1,
+    "symptoms": [
+      "Ich hab der Wirtin erzählt, wie wir als Kinder vom Birnbaum gefallen sind, weißt noch? Das war erfunden. Seit heut früh hinkt sie.",
+      "Du hast doch auch gehört, wie ich die Geschichte vom Birnbaum erzählt hab. Da war kein Birnbaum. Aber die Gerlinde hat jetzt die Narbe davon.",
+      "Mir rutscht halt manchmal ein Gestern heraus, das keins war. Jetzt sitzt die Wirtin in der Schänke und hat sich das Bein daran gebrochen, vor dreißig Jahren."
+    ],
+    "details": [
+      "Sie kann dir den Ast beschreiben. Sie weiß sogar, wer unten gestanden ist und gelacht hat. Ich, sagt sie.",
+      "Ich hab ihr gesagt, es war gelogen. Da hat sie geweint und gesagt, das hab ich damals auch schon behauptet.",
+      "Die Narbe ist alt. Die ist älter als die Wirtin, wenn du mich fragst."
+    ],
+    "needs": {
+      "anyOf": [
+        "forget",
+        "mend",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Gerlinde hat Hedwig Hausverbot gegeben, rückwirkend, seit der Kindheit. Beide wissen noch genau, wie es dazu kam."
+    },
+    "outcomes": {
+      "forget": "Gerlinde steht auf und geht, als wäre nie etwas gewesen. Den Birnbaum vermisst sie trotzdem. Sie fragt jeden, ob hier nicht einmal etwas geblüht hat.",
+      "mend": "Das Bein ist wieder gerade. Der Sturz ist geblieben, nur geht er jetzt gut aus. Gerlinde erzählt ihn jeden Abend und landet jedes Mal weicher.",
+      "reveal": "Gerlinde sieht die Naht in der Erinnerung, dort, wo Hedwig sie angestückelt hat. Sie zieht daran. Das Hinken fällt ab. Die nächste Runde zahlt Hedwig.",
+      "ward": "Was Hedwig jetzt erfindet, bleibt bei ihr. Sie hat seit gestern drei Kinder, einen Bruder bei den Soldaten und ein sehr müdes Knie."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:hedwig-saumer"
+      ]
+    }
+  },
+  {
+    "id": "das-abgeschabte-wort",
+    "domain": "mind",
+    "ring": 3,
+    "symptoms": [
+      "Ich habe ein Wort aus einem Blatt geschabt. Seitdem hat es keiner mehr. Du sitzt gerade darauf. Auf dem Boden, meine ich, früher war da etwas dazwischen.",
+      "Ein Schreibfehler, eine Kleinigkeit. Ich hab ihn sauber entfernt, und heute früh saß die ganze Schänke auf der Erde und wusste nicht, warum ihr der Rücken wehtut.",
+      "Mir ist ein Wort abhandengekommen. Mir ist zu wenig. Uns. Vier Beine hat es, und man lehnt sich an."
+    ],
+    "details": [
+      "Der Schmied hat gestern eins zerhackt, weil er nicht wusste, wozu es gut ist. Es stand im Weg. Es hatte vier Beine und er bekam es mit der Angst.",
+      "Die Krümel vom Abschaben hab ich noch. In der Tasche. Sie ordnen sich, wenn ich nicht hinsehe.",
+      "Beim Ausbessern war mir, als führe einer das Messer mit. Vorsichtiger als ich. Kundiger."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "preserve",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Nichts aus Eisen. Aus Klingen, um es genau zu sagen. Mit einer Klinge hat es angefangen."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Anselm hat versucht, es selbst auszubessern. Jetzt fehlt auch das Wort für das, womit man eine Tür aufmacht. Er steht seit dem Mittag davor."
+    },
+    "outcomes": {
+      "mend": "Das Wort steht wieder da, mit einer dünnen Stelle in der Mitte. Seither bricht in Letzthof jeder Stuhl an derselben Sprosse. Aber man sitzt.",
+      "preserve": "Was noch da ist, bleibt. Das eine Wort kommt nicht zurück. Leonhard erfindet das Ding neu und nennt es Rastel. Alle finden das einen guten Namen.",
+      "reveal": "Unter der Schabstelle liest Anselm, was vor dem Wort dort stand. Es war ein Name. Er schreibt ihn darüber, und beide kommen wieder: der Stuhl, und einer, der sich dankbar daraufsetzt.",
+      "ward": "Aus dem Blatt geht kein Wort mehr hinaus. Die fehlenden vier Beine stehen am Morgen vor der Schänke, unbenutzt, und keiner hat etwas gesehen. Gehört, sagt Anselm."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:anselm-feder"
+      ]
+    }
+  },
+  {
+    "id": "der-juengere-am-pfosten",
+    "domain": "mind",
+    "ring": 3,
+    "symptoms": [
+      "Zur Schlehenblüte bin ich mir begegnet. Er wird mich nach dem Weg fragen, und ich hab ihm den falschen gesagt.",
+      "Da draußen steht einer mit meinem Korb und meinen Ohren und sucht den Birnbaum. Heuer ist er noch jung. Er weiß nicht, dass man wieder heraus muss.",
+      "Ich hab zwei Mäntel, Junge. Den einen trag ich. Den anderen hat gestern einer angehabt, der genauso friert wie ich, bloß vierzig Sommer weniger."
+    ],
+    "details": [
+      "Er hat gelacht, wie ich ihm gesagt hab, wer ich bin. Ich weiß noch, wie ich gelacht hab. Dem Alten hab ich kein Wort geglaubt.",
+      "Beim Pfosten an der Grenze wartet er, bis der Raps kommt. Dort wird's bald wieder Winter gewesen sein.",
+      "Sag ihm nichts vom Mantel. Er wird ihn sich selber nähen müssen, sonst hab ich keinen."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "reveal",
+        "open",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "shrine",
+      "name": "der Grenzpfosten im Rain",
+      "nameTo": "zum Grenzpfosten im Rain",
+      "nameAt": "am Grenzpfosten im Rain",
+      "ring": 3,
+      "task": "find_person",
+      "goal": "Den jungen Mann mit dem Bienenkorb finden.",
+      "directions": [
+        "Am Rain entlang, wo auf der einen Seite Schnee liegt und auf der anderen die Kirschen reif sind.",
+        "Bleib in der Mitte. Wenn dir der Bart wächst, bist du zu weit links."
+      ],
+      "atDestination": "Am Pfosten lehnt ein junger Mann mit einem Korb voll Bienen. Er fragt dich, ob der Weg nach Hause noch derselbe ist. Du suchst nach einer Antwort, und während du suchst, zählt er mit dem Finger die Nägel im Holz und hört bei seinem auf."
+    },
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Zur nächsten Schlehenblüte wird er wieder dort stehen."
+    },
+    "outcomes": {
+      "calm": "Der Junge am Pfosten setzt den Korb ab und schläft ein, im Stehen, wie Imker das können. Dietrich erinnert sich seit heute an einen guten Schlaf, mitten in einem schlechten Jahr.",
+      "reveal": "Beide sehen denselben Nagel im selben Holz. Der Jüngere wird blass. Der Ältere sagt: Heuer noch nicht. Mehr hat er sich damals auch nicht gesagt.",
+      "open": "Im Pfosten geht ein Spalt auf, und es riecht nach Birnen. Der Junge steigt hinein. Dietrich hält ihm den Korb und schaut dabei auf seine eigenen Hände, wie alt sie schon sind.",
+      "ward": "Der Jüngere kommt nicht näher als bis zum Pfosten. Er winkt noch. Dietrich winkt nicht zurück, er weiß, dass damals auch keiner gewunken hat."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:dietrich-gassner"
+      ]
+    }
   }
 ]

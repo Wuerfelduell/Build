@@ -723,5 +723,58 @@
         "bewohner:kunigunde-pfister"
       ]
     }
+  },
+  {
+    "id": "ein-spatenstich-kuerzer",
+    "domain": "body",
+    "ring": 2,
+    "symptoms": [
+      "Eine große Frau war ich. Mit jedem Grab werd ich um einen Spatenstich kürzer. Der Rock schleift schon.",
+      "Zeitlebens hat mir die Schaufel bis zur Brust gereicht. Heut reicht sie mir ans Kinn, und die Schaufel ist dieselbe.",
+      "Was ich aushebe, das fehlt mir hinterher. Miss nach, am Türstock ist ein Strich vom letzten Monat. Bis an den komm ich nimmer."
+    ],
+    "details": [
+      "Der Knochen wird nicht dünner. Er wird weniger. Die Ruoff hat's befühlt und dann die Hände gewaschen.",
+      "In dem Grab von gestern lag der Tote höher, als ich gegraben hab. Unter ihm war es aufgefüllt. Mit mir, wenn du mich fragst.",
+      "Wenn ich zuschaufle, wird's um ein Haar besser. Aber die Leute sterben halt schneller, als ich zuschaufeln kann."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "anchor",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "bone",
+        "clues": [
+          "Nichts mit Knochen. Davon hatte ich mehr als genug, und wo die herkamen, will ich dann wissen."
+        ]
+      }
+    ],
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Salome reicht nicht mehr aus der Grube heraus. Sie gräbt jetzt im Sitzen und lässt sich abends herausheben. Leicht war sie zu tragen."
+    },
+    "outcomes": {
+      "mend": "Salome steht am Morgen wieder am Strich im Türstock, einen Finger darüber. Unten am Friedhof haben sich drei Hügel gesetzt.",
+      "anchor": "Sie wird nicht mehr kürzer. Sie wird nur beim Graben so schwer, dass der Boden ihr entgegenkommt. Das spart Arbeit.",
+      "sever": "Was in den Gräbern liegt, gehört jetzt den Gräbern. Salome näht den Rock um und vermisst die obersten Regalbretter.",
+      "ward": "Die Erde nimmt nur noch Erde. Beim ersten Stich zuckt sie zurück, dann hält sie still. Salome entschuldigt sich seither, bevor sie anfängt."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:salome-gruber"
+      ]
+    }
   }
 ]

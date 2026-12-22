@@ -23,6 +23,19 @@ export const BALANCE = {
   startRequests: 3,
   requestsPerDawn: 1,
   maxOpenRequests: 4,
+  /** From ring 1 on a second request comes at dawn while at most this many are open (a quick keeper gets more work). */
+  secondRequestUpTo: 1,
+  /** Which request comes next (offerRequest): the lowest score wins. A random share of 1, then these on top. */
+  requestMix: {
+    /** Per request this person already has open, and per one they ever brought (counted up to 4). */
+    askerOpen: 3, askerBefore: 0.5,
+    /** Same domain as the last request; belongs to the newest open ring; goes on with a chain; first request of a newcomer. */
+    sameDomain: 0.5, newestRing: -0.8, chain: -1, newcomer: -1.2,
+  },
+  /** Settlers wait in the fog and move in one per dawn, two while at least this many are waiting. The first of a ring comes at once. */
+  settlersTwoFrom: 4,
+  /** Anschreiben: how far below 0 coins the Krämer lets a vessel push the keeper (0 = no credit). Nothing else is sold on credit. */
+  creditMax: 40,
   /** Meisterschritte (meisterschritte.ts): coins per milestone, after the Erste Schritte. */
   meister: { lohn: 5 },
   /** Ausbau der Werkstatt (ausbau.ts): one-off buys at the Krämer. */
@@ -95,16 +108,18 @@ export const BALANCE = {
     fadenNebel: 1, fadenGrossNebel: 3, zeichenChance: 0.7,
     besuchChance: 0.5, besuchAb: 25, besuchNebel: 6, siegelNebel: 2, muenzenKrug: 12,
     /** Der Ruf (gespraech.ts nachtRuf): from which day and fog level the fog calls a sleeper to the edge at night,
-     *  chance per night, trust for waking them in time, trust lost when nobody came before dawn. */
-    rufAbTag: 3, rufNebel: 4, rufChance: 0.35, rufPlus: 12, rufMinus: 10,
+     *  chance per night (rufChanceRuhig: below that fog level, once ring 1 is open), trust for waking them in time, trust lost when nobody came before dawn. */
+    rufAbTag: 3, rufNebel: 4, rufChance: 0.35, rufChanceRuhig: 0.12, rufPlus: 12, rufMinus: 10,
   },
   /** Codex: clarity (fog relief) per confirmed law. */
   codexRelief: 1,
   /** First days (einstieg.ts): nights the old master's lamp still burns at the start (0 = none), coins per
    *  "Erster Schritt", extra coins when all are done, and per ring the share of amount guesses on a lamp note (the master's in ring 0, a settler's later) that must
-   *  hold a lamp (higher = more amounts written down, easier), and from which day the first path into the fog is offered first. */
+   *  hold a lamp (higher = more amounts written down, easier), and from which day the first path into the fog is offered first.
+   *  zettelSaat: how many of each garden plant a note needs come along with it (a front needs several lamps at once). */
   /** Die Geschichte (geschichte.ts): trust a person needs before handing over a page of the old master, and at most
-   *  how many pages each kind of place gives per day (workshop, lamp post, won fight). Dreams: chance per night. */
-  geschichte: { blattAb: 25, werkstattProTag: 1, laterneProTag: 1, kampfProTag: 1, traumChance: 0.75 },
-  einstieg: { meisterNaechte: 3, lohn: 2, lohnAlle: 5, zettelTreffer: [0.25, 0.2, 0.15, 0.12] as readonly number[], reiseAbTag: 2, ringZettel: true },
+   *  how many pages each kind of place gives per day (workshop, lamp post, won fight). Dreams: chance per night,
+   *  and how many fog levels closer the dreams come per day of the run (a calm run dreams too). */
+  geschichte: { blattAb: 25, werkstattProTag: 1, laterneProTag: 1, kampfProTag: 1, traumChance: 0.75, traumNaeher: 0.5 },
+  einstieg: { meisterNaechte: 3, lohn: 2, lohnAlle: 5, zettelTreffer: [0.25, 0.2, 0.15, 0.12] as readonly number[], reiseAbTag: 2, ringZettel: true, zettelSaat: 4 },
 } as const;

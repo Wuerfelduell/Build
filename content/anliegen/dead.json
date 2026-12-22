@@ -1128,5 +1128,117 @@
         "bewohner:ambros-zehnder"
       ]
     }
+  },
+  {
+    "id": "die-geliehene-grabrede",
+    "domain": "dead",
+    "ring": 2,
+    "symptoms": [
+      "Der Riedl war zeitlebens ein Säufer. Ich hab ihm am Grab das Lob vom braven Küster geliehen. Jetzt steht er jeden Morgen um fünf auf und läutet.",
+      "Ein fleißiger Mann war er, hab ich gesagt, und das hat er gehört. Seither gräbt der Tote bei mir die Beete um.",
+      "Ich hab einem Lumpen ein gutes Wort mitgegeben. Das will er sich jetzt verdienen. Er hat mir heut Nacht die Schaufeln geputzt."
+    ],
+    "details": [
+      "Eine Glocke hat er keine. Er schlägt mit dem Kopf an den Pfosten, pünktlich.",
+      "Der brave Küster nebenan ist auch wach. Dem fehlt jetzt was, und er weiß nicht, was.",
+      "Gestern hat er mich gefragt, ob er noch was tun kann. Mit dem Mund voll Erde. Höflich war er."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "seal",
+        "ward",
+        "forget"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Zum ersten Licht, da kommt er heraus. Vorher ist es nur ein Hügel, und der hat nie wem was getan."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Der Riedl hat gemerkt, dass Salome abends müde ist. Er hat ihr die Arbeit abgenommen und schon einmal für sie gegraben. Die Länge stimmt."
+    },
+    "outcomes": {
+      "calm": "Der Riedl setzt sich auf seinen Hügel und schaut sich die Beete an. Dann legt er sich hin wie nach einem langen Tag. Salome sagt zum ersten Mal etwas Wahres an seinem Grab, und es ist gar nicht so schlecht.",
+      "seal": "Der Hügel bleibt zu. Um fünf hört man es von unten klopfen, einmal, zur Probe. Salome klopft zurück, dann ist Ruhe bis morgen.",
+      "ward": "Er kommt noch bis an den Zaun vom Friedhof. Dort steht er, die Hände voll Unkraut, und reicht es Salome herüber.",
+      "forget": "Er weiß nicht mehr, dass er brav war. Es riecht am Grab wieder nach Schnaps. Der Küster nebenan dreht sich zufrieden um."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:salome-gruber"
+      ]
+    }
+  },
+  {
+    "id": "die-volle-grube",
+    "domain": "dead",
+    "ring": 2,
+    "symptoms": [
+      "Am Mooranger hab ich eine Grube zugeschaufelt, da war nie einer drin. Jetzt steht sie offen. Von unten.",
+      "Eine leere Grube war das, eine ordentliche. Seit Neumond hat sie einen Hügel, und den hab ich nicht gemacht.",
+      "Auf meiner Liste steht ein Kreuz ohne Tiefe. Gestern hat jemand die Tiefe nachgetragen. In meiner Schrift, bloß jünger."
+    ],
+    "details": [
+      "Den Zettel dazu hab ich noch. Da steht, es war niemand daheim. Wer soll dann drinliegen?",
+      "Sechs waren's, die leer geblieben sind. Eine davon ist jetzt voll. Rechnen hab ich zeitlebens können.",
+      "Die Gänsehirtin sagt, sie hört dort einen klopfen, der sich im Haus geirrt hat."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "seal",
+        "ward",
+        "calm"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "grave",
+      "name": "der Mooranger",
+      "nameTo": "zum Mooranger",
+      "nameAt": "am Mooranger",
+      "ring": 2,
+      "task": "witness",
+      "goal": "An der sechsten Grube nachsehen, was darin liegt.",
+      "directions": [
+        "Am toten Dorf vorbei, wo die Zäune kein Haus mehr haben.",
+        "Die Kreuze stehen in Reihen zu sieben. Zähl mit. Wenn du auf acht kommst, bist du mitgezählt."
+      ],
+      "atDestination": "Die Grube ist offen, sauber abgestochen, von innen. Unten liegt kein Toter. Unten steht ein gedeckter Tisch mit einem Stuhl, und über der Lehne hängt eine Jacke, noch warm vom Tragen."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Alle sechs Hügel am Mooranger stehen jetzt offen. Auf dem Weg hierher liegt nasse Erde, in sechs Reihen, im Schritt."
+    },
+    "outcomes": {
+      "reveal": "Salome trägt einen Namen nach. Sie schreibt ihn sehr langsam. Dann zeigt sie dir die Zeile und legt den Finger auf die anderen fünf.",
+      "seal": "Die Grube bleibt zu. Auf dem Hügel wächst am nächsten Morgen etwas, das aussieht wie eine Türklinke. Salome jätet es nicht.",
+      "ward": "Was in der Grube ist, bleibt dort. Es hat sich eingerichtet. An warmen Tagen steigt am Mooranger ein dünner Rauch auf, wie aus einer Küche.",
+      "calm": "Das Klopfen wird zu einem Kratzen und das Kratzen zu gar nichts. Salome hält dem, der nicht daheim war, eine Rede. Sie kommt ohne geliehenes Lob aus."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 6
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:salome-gruber"
+      ]
+    }
   }
 ]

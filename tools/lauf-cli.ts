@@ -12,7 +12,7 @@ import { experimentSpace } from "../src/magic/engine/space.ts";
 import { lampCandidates } from "../src/magic/generate/fog.ts";
 import * as R from "../src/game/run.ts";
 import { canProcess, have, processMaterial } from "../src/game/verarbeiten.ts";
-import { lampenNoetig, lampenRing, nebelOf, kompassFinden, frontFor } from "../src/game/nebel.ts";
+import { lampenNoetig, lampenRing, nebelOf, kompassFinden, frontFor, vertreiben } from "../src/game/nebel.ts";
 import { startJourney, arrive, endJourney } from "../src/game/journey.ts";
 import { BALANCE } from "../src/game/balance.ts";
 
@@ -37,7 +37,7 @@ const affordable = (e: any) => {
 /** Process what a brew needs from raw stock (the keeper at the station). */
 const prepare = (e: any) => { for (const st of e.steps) if (st.process !== "none") { const short = st.dose - have(s, st.material, st.process); if (short > 0) processMaterial(s, st.material, st.process, short); } };
 const rawOnly = (e: any) => e.steps.every((st: any) => st.process === "none");
-const stats = { brews: 0, lamps: 0, delivered: 0, failedFind: 0, noFuel: 0, journeys: 0, ringDays: [] as number[], vesselsBought: [] as string[] };
+const stats = { brews: 0, lamps: 0, delivered: 0, failedFind: 0, noFuel: 0, journeys: 0, tongues: 0, ringDays: [] as number[], vesselsBought: [] as string[] };
 const wanted = new Map<string, number>();
 function lampFor(target: number) {
   const front = frontFor(s, target);
@@ -82,10 +82,12 @@ while (R.day(s) <= maxDays && !s.lost && !nebelOf(s).erinnert) {
     const night = { ...R.conditions(s), phase: "night" as const };
     const holding = s.lamps.filter((l) => l.ring === target && l.nightsLeft > 0 && R.lampTest(s, l.fuel, l.frame, night, l.ring)).length;
     if (holding >= need) break;
-    const f = lampFor(target);
+    let f = lampFor(target);
+    // Some fuels burst at dawn (the note says so): wait for the day and look again
+    if (!f.e && R.phase(s) === "dawn") { while (R.phase(s) === "dawn") R.advance(s, 10, content); f = lampFor(target); }
     if (!f.e) {
       const buy = [...new Set(f.buy)].map((id) => vesselById(id)).sort((a, b) => a.price - b.price)[0];
-      if (buy && s.coins >= buy.price && R.buyVessel(s, buy.id)) { stats.vesselsBought.push(buy.id); note(`kauft ${buy.id}`); continue; }
+      if (buy && R.vesselKauf(s, buy.id) && R.buyVessel(s, buy.id)) { stats.vesselsBought.push(buy.id); note(`kauft ${buy.id}`); continue; }
       stats.noFuel++; note(`kein Brennstoff (Ring ${target}, halten ${holding}/${need}${buy ? `, Gefäß ${buy.id} kostet ${buy.price}` : ""})`); break;
     }
     prepare(f.e);
@@ -98,6 +100,20 @@ while (R.day(s) <= maxDays && !s.lost && !nebelOf(s).erinnert) {
     if (!r.ok || !r.potion) { note("Brauen schlug fehl " + (r.ok ? "Rückschlag" : r.error) + (process.env.WARUM ? ` ${JSON.stringify(f.e.steps)} ${f.e.vessel} ${f.e.heat} ${JSON.stringify(R.conditions(s))} ${R.phase(s)}` : "")); break; }
     const l = R.lightLamp(s, r.potion.id, f.frame); stats.lamps++;
     if (!l.ok) note("Laterne hält nicht?!");
+  }
+  // tongues: brew what drives them off, like a keeper who read the hint
+  for (const z of [...nebelOf(s).zungen]) {
+    const passt = (p: R.Potion) => p.effect === z.effect && p.potency >= z.potency;
+    for (const e of s.potions.some(passt) ? [] : experimentSpace(s.world, s.ring).filter(rawOnly)) {
+      if (!affordable(e) || !s.vessels.includes(e.vessel)) continue;
+      const exp = { ...e, heat: s.ring >= 1 ? e.heat : ("none" as const), cond: R.conditions(s) };
+      const o = brew(s.world, exp, { ring: s.ring });
+      if (o.backfire || !passt(R.potionLike(s, o, exp))) continue;
+      R.doBrew(s, { steps: [...e.steps], vessel: e.vessel, heat: exp.heat }); stats.brews++;
+      break;
+    }
+    const p = s.potions.find(passt);
+    if (p && vertreiben(s, z.id, p.id).ok) stats.tongues++; else note(`Zunge bleibt (${z.ort}, ${z.effect} ${z.potency})`);
   }
   // requests
   for (const ar of s.requests.filter((x) => x.status === "open")) {

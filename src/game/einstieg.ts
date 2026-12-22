@@ -14,7 +14,7 @@ import { stream } from "../magic/rng.ts";
 import type { EffectId, Experiment, Heat, Phase, Process } from "../magic/types.ts";
 import { HEAT_LABEL, PROCESS_LABEL } from "../magic/index.ts";
 import { EFFECTS } from "../magic/grammar/effects.ts";
-import { advance, buyVessel, day, doBrew, gather, harvest, lightLamp, log, plant, matName, newRun, potionLike, type Lamp, type RunState } from "./run.ts";
+import { advance, buyVessel, day, doBrew, gather, harvest, lightLamp, log, plant, matName, newRun, potionLike, vesselKauf, type Lamp, type RunState } from "./run.ts";
 import type { GameContent } from "./content.ts";
 import { phaseOf } from "./clock.ts";
 import { have, processMaterial } from "./verarbeiten.ts";
@@ -54,7 +54,7 @@ export function rezeptFuer(s: RunState, ring: number): Experiment | null {
   // failing that, at as many hours as possible (the note then says when)
   const safeHours = (e: Experiment) => sichereStunden(s, e, ring).length;
   const safe = (e: Experiment) => safeHours(e) === 4;
-  const affordable = (e: Experiment) => s.vessels.includes(e.vessel) || vesselById(e.vessel).price <= s.coins;
+  const affordable = (e: Experiment) => s.vessels.includes(e.vessel) || vesselKauf(s, e.vessel) !== null;
   const tiers = [
     (e: Experiment) => s.vessels.includes(e.vessel) && e.heat === "none" && e.steps.every((st) => st.process === "none"),
     (e: Experiment) => affordable(e) && e.heat === "none" && e.steps.every((st) => st.process === "none"),
@@ -93,7 +93,17 @@ export function ringZettel(s: RunState, von: string | null): string | null {
   s.zettel = zettelAus(s, exp, ring, von ?? undefined);
   const text = `${von ?? "Jemand"} schreibt dir auf, womit man draußen Licht gemacht hat: ${zettelText(s)}`;
   log(s, text, "voice");
+  zettelSaat(s);
   return text;
+}
+
+/** Garden plants a note needs come with it as seed: three or four lamps must burn at once, more than two seeds can grow in time. */
+function zettelSaat(s: RunState): void {
+  const n = BALANCE.einstieg.zettelSaat;
+  const pflanzen = [...new Set(s.zettel?.materials ?? [])].filter((id) => s.world.materials.find((m) => m.id === id)?.plant);
+  if (!n || !pflanzen.length) return;
+  for (const id of pflanzen) s.stock[id] = (s.stock[id] ?? 0) + n;
+  log(s, `Im Zettel steckt ein Tütchen Saatgut: ${pflanzen.map((id) => `${matName(s, id)} (${n})`).join(", ")}. Säe davon im Garten, bevor alles in der Laterne verbrennt.`, "win");
 }
 
 function zettelAus(s: RunState, exp: Experiment, ring: number, von?: string): Zettel {
@@ -119,6 +129,7 @@ export function meistersErbe(s: RunState): void {
   s.zettel = zettelAus(s, exp, 0);
   log(s, `Eine Laterne am Rand brennt noch: das letzte Licht des alten Meisters. Es reicht für ${n} ${n === 1 ? "Nacht" : "Nächte"}.`, "win");
   log(s, `Auf der Werkbank liegt ein Zettel des Meisters: ${zettelText(s)}`, "info");
+  zettelSaat(s);
 }
 
 /**
@@ -223,6 +234,10 @@ export type NachtBericht = {
   readonly lost: readonly string[];
   readonly ringOpened: number | null;
   readonly expired: number;
+  /** Who moved in this morning. Optional for older saves. */
+  readonly neue?: readonly string[];
+  /** The current front last night: lamps that held it, lamps needed, nights in a row so far. */
+  readonly front?: { readonly ring: number; readonly held: number; readonly need: number; readonly nights: number };
 };
 
 // ---------- What a failed delivery teaches ----------

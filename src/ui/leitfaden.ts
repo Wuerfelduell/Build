@@ -1,9 +1,9 @@
-import { nebelRuhig } from "../game/nebel.ts";
+import { naechteNoetig, nebelOf, nebelRuhig } from "../game/nebel.ts";
 import { traumDerNacht } from "../game/geschichte.ts";
 // Leitfaden box (top left, under the HUD): the goal, the next step, tonight's fog. Plus the welcome page on the very
 // first start and the help page (H). Rules come from src/game/leitfaden.ts; this only draws them.
 import { naechsterSchritt, nachtVorschau } from "../game/leitfaden.ts";
-import { day, wetterMorgen } from "../game/run.ts";
+import { day, wetterMorgen, unterwegs } from "../game/run.ts";
 import { MOON_LABEL, WEATHER_LABEL } from "../magic/index.ts";
 import { moonOf } from "../game/clock.ts";
 import { BALANCE } from "../game/balance.ts";
@@ -114,6 +114,16 @@ export function morgenBericht(g: Game, b: NachtBericht) {
   if (b.burnedOut) lines.push(`${b.burnedOut === 1 ? "Eine Laterne ist" : `${b.burnedOut} Laternen sind`} heruntergebrannt.`);
   if (b.expired) lines.push("Wer zu lange wartet, verliert das Vertrauen. Achte auf die roten Ausrufezeichen.");
   if (b.lost.length) lines.push(h("p", "danger", `Fort im Nebel: ${b.lost.join(", ")}.`));
+  if (b.front && b.ringOpened === null && b.front.ring <= 3 && nebelOf(g.s).grenze === "zu") {
+    const f = b.front, naechte = naechteNoetig(f.ring);
+    if (f.held >= f.need && f.nights < naechte) lines.push(h("p", "success", `Die Front hält: ${f.nights} von ${naechte} Nächten in Folge. Noch ${naechte - f.nights === 1 ? "eine Nacht" : `${naechte - f.nights} Nächte`}, dann gibt der Nebel nach.`));
+    else if (f.held < f.need && f.held > 0) lines.push(h("p", "dim", `An der Front ${f.held === 1 ? "hielt eine von" : `hielten ${f.held} von`} ${f.need} Laternen, die es braucht.`));
+  }
+  if (b.neue?.length) {
+    const gewerbe = (name: string) => { const v = g.c.villagers.find((x) => x.name === name); return v ? `${name} (${v.trade})` : name; };
+    const mehr = unterwegs(g.s, g.c).length;
+    lines.push(h("p", "success", `Aus dem Nebel gekommen: ${b.neue.map(gewerbe).join(", ")}.${mehr ? " Draußen am Rand siehst du noch Lichter: Es kommen mehr." : ""}`));
+  }
   if (b.ringOpened !== null) {
     const r = b.ringOpened, s = g.s;
     lines.push(h("p", "success", `Ring ${r} ist offen. Der Nebel weicht zurück.`));
@@ -122,8 +132,6 @@ export function morgenBericht(g: Game, b: NachtBericht) {
     if (mats.length) neu.push(h("li", "", `Neue Zutaten: ${mats.map((m) => m.name + (m.plant ? " (Saat für den Garten)" : "")).join(", ")}. Was keine Pflanze ist, liegt am Brunnen bereit.`));
     const stations = STATIONEN.filter((st) => st.fromRing === r);
     if (stations.length) neu.push(h("li", "", `In der Werkstatt ist das Tuch herunter: ${stations.map((st) => st.name).join(", ")}.`));
-    const settlers = g.c.villagers.filter((v) => v.ring === r);
-    if (settlers.length) neu.push(h("li", "", `Aus dem Nebel gekommen: ${settlers.map((v) => `${v.name} (${v.trade})`).join(", ")}.`));
     const woke = s.world.axes.filter((a) => !a.hidden && a.wakesAtRing === r).length;
     if (woke) neu.push(h("li", "", "Die Dinge haben eine Eigenschaft mehr. Alles Bewiesene bleibt wahr, aber manches Rezept wirkt jetzt anders."));
     const notiz = s.zettel && (s.zettel.ring ?? 0) === r && s.zettel.von ? s.zettel.von : null;
