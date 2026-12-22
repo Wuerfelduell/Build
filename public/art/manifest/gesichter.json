@@ -42,6 +42,48 @@
     "ordner": "public/art/gesichter"
   },
   {
+    "datei": "gesicht_kaspar-imhof_angst.png",
+    "schluessel": "gesicht:kaspar-imhof_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kaspar-imhof_ertappt.png",
+    "schluessel": "gesicht:kaspar-imhof_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kaspar-imhof_freundlich.png",
+    "schluessel": "gesicht:kaspar-imhof_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kaspar-imhof_misstrauisch.png",
+    "schluessel": "gesicht:kaspar-imhof_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kaspar-imhof_ruhig.png",
+    "schluessel": "gesicht:kaspar-imhof_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_kaspar-imhof_zorn.png",
+    "schluessel": "gesicht:kaspar-imhof_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
     "datei": "gesicht_ottilie-brandauer_angst.png",
     "schluessel": "gesicht:ottilie-brandauer_angst",
     "b": 40,
