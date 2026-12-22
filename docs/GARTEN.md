@@ -6,7 +6,7 @@ Alles hier hilft nur. Kein Teil davon ist nötig, um zu gewinnen, und nichts dav
 
 - **Gießen:** zweimal, während etwas wächst, bringt eine Zutat mehr. Regen zählt mit, wer nicht gießt, verliert nichts.
 - **Erde:** jede Ernte lockert ein Beet, Kompost geht schneller. Drei Stufen, jede bringt eine Zutat mehr und färbt das Beet dunkler.
-- **Nebelblüten:** drei je Pflanze. Die erste öffnet sich zur Stunde der Pflanze, die zweite braucht dazu ihren Mond, die dritte ihr Wetter. Eine reife Pflanze bleibt stehen, man darf warten. Nach 2, 4 und 6 Ernten steht am Trockengestell, was sie will. Eine offene Blüte leuchtet nachts. Je drei Blüten weicht der Nebel um eine Stufe.
+- **Nebelblüten:** drei je Pflanze. Die erste öffnet sich zur Stunde der Pflanze, die zweite braucht dazu ihren Mond, die dritte ihr Wetter. Eine reife Pflanze bleibt stehen, man darf warten. Nach 1, 2 und 3 Ernten steht am Trockengestell, was sie will. Eine offene Blüte leuchtet nachts. Je drei Blüten weicht der Nebel um eine Stufe.
 - **Bestellungen:** ab Tag 3 will der Krämer etwas, das nachwächst. Wer nicht liefert, verliert nichts.
 
 ## Ausbau (`src/game/ausbau.ts`)

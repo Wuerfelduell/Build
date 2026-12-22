@@ -69,10 +69,10 @@ export const BALANCE = {
     /** Soil: points from which each better stage begins, what each stage adds to a harvest, points per harvest. */
     bodenAb: [4, 12, 24] as readonly number[], bodenPlus: [1, 2, 3] as readonly number[], bodenProErnte: 1,
     /** Compost: ingredients per portion of earth (one portion = one soil point). */
-    kompostJeErde: 2,
+    kompostJeErde: 3,
     /** Fog blossoms (three per plant): coins for each, extra harvest of that plant from then on, every how many the fog falls back and by
      *  how much, and after how many harvests of a plant its hour is known, then its moon, then its weather. */
-    blueteMuenzen: 3, bluetePlus: 1, blueteNebelJe: 3, blueteNebel: 1, hinweisNach: [2, 4, 6] as readonly number[],
+    blueteMuenzen: 3, bluetePlus: 1, blueteNebelJe: 3, blueteNebel: 1, hinweisNach: [1, 2, 3] as readonly number[],
     /** The Krämer's orders: first day, days to deliver, days of rest after one, amount (one more per `mehrAlle` delivered, up to mehrMax), coins per piece by rarity,
      *  and how much likelier a garden plant is asked for than something from the wayside. */
     bestellung: { abTag: 3, frist: 5, pause: 1, menge: 3, mehrAlle: 2, mehrMax: 4, pflanzenGewicht: 3, preis: { common: 2, uncommon: 3, rare: 4 } as Record<"common" | "uncommon" | "rare", number> },
