@@ -1,7 +1,7 @@
 export const spieler = ["kenner", "forscher", "probierer", "helfer", "kaempfer"] as const;
 export type Spieler = typeof spieler[number];
 export type Werte = Record<string, number>;
-export type Zahl = { pfad: string; wert: number; datei: string; zeile: number; kommentar: string; hinweis?: string };
+export type Zahl = { pfad: string; wert: number; datei: string; zeile: number; kommentar: string; hinweis?: string; fest?: boolean };
 export type Lauf = {
   seed: string; spieler: Spieler; patzer: number; ergebnis: "Sieg" | "Verlust" | "Zeitlimit";
   tag: number; ringe: (number | null)[]; nebel: number; muenzen: number[];

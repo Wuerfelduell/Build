@@ -64,9 +64,11 @@ function fundstellen(datei: string, root: string) {
 
 export function verzeichnis(root = fileURLToPath(new URL("../../", import.meta.url))): Zahl[] {
   const orte = new Map(Object.keys(quellen).map(datei => [datei, fundstellen(datei, root)]));
-  return [...felder()].map(([pfad, { datei, wert }]) => {
+  return [...felder()].map(([pfad, { datei, wert, objekt, key }]) => {
     const stelle = orte.get(datei)?.get(pfad);
     if (!stelle) throw new Error("Keine Fundstelle für " + pfad + " in " + datei);
+    if (!Object.getOwnPropertyDescriptor(objekt, key)?.configurable)
+      return { pfad, wert, datei, ...stelle, fest: true, hinweis: "Nicht verstellbar. Dieser Wert ist schreibgeschützt." };
     const hinweis = hinweisZu(pfad, wert);
     return { pfad, wert, datei, ...stelle, ...(hinweis && { hinweis }) };
   });

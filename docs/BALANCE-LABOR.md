@@ -6,8 +6,8 @@
 - Der Prüfstand-Bot benötigt für PRUEF-0 mit fertiger Welt 2,70 Sekunden einschließlich Prozessstart. Bei sechs parallelen Aufträgen dauerten die zehn Einzelmessungen zwischen 2,64 und 6,32 Sekunden. Auf diesem Stand gewinnt er die zehn Welten an den Tagen 13, 12, 11, 11, 12, 16, 11, 12, 12 und 22.
 - Der Kenner nutzt das unveränderte Werkzeug `tools/lauf-cli.ts` über einen Importadapter. Der echte Prüfstand am obigen Commit bestätigte auf denselben zehn Welten alle zehn Siegtage (Median 12). Für PRUEF-2, -3 und -5 lag der abschließende CLI-Tag einen Tag nach dem Sieg. Das Labor friert beim Sieg auch die Nebenwerte ein. Dadurch zählen die drei noch nach dem Sieg abgegebenen Anliegen nicht mit.
 - Alle vier weiteren Profile wurden auf zehn Welten durchgespielt und nach Sichtung der Verläufe überarbeitet. Unter anderem nehmen sie jetzt die Begegnungen am Weg, den Wächter vor dem Ziel und Ausgaben für Saatgut mit.
-- Die drei Zahlenmodule liefern 288 Stellwerte. Die Prozessproben für Tageslänge, Sammeldauer, Laternen und das Paradefenster sind bestanden.
-- Alle sechs Befehle sind angelegt. Acht Labortests und der Typcheck sind grün. Eine unterbrochene Suche wurde mit 50 Grundläufen und 344 Varianten fortgesetzt. Nach der Korrektur des Messendes wurde eine neue Reihe mit eigenem Fingerabdruck begonnen. Nach einem Abbruch denselben Befehl im selben Checkout wiederholen. Erst die fertige Suche ersetzt die Berichtsdateien.
+- Die drei Zahlenmodule liefern auf dem Messstand 288 Stellwerte. Die Prozessproben für Tageslänge, Sammeldauer, Laternen und das Paradefenster sind bestanden.
+- Alle sechs Befehle sind angelegt. Neun Labortests und der Typcheck sind grün. Eine unterbrochene Suche wurde mit 50 Grundläufen und 344 Varianten fortgesetzt. Nach der Korrektur des Messendes und dem Schutz für schreibgeschützte Exporte wurde eine neue Reihe mit eigenem Fingerabdruck begonnen. Nach einem Abbruch denselben Befehl im selben Checkout wiederholen. Erst die fertige Suche ersetzt die Berichtsdateien.
 - HTML und Markdown werden aus demselben Datenbestand gebaut. Der Generator hat deutsche Erläuterungen zu allen 288 Zahlen. Als Nächstes folgen der Abschluss der Grobsuche, die Feinsuche und die gemeinsame Messung der drei Vorschläge.
 
 ## Benutzung
@@ -34,6 +34,10 @@ Geprüfte Welten kommen unverändert aus `tools/.cache/pruefstand/`. Jeder Spiel
 
 Mit `--warm` erstellt das Labor je benutzter Welt ein lokales Node-Startabbild. Es enthält die von `vorwaermen` und `reachableWeapons` aufgebauten Tabellen der Spielregeln. Das Abbild enthält keine begonnene Partie. Es wird über das mit Vite installierte esbuild gebündelt. Die Werte werden vor dem ersten Zug im eigenen Prozess gesetzt. Ein Leseprotokoll beim Aufbau ermittelt auch künftig früh kopierte Zahlen. Ist eine davon betroffen, startet die Probe ohne Abbild. Das betrifft hier `balance.daySeconds` und `balance.gatherMinutes`. Der Kenner startet immer ohne Abbild. Acht Gegenproben auf PRUEF-0 und PRUEF-1 mit normalen und gemeinsam geänderten Werten lieferten einschließlich der Tagebücher bytegleiche Ergebnisse.
 
+### Neue Zahlen
+
+Der Katalog durchläuft alle Zahlen in den exportierten Objekten und Listen der drei Wertedateien. Der TypeScript-Parser ergänzt die Fundstelle und den Kommentar aus dem Archiv. Der Bericht kennzeichnet einzeln exportierte Konstanten als „Nicht verstellbar“. Eine gezielte Messung dieser Zahl wird mit Begründung abgelehnt. Neue Einträge ohne deutsche Erläuterung zeigen zunächst ihren Quellkommentar.
+
 ## Was die Spieler können
 
 | Profil | Patzer | Vorgehen |
@@ -56,7 +60,7 @@ Ein voller Tag ist leer, wenn keine bisher unbekannte Beobachtung, neu erkannte 
 
 Die Grobsuche spielt PRUEF-0 und PRUEF-1 mit Forscher und Kämpfer und setzt jede Zahl einzeln auf die Hälfte und das Doppelte. Bei null ergeben beide Rechnungen den Ausgangswert. Hier kommen zwei positive Probewerte hinzu. In der Feinsuche laufen für die ersten 20 Zahlen alle fünf Spieler auf PRUEF-0 bis PRUEF-9. Die fünf Faktoren sind 0,5, 0,75, 1, 1,5 und 2. Nullwerte werden mit gleichmäßigen Schritten ab null geprüft. Der Regler zeigt die tatsächlich gesetzten Zahlen. Bei Anzahlen können verschiedene Bruchwerte im Spiel dieselbe ganzzahlige Schwelle ergeben. Sehr hohe Chancen und formal ungünstige Grenzen sind Belastungsproben.
 
-Die Reihenfolge misst die mittlere absolute Veränderung je Welt und Spieler. Ein Siegwechsel zählt zehn Punkte, eine Nebelstufe oder ein leerer Tag einen Punkt. Ein veränderter Siegtag zählt je Tag einen Punkt und nur bei zwei Siegen. Der stärkste Messpunkt bestimmt den Rang. Nach der Feinsuche werden die ausgewählten Zahlen auf der breiteren Grundlage neu sortiert. Die Rangfolge ist eine Suchhilfe. Auch Münzen, einzelne Treffer oder Gespräche können sich bei unveränderten vier Messgrößen unterscheiden.
+Die Reihenfolge misst die mittlere absolute Veränderung je Welt und Spieler. Ein Siegwechsel zählt zehn Punkte, eine Nebelstufe oder ein leerer Tag einen Punkt. Ein veränderter Siegtag zählt je Tag einen Punkt und nur bei zwei Siegen. Der stärkste Messpunkt bestimmt den Rang. Nach der Feinsuche werden die ausgewählten Zahlen auf der breiteren Grundlage neu sortiert. Die Rangfolge ist eine Suchhilfe. Bleiben die vier Messgrößen gleich, prüft das Labor noch die übrigen Protokollfelder pro Spieler und Welt. So fallen zum Beispiel ein anderer Münzverlauf und ein zusätzliches Anliegen auf. Einzelne Treffer und Gesprächsinhalte können sich auch bei identischem Protokoll unterscheiden.
 
 Für jedes Profil werden die Differenzen gleicher Seeds mit Zurücklegen 2.000-mal neu gemittelt. Die mittleren 95 Prozent bilden die Spanne. Enthält sie null, heißt das „kein messbarer Unterschied“. Unter zwei Paaren wird keine Spanne ausgewiesen. Die Siegquote steht in Prozent, ihre Änderung in Prozentpunkten. Ein Siegtag ist nur bei Siegen definiert. Der absolute Mittelwert nutzt alle Sieger, die Differenz nur gemeinsame Siege. Zehn Welten und besonders die kleine Vorauswahl übersehen seltene Effekte. Die Spannen sind für einzelne Vergleiche gedacht und nicht für alle Stellwerte zugleich korrigiert.
 

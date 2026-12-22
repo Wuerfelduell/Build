@@ -18,6 +18,25 @@ const welten = (g: Gruppe) => new Set(g.laeufe.map(l => l.seed)).size;
 const code = (s: string) => "`" + s + "`";
 type Zelle = string | { md: string; html: string };
 
+// Ein unveränderter Sieg kann z. B. deutlich mehr Münzen gekostet haben.
+// Schon eine Abweichung im Einzelverlauf schließt „alles gleich“ aus.
+const nebenwerte: Partial<Record<keyof Lauf, string>> = {
+  ergebnis: "Art des Endes", tag: "Endtag", ringe: "Ringwechsel", muenzen: "Münzverlauf",
+  anliegen: "Anliegen", versuche: "Versuche", gesetze: "Gesetze", kaempfe: "Kämpfe",
+  wege: "Wegzahl", offen: "Wegangebot", pfade: "gewählte Wege", verloren: "verlorene Leute",
+  leer: "Lage der leeren Tage", durst: "Durststrecke",
+};
+function weitereAenderungen(basis: Gruppe, gruppen: Gruppe[]) {
+  const geaendert = new Set<string>();
+  for (const l of gruppen.flatMap(g => g.laeufe)) {
+    const alt = basis.laeufe.find(x => x.spieler === l.spieler && x.seed === l.seed)!;
+    for (const k of Object.keys(nebenwerte) as (keyof Lauf)[]) {
+      if (JSON.stringify(alt[k]) !== JSON.stringify(l[k])) geaendert.add(nebenwerte[k]!);
+    }
+  }
+  return [...geaendert].join(", ");
+}
+
 function tabelle(kopf: string[], zeilen: Zelle[][], klasse = "") {
   const reihe = (zellen: string[]) => "| " + zellen.map(s => s.replaceAll("|", "\\|")).join(" | ") + " |";
   const md = [reihe(kopf), reihe(kopf.map(() => "---")), ...zeilen.map(z => reihe(z.map(c => typeof c === "string" ? c : c.md)))].join("\n");
@@ -130,7 +149,7 @@ export function bericht(b: Bericht) {
     <div class="balken"><div style="width:${p.quote}%"></div></div>
     <dl>${kern.map((k, i) => `<div><dt>${k}</dt><dd>${p.kern[i]}</dd></div>`).join("")}</dl>
     </article>`).join("")}</div>`);
-  absatz("Der Kenner kennt alle Gesetze und umgeht Kämpfe. Die anderen vier nutzen nur sichtbare Hinweise. Ein Tag bleibt leer, wenn weder neues Wissen noch ein erledigtes Anliegen, ein Weg oder ein neuer Ring dazukommt. Die längste Durststrecke zählt solche Tage in Folge. Siegtag, leere Tage und höchste Nebelstufe sind Mittelwerte. Für den Siegtag zählen nur Siege.");
+  absatz("Der Kenner kennt alle Gesetze und umgeht Kämpfe. Die anderen vier nutzen nur sichtbare Hinweise. Ein Tag bleibt leer, wenn weder neues Wissen an der Werkbank noch ein erledigtes Anliegen, ein Weg oder ein neuer Ring dazukommt. Die längste Durststrecke zählt solche Tage in Folge. Siegtag, leere Tage und höchste Nebelstufe sind Mittelwerte. Für den Siegtag zählen nur Siege.");
   const probierer: Gruppe = { werte: {}, laeufe: b.basis.laeufe.filter(x => x.spieler === "probierer")
     .map(x => ({ ...x, spieler: "forscher" })) };
   const abstand = effekt(probierer, b.basis, "forscher", "sieg");
@@ -138,7 +157,7 @@ export function bericht(b: Bericht) {
     const befund = abstand.von <= 0 && abstand.bis >= 0 ? " Die Spanne enthält null. Das bedeutet „kein messbarer Unterschied“." : "";
     absatz(`Forscher gegenüber Probierer in ${abstand.paare} gemeinsamen Welten · ${vorzeichen(abstand.delta)} Prozentpunkte Siegquote (95-%-Spanne ${vorzeichen(abstand.von)} bis ${vorzeichen(abstand.bis)}).${befund}`);
   }
-  absatz("Wege, Gespräche und Reaktionszeiten sind angenähert. Alle Quoten stammen aus Simulationen.");
+  absatz("Alle Quoten stammen aus Simulationen mit einem Zeitlimit von 40 Tagen. Wege, Gespräche und Reaktionszeiten sind angenähert.");
   const details = tabelle(["Spieler", "Patzer", "Verluste", "Zeitlimit", "Anliegen", "Versuche", "Gesetze", "Wege", "Kämpfe", "Leute verloren", "Münzen am Ende"],
     bild.map(p => [p.name, ...p.details]), "viele");
   const etappen = tabelle(["Spieler", ...ringe], bild.map(p => [p.name, ...p.ringe]));
@@ -159,7 +178,7 @@ export function bericht(b: Bericht) {
     const pfad = s.pfad, z = fundort.get(pfad)!;
     const punkte = s.gruppen.map(g => ({ g, v: g.werte[pfad]! })).sort((a, b) => a.v - b.v);
     const start = Math.max(0, punkte.findIndex(x => x.v === z.wert));
-    const beschreibung = [regel(pfad), z.hinweis].filter(Boolean).join(" ");
+    const beschreibung = [regel(pfad) ?? z.kommentar, z.hinweis].filter(Boolean).join(" ");
     const beschriftung = `Heute ${wert(z.wert)} · ${quelle(pfad)}`;
     md.push(`### ${i + 1}. ${code(pfad)}`, beschreibung, beschriftung);
     const zeilen = punkte.map(({ g, v }) => vergleich(b.basis, g, v === z.wert));
@@ -181,22 +200,33 @@ export function bericht(b: Bericht) {
     const probe = b.grob[0]!.gruppen[0]!;
     const getestet = [...new Set(probe.laeufe.map(l => namen[l.spieler]))].join(", ");
     const ohne = b.grob.filter(s => !s.staerke);
-    absatz(`Bei ${ohne.length} von ${b.grob.length} Zahlen änderte sich in der ersten Probe weder die Siegquote noch der Siegtag, die Zahl leerer Tage oder die höchste Nebelstufe. Vorrat, Münzen oder Kämpfe können sich trotzdem ändern. Pro Wert waren ${welten(probe)} Welten dabei (${getestet}). Die letzte Spalte nennt mögliche Gründe.`);
-    const liste = (studien: Bericht["grob"], inaktiv: boolean) => {
+    const neben = new Map(ohne.map(s => [s.pfad, weitereAenderungen(b.basis, s.gruppen)]));
+    const nurNebenwerte = ohne.filter(s => neben.get(s.pfad));
+    absatz(`Bei ${ohne.length} von ${b.grob.length} Zahlen blieben in der ersten Probe Sieg, Siegtag, Zahl leerer Tage und höchste Nebelstufe gleich. Bei ${nurNebenwerte.length} davon änderten sich andere Werte in mindestens einem Lauf. Pro Wert waren ${welten(probe)} Welten dabei (${getestet}). Seltene Folgen können hier fehlen.`);
+    const liste = (studien: Bericht["grob"], label: string, inaktiv: boolean) => {
       if (!studien.length) return;
       const t = tabelle(["Zahl", "Heute", "Geprüft", "Fundstelle", inaktiv ? "Mögliche Ursache" : "Hinweis"], studien.map(s => {
         const z = fundort.get(s.pfad)!;
-        const begruendung = [regel(s.pfad), inaktiv ? vermutung(s.pfad, s.gruppen.flatMap(g => g.laeufe)) : z.hinweis]
+        const anders = neben.get(s.pfad);
+        const begruendung = [regel(s.pfad) ?? z.kommentar, inaktiv ? vermutung(s.pfad, s.gruppen.flatMap(g => g.laeufe)) : z.hinweis,
+          anders && "Abweichungen im Einzelverlauf bei " + anders + "."]
           .filter(Boolean).join(" ") || "Nur grob geprüft.";
         return [s.pfad, wert(z.wert), s.gruppen.map(g => wert(g.werte[s.pfad]!)).join(" · "), quelle(s.pfad), begruendung];
       }), "liste");
-      const label = inaktiv ? "Ohne Ausschlag" : "Weitere Zahlen mit Ausschlag, nur grob geprüft";
       md.push("### " + label, t.md);
       html.push(`<details><summary>${label} (${studien.length})</summary>${t.html}</details>`);
     };
-    liste(ohne, true);
-    liste(b.grob.filter(s => s.staerke && !b.fein.some(f => f.pfad === s.pfad)), false);
+    liste(ohne.filter(s => !neben.get(s.pfad)), "Alle erfassten Werte gleich", true);
+    liste(nurNebenwerte, "Änderungen nur bei anderen Messwerten", true);
+    liste(b.grob.filter(s => s.staerke && !b.fein.some(f => f.pfad === s.pfad)), "Weitere Zahlen mit Ausschlag, nur grob geprüft", false);
   } else absatz("Für diese Messung liegt keine Grobsuche vor.");
+  const fest = b.katalog.filter(z => z.fest);
+  if (fest.length) {
+    const t = tabelle(["Zahl", "Heute", "Fundstelle", "Grund"], fest.map(z =>
+      [z.pfad, wert(z.wert), quelle(z.pfad), z.hinweis ?? "Schreibgeschützt"]), "liste");
+    md.push("### Nicht verstellbar", t.md);
+    html.push(`<details><summary>Nicht verstellbar (${fest.length})</summary>${t.html}</details>`);
+  }
 
   titel("funde", "04", "Auffälligkeiten");
   const funde = tabelle(["Spieler", "Wo stockt es?"], bild.map(p => auffaelligkeiten(p.wer, p.laeufe)), "funde");

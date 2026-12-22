@@ -24,8 +24,10 @@ export async function suche(labor: Labor): Promise<Bericht> {
   const katalog = verzeichnis(labor.root);
   console.error("Ausgangslage · alle Profile");
   const basis = (await labor.gruppen([{}], seeds(10)))[0]!;
-  console.error("Grobe Suche · " + katalog.length + " Zahlen");
-  const grob = await reihen(labor, basis, katalog, false);
+  const verstellbar = katalog.filter(z => !z.fest);
+  for (const z of katalog) if (z.fest) console.error(z.pfad + " · " + z.hinweis);
+  console.error("Grobe Suche · " + verstellbar.length + " Zahlen");
+  const grob = await reihen(labor, basis, verstellbar, false);
   const auswahl = grob.slice(0, 20).map(s => katalog.find(z => z.pfad === s.pfad)!);
   console.error("Feine Suche · " + auswahl.map(z => z.pfad).join(", "));
   const fein = await reihen(labor, basis, auswahl, true);

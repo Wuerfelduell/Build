@@ -16,6 +16,8 @@ import { Labor, Zeitlimit } from "../tools/labor/messen.ts";
 import { sicht } from "../tools/labor/sicht.ts";
 import { effekt } from "../tools/labor/statistik.ts";
 import { protokoll } from "../tools/labor/verlauf.ts";
+import { bericht } from "../tools/labor/bericht.ts";
+import { spieler } from "../tools/labor/typen.ts";
 
 describe("Stellwerte", () => {
   it("erfasst jede Zahl der drei Module genau einmal, auch in verschachtelten Listen", () => {
@@ -182,5 +184,35 @@ describe("Spieler und Labor", () => {
     expect(effekt(basis, neu, "helfer", "siegtag")).toEqual({ wert: 14, delta: 1, paare: 2, von: 1, bis: 1 });
     neu.laeufe.pop();
     expect(effekt(basis, neu, "helfer", "siegtag")).toEqual({ wert: 19, delta: 1, paare: 1, von: null, bis: null });
+  });
+
+  it("zeigt nur gemessene Stufen und unterscheidet einen Münzeffekt von völlig gleichen Läufen", () => {
+    const zahlen = verzeichnis();
+    const fog = zahlen.find(z => z.pfad === "balance.fogBase")!;
+    const geld = zahlen.find(z => z.pfad === "balance.startCoins")!;
+    const s = newRun(world.seed, c, { world });
+    const { lauf } = protokoll(s, c, "kenner", 0).ergebnis();
+    const laeufe = spieler.flatMap(wer => ["a", "b"].map(seed => ({ ...lauf, spieler: wer, seed })));
+    const fein = stufen(fog, true).map(w => ({
+      werte: { [fog.pfad]: w }, laeufe: laeufe.map(l => ({ ...l, nebel: w })),
+    }));
+    const grob = stufen(geld, false).map(w => ({
+      werte: { [geld.pfad]: w }, laeufe: laeufe.map(l => ({ ...l, muenzen: [w] })),
+    }));
+    const { md, html } = bericht({
+      commit: "abc", inhalt: "probe", sekunden: 1, anzLaeufe: 70, katalog: zahlen,
+      basis: { werte: {}, laeufe }, grob: [{ pfad: geld.pfad, staerke: 0, gruppen: grob }],
+      fein: [{ pfad: fog.pfad, staerke: 1, gruppen: fein }], vorschlaege: [],
+    });
+    expect(html).not.toMatch(/<script[^>]+src=|https?:\/\/(?!www\.w3\.org\/2000\/svg)/);
+    expect(html.match(/class="messung"/g)).toHaveLength(5);
+    expect(html.match(/class="messung" hidden/g)).toHaveLength(4);
+    expect(html).toContain('max="4" step="1" value="2"');
+    for (const text of [md, html]) {
+      expect(text).toContain("Änderungen nur bei anderen Messwerten");
+      expect(text).toContain("Münzverlauf");
+      expect(text).toContain("kein messbarer Unterschied");
+      expect(text).toContain(fog.datei + ", Zeile " + fog.zeile);
+    }
   });
 });

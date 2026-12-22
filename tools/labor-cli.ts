@@ -57,6 +57,10 @@ async function main() {
   if (modus === "vergleich" && !a) throw new Error(hilfe);
   const werte = [...new Set(rest.map(Number))];
   if (modus === "zahl" && (!a || !felder().has(a) || !werte.length || !werte.every(Number.isFinite))) throw new Error(hilfe);
+  if (modus === "zahl") {
+    const f = felder().get(a!)!;
+    if (!Object.getOwnPropertyDescriptor(f.objekt, f.key)?.configurable) throw new Error("Nicht verstellbar. " + a + " ist schreibgeschützt.");
+  }
 
   if (Date.now() >= bis) throw new Zeitlimit();
   const stand = festhalten(spielstand());
