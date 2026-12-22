@@ -21,8 +21,22 @@
     "ordner": "public/art/holzschnitte"
   },
   {
+    "datei": "holz_nl-meister.png",
+    "schluessel": "holz:nl-meister",
+    "b": 128,
+    "h": 80,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
     "datei": "holz_nl-namen.png",
     "schluessel": "holz:nl-namen",
+    "b": 128,
+    "h": 80,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_nl-nebel.png",
+    "schluessel": "holz:nl-nebel",
     "b": 128,
     "h": 80,
     "ordner": "public/art/holzschnitte"
@@ -44,6 +58,13 @@
   {
     "datei": "holz_nl-urteil.png",
     "schluessel": "holz:nl-urteil",
+    "b": 128,
+    "h": 80,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_nl-zeuge.png",
+    "schluessel": "holz:nl-zeuge",
     "b": 128,
     "h": 80,
     "ordner": "public/art/holzschnitte"
