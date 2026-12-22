@@ -98,6 +98,13 @@
     "ordner": "public/art/holzschnitte"
   },
   {
+    "datei": "holz_r1-abstand.png",
+    "schluessel": "holz:r1-abstand",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
     "datei": "holz_r1-bohlen.png",
     "schluessel": "holz:r1-bohlen",
     "b": 64,
@@ -114,6 +121,13 @@
   {
     "datei": "holz_r1-glasbruch.png",
     "schluessel": "holz:r1-glasbruch",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r1-korb.png",
+    "schluessel": "holz:r1-korb",
     "b": 64,
     "h": 48,
     "ordner": "public/art/holzschnitte"
@@ -156,6 +170,13 @@
   {
     "datei": "holz_r1-torf.png",
     "schluessel": "holz:r1-torf",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r1-zaehlung.png",
+    "schluessel": "holz:r1-zaehlung",
     "b": 64,
     "h": 48,
     "ordner": "public/art/holzschnitte"
@@ -406,8 +427,43 @@
     "ordner": "public/art/holzschnitte"
   },
   {
+    "datei": "holz_traum-01.png",
+    "schluessel": "holz:traum-01",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
     "datei": "holz_traum-02.png",
     "schluessel": "holz:traum-02",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_traum-03.png",
+    "schluessel": "holz:traum-03",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_traum-04.png",
+    "schluessel": "holz:traum-04",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_traum-05.png",
+    "schluessel": "holz:traum-05",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_traum-06.png",
+    "schluessel": "holz:traum-06",
     "b": 64,
     "h": 48,
     "ordner": "public/art/holzschnitte"
