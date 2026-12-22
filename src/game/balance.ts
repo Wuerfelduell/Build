@@ -111,10 +111,9 @@ export const BALANCE = {
   fogPerBackfire: 1,
   /** Every this many fog levels a house at the edge is swallowed (its people are forgotten). */
   fogLevelsPerHouse: 2,
-  /** Lamps: nights a fuel burns (per potency), working lamps on a ring's front needed to open the next ring. */
+  /** Lamps: nights a fuel burns (per potency). How many lamps open the next ring stands in nebel-werte.ts (lampenFuerRing). */
   lampNightsPerPotency: 1,
   lampNightsBase: 2,
-  lampsToOpenRing: 3,
   /** Fog drops by this when a ring opens. */
   ringOpenRelief: 3,
   /** When a ring opens the settlement chips in, enough to buy one new vessel of that ring (so a lamp is always affordable). */
