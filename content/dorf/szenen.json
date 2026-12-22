@@ -2002,5 +2002,162 @@
       {"wer": "trude-moos", "text": "Das gilt! Wenn der Hirt pfeift, darf das Schaf heim."},
       {"wer": "veit-reiter", "text": "Braver Kerl. Den zweiten Pfiff sparst du dir für morgen."}
     ]
+  },
+  {
+    "id": "anklopfen-die-staubprobe",
+    "wer": ["anselm-feder", "hedwig-saumer"],
+    "ort": "schaenke",
+    "zeit": ["dawn"],
+    "ring": 3,
+    "nach": [],
+    "zeilen": [
+      {"wer": "hedwig-saumer", "text": "Am Rain hast du dir die Stiefel am Zaun abgeklopft. Weißt noch, wie's gestaubt hat?"},
+      {"wer": "anselm-feder", "text": "Geregnet hat's. Genauer, es hat geschüttet."},
+      {"wer": "hedwig-saumer", "text": "Na, heut Abend machst du den Gang noch mal. Ich werd dir den Staub schon zeigen."},
+      {"regie": "Hedwig legt Anselm den Türgriff aus Messing auf den Frühstücksteller."},
+      {"wer": "anselm-feder", "text": "Bis an die Tür komm ich. Bis an den Griff, genauer. Da kehr ich wieder um."}
+    ]
+  },
+  {
+    "id": "anklopfen-der-besuch",
+    "wer": ["anselm-feder", "hedwig-saumer"],
+    "ort": "rand",
+    "zeit": ["dusk"],
+    "ring": 3,
+    "nach": ["anklopfen-die-staubprobe"],
+    "zeilen": [
+      {"wer": "anselm-feder", "text": "Zweimal hab ich angeklopft. Angetippt, meinetwegen."},
+      {"wer": "hedwig-saumer", "text": "Die Tür hältst du mir wieder zu. Merkst es selber, gelt?"},
+      {"regie": "Hedwig hebt die Tuchwand an. Anselm hält den Griff mit beiden Händen fest."},
+      {"wer": "anselm-feder", "text": "Ich hab keine Hand frei zum Grüßen."},
+      {"wer": "hedwig-saumer", "text": "Dann nimm den Mund. So. Und jetzt sagst du mir vor allen Leuten, wer aufgemacht hat."}
+    ]
+  },
+  {
+    "id": "anklopfen-die-antwort",
+    "wer": ["anselm-feder", "hedwig-saumer"],
+    "ort": "kraemer",
+    "zeit": ["day"],
+    "ring": 3,
+    "nach": ["anklopfen-der-besuch"],
+    "zeilen": [
+      {"wer": "anselm-feder", "text": "Vor dem ganzen Laden sag ich's. Gestern Abend hat mir Hedwig Saumer vom Rain persönlich aufgemacht."},
+      {"wer": "hedwig-saumer", "text": "So laut hast du früher nie geredet. Du hast immer nur ganz leise angeklopft, gelt?"},
+      {"regie": "Hedwig klopft zweimal mit dem Fingerknöchel gegen Anselms Brust."},
+      {"wer": "anselm-feder", "text": "Das ist meine Seite der Tür. War's jedenfalls bisher."},
+      {"wer": "hedwig-saumer", "text": "Jetzt stell ich mich da hin, Anselm. Jetzt fragst du einmal „Wer da?“ und ich komm herein."},
+      {"wer": "anselm-feder", "text": "Herein, Hedwig. Ich hab dich schon die ganze Zeit kommen sehen."}
+    ]
+  },
+  {
+    "id": "birnbaum-der-dieb",
+    "wer": ["dietrich-gassner", "jost-imhof"],
+    "ort": "tor",
+    "zeit": ["day"],
+    "ring": 3,
+    "nach": [],
+    "zeilen": [
+      {"wer": "dietrich-gassner", "text": "Beim ersten Weidenkätzchen hast du mir meinen Birnbaum umgelegt. Heuer zahlst du ihn."},
+      {"wer": "jost-imhof", "text": "Ihn. Ich hab nur … das Brett vom Weg aufgelesen."},
+      {"regie": "Jost nimmt die Mütze ab und drückt das Ohr an die Schmalseite des Bretts."},
+      {"wer": "dietrich-gassner", "text": "Die Bienen hast du gleich mitgenommen, hörst? Jede einzelne werd ich dir vorrechnen."},
+      {"wer": "jost-imhof", "text": "Vorrechnen. Zeig mir erst, wo der Baum … stand."}
+    ]
+  },
+  {
+    "id": "birnbaum-die-kerben",
+    "wer": ["dietrich-gassner", "jost-imhof"],
+    "ort": "rand",
+    "zeit": ["dusk"],
+    "ring": 3,
+    "nach": ["birnbaum-der-dieb"],
+    "spur": "dietrich-gassner#das-jahr",
+    "zeilen": [
+      {"wer": "jost-imhof", "text": "Links am Graben, vier Schritte hinter der letzten Weide. Hier wächst kein Birnbaum."},
+      {"wer": "dietrich-gassner", "text": "Ein dünnes Stämmchen war's zur Blüte. Wenn die ersten Früchte kommen, sitzt du oben drin."},
+      {"regie": "Dietrich spannt die Hand über zwei rostige Nägel am Pfosten. Sein Daumen zittert."},
+      {"wer": "jost-imhof", "text": "Drin. Da ist eine Kerbe vom … Beil. Die Schneide passt genau hinein."},
+      {"wer": "dietrich-gassner", "text": "Leih mir die Axt bis zur Apfelblüte. Ich bring sie dir gestern noch ans Tor."}
+    ]
+  },
+  {
+    "id": "birnbaum-der-stiel",
+    "wer": ["dietrich-gassner", "jost-imhof"],
+    "ort": "tor",
+    "zeit": ["day"],
+    "ring": 3,
+    "nach": ["birnbaum-die-kerben"],
+    "zeilen": [
+      {"wer": "dietrich-gassner", "text": "Einen neuen Stiel kriegst du zur Apfelblüte. Den alten hab ich schon verheizt."},
+      {"wer": "jost-imhof", "text": "Verheizt. Der neue ist … Birne."},
+      {"wer": "dietrich-gassner", "text": "Ein Ast von meinem besten Baum. Der muss weg, sonst fällt er mir im Winter noch aufs Dach."},
+      {"regie": "Jost hält Dietrich die Axt hin. Dietrich schiebt seine Hände über Josts Finger."},
+      {"wer": "jost-imhof", "text": "Geführt. Du hast mir damals … auch die Hände so gehalten."},
+      {"wer": "dietrich-gassner", "text": "Fest zugreifen, Bub. Heuer bist du groß genug. Den ersten Hieb darfst du tun."}
+    ]
+  },
+  {
+    "id": "brot-fuer-eine",
+    "wer": ["dietrich-gassner", "kunigunde-pfister"],
+    "ort": "backstube",
+    "zeit": ["dawn"],
+    "ring": 3,
+    "nach": [],
+    "spur": "dietrich-gassner#der-schleier",
+    "zeilen": [
+      {"wer": "kunigunde-pfister", "text": "Das Bienchen ist wieder trocken. Jetzt kommst du rein und frühstückst mit mir."},
+      {"wer": "dietrich-gassner", "text": "Wart, bis die Weide stäubt. Da wird sie mir sonst am Ohr fehlen."},
+      {"regie": "Kunigunde hebt die Krume an die Hutkrempe. Dietrich weicht vor der offenen Tür zurück."},
+      {"wer": "kunigunde-pfister", "text": "Die Flügel. Der linke klebt noch."},
+      {"wer": "dietrich-gassner", "text": "Dann essen wir halt wieder draußen, wir drei."}
+    ]
+  },
+  {
+    "id": "kerzenboden",
+    "wer": ["dietrich-gassner", "ambros-zehnder"],
+    "ort": "kapelle",
+    "zeit": ["day"],
+    "ring": 3,
+    "nach": [],
+    "spur": "dietrich-gassner#die-kerze",
+    "zeilen": [
+      {"wer": "ambros-zehnder", "text": "Den Fuß abschneiden, Gassner! Eine Kerze hat unten glatt zu sein!"},
+      {"wer": "dietrich-gassner", "text": "Wie die Linden verblüht waren, hast du unten schon einmal sauber abgeschnitten."},
+      {"regie": "Dietrich hält einen Löffel hinter die Kerze. Ambros dreht ihn mit der Wölbung nach vorn."},
+      {"wer": "dietrich-gassner", "text": "Auf der Seite liest sich's noch kleiner."},
+      {"wer": "ambros-zehnder", "text": "Wer hat hier was von Lesen gesagt? Schmelz ihn ein!"}
+    ]
+  },
+  {
+    "id": "dach-auf-reisen",
+    "wer": ["dietrich-gassner", "ulrich-karg", "mechthild-raitz"],
+    "ort": "tor",
+    "zeit": ["dusk"],
+    "ring": 3,
+    "wenn": {"wetter": ["storm"]},
+    "nach": [],
+    "zeilen": [
+      {"wer": "mechthild-raitz", "text": "Zwei Schindeln weg. Die dritte hängt im Tor."},
+      {"wer": "dietrich-gassner", "text": "Zur Heckenblüte hast du mir ein Dach versprochen. Jetzt fliegt mir das alte schon voraus."},
+      {"wer": "ulrich-karg", "text": "Um eine Wabe fang ich dir die nächste. Gilt's?"},
+      {"regie": "Die Schindel dreht sich im Wind. Auf der Unterseite hängt eine Traube Bienen."},
+      {"wer": "mechthild-raitz", "text": "Nimm den Sack. Ganz weit auf."},
+      {"wer": "dietrich-gassner", "text": "Wenn's so weiterbläst, deckst du mir das Dach im blühenden Raps. Da liegt schon der Rest."}
+    ]
+  },
+  {
+    "id": "sack-mit-summton",
+    "wer": ["dietrich-gassner", "ulrich-karg"],
+    "ort": "backstube",
+    "zeit": ["day"],
+    "ring": 3,
+    "nach": [],
+    "zeilen": [
+      {"wer": "ulrich-karg", "text": "Mein letzter Heller, Gassner. Diesmal findet sie mich nicht."},
+      {"wer": "dietrich-gassner", "text": "Den Sack hast du mir zur ersten Mahd geborgt. Ich werd dir gleich das Loch drin zeigen."},
+      {"regie": "Ulrich zieht sich den Sack über den Kopf. Auf seiner Hand landet eine Biene."},
+      {"wer": "ulrich-karg", "text": "Die Hand zählt nicht. Gelten tut bloß der Kopf!"},
+      {"wer": "dietrich-gassner", "text": "Dann lang dir an die Nase. Die hat dir doch zur ersten Mahd auch so gejuckt."}
+    ]
   }
 ]
