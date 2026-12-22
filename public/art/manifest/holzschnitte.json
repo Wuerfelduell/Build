@@ -217,8 +217,43 @@
     "ordner": "public/art/holzschnitte"
   },
   {
+    "datei": "holz_r3-bruecke.png",
+    "schluessel": "holz:r3-bruecke",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
     "datei": "holz_r3-fach.png",
     "schluessel": "holz:r3-fach",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r3-feile.png",
+    "schluessel": "holz:r3-feile",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r3-markt.png",
+    "schluessel": "holz:r3-markt",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r3-raeder.png",
+    "schluessel": "holz:r3-raeder",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r3-richtig.png",
+    "schluessel": "holz:r3-richtig",
     "b": 64,
     "h": 48,
     "ordner": "public/art/holzschnitte"
@@ -231,8 +266,29 @@
     "ordner": "public/art/holzschnitte"
   },
   {
+    "datei": "holz_r3-spiegel.png",
+    "schluessel": "holz:r3-spiegel",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
     "datei": "holz_r3-stufen.png",
     "schluessel": "holz:r3-stufen",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r3-widerruf.png",
+    "schluessel": "holz:r3-widerruf",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r3-zeugnis.png",
+    "schluessel": "holz:r3-zeugnis",
     "b": 64,
     "h": 48,
     "ordner": "public/art/holzschnitte"
