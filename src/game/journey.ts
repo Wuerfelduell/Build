@@ -3,6 +3,7 @@
 import { stream } from "../magic/index.ts";
 import { spoils, type Fight } from "../combat/fight.ts";
 import { BEUTE, KAMPF } from "../combat/werte.ts";
+import { wen } from "../combat/wesen.ts";
 import type { GameContent } from "./content.ts";
 import { BALANCE } from "./balance.ts";
 import { log, matName, type RunState } from "./run.ts";
@@ -104,8 +105,8 @@ export function afterFight(s: RunState, f: Fight): string[] {
   if (f.outcome === "won" && f.creature.boss) {
     s.bossesBeaten = [...(s.bossesBeaten ?? []), f.creature.ring];
     s.achievements.push("boss");
-    log(s, `${f.creature.name.charAt(0).toUpperCase() + f.creature.name.slice(1)} ist fort. Der Weg hinter ihr liegt offen, und in Letzthof erzählt man es sich bis in die Nacht.`, "win");
-  } else if (f.outcome === "won") { s.achievements.push("fight"); log(s, `Du hast ${f.creature.name} im Nebel vertrieben.`, "win"); }
+    log(s, `${f.creature.name.charAt(0).toUpperCase() + f.creature.name.slice(1)} ist fort. Der Weg dahinter liegt offen, und in Letzthof erzählt man es sich bis in die Nacht.`, "win");
+  } else if (f.outcome === "won") { s.achievements.push("fight"); log(s, `Du hast ${wen(f.creature.name)} im Nebel vertrieben.`, "win"); }
   if (f.outcome === "won") {
     const drop = spoils(s.world, f.creature, `${s.seed}:${s.time}:${f.creature.id}`, f.startC);
     if (drop.length && f.stats.taken === 0) drop[0] = [drop[0]![0], drop[0]![1] + BEUTE.cleanBonus];

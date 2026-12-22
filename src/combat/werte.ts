@@ -19,8 +19,8 @@ export const KAMPF = {
   ringGap: 80,
   /** The heavy blow: a long, readable, straight ring (Nebelakten CHARGE_LEAD). It can't be parried, only dodged. */
   heavyLead: 1100,
-  /** Pause after the announcement before the first ring (ms). */
-  telegraph: 900,
+  /** Pause after the announcement before the first ring (ms): the first two rounds, and later when you know it. */
+  telegraph: [900, 600] as const,
   /** Presses earlier than this before an impact don't count yet (Nebelakten EARLY_LIMIT). */
   earlyLimit: 450,
   /** Bosses in their last form sometimes add one more blow to an ordinary attack (Nebelakten FOLLOWUP_CHANCE). */
@@ -43,6 +43,16 @@ export const KAMPF = {
   strikeExtra: { meister: 3, perfect: 1, good: 0, miss: 0 } as Record<"meister" | "perfect" | "good" | "miss", number>,
   /** Blöße: got through a round unhurt (dodged or parried, not all parried: that is the Gegenschlag)? The next strike does this much more. */
   bloesse: 2,
+  /** Voller Schwung: both hands on the stick. Costs Sammlung, breaks a crust, makes the creature stagger; the bar runs faster. */
+  schwung: { cost: 3, dmg: { meister: 11, perfect: 8, good: 6, miss: 2 } as Record<"meister" | "perfect" | "good" | "miss", number>, dur: 760 },
+  /** Wappnen: no blow of your own. Windows × fenster, wounds × wunde this round, and this much Sammlung. */
+  wappnen: { fenster: 1.5, wunde: 0.5, ap: 1 },
+  /**
+   * Wanken (stagger): a thrown potion that does at least `ab` damage against the creature's strongest axis (the opposing
+   * pole), a Voller Schwung that lands, or what its Eigenart says. A staggering creature loses its gathered strength and
+   * one blow (a single blow is halved). Afterwards it stands firm for `fest` rounds (bosses `festBoss`).
+   */
+  wanken: { ab: 6, fest: 1, festBoss: 2, einzeln: 0.5 },
   /** Zerfasern: a long fight wears a fog thing out. From this round on every strike does 1 more, and 1 more again every `alle` rounds. */
   zerfasern: { ab: 7, alle: 3 },
   /** Hit table (MAGIC.md 18.3): opposing sign ×2, neutral ×1, same sign heals ×1. */
@@ -73,6 +83,8 @@ export const KAMPF = {
   revealMult: 1.25,
   /** The heavy blow after "sammeln": damage × this. */
   heavyMult: 2.5,
+  /** The heavy blow never does more than this (half the keeper's life), however strong the creature's essence is. */
+  heavyMax: 12,
   /** Echoes called by "ruf": at most this many, each a blow of dmg × echoMult every round. */
   echoMax: 2,
   echoMult: 0.5,
@@ -108,6 +120,39 @@ export const KAMPF = {
     { hp: 36, capacity: 15, attacks: 2, dmg: 5 },
   ],
 };
+
+/** The numbers of the creatures' own rules (wesen.ts EIGEN, one per kind). */
+export const EIGENART = {
+  /** nass: after a hit, your timing bar runs this much faster (share of its time). */
+  nassTempo: 0.7,
+  /** wolle: a parry's counter does × this. */
+  wolleKonter: 2,
+  /** kachel: a precise strike into the crust does this much more and breaks it for `offen` rounds. */
+  kachel: { extra: 3, offen: 2 },
+  /** nachhall: the same move twice in a row does × this. */
+  nachhall: 0.5,
+  /** zaehlen: blows 1, 2, 3 and from the start; each at this share of its damage. */
+  zaehlen: { bis: 3, mult: 0.75 },
+  /** kosten: the first potion of each form does × erster, every one after it × danach. */
+  kosten: { erster: 0.5, danach: 1.3 },
+  /** grab: so many rounds with a wound until you slide in; costs life (never the last one) and all Sammlung. */
+  grab: { tief: 3, leben: 3 },
+  /** glieder: a hit of at least this much knocks a limb off (one blow less). */
+  glieder: 5,
+  /** waage: a throw after a strike does × wurf, a strike after a throw + schlag. */
+  waage: { wurf: 1.4, schlag: 3 },
+  /** rad: it turns every so many rounds. */
+  rad: 3,
+  /** pegel: the water rises by 1 a round; at `voll` the wave comes. */
+  pegel: 4,
+  /** chor: while echoes stand in front of it, your hits do × this. */
+  chor: 0.5,
+  /** Rounds a creature stands dazed (Benommen). */
+  benommen: 1,
+};
+
+/** How often a move may repeat: the third time in a row it is this much less likely; a crust or thinning out never comes twice in a row if it can do anything else. */
+export const WIEDERHOLUNG = 0.25;
 
 /**
  * Spoils (Beute): what a beaten creature leaves behind. Materials of its ring that share its essence (it was made of
@@ -150,6 +195,10 @@ export const RHYTHMS: Record<string, (i: number, n: number) => { lead: number; g
   anziehen: (i) => ({ lead: Math.max(0.6, 1.3 - 0.28 * i), gap: 0 }),
   bremsen: (i) => ({ lead: Math.min(1.6, 0.75 + 0.3 * i), gap: i ? 60 * i : 0 }),
   zoegern: (i, n) => (i === n - 1 && n > 1 ? { lead: 1.15, gap: 380 } : { lead: 0.9, gap: 0 }),
+  /** Long, short, long, short: like a bell. */
+  pendel: (i) => ({ lead: i % 2 ? 0.72 : 1.25, gap: 0 }),
+  /** Two quick ones, a breath, two quick ones. */
+  paare: (i) => ({ lead: i % 2 ? 0.7 : 1, gap: i && i % 2 === 0 ? 320 : 0 }),
   salve: (i) => ({ lead: i ? 0.78 : 1, gap: 0 }),
 };
 
