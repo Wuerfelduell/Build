@@ -118,7 +118,7 @@ export function afterFight(s: RunState, f: Fight): string[] {
     lines = drop.map(([id, n]) => `${matName(s, id)} × ${n}`);
   }
   if (f.outcome === "lost") {
-    s.fog = Math.min(10, s.fog + KAMPF.fogOnDefeat);
+    s.fog = Math.max(s.fog, Math.min(BALANCE.fogLossLevel, s.fog + KAMPF.fogOnDefeat));
     s.journey = null;
     log(s, "Jemand findet dich am Tor, nass bis auf die Knochen. Du weißt nicht, wie du zurückgekommen bist. Der Nebel ist näher.", "danger");
   }
