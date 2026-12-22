@@ -53,4 +53,4 @@ body:has(#panel:not([hidden])) #toast {left:auto;right:calc(var(--u) * 70);top:c
 /* A mouse and keys need no walking pad, and the books lie on top of it */
 @media (min-width:800px) and (min-height:501px) and (pointer:fine) {.world-controls.expedition {display:none}}
 /* Help headings: ink on paper, not lamp green */
-.seite .stichwort strong {color:#8a2318}
+.seite .seite-page p.stichwort strong {color:#8a2318}
