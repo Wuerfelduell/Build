@@ -14,12 +14,12 @@ const lehre = (m: Meldung) => m.text.startsWith("Lehrbuch: ");
 const eilig = (m: Meldung) => m.kind === "danger" || m.kind === "fog";
 
 /** Which waiting message comes next, given what stands there now. -1: none may come yet. */
-export function naechste(warten: readonly Meldung[], da: readonly Meldung[], platz: number): number {
+export function naechste(warten: readonly Meldung[], da: readonly Meldung[], platz: number, buchOffen = false): number {
   const eil = warten.findIndex(eilig);
   if (eil >= 0) return eil;
   if (da.length >= platz) return -1;
   const sonst = warten.findIndex((m) => !lehre(m));
-  return sonst >= 0 ? sonst : da.some(lehre) ? -1 : warten.findIndex(lehre);
+  return sonst >= 0 ? sonst : buchOffen || da.some(lehre) ? -1 : warten.findIndex(lehre);
 }
 
 export class Meldungen {
@@ -52,7 +52,9 @@ export class Meldungen {
   }
   private nachruecken() {
     const platz = matchMedia("(max-width:799px),(max-height:500px)").matches ? 2 : 3;
-    for (let i = naechste(this.warten, this.da, platz); i >= 0; i = naechste(this.warten, this.da, platz)) {
+    // An open book or station needs the room itself: lessons come once it is closed
+    const buch = document.getElementById("panel")?.hidden === false;
+    for (let i = naechste(this.warten, this.da, platz, buch); i >= 0; i = naechste(this.warten, this.da, platz, buch)) {
       const [m] = this.warten.splice(i, 1);
       while (this.da.length >= platz) this.da.shift()!.el.remove();
       const el = this.zeichne(m!);

@@ -426,4 +426,8 @@ body:has(#panel:not([hidden])) #toast {left:auto;right:calc(var(--u) * 12);botto
   #panel .subtabs button {min-width:0;padding:0 var(--u);font-size:calc(var(--t) * 5.5)}
 }
 /* The morning report is long on some days: its button stays in reach at the lower edge */
-.seite.morgen .seite-page>button.primary {position:sticky;bottom:0;z-index:1}
+.seite.morgen .seite-page>button.primary {display:block;width:100%;position:sticky;bottom:-6px;z-index:1}
+/* Upright phones: a long trade ("Gerichtsschreiber für Zustellungen") keeps its line, the deadline moves below it */
+@media (max-width:500px) {
+  #panel .person-head>div {flex:1 1 62%;hyphens:auto;overflow-wrap:break-word}
+}
