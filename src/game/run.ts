@@ -20,7 +20,7 @@ import { gatherMinutesOf, lampNightsExtra, sourceMaxOf, sourceRefillOf } from ".
 import { lerneAusFehlschlag, meistersErbe, ringZettel, zettelErgaenzen, type NachtBericht, type Zettel } from "./einstieg.ts";
 import { folgen, folgenNacht, lohnVon, ruht } from "./folgen.ts";
 import { heimkehr, kehrtZurueck, verschwinden } from "./fort.ts";
-import { blockiert, grenzeNacht, grenzeRuft, naechteNoetig, nebelOf, lampHoldsTonight, lampStaerke, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
+import { blockiert, brewableNow, grenzeNacht, grenzeRuft, naechteNoetig, nebelOf, lampHoldsTonight, lampStaerke, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
 
 export const SAVE_VERSION = 5;
 
@@ -346,20 +346,27 @@ export function speak(s: RunState, c: GameContent, v: Villager, occasion: Occasi
 
 const forms = (f: string) => FORM_NAME[f] ?? f;
 
-/** Effects in play this ring and how they can be reached (cached per world+ring). */
-const reachCache = new Map<string, Outcome[]>();
+/** Everything that can be brewed in this ring, as bottles (cached per world+ring: thousands of brews, asked again for every request each dawn). */
+const reachCache = new Map<string, Potion[]>();
 function ringOutcomes(s: RunState) {
-  const key = `${s.world.seed}:${s.ring}`;
+  const key = `${s.world.seed}:${s.world.meta.checked ?? 0}:${s.ring}`;
   let v = reachCache.get(key);
   if (!v) {
     const truth = { ...s.world, laws: s.world.laws.filter((l) => l.ring <= s.ring) };
-    v = experimentSpace(s.world, s.ring).map((e) => {
+    const tags = new Map(s.world.materials.map((m) => [m.id, m.tags as readonly string[]]));
+    v = experimentSpace(s.world, s.ring).flatMap((e) => {
       const o = brew(truth, e, { ring: s.ring });
-      return Object.assign(o, { _exp: e });
+      return o.effect ? [potionLike(s, o, e, tags)] : [];
     });
     reachCache.set(key, v);
   }
-  return v as (Outcome & { _exp: Experiment })[];
+  return v;
+}
+
+/** Works out this ring's brews ahead of time (a tenth of a second or more), so the next dawn does not stutter. */
+export function vorwaermen(s: RunState): void {
+  ringOutcomes(s);
+  brewableNow(s);
 }
 
 export function solvable(s: RunState, r: Request): boolean {
@@ -368,14 +375,14 @@ export function solvable(s: RunState, r: Request): boolean {
   if (r.deadlineDays !== null && Math.ceil(clues / BALANCE.askPerDay) > r.deadlineDays + 1) return false;
   // Buried ingredients are ready only at the next dawn: a request due today needs a recipe without them
   const inTime = (e: Experiment) => r.deadlineDays !== 0 || !e.steps.some((st) => st.process === "bury");
-  return ringOutcomes(s).some((o) => inTime(o._exp) && checkNeeds(s, r, potionLike(s, o, o._exp), "any").ok);
+  return ringOutcomes(s).some((p) => checkNeeds(s, r, p, "any").ok && inTime(p.exp));
 }
 
-export function potionLike(s: RunState, o: Outcome, exp: Experiment): Potion {
+export function potionLike(s: RunState, o: Outcome, exp: Experiment, tags?: ReadonlyMap<string, readonly string[]>): Potion {
   return {
     id: 0, name: "", exp, effect: o.effect?.id ?? null, potency: o.effect?.potency ?? 0, form: FORM_ID[o.form] ?? "tincture",
     sides: o.sideEffects.map(([a]) => s.world.axes[a]!.archetype.toLowerCase()),
-    tags: [...new Set(exp.steps.flatMap((st) => s.world.materials.find((m) => m.id === st.material)?.tags ?? []))],
+    tags: [...new Set(exp.steps.flatMap((st) => tags ? tags.get(st.material) ?? [] : s.world.materials.find((m) => m.id === st.material)?.tags ?? []))],
     sign: null, day: 0,
   };
 }
@@ -499,7 +506,7 @@ export function adaptRequest(s: RunState, r: Request): Adaptation | null {
   }
   if (r.needs.form) { a = { ...a, anyForm: true }; if (ok(a)) return a; }
   const free = applyAdaptation(r, a);
-  const reach = ringOutcomes(s).filter((o) => o.effect).map((o) => potionLike(s, o, o._exp));
+  const reach = ringOutcomes(s);
   const best = Math.max(0, ...reach.filter((p) => free.needs.anyOf.includes(p.effect as never)).map((p) => p.potency));
   if (best > 0) { a = { ...a, minPotency: Math.min(r.needs.minPotency, best) }; if (ok(a)) return a; }
   // Add the brewable effect with the strongest result (stable order for the same world), ward first
@@ -876,7 +883,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   for (const r of overdue) {
     r.status = "expired";
     const vs = s.villagers.find((v) => v.id === r.villager);
-    if (vs) { vs.trust += BALANCE.trustOverdue; vs.patience--; }
+    if (vs) { vs.trust = Math.max(-100, vs.trust + BALANCE.trustOverdue); vs.patience--; }
     const req = c?.requests.find((x) => x.id === r.request);
     if (req) { log(s, req.ifIgnored.text, "danger"); verpasst.push(req.ifIgnored.text); if (c) { lostNames.push(...verschwinden(s, c, req)); verpasst.push(...folgen(s, c, req)); } }
   }
@@ -910,6 +917,8 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     const house = Math.max(-1, ...s.villagers.filter((x) => !x.lost).map((x) => x.house));
     for (const v of s.villagers.filter((x) => x.house === house && !x.lost)) {
       v.lost = true;
+      // What they asked for ends with them, without blame (as in fort.ts): nobody is left to bring it to
+      for (const r of s.requests) if (r.villager === v.id && r.status === "open") r.status = "expired";
       const name = c?.villagers.find((x) => x.id === v.id)?.name ?? "Jemand";
       lostNames.push(name);
       log(s, `Das Haus am Rand ist im Nebel. ${name} ist fort, und schon jetzt fällt dir der Name schwer.`, "danger");
