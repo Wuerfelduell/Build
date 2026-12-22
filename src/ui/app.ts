@@ -55,6 +55,8 @@ export type Game = {
   paused: boolean;
   /** The keeper's life on a journey (it lasts from the gate and back), for the HUD. */
   leben?: { jetzt: number; max: number };
+  /** Open pages (welcome, morning report, help, a found page, the title …) that hold the time and the keeper; a count, so they can lie on top of each other. */
+  halte: number;
   /** Time speed (1, 2 or 4), T in the world. Real seconds times speed = game seconds. */
   speed: number;
   newRun(): void;
@@ -133,7 +135,7 @@ export class App {
       if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||(e.target instanceof HTMLElement && (e.target.closest("input,textarea,select,[contenteditable=true]"))))return;
       if(e.key.toLowerCase()==="t"){e.preventDefault();this.faster();return;}
       if(e.key.toLowerCase()==="z"){e.preventDefault();this.untilDawn();return;}
-      const t=TABS.find(([, ,key])=>key.toLowerCase()===e.key.toLowerCase())??(e.key.toLowerCase()==="v"?TABS[2]:undefined);
+      const t=TABS.find(([, ,key])=>key.toLowerCase()===e.key.toLowerCase())??(e.key.toLowerCase()==="v"?TABS.find(([b])=>b==="inventar"):undefined);
       if(t){e.preventDefault();this.open(t[0]);}
     });
     // Bei Texteingaben erhalten native Felder die Zeichen, nicht die Welt.

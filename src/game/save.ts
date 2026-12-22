@@ -4,8 +4,14 @@ import { SAVE_VERSION, type RunState } from "./run.ts";
 
 const KEY = "letzte-werkstatt:spielstand";
 
-export function saveRun(s: RunState, storage: Pick<Storage, "setItem"> = localStorage): void {
-  storage.setItem(KEY, JSON.stringify(s));
+/** False when the browser refuses (storage full or blocked): the game goes on, the caller says so. */
+export function saveRun(s: RunState, storage?: Pick<Storage, "setItem">): boolean {
+  try {
+    (storage ?? localStorage).setItem(KEY, JSON.stringify(s));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function loadRun(storage: Pick<Storage, "getItem"> = localStorage): RunState | null {

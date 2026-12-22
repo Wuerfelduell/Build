@@ -188,7 +188,10 @@ export class WeltSzene extends Phaser.Scene {
     for (const o of this.props) o.destroy();
     this.props = [];
     this.anim = [];
+    const alterBoden = this.ground?.texture.key;
     this.ground?.destroy();
+    // The painted ground is as big as the map (7 MB for the village): without this every change of place would keep one
+    if (alterBoden) this.textures.remove(alterBoden);
     for (const o of this.spotSprites) o.destroy();
     this.spotSprites = [];
     for (const n of this.npcs) n.sprite.destroy();
@@ -291,7 +294,12 @@ export class WeltSzene extends Phaser.Scene {
         m = this.add.text(0, 0, "!", { fontFamily: "\"Pixelify Sans\", Georgia, serif", fontStyle: "bold", fontSize: "10px", color: "#d9c56a", stroke: "#060907", strokeThickness: 3, resolution: 4 }).setOrigin(0.5, 1).setDepth(DEPTH.ui);
         this.marks.set(n.id, m);
       }
-      m.setText(n.id === ruf ? "!" : asks.has(n.id) ? "!" : odd.has(n.id) ? "?" : "+").setColor(n.id === ruf ? "#b9c8ff" : not.has(n.id) && !asks.has(n.id) ? "#e0705f" : urgent ? "#e0705f" : asks.has(n.id) ? "#d9c56a" : odd.has(n.id) ? "#8aa89b" : "#a7e3a0").setVisible(true);
+      const zeichen = n.id === ruf ? "!" : asks.has(n.id) ? "!" : odd.has(n.id) ? "?" : "+";
+      const farbe = n.id === ruf ? "#b9c8ff" : not.has(n.id) && !asks.has(n.id) ? "#e0705f" : urgent ? "#e0705f" : asks.has(n.id) ? "#d9c56a" : odd.has(n.id) ? "#8aa89b" : "#a7e3a0";
+      // A Text draws itself anew on every setColor: only when something changed
+      if (m.text !== zeichen) m.setText(zeichen);
+      if (m.style.color !== farbe) m.setColor(farbe);
+      m.setVisible(true);
       const bob = Math.sin(this.time.now / 300) * 1.2;
       if (n.sprite.visible) m.setPosition(n.sprite.x, n.sprite.y - n.sprite.displayHeight - 1 + bob);
       else m.setPosition((n.home.x + 0.5) * TILE, (n.home.y - 1) * TILE + bob);
@@ -794,10 +802,15 @@ export class WeltSzene extends Phaser.Scene {
     const passable = (t: number, x: number, y: number) => !SOLID.has(t) && t !== T.nebel && !this.inVillageFog(x, y);
     let target = { x: tx, y: ty };
     const spot = this.karte.spots.find((s) => Math.abs(s.x - tx) <= 0 && Math.abs(s.y - ty) <= 1) ?? null;
+    // A person walking about: go to them and talk
+    const wer = spot ? null : this.npcs.find((n) => n.sprite.visible && Math.abs(n.sprite.x - ptr.worldX) < TILE * 0.7 && ptr.worldY < n.sprite.y + 4 && ptr.worldY > n.sprite.y - n.sprite.displayHeight - 4) ?? null;
     if (spot) target = { x: spot.x, y: spot.y };
+    else if (wer) target = { x: Math.floor(wer.sprite.x / TILE), y: Math.floor((wer.sprite.y - 3) / TILE) };
     if (!passable(tileAt(this.karte, target.x, target.y), target.x, target.y) && !spot) return;
     p.path = findPath(this.karte, from, target, passable);
-    (p as Player & { goal?: Spot | null }).goal = spot;
+    (p as Player & { goal?: Spot | null }).goal = spot ?? wer?.home ?? null;
+    // Already standing there: nothing to walk, use it at once
+    if (!p.path.length && (spot || wer) && from.x === target.x && from.y === target.y) this.arrive(p);
   }
 
   private arrive(p: Player) {

@@ -183,9 +183,12 @@ export function willkommen(g: Game) {
   ]);
 }
 
+/** Closes the open help page (H again), null while there is none. */
+let hilfeZu: (() => void) | null = null;
+
 export function hilfe(g: Game) {
-  if (document.querySelector(".hilfe")) { document.querySelector(".hilfe")!.remove(); return; }
-  seite(g, "Hilfe", [
+  if (hilfeZu) { hilfeZu(); return; }
+  hilfeZu = seite(g, "Hilfe", [
     "Gehen: WASD oder Pfeiltasten, oder hinklicken. Benutzen: E (oder auf den Ort klicken).",
     "Bücher: N Notizbuch · Q Anliegen · L Leute · M Blätter des Meisters · I Inventar · P Protokoll · Esc schließt.",
     "Leute: E bei jemandem öffnet ein Gespräch. Rede jeden Tag, hilf ihnen, und sieh hin, was sie zu welcher Stunde tun (? über dem Kopf). Wer dir vertraut, erzählt mehr und bringt dir etwas (+).",
@@ -200,7 +203,7 @@ export function hilfe(g: Game) {
     "Zeichen lernen: Gib ein Fläschchen mit Zeichen einer Person, deren Leiden passen könnte. Wirkt es, weißt du, was das Zeichen bedeutet.",
     "Nebel: steigt jede Nacht um 1, mehr für abgelaufene Anliegen. Jede Laterne, die nachts hält, senkt ihn um 1. Halten genug, öffnet sich der nächste Ring.",
     "Der Leitfaden oben links sagt dir immer den nächsten sinnvollen Schritt. G klappt ihn ein.",
-  ].map(stichwort), "hilfe", "Schließen");
+  ].map(stichwort), "hilfe", "Schließen", () => { hilfeZu = null; });
 }
 
 /** Help lines read as a list: the short word before the first colon becomes a heading in the margin. */
@@ -210,12 +213,19 @@ function stichwort(line: string): string | Node {
   return h("p", "stichwort", h("strong", "", line.slice(0, i)), h("span", "", line.slice(i + 2)));
 }
 
-export function seite(g: Game, title: string, lines: (string | Node)[], cls = "", okText = "Los geht's", after?: () => void) {
-  const wasPaused = g.paused;
-  g.paused = true;
+export function seite(g: Game, title: string, lines: (string | Node)[], cls = "", okText = "Los geht's", after?: () => void): () => void {
+  g.halte++;
   const root = h("div", `seite ${cls}`);
-  const close = () => { root.remove(); g.paused = wasPaused; window.removeEventListener("keydown", esc, true); after?.(); };
-  const esc = (e: KeyboardEvent) => { if (e.key === "Escape" || e.key === "Enter") { e.preventDefault(); e.stopPropagation(); close(); } };
+  let zu = false;
+  const close = () => { if (zu) return; zu = true; root.remove(); g.halte--; window.removeEventListener("keydown", esc, true); after?.(); };
+  // Pages can lie on top of each other: one key press closes only the top one (and a held key none)
+  const esc = (e: KeyboardEvent) => {
+    if (e.key !== "Escape" && e.key !== "Enter") return;
+    if ([...document.querySelectorAll(".seite")].at(-1) !== root) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (!e.repeat) close();
+  };
   window.addEventListener("keydown", esc, true);
   const ok = button(okText, close, { cls: "primary" });
   root.append(h("section", "seite-page", h("h2", "", title), ...lines.map((l) => typeof l === "string" ? h("p", "", l) : l), ok));
@@ -224,4 +234,5 @@ export function seite(g: Game, title: string, lines: (string | Node)[], cls = ""
   root.addEventListener("click", (e) => { if (e.target === root) close(); });
   document.body.append(root);
   ok.focus({ preventScroll: true });
+  return close;
 }

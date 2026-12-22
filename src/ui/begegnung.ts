@@ -17,8 +17,7 @@ export type BegegnungUi = {
 export function begegnungsSeite(o: BegegnungUi) {
   const { g, slot } = o, b = begegnungAn(g.s, slot);
   if (!b) return;
-  const wasPaused = g.paused;
-  g.paused = true;
+  g.halte++;
   const name = nebelName(g.s, g.c, `${g.s.journey?.weg}-${slot.art}${slot.index}`);
   const root = h("div", "seite begegnung"), page = h("section", "seite-page");
   root.setAttribute("role", "dialog");
@@ -58,7 +57,7 @@ export function begegnungsSeite(o: BegegnungUi) {
     const schliessen = () => {
       root.remove();
       window.removeEventListener("keydown", keys, true);
-      g.paused = wasPaused;
+      g.halte--;
       o.ende(e);
     };
     taste = (n) => { if (n <= 0) schliessen(); };
