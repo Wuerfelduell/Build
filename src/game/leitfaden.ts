@@ -3,7 +3,7 @@
 import { BALANCE } from "./balance.ts";
 import { conditions, day, lampTest, phase, villagerOf, type RunState } from "./run.ts";
 import type { GameContent } from "./content.ts";
-import { lampenNoetig, lampenRing, nebelOf, nebelRuhig } from "./nebel.ts";
+import { lampenNoetig, lampenRing, naechteNoetig, nebelOf, nebelRuhig, ringNaechte } from "./nebel.ts";
 import { GRENZE_ID } from "./journey.ts";
 import { NEBEL } from "./nebel-werte.ts";
 import { meisterBrennt, zettelAktiv, zettelFlasche, zettelText } from "./einstieg.ts";
@@ -41,8 +41,9 @@ function ziel(s: RunState): string {
   if (n.epilog) return "Letzthof ist frei. Spiel weiter, so lange du magst.";
   const target = lampenRing(s);
   if (target >= 4) return `Halte die Nebelgrenze: ${lampenNoetig(4)} Grenzlaternen müssen halten.`;
-  if (s.ring >= 3) return n.grenze === "zu" ? `Halte Ring 3: ${lampenNoetig(3)} Laternen an seiner Front.` : "Geh durchs Tor zur Nebelgrenze.";
-  return `Öffne Ring ${s.ring + 1}: ${lampenNoetig(target)} Laternen müssen in einer Nacht halten (${front(s)}/${lampenNoetig(target)} brennen).`;
+  const naechte = naechteNoetig(target), folge = naechte > 1 ? `, ${naechte} Nächte in Folge (${ringNaechte(s)}/${naechte})` : "";
+  if (s.ring >= 3) return n.grenze === "zu" ? `Halte Ring 3: ${lampenNoetig(3)} Laternen an seiner Front${folge}.` : "Geh durchs Tor zur Nebelgrenze.";
+  return `Öffne Ring ${s.ring + 1}: ${lampenNoetig(target)} Laternen müssen ${naechte > 1 ? `halten${folge}` : "in einer Nacht halten"}. Es ${front(s) === 1 ? "brennt" : "brennen"} ${front(s)}.`;
 }
 
 /** The single most useful next step. `where` is where the keeper stands. */

@@ -892,5 +892,111 @@
         "bewohner:wendelin-faehr"
       ]
     }
+  },
+  {
+    "id": "der-fleck-zieht-um",
+    "domain": "water",
+    "ring": 1,
+    "symptoms": [
+      "Den Fleck, den hab ich dem Holzfäller aus dem Hemd gerieben. Jetzt sitzt er auf meinem Unterarm und will zum Ellbogen.",
+      "Das Hemd, das ist sauber. Ich bin's nicht mehr. Der Weinfleck geht mir den Arm hinauf, jeden Tag um einen Knopf weiter.",
+      "Rausgegangen ist der Fleck schon. Nur hat er sich gleich was Neues zum Sitzen gesucht, und das bin ich."
+    ],
+    "details": [
+      "Wenn ich die Hand ins Wasser halte, schwimmt er obenauf und wartet, bis ich fertig bin.",
+      "Gestern, da hab ich ihn an ein Handtuch abgegeben. In der Früh lag das Handtuch auf meinem Gesicht.",
+      "Der riecht nach keinem Wein. Der riecht nach dem, der das Hemd vorher angehabt hat."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "sever",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "ash",
+        "clues": [
+          "Mit Asche, da hab ich's schon versucht. Von der wird er satt und breit."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Der Fleck hat Elsbeths Hals erreicht. Sie trägt jetzt einen Kragen, auch beim Waschen, und wer ihr nahe kommt, riecht einen fremden Mann."
+    },
+    "outcomes": {
+      "purge": "Der Fleck läuft Elsbeth über das Handgelenk in den Zuber und bleibt dort als Haut auf dem Wasser. Sie schöpft ihn ab und hängt ihn zum Trocknen. Als Putzlumpen taugt er.",
+      "sever": "Er löst sich am Rand und fällt ihr vom Arm wie nasses Laub. Darunter ist die Haut so weiß, dass sie seither im Dunkeln weiß, wo ihre Hand ist.",
+      "reveal": "Im Fleck steht eine Hemdgröße. Sie passt nicht zu Jost, eher zu zweien von ihm. Elsbeth näht den Kragen enger, da wird der Arm blass und still.",
+      "ward": "Der Fleck kommt bis zum Ellbogen und dreht um. Er sitzt jetzt auf dem Waschbrett. Elsbeth rubbelt jeden Morgen einmal darüber, damit er nicht auf Gedanken kommt."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:elsbeth-reiter"
+      ]
+    }
+  },
+  {
+    "id": "die-pfuetze-unter-dem-gesellen",
+    "domain": "water",
+    "ring": 2,
+    "symptoms": [
+      "Wo ich steh, wird's nass. Um meine Stiefel, Meister: In der Pfütze siehst du ein Dach, und hier drin ist gar kein Dach nass.",
+      "Ich setz einen Pfennig, dass du unter mir gleich ein Mühlrad siehst. Schau in die Lache. Siehst du's? Her mit dem Pfennig.",
+      "Seit ich zum letzten Mal unten war, geht das Wasser mit mir mit. Im Karren steht's mir nachts bis an die Knie."
+    ],
+    "details": [
+      "In der Pfütze ist Licht an. Bei uns in der Mühle war das Fenster nie so hell.",
+      "Ich hab einen Kiesel reingeworfen. Er ist lang gefallen, dann hat's auf ein Blech geschlagen.",
+      "Die Haas will Bodengeld von mir, weil ihr die Dielen aufquellen. Die Dielen riechen nach Mehl."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "repel",
+        "ward",
+        "anchor"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Bloß nichts Flüssiges. Nass bin ich selber, da halt ich jede Wette."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Ulrich ist beim Einschlafen in seine eigene Pfütze gerutscht. Man hat ihn an den Haaren wieder herausgezogen. Er war weiß von oben bis unten, vom Mehl."
+    },
+    "outcomes": {
+      "seal": "Die Pfütze zieht sich zu wie ein Auge. Ulrich stampft dreimal auf, es klingt hohl. Er wettet mit keinem darüber, was darunter ist.",
+      "repel": "Das Wasser läuft vor ihm davon, in jede Ecke, unter jede Tür. Im Brunnen geht er seither auf Nummer sicher und schickt andere.",
+      "ward": "Um seine Stiefel bleibt ein trockener Rand. Dahinter glänzt es noch, wenn er lang steht. Also steht er nicht mehr lang.",
+      "anchor": "Die Pfütze bleibt, wo sie zuletzt war, mitten in der Schänke. Gerlinde hat einen Stuhl daneben gestellt und nimmt Eintritt. Ab und zu sieht man unten einen gehen."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ulrich-karg"
+      ]
+    }
   }
 ]

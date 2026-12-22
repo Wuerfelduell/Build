@@ -18,7 +18,7 @@ import { zaehle } from "./statistik.ts";
 import { STATIONEN } from "./stationen.ts";
 import { gatherMinutesOf, lampNightsExtra, sourceMaxOf, sourceRefillOf } from "./ausbau.ts";
 import { lerneAusFehlschlag, meistersErbe, ringZettel, zettelErgaenzen, type NachtBericht, type Zettel } from "./einstieg.ts";
-import { blockiert, grenzeNacht, grenzeRuft, lampHoldsTonight, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
+import { blockiert, grenzeNacht, grenzeRuft, naechteNoetig, nebelOf, lampHoldsTonight, lampStaerke, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
 
 export const SAVE_VERSION = 5;
 
@@ -120,6 +120,8 @@ export type RunState = {
   faeden?: string[];
   /** Day of the last night sign (gespraech.ts nachtZeichen). */
   zeichenTag?: number;
+  /** Today's sign, waiting for the hour its sentence names. */
+  zeichen?: { readonly text: string; readonly phase: Phase };
   /** Day of the last evening visit check (gespraech.ts besuch). */
   besuchTag?: number;
   /** Der Ruf: a sleeper walking to the fog edge tonight (gespraech.ts nachtRuf), and the day of the last check. */
@@ -166,6 +168,8 @@ export function log(s: RunState, text: string, kind: LogEntry["kind"] = "info"):
   if (s.log.length > 300) s.log.splice(0, s.log.length - 300);
 }
 
+/** Log entries written after `letzter` (the log is cut at 300 entries, so counting its length would miss them in a long run). */
+export const logSeit = (s: RunState, letzter: LogEntry | undefined): LogEntry[] => s.log.slice(letzter ? s.log.lastIndexOf(letzter) + 1 : 0);
 export const phase = (s: RunState): Phase => phaseOf(s.time);
 export const day = (s: RunState): number => dayOf(s.time);
 export const matName = (s: RunState, id: string) => s.world.materials.find((m) => m.id === id)?.name ?? id;
@@ -174,6 +178,7 @@ export const villagerOf = (c: GameContent, id: string) => c.villagers.find((v) =
 // ---------- New run ----------
 
 export function newRun(seed: string, content: GameContent, opts: { world?: World; ohneErbe?: boolean } = {}): RunState {
+  inhalt = content;
   const world = opts.world ?? generateCheckedWorld(seed).world;
   const start = world.materials.filter((m) => m.ring === 0);
   const s: RunState = {
@@ -393,21 +398,36 @@ export function offerRequest(s: RunState, c: GameContent): ActiveRequest | null 
     if (a.maxAge !== undefined && v.age > a.maxAge) return false;
     return a.trades?.length ? a.trades.includes(v.trade) : v.domains.includes(r.domain);
   };
-  let candidates = rng.shuffle(c.requests.filter((r) => r.ring <= s.ring && !taken.has(r.id) && chainOpen(s, c, r) && (solvable(s, r) || !!r.reveals?.length || erstePfad(r))));
+  const mix = BALANCE.requestMix;
+  // Who would bring it: the person with the fewest requests so far (none if the ones named in it are not here)
+  const asker = (r: Request) => {
+    const own = alive.filter((v) => fits(r, v));
+    const pool = own.length ? own : r.askers.villagers?.length ? [] : alive.filter((x) => x.domains.includes(r.domain)).length ? alive.filter((x) => x.domains.includes(r.domain)) : alive;
+    if (!pool.length) return null;
+    const load = (v: Villager) => s.requests.reduce((n, x) => n + (x.villager === v.id ? (x.status === "open" ? mix.askerOpen : 0) + mix.askerBefore : 0), 0);
+    const least = Math.min(...pool.map(load));
+    return rng.pick(pool.filter((v) => load(v) === least));
+  };
+  const last = s.requests.at(-1), lastDomain = last && c.requests.find((r) => r.id === last.request)?.domain;
+  const score = (r: Request, v: Villager) => {
+    const theirs = s.requests.filter((x) => x.villager === v.id);
+    return rng.next() + theirs.filter((x) => x.status === "open").length * mix.askerOpen + Math.min(4, theirs.length) * mix.askerBefore
+      + (r.domain === lastDomain ? mix.sameDomain : 0) + (s.ring > 0 && r.ring === s.ring ? mix.newestRing : 0)
+      + (r.after?.length ? mix.chain : 0) + (v.ring > 0 && !theirs.length ? mix.newcomer : 0);
+  };
+  /** Best mix first: other people, other troubles, the newest ring, chains that go on. */
+  const gemischt = (rs: readonly Request[]) => rs.flatMap((r) => { const v = asker(r); return v ? [{ r, v, n: score(r, v) }] : []; }).sort((a, b) => a.n - b.n || a.r.id.localeCompare(b.r.id));
+  let candidates = gemischt(c.requests.filter((r) => r.ring <= s.ring && !taken.has(r.id) && chainOpen(s, c, r) && (solvable(s, r) || !!r.reveals?.length || erstePfad(r))));
   // First days: from day reiseAbTag on, the first path into the fog (and its first fight) comes before anything else
   if (day(s) >= BALANCE.einstieg.reiseAbTag && !s.requests.some((x) => c.requests.find((r) => r.id === x.request)?.journey)) {
-    candidates = [...candidates.filter((r) => r.journey), ...candidates.filter((r) => !r.journey)];
+    candidates = [...candidates.filter((x) => x.r.journey), ...candidates.filter((x) => !x.r.journey)];
   }
   // Plain requests come back once every fresh one is taken, so a slow keeper never runs out of work (no story, no paths)
   const chained = new Set(c.requests.flatMap((r) => r.after ?? []));
   const lastDay = (id: string) => Math.max(...s.requests.filter((x) => x.request === id).map((x) => x.day));
-  const again = candidates.length ? [] : rng.shuffle(c.requests.filter((r) => r.ring <= s.ring && taken.has(r.id) && !r.journey && !r.reveals?.length && !r.after?.length && !chained.has(r.id)
+  if (!candidates.length) candidates = gemischt(c.requests.filter((r) => r.ring <= s.ring && taken.has(r.id) && !r.journey && !r.reveals?.length && !r.after?.length && !chained.has(r.id)
     && !s.requests.some((x) => x.request === r.id && x.status === "open") && day(s) - lastDay(r.id) >= BALANCE.repeatAfterDays && solvable(s, r)));
-  if (!candidates.length) candidates = again;
-  for (const r of candidates) {
-    const askers = alive.filter((v) => fits(r, v));
-    const v = askers.length ? rng.pick(askers) : alive.find((x) => x.domains.includes(r.domain)) ?? (alive.length ? rng.pick(alive) : null);
-    if (!v) continue;
+  for (const { r, v } of candidates) {
     const symptom = rng.pick(r.symptoms);
     const stance = v.problemHonesty === "often" ? "lying" : v.problemHonesty === "sometimes" && rng.chance(0.5) ? "hiding" : "honest";
     const line = speak(s, c, v, "bring_problem", { Symptom: symptom }, stance) ?? symptom;
@@ -480,14 +500,18 @@ export function adaptRequest(s: RunState, r: Request): Adaptation | null {
 
 /**
  * Story chains (`after`): a request waits for its predecessors. One is over when it was done, failed or ran out,
- * or when it never came up although its ring has passed (not solvable in this world): a chain never stalls.
+ * or when it never came up although its ring has passed (not solvable in this world), or when everyone who could
+ * bring it is gone in the fog: a chain never stalls.
  */
 export function chainOpen(s: RunState, c: GameContent, r: Request): boolean {
   return (r.after ?? []).every((id) => {
     const ar = s.requests.find((x) => x.request === id);
     if (ar) return ar.status !== "open";
     const p = c.requests.find((x) => x.id === id);
-    return !p || (p.ring < s.ring && !solvable(s, p) && !p.reveals?.length);
+    if (!p) return true;
+    const names = p.askers.villagers ?? [];
+    if (names.length && names.every((n) => s.villagers.some((x) => x.id === n && (x.lost || x.patience <= 0)))) return true;
+    return p.ring < s.ring && !solvable(s, p) && !p.reveals?.length;
   });
 }
 
@@ -726,13 +750,24 @@ export function sellPotions(s: RunState, ids: readonly number[]): number {
   return coins;
 }
 
+/**
+ * Can this vessel be bought: "bar" (paid at once), "kredit" (written on the slate: coins go below 0 and every later coin
+ * pays it off) or null. A new front can need a new vessel, and a keeper who spent the ring's gift must not be stuck.
+ */
+export function vesselKauf(s: RunState, id: string): "bar" | "kredit" | null {
+  const v = vesselById(id);
+  if (s.vessels.includes(id) || v.ring > s.ring) return null;
+  if (s.coins >= v.price) return "bar";
+  return s.coins >= 0 && s.coins - v.price >= -BALANCE.creditMax ? "kredit" : null;
+}
+
 export function buyVessel(s: RunState, id: string): boolean {
   if (blockiert(s, "kraemer")) return false;
-  const v = vesselById(id);
-  if (s.vessels.includes(id) || v.ring > s.ring || s.coins < v.price) return false;
+  const v = vesselById(id), art = vesselKauf(s, id);
+  if (!art) return false;
   s.coins -= v.price;
   s.vessels.push(id);
-  log(s, `Neues Gefäß: ${v.name}.`, "win");
+  log(s, art === "bar" ? `Neues Gefäß: ${v.name}.` : `Neues Gefäß: ${v.name}. Der Krämer schreibt ${-s.coins} ${s.coins === -1 ? "Münze" : "Münzen"} an.`, "win");
   return true;
 }
 
@@ -751,7 +786,10 @@ export function lightLamp(s: RunState, potionId: number, frame: string): { ok: b
   s.potions = s.potions.filter((x) => x !== p);
   zaehle(s, "potionsUsed");
   zaehle(s, "lampsLit");
-  const lamp: Lamp = { id: s.nextId++, ring: lampenRing(s), frame, fuel: p, nightsLeft: BALANCE.lampNightsBase + p.potency * BALANCE.lampNightsPerPotency + lampNightsExtra(s), lastNight: null };
+  // A lamp burns by its strength at night. By the bottle's own (brewed at noon it may show no sign at all) a fuel that
+  // holds could burn a night too short, and the front would stay one lamp short for good.
+  const staerke = Math.max(p.potency, lampStaerke(s, p, frame, conditions(s)));
+  const lamp: Lamp = { id: s.nextId++, ring: lampenRing(s), frame, fuel: p, nightsLeft: BALANCE.lampNightsBase + staerke * BALANCE.lampNightsPerPotency + lampNightsExtra(s), lastNight: null };
   s.lamps.push(lamp);
   const ok = lampTest(s, p, frame);
   log(s, ok ? "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht." : "Die Laterne flackert. Ob sie die Nacht übersteht?", ok ? "win" : "fog");
@@ -761,8 +799,13 @@ export function lightLamp(s: RunState, potionId: number, frame: string): { ok: b
 
 // ---------- Time ----------
 
+/** The content last played with: brewing or gathering across dawn passes none, but settlers and requests must still come. */
+let inhalt: GameContent | null = null;
+
 /** Advance the clock; phase changes fire their events (dawn: night resolves, new day). */
 export function advance(s: RunState, seconds: number, c: GameContent | null): void {
+  if (c) inhalt = c;
+  else c = inhalt;
   let left = seconds;
   while (left > 0 && !s.lost) {
     const before = phase(s);
@@ -781,20 +824,37 @@ function onPhase(s: RunState, ph: Phase, newDay: boolean, c: GameContent | null)
   if (ph === "dawn" && newDay) resolveNight(s, c);
 }
 
-/** Settlers of the current ring come out of the fog and take a house at the edge (content tier "settler"). */
-export function settle(s: RunState, c: GameContent): void {
-  for (const v of c.villagers.filter((x) => x.ring > 0 && x.ring <= s.ring && !s.villagers.some((y) => y.id === x.id))) {
+/** Settlers of the open rings who are still on their way, in the order they come (inner rings first). */
+export function unterwegs(s: RunState, c: GameContent): Villager[] {
+  return c.villagers.filter((x) => x.ring > 0 && x.ring <= s.ring && !s.villagers.some((y) => y.id === x.id)).sort((a, b) => a.ring - b.ring);
+}
+
+/**
+ * Settlers come out of the fog and take a house at the edge (content tier "settler"): `n` of those on their way, or
+ * the ones given. Returns their names.
+ */
+export function settle(s: RunState, c: GameContent, who: number | readonly Villager[] = Infinity): string[] {
+  const kommen = typeof who === "number" ? unterwegs(s, c).slice(0, who) : who;
+  for (const v of kommen) {
     s.villagers.push({ id: v.id, trust: v.trust, patience: v.patience, lost: false, house: s.villagers.length });
     const line = speak(s, c, v, "arrival", {});
     log(s, `Jemand kommt aus dem Nebel: ${v.name}, ${v.trade}.${line ? ` „${line}“` : ""}`, "voice");
   }
+  return kommen.map((v) => v.name);
 }
 
 export function resolveNight(s: RunState, c: GameContent | null): void {
-  const d = day(s);
+  const d = day(s), nebel = nebelOf(s);
   digUp(s);
   const fogBefore = s.fog, callsBefore = s.fogCalls, backfiresBefore = s.backfires;
-  const lostNames: string[] = [];
+  const lostNames: string[] = [], neue: string[] = [];
+  const zungen: string[] = [], ankunft: string[] = [], bitten: string[] = [], verpasst: string[] = [], grenze: string[] = [], zettel: string[] = [];
+  /** Runs one part of the dawn and keeps what it wrote into the log, so the morning report can say it in full. */
+  const mitschreiben = <X>(wohin: string[], teil: () => X): X => {
+    const letzter = s.log.at(-1), r = teil();
+    wohin.push(...logSeit(s, letzter).filter((e) => e.kind !== "info").map((e) => e.text));
+    return r;
+  };
   let ringOpened: number | null = null;
   const overdue = s.requests.filter((r) => r.status === "open" && r.deadline !== null && r.deadline < d);
   for (const r of overdue) {
@@ -802,7 +862,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     const vs = s.villagers.find((v) => v.id === r.villager);
     if (vs) { vs.trust += BALANCE.trustOverdue; vs.patience--; }
     const req = c?.requests.find((x) => x.id === r.request);
-    if (req) log(s, req.ifIgnored.text, "danger");
+    if (req) { log(s, req.ifIgnored.text, "danger"); verpasst.push(req.ifIgnored.text); }
   }
   // Every lamp is tested against the front of the ring it was lit for; all working ones push the fog back,
   // but only those on the current front count toward opening the next ring (or holding the border)
@@ -819,7 +879,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   if (out.length) log(s, `${out.length === 1 ? "Eine Laterne ist" : `${out.length} Laternen sind`} heruntergebrannt.`, "fog");
   s.lamps = s.lamps.filter((l) => l.nightsLeft > 0);
   const burnedOut = out.length;
-  const tongues = nebelNacht(s, d);
+  const tongues = mitschreiben(zungen, () => nebelNacht(s, d));
   const creep = tongues + BALANCE.fogBase + overdue.length * BALANCE.fogPerOverdue + s.fogCalls * BALANCE.fogPerCall + s.backfires * BALANCE.fogPerBackfire + working * BALANCE.fogPerLamp;
   // After the win the fog stays quiet (Seb: epilogue, then play on if you like)
   const delta = nebelRuhig(s) ? Math.min(0, creep) : creep;
@@ -830,7 +890,8 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   // Houses at the edge are swallowed; their people are forgotten (MAGIC.md 16.5)
   const shouldBeLost = Math.floor(s.fog / BALANCE.fogLevelsPerHouse) - 1;
   while (s.housesLost < shouldBeLost) {
-    const house = s.villagers.length - 1 - s.housesLost;
+    // The outermost house that still stands (settlers keep moving in, so counting back from the last one would skip some)
+    const house = Math.max(-1, ...s.villagers.filter((x) => !x.lost).map((x) => x.house));
     for (const v of s.villagers.filter((x) => x.house === house && !x.lost)) {
       v.lost = true;
       const name = c?.villagers.find((x) => x.id === v.id)?.name ?? "Jemand";
@@ -849,7 +910,8 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   if (nebelRuhig(s)) teile.splice(0, teile.length);
   const bericht = (): NachtBericht => ({
     day: d, fogBefore, fogAfter: s.fog, teile, lampsHeld: working, lampsFlickered: s.lampNights.filter((n) => n.day === d - 1 && !n.held).length,
-    burnedOut, lost: lostNames, ringOpened, expired: overdue.length,
+    burnedOut, lost: lostNames, ringOpened, expired: overdue.length, neue, ankunft, bitten, zungen, verpasst, grenze, zettel,
+    front: { ring: target, held: front, need: lampenNoetig(target), nights: nebel.ringNaechte ?? 0 },
   });
   s.nacht = bericht();
   if (s.fog >= BALANCE.fogLossLevel) {
@@ -859,11 +921,16 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   }
   // Ring opens when enough lamps hold its front (17.2)
   // The next ring opens only once the world has been checked that far (rings 1-3 are checked in the background)
-  const enough = front >= lampenNoetig(target);
+  // and has held for that many nights in a row (from ring 1 on more than one, NEBEL.naechteFuerRing)
+  const held = front >= lampenNoetig(target);
+  if (target <= 3) nebel.ringNaechte = held ? (nebel.ringNaechte ?? 0) + 1 : 0;
+  const enough = held && (target > 3 || nebel.ringNaechte! >= naechteNoetig(target));
+  if (held && !enough) log(s, `Die Front hält: ${nebel.ringNaechte} von ${naechteNoetig(target)} Nächten in Folge. Noch ${naechteNoetig(target) - nebel.ringNaechte! === 1 ? "eine Nacht" : `${naechteNoetig(target) - nebel.ringNaechte!} Nächte`}, dann gibt der Nebel nach.`, "win");
   if (enough && s.ring < 3 && (s.world.meta.checked ?? 0) <= s.ring) {
     log(s, "Die Laternen halten. Hinter dem Nebel ist noch nichts zu erkennen. Morgen vielleicht.", "fog");
   } else if (enough && s.ring < 3) {
     s.ring++;
+    nebel.ringNaechte = 0;
     ringOpened = s.ring;
     if (s.fog > 0) teile.push({ text: `Ring ${s.ring} öffnet sich`, n: -Math.min(s.fog, BALANCE.ringOpenRelief) });
     s.fog = Math.max(0, s.fog - BALANCE.ringOpenRelief);
@@ -888,13 +955,15 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
       ].filter(Boolean);
       if (teileNeu.length) log(s, `Ring ${s.ring}: ${teileNeu.join(" ")}`, "win");
     }
-    if (c) settle(s, c);
-    ringZettel(s, c?.villagers.find((v) => v.ring === s.ring)?.name ?? null);
+    // The first of the new ring comes at once, with the note; the others follow over the next days
+    const erster = c?.villagers.find((v) => v.ring === s.ring);
+    if (c && erster && !s.villagers.some((v) => v.id === erster.id)) neue.push(...mitschreiben(ankunft, () => settle(s, c, [erster])));
+    mitschreiben(zettel, () => ringZettel(s, erster?.name ?? null));
     const gift = BALANCE.ringGiftCoins[s.ring] ?? 0;
     if (gift) { s.coins += gift; log(s, `Die Leute legen zusammen, damit du dir neues Werkzeug kaufen kannst (${gift} Münzen).`, "win"); }
     s.achievements.push("ring");
-  } else if (enough && s.ring === 3 && target === 3) grenzeRuft(s);
-  grenzeNacht(s, target === 4 ? front : 0);
+  } else if (enough && s.ring === 3 && target === 3) mitschreiben(grenze, () => grenzeRuft(s));
+  mitschreiben(grenze, () => grenzeNacht(s, target === 4 ? front : 0));
   // Morning: sources refill, new request, garden
   for (const k of Object.keys(s.sources)) s.sources[k] = Math.min(sourceMaxOf(s), (s.sources[k] ?? 0) + sourceRefillOf(s));
   // No plant is ever lost for good: one with no seed left and nothing growing sprouts again by the fence
@@ -902,7 +971,11 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     if ((s.stock[m.id] ?? 0) === 0 && !s.beds.some((b) => b.material === m.id)) { s.stock[m.id] = 1; log(s, `Am Zaun wächst ein Schössling: ${m.name}.`, "info"); }
   }
   s.weather = wetterAm(s, d);
-  if (c) for (let i = 0; i < BALANCE.requestsPerDawn; i++) offerRequest(s, c);
+  if (c && ringOpened === null) neue.push(...mitschreiben(ankunft, () => settle(s, c, unterwegs(s, c).length >= BALANCE.settlersTwoFrom ? 2 : 1)));
+  if (c) mitschreiben(bitten, () => {
+    for (let i = 0; i < BALANCE.requestsPerDawn; i++) offerRequest(s, c);
+    if (s.ring >= 1 && s.requests.filter((r) => r.status === "open").length <= BALANCE.secondRequestUpTo) offerRequest(s, c);
+  });
   s.nacht = bericht();
   log(s, `Tag ${d}. ${({ clear: "Klarer Himmel.", rain: "Es regnet.", mist: "Dunst liegt über den Feldern.", frost: "Frost auf den Fenstern.", storm: "Sturm." } as const)[s.weather]}`, "info");
 }

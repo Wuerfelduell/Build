@@ -36,7 +36,16 @@ describe("Nebelzungen", () => {
     expect(z).toBeTruthy();
     expect(blockiert(s, z.ort)).toBeTruthy();
     const want = z.art === "zehrt" ? 0 : z.art === "ruft" ? NEBEL.zungeRuftNebel : NEBEL.zungeNebelProNacht;
-    expect(nebelNacht(s, 99)).toBeGreaterThanOrEqual(want);
+    expect(nebelNacht(s, z.day + 1)).toBeGreaterThanOrEqual(want);
+  });
+  it("let go by themselves after a few nights, so a used-up cure never locks a place for good", () => {
+    const s = newRun("TEST-1", content, { world });
+    const n = nebelOf(s);
+    n.zungen.push({ id: 900, ort: "brunnen", effect: "ward", potency: 1, day: 10, art: "liegt" });
+    nebelNacht(s, 10 + NEBEL.zungeNaechteMax);
+    expect(n.zungen.some((z) => z.id === 900)).toBe(true);
+    nebelNacht(s, 11 + NEBEL.zungeNaechteMax);
+    expect(n.zungen.some((z) => z.id === 900)).toBe(false);
   });
   it("gnawing tongues take from their place, calling ones raise the fog more", () => {
     const s = newRun("TEST-1", content, { world, ohneErbe: true });
@@ -44,13 +53,13 @@ describe("Nebelzungen", () => {
     s.sources = Object.fromEntries(Object.keys(s.sources).map((k) => [k, 4]));
     s.lamps.push({ id: 900, ring: 0, frame: "clay", fuel: {} as never, nightsLeft: 4, lastNight: null });
     const n = nebelOf(s);
-    n.zungen.push({ id: 901, ort: "kraemer", effect: "ward", potency: 1, day: 1, art: "zehrt" }, { id: 902, ort: "brunnen", effect: "ward", potency: 1, day: 1, art: "zehrt" });
+    n.zungen.push({ id: 901, ort: "kraemer", effect: "ward", potency: 1, day: 50, art: "zehrt" }, { id: 902, ort: "brunnen", effect: "ward", potency: 1, day: 50, art: "zehrt" });
     expect(nebelNacht(s, 50)).toBe(0);
     expect(s.coins).toBe(5 - NEBEL.zehrtMuenzen);
     expect(Object.values(s.sources).every((v) => v === 4 - NEBEL.zehrtQuelle)).toBe(true);
-    n.zungen = [{ id: 903, ort: "laterne", effect: "ward", potency: 1, day: 1, art: "ruft" }];
+    n.zungen = [{ id: 903, ort: "laterne", effect: "ward", potency: 1, day: 51, art: "ruft" }];
     expect(nebelNacht(s, 51)).toBe(NEBEL.zungeRuftNebel);
-    n.zungen = [{ id: 904, ort: "laterne", effect: "ward", potency: 1, day: 1, art: "zehrt" }];
+    n.zungen = [{ id: 904, ort: "laterne", effect: "ward", potency: 1, day: 52, art: "zehrt" }];
     nebelNacht(s, 52);
     expect(s.lamps[0]!.nightsLeft).toBe(4 - NEBEL.zehrtLaterne);
   });

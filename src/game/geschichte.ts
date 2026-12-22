@@ -146,7 +146,7 @@ export function blattGeben(s: RunState, villagerId: string): Seite | null {
 
 /**
  * Tonight's dream, asked once per night (the morning report calls it): one not dreamt yet, of an open ring, when the
- * fog stood at least at its `nebelAb`. Not every night: BALANCE.geschichte.traumChance.
+ * fog stood at least at its `nebelAb` (minus traumNaeher per day of the run). Not every night: BALANCE.geschichte.traumChance.
  */
 export function traumDerNacht(s: RunState, nacht: number, nebel = s.fog): Traum | null {
   const g = geschichteOf(s);
@@ -155,7 +155,9 @@ export function traumDerNacht(s: RunState, nacht: number, nebel = s.fog): Traum 
   const rng = stream(s.seed, `traum-${nacht}`);
   if (rng.next() >= BALANCE.geschichte.traumChance) return null;
   const ring = geschichtsRing(s);
-  const offen = TRAEUME.filter((t) => t.ring <= ring && nebel >= t.nebelAb && !g.traeume.some((x) => x.id === t.id));
+  // The longer the run, the closer they come: a keeper who holds the fog low still dreams
+  const naehe = nebel + Math.floor(nacht * BALANCE.geschichte.traumNaeher);
+  const offen = TRAEUME.filter((t) => t.ring <= ring && naehe >= t.nebelAb && !g.traeume.some((x) => x.id === t.id));
   if (!offen.length) return null;
   // Dreams that echo something the keeper has met come first (a found page, a person still here)
   const nah = offen.filter((t) => t.bezug && (t.bezug.startsWith("seite:") ? g.seiten.includes(t.bezug.slice(6)) : t.bezug.startsWith("bewohner:") ? s.villagers.some((v) => v.id === t.bezug && !v.lost) : false));

@@ -161,6 +161,7 @@
     },
     "bleibt": "Der Nebel auf {Ort} ist geblieben und hat Nachschub gerufen.",
     "vertrieben": "Der Nebel zieht sich von {Ort} zurück wie eine Hand, die sich verbrannt hat.",
+    "laesstLos": "Der Nebel auf {Ort} hat gefunden, was er suchte, oder das Warten satt. Am Morgen ist er fort.",
     "falsch": "Der Nebel auf {Ort} rührt sich nicht. Das war nicht, was er fürchtet.",
     "zuSchwach": "Der Nebel auf {Ort} weicht ein Stück und kommt zurück. Die Wirkung war richtig, aber zu schwach.",
     "blockiert": "Auf {Ort} liegt Nebel. Erst muss er weg.",

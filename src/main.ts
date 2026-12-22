@@ -2,7 +2,7 @@
 import { generateCheckedWorld } from "./magic/solver/identify.ts";
 import { GENERATOR_VERSION } from "./magic/index.ts";
 import { loadBrowserContent } from "./game/content-browser.ts";
-import { advance, newRun, type LogEntry, type RunState } from "./game/run.ts";
+import { advance, logSeit, newRun, type LogEntry, type RunState } from "./game/run.ts";
 import { clearRun, loadRun, saveRun } from "./game/save.ts";
 import { award, loadKnown, saveKnown } from "./game/knowledge-general.ts";
 import { App, lostScreen, type Game } from "./ui/app.ts";
@@ -91,9 +91,9 @@ async function boot() {
     move: (dx, dy) => view?.setMove(dx, dy),
     use: () => view?.useNearby(),
     debugAdvance: (seconds) => {
-      const before = g.s.log.length;
+      const letzter = g.s.log.at(-1);
       advance(g.s, seconds, content);
-      for (const e of g.s.log.slice(before).slice(-3)) if (e.kind !== "info") toast(e.text, e.kind);
+      for (const e of logSeit(g.s, letzter).slice(-3)) if (e.kind !== "info") toast(e.text, e.kind);
       g.save();
       app.renderHud();
       app.render();
@@ -157,15 +157,18 @@ async function boot() {
     const dt = Math.min(1, (now - last) / 1000);
     last = now;
     if (!g.paused && !g.s.lost && !view?.blocking()) {
-      const logBefore = g.s.log.length;
+      const logVorher = g.s.log.at(-1), nachtVorher = g.s.nacht?.day;
       advance(g.s, dt * g.speed, content);
       besuch(g.s, content); // at dusk someone may knock at the workshop (gespraech.ts)
       nachtZeichen(g.s, content); // at night a sign points at a hidden secret
       verlustStimme(g.s, content); // the morning after a house is lost, someone speaks of them
       nachtRuf(g.s, content); // at high fog the forgotten may call a sleeper to the edge (wake them before dawn)
       pruefeFaeden(g.s, content); // story requests may complete a thread too
-      for (const e of g.s.log.slice(logBefore)) if (e.kind !== "info") toast(e.text, e.kind);
-      if (g.s.log.length !== logBefore) app.render();
+      // At dawn a dozen lines come at once and only three toasts fit: the morning report says them all instead
+      const neu = logSeit(g.s, logVorher);
+      const berichtet = g.s.nacht?.day !== nachtVorher && !g.s.lost;
+      if (!berichtet) for (const e of neu) if (e.kind !== "info") toast(e.text, e.kind);
+      if (neu.length) app.render();
     }
     for (const x of pruefeSchritte(g.s)) {
       toast(`✓ ${x.schritt.text} (+${x.lohn} Münzen)${x.alle ? " · Alle ersten Schritte geschafft!" : ""}`, "win");

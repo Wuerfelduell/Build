@@ -892,5 +892,170 @@
         "bewohner:kunigunde-pfister"
       ]
     }
+  },
+  {
+    "id": "das-abgeweidete-gras",
+    "domain": "field",
+    "ring": 1,
+    "symptoms": [
+      "Runter vom Gras, Bleß, das gehört wem. Mein Pferch ist leer, Meister. Und jeden Morgen ist er abgeweidet.",
+      "Im Pferch sind keine Schafe. Ich weiß das am besten. Aber der Mist, den ich in der Früh raustrag, der ist frisch.",
+      "Der Hund umkreist die ganze Nacht einen Fleck, wo nichts steht. In der Früh ist dort das Gras kurz, gelt, Bleß?"
+    ],
+    "details": [
+      "Es sind einundvierzig. Ich hab's am Mist gezählt. Einundvierzig waren's damals auch.",
+      "Wenn ich mich dazwischenleg, wird mir warm. Nur auf der Seite, wo der Steg ist, da bleibt's kalt.",
+      "Die Walburga will das Gras für die Kuh. Die Kuh geht nicht hinein. Die Kuh macht einen Knicks vor dem Tor."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "calm",
+        "lure",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Eisen in den Pferch, bitte. Das spüren sie in den Zähnen und dann schrein sie, und ich hör's."
+        ]
+      }
+    ],
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "In der Nacht ist die Hürde von innen aufgedrückt worden. Durch das Dorf läuft eine breite, kurz geweidete Spur, und sie hört am Rand nicht auf."
+    },
+    "outcomes": {
+      "reveal": "Beim ersten Licht stehen sie da, einundvierzig, durchsichtig wie Atem. Veit zählt sie dreimal. Dann macht er das Tor auf, und keins geht.",
+      "calm": "Sie liegen jetzt. Man sieht es an den Mulden im Gras. Bleß liegt in der größten und rührt sich nicht, damit keins aufwacht.",
+      "lure": "Am Morgen ist auch das Gras vor dem Pferch kurz, und das am Weg, und das am Brunnen. Sie kommen nach Hause. Walburga braucht einen anderen Platz für die Kuh.",
+      "ward": "Das Gras steht wieder hoch. Veit mäht es nicht. Er sitzt davor wie einer, dem man die Stube ausgeräumt hat."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:veit-reiter"
+      ]
+    }
+  },
+  {
+    "id": "der-sack-aus-der-muehle",
+    "domain": "field",
+    "ring": 2,
+    "symptoms": [
+      "Ich hab nichts bestellt und nichts gemahlen. Trotzdem steht jeden Morgen ein voller Sack an meinem Karren. Wetten, der ist noch warm?",
+      "Rate, was ein Sack Mehl wiegt, den keiner gemahlen hat. Genauso viel. Bloß ist er zugebunden mit meinem Knoten, und den kann nur ich.",
+      "Die Säcke kommen von selber, Meister. Erst einer, dann zwei. Heut Nacht waren's drei, und auf dem dritten stand, für wen er ist."
+    ],
+    "details": [
+      "Das Korn dafür wächst nirgends. Es ist hinten gespitzt wie ein Zahn, und es schmeckt nach dem, was man zuletzt gesagt hat.",
+      "Die Pfister backt kein Brot daraus. Sie sagt, der Teig geht auf und dann geht er.",
+      "Einer müsst hingehn und schauen, ob das Rad steht. Es steht nämlich. Ich sag, es steht. Was hältst du dagegen?"
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "seal",
+        "ward",
+        "silence"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "mill",
+      "name": "die versunkene Mühle",
+      "nameTo": "zur versunkenen Mühle",
+      "nameAt": "an der versunkenen Mühle",
+      "ring": 2,
+      "task": "witness",
+      "goal": "Nachsehen, ob das Rad steht.",
+      "directions": [
+        "Dem Bachbett nach, auch wo der Bach ein Stück über dem Boden läuft.",
+        "Da, wo das Wasser still ist, schau nach einem Dachfirst. Und wett mit keinem, der dort sitzt."
+      ],
+      "atDestination": "Die Mühle liegt bis zum First im Wasser. Unter dir, tief unten, dreht sich das Rad. In der Dachluke brennt Licht. Ein Geselle mit weißer Schürze bindet einen Sack zu, sieht herauf und winkt dir mit Ulrichs Hand."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Heut waren es zwanzig Säcke, einer für jedes Haus und ein paar für Häuser, die es nicht gibt. Sie sind zugebunden. In manchen setzt sich das Mehl gerade um."
+    },
+    "outcomes": {
+      "anchor": "Das Rad steckt. Man hört es bis hierher ächzen, einen Tag lang, dann kommt kein Sack mehr. Ulrich zahlt eine Wette aus, von der er nie erzählt hat.",
+      "seal": "Der Trichter ist zu. Am Morgen liegt nur noch ein leerer Sack am Karren, sauber gefaltet, wie eine Kündigung.",
+      "ward": "Die Säcke kommen bis an den Rand und reihen sich dort auf. Die Krähen gehen nicht dran. Das sagt Ulrich genug.",
+      "silence": "In der Mühle ist Ruhe. Erst jetzt merkt das Dorf, dass da die ganze Zeit etwas gerauscht hat. Ulrich schläft die erste Nacht mit trockenen Füßen."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ulrich-karg"
+      ]
+    }
+  },
+  {
+    "id": "der-schatten-vom-birnbaum",
+    "domain": "field",
+    "ring": 3,
+    "symptoms": [
+      "Den Birnbaum hat der Jost doch geschlagen, wie die Weiden gestäubt haben. Der Schatten liegt immer noch da, und darunter ist Herbst.",
+      "Wo mein Baum gestanden hat, ist es um eine Jahreszeit später. Ich hab den Hut hingelegt, zur Heumahd. Wie ich ihn aufheb, ist Reif drauf.",
+      "Komm nicht in den Schatten, Junge. Da fallen heuer Birnen von einem Baum, den es nächstes Jahr nicht gegeben hat."
+    ],
+    "details": [
+      "Die Birnen sind süß. Man beißt hinein und weiß danach, wie die Ernte war. Welche, sagt sie einem nicht.",
+      "Der Schatten wandert nicht mit der Sonne. Er wandert mit mir. Am Abend liegt er vor meiner Tür.",
+      "Der Kaspar ist einmal durchgelaufen. Seither passen ihm die Ärmel nicht mehr."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "forget",
+        "anchor",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "salt",
+        "clues": [
+          "Kein Salz auf die Wurzel. Die ist zwar fort, aber sie wird's mir trotzdem übelnehmen."
+        ]
+      }
+    ],
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Kaspar ist unter dem Baum eingeschlafen, der nicht mehr da ist. Er war einen Nachmittag lang fort und ist heiser wiedergekommen, mit Laub in den Taschen."
+    },
+    "outcomes": {
+      "sever": "Der Schatten löst sich vom Boden und weht davon wie ein Tuch. Darunter ist nur Gras, sehr überraschtes Gras, das gleich zu blühen anfängt.",
+      "forget": "Dietrich steht auf der Wiese und weiß nicht, warum. Er sagt, hier wäre ein guter Platz für einen Baum. Er sagt es seither jedes Jahr, auch zweimal an einem Tag.",
+      "anchor": "Der Schatten bleibt, wo der Baum war, und nur dort. Kunigunde stellt im Sommer die Butter hinein. Wer Birnen will, muss einen Mantel mitnehmen.",
+      "ward": "Der Herbst bleibt im Schatten und der Schatten vor dem Zaun. Dietrich hört nachts die Birnen fallen. Er zählt mit und kommt auf vierzig."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 7
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:dietrich-gassner"
+      ]
+    }
   }
 ]

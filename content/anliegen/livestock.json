@@ -794,5 +794,162 @@
         "bewohner:kaspar-imhof"
       ]
     }
+  },
+  {
+    "id": "der-fremde-pfiff",
+    "domain": "livestock",
+    "ring": 1,
+    "symptoms": [
+      "Bleib, Bleß. Er legt sich hin, Meister, bevor ich pfeif. Im Nebel pfeift einer ein bisserl früher als ich.",
+      "Sachte, Alter. Der Hund hört auf einen anderen. Der Pfiff ist meiner, bloß kommt er von draußen.",
+      "Hast du's gehört, Bleß? Ich auch nicht. Aber gelaufen bist du. Er hat jetzt zwei Herren, Meister, und der andere ist schneller."
+    ],
+    "details": [
+      "Der draußen pfeift das lange Zeichen. Das heißt: treib alles her, was du findest. Gestern hat er mir den Kaspar bis an den Rand gebracht.",
+      "Ich hab einmal gar nicht gepfiffen und bloß dran gedacht. Da war der Hund schon weg.",
+      "Er schämt sich, das siehst du an den Ohren. Er weiß, dass ich's nicht bin. Der andere hat halt recht."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "anchor",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Nachts bring's, wenn er am Zaun steht und die Ohren dreht. Bei Tag tut er, als wär nichts."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Heute Nacht hat es das lange Zeichen gepfiffen. Bleß hat einen Schuh zurückgebracht, sehr stolz, und liegt seitdem daneben. Es war noch warm drin."
+    },
+    "outcomes": {
+      "silence": "Der Pfiff draußen bricht mitten im Ton ab. Man hört, wie einer noch zweimal Luft holt. Bleß schläft den ganzen Tag und hat dabei die Pfoten auf Veits Stiefel.",
+      "anchor": "Bleß bleibt, wo Veit steht. Er bleibt es so gründlich, dass Veit ihn abends vom Weg heben muss.",
+      "ward": "Der Pfiff kommt noch, aber der Hund bellt ihn jetzt an. Einmal bellt es zurück. Veit lobt Bleß trotzdem und lobt ihn sehr laut."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:veit-reiter"
+      ]
+    }
+  },
+  {
+    "id": "die-gans-auf-der-muetze",
+    "domain": "livestock",
+    "ring": 2,
+    "symptoms": [
+      "Meine Gans brütet auf einer Mütze. Du bist der Vater, ich bin die Mutter, und in der Mütze atmet was. Gilt das als Ei?",
+      "Die Weiße sitzt seit neun Tagen auf einer Mütze und lässt keinen hin. Wenn man das Ohr drauflegt, sagt drinnen einer brr.",
+      "Wir haben der Gans die falsche Sache untergelegt. Jetzt wächst sie. Gestern war's noch eine Kindermütze."
+    ],
+    "details": [
+      "Die Mütze hat der Fährmann verloren, sagt er. Dann sagt er, er hat sie gar nicht verloren, sie ist ausgestiegen.",
+      "Die Gans singt ihr was vor. Gänse können gar nicht singen, das hab ich ihr aber nicht gesagt.",
+      "Oben am Bommel ist es warm. Unten am Rand schauen Haare heraus."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "open",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "salt",
+        "clues": [
+          "Kein Salz, das ist gegen die Regel. Mit Salz fängt man Gänse, und dann ist sie beleidigt und beißt den König."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Es ist geschlüpft. Es trägt die Mütze und läuft hinter der Gans her, aufrecht. Trude hat ihm schon ein Haus auf die Tafel gemalt."
+    },
+    "outcomes": {
+      "calm": "Die Gans steht auf, streckt sich und geht fressen. In der Mütze schläft es weiter. Trude trägt sie herum und lässt jeden, der leise ist, einmal horchen.",
+      "open": "Die Mütze geht auf wie ein Ei. Heraus kommt ein Kopf voll Haare, sonst nichts, und der Wind nimmt es mit. Die Gans schaut Trude vorwurfsvoll an.",
+      "reveal": "Es ist nur ein Gedanke, den der Fährmann einmal hatte und nicht haben wollte. Trude bringt ihn zurück. Wendelin wird rot und setzt die Mütze auf.",
+      "ward": "Die Mütze bleibt klein und wird kalt. Die Gans sucht drei Tage lang, dann nimmt sie einen Stein. Der Stein ist ein guter Stein."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:trude-moos"
+      ]
+    }
+  },
+  {
+    "id": "der-schwarm-im-mantel",
+    "domain": "livestock",
+    "ring": 3,
+    "symptoms": [
+      "Zur Lindenblüte hat sich mein Schwarm an die Wand gehängt, in der Form von einem Mann. Heuer kann er schon den Arm heben.",
+      "Die Bienen üben mich, Junge. Beim Klee war's nur der Hut. Jetzt haben sie den Mantel an und gehen vor der Hütte auf und ab.",
+      "Wie die Himbeeren kommen, werden sie meine Stimme haben. Bis zum Summen sind sie gestern schon gekommen. Es war mein Summen."
+    ],
+    "details": [
+      "Im Mantel ist es warm, und wo das Herz ist, da ist die Königin. Die hat's gern dunkel, das war schon immer so.",
+      "Dir haben sie auch schon zugewinkt. Du hast zurückgewinkt. Das wirst du morgen noch bereuen.",
+      "Die Stöcke sind leer. Kein Honig mehr. Alles, was sie hatten, haben sie in die Knie gesteckt."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "lure",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "day",
+        "clues": [
+          "Zu Mittag bring's, wenn alle daheim sind. In der Früh sind die Beine noch auf der Wiese."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Heute kam Dietrich zweimal zum Brunnen. Der eine hat gegrüßt, der andere hat gesummt. Getrunken hat nur der eine, und keiner weiß mehr, welcher."
+    },
+    "outcomes": {
+      "calm": "Der Mann an der Wand setzt sich, dann fließt er auseinander. Die Bienen gehen heim, jede für sich, als hätten sie sich gestritten. Der Mantel hängt am Nagel und tropft Honig.",
+      "lure": "Sie kommen in den Stock zurück, alle auf einmal, und der Stock steht auf und geht zwei Schritte. Dann erinnert er sich, dass er ein Stock ist.",
+      "reveal": "In der Brusttasche, zwischen Waben, steckt ein Jahresnagel. Dietrich sieht ihn an und dann den Schwarm. Er nickt ihm zu wie einem, der die Schicht übernimmt.",
+      "ward": "Der Schwarm bleibt vor der Hütte. Er steht am Zaun, die Hand am Hut, die ganze Blüte lang. Die Kinder grüßen ihn. Er grüßt früher zurück, als sie grüßen."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 6
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:dietrich-gassner"
+      ]
+    }
   }
 ]

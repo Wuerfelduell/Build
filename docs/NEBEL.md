@@ -17,6 +17,9 @@ Wie der Nebel um Letzthof funktioniert. Regeln in `src/game/nebel.ts`, Zahlen in
 Jede Laterne wird gegen die Front des Rings geprüft, für den sie angezündet wurde. Alle haltenden Laternen
 drücken den Nebel zurück, aber nur Laternen an der aktuellen Front zählen dafür, den nächsten Ring zu öffnen
 (`NEBEL.lampenFuerRing`). Beim Öffnen eines Rings steht sein Text aus `nebel.json` im Protokoll.
+Ab Ring 1 muss die Front mehrere Nächte in Folge halten (`NEBEL.naechteFuerRing`); reißt die Reihe, beginnt sie neu.
+Der Morgenbericht sagt, was in der Nacht geschah: Zungen, Ankünfte, neue und verfallene Anliegen im Wortlaut. In
+diesem Augenblick erscheinen darum keine Einblendungen (`main.ts`).
 
 ## Nebelzungen
 
@@ -29,6 +32,10 @@ Der Text nennt einen Hinweis auf die Wirkung (`wirkungsHinweis`). Ein falsches F
 braubar ist (`brewableNow`), bevorzugt Wirkungen, die der Hüter schon kennt. Liegt die Zunge auf dem Brunnen,
 muss das Heilmittel aus dem Vorrat (oder Pflanzen) braubar sein. Es liegen nie mehr als `zungenMax` Zungen, und
 nie gleichzeitig alle Beete und der Brunnen.
+
+**Ruhige Nächte**: Auch unter `zungenAbStufe` kommt ab und zu eine Zunge (`zungenChanceRuhig` je Ring, an der Grenze
+`zungenChanceGrenze`), höchstens eine, nie eine rufende und nie an Brunnen oder Laternen. Der Krämer bleibt bis Ring 3
+frei und immer, solange an der Front keine Laterne brennt. Jede Zunge lässt nach `zungeNaechteMax` Nächten von selbst los.
 
 **Arten** (`zungenArten`): *liegt* (Nebel +1 pro Nacht), *ruft* (Nebel +2), *zehrt* (kein Extra-Nebel, nimmt aber
 jede Nacht etwas: Beet wächst einen Tag zurück, Quellen verlieren, der Krämer eine Münze, Laternen eine Nacht).

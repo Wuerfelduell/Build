@@ -6,7 +6,7 @@
 // Every secret stays reachable in every world: none of this depends on the magic, only on talking and time.
 // Nothing here gates a request, so solvability (npm run loesbar / anliegen) is untouched.
 import TEXTE from "../../content/dorf/gespraeche.json" with { type: "json" };
-import { describeLaw, stream } from "../magic/index.ts";
+import { describeLaw, stream, type Phase } from "../magic/index.ts";
 import type { TimeOfDay } from "../dorf/vocab.ts";
 import { whereAt } from "../dorf/routine.ts";
 import { geruecht, stimmte, type Hinweis } from "./geruechte.ts";
@@ -731,24 +731,41 @@ export function pruefeFaeden(s: RunState, c: GameContent): string[] {
 // ---------- Nachtzeichen: the village at night points at what is still hidden ----------
 
 /**
- * Once a night, a sign in the village that points at a secret still hidden from the keeper (content
- * `_nachtzeichen` per secret): where to look, at which hour. Logged as "fog" (the browser shows it). Call every tick.
+ * Once a day, a sign in the village that points at a secret still hidden from the keeper (content
+ * `_nachtzeichen` per secret): where to look, at which hour, shown at that hour. Logged as "fog" (the browser shows it). Call every tick.
  */
 export function nachtZeichen(s: RunState, c: GameContent): string | null {
-  if (phase(s) !== "night" || s.zeichenTag === day(s) || s.lost) return null;
-  s.zeichenTag = day(s);
+  if (s.lost) return null;
+  if (s.zeichenTag !== day(s)) { s.zeichenTag = day(s); s.zeichen = planeZeichen(s); }
+  // The sentence names its hour ("Im Morgengrauen …", "Mittags …"), so it comes at that hour
+  const plan = s.zeichen;
+  if (!plan || plan.phase !== phase(s)) return null;
+  delete s.zeichen;
+  log(s, plan.text, "fog");
+  void c;
+  return plan.text;
+}
+
+/** The hour a night sign speaks of; most name it, the rest belong to the night. */
+export function zeichenStunde(text: string): Phase {
+  if (/morgengrau|ersten? (licht|grau|hahnenschrei)|tagesanbruch|sonnenaufgang|frühstück|\bfrüh\b|\bmorgens\b|am morgen\b|morgenlicht|morgendunst|sobald es hell|vor dem (ersten eimer|anheizen)|\bim tau\b|der tau\b/i.test(text)) return "dawn";
+  if (/mittag|tagsüber|hellen tag|\bam tag\b/i.test(text)) return "day";
+  if (/dämmerung|abend|letzte[ns] licht|ladenschluss|eindunkeln|einnachten|sonnenuntergang|bevor es dunkel/i.test(text)) return "dusk";
+  return "night";
+}
+
+/** Today's sign: a secret of someone living here that is still hidden, and the hour its sentence belongs to. */
+function planeZeichen(s: RunState): { text: string; phase: Phase } | undefined {
   // One sentence per secret, or a list of variants (one is picked)
   const Z = (TEXTE as unknown as { _nachtzeichen?: Record<string, string | string[]> })._nachtzeichen ?? {};
   const here = s.villagers.filter((x) => !x.lost).map((x) => x.id);
   const open = Object.keys(Z).filter((k) => k !== "_info" && here.includes(k.split("#")[0]!) && !(s.secretsKnown ?? []).includes(k));
-  if (!open.length) return null;
+  if (!open.length) return undefined;
   const rng = stream(s.seed, `nachtzeichen-${day(s)}`);
-  if (!rng.chance(G.zeichenChance)) return null;
+  if (!rng.chance(G.zeichenChance)) return undefined;
   const z = Z[rng.pick(open)]!;
   const text = Array.isArray(z) ? rng.pick(z) : z;
-  log(s, text, "fog");
-  void c;
-  return text;
+  return { text, phase: zeichenStunde(text) };
 }
 
 // ---------- Der Ruf: the forgotten calls a sleeper to the fog edge ----------
@@ -788,9 +805,10 @@ export function nachtRuf(s: RunState, c: GameContent): string | null {
   }
   if (ph !== "night" || s.ruf || s.rufTag === day(s) || day(s) < G.rufAbTag) return null;
   s.rufTag = day(s);
-  if (s.fog < G.rufNebel) return null;
+  const nah = s.fog >= G.rufNebel;
+  if (!nah && s.ring < 1) return null;
   const rng = stream(s.seed, `ruf-${day(s)}`);
-  if (!rng.chance(G.rufChance)) return null;
+  if (!rng.chance(nah ? G.rufChance : G.rufChanceRuhig)) return null;
   const here = s.villagers.filter((x) => !x.lost && c.villagers.some((v) => v.id === x.id));
   if (!here.length) return null;
   const vs = rng.pick(here);

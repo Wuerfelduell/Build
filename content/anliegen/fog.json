@@ -1125,5 +1125,117 @@
         "bewohner:hieronymus-strobl"
       ]
     }
+  },
+  {
+    "id": "die-wolle-am-dorn",
+    "domain": "fog",
+    "ring": 1,
+    "symptoms": [
+      "Such, Bleß, such. An den Dornen draußen hängt Wolle, Meister. Frische. In einer Reihe, wie wenn's einer für mich hingehängt hätt.",
+      "Vom Tor weg hängt an jedem dritten Busch ein Büschel. Das ist meine Zeichnung drauf, die rote. Die hab ich keinem Tier mehr gemalt, seit dem Steg.",
+      "Der Hund hat Wolle heimgebracht. Warme. Leg's hin, Bleß, das gehört jemandem, der noch drinsteckt."
+    ],
+    "details": [
+      "Die Büschel gehn alle in eine Richtung. Zum Erlenwald hin. Schafe machen das nicht, die gehn kreuz und quer.",
+      "Heut waren sie höher am Busch als gestern. Ein Schaf ist nicht so groß.",
+      "In einem Büschel war ein Knopf. Den kenn ich. Den hat meine Schwester damals gesucht."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "ward",
+        "lure",
+        "sever"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "grove",
+      "name": "der Erlenwald hinterm Steg",
+      "nameTo": "zum Erlenwald hinterm Steg",
+      "nameAt": "im Erlenwald hinterm Steg",
+      "ring": 1,
+      "task": "witness",
+      "goal": "Den Wollbüscheln folgen und sehen, wo sie enden.",
+      "directions": [
+        "Den Büscheln nach. Wo keins hängt, bist du falsch, dann geh rückwärts bis zum letzten.",
+        "Wo die Erlen eng stehen, bück dich. Oben hängt auch was, aber das ist nicht für dich."
+      ],
+      "atDestination": "In der Mitte des Wäldchens steht ein Pferch, aus Wolle geflochten statt aus Holz. Er ist leer und die Hürde ist offen. An der Hürde hängt ein Hirtenstab, und die Stelle, wo die Hand hingehört, ist blank von heute."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Die Büschel hängen jetzt auch innen am Zaun. Das letzte hängt an Veits Tür. Dahinter schläft er, und neben ihm im Stroh liegt noch einer, in Wolle."
+    },
+    "outcomes": {
+      "reveal": "Veit sieht jetzt, wer die Wolle hinhängt. Er sagt es nicht. Er geht einen ganzen Tag lang neben dem Hund, und einmal hält er dabei etwas an der Hand.",
+      "ward": "Die Büschel hängen nur noch bis zur Mitte des Wegs. Dahinter sind die Dornen leer und zeigen nach draußen, alle, als hätte sie einer gekämmt.",
+      "lure": "Am Abend steht am Tor eine einzelne Aue, nass, rot gezeichnet. Sie frisst Veit aus der Hand. Sie hat sehr müde, sehr kluge Augen.",
+      "sever": "Die Wolle wird grau und fällt von den Büschen. Veit sammelt sie auf. Es reicht genau für ein Paar Socken, und die kratzen an der Stelle, wo er zum Steg hin auftritt."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:veit-reiter"
+      ]
+    }
+  },
+  {
+    "id": "der-finger-an-der-lampe",
+    "domain": "fog",
+    "ring": 2,
+    "symptoms": [
+      "Mein Finger schreibt, wenn ich schlaf. In den Ruß, an der Lampe. Ich spiel gar nicht mit, der spielt allein.",
+      "Die anderen Finger schlafen, bloß der eine nicht. In der Früh steht ein Name an der Lampe, und ich bin schwarz bis hier.",
+      "Ich muss meinen Finger bewachen. Zwei passen immer auf. Heut Nacht sind sie eingeschlafen, und jetzt steht bei der Torlampe schon ein halber Name."
+    ],
+    "details": [
+      "Ich kann die Buchstaben gar nicht alle. Der Finger schon.",
+      "Wer da steht, der hustet am nächsten Tag. Beim Schmied haben wir's schnell abgewischt, da hat's nicht gegolten.",
+      "Der halbe Name fängt an wie deiner. Oder wie Brot. Es kann auch Brot werden."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "bind",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Nachts muss es sein, wenn er wach ist. Am Tag tut er, als wär er ein ganz normaler Finger."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Der Name an der Torlampe ist fertig. Es war deiner. Du hustest seit dem Morgen, und in deinem Taschentuch ist Ruß."
+    },
+    "outcomes": {
+      "silence": "Der Finger schläft jetzt mit den anderen. Morgens ist er manchmal gekrümmt, als hätte ihm jemand die Feder weggenommen.",
+      "bind": "Trude trägt den Finger in einem roten Faden. Er zuckt noch, wenn eine Lampe brennt. Sie sagt ihm dann die Regeln auf, bis er aufhört.",
+      "ward": "An der Torlampe bleibt der Ruß glatt. Weiter draußen, wo keine Lampe mehr steht, schreibt es weiter. Man sieht es am Morgen im Tau.",
+      "reveal": "Der halbe Name wird ganz. Er gehört keinem von hier. Trude liest ihn laut, zweimal, und aus dem Nebel sagt jemand: Hier."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:trude-moos"
+      ]
+    }
   }
 ]

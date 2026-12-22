@@ -229,6 +229,7 @@ body:has(#panel[data-tab=gespraech]:not([hidden]))::after {background:linear-gra
 .seite-page .dim {color:var(--tinte-blass)}
 .seite-page blockquote {color:var(--tinte);background:none;border-left:var(--u) solid var(--tinte-blass)}
 .seite.blatt-fund blockquote.blatt-text {background:none;border:0;box-shadow:none;padding:0;font-size:calc(var(--t) * 7.5)}
+.morgen .teile .fall {color:var(--tinte-gruen)} .morgen .teile .rise {color:var(--tinte-rot)}
 .morgen .traum-kopf {color:var(--tinte-blau)} .morgen blockquote.traum {color:var(--tinte-blau);background:none;border-left-color:var(--tinte-blau)}
 
 /* ==========================================================================

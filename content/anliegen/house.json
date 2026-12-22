@@ -847,5 +847,111 @@
         "bewohner:gerlinde-haas"
       ]
     }
+  },
+  {
+    "id": "der-schlaefer-im-laken",
+    "domain": "house",
+    "ring": 1,
+    "symptoms": [
+      "Das große Laken, das häng ich abends glatt auf. In der Früh ist eine Kuhle drin, wie wenn einer im Stehen darin geschlafen hätte.",
+      "In meiner Wäsche, da liegt nachts einer. Der Kopf drückt sich oben durch und unten sind die Fersen.",
+      "Mein Laken an der Leine, das hat jeden Morgen die Falten von einem, der sich umgedreht hat. Gestern lag er noch mit dem Rücken zu mir."
+    ],
+    "details": [
+      "Die Kuhle, die ist warm. Die Leine hängt an der Stelle durch bis ins Gras.",
+      "Ich hab das Laken weiter ins Dorf gehängt. Er liegt jetzt halt weiter im Dorf.",
+      "Einmal, da hab ich in den Stoff gekniffen. Der Stoff hat die Luft angehalten."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "repel",
+        "reveal",
+        "calm"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Zum Abend, wenn ich die Klammern setz, da muss es dran. Später liegt er schon."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Eines Morgens ist das Laken fort. An der Leine hängen nur noch die Klammern, und zwischen ihnen steht der Nebel, glatt gezogen."
+    },
+    "outcomes": {
+      "ward": "Das Laken hängt am Morgen glatt. Die Kuhle ist im Gras daneben, und das Gras ist um eine Schulterbreite näher am Nebel plattgedrückt.",
+      "repel": "In der Nacht reißt es an der Leine, zweimal. Dann fehlt eine Klammer. Elsbeth findet sie am Rand, zugeschnappt, mit einem Haar darin.",
+      "reveal": "Im Morgenlicht stehen im Stoff die Falten eines Gesichts, das Elsbeth kennt. Sie bügelt es heraus, langsam, von der Stirn abwärts.",
+      "calm": "Er schläft jetzt fest und dreht sich nicht mehr. Elsbeth lässt ihm das alte Laken hängen und wäscht drumherum."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:elsbeth-reiter"
+      ]
+    }
+  },
+  {
+    "id": "die-gasse-im-tuch",
+    "domain": "house",
+    "ring": 1,
+    "symptoms": [
+      "Du kennst doch meinen Webstuhl, weißt noch? Der webt nachts allein weiter. Heut früh war unsere ganze Gasse im Tuch, und ein Haus zu wenig.",
+      "Ich hab doch gestern bei der zweiten Elle aufgehört, das hast du selber gesehen, gelt? Heut sind es fünf, und auf der fünften steht Letzthof ohne die Schmiede.",
+      "Mein Tuch macht ohne mich weiter. Lauter kleine Häuser, wie wir sie doch beide mögen. Nur das am Rand, das trennt es jede Nacht wieder auf."
+    ],
+    "details": [
+      "Das Garn dafür nimmt es sich von den Leuten. Der Schmied sucht seit gestern den linken Ärmel.",
+      "In den Fenstern sind Fäden gespannt, ganz feine. Bei mir im Fenster steht eine, die webt.",
+      "Wo das Haus fehlt, ist kein Loch. Da ist der Stoff nur sehr ordentlich."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "reveal",
+        "ward",
+        "preserve"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Bloß nichts mit Eisen, das haben wir doch schon einmal gehabt. Da schießt mir das Schiffchen durch die Stube."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Das Haus fehlt jetzt auch in den Köpfen. Leonhard steht vor seiner eigenen Tür und klopft an, höflich, wie bei Fremden."
+    },
+    "outcomes": {
+      "seal": "Der Faden verknotet sich von selbst, und der Stuhl steht. Das Tuch hört mitten in der Gasse auf. Hedwig hängt es so auf, dass man das Ende nicht sieht.",
+      "reveal": "Gegen das Licht gehalten sieht man, wo der Faden hinläuft: unter der Tür durch, über den Platz, in den Nebel. Hedwig schneidet ihn ab. Draußen seufzt es, enttäuscht.",
+      "ward": "Die Häuser im Tuch stehen am Morgen alle wieder da, auch die Schmiede. Um die Gasse läuft jetzt ein Rand, den Hedwig nicht eingerichtet hat, fest wie ein Zaun.",
+      "preserve": "Das Tuch bleibt, wie es an diesem Abend war. Der Schmied findet seinen Ärmel, er ist nur für immer ein wenig gemustert."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:hedwig-saumer"
+      ]
+    }
   }
 ]

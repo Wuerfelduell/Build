@@ -801,5 +801,58 @@
         "bewohner:walburga-imhof"
       ]
     }
+  },
+  {
+    "id": "der-sechste-beim-verstecken",
+    "domain": "child",
+    "ring": 2,
+    "symptoms": [
+      "Wir spielen Verstecken und ich bin die, die sucht. Fünf waren wir. Gefunden hab ich sechs. Gilt das?",
+      "Beim Verstecken ist immer einer zu viel. Der versteckt sich am besten, und wenn ich ihn hab, sagt er, jetzt bist du dran, und dann ist es Abend.",
+      "Der Sechste kennt alle Regeln. Er sagt, wer ihn dreimal findet, muss für ihn weiterspielen. Ich hab ihn schon zweimal."
+    ],
+    "details": [
+      "Er hat Kaspars Mütze auf. Kaspar seine hat Kaspar aber selber auf.",
+      "Er zählt mit, wenn ich zähl. Bei zehn sagt er elf.",
+      "Wenn er hinterm Fass sitzt, ist das Fass hinterher nass. Bloß innen."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "ward",
+        "repel",
+        "bind"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Zum Heimgehen musst du's bringen. Da stellen wir uns auf und einer zählt durch, und er steht immer hinten."
+        ]
+      }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Trude hat ihn zum dritten Mal gefunden. Jetzt sitzt sie hinterm Fass und wartet, dass jemand sucht. Die Gänse haben sie heimgezogen, an beiden Zöpfen."
+    },
+    "outcomes": {
+      "reveal": "Trude hält ihm die hohle Hand hin, und er muss sagen, wer er ist. Er sagt es ihr ins Ohr. Danach spielen sie zu fünft, und Trude lässt immer einen Platz frei.",
+      "ward": "Der Sechste findet die Spielwiese nicht mehr. Man hört ihn hinter dem Tor zählen, bis tausend, dann noch einmal von vorn. Trude sagt, er mogelt.",
+      "repel": "Er ist weg, mitten im Suchen. Hinterm Fass liegt eine Mütze, die passt keinem. Trude hebt sie auf, falls er einen Kopf dafür findet.",
+      "bind": "Er muss jetzt ewig der sein, der sucht. Er steht mit dem Gesicht zur Kapellenwand und zählt. Die Kinder gehen leise an ihm vorbei nach Hause."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:trude-moos"
+      ]
+    }
   }
 ]
