@@ -20,7 +20,7 @@ export class Plausch {
 
   update(time: number, s: RunState, c: GameContent, leute: readonly Wer[], keeper: { x: number; y: number } | null, still: boolean) {
     if (this.blase && this.wem) {
-      setze(this.scene, this.blase, this.wem.sprite.x, this.wem.sprite.y - this.wem.sprite.displayHeight - 14);
+      setze(this.scene, this.blase, this.wem.sprite.x, this.wem.sprite.y - this.wem.sprite.displayHeight - 14, this.wem.sprite.y);
       const fade = this.bis - time;
       this.blase.setAlpha(Math.min(1, fade / 400));
       if (fade <= 0 || !this.wem.sprite.visible) this.weg();
@@ -36,7 +36,7 @@ export class Plausch {
     this.wem = n;
     this.bis = time + 2600 + text.length * 45;
     this.blase = blase(this.scene, text);
-    setze(this.scene, this.blase, n.sprite.x, n.sprite.y - n.sprite.displayHeight - 14);
+    setze(this.scene, this.blase, n.sprite.x, n.sprite.y - n.sprite.displayHeight - 14, n.sprite.y);
   }
 
   weg() { this.blase?.destroy(); this.blase = null; this.wem = null; }
