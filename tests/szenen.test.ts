@@ -5,7 +5,7 @@ import { BALANCE } from "../src/game/balance.ts";
 import { SECONDS_PER_MINUTE } from "../src/game/clock.ts";
 import { nebelOf } from "../src/game/nebel.ts";
 import { newRun, type RunState } from "../src/game/run.ts";
-import { SZENEN, moeglicheSzenen, szeneGehoert, szenenStand, type Szene } from "../src/game/szenen.ts";
+import { SZENEN, moeglicheSzenen, naechsteSzene, szeneGehoert, szenenStand, type Szene } from "../src/game/szenen.ts";
 import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
 
 const c = loadContent();
@@ -18,7 +18,7 @@ function passend(x: Szene, zeit: TimeOfDay): RunState {
   const s = structuredClone(start);
   const w = x.wenn;
   const phase = BALANCE.phaseShares.slice(0, TIMES.indexOf(zeit)).reduce((a, b) => a + b, 0);
-  s.time = ((w?.tagMin ?? w?.tagMax ?? 1) - 1 + phase + 0.01) * tag;
+  s.time = ((w?.tagMin ?? 1) - 1 + phase + 0.01) * tag;
   s.ring = x.ring;
   s.weather = w?.wetter?.[0] ?? "clear";
   s.fog = w?.nebelMin ?? 0;
@@ -36,6 +36,20 @@ function passend(x: Szene, zeit: TimeOfDay): RunState {
   return s;
 }
 
+// Sind mehrere Gespräche am gleichen Ort möglich, hören wir die anderen zuerst.
+// Für jeden neuen Versuch am nächsten Tag bleiben Zeit, Ort und Besetzung gleich.
+function auswaehlen(s: RunState, x: Szene) {
+  const besucht = new Set<string>();
+  while (true) {
+    const wahl = naechsteSzene(s, c, x.ort, x.wer);
+    if (!wahl || besucht.has(wahl.id)) throw new Error("Nicht erreichbar: " + x.id);
+    if (wahl.id === x.id) return;
+    besucht.add(wahl.id);
+    szeneGehoert(s, c, wahl.id);
+    s.time += tag;
+  }
+}
+
 describe("Dorfszenen im Spiel", () => {
   it("jede Szene ist zu jeder angegebenen Zeit hörbar, Fortsetzungen erst nach den Vorgängern", () => {
     expect(SZENEN.length).toBeGreaterThan(0);
@@ -44,9 +58,27 @@ describe("Dorfszenen im Spiel", () => {
       const offen = () => moeglicheSzenen(s, c, x.ort).some(y => y.id === x.id);
       if (x.nach.length) {
         expect(offen(), x.id).toBe(false);
-        Object.assign(s, { szenen: { gehoert: [...x.nach], spuren: [], tag: 0, heute: 0, zuletzt: -tag } });
+        const kette: Szene[] = [];
+        for (let vor = x.nach[0]; vor; vor = kette[0]!.nach[0]) {
+          const teil = SZENEN.find(y => y.id === vor)!;
+          expect(kette).not.toContain(teil);
+          kette.unshift(teil);
+        }
+        for (const teil of kette) {
+          const vorher = passend(teil, teil.zeit[0]!);
+          vorher.time += (szenenStand(s)?.tag ?? 0) * tag;
+          Object.assign(vorher, { szenen: szenenStand(s) });
+          auswaehlen(vorher, teil);
+          szeneGehoert(vorher, c, teil.id);
+          Object.assign(s, { szenen: szenenStand(vorher) });
+        }
+        s.time += szenenStand(s)!.tag * tag;
       }
       expect(offen(), x.id + " " + zeit).toBe(true);
+      auswaehlen(s, x);
+      for (const fehlt of x.wer) {
+        expect(naechsteSzene(s, c, x.ort, x.wer.filter(w => w !== fehlt))?.id).not.toBe(x.id);
+      }
       const text = szeneGehoert(s, c, x.id);
       const stand = szenenStand(s)!;
       expect(stand.gehoert, x.id).toContain(x.id);
@@ -96,6 +128,20 @@ describe("Auswahl und Verbuchung", () => {
   });
   const wahl = (s: RunState, wer = alle) => regeln.naechsteSzene(s, c, "schmiede", wer)?.id;
   const liste = (s: RunState) => regeln.moeglicheSzenen(s, c).map(x => x.id);
+
+  it("schaltet Auswahl und Verbuchung zusammen aus und unterdrückt Szenen bei Niederlage", () => {
+    const s = structuredClone(start);
+    expect(liste({ ...s, lost: true })).toEqual([]);
+    regeln.SZENEN_WERTE.an = false;
+    try {
+      expect(liste(s)).toEqual([]);
+      expect(wahl(s)).toBeUndefined();
+      regeln.szeneGehoert(s, c, "anfang");
+      expect(s).toStrictEqual(start);
+    } finally {
+      regeln.SZENEN_WERTE.an = true;
+    }
+  });
 
   it("der Schalter sperrt Auswahl und Verbuchung", () => {
     const s = structuredClone(start);
