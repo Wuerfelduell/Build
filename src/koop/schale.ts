@@ -2,13 +2,13 @@
 // page both players see before they start and while they pause. The game itself runs in the halves (seite.ts).
 import { button, h } from "../ui/dom.ts";
 import type { Schale, Seite } from "./partner.ts";
-import { BEIM_SCHREIBEN_FREI, Halter, padSpieler, padTaten, tatVon, type Spieler, type Tat } from "./tasten.ts";
+import { BEIM_SCHREIBEN_FREI, Halter, padSpieler, padTaten, tatVon, zahlVon, type Spieler, type Tat } from "./tasten.ts";
 import "./koop.css";
 
 const ALLE_TATEN: readonly Tat[] = ["hoch", "runter", "links", "rechts", "ja", "zurueck", "parade", "buchVor", "buchNach", "pause"];
 const HILFE: Record<Spieler, readonly [string, string][]> = {
-  1: [["W A S D", "gehen, in Fenstern wählen"], ["E", "benutzen, drücken, zuschlagen, ausweichen"], ["F", "parieren"], ["Esc", "Fenster schließen"], ["N Q L M I P", "Bücher"], ["Umschalt + Leertaste", "Pause für beide"]],
-  2: [["Pfeiltasten", "gehen, in Fenstern wählen"], ["Enter", "benutzen, drücken, zuschlagen, ausweichen"], ["-", "parieren"], ["Rücktaste", "Fenster schließen"], [". und ,", "Bücher, vor und zurück"], ["Gamepad", "Stick · A benutzen · B zurück · X parieren · LB RB Bücher · Start Pause"]],
+  1: [["W A S D", "gehen, in Fenstern wählen"], ["E", "benutzen, drücken, zuschlagen, ausweichen"], ["F", "parieren"], ["1 bis 9", "Züge und Fläschchen im Kampf"], ["Esc", "Fenster schließen"], ["N Q L M I P", "Bücher"], ["Umschalt + Leertaste", "Pause für beide"]],
+  2: [["Pfeiltasten", "gehen, in Fenstern wählen"], ["Enter", "benutzen, drücken, zuschlagen, ausweichen"], ["-", "parieren"], ["1 bis 9", "wie Grün; kämpft ihr beide: Ziffernblock"], ["Rücktaste", "Fenster schließen"], [". und ,", "Bücher, vor und zurück"], ["Gamepad", "Stick · A benutzen · B zurück · X parieren · LB RB Bücher · Start Pause"]],
 };
 
 export function starteSchale() {
@@ -97,6 +97,11 @@ export function starteSchale() {
         seiten[schreiber]!.schreibe(e);
         return true;
       }
+    }
+    const z = blatt.hidden ? zahlVon(e.code, (n) => !!seiten[n]?.waehltZahl()) : null;
+    if (z) {
+      if (!e.repeat) seiten[z.n]!.zahl(z.zahl);
+      return true;
     }
     const t = tatVon(e.code, e.shiftKey);
     if (t) {

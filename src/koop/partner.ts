@@ -13,6 +13,9 @@ export type Seite = {
   tat(t: Tat, an: boolean, wieder: boolean): void;
   /** A key without a shared meaning (N, Q, I …), pressed while the other half had the browser's focus. */
   taste(e: KeyboardEvent): void;
+  /** A fight or a page with numbered answers is open here, and one of its digits was pressed. */
+  waehltZahl(): boolean;
+  zahl(z: string): void;
   /** This player is typing into a text field. */
   schreibt(): boolean;
   /** The field took the browser's focus back; the letter that went astray is put in. */

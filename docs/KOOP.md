@@ -11,6 +11,7 @@ Der Bildschirm ist geteilt: links Grün, rechts Rot. Jede Hälfte hat eigene Kam
 | gehen, in Fenstern wählen | WASD | Pfeiltasten | Stick, Steuerkreuz |
 | benutzen, drücken, zuschlagen, ausweichen | E (oder Leertaste) | Enter | A |
 | parieren | F | - | X |
+| Züge und Fläschchen im Kampf, Antworten | 1 bis 9 | 1 bis 9; wählen beide zugleich: Ziffernblock | auswählen, A |
 | Fenster schließen | Esc | Rücktaste | B |
 | Bücher | N Q L M I P | . und , | LB RB |
 | Pause für beide | Umschalt+Leertaste | | Start |

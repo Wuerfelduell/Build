@@ -20,6 +20,18 @@ export function tatVon(code: string, umschalt = false): { n: Spieler; tat: Tat }
   return t ? { n: t[0], tat: t[1] } : null;
 }
 
+/**
+ * The digits (moves and bottles in a fight, answers on a page) go to whoever has something to choose. With both choosing,
+ * the row above the letters is player 1's and the number pad player 2's.
+ */
+export function zahlVon(code: string, waehlt: (n: Spieler) => boolean): { n: Spieler; zahl: string } | null {
+  const m = /^(Digit|Numpad)([1-9])$/.exec(code);
+  if (!m) return null;
+  const [zuerst, dann]: [Spieler, Spieler] = m[1] === "Digit" ? [1, 2] : [2, 1];
+  const n = waehlt(zuerst) ? zuerst : waehlt(dann) ? dann : null;
+  return n && { n, zahl: m[2]! };
+}
+
 /** While player 1 writes a note, the letters belong to the text; player 2 keeps these. */
 export const BEIM_SCHREIBEN_FREI = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Enter", "NumpadEnter"]);
 

@@ -176,6 +176,8 @@ export function haelfteStarten(g: Game, app: App, view: WorldView, neueWelt: () 
     kaempft: () => view.blocking(),
     amBoss: () => view.amBoss(),
     taste: (e) => taste(e.key, e.code),
+    waehltZahl: () => !!fenster()?.matches(".kampf,.begegnung"),
+    zahl(z) { seite.letzteTat = Date.now(); taste(z, `Digit${z}`); },
     tat(t, an, wieder) {
       if (istRichtung(t)) { if (an) gehalten.add(t); else gehalten.delete(t); }
       if (!an) return;
@@ -236,6 +238,8 @@ export function haelfteStarten(g: Game, app: App, view: WorldView, neueWelt: () 
     gehen();
     const f = fenster();
     if (f) halteWahl(f); else merke = null;
+    // While both choose, the digits on red's buttons would name keys that are green's
+    document.documentElement.classList.toggle("zahlen-fremd", HAELFTE === 2 && !!partner()?.waehltZahl());
     const jetzt = f ? merke?.el ?? null : null;
     if (markiert !== jetzt) { markiert?.classList.remove("koop-wahl"); jetzt?.classList.add("koop-wahl"); markiert = jetzt; }
     const p = partner();

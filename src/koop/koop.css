@@ -58,8 +58,6 @@ html[data-haelfte] #prompt {left:auto;right:calc(var(--u) * 6);bottom:calc(var(-
   html[data-haelfte] .klog::before {display:none}
   html[data-haelfte] .fight-stage .ring-wrap {height:calc(var(--u) * 58);min-height:0}
   html[data-haelfte] :is(.creature-sign,.keeper-sign) {width:auto;min-height:0}
-  html[data-haelfte] .kampf-bild,html[data-haelfte] .combatant.boss .creature-sign .kampf-bild {width:96px;height:96px}
-  html[data-haelfte] .keeper-sign .kampf-bild {width:48px;height:96px}
   html[data-haelfte] .combatant h2 {font-size:calc(var(--t) * 8);margin:0}
 }
 @media (max-width:799px) {
@@ -67,6 +65,10 @@ html[data-haelfte] #prompt {left:auto;right:calc(var(--u) * 6);bottom:calc(var(-
   html[data-haelfte] .hud-rechts {display:flex!important}
   html[data-haelfte] .hud-stats {gap:calc(var(--u) * 4)}
   html[data-haelfte] .kampf:has(.defense-button,.timing-button) :is(.tells,.fight-stage>p.dim) {display:none}
+  /* the creature's name stands beside the round counter, above its own block */
+  html[data-haelfte] .kopf {overflow:visible;gap:calc(var(--u) * 2)}
+  html[data-haelfte] :is(.zuege,.defense-button) kbd,html[data-haelfte] .potion-taste {display:inline-block!important}
+  html[data-haelfte] .potion-action .potion-taste {top:0;right:0}
 }
 /* the path's calls (pfad-leben.ts) stand below the guide's slip */
 html[data-haelfte] .pfadruf {top:41%;width:max-content;max-width:90vw}
@@ -74,3 +76,5 @@ html[data-haelfte] .pfadruf {top:41%;width:max-content;max-width:90vw}
 html[data-haelfte] #panel .steps .step {flex-wrap:wrap;row-gap:calc(var(--u) * 1)}
 html[data-haelfte] #panel .steps .step-head {flex:1 1 calc(100% - var(--u) * 16)}
 html[data-haelfte] .filters {grid-template-columns:repeat(2,minmax(0,1fr))}
+/* both choose at once: the row of digits is green's, so red's buttons do not name them */
+html[data-haelfte].zahlen-fremd .kampf kbd.zahl.zahl {display:none!important}

@@ -1,7 +1,7 @@
 // Co-op for two (docs/KOOP.md): who a key belongs to, how held keys repeat, how the selection moves, and that the
 // second half works on the first one's run.
 import { describe, expect, it } from "vitest";
-import { Halter, naechstes, padSpieler, padTaten, tatVon, type Kasten, type Tat } from "../src/koop/tasten.ts";
+import { Halter, naechstes, padSpieler, padTaten, tatVon, zahlVon, type Kasten, type Tat } from "../src/koop/tasten.ts";
 import { spielTeilen } from "../src/koop/teilen.ts";
 import type { Game } from "../src/ui/app.ts";
 
@@ -15,6 +15,15 @@ describe("Tasten", () => {
     expect(tatVon("Space")).toEqual({ n: 1, tat: "ja" });
     expect(tatVon("Space", true)).toEqual({ n: 1, tat: "pause" });
     expect(tatVon("KeyN")).toBeNull();
+  });
+  it("gibt Ziffern der Person, die etwas zu wählen hat", () => {
+    const nur = (...wer: number[]) => (n: number) => wer.includes(n);
+    expect(zahlVon("Digit2", nur(1))).toEqual({ n: 1, zahl: "2" });
+    expect(zahlVon("Digit2", nur(2))).toEqual({ n: 2, zahl: "2" });
+    expect(zahlVon("Digit4", nur(1, 2))).toEqual({ n: 1, zahl: "4" });
+    expect(zahlVon("Numpad4", nur(1, 2))).toEqual({ n: 2, zahl: "4" });
+    expect(zahlVon("Digit2", nur())).toBeNull();
+    expect(zahlVon("Numpad0", nur(1, 2))).toBeNull();
   });
   it("gibt ein Gamepad der zweiten Person, zwei Gamepads jeder ihres", () => {
     expect(padSpieler(0, [0])).toBe(2);
