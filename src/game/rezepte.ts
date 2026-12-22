@@ -6,7 +6,7 @@ import { MOON_LABEL, PHASE_LABEL, PROCESS_LABEL, WEATHER_LABEL, type Conditions,
 import { maxBatchOf } from "./ausbau.ts";
 import { BALANCE } from "./balance.ts";
 import { SECONDS_PER_MINUTE } from "./clock.ts";
-import { advance, conditions, doBrew, matName, type BrewResult, type PotionForm, type RunState } from "./run.ts";
+import { advance, conditions, doBrew, flaschenNummer, matName, type BrewResult, type PotionForm, type RunState } from "./run.ts";
 import { STATIONEN, usable } from "./stationen.ts";
 import { have, processMaterial, take } from "./verarbeiten.ts";
 
@@ -101,7 +101,7 @@ export function brewBatch(s: RunState, recipeId: number, n: number): BrewResult 
   for (const x of recipeNeeds(s, r, n - 1)) take(s, x.material, x.process, x.need);
   advance(s, BALANCE.kettle.minutesPerExtra * (n - 1) * SECONDS_PER_MINUTE, null);
   if (!res.potion) return { ...res, potions: 0 };
-  for (let i = 1; i < n; i++) s.potions.push({ ...res.potion, id: s.nextId++, name: `${res.potion.name.replace(/ Nr\. \d+$/, "")} Nr. ${s.potions.length + 1}` });
+  for (let i = 1; i < n; i++) s.potions.push({ ...res.potion, id: s.nextId++, name: `${res.potion.name.replace(/ Nr\. \d+$/, "")} Nr. ${flaschenNummer(s)}` });
   return { ...res, potions: n };
 }
 
