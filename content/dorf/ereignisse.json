@@ -1,0 +1,115 @@
+[
+  {
+    "id": "der-stuhl-zu-viel",
+    "titel": "Ein Stuhl zu viel",
+    "art": "tote",
+    "ring": 0,
+    "zeit": "night",
+    "ort": "schaenke",
+    "leute": ["gerlinde-haas", "wendelin-faehr", "ambros-zehnder"],
+    "text": "Zur Totenwache bringt jedes Haus einen Stuhl. Du zählst die Lehnen, Gerlinde die Gäste. Ein Stuhl zu viel, und auf dem sitzt einer. Alle kennen ihn vom Sehen. Keiner will ihn mit heimnehmen. Ambros verlangt, dass er aufsteht und seinen Namen sagt. Wendelin hält ihm unter dem Tisch die Hand.",
+    "wahl": [
+      {
+        "id": "wachen",
+        "text": "Dich zu den beiden setzen und mit ihnen wachen.",
+        "ergebnis": "Der Gast hat die ganze Nacht die Augen auf. Beim ersten Hahnenschrei klappt er sie zu. Auf jede legt ihm Wendelin eine Münze. Dann könnt ihr den Stuhl forttragen. Zu dritt.",
+        "wirkt": [{"vertrauen": "wendelin-faehr", "um": 5}, {"spur": "wendelin-faehr#die-muenzen"}]
+      },
+      {
+        "id": "aufrufen",
+        "text": "Aufrufen lassen, wer heute einen Stuhl gebracht hat.",
+        "ergebnis": "Ambros brüllt die Häuser aus. Als er die Schänke ruft, stehen zwei auf. Gerlinde starrt den Mann an. „Schätzchen. Du hast ja noch die Schürze von meiner Mutter um.“",
+        "wirkt": [{"vertrauen": "ambros-zehnder", "um": 6}],
+        "spaeter": {"tage": 2, "text": "Am Schankfenster hängt eine gewaschene Schürze, und aus dem Saum hat die Wirtin deinen Lohn fürs Ausrufen getrennt.", "wirkt": [{"muenzen": 2}]}
+      },
+      {
+        "id": "nachlesen",
+        "text": "Nachsehen, wem Gerlinde früher den Platz freigehalten hat.",
+        "braucht": {"geheimnis": "gerlinde-haas#das-schankbuch"},
+        "ergebnis": "Du hältst den Daumen auf die Zeile, bis der Mann gegangen ist. Gerlinde liest sie ein zweites Mal. „Und ich hab immer gemeint, das hätt ich mir bloß gewünscht.“ Das Blatt bleibt drin.",
+        "wirkt": [{"vertrauen": "gerlinde-haas", "um": 8}, {"saat": 2}]
+      }
+    ]
+  },
+  {
+    "id": "blanker-ladentisch",
+    "titel": "Bis auf den Staub",
+    "art": "streit",
+    "ring": 0,
+    "zeit": "dawn",
+    "ort": "kraemer",
+    "leute": ["ottilie-brandauer", "jost-imhof", "walburga-imhof"],
+    "text": "Ottilies Stand ist leer. Du siehst im Staub die Ränder der Töpfe und eine breite Spur zum Imhof. Jost sagt, die Krämerin habe ihn fürs Ausräumen bezahlt. Ottilie nennt ihn einen Dieb. Hinter Walburga warten alle, die vor dem Winter etwas bei der Krämerin hinterlegt haben. Keiner rückt von der Hoftür.",
+    "wahl": [
+      {
+        "id": "tragen",
+        "text": "Dich neben Jost stellen und mit ihm alles zurücktragen.",
+        "ergebnis": "Jost kennt zu jedem Topf den kürzesten Weg. Am vierten Gang macht Walburga die Tür ganz auf. Dahinter steht der Ladentisch vom letzten Winter. Auf beiden fehlt an derselben Ecke ein Span.",
+        "wirkt": [{"vertrauen": "jost-imhof", "um": 5}, {"zutat": "organic", "menge": 2}]
+      },
+      {
+        "id": "pfand",
+        "text": "Bürgen, bis jeder sein Pfand vor Ottilie benannt hat.",
+        "braucht": {"muenzen": 2},
+        "ergebnis": "Ottilie lässt die Leute einzeln vortreten. Ein Mädchen beschreibt die Beule im Boden eines Kessels so genau, dass die Krämerin ihr noch den Deckel sucht. Der letzte Topf bleibt bei Jost.",
+        "wirkt": [{"vertrauen": "alle", "um": 1}],
+        "spaeter": {"tage": 1, "text": "Die Bürgschaft liegt auf deinem Fensterbrett, mit einem zusätzlichen Heller in einem Fingerhut.", "wirkt": [{"muenzen": 3}]}
+      }
+    ]
+  },
+  {
+    "id": "die-fracht-im-schnee",
+    "titel": "Die Fracht im Schnee",
+    "art": "nebel",
+    "ring": 0,
+    "zeit": "dusk",
+    "ort": "tor",
+    "leute": ["kunigunde-pfister", "leonhard-eisele", "kaspar-imhof"],
+    "text": "Ein Fuhrwerk rollt aus dem Weißen. Auf dem Bock liegt Schnee, dir rinnt der Schweiß den Rücken hinunter. Die ganze Ladefläche ist voll mit Schlitten. Kaspar zeigt auf die Hauszeichen an den Kufen. Für jeden Hof einer. Kunigunde will gleich austeilen. Leonhard will wissen, wer auf der Rückfahrt draufliegen soll.",
+    "wahl": [
+      {
+        "id": "kufen",
+        "text": "Abschrauben lassen, was die Schlitten zum Gleiten bringt.",
+        "ergebnis": "Leonhard legt das Eisen in den Sand. Aus den niedrigen Bänken wird vor der Backstube eine lange Tafel. Kaspar rutscht bis ans Ende und macht noch ein Stück Platz für dich.",
+        "wirkt": [{"vertrauen": "leonhard-eisele", "um": 4}, {"zutat": "metal", "menge": 2}]
+      },
+      {
+        "id": "ziehen",
+        "text": "Dich als Erster vor einen Schlitten spannen.",
+        "ergebnis": "Kunigunde setzt ihren Mehlsack drauf. Das halbe Dorf läuft mit zum Brunnen. Hinter euch her zieht sich eine weiße Bahn bis ans Tor, und unter den Kufen knirscht es wie im tiefsten Winter.",
+        "wirkt": [{"vertrauen": "kaspar-imhof", "um": 7}, {"muenzen": 3}, {"nebel": 1}]
+      }
+    ]
+  },
+  {
+    "id": "der-krumme-nagel",
+    "titel": "Der schönste krumme Nagel",
+    "art": "fest",
+    "ring": 0,
+    "zeit": "day",
+    "ort": "schmiede",
+    "leute": ["leonhard-eisele", "kaspar-imhof", "walburga-imhof", "gerlinde-haas"],
+    "text": "Ein Kranz aus Wurst hängt am Blasebalg. Wer den krummsten Nagel schmiedet, gewinnt ihn für sein Haus. Du sollst richten. Kaspar legt einen Knoten aus Holz neben das Eisen. Walburga nickt. Leonhard brüllt, das sei kein Nagel. Gerlinde beißt schon einmal in den Preis, damit sich die Sache nicht zieht.",
+    "wahl": [
+      {
+        "id": "einschlagen",
+        "text": "Einschlagen lassen, was jeder für einen Nagel hält.",
+        "ergebnis": "Der Knoten sitzt im Astloch wie angegossen. Leonhard versucht es mit der Zange. Dann mit zwei Zangen. „GUT“, brüllt er zum Brett, als wären sie endlich unter sich.",
+        "wirkt": [{"vertrauen": "kaspar-imhof", "um": 5}, {"vertrauen": "walburga-imhof", "um": 3}]
+      },
+      {
+        "id": "biegen",
+        "text": "Dich mit dem Schmied im Biegen messen.",
+        "ergebnis": "Du biegst den Nagel um den Daumen. Leonhard macht aus seinem einen Haken, angelt sich die Wurst und hängt sie dir ans Ohr. Für den Anblick geht die Mütze herum.",
+        "wirkt": [{"vertrauen": "leonhard-eisele", "um": 4}, {"muenzen": 2}]
+      },
+      {
+        "id": "wurst",
+        "text": "Flicken, wo Gerlinde den Kranz angebissen hat.",
+        "braucht": {"wirkung": "mend"},
+        "ergebnis": "Die Wurst ist wieder ganz. Gerlinde beißt versuchsweise noch einmal hinein. Alle sehen dich an. Du hältst das leere Fläschchen gegen die Sonne, bis auch der Letzte lacht.",
+        "wirkt": [{"vertrauen": "gerlinde-haas", "um": 9}, {"saat": 3}]
+      }
+    ]
+  }
+]
