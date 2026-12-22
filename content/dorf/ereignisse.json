@@ -499,7 +499,7 @@
       "leonhard-eisele",
       "ottilie-brandauer"
     ],
-    "text": "Beim Treten des großen Blasebalgs wechselt sich das Dorf ab. Heute hat Ottilie alle zur Abrechnung bestellt. Auf der Liste steht bei jeder Schicht unten noch eine kleine Axt. Leonhard schwört, er war immer allein. Jost geht um den Balg herum. „Allein. Ja. Mich sieht man von da vorn … schlecht.“",
+    "text": "Beim Treten des großen Blasebalgs wechselt sich das Dorf ab. Heute hat Ottilie alle zur Abrechnung bestellt. Auf der Liste vor dir steht bei jeder Schicht unten noch eine kleine Axt. Leonhard schwört, er war immer allein. Jost geht um den Balg herum. „Allein. Ja. Mich sieht man von da vorn … schlecht.“",
     "wahl": [
       {
         "id": "vorzeigen",
@@ -1888,7 +1888,7 @@
       "ereignis": "die-finderin",
       "wahl": "stuben"
     },
-    "text": "Seit du für die Sau bürgst, lässt man sie nachts in jede Stube. Ausgerechnet heute hat Gerlinde für eine Suche bezahlt. Du siehst, wie das Tier von Gast zu Gast geht und vor jedem die Dielen aufreißen will. „Ein gutes Auge hatte die Haas“, sagt Salome. „Jetzt holt sie mich für jeden, der nach Erde riecht.“ Veit will erst seinen Hund unter den Tisch schicken.",
+    "text": "Seit du für die Sau bürgst, darf Walburga sie nachts in jede Stube führen. Ausgerechnet heute hat Gerlinde für eine Suche bezahlt. Du siehst, wie das Tier von Gast zu Gast geht und vor jedem die Dielen aufreißen will. „Ein gutes Auge hatte die Haas“, sagt Salome. „Jetzt holt sie mich für jeden, der nach Erde riecht.“ Veit will erst seinen Hund unter den Tisch schicken.",
     "wahl": [
       {
         "id": "hund",
@@ -3336,7 +3336,7 @@
       {
         "id": "ernten",
         "text": "Dich für die versprochenen Körbe einsetzen.",
-        "ergebnis": "Dietrich hält die Leiter, die Nachbarn tragen Körbe. Mit jedem Stiel, den du abdrehst, macht unten ein Kopf eine halbe Wendung. Als alle Körbe voll sind, schauen die Schädel geschlossen zur Backstube. Salome bestellt Kuchen für zwei Reihen mehr.",
+        "ergebnis": "Dietrich hält die Leiter, die Nachbarn tragen Körbe. Mit jedem Stiel, den du abdrehst, macht unten ein Kopf eine halbe Wendung. Als alle Körbe voll sind, schauen sämtliche Schädel zur Backstube. Salome bestellt Kuchen für zwei Reihen mehr.",
         "wirkt": [
           {
             "vertrauen": "salome-gruber",
@@ -3479,6 +3479,139 @@
           },
           {
             "spur": "anselm-feder#das-kreuz"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "die-frau-mit-der-wiege",
+    "titel": "Eine Nacht für die Mütter",
+    "art": "fremde",
+    "ring": 1,
+    "zeit": "dusk",
+    "ort": "haus",
+    "leute": [
+      "agnes-ruoff",
+      "elsbeth-reiter",
+      "veit-reiter"
+    ],
+    "wenn": {
+      "tagMin": 4
+    },
+    "text": "Eine Fremde zieht von Tür zu Tür. Hinter ihr stehen die Mütter mit den Kleinen auf dem Arm. Für eine Nacht will sie ihnen das Wiegen abnehmen. Agnes zeigt dir die einzige Wiege auf dem Karren. „Da passt eins rein.“ Elsbeth hat die Frau an der Stimme erkannt. Veit auch. Jetzt streiten sie, ob ihre Mutter jemals so schön gesungen hat.",
+    "wahl": [
+      {
+        "id": "hilfe",
+        "text": "Dich zu Agnes setzen und die Nachbarn zum Wiegen holen.",
+        "ergebnis": "Vor jeder Tür sitzt einer und schaukelt. Wer dran ist, darf sich von der Fremden ein Lied wünschen. Ganz zum Schluss legt Agnes die leere Wiege auf die Seite und schläft mit der Wange auf dem Bodenbrett ein.",
+        "wirkt": [
+          {
+            "vertrauen": "agnes-ruoff",
+            "um": 7
+          },
+          {
+            "saat": 2
+          }
+        ]
+      },
+      {
+        "id": "reiter",
+        "text": "Bitten, dass die Frau zuerst für die Geschwister singt.",
+        "ergebnis": "Veit setzt sich. Elsbeth lehnt den Kopf an seine Schulter. Beide singen an derselben Stelle eine andere Zeile. Die Fremde hört auf zu wiegen. „Die eine hab ich in der Früh gesungen, die andere am Abend.“",
+        "wirkt": [
+          {
+            "vertrauen": "veit-reiter",
+            "um": 5
+          },
+          {
+            "vertrauen": "elsbeth-reiter",
+            "um": 5
+          }
+        ],
+        "spaeter": {
+          "tage": 2,
+          "text": "Beim ersten Hahnenschrei hörst du vom Tor her die beiden Zeilen, erst die eine, dann die andere, beide von Veit.",
+          "wirkt": [
+            {
+              "spur": "veit-reiter#die-huerde"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "ein-dach-auf-vorrat",
+    "titel": "Ein Dach auf Vorrat",
+    "art": "handel",
+    "ring": 3,
+    "zeit": "dawn",
+    "ort": "kraemer",
+    "leute": [
+      "anselm-feder",
+      "hieronymus-strobl",
+      "hedwig-saumer",
+      "dietrich-gassner"
+    ],
+    "wenn": {
+      "tagMin": 9,
+      "muenzenMin": 1
+    },
+    "text": "Für einen Heller im Monat verspricht Anselm jedem, der sein Dach verliert, eine Nacht im Trockenen. Du blätterst durch die Liste. Überall steht als Herberge dieselbe Bienenhütte. Dietrich erfährt es eben von dir. Hieronymus hält die Unterschriften für bindend. Hedwig will wissen, wer ihr das Tuch bezahlt, wenn sie ein zweites Dach spannt.",
+    "wahl": [
+      {
+        "id": "probe",
+        "text": "Probeliegen lassen, wer schon einen Heller gezahlt hat.",
+        "ergebnis": "Den letzten kriegt Dietrich quer über die Füße der anderen hinein. Die Tür geht zu. „Eine Nacht“, sagt Anselm durch den Spalt. „Eine sehr kurze Nacht, um genau zu sein.“ Beim Herauskriechen zahlt er allen den Heller zurück. Deinen legt er dir auf die Nasenspitze.",
+        "wirkt": [
+          {
+            "vertrauen": "dietrich-gassner",
+            "um": 6
+          },
+          {
+            "vertrauen": "anselm-feder",
+            "um": -2
+          },
+          {
+            "muenzen": 1
+          }
+        ]
+      },
+      {
+        "id": "zelt",
+        "text": "Bezahlen, was Hedwig für die erste Bahn braucht.",
+        "braucht": {
+          "muenzen": 2
+        },
+        "ergebnis": "Hedwig spannt das Dach über den ganzen Stand. Der Schreiber hebt sein Blatt hoch, damit kein Tropfen auf die Tinte fällt. Als er die Hände wieder sinken lässt, unterschreibt er für die zweite Bahn.",
+        "wirkt": [
+          {
+            "vertrauen": "alle",
+            "um": 1
+          }
+        ],
+        "spaeter": {
+          "tage": 3,
+          "text": "In der trockenen Gasse unter Hedwigs Dach findet heute der erste Markt statt, und dir gehört ein Teil vom Standgeld.",
+          "wirkt": [
+            {
+              "muenzen": 3
+            }
+          ]
+        }
+      },
+      {
+        "id": "tausch",
+        "text": "Dich mit Dietrich für gegenseitige Herberge eintragen.",
+        "ergebnis": "Du bietest den Platz am Herd. Dietrich bietet seinen am Bienenkorb. Nach einer Weile stehen neben jedem Haus zwei Namen. Anselm zieht einen Strich unter die Liste, legt die Hand darüber und wartet, bis der andere Schreiber gegangen ist.",
+        "wirkt": [
+          {
+            "vertrauen": "anselm-feder",
+            "um": 6
+          },
+          {
+            "spur": "anselm-feder#die-hand"
           }
         ]
       }
