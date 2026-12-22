@@ -42,6 +42,48 @@
     "ordner": "public/art/gesichter"
   },
   {
+    "datei": "gesicht_anselm-feder_angst.png",
+    "schluessel": "gesicht:anselm-feder_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_anselm-feder_ertappt.png",
+    "schluessel": "gesicht:anselm-feder_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_anselm-feder_freundlich.png",
+    "schluessel": "gesicht:anselm-feder_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_anselm-feder_misstrauisch.png",
+    "schluessel": "gesicht:anselm-feder_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_anselm-feder_ruhig.png",
+    "schluessel": "gesicht:anselm-feder_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_anselm-feder_zorn.png",
+    "schluessel": "gesicht:anselm-feder_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
     "datei": "gesicht_jost-imhof_angst.png",
     "schluessel": "gesicht:jost-imhof_angst",
     "b": 40,
