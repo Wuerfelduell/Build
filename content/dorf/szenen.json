@@ -1040,5 +1040,163 @@
       {"wer": "leonhard-eisele", "text": "So einen Gesellen hab ich lang gesucht! Was kriegt der am Tag?"},
       {"wer": "elsbeth-reiter", "text": "Zweimal die Woche frische Luft. Den Lohn, den hol ich ab."}
     ]
+  },
+  {
+    "id": "hemd-am-tor",
+    "wer": ["veit-reiter", "elsbeth-reiter"],
+    "ort": "rand",
+    "zeit": ["dawn"],
+    "ring": 1,
+    "nach": [],
+    "zeilen": [
+      {"wer": "veit-reiter", "text": "Aus, Bleß, lass den Ärmel. Elsbeth, soll ich mein gutes Hemd denn immer von hier aus ansehn?"},
+      {"wer": "elsbeth-reiter", "text": "Den roten Flicken, den kannst vom Pferch aus erkennen, gelt?"},
+      {"wer": "veit-reiter", "text": "Noch vom Steg aus. Sogar der Hund findet das Tor schon allein."},
+      {"wer": "elsbeth-reiter", "text": "Dann kriegt der Hund sein Hemd."}
+    ]
+  },
+  {
+    "id": "hemd-auf-probe",
+    "wer": ["elsbeth-reiter", "veit-reiter"],
+    "ort": "beet",
+    "zeit": ["day"],
+    "ring": 1,
+    "nach": ["hemd-am-tor"],
+    "zeilen": [
+      {"wer": "elsbeth-reiter", "text": "Zum Tor und wieder her. Du schaust auf den Weg, ich halt dir den Hund."},
+      {"wer": "veit-reiter", "text": "Bleib, Bleß. Die Elsbeth wettet ein Sonntagshemd, dass ich mich in den Rüben verlauf."},
+      {"regie": "Veit geht am Tor vorbei und winkt. Hinter ihm stemmt Elsbeth die Fersen in die Erde."},
+      {"wer": "veit-reiter", "text": "Warum winkst denn da drüben so mit dem roten Ärmel? Ich bin ja schon am Tor."},
+      {"wer": "elsbeth-reiter", "text": "Veit, die Hände, die hab ich beide an deinem Hund."}
+    ]
+  },
+  {
+    "id": "hemd-fuer-zwei",
+    "wer": ["veit-reiter", "elsbeth-reiter"],
+    "ort": "tor",
+    "zeit": ["dusk"],
+    "ring": 1,
+    "nach": ["hemd-auf-probe"],
+    "zeilen": [
+      {"wer": "veit-reiter", "text": "Da hängt's ja, Bleß, unser … Du hast mir beide Ärmel abgetrennt!"},
+      {"wer": "elsbeth-reiter", "text": "Den rechten, den lass ich am Tor. Den linken näh ich dir an den Rock."},
+      {"wer": "veit-reiter", "text": "Ins Hemd würd ich schon noch reinpassen. Auch mit zwei Ärmeln."},
+      {"regie": "Elsbeth heftet den roten Flicken weit oben auf Veits Schulter fest."},
+      {"wer": "veit-reiter", "text": "So seh ich ihn doch selber nimmer."},
+      {"wer": "elsbeth-reiter", "text": "Ich schon. Vom Tor aus seh ich dich bis zum Steg."}
+    ]
+  },
+  {
+    "id": "tisch-mit-ueberhang",
+    "wer": ["hedwig-saumer", "gerlinde-haas"],
+    "ort": "schaenke",
+    "zeit": ["dawn"],
+    "ring": 1,
+    "nach": [],
+    "spur": "hedwig-saumer#die-elle",
+    "zeilen": [
+      {"wer": "hedwig-saumer", "text": "Die Elle kennst noch? Damit haben wir doch dein erstes Tischtuch abgemessen."},
+      {"wer": "gerlinde-haas", "text": "Wieso hängt's dann heuer nimmer über? Ist mir über Nacht der Tisch gewachsen?"},
+      {"regie": "Hedwig rückt den Daumen ein Stück vor. Gerlinde legt die Wurst neben den Maßstab."},
+      {"wer": "gerlinde-haas", "text": "Hast du zwei davon, Schätzchen? Die hier brauch ich in der Küche."}
+    ]
+  },
+  {
+    "id": "knopfloch-fuer-die-nase",
+    "wer": ["hedwig-saumer", "kunigunde-pfister"],
+    "ort": "backstube",
+    "zeit": ["day"],
+    "ring": 1,
+    "wenn": {"wetter": ["frost"]},
+    "nach": [],
+    "zeilen": [
+      {"wer": "hedwig-saumer", "text": "Das Brottuch kriegst heut erst am Abend. Ich hab den ganzen Morgen an dem Löchlein da genäht."},
+      {"wer": "kunigunde-pfister", "text": "Ach, Hedwig, das Löchlein ist ja grad groß genug für meine Nasenspitze."},
+      {"regie": "Hedwig zieht Kunigunde einen wollenen Sack über den Kopf. Die Nase schaut heraus."},
+      {"wer": "hedwig-saumer", "text": "So hast du's mir doch im letzten Winter bestellt, weißt noch? Weil dir im Frost die Ohren abfrieren."},
+      {"wer": "kunigunde-pfister", "text": "Da riech ich aber nur, was vor mir steht."},
+      {"wer": "hedwig-saumer", "text": "Dann lass die Leute halt einzeln vortreten, gelt?"}
+    ]
+  },
+  {
+    "id": "tropfen-im-saum",
+    "wer": ["agnes-ruoff", "gerlinde-haas", "hedwig-saumer"],
+    "ort": "schaenke",
+    "zeit": ["dusk"],
+    "ring": 1,
+    "nach": [],
+    "zeilen": [
+      {"wer": "agnes-ruoff", "text": "Im weißen Tuch ein brauner Rand. Im grauen auch. Beides vom selben Eimer."},
+      {"wer": "gerlinde-haas", "text": "Jetzt beschwer dich bei der Weberin. Ich hab noch eine Stube voll Gäste."},
+      {"wer": "hedwig-saumer", "text": "Wie du den Fleck damals mit dem Teller zugedeckt hast, weißt noch, Gerlinde?"},
+      {"regie": "Agnes hebt einen Teller nach dem anderen an."},
+      {"wer": "gerlinde-haas", "text": "Ab dem dritten verlang ich fürs Gedeck."}
+    ]
+  },
+  {
+    "id": "pfeifprobe",
+    "wer": ["veit-reiter", "agnes-ruoff"],
+    "ort": "beet",
+    "zeit": ["day"],
+    "ring": 1,
+    "nach": [],
+    "zeilen": [
+      {"wer": "veit-reiter", "text": "Sachte, Bleß. Hat die Ruoff einen Faden in der Hand, gehst du einen Schritt zurück."},
+      {"wer": "agnes-ruoff", "text": "Dein Zahn sitzt schief. Der muss raus."},
+      {"wer": "veit-reiter", "text": "Und wie soll ich nach dem Bleß pfeifen, wenn der Zahn weg ist?"},
+      {"regie": "Agnes pfeift durch die Zähne. Aus dem Kraut springt ein Hund und legt sich ihr zu Füßen."},
+      {"wer": "agnes-ruoff", "text": "Oben links fehlen mir drei."}
+    ]
+  },
+  {
+    "id": "kosten-fuer-einen-arm",
+    "wer": ["kaspar-imhof", "agnes-ruoff"],
+    "ort": "beet",
+    "zeit": ["dusk"],
+    "ring": 1,
+    "nach": [],
+    "spur": "agnes-ruoff#die-kinder",
+    "zeilen": [
+      {"wer": "kaspar-imhof", "text": "Also, wenn ich dir jeden Abend was trag, wie oft, bis wir fertig sind? Wegen dem Arm."},
+      {"wer": "agnes-ruoff", "text": "Der Arm ist fertig. Die beiden wachsen jetzt gleich lang."},
+      {"wer": "kaspar-imhof", "text": "Du hast doch da was zum Zählen. Einen für den Korb und einen für …"},
+      {"regie": "Agnes zieht den Hemdkragen über die Schnur. Kaspar öffnet die Hand."},
+      {"wer": "agnes-ruoff", "text": "Du darfst mir den Korb tragen. Ich zähl dich nicht mit."}
+    ]
+  },
+  {
+    "id": "fuenf-finger-am-tor",
+    "wer": ["elsbeth-reiter", "leonhard-eisele"],
+    "ort": "tor",
+    "zeit": ["night"],
+    "ring": 1,
+    "wenn": {"wetter": ["storm"]},
+    "nach": [],
+    "zeilen": [
+      {"wer": "elsbeth-reiter", "text": "Das Leintuch, das musst du mir vom Tor holen. Mich hebt's bei jeder Böe vom Boden."},
+      {"wer": "leonhard-eisele", "text": "WO? Oben am Querbalken? Lass los, Reiterin!"},
+      {"regie": "Leonhard klettert hinauf. Elsbeth wickelt das untere Ende um die Hüften."},
+      {"wer": "elsbeth-reiter", "text": "Wenn's reißt, dann reißt's bei mir. Du hältst es oben fest."},
+      {"wer": "leonhard-eisele", "text": "HÄLT! Nimm die Hände weg. Das hängt auch ohne uns."},
+      {"wer": "elsbeth-reiter", "text": "Was hat sich denn da verhakt?"},
+      {"wer": "leonhard-eisele", "text": "Fünf Finger."}
+    ]
+  },
+  {
+    "id": "einlass-im-nebel",
+    "wer": ["elsbeth-reiter", "hedwig-saumer"],
+    "ort": "rand",
+    "zeit": ["dusk"],
+    "ring": 1,
+    "wenn": {"nebelMin": 5},
+    "nach": [],
+    "spur": "hedwig-saumer#der-zettel",
+    "zeilen": [
+      {"wer": "elsbeth-reiter", "text": "Die vier Wände, die nehm ich dir nacheinander ab. Du hältst die Leine."},
+      {"wer": "hedwig-saumer", "text": "Wir haben doch abgemacht, wenn der Nebel so dicht steht, bleibt die vordere hängen. Weißt noch?"},
+      {"wer": "elsbeth-reiter", "text": "Die mit dem Griff. Dann hol ich erst die hintere."},
+      {"regie": "Elsbeth verschwindet hinter der Stoffwand. Vorn drückt sich die Klinke nach unten."},
+      {"wer": "hedwig-saumer", "text": "Wir lassen zu, gelt? Ich möchte diesmal hören, wer da ist."}
+    ]
   }
 ]
