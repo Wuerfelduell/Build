@@ -70,3 +70,7 @@ html[data-haelfte] #prompt {left:auto;right:calc(var(--u) * 6);bottom:calc(var(-
 }
 /* the path's calls (pfad-leben.ts) stand below the guide's slip */
 html[data-haelfte] .pfadruf {top:41%;width:max-content;max-width:90vw}
+/* the lab at half the width (entdeckung.css): a step's name gets its own line, the filters stand two by two */
+html[data-haelfte] #panel .steps .step {flex-wrap:wrap;row-gap:calc(var(--u) * 1)}
+html[data-haelfte] #panel .steps .step-head {flex:1 1 calc(100% - var(--u) * 16)}
+html[data-haelfte] .filters {grid-template-columns:repeat(2,minmax(0,1fr))}

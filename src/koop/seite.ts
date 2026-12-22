@@ -72,9 +72,24 @@ export function haelfteStarten(g: Game, app: App, view: WorldView, neueWelt: () 
     for (let x = el; x && f.contains(x); x = x.parentElement) if (x.scrollHeight > x.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(x).overflowY)) return x;
     return [f, ...f.querySelectorAll(".body,.seite-page,.fight-stage,.lost-page")].find((x) => x.scrollHeight > x.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(x).overflowY)) ?? null;
   };
+  /** The notebook lies open in columns: where nothing stands in the same row, left and right reach the nearest thing in the next column. */
+  const spalteDaneben = (alle: readonly HTMLElement[], von: number, t: Richtungstat): number => {
+    const hier = alle[von]!.closest(".notebook-page");
+    if (!hier || (t !== "links" && t !== "rechts")) return -1;
+    const a = alle[von]!.getBoundingClientRect(), x = hier.getBoundingClientRect().left;
+    let best = -1, wert = Infinity;
+    alle.forEach((el, i) => {
+      const dx = (el.closest(".notebook-page")?.getBoundingClientRect().left ?? x) - x, vor = t === "rechts" ? dx : -dx;
+      if (vor <= 2) return;
+      const w = vor * 100 + Math.abs(el.getBoundingClientRect().top - a.top);
+      if (w < wert) { wert = w; best = i; }
+    });
+    return best;
+  };
   const gehe = (f: HTMLElement, t: Richtungstat) => {
     const alle = waehlbar(f), von = merke ? alle.indexOf(merke.el) : -1;
-    const i = von < 0 ? (alle.length ? 0 : -1) : naechstes(alle.map((el) => el.getBoundingClientRect()), von, t);
+    let i = von < 0 ? (alle.length ? 0 : -1) : naechstes(alle.map((el) => el.getBoundingClientRect()), von, t);
+    if (i < 0 && von >= 0) i = spalteDaneben(alle, von, t);
     const roll = rollbar(f, merke?.el ?? null);
     if (t === "hoch" || t === "runter") {
       const r = alle[i]?.getBoundingClientRect(), k = roll?.getBoundingClientRect();
