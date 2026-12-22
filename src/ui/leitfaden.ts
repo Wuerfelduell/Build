@@ -12,6 +12,7 @@ import { schritteErledigt, schritteFertig, schritteFuer, type NachtBericht } fro
 import type { RunState } from "../game/run.ts";
 import { MEISTER_SCHRITTE, meisterErledigt, meisterFertig } from "../game/meisterschritte.ts";
 import { button, h } from "./dom.ts";
+import { tastenText } from "../koop/partner.ts";
 import type { Game } from "./app.ts";
 
 const KEY_FOLDED = "lw-leitfaden-zu";
@@ -51,7 +52,8 @@ export class Leitfaden {
 
   render() {
     const s = this.g.s;
-    const step = naechsterSchritt(s, this.g.c, this.g.where);
+    // Co-op: whoever stayed at home gets the next step at home, not the way to the other one's destination
+    const step = naechsterSchritt(s.journey && this.g.aufPfad?.() === false ? { ...s, journey: null } : s, this.g.c, this.g.where);
     const v = nachtVorschau(s);
     const sign = v.delta > 0 ? `+${v.delta}` : String(v.delta);
     const now = performance.now();
@@ -67,7 +69,7 @@ export class Leitfaden {
     if (this.folded) { this.box.replaceChildren(h("div", "lf-head", fold, night)); return; }
     this.box.replaceChildren(
       h("div", "lf-head", h("span", "lf-ziel", step.ziel), fold),
-      h("p", "lf-tipp", step.tipp),
+      h("p", "lf-tipp", tastenText(step.tipp)),
       night,
       this.schritte() ?? "",
       h("p", "lf-keys dim small", "H Hilfe · G Leitfaden · T Zeit schneller"),
@@ -193,10 +195,9 @@ function stichwort(line: string): string | Node {
 }
 
 export function seite(g: Game, title: string, lines: (string | Node)[], cls = "", okText = "Los geht's", after?: () => void) {
-  const wasPaused = g.paused;
-  g.paused = true;
+  g.halte++;
   const root = h("div", `seite ${cls}`);
-  const close = () => { root.remove(); g.paused = wasPaused; window.removeEventListener("keydown", esc, true); after?.(); };
+  const close = () => { root.remove(); g.halte--; window.removeEventListener("keydown", esc, true); after?.(); };
   const esc = (e: KeyboardEvent) => { if (e.key === "Escape" || e.key === "Enter") { e.preventDefault(); e.stopPropagation(); close(); } };
   window.addEventListener("keydown", esc, true);
   const ok = button(okText, close, { cls: "primary" });

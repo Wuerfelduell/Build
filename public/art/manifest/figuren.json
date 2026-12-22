@@ -3043,5 +3043,292 @@
     "b": 16,
     "h": 32,
     "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_anzuenden_01.png",
+    "schluessel": "hueter:anzuenden_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_anzuenden_02.png",
+    "schluessel": "hueter:anzuenden_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_anzuenden_03.png",
+    "schluessel": "hueter:anzuenden_03",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_ausweichen_01.png",
+    "schluessel": "hueter:ausweichen_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_ausweichen_02.png",
+    "schluessel": "hueter:ausweichen_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_brauen_01.png",
+    "schluessel": "hueter:brauen_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_brauen_02.png",
+    "schluessel": "hueter:brauen_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_brauen_03.png",
+    "schluessel": "hueter:brauen_03",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_fallen_01.png",
+    "schluessel": "hueter:fallen_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_fallen_02.png",
+    "schluessel": "hueter:fallen_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_fallen_03.png",
+    "schluessel": "hueter:fallen_03",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_getroffen_01.png",
+    "schluessel": "hueter:getroffen_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_getroffen_02.png",
+    "schluessel": "hueter:getroffen_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_links_geh_01.png",
+    "schluessel": "hueter:links_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_links_geh_02.png",
+    "schluessel": "hueter:links_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_links_geh_03.png",
+    "schluessel": "hueter:links_geh_03",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_links_geh_04.png",
+    "schluessel": "hueter:links_geh_04",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_oben_geh_01.png",
+    "schluessel": "hueter:oben_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_oben_geh_02.png",
+    "schluessel": "hueter:oben_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_oben_geh_03.png",
+    "schluessel": "hueter:oben_geh_03",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_oben_geh_04.png",
+    "schluessel": "hueter:oben_geh_04",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_parade_01.png",
+    "schluessel": "hueter:parade_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_parade_02.png",
+    "schluessel": "hueter:parade_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_rechts_geh_01.png",
+    "schluessel": "hueter:rechts_geh_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_rechts_geh_02.png",
+    "schluessel": "hueter:rechts_geh_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_rechts_geh_03.png",
+    "schluessel": "hueter:rechts_geh_03",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_rechts_geh_04.png",
+    "schluessel": "hueter:rechts_geh_04",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_saeen_01.png",
+    "schluessel": "hueter:saeen_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_saeen_02.png",
+    "schluessel": "hueter:saeen_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_sammeln_01.png",
+    "schluessel": "hueter:sammeln_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_sammeln_02.png",
+    "schluessel": "hueter:sammeln_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_sammeln_03.png",
+    "schluessel": "hueter:sammeln_03",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_schlagen_01.png",
+    "schluessel": "hueter:schlagen_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_schlagen_02.png",
+    "schluessel": "hueter:schlagen_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_schlagen_03.png",
+    "schluessel": "hueter:schlagen_03",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_trinken_01.png",
+    "schluessel": "hueter:trinken_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_trinken_02.png",
+    "schluessel": "hueter:trinken_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_trinken_03.png",
+    "schluessel": "hueter:trinken_03",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_werfen_01.png",
+    "schluessel": "hueter:werfen_01",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_werfen_02.png",
+    "schluessel": "hueter:werfen_02",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
+  },
+  {
+    "datei": "hueter2_werfen_03.png",
+    "schluessel": "hueter:werfen_03",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/figuren"
   }
 ]

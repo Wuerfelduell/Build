@@ -1,8 +1,9 @@
 // The walkable world: Letzthof by day and night, and the narrow fog path of an expedition.
 // Built after the pattern of Forge's WeltSzene (itself after Nebelakten's WorldScene), new and slim; lighting from
-// Nebelakten (licht.ts). Movement is tile collision without physics. Two players are supported (local co-op later:
-// player 2 walks with the arrow keys and interacts with Enter when the URL has ?koop).
+// Nebelakten (licht.ts). Movement is tile collision without physics. In co-op (docs/KOOP.md) each half of the screen has
+// its own scene with its own keeper; this one shows the other keeper when both are on the same map.
 import { raster } from "../ui/raster.ts";
+import { FIGUR, HAELFTE, TASTE, eigene, partner } from "../koop/partner.ts";
 import Phaser from "phaser";
 import type { Game } from "../ui/app.ts";
 import type { App } from "../ui/app.ts";
@@ -30,8 +31,8 @@ const REACH = 1.6 * TILE;
 
 type Controls = { up: string[]; down: string[]; left: string[]; right: string[]; use: string[] };
 const P1_KEYS: Controls = { up: ["W", "UP"], down: ["S", "DOWN"], left: ["A", "LEFT"], right: ["D", "RIGHT"], use: ["E"] };
-const P1_KOOP: Controls = { up: ["W"], down: ["S"], left: ["A"], right: ["D"], use: ["E"] };
-const P2_KEYS: Controls = { up: ["UP"], down: ["DOWN"], left: ["LEFT"], right: ["RIGHT"], use: ["ENTER"] };
+/** Which keeper this scene plays (the red one in the right half). */
+const FIGUR_NR = HAELFTE === 2 ? 2 : 1;
 
 type Player = { n: 1 | 2; sprite: Phaser.GameObjects.Image; dir: Richtung; step: number; keys: Record<keyof Controls, Phaser.Input.Keyboard.Key[]>; path: { x: number; y: number }[]; lastSafe: { x: number; y: number } };
 type Npc = { id: string; house: number; sprite: Phaser.GameObjects.Image; path: { x: number; y: number }[]; wait: number; home: Spot; does?: string; fig?: string; step?: number };
@@ -100,6 +101,13 @@ export class WeltSzene extends Phaser.Scene {
   /** Ring and seed of the path on screen, to repaint a tile a fight cleared. */
   private pfadRing = 0;
   private pfadSeed = "";
+  /** Fog tiles cleared and finds taken on the path on screen, so a second keeper arriving sees the same path. */
+  private geräumt: { x: number; y: number }[] = [];
+  private genommen: number[] = [];
+  /** Co-op: the other keeper, when on the same map, and since when this scene shows the village (who leads the villagers). */
+  private mit?: Phaser.GameObjects.Image;
+  private mitLicht?: Light;
+  private dorfSeit = 0;
   private wetter?: Wetter;
   /** Atmosphere (stimmung.ts): soft fog blanket, drifting mist, motes, ground mark, screen overlay. */
   private decke!: NebelDecke;
@@ -288,21 +296,24 @@ export class WeltSzene extends Phaser.Scene {
   private makePlayers(at: { x: number; y: number }) {
     for (const p of this.players) p.sprite.destroy();
     this.players = [];
-    const koop = new URLSearchParams(location.search).has("koop");
     const kb = this.input.keyboard!;
     const keysOf = (c: Controls) => Object.fromEntries(Object.entries(c).map(([k, v]) => [k, v.map((name: string) => kb.addKey(name, false))])) as Player["keys"];
     const mk = (n: 1 | 2, tex: string, c: Controls, dx: number) => { // tex: placeholder key
       const x = (at.x + 0.5 + dx) * TILE, y = (at.y + 0.9) * TILE;
-      const key = this.bild({ a: "fig", f: hüterBild(n, "unten", null) }, tex);
+      const key = this.bild({ a: "fig", f: hüterBild(FIGUR_NR, "unten", null) }, tex);
       this.players.push({ n, dir: "unten", step: 0, sprite: this.add.image(x, y, key).setOrigin(0.5, 1).setScale(SCALE), keys: keysOf(c), path: [], lastSafe: { x: at.x, y: at.y } });
     };
-    mk(1, "hüter", koop ? P1_KOOP : P1_KEYS, 0);
-    if (koop) mk(2, "hüter2", P2_KEYS, 1);
+    // The red keeper starts beside the green one, not on top (on the path there is only the one tile)
+    const daneben = FIGUR_NR === 2 && this.mode !== "pfad" && !SOLID.has(tileAt(this.karte, at.x + 1, at.y)) && !this.inVillageFog(at.x + 1, at.y);
+    mk(1, FIGUR_NR === 2 ? "hüter2" : "hüter", P1_KEYS, daneben ? 1 : 0);
+    this.mit?.destroy();
+    this.mit = undefined;
     this.cameras.main.startFollow(this.players[0]!.sprite, true, 0.1, 0.1);
-    for (const p of this.players) this.lighting.add({ x: 0, y: 0, follow: p.sprite, offsetY: -10, radius: 46, intensity: 0.9, color: p.n === 1 ? 0xffc070 : 0xa8c8ff, glowAlpha: 0.18, flicker: 0.12, nacht: 1 });
+    for (const p of this.players) this.lighting.add({ x: 0, y: 0, follow: p.sprite, offsetY: -10, radius: 46, intensity: 0.9, color: FIGUR_NR === 1 ? 0xffc070 : 0xffa080, glowAlpha: 0.18, flicker: 0.12, nacht: 1 });
   }
 
   showDorf(at?: { x: number; y: number }) {
+    if (this.mode !== "dorf" || !this.dorfSeit) this.dorfSeit = Date.now();
     this.mode = "dorf";
     this.plausch.weg();
     const s = this.g.s;
@@ -401,6 +412,7 @@ export class WeltSzene extends Phaser.Scene {
     this.mode = "pfad";
     const k = makePfad(seed, ring, task);
     this.pfadRing = ring; this.pfadSeed = seed;
+    this.geräumt = []; this.genommen = [];
     this.build(k, this.kunst ? bühnePfad(k, ring, destination) : undefined);
     for (const sp of k.spots) {
       if (sp.kind === "fund") { const img = this.add.image((sp.x + 0.5) * TILE, (sp.y + 0.5) * TILE, this.bild(fundBild(seed, sp.index ?? 0, true), "fund")).setScale(SCALE).setDepth(1); img.setData("fund", sp.index); this.spotSprites.push(img); }
@@ -424,6 +436,8 @@ export class WeltSzene extends Phaser.Scene {
       this.fogPuffs.push(img);
     }
     this.pfadNebel();
+    const o = this.mitAufKarte();
+    if (o) { for (const t of o.geräumt) this.clearFog(t, false); for (const i of o.genommen) this.takeFund(i, false); }
     this.makePlayers(k.start);
     const grenze = seed.endsWith(":grenze");
     this.rand?.ort(grenze ? "Die Nebelgrenze" : "Der Pfad", grenze ? "Hier endet, was man noch weiß." : ["Am Dorfrand", "Erster Ring", "Zweiter Ring", "Dritter Ring", "Vierter Ring"][Math.max(0, Math.min(4, ring))]!);
@@ -508,6 +522,47 @@ export class WeltSzene extends Phaser.Scene {
     return !(x >= 0 && y >= 0 && x < this.karte.w && y < this.karte.h && this.kept.has(y * this.karte.w + x));
   }
 
+  // ---------- Co-op ----------
+
+  /** The other keeper's scene, if it shows the same map right now. */
+  private mitAufKarte(): WeltSzene | null {
+    const o = partner()?.szene();
+    return o && o.mode === this.mode && (this.mode !== "pfad" || o.pfadSeed === this.pfadSeed) ? o : null;
+  }
+
+  /** Draws the other keeper where they stand in their own scene, with their lamp. */
+  private zeigeMit() {
+    const o = this.mitAufKarte()?.players[0]?.sprite;
+    if (!o?.scene) {
+      this.mit?.setVisible(false);
+      if (this.mitLicht) { this.lighting.remove(this.mitLicht); this.mitLicht = undefined; }
+      return;
+    }
+    // Texture keys are per game; the frame's name ("k:fig:<name>") is what both share
+    const f = /^k:fig:(.+)$/.exec(o.texture.key)?.[1];
+    const key = f ? tex(this, { a: "fig", f }) : FIGUR_NR === 1 ? "hüter2" : "hüter";
+    this.mit ??= this.add.image(0, 0, key).setOrigin(0.5, 1);
+    this.mit.setTexture(key).setVisible(true).setPosition(o.x, o.y).setScale(o.scaleX, o.scaleY).setFlipX(o.flipX).setDepth(o.y);
+    // A map change clears all lights; a fresh sprite then brings its light back
+    if (!this.mitLicht || this.mitLicht.follow !== this.mit) this.mitLicht = this.lighting.add({ x: 0, y: 0, follow: this.mit, offsetY: -10, radius: 46, intensity: 0.9, color: FIGUR_NR === 1 ? 0xffa080 : 0xffc070, glowAlpha: 0.18, flicker: 0.12, nacht: 1 });
+  }
+
+  /** Both halves must show the same villagers in the same place: whoever has been in the village longer moves them. */
+  private folgeLeuten(): boolean {
+    const o = this.mode === "dorf" ? this.mitAufKarte() : null;
+    if (!o || o.dorfSeit > this.dorfSeit || (o.dorfSeit === this.dorfSeit && HAELFTE === 1)) return false;
+    for (const n of this.npcs) {
+      const v = o.npcs.find((x) => x.id === n.id);
+      if (!v?.sprite.scene) continue;
+      const f = /^k:fig:(.+)$/.exec(v.sprite.texture.key)?.[1];
+      if (f) n.sprite.setTexture(tex(this, { a: "fig", f }));
+      n.sprite.setPosition(v.sprite.x, v.sprite.y).setScale(v.sprite.scaleX, v.sprite.scaleY).setFlipX(v.sprite.flipX).setVisible(v.sprite.visible).setDepth(v.sprite.y);
+      n.does = v.does;
+      n.path = [];
+    }
+    return true;
+  }
+
   // ---------- Per frame ----------
 
   update(time: number, delta: number) {
@@ -516,13 +571,14 @@ export class WeltSzene extends Phaser.Scene {
     const blocked = this.hooks.blocking() || this.g.s.lost || this.biss;
     if (!blocked) for (const p of this.players) this.movePlayer(p, dt);
     for (const p of this.players) p.sprite.setDepth(p.sprite.y);
+    if (HAELFTE) this.zeigeMit();
     if (this.mode === "dorf" && this.builtFor !== s.villagers.length && this.players[0]) {
       // Someone moved in (settler on ring open): rebuild the village with one more house, keep the keeper where they stand
       this.showDorf(this.feet(this.players[0]));
     }
     if (this.mode === "dorf") {
       this.drawFog();
-      this.updateNpcs(dt);
+      if (!HAELFTE || !this.folgeLeuten()) this.updateNpcs(dt);
       this.updateLamps();
       this.updateHaeuser();
       this.updateBeete();
@@ -588,7 +644,7 @@ export class WeltSzene extends Phaser.Scene {
     if (!walking && this.time.now < this.gesteBis) return;
     this.gesteBis = 0;
     p.step = walking ? p.step + dt * 7 : 0;
-    p.sprite.setTexture(tex(this, { a: "fig", f: hüterBild(p.n, p.dir, walking ? Math.floor(p.step) : null) }));
+    p.sprite.setTexture(tex(this, { a: "fig", f: hüterBild(FIGUR_NR, p.dir, walking ? Math.floor(p.step) : null) }));
     // Standing still the keeper breathes (a hair taller and back, feet stay put)
     p.sprite.setScale(SCALE, walking ? SCALE : SCALE * (1 + 0.018 * Math.max(0, Math.sin(this.time.now * 0.0021 + p.n))));
   }
@@ -649,7 +705,7 @@ export class WeltSzene extends Phaser.Scene {
     if (!this.kunst || p.n !== 1) return;
     const art = sp.kind === "beet" ? "saeen" : sp.kind === "laterne" ? "anzuenden" : sp.kind === "brunnen" || sp.kind === "fund" ? "sammeln" : sp.kind === "station" && sp.station && usable(sp.station, this.g.s.ring) ? "brauen" : null;
     if (!art) return;
-    const frames = [1, 2, 3].map((n) => tex(this, { a: "fig", f: `hueter_${art}_0${n}` })).filter((k) => k !== "__MISSING");
+    const frames = [1, 2, 3].map((n) => tex(this, { a: "fig", f: `${FIGUR}_${art}_0${n}` })).filter((k) => k !== "__MISSING");
     if (!frames.length) return;
     this.gesteBis = this.time.now + frames.length * 140 + 160;
     frames.forEach((f, i) => this.time.delayedCall(i * 140, () => { if (p.sprite.scene && this.time.now < this.gesteBis) p.sprite.setTexture(f); }));
@@ -689,7 +745,9 @@ export class WeltSzene extends Phaser.Scene {
     return true;
   }
 
-  takeFund(index: number) {
+  takeFund(index: number, beide = true) {
+    this.genommen.push(index);
+    if (beide) this.mitAufKarte()?.takeFund(index, false);
     for (const o of this.spotSprites) {
       const img = o as Phaser.GameObjects.Image;
       if (img.getData?.("fund") !== index) continue;
@@ -700,8 +758,10 @@ export class WeltSzene extends Phaser.Scene {
     }
   }
 
-  clearFog(tile: { x: number; y: number }) {
+  clearFog(tile: { x: number; y: number }, beide = true) {
     const k = this.karte;
+    this.geräumt.push(tile);
+    if (beide) this.mitAufKarte()?.clearFog(tile, false);
     k.tiles[tile.y * k.w + tile.x] = T.pfad;
     const S = TILE / SCALE;
     const tex = this.ground!.texture.getSourceImage() as HTMLCanvasElement;
@@ -736,7 +796,7 @@ export class WeltSzene extends Phaser.Scene {
       const def = this.nearNpc && this.g.c.villagers.find((x) => x.id === this.nearNpc!.id);
       if (def && verdaechtig(this.g.s, def)) label += " (?)";
     }
-    this.prompt.textContent = `E: ${label}`;
+    this.prompt.textContent = `${TASTE.ja}: ${label}`;
     this.prompt.hidden = false;
   }
 
@@ -783,6 +843,8 @@ export class WeltSzene extends Phaser.Scene {
   /** Gains (stock, coins, potions) rise over the keeper's head. */
   private fundflug(time: number, s: RunState) {
     if (!this.fund) return;
+    // Co-op: what the other keeper just gained rises over their head, not over this one
+    if (HAELFTE && (partner()?.letzteTat ?? 0) > (eigene()?.letzteTat ?? 0)) this.fund.vergiss();
     if (this.fundStand !== s) { this.fundStand = s; this.fund.vergiss(); }
     const jetzt = new Map(Object.entries(s.stock));
     jetzt.set("@muenzen", s.coins);

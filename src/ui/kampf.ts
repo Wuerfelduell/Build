@@ -4,6 +4,7 @@ import { RING_CURVES } from "../combat/werte.ts";
 import { STIL, attackName, blowType, isMirroring, canAct, endRound, enemyPlan, enemyResolve, fightTells, intentOf, judgeDefense, judgeTiming, makeZone, playerAct, potionAction, statusList, type Action, type Attack, type Fight, type PotionLike, type Telegraph } from "../combat/fight.ts";
 import { button, empty, h, meter, row } from "./dom.ts";
 import { art, icon } from "./icons.ts";
+import { FIGUR, TASTE } from "../koop/partner.ts";
 import "./kampf-juice.css";
 import "./kampf-takt.css";
 
@@ -33,7 +34,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
   const root=h("div","kampf");
   root.style.setProperty("--buehne",`url("${BASE}art/kampf/buehne_${buehneFuer(f.creature)}.png")`);
   const foeImg=pix(kreaturBild(f.creature.id,0,false,f.creature.hp),f.creature.name);
-  const keeperImg=pix(`${BASE}art/figuren/hueter_unten_stand.png`,"Du");
+  const keeperImg=pix(`${BASE}art/figuren/${FIGUR}_unten_stand.png`,"Du");
   let frame=0,lastHp=f.creature.hp,hitUntil=0,lastKeeperHp=f.keeper.hp;
   const blink=setInterval(()=>{frame++;foeImg.src=kreaturBild(f.creature.id,frame,Date.now()<hitUntil,f.creature.hp);},520);
   root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","Kampf im Nebel");
@@ -83,8 +84,8 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     let i=1;
     const step=()=>{
       if(closed)return;
-      if(i>n){keeperImg.src=f.keeper.hp<=0?`${BASE}art/figuren/hueter_fallen_03.png`:`${BASE}art/figuren/hueter_unten_stand.png`;return;}
-      keeperImg.src=`${BASE}art/figuren/hueter_${name}_0${i++}.png`;
+      if(i>n){keeperImg.src=f.keeper.hp<=0?`${BASE}art/figuren/${FIGUR}_fallen_03.png`:`${BASE}art/figuren/${FIGUR}_unten_stand.png`;return;}
+      keeperImg.src=`${BASE}art/figuren/${FIGUR}_${name}_0${i++}.png`;
       poseTimer=window.setTimeout(step,ms);
     };
     step();
@@ -129,7 +130,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     if(closed)return;
     if(f.outcome){finish();return;}
     busy=false;
-    const strike=button("Zuschlagen",()=>act({kind:"strike",grade:"miss"}),{cls:"primary"});strike.append(h("kbd","","Leertaste"));
+    const strike=button("Zuschlagen",()=>act({kind:"strike",grade:"miss"}),{cls:"primary"});strike.append(h("kbd","",TASTE.schlag));
     strike.title=`Ein Schlag im Takt. +${KAMPF.apPerStrike} Sammlung, +${KAMPF.apPerPerfect} bei genauem Treffer.`;
     const flee=button("Zurück auf den Pfad",()=>act({kind:"flee"}));
     // Known effects first, then bottles with a sign, the träge ones last
@@ -176,7 +177,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
       if(grade==="perfect"||grade==="meister")ruck(box,"genau");
       delay=window.setTimeout(()=>then(grade),180);
     }
-    display(h("h3","","Triff die helle Mitte"),qte,h("p","small dim","Drück die Leertaste oder tipp auf den Balken, wenn die Marke das helle Feld erreicht."),hit);
+    display(h("h3","","Triff die helle Mitte"),qte,h("p","small dim",`Drück ${TASTE.schlag==="Enter"?"Enter":"die Leertaste"} oder tipp auf den Balken, wenn die Marke das helle Feld erreicht.`),hit);
     qte.addEventListener("pointerdown",e=>{e.preventDefault();stop();});
     focus(hit);t0=performance.now();
     keys=e=>{if(e.key===" "){stopKey(e);stop();}};
@@ -202,13 +203,13 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     const ring=h("div","ring"),core=h("div","ring-core"),label=h("div","ring-label","");
     const ringWrap=h("div","ring-wrap",label,ring,core);
     const pips=h("div","schlag-pips",...attacks.map(a=>h("span",a.unparryable?"schwer":a.kind==="echo"?"echo":"")));
-    const parry=button("Parieren",()=>press("parry"),{cls:"defense-button"});parry.append(h("kbd","","F"));
-    const dodge=button("Ausweichen",()=>press("dodge"),{cls:"defense-button"});dodge.append(h("kbd","","Leertaste"));
+    const parry=button("Parieren",()=>press("parry"),{cls:"defense-button"});parry.append(h("kbd","",TASTE.parade));
+    const dodge=button("Ausweichen",()=>press("dodge"),{cls:"defense-button"});dodge.append(h("kbd","",TASTE.schlag));
     parry.addEventListener("pointerdown",e=>{e.preventDefault();press("parry");});
     dodge.addEventListener("pointerdown",e=>{e.preventDefault();press("dodge");});
     const result=h("p","defense-result","");
     display(h("h3","ansage",titel),...(tags?[h("p","ansage-tags",tags)]:[]),pips,ringWrap,result,
-      h("p","dim small",`Leertaste: ausweichen (±${WINDOW.dodge} ms) · F: parieren (±${WINDOW.parry} ms, gibt Sammlung und Konter). Alles pariert: Gegenschlag.`),row(dodge,parry));
+      h("p","dim small",`${TASTE.schlag}: ausweichen (±${WINDOW.dodge} ms) · ${TASTE.parade}: parieren (±${WINDOW.parry} ms, gibt Sammlung und Konter). Alles pariert: Gegenschlag.`),row(dodge,parry));
     focus(root);
     // Timeline: each ring appears after the previous impact (gap), then closes over its lead
     const start=performance.now()+KAMPF.telegraph;

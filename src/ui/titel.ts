@@ -24,6 +24,7 @@ export function titelbild(g: Game, zeile: string): Promise<void> {
         <img class="titel-logo" src="${BASE}art/titel/titel_logo.png" alt="Die letzte Werkstatt" draggable="false">
         <p class="titel-zeile"></p>
         <p class="titel-taste">Drück eine Taste</p>
+        <button type="button" class="titel-zweit">Zu zweit spielen (K)</button>
       </div>`;
     root.querySelector(".titel-zeile")!.textContent = zeile;
     const pausedBefore = g.paused;
@@ -32,9 +33,12 @@ export function titelbild(g: Game, zeile: string): Promise<void> {
     root.focus({ preventScroll: true });
     let weg = false;
     const t0 = performance.now();
+    // A game for two on this computer (docs/KOOP.md) goes on with the same run
+    const zuZweit = () => { weg = true; g.save(); location.search = "?koop"; };
     const go = (e: Event) => {
       e.preventDefault();
       e.stopImmediatePropagation();
+      if (!weg && (e instanceof KeyboardEvent ? e.code === "KeyK" : e.target instanceof Element && e.target.closest(".titel-zweit"))) { zuZweit(); return; }
       // A short beat before input counts, so the picture is seen (a key held from the last page does not skip it)
       if (weg || performance.now() - t0 < 300) return;
       weg = true;

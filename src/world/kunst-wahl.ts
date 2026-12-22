@@ -302,10 +302,9 @@ export function figurOf(id: string, def?: { sex?: string; age?: number }): strin
 }
 
 export type Richtung = "unten" | "oben" | "links" | "rechts";
-/** The keeper's frame: standing, or walking frame 1–4. Player 2 has only a walk cycle facing down. */
+/** The keeper's frame: standing, or walking frame 1–4 (2: the red keeper, tools/art/zweite_figur.py). */
 export function hüterBild(n: 1 | 2, dir: Richtung, schritt: number | null): string {
   const who = n === 1 ? "hueter" : "hueter2";
-  if (n === 2 && dir !== "unten") return `${who}_${dir}_stand`;
   return schritt === null ? `${who}_${dir}_stand` : `${who}_${dir}_geh_0${(schritt % 4) + 1}`;
 }
 

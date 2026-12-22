@@ -5,11 +5,10 @@ import { loadBrowserContent } from "./game/content-browser.ts";
 import { advance, newRun, type LogEntry, type RunState } from "./game/run.ts";
 import { clearRun, loadRun, saveRun } from "./game/save.ts";
 import { award, loadKnown, saveKnown } from "./game/knowledge-general.ts";
-import { App, lostScreen, type Game } from "./ui/app.ts";
-import { epilogScreen } from "./ui/nebel-ort.ts";
-import { nebelOf } from "./game/nebel.ts";
+import { App, type Game } from "./ui/app.ts";
+import { Ereignisse } from "./ui/ereignisse.ts";
 import { startWorld, type WorldView } from "./world/index.ts";
-import { Leitfaden, morgenBericht, willkommen } from "./ui/leitfaden.ts";
+import { Leitfaden, willkommen } from "./ui/leitfaden.ts";
 import { pruefeSchritte } from "./game/einstieg.ts";
 import { pruefeMeister } from "./game/meisterschritte.ts";
 import { titelbild } from "./ui/titel.ts";
@@ -17,6 +16,10 @@ import "./ui/werkstatt-ui.css"; // layout of the skin, loaded after every module
 import "./ui/grimoire.css"; // the grimoire look on top (leather, paper, ink) on the shared pixel grid
 import "./ui/raster.ts";
 import { besuch, nachtRuf, nachtZeichen, pruefeFaeden, verlustStimme } from "./game/gespraech.ts";
+import { HAELFTE, partner, schale } from "./koop/partner.ts";
+import { haelfteStarten, haelfteVorbereiten } from "./koop/seite.ts";
+import { spielTeilen } from "./koop/teilen.ts";
+import { starteSchale } from "./koop/schale.ts";
 
 const loader = document.getElementById("laden")!;
 const toastBox = document.getElementById("toast")!;
@@ -51,6 +54,12 @@ function freshSeed(): string {
   return `${s}-${Math.floor(Math.random() * 9000 + 1000)}`;
 }
 
+/** News of the run itself (not of one player's hand): in co-op both halves hear it. */
+function melde(text: string, kind: LogEntry["kind"] = "info") {
+  toast(text, kind);
+  partner()?.g.toast(text, kind);
+}
+
 const nextFrame = () => new Promise<void>((r) => setTimeout(r, 30));
 
 async function makeRun(content: ReturnType<typeof loadBrowserContent>): Promise<RunState> {
@@ -76,16 +85,15 @@ async function boot() {
   loader.hidden = true;
 
   let view: WorldView | null = null;
-  let lostShown = false;
-  let nachtGezeigt = s.nacht?.day ?? 0;
   const g: Game = {
     s,
     c: content,
     known: loadKnown(),
     where: "dorf",
     paused: false,
+    halte: 0,
     speed: 1,
-    save: () => saveRun(g.s),
+    save: () => { saveRun(g.s); partner()?.nachziehen(); },
     toast,
     onJourney: (id) => view?.startJourney(id),
     move: (dx, dy) => view?.setMove(dx, dy),
@@ -93,7 +101,7 @@ async function boot() {
     debugAdvance: (seconds) => {
       const before = g.s.log.length;
       advance(g.s, seconds, content);
-      for (const e of g.s.log.slice(before).slice(-3)) if (e.kind !== "info") toast(e.text, e.kind);
+      for (const e of g.s.log.slice(before).slice(-3)) if (e.kind !== "info") melde(e.text, e.kind);
       g.save();
       app.renderHud();
       app.render();
@@ -101,11 +109,10 @@ async function boot() {
     newRun: async () => {
       clearRun();
       g.s = await makeRun(content);
-      lostShown = false;
+      neueWelt();
+      partner()?.neueWelt();
       g.save();
-      view?.reset();
-      app.renderHud();
-      toast(`Neue Welt: ${g.s.seed}`);
+      melde(`Neue Welt: ${g.s.seed}`);
     },
   };
   // The pixel type must be there before the world writes its first label (Phaser draws text once, into a texture)
@@ -113,10 +120,13 @@ async function boot() {
   const app = new App(g);
   const leitfaden = new Leitfaden(g);
   view = startWorld(document.getElementById("spiel")!, g, app);
+  const ereignisse = new Ereignisse(g, () => !!view?.blocking());
+  const neueWelt = () => frisch(g, app, view!, ereignisse);
   app.renderHud();
   leitfaden.render();
   // Title picture first; the welcome page (first start only) follows once it is gone
-  void titelbild(g, saved ? `Weiter in Welt ${s.seed} · Tag ${Math.floor(s.time / 600) + 1}` : `Neue Welt ${s.seed}`).then(() => willkommen(g));
+  if (HAELFTE) { schale()!.bereit(haelfteStarten(g, app, view, neueWelt)); willkommen(g); }
+  else void titelbild(g, saved ? `Weiter in Welt ${s.seed} · Tag ${Math.floor(s.time / 600) + 1}` : `Neue Welt ${s.seed}`).then(() => willkommen(g));
   if (stale) toast("Der Spielstand stammt aus einer älteren Fassung der Welt. Eine neue Welt beginnt.", "fog");
   toast(saved ? `Weiter in Welt ${s.seed}, Tag ${Math.floor(s.time / 600) + 1}.` : `Welt ${s.seed}. Die Leute von Letzthof warten.`);
 
@@ -146,7 +156,7 @@ async function boot() {
     while (g.s.achievements.length) {
       const a = g.s.achievements.shift()!;
       const e = award(g.known, a);
-      if (e) { g.known = [...g.known, e.id]; saveKnown(g.known); toast(`Lehrbuch: ${e.text}`, "win"); }
+      if (e) { g.known = [...g.known, e.id]; saveKnown(g.known); melde(`Lehrbuch: ${e.text}`, "win"); }
     }
   };
 
@@ -156,7 +166,7 @@ async function boot() {
   const tick = (now: number) => {
     const dt = Math.min(1, (now - last) / 1000);
     last = now;
-    if (!g.paused && !g.s.lost && !view?.blocking()) {
+    if (!g.paused && !g.halte && !g.s.lost && !view?.blocking() && !partner()?.kaempft()) {
       const logBefore = g.s.log.length;
       advance(g.s, dt * g.speed, content);
       besuch(g.s, content); // at dusk someone may knock at the workshop (gespraech.ts)
@@ -164,31 +174,26 @@ async function boot() {
       verlustStimme(g.s, content); // the morning after a house is lost, someone speaks of them
       nachtRuf(g.s, content); // at high fog the forgotten may call a sleeper to the edge (wake them before dawn)
       pruefeFaeden(g.s, content); // story requests may complete a thread too
-      for (const e of g.s.log.slice(logBefore)) if (e.kind !== "info") toast(e.text, e.kind);
-      if (g.s.log.length !== logBefore) app.render();
+      for (const e of g.s.log.slice(logBefore)) if (e.kind !== "info") melde(e.text, e.kind);
+      if (g.s.log.length !== logBefore) { app.render(); partner()?.nachziehen(); }
     }
     for (const x of pruefeSchritte(g.s)) {
-      toast(`✓ ${x.schritt.text} (+${x.lohn} Münzen)${x.alle ? " · Alle ersten Schritte geschafft!" : ""}`, "win");
+      melde(`✓ ${x.schritt.text} (+${x.lohn} Münzen)${x.alle ? " · Alle ersten Schritte geschafft!" : ""}`, "win");
       leitfaden.markNeu(x.schritt.id);
       app.renderHud();
     }
     for (const x of pruefeMeister(g.s)) {
-      toast(`✦ Meisterschritt: ${x.schritt.text} (+${x.lohn} Münzen)`, "win");
+      melde(`✦ Meisterschritt: ${x.schritt.text} (+${x.lohn} Münzen)`, "win");
       leitfaden.markNeu(x.schritt.id);
       app.renderHud();
     }
-    // Morning report once per night, when nothing else is on screen (not during a fight or journey)
-    if (g.s.nacht && g.s.nacht.day !== nachtGezeigt && !g.s.lost && nebelOf(g.s).epilog !== "offen" && !view?.blocking() && !document.querySelector(".seite,.titel,.kampf,.lost")) {
-      nachtGezeigt = g.s.nacht.day;
-      morgenBericht(g, g.s.nacht);
-    }
+    ereignisse.morgen();
     harvestAchievements();
     renderTimer += dt;
     if (renderTimer > 0.5) { renderTimer = 0; app.renderHud(); leitfaden.render(); }
     saveTimer += dt;
     if (saveTimer > 10) { saveTimer = 0; g.save(); }
-    if (g.s.lost && !lostShown) { lostShown = true; g.save(); lostScreen(g); }
-    if (nebelOf(g.s).epilog === "offen" && !document.querySelector(".lost")) { g.save(); epilogScreen(g); }
+    ereignisse.ende();
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
@@ -197,7 +202,51 @@ async function boot() {
   (window as unknown as { app: App }).app = app; // talk screen checks (Playwright)
 }
 
-boot().catch((e) => {
+/** A new world: the screens of the old one go, the keeper stands in the new village. */
+function frisch(g: Game, app: App, view: WorldView, ereignisse: Ereignisse) {
+  for (const el of document.querySelectorAll(".lost")) el.remove();
+  for (const id of ["hud", "panel", "spiel"]) document.getElementById(id)!.inert = false;
+  ereignisse.neueWelt();
+  g.where = "dorf";
+  view.reset();
+  app.renderHud();
+}
+
+/** The right half of a game for two: the same run as the left half, with its own keeper, windows and notes. Time,
+ * nights, saving and achievements stay with the left half (boot above). */
+async function zweiteHaelfte() {
+  const host = partner()!;
+  loader.hidden = true;
+  await Promise.race([document.fonts.load('16px "Pixelify Sans"'), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
+  let view: WorldView | null = null;
+  const g = spielTeilen(host.g, {
+    toast,
+    onJourney: (id) => view?.startJourney(id),
+    move: (dx, dy) => view?.setMove(dx, dy),
+    use: () => view?.useNearby(),
+  });
+  const app = new App(g);
+  const leitfaden = new Leitfaden(g);
+  view = startWorld(document.getElementById("spiel")!, g, app);
+  const ereignisse = new Ereignisse(g, () => !!view?.blocking());
+  app.renderHud();
+  leitfaden.render();
+  schale()!.bereit(haelfteStarten(g, app, view, () => frisch(g, app, view!, ereignisse)));
+  let seit = 0;
+  const tick = (now: number) => {
+    ereignisse.morgen();
+    ereignisse.ende();
+    if (now - seit > 500) { seit = now; app.renderHud(); leitfaden.render(); }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  (window as unknown as { spiel: Game }).spiel = g; // Playwright checks, as in boot
+  (window as unknown as { app: App }).app = app;
+}
+
+haelfteVorbereiten();
+const start = !HAELFTE && new URLSearchParams(location.search).has("koop") ? async () => starteSchale() : HAELFTE === 2 ? zweiteHaelfte : boot;
+start().catch((e) => {
   loader.hidden = false;
   loader.textContent = `Fehler beim Start: ${e instanceof Error ? e.message : e}`;
   console.error(e);
