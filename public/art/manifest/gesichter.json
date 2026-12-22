@@ -126,6 +126,48 @@
     "ordner": "public/art/gesichter"
   },
   {
+    "datei": "gesicht_elsbeth-reiter_angst.png",
+    "schluessel": "gesicht:elsbeth-reiter_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_elsbeth-reiter_ertappt.png",
+    "schluessel": "gesicht:elsbeth-reiter_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_elsbeth-reiter_freundlich.png",
+    "schluessel": "gesicht:elsbeth-reiter_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_elsbeth-reiter_misstrauisch.png",
+    "schluessel": "gesicht:elsbeth-reiter_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_elsbeth-reiter_ruhig.png",
+    "schluessel": "gesicht:elsbeth-reiter_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_elsbeth-reiter_zorn.png",
+    "schluessel": "gesicht:elsbeth-reiter_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
     "datei": "gesicht_jost-imhof_angst.png",
     "schluessel": "gesicht:jost-imhof_angst",
     "b": 40,
