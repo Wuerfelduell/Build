@@ -48,7 +48,42 @@ export const BALANCE = {
   /** Meisterschritte (meisterschritte.ts): coins per milestone, after the Erste Schritte. */
   meister: { lohn: 5 },
   /** Ausbau der Werkstatt (ausbau.ts): one-off buys at the Krämer. */
-  ausbau: { price: { korb: 12, winde: 20, docht: 30, kessel: 25 }, windeExtra: 1, dochtNaechte: 1, kesselExtra: 2 },
+  ausbau: {
+    price: {
+      korb: 12, winde: 20, docht: 30, kessel: 25,
+      kompost: 8, regentonne: 14, beet4: 10, beet5: 15, beet6: 20,
+      werkbank2: 18, werkbank3: 35, sanduhr: 16, pinnwand: 15, schrein: 20, truhe: 12, bett: 22, staender: 28, lehrling: 30, bank: 12,
+    },
+    windeExtra: 1, dochtNaechte: 1, kesselExtra: 2,
+    /** Werkbank: in-game minutes each stage saves per brew. Sanduhr: share of the time processing takes. Pinnwand: days more for new requests with a deadline. */
+    werkbankMinuten: 5, sanduhrZeit: 0.5, pinnwandTage: 1,
+    /** Kodexschrein: coins more per law. Truhe: coins more per bottle sold. Bett: life more out on the paths. Bank: trust more per daily talk. */
+    schreinMuenzen: 2, truheMuenzen: 1, bettLeben: 3, bankVertrauen: 1,
+    /** Ranks of the workshop: from how many upgrades on, and the fog levels each new rank pushes back. */
+    rangAb: [3, 7, 12, 17] as readonly number[], rangNebel: 1,
+  },
+  /** The garden beyond the plain harvest (garten.ts). */
+  garten: {
+    /** Watering: minutes, how many waterings a plant needs (rain counts), and what that adds to its harvest. */
+    giessMinuten: 5, guesse: 2, gussPlus: 1,
+    /** Soil: points from which each better stage begins, what each stage adds to a harvest, points per harvest. */
+    bodenAb: [4, 12, 24] as readonly number[], bodenPlus: [1, 2, 3] as readonly number[], bodenProErnte: 1,
+    /** Compost: ingredients per portion of earth (one portion = one soil point). */
+    kompostJeErde: 2,
+    /** Fog blossoms (three per plant): coins for each, extra harvest of that plant from then on, every how many the fog falls back and by
+     *  how much, and after how many harvests of a plant its hour is known, then its moon, then its weather. */
+    blueteMuenzen: 3, bluetePlus: 1, blueteNebelJe: 3, blueteNebel: 1, hinweisNach: [2, 4, 6] as readonly number[],
+    /** The Krämer's orders: first day, days to deliver, days of rest after one, amount (one more per `mehrAlle` delivered, up to mehrMax), coins per piece by rarity,
+     *  and how much likelier a garden plant is asked for than something from the wayside. */
+    bestellung: { abTag: 3, frist: 5, pause: 1, menge: 3, mehrAlle: 2, mehrMax: 4, pflanzenGewicht: 3, preis: { common: 2, uncommon: 3, rare: 4 } as Record<"common" | "uncommon" | "rare", number> },
+    /** Apprentices: how many ingredients they bring from the sources each morning. */
+    lehrlingSammelt: 4,
+  },
+  /** Handgriffe (handgriffe.ts): the lasting part of the General Knowledge. Goals are counted over all runs; then what each one gives. */
+  handgriffe: {
+    ziel: { erdhand: 12, viertesBeet: 60, bluetenkunde: 6, ruhigeHand: 60, volleRegale: 250, handschlag: 8, augenmass: 10, schoenschrift: 15, dochtschere: 15, guterRuf: 20, dickeHaut: 12, wegkunde: 10 },
+    erde: 2, probeMinuten: 5, vorrat: 1, muenzen: 4, rabattProzent: 10, gesetzMuenzen: 1, meisterNaechte: 1, vertrauen: 3, leben: 2, funde: 1,
+  },
   /** Krämer buys bottles: coins for one without a sign (träge) and one with a sign. */
   sellPlain: 1,
   sellSigned: 2,

@@ -5,6 +5,7 @@ import { loadBrowserContent } from "./game/content-browser.ts";
 import { advance, logSeit, newRun, vorwaermen, type LogEntry, type RunState } from "./game/run.ts";
 import { clearRun, loadRun, saveRun } from "./game/save.ts";
 import { award, loadKnown, saveKnown } from "./game/knowledge-general.ts";
+import { ladeWerk, nachtragen, speichereWerk } from "./game/handgriffe.ts";
 import { App, lostScreen, type Game } from "./ui/app.ts";
 import { epilogScreen } from "./ui/nebel-ort.ts";
 import { nebelOf } from "./game/nebel.ts";
@@ -59,7 +60,7 @@ async function makeRun(content: ReturnType<typeof loadBrowserContent>, wunsch: s
   const seed = wunsch || freshSeed();
   const { world } = generateCheckedWorld(seed);
   loader.hidden = true;
-  return newRun(seed, content, { world });
+  return newRun(seed, content, { world, handgriffe: ladeWerk().kann });
 }
 
 async function boot() {
@@ -169,6 +170,16 @@ async function boot() {
     }
   };
 
+  // Handgriffe: what the keeper has done over all worlds (handgriffe.ts), looked at a few times a minute
+  const werk = ladeWerk();
+  let werkStand = "";
+  const handgriffe = () => {
+    const neu = nachtragen(werk, g.s), stand = JSON.stringify(werk);
+    if (stand !== werkStand) { werkStand = stand; speichereWerk(werk); }
+    for (const x of neu) toast(`Handgriff gelernt: ${x.name}. ${x.hilft}${x.ab === "naechste" ? " Ab der nächsten Welt." : ""}`, "win");
+  };
+  handgriffe();
+
   let last = performance.now();
   let saveTimer = 0;
   let renderTimer = 0;
@@ -210,7 +221,7 @@ async function boot() {
     }
     harvestAchievements();
     renderTimer += dt;
-    if (renderTimer > 0.5) { renderTimer = 0; app.renderHud(); leitfaden.render(); }
+    if (renderTimer > 0.5) { renderTimer = 0; app.renderHud(); leitfaden.render(); handgriffe(); }
     saveTimer += dt;
     if (saveTimer > 10) { saveTimer = 0; g.save(); }
     if (g.s.lost && !lostShown) { lostShown = true; g.save(); lostScreen(g); }

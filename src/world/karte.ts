@@ -1,6 +1,7 @@
 // Maps as plain data (no Phaser): Letzthof around the workshop, and the narrow fog path of an expedition.
 // New layout code; the idea of a seeded grid with interactables follows Forge's src/welt/dorf/karte.js.
 import { stream } from "../magic/index.ts";
+import type { AusbauId } from "../game/ausbau.ts";
 import type { StationId } from "../game/stationen.ts";
 import { merkmaleFuer } from "../game/nebel.ts";
 import { WEGE } from "../game/wege-werte.ts";
@@ -15,7 +16,7 @@ export type TileId = (typeof T)[keyof typeof T];
 export const SOLID = new Set<number>([T.mauer, T.dach, T.brunnen, T.zaun, T.baum, T.kapelle, T.stein, T.werkbank, T.wasser, T.feuer, T.regal, T.messtisch, T.geraet, T.kessel]);
 
 export type Spot = {
-  readonly kind: "werkstatt" | "beet" | "brunnen" | "kraemer" | "haus" | "laterne" | "kapelle" | "tor" | "ziel" | "fund" | "merkmal" | "station" | "ausgang" | "begegnung";
+  readonly kind: "werkstatt" | "beet" | "brunnen" | "kraemer" | "haus" | "laterne" | "kapelle" | "tor" | "ziel" | "fund" | "merkmal" | "station" | "ausgang" | "begegnung" | "moebel";
   /** For kind "station": which station (src/game/stationen.ts). */
   readonly station?: StationId;
   readonly x: number; readonly y: number; // tile coordinates
@@ -23,7 +24,9 @@ export type Spot = {
   readonly label: string;
   /** For kind "begegnung" (src/game/wege.ts): on the way itself ("w") or at the end of a side arm ("n"); index counts per art. */
   readonly art?: "w" | "n";
-  /** For kind "station": the tiles the station stands on (the art is drawn over them). */
+  /** For kind "moebel": which upgrade of the workshop stands here (src/game/ausbau.ts). */
+  readonly moebel?: AusbauId;
+  /** For kind "station" and "moebel": the tiles the station stands on (the art is drawn over them). */
   readonly area?: { x: number; y: number; w: number; h: number };
 };
 
@@ -46,15 +49,20 @@ function rect(k: { w: number; tiles: number[] }, x0: number, y0: number, w: numb
 }
 function line(k: { w: number; tiles: number[] }, x0: number, y0: number, x1: number, y1: number, t: number, keep: Set<number>, upFirst = false) {
   let x = x0, y = y0;
-  const put = () => { if (!keep.has(k.tiles[y * k.w + x]!)) k.tiles[y * k.w + x] = t; };
+  const put = () => { const alt = k.tiles[y * k.w + x]!; if (!keep.has(alt) && alt !== T.beet) k.tiles[y * k.w + x] = t; };
   put();
   if (upFirst) while (y !== y1) { y += Math.sign(y1 - y); put(); }
   while (x !== x1) { x += Math.sign(x1 - x); put(); }
   while (y !== y1) { y += Math.sign(y1 - y); put(); }
 }
 
+/** Where beds four to six are dug, from the workshop's middle (the spot; the bed lies below it). Kept free of settlers' houses from the start. */
+export const WEITERE_BEETE = [
+  { dx: -8, dy: 2, label: "Beet am Brunnen" }, { dx: 8, dy: 3, label: "Beet am Krämerstand" }, { dx: -11, dy: 2, label: "Beet am Hang" },
+] as const;
+
 /** Letzthof: workshop in the middle, garden south of it, well west, chapel north, one house per villager on a ring, lamp posts at the edge, gate south. */
-export function makeLetzthof(seed: string, houses: number, beds: number, lampSlots = 8): Karte {
+export function makeLetzthof(seed: string, houses: number, beds: number, lampSlots = 8, ausbau: readonly string[] = []): Karte {
   const rng = stream(seed, "letzthof-karte");
   const w = 46, h = 38;
   const k = { w, h, tiles: new Array<number>(w * h).fill(T.gras), spots: [] as Spot[] };
@@ -76,9 +84,14 @@ export function makeLetzthof(seed: string, houses: number, beds: number, lampSlo
   rect(k, cx - 5, gy - 1, 11, 1, T.zaun);
   k.tiles[idx(k, cx, gy - 1)] = T.weg;
   for (let i = 0; i < beds; i++) {
-    const bx = cx - 4 + i * 3;
-    rect(k, bx, gy + 1, 2, 2, T.beet);
-    k.spots.push({ kind: "beet", x: bx, y: gy, index: i, label: `Beet ${i + 1}` });
+    // The first three behind the fence; the ones dug later lie by the well and by the stall (ausbau.ts beet4 to beet6)
+    const o = i < 3 ? { x: cx - 4 + i * 3, y: gy } : { x: cx + WEITERE_BEETE[i - 3]!.dx, y: cy + WEITERE_BEETE[i - 3]!.dy };
+    rect(k, o.x, o.y + 1, 2, 2, T.beet);
+    k.spots.push({ kind: "beet", x: o.x, y: o.y, index: i, label: i < 3 ? `Beet ${i + 1}` : WEITERE_BEETE[i - 3]!.label });
+  }
+  if (ausbau.includes("kompost")) {
+    rect(k, cx + 4, gy + 1, 2, 1, T.geraet);
+    k.spots.push({ kind: "station", station: "kompost", x: cx + 4, y: gy, label: "Komposthaufen", area: { x: cx + 4, y: gy + 1, w: 2, h: 1 } });
   }
   // Well west of the square
   k.tiles[idx(k, cx - 9, cy)] = T.brunnen;
@@ -118,20 +131,21 @@ export function makeLetzthof(seed: string, houses: number, beds: number, lampSlo
     const p = moreHouse(k, cx, cy, lamps, places, tried) ?? moreHouse(k, cx, cy, lamps, [], tried);
     if (!p) break;
     const tiles = k.tiles.slice(), spots = k.spots.length;
+    const von = { x: cx, y: cy + 2 }, wegZu = (ziel: { x: number; y: number }, durch: (t: number) => boolean) => findPath({ ...k, start: von, center: { x: cx, y: cy } }, von, ziel, durch);
+    // Its own door and every door that stood before it: a new house must not wall in an older one.
+    const alleOffen = () => k.spots.every((sp) => sp.kind !== "haus" || wegZu(sp, (t) => !SOLID.has(t)).length > 0);
     let ok = false;
     for (const upFirst of [false, true]) {
       build(p, i, upFirst);
-      const door = k.spots[k.spots.length - 1]!;
-      if (findPath({ ...k, start: { x: cx, y: cy + 2 }, center: { x: cx, y: cy } }, { x: cx, y: cy + 2 }, door, (t) => !SOLID.has(t)).length > 0) { ok = true; break; }
+      if (alleOffen()) { ok = true; break; }
       k.tiles = tiles.slice(); k.spots.length = spots;
     }
     if (!ok) {
       // Last try: a path that clears trees on its way back to the village.
       build(p, i);
-      const door = k.spots[k.spots.length - 1]!;
-      const way = findPath({ ...k, start: { x: cx, y: cy + 2 }, center: { x: cx, y: cy } }, { x: cx, y: cy + 2 }, door, (t) => !SOLID.has(t) || t === T.baum);
-      if (way.length > 0) { for (const c of way) if (k.tiles[idx(k, c.x, c.y)] === T.baum || k.tiles[idx(k, c.x, c.y)] === T.gras) k.tiles[idx(k, c.x, c.y)] = T.weg; ok = true; }
-      else { k.tiles = tiles.slice(); k.spots.length = spots; }
+      for (const c of wegZu(k.spots[k.spots.length - 1]!, (t) => !SOLID.has(t) || t === T.baum)) if (k.tiles[idx(k, c.x, c.y)] === T.baum || k.tiles[idx(k, c.x, c.y)] === T.gras) k.tiles[idx(k, c.x, c.y)] = T.weg;
+      ok = alleOffen();
+      if (!ok) { k.tiles = tiles.slice(); k.spots.length = spots; }
     }
     if (ok) { places.push(p); i++; } else tried.push(p);
   }
@@ -169,6 +183,7 @@ function moreHouse(k: { w: number; h: number; tiles: number[]; spots: Spot[] }, 
       if (t !== T.gras && t !== T.baum) return false;
       if (k.spots.some((sp) => sp.x === x && sp.y === y)) return false;
     }
+    if (WEITERE_BEETE.some((o) => x0 <= cx + o.dx + 2 && x0 + 4 >= cx + o.dx && y0 <= cy + o.dy + 3 && y0 + 4 >= cy + o.dy)) return false;
     if (lamps.some((l) => l.x >= x0 - 2 && l.x <= x0 + 5 && l.y >= y0 - 2 && l.y <= y0 + 5)) return false;
     if (skip.some((t) => t.x0 === x0 && t.y0 === y0)) return false;
     if (taken.some((t) => Math.abs(t.x0 - x0) < 5 && Math.abs(t.y0 - y0) < 4)) return false;
@@ -189,7 +204,7 @@ function moreHouse(k: { w: number; h: number; tiles: number[]; spots: Spot[] }, 
 /** Fog radius for a fog level (0 = clear to the edge, 10 = at the workshop door), in tiles of fogDist. */
 /** The workshop inside: one room, every station a place of its own (docs/STATIONEN.md). Processing stations stand
  * from the start, covered with cloth until their ring (verarbeiten.ts). */
-export function makeWerkstatt(): Karte {
+export function makeWerkstatt(ausbau: readonly string[] = [], bluetenGestell = false): Karte {
   const w = 17, h = 12;
   const k = { w, h, tiles: new Array<number>(w * h).fill(T.dielen), spots: [] as Spot[] };
   rect(k, 0, 0, w, 2, T.mauer);
@@ -216,6 +231,19 @@ export function makeWerkstatt(): Karte {
   put("braukessel", "Braukessel", T.kessel, 8, 6, 8, 7);
   put("grabkiste", "Grabkiste", T.geraet, 1, 9, 2, 9);
   put("mondfenster", "Mondfenster", T.geraet, w - 2, 9, w - 3, 9);
+  // What the keeper added over the run (ausbau.ts), each in a place of its own so nothing already there moves
+  const stelle = (id: AusbauId, label: string, tx: number, ty: number, sx: number, sy: number, tw = 1) => {
+    if (!ausbau.includes(id)) return;
+    rect(k, tx, ty, tw, 1, T.geraet);
+    k.spots.push({ kind: "moebel", moebel: id, x: sx, y: sy, label, area: { x: tx, y: ty, w: tw, h: 1 } });
+  };
+  if (bluetenGestell) put("trockengestell", "Trockengestell", T.geraet, 5, 5, 5, 6);
+  if (ausbau.includes("lehrling")) put("lehrlingspult", "Pult", T.geraet, 12, 8, 12, 9);
+  stelle("schrein", "Kodexschrein", 12, 5, 12, 6);
+  stelle("staender", "Laternenständer", 5, 8, 5, 9);
+  stelle("bett", "Bett", 3, 10, 4, 9, 2);
+  stelle("pinnwand", "Pinnwand", 11, 10, 10, 10);
+  stelle("truhe", "Truhe", 13, 10, 13, 9);
   return { ...k, start: { x: door.x, y: door.y - 1 }, center: { x: 8, y: 6 } };
 }
 

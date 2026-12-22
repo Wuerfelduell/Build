@@ -13,6 +13,7 @@ import { Bench } from "./werkbank.ts";
 import { kettleScreen } from "./rezeptbuch.ts";
 import { Notebook } from "./notizbuch.ts";
 import { Books } from "./buecher.ts";
+import { beetSeite, bluetenSeite, kompostSeite, lehrlingSeite } from "./garten.ts";
 import { WorldControls } from "./weltbedienung.ts";
 import type { View } from "./views.ts";
 import { Gespraech, chronikBuch } from "./gespraech.ts";
@@ -22,7 +23,7 @@ import { verlustGrund, waehleEnde } from "../game/geschichte.ts";
 
 /** Books are carried and open anywhere; every other screen belongs to one station and opens only there. */
 export type Book = "notizbuch" | "anliegen" | "leute" | "blaetter" | "inventar" | "protokoll";
-export type StationScreen = "werkbank" | "kessel" | "verarbeiten" | "flamme" | "messen" | "beet" | "sammeln" | "laden" | "laternen" | "lehrbuch" | "gespraech";
+export type StationScreen = "werkbank" | "kessel" | "verarbeiten" | "flamme" | "messen" | "beet" | "kompost" | "blueten" | "lehrling" | "sammeln" | "laden" | "laternen" | "lehrbuch" | "gespraech";
 export type Tab = Book | StationScreen;
 const TABS: readonly [Book,string,string,IconName][] = [
   ["notizbuch","Notizbuch","N","book"],["anliegen","Anliegen","Q","hand"],["leute","Leute","L","eye"],["blaetter","Blätter","M","book"],["inventar","Inventar","I","flask"],["protokoll","Protokoll","P","log"]
@@ -30,12 +31,13 @@ const TABS: readonly [Book,string,string,IconName][] = [
 const STATION_SCREEN: Record<StationId, Tab> = {
   werkbank: "werkbank", feuer: "flamme", regal: "inventar", instrumente: "messen", beet: "beet", brunnen: "sammeln",
   kraemer: "laden", laterne: "laternen", lehrbuch: "lehrbuch", haus: "gespraech",
+  trockengestell: "blueten", lehrlingspult: "lehrling", kompost: "kompost",
   braukessel: "kessel", moerser: "verarbeiten", feuerschale: "verarbeiten", bottich: "verarbeiten", destille: "verarbeiten", eiskiste: "verarbeiten", grabkiste: "verarbeiten", mondfenster: "verarbeiten",
 };
 /** The Codex picture of each book (public/icons/letzthof/book_*). */
 const BOOK_ART: Record<Book,string> = { notizbuch:"book:notizbuch", anliegen:"ui:anliegen", leute:"stimmung:hope", blaetter:"frag:02", inventar:"book:inventar", protokoll:"book:protokoll" };
 /** Title picture of each screen in the window's head. */
-const SCREEN_ART: Partial<Record<Tab,string>> = { ...BOOK_ART, werkbank:"ui:werkbank", kessel:"ves:iron_voll", flamme:"heat:high", messen:"ins:HEAT", beet:"ui:garten", sammeln:"ui:vorrat", laden:"coin:beutel", laternen:"lan:an", lehrbuch:"book:lehrbuch", verarbeiten:"proc:grind", gespraech:"zeiger:reden" };
+const SCREEN_ART: Partial<Record<Tab,string>> = { ...BOOK_ART, werkbank:"ui:werkbank", kessel:"ves:iron_voll", flamme:"heat:high", messen:"ins:HEAT", beet:"ui:garten", kompost:"ui:garten", blueten:"ui:garten", lehrling:"ui:lehrbuch", sammeln:"ui:vorrat", laden:"coin:beutel", laternen:"lan:an", lehrbuch:"book:lehrbuch", verarbeiten:"proc:grind", gespraech:"zeiger:reden" };
 const isBook = (t: Tab): t is Book => TABS.some(([b]) => b === t);
 export type Game = {
   s: RunState;
@@ -152,11 +154,13 @@ export class App {
   private pause(){this.g.paused=!this.g.paused;this.g.save();this.renderHud();}
   /** Dusk and night in the village: wait for dawn in one go (the night resolves as usual). Not on a path. */
   private canWait(){const ph=phase(this.s);return (ph==="dusk"||ph==="night")&&!this.s.journey&&!this.s.lost&&!document.querySelector(".kampf");}
-  private untilDawn(){
-    if(!this.canWait())return;
+  /** Waits for dawn (Z, or the bed in the workshop). False when it is not yet evening. */
+  untilDawn():boolean{
+    if(!this.canWait())return false;
     const left=BALANCE.daySeconds-(this.s.time%BALANCE.daySeconds)+1;
     this.close();
     this.g.debugAdvance(left);
+    return true;
   }
   /** Notebook -> bench: lay a fact's recipe on the bench (the keeper still walks there and brews). */
   private wireRebrew(){
@@ -275,7 +279,7 @@ export class App {
       changed:(text,kind)=>{this.g.save();if(text)this.notify(text,kind);this.render();this.renderHud();}
     };
     const screen=({werkbank:()=>this.bench.render(view),kessel:()=>kettleScreen(view),flamme:()=>this.bench.fire(view),notizbuch:()=>this.notebook.render(view),anliegen:()=>this.books.requests(view,this.focus),inventar:()=>this.books.inventory(view),
-      beet:()=>this.books.bed(view,this.station?.index??0),verarbeiten:()=>this.books.processing(view,this.station?.id??"moerser"),sammeln:()=>this.books.gather(view),laden:()=>this.books.shop(view),messen:()=>this.books.measure(view),
+      beet:()=>beetSeite(view,this.station?.index??0),kompost:()=>kompostSeite(view),blueten:()=>bluetenSeite(view),lehrling:()=>lehrlingSeite(view),verarbeiten:()=>this.books.processing(view,this.station?.id??"moerser"),sammeln:()=>this.books.gather(view),laden:()=>this.books.shop(view),messen:()=>this.books.measure(view),
       laternen:()=>this.books.lamps(view),lehrbuch:()=>this.books.textbook(view),gespraech:()=>this.gespraech.render(view,(vw,f)=>this.books.requests(vw,f,true)),leute:()=>chronikBuch(view),blaetter:()=>blaetterBuch(view),protokoll:()=>this.books.log(view)} as Record<Tab,()=>HTMLElement>)[this.tab]();
     // The screen's own heading moves into the window's head: one big title, nothing repeated below it.
     const kopf=screen.querySelector<HTMLElement>(":scope > .section-head h2, :scope > h2");
