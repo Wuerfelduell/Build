@@ -1,0 +1,37 @@
+import { verzeichnis, stufen } from "./katalog.ts";
+import { Labor, seeds } from "./messen.ts";
+import { staerke } from "./statistik.ts";
+import type { Bericht, Gruppe, Studie, Werte, Zahl } from "./typen.ts";
+
+const ideen: { name: string; werte: Werte }[] = [
+  { name: "ruhiger", werte: { "balance.fogBase": 0.5, "balance.fogPerOverdue": 0.5, "nebel.zungenChance": 0.2 } },
+  { name: "härter", werte: { "balance.fogBase": 1.5, "balance.fogPerBackfire": 2, "kampf.keeperHp": 20 } },
+  { name: "kürzer", werte: { "nebel.naechteFuerRing.1": 1, "nebel.naechteFuerRing.2": 1, "nebel.naechteFuerRing.3": 1, "nebel.grenzeNaechte": 2 } },
+];
+const sortiere = (a: Studie, b: Studie) => b.staerke - a.staerke || a.pfad.localeCompare(b.pfad, "de");
+
+async function reihen(labor: Labor, basis: Gruppe, zahlen: Zahl[], fein: boolean): Promise<Studie[]> {
+  const varianten = zahlen.flatMap(z => stufen(z, fein).map(v => ({ [z.pfad]: v })));
+  const gruppen = fein ? await labor.gruppen(varianten, seeds(10))
+    : await labor.gruppen(varianten, seeds(2), ["forscher", "kaempfer"]);
+  return zahlen.map(({ pfad }) => {
+    const reihe = gruppen.filter(g => pfad in g.werte);
+    return { pfad, staerke: staerke(basis, reihe), gruppen: reihe };
+  }).sort(sortiere);
+}
+
+export async function suche(labor: Labor): Promise<Bericht> {
+  const katalog = verzeichnis();
+  console.error("Ausgangslage · alle Profile");
+  const basis = (await labor.gruppen([{}], seeds(10)))[0]!;
+  console.error("Grobe Suche · " + katalog.length + " Zahlen");
+  const grob = await reihen(labor, basis, katalog, false);
+  const auswahl = grob.slice(0, 20).map(s => katalog.find(z => z.pfad === s.pfad)!);
+  console.error("Feine Suche · " + auswahl.map(z => z.pfad).join(", "));
+  const fein = await reihen(labor, basis, auswahl, true);
+  console.error("Drei gemeinsame Änderungen");
+  const messungen = await labor.gruppen(ideen.map(i => i.werte), seeds(10));
+  const vorschlaege = ideen.map(({ name }, i) => ({ name, ...messungen[i]! }));
+  const { commit, inhalt, sekunden, anzahl } = labor;
+  return { commit, inhalt, sekunden, anzLaeufe: anzahl, katalog, basis, grob, fein, vorschlaege };
+}
