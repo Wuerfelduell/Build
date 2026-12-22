@@ -952,5 +952,308 @@
         }
       }
     ]
+  },
+  {
+    "id": "zwei-faeustlinge",
+    "titel": "Zwei Fäustlinge spielen Schänke",
+    "art": "kinder",
+    "ring": 0,
+    "zeit": "dawn",
+    "ort": "brunnen",
+    "leute": [
+      "kaspar-imhof",
+      "gerlinde-haas",
+      "walburga-imhof"
+    ],
+    "text": "Noch vor dem Frühstück hörst du am Brunnen Gerlinde mit sich selber um die Zeche streiten. Kaspar steckt bis an die Ellbogen in zwei alten Fäustlingen. Aus dem linken säuselt es „Schätzchen“, der rechte greift schon in fremde Taschen. Die echte Gerlinde will den Buben für den Abend haben. Walburga schnappt nach den Fäustlingen. „Morgen macht er uns.“",
+    "wahl": [
+      {
+        "id": "buehne",
+        "text": "Dich als Erster von Kaspar vorführen lassen.",
+        "ergebnis": "Du spannst ein Tuch in der Schänke. Oben erscheint ein Fausthandschuh mit deiner Schürze. Er rührt im Topf, kostet, kippt hintenüber. Gerlinde legt dir für jeden, der die Vorstellung zweimal sehen will, einen Heller hin.",
+        "wirkt": [
+          {
+            "vertrauen": "gerlinde-haas",
+            "um": 4
+          },
+          {
+            "muenzen": 2
+          }
+        ]
+      },
+      {
+        "id": "stall",
+        "text": "Vorschlagen, dass er bloß den Streit im Ziegenstall spielt.",
+        "ergebnis": "Die Fäustlinge kriegen Hörner aus Stroh. Der Bock beschwert sich über die dünne Einstreu, die Ziege über den Bock. Walburga bleibt hinter dem Brunnen stehen, bis der Bub den ganzen Auftritt für sie allein wiederholt hat.",
+        "wirkt": [
+          {
+            "vertrauen": "walburga-imhof",
+            "um": 6
+          },
+          {
+            "vertrauen": "kaspar-imhof",
+            "um": 3
+          }
+        ],
+        "spaeter": {
+          "tage": 1,
+          "text": "In einem der Fäustlinge steckt eine Handvoll Samen für dich, daneben ein langer, gründlich durchgekauter Zettel.",
+          "wirkt": [
+            {
+              "saat": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "die-finderin",
+    "titel": "Eine Sau im Dienst des Dorfes",
+    "art": "vieh",
+    "ring": 0,
+    "zeit": "day",
+    "ort": "beet",
+    "leute": [
+      "walburga-imhof",
+      "ottilie-brandauer",
+      "leonhard-eisele"
+    ],
+    "text": "Walburgas Sau legt dir einen Ring vor die Schuhe. In der schwarzen Schnauze steckt noch der Abdruck vom Stein. Seit sie den ersten Ring ausgegraben hat, steht das Dorf mit Körben am Gatter. Leonhard will das Vieh auf den Gassen suchen lassen und alles Gefundene ausrufen. Ottilie zahlt für eine Suche hinter verschlossenen Türen. Walburga hält die Leine hin.",
+    "wahl": [
+      {
+        "id": "gassen",
+        "text": "Ausrufen, wo die Sau als Nächstes gräbt.",
+        "ergebnis": "Leonhard läuft der Sau voraus und schreit die Fundorte aus. Hinterher kommen die Leute mit Schaufeln und machen die Löcher zu. Auf dem Rückweg tragen sie den Schmied. Er war ein Loch zu früh dran.",
+        "wirkt": [
+          {
+            "vertrauen": "leonhard-eisele",
+            "um": 6
+          },
+          {
+            "zutat": "metal",
+            "menge": 2
+          }
+        ]
+      },
+      {
+        "id": "stuben",
+        "text": "Dich für die Verschwiegenheit der Sau verbürgen.",
+        "ergebnis": "Ottilie lässt dich den Lohn für die erste Runde abzählen. Vor jeder Stube musst du draußen warten. Einmal kommt die Sau mit einem Gebiss im Maul heraus. Walburga schiebt beides wortlos wieder hinein.",
+        "wirkt": [
+          {
+            "vertrauen": "ottilie-brandauer",
+            "um": 5
+          },
+          {
+            "muenzen": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "der-flickabend",
+    "titel": "Die beiden Ohren der Suppenschüssel",
+    "art": "werkstatt",
+    "ring": 0,
+    "zeit": "dusk",
+    "ort": "werkstatt",
+    "leute": [
+      "gerlinde-haas",
+      "leonhard-eisele",
+      "kunigunde-pfister"
+    ],
+    "text": "Beim ersten Flickabend in deiner Werkstatt hat jeder eine Scherbe in der Hand. Gerlinde bringt die Schüssel, in der die Nachbarn reihum Essen zu den Kranken tragen. Beide Henkel sind ab. Leonhard will sie mit Draht ansetzen und rasch zu den anderen kommen. Kunigunde hebt die Schüssel an zwei Fingerspitzen hoch. „Und so soll einer mit zitternden Händchen die Stiege nehmen?“",
+    "wahl": [
+      {
+        "id": "tragen",
+        "text": "Dich mit Leonhard für den ersten Gang zu zweit einteilen.",
+        "ergebnis": "Der Draht steht ab wie der Bart einer Katze. Ihr tragt die Schüssel auf einem Brett. Für den nächsten Gang melden sich zwei von selbst. Kunigunde hat unterwegs erzählt, dass zum Heimtragen oft noch was drin ist.",
+        "wirkt": [
+          {
+            "vertrauen": "leonhard-eisele",
+            "um": 5
+          },
+          {
+            "vertrauen": "gerlinde-haas",
+            "um": 3
+          }
+        ],
+        "spaeter": {
+          "tage": 1,
+          "text": "Zwei Heller für die Träger klappern in der leeren Schüssel, und auf dem Brett klebt noch ein Stück von der guten Kruste.",
+          "wirkt": [
+            {
+              "muenzen": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "henkel",
+        "text": "Dich selbst um die abgebrochenen Henkel kümmern.",
+        "braucht": {
+          "wirkung": "mend"
+        },
+        "ergebnis": "Der erste Henkel sitzt. Am zweiten zieht Kunigunde mit beiden Händen, ehe sie dich loslassen lässt. Beim Hinausgehen nimmt sie noch eine Scherbe vom Tisch. „Dem da fehlt bloß ein Ohr. Ich kenn das Häferl.“",
+        "wirkt": [
+          {
+            "vertrauen": "kunigunde-pfister",
+            "um": 9
+          },
+          {
+            "saat": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "der-fang-im-gras",
+    "titel": "Der Fang im Gras",
+    "art": "fund",
+    "ring": 0,
+    "zeit": "night",
+    "ort": "rand",
+    "leute": [
+      "wendelin-faehr",
+      "ottilie-brandauer",
+      "jost-imhof"
+    ],
+    "text": "Im Gras um Wendelins Kahn blitzt es. Du hebst einen Fisch aus dünnem Kupfer auf, ein Loch in der Rückenflosse, den Bauch voll kleiner Buchstaben. Jost sammelt eine ganze Schürze voll. Ottilie erkennt an den Buchstaben die alten Fischgründe und will sie allen zeigen. Wendelin hält sein Netz auf. „Die gehören ins Wasser.“",
+    "wahl": [
+      {
+        "id": "zeigen",
+        "text": "Aufhängen lassen, was ihr im Gras gefangen habt.",
+        "ergebnis": "Jost spannt einen Faden quer über den Platz. „Vom Wehr bis zur Bleiche.“ Ottilie hängt an jeden Bogen einen Fisch. Wo heute der Misthaufen dampft, haben die Leute früher baden gelernt.",
+        "wirkt": [
+          {
+            "vertrauen": "jost-imhof",
+            "um": 5
+          },
+          {
+            "vertrauen": "ottilie-brandauer",
+            "um": 4
+          }
+        ]
+      },
+      {
+        "id": "netz",
+        "text": "Dich mit Wendelin ins Gras knien und das Netz auswerfen.",
+        "ergebnis": "Ihr schüttelt die Fische aus den Maschen. Einen Augenblick ist das Gras so hoch wie ein Wellenschlag. Als du aufstehst, stehen die Leute barfuß da, die Kleider bis an die Knie gerafft.",
+        "wirkt": [
+          {
+            "vertrauen": "wendelin-faehr",
+            "um": 7
+          }
+        ],
+        "spaeter": {
+          "tage": 2,
+          "text": "In deinen Schuhen liegt Fährgeld, und das Leder ist bis zu den Schnürlöchern mit feinem weißem Sand verklebt.",
+          "wirkt": [
+            {
+              "muenzen": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "beim-ersten-gruss",
+    "titel": "Beim ersten Gruß",
+    "art": "kinder",
+    "ring": 0,
+    "zeit": "dusk",
+    "ort": "tor",
+    "leute": [
+      "jost-imhof",
+      "kaspar-imhof",
+      "walburga-imhof"
+    ],
+    "text": "Für jeden Heimkehrer hat Kaspar am Tor ein eigenes Zeichen erfunden. Du musst mit dem Daumen in der hohlen Hand rühren. Jost sieht das und ruft gleich „Meister!“. Jetzt will der Bub, dass alle seinen Vater so grüßen. Walburga drängt auf die Namen. Morgen früh will sie mit Jost wieder an jede Tür gehen und ihn vorstellen.",
+    "wahl": [
+      {
+        "id": "zeichen",
+        "text": "Vormachen, wie man den Buben grüßt.",
+        "ergebnis": "Du streckst zwei Finger wie Hörner in die Luft. Kaspar schüttelt den Kopf. Er legt den Arm um Josts Mitte, so weit er reicht. „So geht meiner.“ Der Vater legt ihm die Hand auf die Schulter. „Den da kann ich.“",
+        "wirkt": [
+          {
+            "vertrauen": "kaspar-imhof",
+            "um": 6
+          },
+          {
+            "vertrauen": "jost-imhof",
+            "um": 3
+          }
+        ]
+      },
+      {
+        "id": "haende",
+        "text": "Bitten, dass Jost beim Vorstellen jedem die Hand gibt.",
+        "braucht": {
+          "geheimnis": "walburga-imhof#der-mann"
+        },
+        "ergebnis": "Bei jedem Händedruck beobachtet Walburga das Gesicht des Nachbarn. Als die Reihe an dich kommt, hält sie dir ihre eigene Hand hin. „So hat er früher zugepackt.“ Du spürst es noch auf dem Heimweg.",
+        "wirkt": [
+          {
+            "vertrauen": "walburga-imhof",
+            "um": 8
+          },
+          {
+            "spur": "jost-imhof#der-andere"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dem-hahn-seine-stunde",
+    "titel": "Dem Hahn seine Stunde",
+    "art": "vieh",
+    "ring": 0,
+    "zeit": "dawn",
+    "ort": "kapelle",
+    "leute": [
+      "ambros-zehnder",
+      "kunigunde-pfister",
+      "walburga-imhof"
+    ],
+    "text": "Als du die Kapelle erreichst, hat Ambros schon viermal zum ersten Mal gerufen. Walburgas Hahn sitzt im Fenster und fällt ihm jedes Mal ins Wort. Kunigunde hält zwei Bleche mit angekohlten Wecken hoch. Künftig will sie den Hahn allein die Frühstunde ansagen lassen. „Ordnung!“, brüllt Ambros. „Der hat ja noch nicht einmal die Hosen an!“",
+    "wahl": [
+      {
+        "id": "hahn",
+        "text": "Warten, bis der Hahn die Backstube weckt.",
+        "ergebnis": "Ambros verschränkt die Arme. Der Hahn verschränkt erst einen Fuß mit dem andern und fällt dann vom Fensterbrett. Vom Boden her kommt ein so empörter Schrei, dass die ganze Gasse zum Frühstück erscheint. Zwei Heller vom ersten Blech gehören dir.",
+        "wirkt": [
+          {
+            "vertrauen": "kunigunde-pfister",
+            "um": 5
+          },
+          {
+            "vertrauen": "ambros-zehnder",
+            "um": -2
+          },
+          {
+            "muenzen": 2
+          }
+        ]
+      },
+      {
+        "id": "mesner",
+        "text": "Dich für den Mesner entscheiden und den Hahn heimtragen.",
+        "ergebnis": "Der Hahn schläft dir auf dem Arm ein. Walburga macht das Gatter auf, nimmt ihn dir ab und sagt ganz leise, der Mesner möge morgen auch erst rufen, wenn er richtig wach ist.",
+        "wirkt": [
+          {
+            "vertrauen": "ambros-zehnder",
+            "um": 5
+          },
+          {
+            "saat": 2
+          }
+        ]
+      }
+    ]
   }
 ]
