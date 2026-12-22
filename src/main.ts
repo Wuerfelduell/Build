@@ -242,6 +242,7 @@ async function boot() {
   document.addEventListener("visibilitychange", () => { if (document.hidden) g.save(); });
   (window as unknown as { spiel: Game }).spiel = g; // for debugging and Playwright checks
   (window as unknown as { app: App }).app = app; // talk screen checks (Playwright)
+  (window as unknown as { meldungen: Meldungen }).meldungen = meldungen; // clears the edge messages before a picture (Playwright)
 }
 
 boot().catch((e) => {
