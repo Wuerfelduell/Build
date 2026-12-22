@@ -20,12 +20,15 @@
     "gesetze": "node --experimental-transform-types --no-warnings tools/gesetze-cli.ts",
     "lauf": "node --experimental-transform-types --no-warnings tools/lauf-cli.ts",
     "pruefstand": "node --experimental-transform-types --no-warnings tools/pruefstand-cli.ts",
+    "labor": "node --experimental-transform-types --no-warnings tools/labor-cli.ts",
     "anliegen": "node --experimental-transform-types --no-warnings tools/anliegen-cli.ts",
     "einstieg": "node --experimental-transform-types --no-warnings tools/einstieg-cli.ts",
     "check:dorf": "node src/dorf/check-cli.ts",
-    "probe:dorf": "node src/dorf/probe-cli.ts"
+    "probe:dorf": "node src/dorf/probe-cli.ts",
+    "browser": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/node": "^22.10.0",
     "phaser": "^3.90.0",
     "typescript": "^5.9.0",

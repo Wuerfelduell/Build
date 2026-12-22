@@ -16,6 +16,7 @@ import { MASKS } from "../magic/grammar/channels.ts";
 import { gesetzform } from "./gesetzformen.ts";
 import { factRing, offeneWelten, type Fact, type Theory, type TheoryStatus } from "./knowledge.ts";
 import { conditions, doBrew, log, theoryStatus, writeCodex, type BrewResult, type RunState } from "./run.ts";
+import { lawCoinsOf } from "./ausbau.ts";
 import { zaehle } from "./statistik.ts";
 import { have } from "./verarbeiten.ts";
 
@@ -324,7 +325,7 @@ export function schreibeGesetz(s: RunState, t: Theory): { ok: boolean; text: str
   if (!r.ok) return { ...r, erklaert: 0, ring: null };
   const erklaert = Math.max(0, vor - zahl());
   const b = BALANCE.entdeckung;
-  s.coins += b.gesetzMuenzen;
+  s.coins += lawCoinsOf(s);
   const ring = s.world.laws.find((l) => l.id === s.codex.at(-1))!.ring;
   const fertig = ringVerstanden(s, ring);
   if (fertig) {

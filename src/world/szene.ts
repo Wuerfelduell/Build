@@ -32,6 +32,9 @@ import { Leben } from "./leben.ts";
 import { Spuk } from "./spuk.ts";
 import { Augen, Bildrand, Dunst, Fundflug, GRAFIK, Hinweis, Irrlichter, NebelDecke, funken, rauch, staub, stimmungsTexturen } from "./stimmung.ts";
 import { brauchtHilfe } from "../game/folgen.ts";
+import { rang } from "../game/ausbau.ts";
+import { BLUETEN_JE, bluetenZahl, bodenStufe, knospe, lehrlingAufgabe, nass, pflanzen, reif, wuchsStufe } from "../game/garten.ts";
+import { blueteFarbe, bluetenTextur } from "./bluete.ts";
 import { KAMIN_WERKSTATT, STATION_BILD, hausBild, hausFuß, kaminOf, pfadAbstand, schattenDorf, bühneDorf, bühnePfad, bühneWerkstatt, figurOf, fundBild, hüterBild, merkmalBild, type Bild, type Bühne, type Richtung } from "./kunst-wahl.ts";
 
 const SPEED = 64; // world units per second
@@ -112,9 +115,12 @@ export class WeltSzene extends Phaser.Scene {
   /** Village tiles the fog never takes (lanes to the lamp posts and the gate, see freieWege). */
   private kept = new Set<number>();
   /** How many villagers the village map was built for (a settler moving in rebuilds it). */
-  private builtFor = 0;
+  /** What the village was built for: people, beds, upgrades. Anything new rebuilds it. */
+  private builtFor = "";
+  private dorfStand() { const s = this.g.s; return [s.villagers.length, s.beds.length, (s.ausbau ?? []).length].join(); }
   /** Each bed's look when last drawn ("-" empty, else "<material>:<stage 1..5>"); reset on rebuild. */
   private beetStand: string[] | null = null;
+  private beetZusatz = "";
   /** Villagers already lost when last looked (null: look again after a rebuild, without effects). */
   private verloren: Set<string> | null = null;
   /** On-screen pad for player 1 (Game.move), added to the keys. */
@@ -438,11 +444,11 @@ export class WeltSzene extends Phaser.Scene {
     this.mode = "dorf";
     this.plausch.weg();
     const s = this.g.s;
-    const k = makeLetzthof(s.seed, s.villagers.length, s.beds.length);
-    this.builtFor = s.villagers.length;
+    const k = makeLetzthof(s.seed, s.villagers.length, s.beds.length, undefined, s.ausbau);
+    this.builtFor = this.dorfStand();
     this.verloren = null;
     this.beetStand = null;
-    this.build(k, this.kunst ? bühneDorf(k, s.seed) : undefined, { seed: s.seed });
+    this.build(k, this.kunst ? bühneDorf(k, s.seed, s.ausbau, rang(s)) : undefined, { seed: s.seed });
     if (this.kunst) this.baueFenster(k, s.seed);
     this.kept = freieWege(k);
     for (const sp of k.spots) {
@@ -455,6 +461,11 @@ export class WeltSzene extends Phaser.Scene {
       const daheim = () => this.fensterLicht.length === 0 ? !this.g.s.villagers.find((v) => v.house === sp.index && (v.lost || v.bau)) : this.fensterLicht.some((l) => l.visible && l.getData("fenster") === sp.index);
       if (sp.kind === "haus") { const f = hausFuß(sp); this.lighting.add({ x: f.px, y: f.py - 6, radius: 44, intensity: 0.75, color: 0xffa860, glowAlpha: 0.12, flicker: 0.05, nacht: 1, active: daheim }); }
       if (sp.kind === "werkstatt") for (const dx of [-34, 34]) this.lighting.add({ x: (sp.x + 0.5) * TILE + dx, y: sp.y * TILE - 6, radius: 48, intensity: 0.6, color: 0xffb860, glowAlpha: 0.14, flicker: 0.15, nacht: 1 });
+      // An open fog blossom lights its bed in its own colour, so it can be seen from across the village at night
+      if (sp.kind === "beet") {
+        const blume = (): number | null => { const s = this.g.s, b = s.beds[sp.index ?? 0]; return b?.material && reif(s, b) && knospe(s, b.material) === "offen" ? blueteFarbe(b.material) : null; };
+        const licht = this.lighting.add({ x: (sp.x + 1) * TILE, y: (sp.y + 2) * TILE, radius: 40, intensity: 0.45, color: 0xffffff, glowAlpha: 0.16, flicker: 0.08, nacht: 1, active: () => { const f = blume(); if (f !== null) licht.color = f; return f !== null; } });
+      }
       if (sp.kind === "kapelle") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 1) * TILE - 8, radius: 46, intensity: 0.6, color: 0xb0a0e0, glowAlpha: 0.1, flicker: 0.1, nacht: 1 });
     }
     s.villagers.forEach((v, i) => {
@@ -470,6 +481,7 @@ export class WeltSzene extends Phaser.Scene {
       if (sp.kind === "kraemer") this.label("Krämer", sp.x + 1, sp.y - 0.4);
       if (sp.kind === "kapelle") this.label("Kapelle", sp.x, sp.y - 4.6);
       if (sp.kind === "tor") this.label("Tor zum Nebel", sp.x, sp.y);
+      if (sp.kind === "station") this.label("Kompost", sp.x + 0.5, sp.y + 0.8, false, true, 3);
       if (sp.kind === "beet" && sp.index === 1) this.label("Garten", sp.x + 0.5, sp.y + 0.2);
       if (sp.kind === "laterne") this.label("Laterne", sp.x, sp.y - 0.9, false, true);
       if (sp.kind === "haus") {
@@ -513,13 +525,14 @@ export class WeltSzene extends Phaser.Scene {
   /** Inside the workshop: bench, fire, shelf and measuring table are places of their own. */
   showWerkstatt() {
     this.mode = "werkstatt";
-    const k = makeWerkstatt();
+    const s = this.g.s, blueten = bluetenZahl(s);
+    const k = makeWerkstatt(s.ausbau, Object.keys(s.garten?.geerntet ?? {}).length > 0);
     const ring = this.g.s.ring;
-    this.build(k, this.kunst ? bühneWerkstatt(k, (id) => usable(id, ring), this.g.s.instruments.length) : undefined);
+    this.build(k, this.kunst ? bühneWerkstatt(k, (id) => usable(id, ring), s.instruments.length, { ausbau: s.ausbau ?? [], kodex: s.codex.length / Math.max(1, s.world.laws.length), laternen: s.lamps.length, blueten, alleBlueten: blueten > 0 && blueten >= pflanzen(s).length * BLUETEN_JE }) : undefined);
     for (const img of this.props) {
       const id = img.getData("station") as string | undefined;
       const def = id ? STATION_BILD[id] : undefined;
-      if (def && def.an.length > 1 && usable(id as never, ring)) this.anim.push({ img, frames: def.an.map((f) => tex(this, { a: "werk", f })), ms: id === "feuer" ? 160 : 420 });
+      if (def && def.an.length > 1 && usable(id as never, ring) && !(id === "lehrlingspult" && lehrlingAufgabe(s) === "frei")) this.anim.push({ img, frames: def.an.map((f) => tex(this, { a: "werk", f })), ms: id === "feuer" ? 160 : 420 });
     }
     this.fogGfx?.destroy(); this.fogGfx = undefined;
     for (const p of this.fogPuffs) p.destroy();
@@ -530,6 +543,7 @@ export class WeltSzene extends Phaser.Scene {
       if (sp.station === "werkbank") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 0.6) * TILE, radius: 36, intensity: 0.7, color: 0x9fe0a8, glowAlpha: 0.25, flicker: 0.1 });
     }
     for (const sp of k.spots) {
+      if (sp.kind === "moebel") { this.label(sp.label, sp.x, sp.area!.y - 0.9, false, true, 3, 6); continue; }
       if (sp.kind !== "station" || !sp.station) continue;
       // Usable stations are always named; covered ones only when the keeper comes close
       const open = usable(sp.station, this.g.s.ring);
@@ -685,7 +699,7 @@ export class WeltSzene extends Phaser.Scene {
     for (const p of this.players) p.sprite.setDepth(p.sprite.y);
     const erster = this.players[0];
     if (!blocked && !this.g.paused && this.pfad && erster) this.pfad.update(dt, { x: erster.sprite.x, y: erster.sprite.y });
-    if (this.mode === "dorf" && this.builtFor !== s.villagers.length && this.players[0]) {
+    if (this.mode === "dorf" && this.builtFor !== this.dorfStand() && this.players[0]) {
       // Someone moved in (settler on ring open): rebuild the village with one more house, keep the keeper where they stand
       this.showDorf(this.feet(this.players[0]));
     }
@@ -1187,23 +1201,29 @@ export class WeltSzene extends Phaser.Scene {
   /** The beds show what grows in them: sown earth, sprouts, and a glint when it is ripe. */
   private updateBeete() {
     if (!this.kunst) return;
-    const s = this.g.s, heute = day(s);
+    const s = this.g.s;
     // Each bed: "-" empty, else "<material>:<stage>" with stage 1..4 while it grows (by the hour) and 5 when ripe
-    const stand = s.beds.map((b) => {
-      if (!b.material) return "-";
-      if (heute - b.planted >= BALANCE.growDays) return `${b.material}:5`;
-      const alter = s.time / 600 + 1 - b.planted;
-      return `${b.material}:${Math.max(1, Math.min(4, 1 + Math.floor((alter / BALANCE.growDays) * 4)))}`;
-    });
+    const stand = s.beds.map((b) => (b.material ? `${b.material}:${wuchsStufe(s, b)}` : "-"));
     const alt = this.beetStand;
     const spots = this.karte.spots.filter((sp) => sp.kind === "beet");
-    if (!alt || stand.join() !== alt.join()) {
+    // Soil, water and blossoms change the picture too, without the puff of earth
+    const zusatz = s.beds.map((b) => `${bodenStufe(b)}${nass(s, b) ? "n" : ""}${b.material && reif(s, b) ? knospe(s, b.material) : ""}`).join();
+    if (!alt || stand.join() !== alt.join() || zusatz !== this.beetZusatz) {
       this.beetStand = stand;
+      this.beetZusatz = zusatz;
       for (const o of this.spotSprites.filter((o) => (o as Phaser.GameObjects.Image).getData?.("beet") !== undefined)) o.destroy();
       this.spotSprites = this.spotSprites.filter((o) => o.active);
       spots.forEach((sp) => {
         const st = stand[sp.index ?? 0] ?? "-", was = alt?.[sp.index ?? 0];
         const x0 = sp.x * TILE, y0 = (sp.y + 1) * TILE;
+        // Better soil is darker, watered soil darker and cooler
+        const bed = s.beds[sp.index ?? 0]!, tief = (farbe: number, a: number) => {
+          const r = this.add.image(x0, y0, "__WHITE").setOrigin(0).setDisplaySize(2 * TILE, 2 * TILE).setTint(farbe).setAlpha(a).setDepth(0.6);
+          r.setData("beet", sp.index); this.spotSprites.push(r);
+        };
+        if (bodenStufe(bed)) tief(0x120905, 0.17 * bodenStufe(bed));
+        if (nass(s, bed)) tief(0x0c1c2e, 0.34);
+        if (bed.material && reif(s, bed)) this.bluete(bed.material, x0, y0, sp.index ?? 0);
         if (st !== "-") for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) {
           const put = (f: string, depth: number) => { const img = this.add.image(x0 + dx * TILE, y0 + dy * TILE, tex(this, { a: "dorf", f })).setOrigin(0).setScale(SCALE).setDepth(depth); img.setData("beet", sp.index); this.spotSprites.push(img); return img; };
           put("beet_besaet", 0.5);
@@ -1221,9 +1241,24 @@ export class WeltSzene extends Phaser.Scene {
     }
     // Ripe beds glint now and then, so the keeper sees from afar that there is something to harvest
     if (Math.random() < 0.02) {
-      const reif = spots.filter((sp) => stand[sp.index ?? 0]?.endsWith(":5"));
-      const sp = reif[Math.floor(Math.random() * reif.length)];
-      if (sp) funken(this, sp.x * TILE + Phaser.Math.Between(2, 30), (sp.y + 1) * TILE + Phaser.Math.Between(2, 28), 0xe6d27a, 3);
+      const fertig = spots.filter((sp) => stand[sp.index ?? 0]?.endsWith(":5"));
+      const sp = fertig[Math.floor(Math.random() * fertig.length)];
+      const bed = sp && s.beds[sp.index ?? 0], blume = bed?.material && reif(s, bed) && knospe(s, bed.material) === "offen" ? blueteFarbe(bed.material) : null;
+      if (sp && blume !== null) funken(this, (sp.x + 1) * TILE, (sp.y + 2) * TILE - 4, blume, 8);
+      else if (sp) funken(this, sp.x * TILE + Phaser.Math.Between(2, 30), (sp.y + 1) * TILE + Phaser.Math.Between(2, 28), 0xe6d27a, 3);
+    }
+  }
+
+  /** The fog blossom of a ripe plant: a shut bud, a bud that stirs, or open and glowing. A plant that has given all its blossoms keeps blooming quietly. */
+  private bluete(material: string, x0: number, y0: number, bett: number) {
+    const k = knospe(this.g.s, material), offen = k === "offen" || k === "gezogen";
+    const key = bluetenTextur(this, material, offen);
+    for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) {
+      if (!offen && (dx + dy) % 2) continue;
+      const img = this.add.image(x0 + (dx + 0.5) * TILE, y0 + (dy + 0.5) * TILE - 5, key).setScale(SCALE).setDepth(y0 + dy * TILE + TILE + 0.1);
+      img.setData("beet", bett); this.spotSprites.push(img);
+      if (k === "regt sich") this.tweens.add({ targets: img, angle: { from: -14, to: 14 }, duration: 420, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
+      if (k === "offen") this.tweens.add({ targets: img, scale: { from: SCALE, to: SCALE * 1.25 }, duration: 900, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
     }
   }
 

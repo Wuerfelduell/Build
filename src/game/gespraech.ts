@@ -12,6 +12,7 @@ import { describeLaw, stream, type Phase } from "../magic/index.ts";
 import type { TimeOfDay } from "../dorf/vocab.ts";
 import { whereAt } from "../dorf/routine.ts";
 import { geruecht, stimmte, type Hinweis } from "./geruechte.ts";
+import { talkTrustExtra } from "./ausbau.ts";
 import { BALANCE } from "./balance.ts";
 import { blattGeben, blattVon, lesbar, seiteText } from "./geschichte.ts";
 import type { GameContent, Villager } from "./content.ts";
@@ -250,7 +251,7 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
     // Something you notice about them, once: their quirk
     const q = v.quirks[(st.saetze ?? 0) % Math.max(1, v.quirks.length)];
     if (q && !(st.gehoert ?? []).includes(`quirk:${q.text}`)) { (st.gehoert ??= []).push(`quirk:${q.text}`); z.push(`(Dir fällt auf: ${q.text})`); }
-    addTrust(vs, G.redenPlus, G.redenBis);
+    addTrust(vs, G.redenPlus + talkTrustExtra(s), G.redenBis);
     return { zeilen: z, kind: "voice" };
   }
 

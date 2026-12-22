@@ -20,6 +20,7 @@ import { phaseOf } from "./clock.ts";
 import { have, processMaterial } from "./verarbeiten.ts";
 import { generateCheckedWorld, solveRing } from "../magic/solver/identify.ts";
 import { zaehlerOf } from "./statistik.ts";
+import { kann } from "./handgriffe.ts";
 
 // ---------- The master's legacy ----------
 
@@ -137,8 +138,8 @@ function zettelAus(s: RunState, exp: Experiment, ring: number, von?: string): Ze
 
 /** Lights the master's lamp on the ring-0 front and writes his note. Called once by newRun. */
 export function meistersErbe(s: RunState, exp = meisterRezept(s)): void {
-  const n: number = BALANCE.einstieg.meisterNaechte;
-  if (n <= 0) return;
+  if (BALANCE.einstieg.meisterNaechte <= 0) return;
+  const n: number = BALANCE.einstieg.meisterNaechte + (kann(s, "dochtschere") ? BALANCE.handgriffe.meisterNaechte : 0);
   if (!exp) return;
   const o = brew(s.world, exp, { ring: 0 });
   const fuel = { ...potionLike(s, o, exp), id: s.nextId++, name: "Des Meisters Licht", sign: null, day: 0 };
@@ -263,6 +264,8 @@ export type NachtBericht = {
   /** What was said and seen this morning, word for word: who arrived, who asks for help, what the fog did in the village. */
   readonly ankunft?: readonly string[];
   readonly bitten?: readonly string[];
+  /** The garden's morning: rain, compost, apprentices, the Krämer's order (garten.ts). */
+  readonly garten?: readonly string[];
   readonly zungen?: readonly string[];
   /** What the people say whose request ran out, and what happened at the border. */
   readonly verpasst?: readonly string[];

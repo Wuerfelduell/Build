@@ -22,6 +22,9 @@ Gebraut, gepflanzt, gesammelt und gekauft wird an **Stationen**, zu denen man hi
 | Braukessel | ein Rezept aus dem Rezeptbuch in bis zu 4 Portionen auf einmal (rezepte.ts) | Werkstatt, Raummitte | 1 |
 | Destille, Eiskiste | destillieren, gefrieren | Werkstatt | 2 |
 | Grabkiste, Mondfenster | vergraben (fertig am nächsten Morgen), Mondlicht (nur nachts) | Werkstatt | 3 |
+| Komposthaufen | Überschuss zu Erde machen (GARTEN.md) | Garten, nach dem Ausbau | 0 |
+| Trockengestell | Nebelblüten | Werkstatt, ab der ersten Ernte | 0 |
+| Lehrlingspult | Aufgabe für den Morgen | Werkstatt, nach dem Ausbau | 0 |
 | Pult in der Kapelle | Lehrbuch | Kapelle | 0 |
 | Haus | Bewohner: Anliegen, Nachfragen, Übergeben | Dorf | 0 |
 
