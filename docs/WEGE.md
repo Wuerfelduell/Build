@@ -24,6 +24,10 @@ Wer erwischt wird, kämpft. Ein gewonnener Kampf auf einem Schwaden vertreibt ih
 
 **Regel:** Die letzte Wahl kostet nichts, tut nicht weh und beginnt keinen Kampf (Esc wählt sie). Eine Wahl senkt das Leben nie unter `WEGE.lebenMin`. Der Ausgang steht je Weg, Ort und Wahl fest, neu laden ändert nichts.
 
+## Neu laden
+
+Leben und Mut für den nächsten Kampf stehen in `unterwegs`, ein begonnener Kampf in `kampf` (RunState). Nach dem Neuladen beginnt derselbe Kampf von vorn, mit demselben Wesen und demselben Zug, an derselben Stelle. Weglaufen durch Neuladen geht also nicht, und es heilt nicht.
+
 ## Fundstücke
 
 16 Dinge, die du bis zum Ende des Laufs behältst (Inventar). Jedes gibt eine Kleinigkeit: Leben, Sammlung, Stock, sichere Flucht, Beute, mehr Zeit beim Horchen, bessere Funde. Obergrenzen in `WEGE.gaben`. Der Kampf-Bot rechnet ohne sie, sie machen also nie etwas erst lösbar.

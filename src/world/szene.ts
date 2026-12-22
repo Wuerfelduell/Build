@@ -898,6 +898,15 @@ export class WeltSzene extends Phaser.Scene {
     p.path = [];
   }
 
+  /** Puts the keeper on a tile of the path (a fight goes on after a reload), if one can stand there. */
+  stelle(at: { x: number; y: number }) {
+    const p = this.players[0], t = tileAt(this.karte, at.x, at.y);
+    if (!p || (t !== T.pfad && t !== T.ziel)) return;
+    p.sprite.setPosition((at.x + 0.5) * TILE, (at.y + 0.9) * TILE);
+    p.lastSafe = { x: at.x, y: at.y };
+    p.path = [];
+  }
+
   private updatePrompt() {
     const p = this.players[0];
     if (p) this.app.leftStation(this.feet(p));
