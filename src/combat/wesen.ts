@@ -125,16 +125,16 @@ export const CURSE_TEXT: Record<Curse, { name: string; onHit: string; desc: stri
 /** The telegraph line for each behaviour. "{name}" = creature name. */
 export const INTENT_TEXT: Record<Behaviour, string> = {
   schlag: "{Name} lauert.",
-  sammeln: "{Name} zieht sich zusammen. Es holt aus.",
-  schwer: "{Name} ist gespannt bis zum Zerreißen. Gleich kommt es mit aller Kraft.",
+  sammeln: "{Name} zieht sich zusammen und holt aus.",
+  schwer: "{Name} ist gespannt bis zum Zerreißen. Gleich kommt der Schlag, mit aller Kraft.",
   haut: "Eine graue Kruste legt sich über {name}.",
   ruf: "{Name} ruft in den Nebel. Etwas antwortet.",
-  saugen: "{Name} öffnet sich. Es will von dir trinken.",
+  saugen: "{Name} öffnet sich und will von dir trinken.",
   schwinden: "{Name} wird dünn. Du siehst durch es hindurch.",
   fluch: "{Name} flüstert etwas, das wie dein Name klingt.",
   spiegeln: "{Name} dreht sich, und plötzlich siehst du dich selbst darin. Was du jetzt wirfst, kommt zu dir zurück.",
-  zehren: "{Name} atmet ein, und du spürst, wie deine Gedanken zu ihm hinüberziehen.",
-  wueten: "{Name} zuckt und zittert. Gleich schlägt es wild um sich.",
+  zehren: "{Name} atmet ein, und du spürst, wie deine Gedanken mitgezogen werden.",
+  wueten: "{Name} zuckt und zittert und schlägt gleich wild um sich.",
 };
 
 /** Attack names per behaviour, shown when the creature attacks; "schlag" uses the kind's own `strike` if it has one. */
