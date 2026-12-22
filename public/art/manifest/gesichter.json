@@ -168,6 +168,48 @@
     "ordner": "public/art/gesichter"
   },
   {
+    "datei": "gesicht_mechthild-raitz_angst.png",
+    "schluessel": "gesicht:mechthild-raitz_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_mechthild-raitz_ertappt.png",
+    "schluessel": "gesicht:mechthild-raitz_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_mechthild-raitz_freundlich.png",
+    "schluessel": "gesicht:mechthild-raitz_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_mechthild-raitz_misstrauisch.png",
+    "schluessel": "gesicht:mechthild-raitz_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_mechthild-raitz_ruhig.png",
+    "schluessel": "gesicht:mechthild-raitz_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_mechthild-raitz_zorn.png",
+    "schluessel": "gesicht:mechthild-raitz_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
     "datei": "gesicht_ottilie-brandauer_angst.png",
     "schluessel": "gesicht:ottilie-brandauer_angst",
     "b": 40,
