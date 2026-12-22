@@ -280,7 +280,7 @@ export function bannErkannt(s: RunState, potions: readonly Potion[]): string | n
   const p = potions.find((x) => x.effect === "ward");
   if (!p) return null;
   s.knownEffects.push("ward");
-  const text = `Am Laternenpfahl erkennst du es: Das Zeichen „${p.sign ?? "?"}“ heißt Bannen. Vor solchem Gebräu weicht der Nebel.`;
+  const text = `Jetzt kennst du das Zeichen „${p.sign ?? "?"}“: Bannen. Davor weicht der Nebel.`;
   log(s, text, "win");
   return text;
 }

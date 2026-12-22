@@ -1,4 +1,4 @@
-import { zettelHinweis } from "../game/einstieg.ts";
+import { zettelAktiv, zettelHinweis } from "../game/einstieg.ts";
 import { fundstueckListe } from "./begegnung.ts";
 import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, MOON_LABEL, POTENCY_LABEL, PROCESS_LABEL, TUNING, VESSELS, WEATHER_LABEL, type EffectId } from "../magic/index.ts";
 import { station, type StationId } from "../game/stationen.ts";
@@ -12,12 +12,14 @@ import { laternenBlatt } from "../game/geschichte.ts";
 import { blattGefunden } from "./geschichte.ts";
 import { lohnAnliegen } from "../game/folgen.ts";
 import { INSTRUMENT_FOR, rewardText, wetterMorgen, conditions, sellPotions, sellPrice, seedsForSale, seedPrice, buySeed, askMore, askState, buyInstrument, buyVessel, vesselKauf, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
+import { istNeu, nebensachen } from "../game/einfuehrung.ts";
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
 import { bildnis } from "./gesicht.ts";
 import { ereignisKarte, ereignisSeite } from "./ereignis.ts";
 import { icon, art, letzthofKey } from "./icons.ts";
 import { forRecipes } from "./rezeptbuch.ts";
 import { nebelOrtTeile } from "./nebel-ort.ts";
+import { hilftSicher } from "../game/leitfaden.ts";
 import { bannErkannt, frontFor, kompassText, lampGrund, lampenNoetig, lampenRing, naechteNoetig, nebelOf, ringNaechte, ringName } from "../game/nebel.ts";
 import { NEBEL } from "../game/nebel-werte.ts";
 import { channels, potionLabel, potionOptions, potionReading, vesselOptions, type View } from "./views.ts";
@@ -29,7 +31,8 @@ export class Books {
     this.choices.set(key,sel.value);
     return sel;
   }
-  requests(v: View, focus: string|null = null, only = false) {
+  /** `antwort`: within a talk, what the person says to the bottle goes there instead of a passing note. */
+  requests(v: View, focus: string|null = null, only = false, antwort?: (zeilen: string[], ok: boolean) => void) {
     const {g}=v,s=g.s,c=g.c;
     const requestCard=(ar:ActiveRequest,active:boolean)=>{
       const person=villagerOf(c,ar.villager),req=c.requests.find(r=>r.id===ar.request);
@@ -49,9 +52,11 @@ export class Books {
       if(active){
         const fits=(p:Potion)=>!p.effect||!s.knownEffects.includes(p.effect)||!need?"":need.anyOf.includes(p.effect as never)&&p.potency>=need.minPotency?"✓ ":"✗ ";
         const choice=this.selection("delivery-"+ar.id,"Fläschchen für "+(person?.name??"Anliegen"),s.potions.map(p=>[String(p.id),fits(p)+potionLabel(s,p)] as const));
-        node.append(row((()=>{const st=askState(s,c,ar);return st==="gone"?null:button(st==="refused"?"Morgen wieder fragen":"Nachfragen",()=>{const r=askMore(s,c,ar);v.changed(r.ok?undefined:r.text,r.ok?undefined:"voice");},{disabled:st==="refused",key:"ask-"+ar.id});})(),req?.journey?button(ar.journeyDone?"Weg gegangen":"Aufbrechen "+req.journey.nameTo,()=>{v.close();g.onJourney(ar.id);g.save();},{disabled:!!ar.journeyDone,key:"journey-"+ar.id}):null),
-          req?.journey&&!ar.journeyDone?h("p","small "+(s.potions.length?"dim":"danger"),s.potions.length?`Im Nebel hast du nur, was du trägst: ${s.potions.length} ${s.potions.length===1?"Fläschchen":"Fläschchen"}. Wer den Pfad verlässt oder am Ziel auf etwas trifft, kämpft damit.`:"Du trägst kein Fläschchen. Im Nebel wärst du fast wehrlos: brau vorher etwas, das sich werfen, trinken oder auftragen lässt."):"",
-          h("div","form-grid",field("Fläschchen",choice),button("Übergeben",()=>{const r=deliver(s,c,ar.id,Number(choice.value));v.changed(r.text,r.ok?"win":"danger");},{disabled:!s.potions.length,cls:"primary",key:"deliver-"+ar.id})));
+        const fragen=row((()=>{const st=askState(s,c,ar);return st==="gone"?null:button(st==="refused"?"Morgen wieder fragen":"Nachfragen",()=>{const r=askMore(s,c,ar);v.changed(r.ok?undefined:r.text,r.ok?undefined:"voice");},{disabled:st==="refused",key:"ask-"+ar.id});})(),req?.journey?button(ar.journeyDone?"Weg gegangen":"Aufbrechen "+req.journey.nameTo,()=>{v.close();g.onJourney(ar.id);g.save();},{disabled:!!ar.journeyDone,key:"journey-"+ar.id}):null);
+        const weg=req?.journey&&!ar.journeyDone?h("p","small "+(s.potions.length?"dim":"danger"),s.potions.length?`Im Nebel hast du nur, was du trägst: ${s.potions.length} ${s.potions.length===1?"Fläschchen":"Fläschchen"}. Wer den Pfad verlässt oder am Ziel auf etwas trifft, kämpft damit.`:"Du trägst kein Fläschchen. Im Nebel wärst du fast wehrlos: brau vorher etwas, das sich werfen, trinken oder auftragen lässt."):"";
+        const geben=!s.potions.length?h("p","small dim","Du trägst kein Fläschchen. Brau eins an der Werkbank."):h("div","form-grid",field("Fläschchen",choice),button("Übergeben",()=>{const r=deliver(s,c,ar.id,Number(choice.value));if(antwort&&r.zeilen){antwort(r.zeilen,r.ok);v.changed();}else v.changed(r.text,r.ok?"win":"danger");},{disabled:!s.potions.length,cls:"primary",key:"deliver-"+ar.id}));
+        // The right bottle at hand: handing it over comes first
+        node.append(...(s.potions.some(p=>hilftSicher(s,c,ar,p))?[geben,fragen,weg]:[fragen,weg,geben]));
       }
       if(active&&focus===ar.villager)node.classList.add("focus");
       return node;
@@ -61,6 +66,7 @@ export class Books {
     const root=h("section","requests",heading("Anliegen"),focus&&!open.some(r=>r.villager===focus)?h("p","notice",(villagerOf(c,focus)?.name??"Diese Person")+" hat gerade kein Anliegen an dich."):null,ereignisKarte(g,()=>{v.close();ereignisSeite(g);}),...open.map(ar=>requestCard(ar,true)),open.length?null:empty("Gerade bittet dich niemand um etwas. Morgen früh kommt wer."));
     for(const [status,label] of [["done","Erledigt"],["failed","Gescheitert"],["expired","Verfallen"]] as const){
       const list=s.requests.filter(r=>r.status===status).reverse();
+      if(!list.length&&istNeu(s))continue;
       const archive=details(`${label} (${list.length})`,list.length?list.map(ar=>requestCard(ar,false)):[empty("Noch nichts.")]); archive.dataset.control="archive-"+status;
       root.append(archive);
     }
@@ -119,11 +125,13 @@ export class Books {
   /** A processing station: turn raw ingredients into processed ones (verarbeiten.ts). Only at that station. */
   processing(v:View, id:StationId) {
     const s=v.g.s, st=station(id), proc=st.process!;
-    const raw=Object.entries(s.stock).filter(([,n])=>n>0);
+    // What the note asks for in this form comes first, and says so
+    const zettel=zettelAktiv(s), braucht=(m:string)=>!!zettel?.materials.some((x,j)=>x===m&&zettel.processes?.[j]===proc);
+    const raw=Object.entries(s.stock).filter(([,n])=>n>0).sort((a,b)=>Number(braucht(b[0]))-Number(braucht(a[0])));
     const done=Object.entries(s.processed).filter(([k,n])=>n>0&&unkey(k).process===proc);
     const run=(m:string,n:number)=>{const r=processMaterial(s,m,proc,n);v.changed(r.text,r.ok?"info":"danger");};
-    const cards=raw.map(([m,n])=>card(h("div","item-head",art("mat:"+m,"flask"),h("strong","",matName(s,m)),h("span","dim small",n+" roh")),
-      row(button("1×",()=>run(m,1),{disabled:n<1,key:"proc1-"+m}),button("3×",()=>run(m,3),{disabled:n<3,key:"proc3-"+m}))));
+    const cards=raw.map(([m,n])=>card(h("div","item-head",art("mat:"+m,"flask"),h("strong","",matName(s,m)),h("span","dim small",n+" roh")),braucht(m)?h("p","small hilft","Das will der Zettel an der Werkbank."):null,
+      row(button("1×",()=>run(m,1),{disabled:n<1,cls:braucht(m)?"primary":"",key:"proc1-"+m}),button("3×",()=>run(m,3),{disabled:n<3,key:"proc3-"+m}))));
     const pending=proc==="bury"?s.pending.map(p=>h("span","chip",art("mat:"+p.material,"flask"),`${p.n}× ${matName(s,p.material)} (morgen früh)`)):[];
     return h("section","stores",heading(st.name),h("p","dim",st.hint[0]!.toUpperCase()+st.hint.slice(1)+". Das Ergebnis kommt ins Inventar, die Werkbank nimmt es als eigenen Schritt."),
       h("h3","","Fertig ("+PROCESS_LABEL[proc]+")"),done.length||pending.length?h("div","stock-list",...done.map(([k,n])=>h("span","chip",art("mat:"+unkey(k).material,"flask"),matName(s,unkey(k).material)+" ×"+n)),...pending):empty("Noch nichts."),
@@ -161,12 +169,15 @@ export class Books {
     const lampCard=(l:typeof s.lamps[number])=>card(h("div","item-head",icon("lantern"),h("strong","","Laterne im "+VESSELS.find(x=>x.id===l.frame)?.name+"-Gestell")),h("p","",l.fuel.name+" · "+potionReading(s,l.fuel)),h("p","dim",`Ring ${l.ring} · noch ${l.nightsLeft} ${l.nightsLeft===1?"Nacht":"Nächte"}`),h("p",l.lastNight===true?"success":l.lastNight===false?"danger":"dim","Letzte Nacht: "+(l.lastNight===null?"noch nicht erprobt":l.lastNight?"hielt":"flackerte")));
     const naechte=target<4?naechteNoetig(target):1,folge=naechte>1?`, ${naechte} Nächte in Folge (bisher ${ringNaechte(s)}),`:"";
     const grenzNaechte=target>=4?h("p","small "+(nebelOf(s).grenzeNaechte?"success":"dim"),`Nächte in Folge gehalten: ${nebelOf(s).grenzeNaechte} von ${NEBEL.grenzeNaechte}`):null;
+    const wahl=this.lampChoices(v,target);
     return h("section","lamps",heading("Nebellaternen"),nebelOrtTeile(v,"laterne").oben,card(h("h3","",`Der Nebel an diesem Ring · ${ringName(target)}`),front.length?h("ul","front",...front):empty("Still.")),
-      card(progress,h("p","",target>=4?`${count} Laternen an der Grenze, ${NEBEL.grenzeNaechte} Nächte in Folge: dann gibt der Nebel zurück, was er genommen hat.`:target===3?`${count} Laternen hier${folge} zeigen den Weg zur Nebelgrenze.`:`${count} Laternen${folge} öffnen den nächsten Ring.`),h("p","small dim",`${lamps.length} entzündet · ${working} hielten letzte Nacht. Sie müssen in derselben Nacht halten.`),grenzNaechte),
+      // What the keeper came for stands on top: which bottle holds tonight
+      s.potions.length?wahl:null,
+      card(progress,h("p","",target>=4?`${count} Laternen an der Grenze, ${NEBEL.grenzeNaechte} Nächte in Folge: dann gibt der Nebel zurück, was er genommen hat.`:target===3?`${count} Laternen hier${folge} zeigen den Weg zur Nebelgrenze.`:`${count} Laternen${folge} öffnen den nächsten Ring.`),h("p","small dim",`${lamps.length} ${lamps.length===1?"brennt":"brennen"} · ${working} ${working===1?"hielt":"hielten"} letzte Nacht. Sie müssen in derselben Nacht halten.`),grenzNaechte),
       h("h3","","Brennende Laternen"),...s.lamps.filter(l=>l.ring===target).map(lampCard),
       s.lamps.some(l=>l.ring!==target)?details(`Laternen früherer Ringe (${s.lamps.filter(l=>l.ring!==target).length}) · drücken den Nebel zurück, öffnen aber nichts mehr`,s.lamps.filter(l=>l.ring!==target).map(lampCard)):null,
       s.lamps.some(l=>l.ring===target)?null:empty("An dieser Front brennt keine Laterne."),
-      ...(()=>{const out=s.lampNights.filter(n=>n.burnedOut).slice(-5).reverse();return out.length?[h("h3","","Heruntergebrannt"),...out.map(n=>card(h("div","item-head",icon("lantern"),h("strong","",`${n.fuelName} im ${VESSELS.find(x=>x.id===n.frame)?.name??n.frame}-Gestell`)),h("p",n.held?"success":"danger",`Letzte Nacht (Tag ${n.day}): ${n.held?"hielt":"flackerte"}, dann erloschen.`)))]:[];})(),this.lampChoices(v,target),nebelOrtTeile(v,"laterne").unten);
+      ...(()=>{const out=s.lampNights.filter(n=>n.burnedOut).slice(-5).reverse();return out.length?[h("h3","","Heruntergebrannt"),...out.map(n=>card(h("div","item-head",icon("lantern"),h("strong","",`${n.fuelName} im ${VESSELS.find(x=>x.id===n.frame)?.name??n.frame}-Gestell`)),h("p",n.held?"success":"danger",`Letzte Nacht (Tag ${n.day}): ${n.held?"hielt":"flackerte"}, dann erloschen.`)))]:[];})(),s.potions.length?null:wahl,nebelOrtTeile(v,"laterne").unten);
   }
   /** Every potion at once, with what the lamp would make of it tonight: the post is the keeper's test bench for wards. */
   private lampChoices(v:View,target:number){
@@ -190,10 +201,10 @@ export class Books {
     };
     const rows=rated.map(({p,frame,why,rank})=>h("li","lamp-fuel "+(rank===0?"holds":rank===1?"almost":"no"),
       h("div","lamp-fuel-text",h("strong","",p.name),h("span","dim small"," · "+potionReading(s,p)),h("p",rank===0?"success":rank===1?"notice":"dim small",rank===0?`✦ Hält heute Nacht (im ${frameName(frame)}-Gestell). ${weak(p,frame)}`:why!),rank===0?null:(()=>{const z=zettelHinweis(s,p.exp);return z?h("p","small zettel-hinweis",z):null;})()),
-      button(rank===0?"Anzünden":"Trotzdem",()=>{const r=lightLamp(s,p.id,frame);v.changed(r.text,r.ok?"win":"fog");blattGefunden(v.g,laternenBlatt(s),"In den Pfahl geklemmt, wo der Draht der Laterne sitzt, steckt ein gefaltetes Blatt.");},{cls:rank===0?"primary":"",key:"light-"+p.id,title:`Im ${frameName(frame)}-Gestell anzünden`})));
+      button(rank===0?"Anzünden":"Trotzdem",()=>{const r=lightLamp(s,p.id,frame);v.changed(r.text,r.ok?"win":"fog");if(nebensachen(s))blattGefunden(v.g,laternenBlatt(s),"In den Pfahl geklemmt, wo der Draht der Laterne sitzt, steckt ein gefaltetes Blatt.");},{cls:rank===0?"primary":"",key:"light-"+p.id,title:`Im ${frameName(frame)}-Gestell anzünden`})));
     const holds=rated.filter(r=>r.rank===0).length;
     return card(h("h3","","Laterne anzünden"),
-      h("p","small "+(holds?"success":"dim"),holds?`${holds} ${holds===1?"Fläschchen hält":"Fläschchen halten"} heute Nacht. Jedes Fläschchen wird im besten Gestell geprüft, das du hast.`:"Noch hält keins. Ein Bann muss sich gegen die Beschreibung des Nebels oben stemmen."),
+      h("p","small "+(holds?"success":"dim"),holds?`${holds===1?"Dieses Fläschchen hält":holds+" Fläschchen halten"} den Nebel heute Nacht.`:"Noch hält keins. Ein Bann muss sich gegen die Beschreibung des Nebels oben stemmen."),
       h("ul","lamp-fuels",...rows));
   }
   textbook(v:View) {

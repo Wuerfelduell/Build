@@ -21,7 +21,7 @@ import { STATIONEN } from "./stationen.ts";
 import { brewMinutesOf, deadlineExtra, gatherMinutesOf, hatAusbau, lampNightsExtra, probeMinutesOf, sellExtra, sourceMaxOf, sourceRefillOf, stelleAuf } from "./ausbau.ts";
 import { ernte, gartenMorgen, gesaet } from "./garten.ts";
 import { kann, type HandgriffId } from "./handgriffe.ts";
-import { lerneAusFehlschlag, meistersErbe, ringZettel, zettelErgaenzen, type NachtBericht, type Zettel } from "./einstieg.ts";
+import { lerneAusFehlschlag, meisterRezept, meistersErbe, ringZettel, zettelErgaenzen, type NachtBericht, type Zettel } from "./einstieg.ts";
 import { folgen, folgenNacht, lohnVon, ruht } from "./folgen.ts";
 import { heimkehr, kehrtZurueck, verschwinden } from "./fort.ts";
 import { blockiert, brewableNow, grenzeNacht, grenzeRuft, naechteNoetig, nebelOf, lampHoldsTonight, lampStaerke, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
@@ -94,6 +94,8 @@ export type RunState = {
   /** Replaced only by the background ring check (earlier rings stay identical). */
   world: World;
   ring: number;
+  /** The keeper's first run ever: things are introduced one after the other (einfuehrung.ts). */
+  neuling?: boolean;
   time: number;
   coins: number;
   stock: Record<string, number>;
@@ -211,7 +213,7 @@ export const villagerOf = (c: GameContent, id: string) => c.villagers.find((v) =
 
 // ---------- New run ----------
 
-export function newRun(seed: string, content: GameContent, opts: { world?: World; ohneErbe?: boolean; handgriffe?: readonly HandgriffId[] } = {}): RunState {
+export function newRun(seed: string, content: GameContent, opts: { world?: World; ohneErbe?: boolean; neuling?: boolean; handgriffe?: readonly HandgriffId[] } = {}): RunState {
   inhalt = content;
   const world = opts.world ?? generateCheckedWorld(seed).world;
   const start = world.materials.filter((m) => m.ring === 0);
@@ -252,9 +254,12 @@ export function newRun(seed: string, content: GameContent, opts: { world?: World
     usedLines: [],
   };
   log(s, `${content.settlement?.name ?? "Letzthof"}. Der alte Meister ist fort, die Werkstatt ist jetzt deine. Ringsum Nebel.`, "info");
-  for (let i = 0; i < BALANCE.startRequests; i++) offerRequest(s, content);
+  if (opts.neuling) s.neuling = true;
   if (opts.handgriffe?.length) mitHandgriffen(s, opts.handgriffe);
-  if (!opts.ohneErbe) meistersErbe(s);
+  // The first request is one the master's light helps with: the first bottle that works also makes the first person happy
+  const licht = opts.ohneErbe ? null : meisterRezept(s);
+  for (let i = 0; i < BALANCE.startRequests; i++) offerRequest(s, content, i === 0 && licht ? hilftBei(s, licht) : undefined);
+  if (licht) meistersErbe(s, licht);
   return s;
 }
 
@@ -442,8 +447,14 @@ export function checkNeeds(s: RunState, r: Request, p: Potion, at: Phase | "any"
   return { ok: true, why: "" };
 }
 
+/** Requests a bottle of this recipe settles at any hour and in a weak brew too, without a path into the fog. */
+function hilftBei(s: RunState, exp: Experiment): (r: Request) => boolean {
+  const p = potionLike(s, brew(s.world, exp, { ring: s.ring }), exp);
+  return (r) => !r.journey && !r.reveals?.length && r.needs.minPotency <= 1 && !r.constraints.some((k) => k.kind === "useAt") && checkNeeds(s, r, p, "any").ok;
+}
+
 /** A new request comes to the workshop: a content request that fits this world and ring, brought by a fitting villager. */
-export function offerRequest(s: RunState, c: GameContent): ActiveRequest | null {
+export function offerRequest(s: RunState, c: GameContent, zuerst?: (r: Request) => boolean): ActiveRequest | null {
   if (s.requests.filter((r) => r.status === "open").length >= BALANCE.maxOpenRequests) return null;
   const rng = stream(s.seed, `request-${s.nextId}`);
   const taken = new Set(s.requests.map((r) => r.request));
@@ -483,6 +494,7 @@ export function offerRequest(s: RunState, c: GameContent): ActiveRequest | null 
   if (day(s) >= BALANCE.einstieg.reiseAbTag && !s.requests.some((x) => c.requests.find((r) => r.id === x.request)?.journey)) {
     candidates = [...candidates.filter((x) => x.r.journey), ...candidates.filter((x) => !x.r.journey)];
   }
+  if (zuerst) candidates = [...candidates.filter((x) => zuerst(x.r)), ...candidates.filter((x) => !zuerst(x.r))];
   // Plain requests come back once every fresh one is taken, so a slow keeper never runs out of work (no story, no paths)
   const chained = new Set(c.requests.flatMap((r) => r.after ?? []));
   const lastDay = (id: string) => Math.max(...s.requests.filter((x) => x.request === id).map((x) => x.day));
@@ -639,7 +651,7 @@ export function askMore(s: RunState, c: GameContent, ar: ActiveRequest): { ok: b
   return { ok: true, text: line };
 }
 
-export function deliver(s: RunState, c: GameContent, requestId: number, potionId: number): { ok: boolean; text: string } {
+export function deliver(s: RunState, c: GameContent, requestId: number, potionId: number): { ok: boolean; text: string; /** The same line by line, once the bottle was used; speech in quotes. */ zeilen?: string[] } {
   const ar = s.requests.find((x) => x.id === requestId && x.status === "open");
   const p = s.potions.find((x) => x.id === potionId);
   if (!ar || !p) return { ok: false, text: "Das geht nicht." };
@@ -665,6 +677,7 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
   const res = checkNeeds(s, r, p, phase(s));
   const ding = p.form === "powder" ? "das Pulver" : p.form === "salve" ? "die Salbe" : p.form === "smoke" ? "den Rauch" : p.form === "ward_object" ? "das Bannding" : "die Tinktur";
   const lines: string[] = [];
+  const erzaehlt = new Set<string>();
   const t = speak(s, c, v, "try_item", { Ding: ding });
   if (t) lines.push(t);
   if (res.ok) {
@@ -679,7 +692,7 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
       lines.push(speak(s, c, v, "side_effect", { Nebenwirkung: `${cap(side)}.` }) ?? `Es hat gewirkt, aber ${side}.`);
     } else lines.push(speak(s, c, v, "thanks", {}) ?? "Es hat gewirkt.");
     const story = r.outcomes[p.effect as keyof typeof r.outcomes] ?? r.outcomeOther;
-    if (story) lines.push(story);
+    if (story) { lines.push(story); erzaehlt.add(story); }
     const pay = r.reward.kind === "coin" ? `${lohn} ${lohn === 1 ? "Münze" : "Münzen"}` : r.reward.kind === "goods" ? "einen Korb mit Zutaten" : r.reward.kind === "clarity" ? "ein Versprechen" : "einen Gefallen";
     applyReward(s, { ...r, reward: { ...r.reward, amount: lohn } });
     lines.push(speak(s, c, v, "pay", { Preis: pay }) ?? `Du bekommst ${pay}.`);
@@ -696,7 +709,7 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
     if (res.why === "wirkt nicht") { const learnt = lerneAusFehlschlag(s, p.effect, p.sign, r.needs.anyOf as readonly EffectId[]); if (learnt) lines.push(learnt); }
   }
   ar.lines.push(...lines);
-  return { ok: res.ok, text: lines.join(" ") };
+  return { ok: res.ok, text: lines.join(" "), zeilen: lines.map((x) => (erzaehlt.has(x) || /^[(„]/.test(x) ? x : `„${x}“`)) };
 }
 
 /** What a request pays, in the keeper's words (same numbers as applyReward). */

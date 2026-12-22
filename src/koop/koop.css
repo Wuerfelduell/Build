@@ -78,3 +78,5 @@ html[data-haelfte] #panel .steps .step-head {flex:1 1 calc(100% - var(--u) * 16)
 html[data-haelfte] .filters {grid-template-columns:repeat(2,minmax(0,1fr))}
 /* both choose at once: the row of digits is green's, so red's buttons do not name them */
 html[data-haelfte].zahlen-fremd .kampf kbd.zahl.zahl {display:none!important}
+/* two halves need a wide screen and a keyboard or gamepads: phones are not offered the game for two */
+@media (max-width:799px),(max-height:500px) {.titel-zweit {display:none!important}}

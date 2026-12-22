@@ -8,6 +8,8 @@ import { clockText, moonOf } from "../game/clock.ts";
 import type { GameContent } from "../game/content.ts";
 import { day, phase, type LogEntry, type RunState } from "../game/run.ts";
 import { button, h } from "./dom.ts";
+import type { Ort } from "../game/leitfaden.ts";
+import { buecher, nachtWichtig } from "../game/einfuehrung.ts";
 import { art, icon, type IconName } from "./icons.ts";
 import { Bench } from "./werkbank.ts";
 import { kettleScreen } from "./rezeptbuch.ts";
@@ -63,6 +65,8 @@ export type Game = {
   halte: number;
   /** Whether this keeper is out on the journey (in co-op the other one may have stayed at home). Set by the world. */
   aufPfad?(): boolean;
+  /** Where the guide's next step happens, for the arrow in the world (leitfaden.ts writes it). */
+  schrittOrt?: Ort;
   /** Time speed (1, 2 or 4), T in the world. Real seconds times speed = game seconds. */
   speed: number;
   newRun(): void;
@@ -93,6 +97,19 @@ export class App {
   private waitButton:HTMLButtonElement;
   private lastContext="";
   private archiveOpen=new Set<string>();
+  /** First run: which books are on the belt already (a new one glows until it is opened). */
+  private gezeigt:ReadonlySet<Book>|null=null;
+  private guertel(){
+    const da=buecher(this.s),vorher=this.gezeigt;
+    document.body.classList.toggle("noch-tag",!nachtWichtig(this.s));
+    if(vorher&&vorher.size===da.size&&[...da].every(b=>vorher.has(b)))return;
+    this.gezeigt=da;
+    for(const b of [...this.hotbar.querySelectorAll<HTMLButtonElement>(".slot"),...this.nav.querySelectorAll<HTMLButtonElement>("button")]){
+      const buch=b.dataset.tab as Book;
+      if(vorher&&!vorher.has(buch)&&da.has(buch))b.classList.add("neu");
+      b.hidden=!da.has(buch);
+    }
+  }
   private worldControls:WorldControls;
 
   constructor(private g:Game){
@@ -180,7 +197,7 @@ export class App {
   private faster(){const steps=[1,2,4];this.g.speed=steps[(steps.indexOf(this.g.speed)+1)%steps.length]!;this.renderHud();if(this.g.speed>1)this.notify(`Die Zeit läuft ${this.g.speed}× so schnell.`);}
   private syncRun(){
     if(this.run===this.s)return;
-    this.run=this.s;this.bench=new Bench();this.notebook=new Notebook();this.wireRebrew();this.books=new Books();this.archiveOpen.clear();this.lastContext="";
+    this.run=this.s;this.gezeigt=null;this.bench=new Bench();this.notebook=new Notebook();this.wireRebrew();this.books=new Books();this.archiveOpen.clear();this.lastContext="";
     this.close();this.tab="notizbuch";
   }
   /** Talking to someone: their requests on top, marked. */
@@ -202,7 +219,9 @@ export class App {
     this.syncRun();
     this.panel.classList.toggle("at-station",!!this.station);
     const switched=this.tab!==tab||!this.isOpen();
-    this.worldControls.releaseAll();this.tab=tab;this.panel.hidden=false;this.panel.dataset.tab=tab;
+    this.worldControls.releaseAll();this.tab=tab;this.panel.hidden=false;
+    for(const b of document.querySelectorAll(`.hotbar .slot.neu[data-tab="${tab}"],.book-tabs .neu[data-tab="${tab}"]`))b.classList.remove("neu");
+    this.panel.dataset.tab=tab;
     for(const b of this.hotbar.querySelectorAll<HTMLButtonElement>(".slot"))b.classList.toggle("on",!this.station&&b.dataset.tab===tab);
     this.render();
     if(switched){this.body.scrollTop=0;this.nav.querySelector<HTMLButtonElement>('[data-tab="'+tab+'"]')?.focus({preventScroll:true});}
@@ -235,7 +254,7 @@ export class App {
     return [day(s),phase(s),s.weather,s.ring,this.g.where,this.weg?.requestId??"",this.g.known.join(","),s.lost].join("|");
   }
   renderHud(){
-    this.syncRun();
+    this.syncRun();this.guertel();
     this.worldControls.showExpedition(!!this.weg);
     const s=this.s,location=this.weg?(this.weg.requestId===GRENZE_ID?"Grenzpfad":"Pfad im Nebel"):{werkstatt:"Werkstatt",garten:"Garten",dorf:"Letzthof"}[this.g.where];
     const ph=phase(s),moon=moonOf(day(s));
@@ -286,7 +305,7 @@ export class App {
     };
     const screen=({werkbank:()=>this.bench.render(view),kessel:()=>kettleScreen(view),flamme:()=>this.bench.fire(view),notizbuch:()=>this.notebook.render(view),anliegen:()=>this.books.requests(view,this.focus),inventar:()=>this.books.inventory(view),
       beet:()=>beetSeite(view,this.station?.index??0),kompost:()=>kompostSeite(view),blueten:()=>bluetenSeite(view),lehrling:()=>lehrlingSeite(view),verarbeiten:()=>this.books.processing(view,this.station?.id??"moerser"),sammeln:()=>this.books.gather(view),laden:()=>this.books.shop(view),messen:()=>this.books.measure(view),
-      laternen:()=>this.books.lamps(view),lehrbuch:()=>this.books.textbook(view),gespraech:()=>this.gespraech.render(view,(vw,f)=>this.books.requests(vw,f,true)),leute:()=>chronikBuch(view),blaetter:()=>blaetterBuch(view),protokoll:()=>this.books.log(view)} as Record<Tab,()=>HTMLElement>)[this.tab]();
+      laternen:()=>this.books.lamps(view),lehrbuch:()=>this.books.textbook(view),gespraech:()=>this.gespraech.render(view,(vw,f,antwort)=>this.books.requests(vw,f,true,antwort)),leute:()=>chronikBuch(view),blaetter:()=>blaetterBuch(view),protokoll:()=>this.books.log(view)} as Record<Tab,()=>HTMLElement>)[this.tab]();
     // The screen's own heading moves into the window's head: one big title, nothing repeated below it.
     const kopf=screen.querySelector<HTMLElement>(":scope > .section-head h2, :scope > h2");
     this.titel.textContent=kopf?.textContent??"";

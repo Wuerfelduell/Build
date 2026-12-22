@@ -4,6 +4,7 @@ import { epilogScreen } from "./nebel-ort.ts";
 import { morgenBericht } from "./leitfaden.ts";
 import { ereignisSeite, ereignisWartet } from "./ereignis.ts";
 import { pruefeEreignis } from "../game/ereignisse.ts";
+import { nebensachen } from "../game/einfuehrung.ts";
 import { nebelOf } from "../game/nebel.ts";
 import { HAELFTE, partner } from "../koop/partner.ts";
 
@@ -34,7 +35,7 @@ export class Ereignisse {
     this.ruhe += dt;
     if (this.ruhe <= 4) return;
     this.ruhe = 0;
-    pruefeEreignis(g.s, g.c);
+    if (nebensachen(g.s)) pruefeEreignis(g.s, g.c);
     if (!ereignisWartet(g)) return;
     ereignisSeite(g, () => { app.renderHud(); app.render(); });
     partner()?.g.toast(`${HAELFTE === 1 ? "Grün" : "Rot"} wird im Dorf gerufen. Solange steht die Zeit.`, "info");

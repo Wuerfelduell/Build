@@ -157,7 +157,7 @@ export function haelfteStarten(g: Game, app: App, view: WorldView, neueWelt: () 
   const buch = (d: 1 | -1) => {
     const f = fenster();
     if (f && f.id !== "panel") return;
-    const reihe = [...document.querySelectorAll<HTMLElement>(".hotbar .slot")].map((b) => b.dataset.tab!);
+    const reihe = [...document.querySelectorAll<HTMLElement>(".hotbar .slot:not([hidden])")].map((b) => b.dataset.tab!);
     const i = reihe.indexOf(app.tab);
     const offen = !!f && !app.station;
     app.open((offen ? reihe[(i + d + reihe.length) % reihe.length]! : i >= 0 ? reihe[i]! : "notizbuch") as App["tab"]);

@@ -7,6 +7,7 @@ import { abweichungen, gesetzeImRing, pruefversuch, raetsel, type Pruefversuch }
 import { GESETZFORMEN, ausgefuellt, gesetzText, gesetzZitat, gesetzform, type Luecke } from "../game/gesetzformen.ts";
 import { abweichungsListe, insKodex, sinnBild, theorieText, versuchText } from "./entdeckung.ts";
 import { addTheory, matName, theoryStatus, type RunState, type TheoryInput, removeTheory } from "../game/run.ts";
+import { istNeu, notizSeiten, type NotizSeite } from "../game/einfuehrung.ts";
 import { button, card, empty, field, h, heading, row, select, type Option } from "./dom.ts";
 import { channelOptions, vesselOptions, type View } from "./views.ts";
 
@@ -20,6 +21,9 @@ const effectText = (s: RunState, f: Fact) => {
   const known = s.world.effects.find(x => x.signText === sign && s.knownEffects.includes(x.effect));
   return f.obs.effectName ?? (known ? EFFECTS[known.effect].name : sign);
 };
+
+/** From this many findings on there is something to sort. */
+const FILTER_AB = 5;
 
 export class Notebook {
   private selected: number[] = [];
@@ -36,12 +40,14 @@ export class Notebook {
   private draft: Record<string,string> = {kind: "prop", sign: "1", sign2: "1", mode: "stronger", phase: "dawn"};
   render(v: View) {
     const s = v.g.s;
-    const sections = [
+    const da = notizSeiten(s);
+    if (!da.has(this.page as NotizSeite)) this.page = "befunde";
+    const sections = ([
       ["befunde","Befunde", this.facts(v)],
       ["uebersicht","Übersicht",this.overview(v)],
       ["theorien","Theorien",this.theories(v)],
       ["kodex","Kodex",this.codex(s)]
-    ] as const;
+    ] as const).filter(([id]) => da.has(id));
     const tabs = h("nav","subtabs");
     tabs.setAttribute("aria-label","Notizbuchseiten");
     for (const [id,label] of sections) {
@@ -56,7 +62,7 @@ export class Notebook {
    * Only bookkeeping of the facts (nothing the keeper has not observed), so the deduction stays theirs. */
   private overview(v: View) {
     const s = v.g.s, offen = raetsel(s);
-    const raetselTeil = [h("h3", "", offen.length ? `Rätsel (${offen.length})` : "Rätsel"),
+    const raetselTeil = !offen.length && istNeu(s) ? [] : [h("h3", "", offen.length ? `Rätsel (${offen.length})` : "Rätsel"),
       offen.length ? h("ul", "overview-list raetsel", ...offen.slice(0, 6).map((r) => h("li", "", h("strong", "", r.titel), h("span", "small dim", ` · ${r.facts.length} ${r.facts.length === 1 ? "Befund" : "Befunde"}`),
         r.gemeinsam.length ? h("p", "small", `Gemeinsam ist ihnen: ${r.gemeinsam.join(", ")}`) : h("p", "small dim", r.facts.length > 1 ? "Nichts Auffälliges verbindet sie. Vielleicht steckt mehr als eine Ursache dahinter." : "Ein einzelner Befund. Wiederhol ihn und ändere dabei nur eine Sache."),
         button("Befunde zeigen", () => { this.nur = { titel: r.titel, ids: r.facts }; this.page = "befunde"; v.refresh(); }, { cls: "quiet small", key: "raetsel-" + r.key }))))
@@ -69,15 +75,17 @@ export class Notebook {
     });
     const mats = [...new Set([...Object.keys(s.stock).filter((id) => (s.stock[id] ?? 0) > 0), ...s.facts.flatMap((f) => f.exp.steps.map((st) => st.material))])];
     const triesOf = (id: string) => s.facts.filter((f) => f.exp.steps.some((st) => st.material === id)).length;
-    const matRows = mats.sort((a, b) => triesOf(b) - triesOf(a)).map((id) => {
+    const nieGebraut = mats.filter((id) => !triesOf(id));
+    const matRows = mats.filter((id) => triesOf(id)).sort((a, b) => triesOf(b) - triesOf(a)).map((id) => {
       const tries = s.facts.filter((f) => f.exp.steps.some((st) => st.material === id));
       const alone = [...tries].reverse().find((f) => f.exp.steps.length === 1 && f.exp.steps[0]!.process === "none" && !f.obs.backfire);
       return h("li", "", h("strong", "", matName(s, id)), h("span", "small dim", ` · in ${tries.length} ${tries.length === 1 ? "Versuch" : "Versuchen"}`),
-        h("p", alone ? "" : "dim small", alone ? `Allein (${alone.exp.steps[0]!.dose} Löffel, ${PHASE_LABEL[alone.exp.cond.phase]}): ${describeObservation(alone.obs)}` : "Noch nie allein gebraut. Ein Versuch mit nur dieser Zutat zeigt, was sie selbst mitbringt."));
+        h("p", alone ? "" : "dim small", alone ? `Allein (${alone.exp.steps[0]!.dose} Löffel, ${PHASE_LABEL[alone.exp.cond.phase]}): ${describeObservation(alone.obs)}` : "Noch nie allein gebraut."));
     });
     return h("div", "overview", ...raetselTeil,
       h("h3", "", "Zeichen"), signRows.length ? h("ul", "overview-list", ...signRows) : empty("Noch kein Gebräu trug ein Zeichen."),
-      h("h3", "", "Zutaten"), matRows.length ? h("ul", "overview-list", ...matRows) : empty("Noch keine Zutaten."));
+      h("h3", "", "Zutaten"), matRows.length ? h("ul", "overview-list", ...matRows) : null,
+      nieGebraut.length ? h("p", "small dim", `Noch nie gebraut: ${nieGebraut.map((id) => matName(s, id)).join(", ")}. Eine Zutat allein zeigt am klarsten, was sie mitbringt.`) : matRows.length ? null : empty("Noch keine Zutaten."));
   }
   private facts(v: View) {
     const s = v.g.s;
@@ -113,7 +121,7 @@ export class Notebook {
     }
     const marked = s.facts.find(f=>f.id===this.selected.at(-1));
     const rebrew = marked && this.onRebrew ? row(button(`Versuch ${s.facts.indexOf(marked)+1} auf die Werkbank legen`,()=>this.onRebrew!(marked),{cls:"quiet small",key:"rebrew",title:"Gleiche Zutaten, Mengen, Reihenfolge, Gefäß und Flamme. Brauen musst du an der Werkbank."})) : null;
-    return h("div","page-inner", h("h3","","Befunde ("+s.facts.length+")"), s.facts.length ? filters : null, s.facts.length ? h("p","small dim",`Zwei Befunde markieren · ${this.selected.length}/2`) : null,
+    return h("div","page-inner", h("h3","","Befunde ("+s.facts.length+")"), s.facts.length >= FILTER_AB ? filters : null, s.facts.length > 1 ? h("p","small dim",`Zwei Befunde markieren · ${this.selected.length}/2`) : null,
       this.nur ? row(h("span","small",`Nur: ${this.nur.titel}`),button("Alle zeigen",()=>{this.nur=null;v.refresh();},{cls:"quiet small",key:"nur-weg"})) : null, rebrew,
       filtered.length ? list : empty(s.facts.length ? "Kein Befund passt zu diesen Filtern." : "Noch keine Befunde. Brau etwas."));
   }

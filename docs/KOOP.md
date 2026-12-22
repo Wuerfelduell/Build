@@ -29,7 +29,8 @@ Ein Gamepad gehört Rot, bei zwei Gamepads gehört das erste Grün. Die Maus wir
 - `schale.ts` bekommt jede Taste zuerst, `tasten.ts` ordnet sie einer Person und einer Tat zu, `seite.ts` macht daraus Gehen, Auswahl oder Kampf.
 - Die Auswahl ist eine eigene Markierung (`.koop-wahl`), nicht der Fokus des Browsers: Den kann nur eine der beiden Seiten haben.
 - `partner.ts` ist die Naht zum Spiel. Allein ist `HAELFTE` 0 und `partner()` null.
-- Wer länger im Dorf ist, bewegt die Leute; die andere Hälfte zeichnet sie nach (`szene.ts`, `folgeLeuten`).
+- Wer länger im Dorf ist, bewegt die Leute und spielt ihre Gespräche; die andere Hälfte zeichnet beides nach (`szene.ts`, `folgeLeuten`; `dorfszenen.ts`, `folge`).
+- Ein Ereignis im Dorf ruft die Person, die zuerst nichts anderes tut (`src/ui/ereignisse.ts`). Die andere bekommt eine Meldung, die Zeit steht.
 - Auf dem Pfad hat jede Hälfte ihr eigenes `PfadLeben`. Hälfte 2 übernimmt Schwaden und Verfolger von Hälfte 1 (`gleiche`), Erledigtes und Zurückgedrängtes meldet jede der anderen (`mit`).
 - Neue Fenster gehen von selbst, solange sie echte `button`, `select`, `input`, `textarea` oder `summary` benutzen. Seiten, die die Zeit anhalten, zählen `g.halte` hoch und wieder herunter.
 - Rotes Hüterbild: `tools/art/zweite_figur.py` färbt die grünen Bilder um, danach `tools/art/atlas.py figuren`.

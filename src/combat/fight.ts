@@ -62,7 +62,7 @@ export type Creature = {
 };
 
 /** Options for spawning at the Nebelgrenze. */
-export type SpawnOpts = { readonly kompass?: boolean };
+export type SpawnOpts = { readonly kompass?: boolean; /** The very first fight of a first run: a plain creature with little life. */ readonly erster?: boolean };
 
 /** The fog axis can be hit (and read) in this fight: ring 4 creature, keeper holds the compass. */
 const fogHittable = (w: World, c: Creature) => (c.ring >= 4 && !c.veiled ? w.fog.axis : -1);
@@ -311,6 +311,14 @@ function weaken(c: Creature): Creature {
  * 18, Seb: everything must be solvable). If no roll passes, the last one is weakened until it does.
  */
 export function spawnCreature(w: World, ring: number, key: string, cond: Conditions = NIGHT, opts: SpawnOpts = {}): Creature {
+  if (opts.erster) {
+    const rng = stream(w.seed, "erster-kampf"), leicht = BESTIARY.filter((k) => KAMPF.ersterKampf.arten.includes(k.id));
+    let e = makeCreature(w, 0, rng.pick(leicht), rng, cond, opts);
+    const hp = Math.max(4, Math.round(e.hpMax * KAMPF.ersterKampf.leben));
+    e = { ...e, hp, hpMax: hp };
+    for (let n = 0; n < 8 && !fightBot(w, 0, e).won; n++) e = weaken(e);
+    return e;
+  }
   let c = rollCreature(w, ring, key, cond, opts);
   for (let k = 0; k < 12; k++) {
     if (k) c = rollCreature(w, ring, `${key}#${k}`, cond, opts);
