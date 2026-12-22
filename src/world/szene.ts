@@ -572,7 +572,7 @@ export class WeltSzene extends Phaser.Scene {
     this.makePlayers(k.start);
     if (wegOf(this.g.s)) this.pfad = new PfadLeben({
       scene: this, karte: k, s: this.g.s, lighting: this.lighting,
-      bild: (b) => this.bild(b, "fund"), schwade: (n) => this.schwade("nebel-a", n),
+      bild: (b) => this.bild(b, "fund"),
       name: () => nebelName(this.g.s, this.g.c),
       toast: (text, kind) => this.g.toast(text, kind),
       ueberfall: (at) => this.ueberfall(at, 1),

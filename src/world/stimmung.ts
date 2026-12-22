@@ -47,6 +47,7 @@ export function stimmungsTexturen(scene: Phaser.Scene) {
     scene.textures.addCanvas("dunst", c)!.setFilter(Phaser.Textures.FilterMode.LINEAR);
   }
   if (!scene.textures.exists("nebelrauschen")) scene.textures.addCanvas("nebelrauschen", rauschen(128, 77, true))!.setFilter(Phaser.Textures.FilterMode.LINEAR);
+  for (let v = 0; v < 4; v++) if (!scene.textures.exists(`nebelballen-${v}`)) scene.textures.addCanvas(`nebelballen-${v}`, ballen(48, 301 + v));
   if (!scene.textures.exists("staub")) {
     const c = document.createElement("canvas");
     c.width = c.height = 8;
@@ -96,6 +97,23 @@ function rauschen(size: number, seed: number, grau = false): HTMLCanvasElement {
     if (grau) { img.data[i] = img.data[i + 1] = img.data[i + 2] = Math.round(Math.max(0, Math.min(1, (n - 0.5) * 1.9 + 0.5)) * 255); img.data[i + 3] = 255; continue; }
     img.data[i] = img.data[i + 1] = img.data[i + 2] = 255;
     img.data[i + 3] = Math.round(a * a * 255);
+  }
+  ctx.putImageData(img, 0, 0);
+  return c;
+}
+
+/** A lump of fog that lies on single tiles (it drifts over a path, or follows): dithered like the shader's fog. */
+function ballen(size: number, seed: number): HTMLCanvasElement {
+  const c = rauschen(size, seed, true), ctx = c.getContext("2d")!, img = ctx.getImageData(0, 0, size, size);
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const i = (y * size + x) * 4, n = img.data[i]! / 255;
+    const r = Math.hypot(x + 0.5 - size / 2, (y + 0.5 - size / 2) * 1.15) / (size / 2);
+    const korn = (BAYER[(y % 4) * 4 + (x % 4)]! + 0.5) / 16;
+    const dichte = Math.max(0, Math.min(1, (1 - r) * 2.1 - 0.15 + (n - 0.5) * 0.7));
+    const hell = Math.floor(n * 4 + korn) / 4;
+    img.data[i] = 88 + hell * 42; img.data[i + 1] = 114 + hell * 44; img.data[i + 2] = 110 + hell * 40;
+    img.data[i + 3] = Math.floor(dichte * 5 + korn) / 5 * 235;
   }
   ctx.putImageData(img, 0, 0);
   return c;

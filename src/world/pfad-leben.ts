@@ -15,8 +15,8 @@ import "./wege.css";
 type Kachel = { x: number; y: number };
 export type PfadWelt = {
   scene: Phaser.Scene; karte: Karte; s: RunState; lighting: Lighting;
-  /** Texture key of a picture (or the placeholder's), and of a loose wisp of fog. */
-  bild(b: Bild): string; schwade(n: number): string;
+  /** Texture key of a picture (or the placeholder's). */
+  bild(b: Bild): string;
   name(): string;
   toast(text: string, kind: "fog" | "voice" | "info" | "danger"): void;
   /** Something reaches the keeper at this tile: jolt, then the fight. */
@@ -50,6 +50,9 @@ export function abstaende(k: Karte): Int32Array {
   return d;
 }
 
+/** Texture of a fog lump (stimmung.ts). */
+const ballen = (n: number) => `nebelballen-${n % 4}`;
+
 export class PfadLeben {
   private dinge: Phaser.GameObjects.GameObject[] = [];
   private leute = new Map<Spot, Phaser.GameObjects.Image>();
@@ -80,7 +83,7 @@ export class PfadLeben {
     for (const sp of k.spots) if (sp.kind === "begegnung") this.stelle(sp);
     this.horch.t = zwischen(WEGE.horchen.pause);
     if (this.lage.lage === "schwaden") (k.schwaden ?? []).forEach((kacheln, i) => {
-      const bilder = kacheln.flatMap((p, j) => [0, 1].map((m) => this.merke(scene.add.image((p.x + 0.5 + (m - 0.5) * 0.7) * TILE, (p.y + 0.5) * TILE, w.schwade(i + j + m)).setScale(0.6).setAlpha(0).setDepth(DEPTH.fog + 1))));
+      const bilder = kacheln.flatMap((p, j) => [0, 1].map((m) => this.merke(scene.add.image((p.x + 0.5 + (m - 0.5) * 1.6) * TILE, (p.y + 0.5) * TILE, ballen(i + j + m)).setAlpha(0).setDepth(DEPTH.fog + 1))));
       this.baender.push({ kacheln, bilder, t: WEGE.schwaden.offen * (0.4 + 0.6 * Math.random()), zu: false });
     });
     scene.time.delayedCall(1500, () => { if (this.ruf.isConnected) w.toast(auftakt(this.lage).text, "fog"); });
@@ -220,7 +223,7 @@ export class PfadLeben {
       b.t -= dt;
       const nah = !b.zu && b.t < S.warnung;
       const soll = b.zu ? 0.95 : nah ? 0.25 + 0.45 * (1 - b.t / S.warnung) : 0.06;
-      b.bilder.forEach((img, i) => { img.setAlpha(img.alpha + (soll - img.alpha) * Math.min(1, dt * 7)); img.setScale(0.55 + 0.3 * img.alpha + 0.03 * Math.sin(b.t * 3 + i)); });
+      b.bilder.forEach((img, i) => { img.setAlpha(img.alpha + (soll - img.alpha) * Math.min(1, dt * 7)); img.setScale(0.7 + 0.3 * img.alpha + 0.03 * Math.sin(b.t * 3 + i)); });
       if (b.t > 0) continue;
       b.zu = !b.zu;
       b.t = b.zu ? S.zu : S.offen;
@@ -240,7 +243,7 @@ export class PfadLeben {
       if (this.weite[i]! <= f.weite || this.weite[i]! < 1 || f.schwaden.has(i)) continue;
       const x = i % k.w, y = Math.floor(i / k.w);
       k.tiles[i] = T.nebel;
-      const img = this.w.scene.add.image((x + 0.5) * TILE, (y + 0.5) * TILE, this.w.schwade(i)).setScale(0.75).setAlpha(0).setDepth(DEPTH.fog + 1);
+      const img = this.w.scene.add.image((x + 0.5) * TILE, (y + 0.5) * TILE, ballen(i)).setScale(0.95).setAlpha(0).setDepth(DEPTH.fog + 1);
       this.w.scene.tweens.add({ targets: img, alpha: 0.9, duration: 450 });
       f.schwaden.set(i, this.merke(img));
       neu = true;
