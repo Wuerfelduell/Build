@@ -1,0 +1,35 @@
+/* Garden and workshop screens (garten.ts): soil, water, fog blossoms, upgrades, Handgriffe */
+.bluete-bild {width:calc(var(--u) * 14); height:calc(var(--u) * 14); image-rendering:pixelated!important; flex:none}
+.knospe {display:flex; align-items:center; gap:calc(var(--u) * 3)}
+.tropfen {display:inline-flex; gap:calc(var(--u) * 1); vertical-align:middle}
+.tropfen i {width:calc(var(--u) * 5); height:calc(var(--u) * 5); border:var(--u) solid var(--tinte-blau); border-radius:0 50% 50% 50%; transform:rotate(45deg); box-sizing:border-box}
+.tropfen i.voll {background:var(--tinte-blau)}
+#panel .meter.erde .meter-fill {background:var(--tinte-gruen)}
+.beet-bild {position:relative; isolation:isolate}
+.beet-bild::before {content:""; position:absolute; inset:0; z-index:-1; background:#120905; opacity:0}
+.beet-bild.boden-1::before {opacity:.17} .beet-bild.boden-2::before {opacity:.34} .beet-bild.boden-3::before {opacity:.5}
+.beet-bild.nass::after {content:""; position:absolute; inset:0; z-index:-1; background:#0c1c2e; opacity:.26}
+.pflanze-platz {position:relative; display:block}
+.pflanze-platz .bluete-bild {position:absolute; left:50%; top:0; width:28px; height:28px; margin-left:-14px}
+.pflanze-platz.offen .bluete-bild {animation:bluete-atmet 1.8s ease-in-out infinite}
+.pflanze-platz.regt-sich .bluete-bild {animation:bluete-regt 0.9s ease-in-out infinite}
+@keyframes bluete-atmet {50% {transform:scale(1.25); filter:drop-shadow(0 0 6px #fff3c0)}}
+@keyframes bluete-regt {0%,100% {transform:rotate(-14deg)} 50% {transform:rotate(14deg)}}
+@media (prefers-reduced-motion:reduce) {.pflanze-platz .bluete-bild {animation:none!important}}
+.saat-wahl {display:grid; grid-template-columns:repeat(auto-fill,minmax(calc(var(--u) * 78),1fr)); gap:calc(var(--u) * 2)}
+#panel button.saat {display:flex; align-items:center; gap:calc(var(--u) * 2); min-height:calc(var(--u) * 24); text-align:left; justify-content:flex-start; flex-wrap:wrap}
+#panel button.saat .icon {width:calc(var(--u) * 16); height:calc(var(--u) * 16); --size:calc(var(--u) * 16)}
+#panel button.saat .bluete-bild {width:calc(var(--u) * 7); height:calc(var(--u) * 7)}
+.blueten-tafel {display:grid; grid-template-columns:repeat(auto-fill,minmax(calc(var(--u) * 86),1fr)); gap:calc(var(--u) * 2)}
+.blueten-tafel .card {margin:0}
+.blueten-reihe {display:flex; gap:calc(var(--u) * 2); margin:calc(var(--u) * 2) 0}
+.blueten-reihe .bluete-bild.fehlt {filter:grayscale(1); opacity:.45}
+.blueten-tafel .fremd {opacity:.55}
+#panel .bluete.da,#panel .card.steht {border-image-source:url(/ui/grimoire/tinte-rot.png)}
+.bau-bild {width:calc(var(--u) * 32); height:calc(var(--u) * 32); display:inline-flex; align-items:center; justify-content:center; flex:none}
+.bau-bild img {image-rendering:pixelated; zoom:var(--bau-zoom,1); width:auto; max-width:100%; max-height:100%; min-width:calc(var(--u) * 16)}
+.laden-reiter {display:flex}
+#panel .laden-reiter button.on {font-weight:700}
+.handgriffe-ende {margin:1rem 0;text-align:left}
+.handgriff-nah {margin-top:.5rem}
+.handgriff-nah p {margin:0 0 .25rem}

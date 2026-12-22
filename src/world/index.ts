@@ -7,6 +7,7 @@ import { merkmalSehen, nebelOf } from "../game/nebel.ts";
 import { begegnungsSeite } from "../ui/begegnung.ts";
 import { WEGE_TEXT, beuteNehmen, begegnungAn, gabe, lebenMax, type Folge, type Slot } from "../game/wege.ts";
 import { WEGE } from "../game/wege-werte.ts";
+import { KAMPF } from "../combat/werte.ts";
 import { conditions, speak, toCombatPotion, villagerOf, type KampfAnlass } from "../game/run.ts";
 import { begegnung, gruss, nichtDaheim } from "../game/gespraech.ts";
 import { station, usable } from "../game/stationen.ts";
@@ -74,6 +75,16 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
         const id = sp.station!;
         if (!usable(id, s.ring)) { g.toast(id === "feuer" ? "Die Feuerstelle ist kalt. Mit dem ersten Ring lernst du, eine Flamme zu halten." : `${station(id).name}: noch mit einem Tuch verhängt. Ab Ring ${station(id).fromRing}.`, "fog"); break; }
         app.openStation(id, sp);
+        break;
+      }
+      case "moebel": {
+        const id = sp.moebel!;
+        if (id === "pinnwand") { app.open("anliegen"); break; }
+        if (id === "bett") { if (!app.untilDawn()) g.toast("Noch ist es zu hell zum Schlafen. Ab der Dämmerung geht es.", "info"); break; }
+        const n = s.lamps.length;
+        g.toast(id === "schrein" ? `Im Kodex stehen ${s.codex.length} ${s.codex.length === 1 ? "Gesetz" : "Gesetze"}. ${s.codex.length ? "Die Tinte ist noch warm." : "Die Seiten warten."}`
+          : id === "staender" ? (n ? `${n} ${n === 1 ? "Laterne brennt" : "Laternen brennen"} draußen am Rand. Für jede hängt hier ein Zwilling.` : "Kein Licht am Ständer. Draußen brennt keine Laterne.")
+          : `In der Truhe liegen ${s.potions.length} Fläschchen, jedes in Stroh gewickelt.`, "info");
         break;
       }
       case "ausgang": {
@@ -195,7 +206,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   };
   const kaempfe = (c: Creature, after: (done: Fight) => void, lohn?: () => string[]) => {
     const s = g.s;
-    const f = startFight(s.world, c.ring, c, keeperHp, s.kampf?.saat ?? `${s.seed}:${s.time}`, { leben: gabe(s, "leben"), sammlung: gabe(s, "sammlung") + mut, stock: gabe(s, "stock"), flucht: gabe(s, "flucht") > 0 });
+    const f = startFight(s.world, c.ring, c, keeperHp, s.kampf?.saat ?? `${s.seed}:${s.time}`, { leben: lebenMax(s) - KAMPF.keeperHp, sammlung: gabe(s, "sammlung") + mut, stock: gabe(s, "stock"), flucht: gabe(s, "flucht") > 0 });
     mut = 0;
     const potions = s.potions.map((p) => toCombatPotion(s, p));
     let booked = false;

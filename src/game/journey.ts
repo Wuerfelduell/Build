@@ -5,7 +5,9 @@ import { spoils, type Fight } from "../combat/fight.ts";
 import { BEUTE, KAMPF } from "../combat/werte.ts";
 import { wen } from "../combat/wesen.ts";
 import type { GameContent } from "./content.ts";
+import { BALANCE } from "./balance.ts";
 import { log, matName, type RunState } from "./run.ts";
+import { kann } from "./handgriffe.ts";
 import { zaehle } from "./statistik.ts";
 import { T as NEBEL_TEXT, kompassFinden, nebelOf } from "./nebel.ts";
 import { gabe, wegOf } from "./wege.ts";
@@ -67,7 +69,7 @@ export function find(s: RunState, index: number): string {
   if (w.funde.includes(index)) return "";
   const m = stream(s.seed, `fund-${j.requestId}-${index}`).pick(ringMaterials(s, j.ring));
   // Keepsakes for gatherers make the first find of a path worth more
-  const n = 1 + (w.funde.length ? 0 : gabe(s, "sammler"));
+  const n = 1 + (w.funde.length ? 0 : gabe(s, "sammler") + (kann(s, "wegkunde") ? BALANCE.handgriffe.funde : 0));
   w.funde.push(index);
   s.stock[m.id] = (s.stock[m.id] ?? 0) + n;
   return `Am Wegrand: ${matName(s, m.id)}${n > 1 ? ` (${n})` : ""}.`;

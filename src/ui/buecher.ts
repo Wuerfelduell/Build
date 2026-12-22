@@ -6,7 +6,8 @@ import { moonOf } from "../game/clock.ts";
 import { processMaterial, unkey } from "../game/verarbeiten.ts";
 import { BALANCE } from "../game/balance.ts";
 import { GK_POOL } from "../game/knowledge-general.ts";
-import { AUSBAU, gatherMinutesOf, hatAusbau, kaufeAusbau, priceOf } from "../game/ausbau.ts";
+import { AUSBAU, angeboten, gatherMinutesOf, hatAusbau, priceOf } from "../game/ausbau.ts";
+import { ausbauTeil, bestellungKarte, handgriffeTeil, samenBild } from "./garten.ts";
 import { laternenBlatt } from "../game/geschichte.ts";
 import { blattGefunden } from "./geschichte.ts";
 import { lohnAnliegen } from "../game/folgen.ts";
@@ -15,8 +16,6 @@ import { button, card, details, empty, field, h, heading, row, select } from "./
 import { bildnis } from "./gesicht.ts";
 import { ereignisKarte, ereignisSeite } from "./ereignis.ts";
 import { icon, art, letzthofKey } from "./icons.ts";
-/** A seed's picture: its own seed drawing (Codex order 01: samen_<id>) where there is one, else the plant itself. */
-const samenBild=(id:string)=>art(letzthofKey("samen:"+id)?"samen:"+id:"mat:"+id,"sprout");
 import { forRecipes } from "./rezeptbuch.ts";
 import { nebelOrtTeile } from "./nebel-ort.ts";
 import { bannErkannt, frontFor, kompassText, lampGrund, lampenNoetig, lampenRing, naechteNoetig, nebelOf, ringNaechte, ringName } from "../game/nebel.ts";
@@ -82,24 +81,6 @@ export class Books {
       h("h3","","Gefäße"),h("div","stock-list",...s.vessels.map(id=>h("span","chip",art("ves:"+id,"flask"),VESSELS.find(x=>x.id===id)?.name??id))),
       h("h3","","Instrumente"),s.instruments.length?h("div","stock-list",...s.instruments.map(ch=>h("span","chip",art("ins:"+ch,"eye"),INSTRUMENT_FOR[ch].name))):empty("Noch keine Instrumente."));
   }
-  /** One garden bed, only at that bed. */
-  bed(v:View, i:number) {
-    const s=v.g.s, b=s.beds[i];
-    if(!b)return h("section","stores",heading("Beet"),empty("Hier ist kein Beet."));
-    const plants=s.world.materials.filter(m=>m.plant&&(s.stock[m.id]??0)>0).map(m=>[m.id,m.name] as const);
-    const node=card(h("div","item-head",b.material?art("mat:"+b.material,"sprout"):icon("sprout"),h("strong","","Beet "+(i+1))));
-    if(b.material){
-      const left=Math.max(0,BALANCE.growDays-(day(s)-b.planted));
-      node.append(h("p","",matName(s,b.material)),left?h("p","dim",`Wächst · noch ${left} ${left===1?"Tag":"Tage"}`):h("p","success","Reif"),
-        button("Ernten",()=>{const n=harvest(s,i);v.changed(n?`${n} geerntet.`:"Noch nicht reif.");},{disabled:!!left,key:"harvest-"+i}));
-    }else{
-      if(!plants.length)node.append(h("p","dim","Das Beet liegt leer."),empty("Du trägst nichts bei dir, das sich säen lässt."));
-      else{const sel=this.selection("bed-"+i,"Saatgut für Beet "+(i+1),plants);
-      node.append(h("p","dim","Das Beet liegt leer."),field("Saatgut",sel),button("Pflanzen",()=>{const ok=plant(s,i,sel.value);v.changed(ok?"Gesät.":"Das lässt sich nicht säen.",ok?"info":"danger");},{key:"plant-"+i}));}
-    }
-    const n=nebelOrtTeile(v,"beet:"+i);
-    return h("section","stores",heading("Beet "+(i+1)),n.oben,beetBild(s,b),node,n.unten);
-  }
   /** Well and wayside: gathering, only there. */
   gather(v:View) {
     const s=v.g.s;
@@ -124,12 +105,16 @@ export class Books {
     const plain=s.potions.filter(p=>!p.sign);
     const sell=(ids:number[],what:string)=>{const coins=sellPotions(s,ids);v.changed(coins?`${what} verkauft: +${coins} ${coins===1?"Münze":"Münzen"}.`:"Der Krämer winkt ab.",coins?"info":"danger");};
     const sales=s.potions.length?h("div","",
-      plain.length?row(button(`Alle ohne Zeichen verkaufen (${plain.length}× · +${plain.length*BALANCE.sellPlain})`,()=>sell(plain.map(p=>p.id),plain.length===1?"Ein Fläschchen":plain.length+" Fläschchen"),{key:"sell-plain"})):null,
+      plain.length?row(button(`Alle ohne Zeichen verkaufen (${plain.length}× · +${plain.reduce((n,p)=>n+sellPrice(p,s),0)})`,()=>sell(plain.map(p=>p.id),plain.length===1?"Ein Fläschchen":plain.length+" Fläschchen"),{key:"sell-plain"})):null,
       h("details","sell-list",h("summary","small","Einzeln verkaufen ("+s.potions.length+")"),
-        h("div","item-grid",...s.potions.map(p=>card(h("div","item-head",art("ves:"+p.exp.vessel,"flask"),h("strong","",p.name),h("span","dim small",p.sign?"„"+p.sign+"“":"ohne Zeichen")),button(`Verkaufen · +${sellPrice(p)}`,()=>sell([p.id],p.name),{cls:"quiet small",key:"sell-"+p.id}))))))
+        h("div","item-grid",...s.potions.map(p=>card(h("div","item-head",art("ves:"+p.exp.vessel,"flask"),h("strong","",p.name),h("span","dim small",p.sign?"„"+p.sign+"“":"ohne Zeichen")),button(`Verkaufen · +${sellPrice(p,s)}`,()=>sell([p.id],p.name),{cls:"quiet small",key:"sell-"+p.id}))))))
       :empty("Du trägst keine Fläschchen, die du verkaufen könntest.");
-    const ausbau=AUSBAU.filter(a=>a.fromRing<=s.ring).map(a=>buy(a.name,a.text,priceOf(a.id),hatAusbau(s,a.id),()=>{if(kaufeAusbau(s,a.id))v.changed(`Für die Werkstatt: ${a.name}. ${a.text}`,"win");},"ausbau-"+a.id,art("ui:bench","hand")));
-    return h("section","stores",heading("Krämerstand · "+s.coins+" Münzen"),n.oben,h("h3","","Instrumente"),h("div","item-grid",...instruments),h("h3","","Gefäße"),h("div","item-grid",...vessels),h("h3","","Saatgut"),seeds.length?h("div","item-grid",...seeds):empty("Noch kein Saatgut."),h("h3","","Ausbau der Werkstatt"),h("div","item-grid",...ausbau),h("h3","","Fläschchen verkaufen"),sales,n.unten);
+    const offen=this.choices.get("laden")??"waren", bauen=AUSBAU.filter(a=>!hatAusbau(s,a.id)&&angeboten(s,a)&&s.coins>=priceOf(a.id,s)).length;
+    const reiter=h("nav","subtabs laden-reiter",...([["waren","Waren"],["ausbau","Ausbau"+(bauen?` (${bauen})`:"")],["verkaufen","Verkaufen"]] as const).map(([id,name])=>{const x=button(name,()=>{this.choices.set("laden",id);v.refresh();},{key:"laden-"+id});if(id===offen)x.classList.add("on");x.setAttribute("aria-pressed",String(id===offen));return x;}));
+    const kopf=[heading("Krämerstand · "+s.coins+" Münzen"),n.oben,reiter];
+    if(offen==="ausbau")return h("section","stores",...kopf,...ausbauTeil(v),n.unten);
+    if(offen==="verkaufen")return h("section","stores",...kopf,h("h3","","Fläschchen verkaufen"),sales,n.unten);
+    return h("section","stores",...kopf,bestellungKarte(v),h("h3","","Instrumente"),h("div","item-grid",...instruments),h("h3","","Gefäße"),h("div","item-grid",...vessels),h("h3","","Saatgut"),seeds.length?h("div","item-grid",...seeds):empty("Noch kein Saatgut."),n.unten);
   }
   /** A processing station: turn raw ingredients into processed ones (verarbeiten.ts). Only at that station. */
   processing(v:View, id:StationId) {
@@ -213,8 +198,8 @@ export class Books {
   }
   textbook(v:View) {
     const {g}=v;
-    const names:Record<string,string>={quest:"Anliegen",lamp:"Laterne",codex:"Kodex",ring:"Ring",fight:"Kampf",journey:"Weg"};
-    return h("section","textbook",heading("Lehrbuch","Was in jeder Welt gilt. Es bleibt, wenn alles andere vergessen ist."),h("p","dim",`${GK_POOL.filter(x=>g.known.includes(x.id)).length} von ${GK_POOL.length} Seiten beschrieben`),h("div","lehr-pages",...GK_POOL.map((e,i)=>{
+    const names:Record<string,string>={quest:"Anliegen",lamp:"Laterne",codex:"Kodex",ring:"Ring",fight:"Kampf",journey:"Weg",garten:"Garten",bluete:"Nebelblüte",ausbau:"Ausbau",geheimnis:"Leute",vertrauen:"Leute",beichte:"Leute",geschichte:"Leute",boss:"Wächter"};
+    return h("section","textbook",heading("Lehrbuch","Was in jeder Welt gilt. Es bleibt, wenn alles andere vergessen ist."),h("p","dim",`${GK_POOL.filter(x=>g.known.includes(x.id)).length} von ${GK_POOL.length} Seiten beschrieben`),...handgriffeTeil(),h("h3","","Seiten"),h("div","lehr-pages",...GK_POOL.map((e,i)=>{
       const known=g.known.includes(e.id);
       return h("article","lehr-page "+(known?"written":"locked"),h("span","small dim",`Seite ${i+1}`),known?h("p","",e.text):h("div","locked-message",icon("lock"),h("span","","Verschlossene Seite"),h("span","small dim",[...new Set(e.from.map(x=>names[x.split(":")[0]!]??"") )].join(" · "))));
     })),h("p","dim small","Saat: "+g.s.seed),button("Neue Welt",()=>{if(confirm("Diese Welt aufgeben und eine neue beginnen? Das Lehrbuch bleibt.")){v.close();g.newRun();}},{key:"newrun"}));
@@ -224,24 +209,4 @@ export class Books {
     for(const e of [...v.g.s.log].reverse()){const list=groups.get(e.day)??[];list.push(e);groups.set(e.day,list);}
     return h("section","log",heading("Protokoll"),...Array.from(groups,([d,items])=>h("section","log-day",h("h3","","Tag "+d),...items.map(l=>h("div","log-line "+l.kind,h("time","",l.time),h("span","",l.text))))),groups.size?null:empty("Noch nichts geschehen."));
   }
-}
-
-/** The bed as a picture: soil (Codex order 05) with the plant at its stage (order 01, pfl_<material>_01..05), as the village draws it. */
-function beetBild(s: Parameters<typeof day>[0], b: { material?: string | null; planted: number }) {
-  const base = `${import.meta.env.BASE_URL}art/`;
-  const box = h("div", "beet-bild");
-  const boden = b.material ? "beet_besaet" : "beet_gehackt";
-  box.style.backgroundImage = `url(${base}kacheln/dorf/${boden}.png)`;
-  if (b.material) {
-    const heute = day(s);
-    const alter = s.time / 600 + 1 - b.planted;
-    const stufe = heute - b.planted >= BALANCE.growDays ? 5 : Math.max(1, Math.min(4, 1 + Math.floor((alter / BALANCE.growDays) * 4)));
-    for (let k = 0; k < 3; k++) {
-      const img = document.createElement("img");
-      img.src = `${base}garten/pfl_${b.material}_0${stufe}.png`; img.alt = ""; img.className = "pflanze" + (stufe === 5 ? " reif" : "");
-      img.onerror = () => img.remove();
-      box.append(img);
-    }
-  }
-  return box;
 }

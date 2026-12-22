@@ -6,6 +6,8 @@ import { schritteFertig } from "./einstieg.ts";
 import { nebelOf } from "./nebel.ts";
 import { log, type RunState } from "./run.ts";
 import { zaehlerOf } from "./statistik.ts";
+import { rang } from "./ausbau.ts";
+import { bodenStufe } from "./garten.ts";
 
 export type MeisterSchritt = { readonly id: string; readonly text: string; readonly done: (s: RunState) => boolean };
 
@@ -24,9 +26,13 @@ export const MEISTER_SCHRITTE: readonly MeisterSchritt[] = [
   { id: "vorhersage", text: "Drei Mischungen richtig vorhersehen", done: (s) => (zaehlerOf(s).vorhersagen ?? 0) >= 3 },
   { id: "instrument", text: "Ein Instrument kaufen", done: (s) => s.instruments.length > 0 },
   { id: "ausbau", text: "Die Werkstatt ausbauen (Krämer)", done: (s) => (s.ausbau ?? []).length > 0 },
+  { id: "bestellung", text: "Dem Krämer eine Bestellung bringen", done: (s) => (zaehlerOf(s).bestellungen ?? 0) > 0 },
+  { id: "erde", text: "Ein Beet zu lockerer Erde bringen", done: (s) => s.beds.some((b) => bodenStufe(b) > 0) },
+  { id: "bluete", text: "Eine Nebelblüte pflücken", done: (s) => (zaehlerOf(s).blueten ?? 0) > 0 },
   { id: "waechter", text: "Einen Wächter am Ziel besiegen", done: (s) => (s.bossesBeaten ?? []).length > 0 },
   { id: "drei", text: "Drei Laternen halten in einer Nacht", done: (s) => heldInOneNight(s) >= 3 },
   { id: "ringgesetze", text: "Alle Gesetze eines Rings im Kodex haben", done: (s) => [0, 1, 2, 3].some((r) => ringVerstanden(s, r)) },
+  { id: "rang2", text: "Aus dem Erbe eine gute Werkstatt machen", done: (s) => rang(s) >= 2 },
   { id: "ring3", text: "Ring 3 öffnen", done: (s) => s.ring >= 3 },
   { id: "kompass", text: "Den Nebelkompass finden", done: (s) => nebelOf(s).grenze === "kompass" },
 ];

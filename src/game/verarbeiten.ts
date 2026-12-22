@@ -3,6 +3,7 @@
 // inventory and the bench uses it as a step with that process. The magic engine is unchanged: a step still carries
 // its process, only now the keeper has to make it first. Numbers in BALANCE.processing.
 import { PROCESSES_BY_RING, PROCESS_LABEL, type Process } from "../magic/index.ts";
+import { processTimeOf } from "./ausbau.ts";
 import { BALANCE } from "./balance.ts";
 import { advance, day, log, matName, phase, type RunState } from "./run.ts";
 import { SECONDS_PER_MINUTE } from "./clock.ts";
@@ -41,7 +42,7 @@ export function processMaterial(s: RunState, material: string, process: Processe
     return { ok: true, text: `${n}× ${matName(s, material)} vergraben. Morgen früh ist es so weit.` };
   }
   s.processed[pkey(material, process)] = (s.processed[pkey(material, process)] ?? 0) + n;
-  advance(s, P.minutes * n * SECONDS_PER_MINUTE, null);
+  advance(s, P.minutes * n * processTimeOf(s) * SECONDS_PER_MINUTE, null);
   return { ok: true, text: `${n}× ${matName(s, material)}, ${PROCESS_LABEL[process]}.` };
 }
 

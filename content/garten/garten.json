@@ -1,0 +1,95 @@
+{
+ "blueten": {
+  "aschenmoos": {
+   "name": "Glutschleier",
+   "text": "Dünn wie Papier und warm. Wer ihn anhaucht, sieht kurz eine Glut."
+  },
+  "reifbeere": {
+   "name": "Frostauge",
+   "text": "Eine weiße Blüte, die nicht taut, auch nicht am Ofen."
+  },
+  "bilsenkraut": {
+   "name": "Schläferkelch",
+   "text": "Sie nickt im Takt, als höre sie jemanden atmen."
+  },
+  "brennnessel": {
+   "name": "Stille Nessel",
+   "text": "Die einzige Nessel, die nicht brennt. Man traut ihr trotzdem nicht."
+  },
+  "hagebutte": {
+   "name": "Zweites Rot",
+   "text": "Eine Rose, die sich an den Sommer erinnert, den es hier nicht mehr gibt."
+  },
+  "holunder": {
+   "name": "Totenkerze",
+   "text": "Früher steckte man sie den Toten in die Hand. Sie leuchtet nur, wenn keiner hinsieht."
+  },
+  "grabmoos": {
+   "name": "Namenlos",
+   "text": "Winzige Blüten in einer Reihe, wie Buchstaben auf einem Stein, den keiner mehr liest."
+  },
+  "wermut": {
+   "name": "Bitterstern",
+   "text": "Silbern, fünf Spitzen. Wer daran riecht, weiß wieder, was er vergessen wollte."
+  },
+  "mohnsaft": {
+   "name": "Traumlid",
+   "text": "Die Blätter gehen auf und zu wie ein Auge, das schlecht schläft."
+  },
+  "weidenrinde": {
+   "name": "Uferlicht",
+   "text": "Ein Kätzchen aus Licht. Es neigt sich immer zum Wasser."
+  },
+  "tollkirsche": {
+   "name": "Schwarze Braut",
+   "text": "So dunkel, dass die Biene einen Bogen macht."
+  },
+  "bleicher-pilz": {
+   "name": "Nebelhut",
+   "text": "Kein Pilz blüht. Dieser schon."
+  },
+  "aschenwurz": {
+   "name": "Letzte Glut",
+   "text": "Sie wächst, wo ein Haus gebrannt hat, und zeigt mit der Blüte zur Tür."
+  },
+  "schierling": {
+   "name": "Weißer Richter",
+   "text": "Ein Schirm aus Blüten, jede gleich weit von der Mitte."
+  },
+  "salzkraut": {
+   "name": "Meerträne",
+   "text": "Sie schmeckt nach einem Meer, das keiner im Dorf je gesehen hat."
+  },
+  "hopfen": {
+   "name": "Kapellenglocke",
+   "text": "Kleine Glocken. Bei Wind meint man, sie läuten."
+  }
+ },
+ "stunde": {
+  "dawn": "im Morgengrauen",
+  "day": "am hellen Tag",
+  "dusk": "in der Dämmerung",
+  "night": "in der Nacht"
+ },
+ "wetter": {
+  "clear": "bei klarem Himmel",
+  "rain": "bei Regen",
+  "storm": "bei Sturm",
+  "frost": "bei Frost",
+  "mist": "bei Dunst"
+ },
+ "mond": {
+  "new": "bei Neumond",
+  "waxing": "bei zunehmendem Mond",
+  "full": "bei Vollmond",
+  "waning": "bei abnehmendem Mond"
+ },
+ "bestellung": [
+  "„{n}× {Ding}, bis Tag {bis}. Frag nicht, für wen.“",
+  "„Einer am Tor hat nach {Ding} gefragt. {n} Stück, bis Tag {bis}. Er hat im Voraus bezahlt.“",
+  "„Die Kiste für {Ding} ist leer. {n}× brauche ich, bis Tag {bis}.“",
+  "„{n}× {Ding}. Bis Tag {bis}, danach ist der Fuhrmann weg. Wenn er weg kommt.“",
+  "„Für die Kapelle: {n}× {Ding}, bis Tag {bis}. Der Mesner sagt nicht, wozu.“",
+  "„Ich zahle gut für {Ding}. {n} Stück. Tag {bis}, nicht später.“"
+ ]
+}

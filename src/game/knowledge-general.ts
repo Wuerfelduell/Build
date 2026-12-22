@@ -38,6 +38,9 @@ export const GK_POOL: readonly GKEntry[] = [
   { id: "routine", text: "Wer etwas verbirgt, tut es jeden Tag zur selben Stunde. Wer zur richtigen Stunde hinsieht, sieht es.", from: ["geheimnis"] },
   { id: "trust", text: "Was die Leute dir erzählen, hängt davon ab, wie oft du ihnen geholfen hast, nicht davon, wie oft du fragst.", from: ["vertrauen", "beichte"] },
   { id: "story", text: "Jeder im Dorf trägt etwas, das mit dem Nebel zu tun hat. Wer es ausspricht, trägt es nicht mehr allein.", from: ["geschichte"] },
+  { id: "soil", text: "Erde merkt sich jede Ernte. Sie wird besser davon, nicht schlechter, und noch besser, wenn man ihr etwas zurückgibt.", from: ["garten"] },
+  { id: "blossom", text: "Jede Pflanze hat eine Stunde, in der sie zeigt, was sie verbirgt. Wer sie reif stehen lässt und wiederkommt, sieht es.", from: ["bluete", "garten"] },
+  { id: "house", text: "Eine Werkstatt wird nicht fertig. Sie wird nur besser.", from: ["ausbau"] },
   { id: "one-more", text: "Es gibt immer noch eine Eigenschaft mehr.", from: ["ring"] },
 ];
 
