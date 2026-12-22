@@ -1,5 +1,7 @@
 // Nur der Planer braucht den TypeScript-Parser, niemals der einzelne Lauf.
 import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import type { Zahl } from "./typen.ts";
 import { felder, quellen } from "./stellen.ts";
@@ -12,8 +14,8 @@ const vorgezogen: Record<string, string> = {
   besuchChance: "ganzPlus", siegelNebel: "folgeAb", einstieg: "geschichte",
 };
 
-function fundstellen(datei: string) {
-  const text = readFileSync(new URL("../../" + datei, import.meta.url), "utf8");
+function fundstellen(datei: string, root: string) {
+  const text = readFileSync(resolve(root, datei), "utf8");
   const src = ts.createSourceFile(datei, text, ts.ScriptTarget.Latest);
   const fund = new Map<string, Fundstelle>();
 
@@ -60,8 +62,8 @@ function fundstellen(datei: string) {
   return fund;
 }
 
-export function verzeichnis(): Zahl[] {
-  const orte = new Map(Object.keys(quellen).map(datei => [datei, fundstellen(datei)]));
+export function verzeichnis(root = fileURLToPath(new URL("../../", import.meta.url))): Zahl[] {
+  const orte = new Map(Object.keys(quellen).map(datei => [datei, fundstellen(datei, root)]));
   return [...felder()].map(([pfad, { datei, wert }]) => {
     const stelle = orte.get(datei)?.get(pfad);
     if (!stelle) throw new Error("Keine Fundstelle für " + pfad + " in " + datei);

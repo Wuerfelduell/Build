@@ -29,9 +29,18 @@ export function protokoll(s: RunState, c: GameContent, spieler: Spieler, patzer:
   const notiz = (text: string) => tagebuch.push(`Tag ${day(s)} · ${text}`);
   const n = nebelOf(s);
   let nebel = s.fog, ende = 0;
+  // Ein CLI-Zug kann über Mitternacht hinweg noch ein Anliegen abgeben.
+  // Der Epilog und Angebote nach der Entscheidung zählen nicht zur Partie.
+  let abschluss: ReturnType<typeof auswerten> | undefined;
+  function abschliessen() {
+    if (abschluss) return;
+    ende = day(s);
+    abschluss = auswerten();
+  }
   const neu = () => aktiv.add(day(s));
   beobachte(s, "fog", x => { nebel = Math.max(nebel, x); });
   beobachte(s, "time", () => {
+    if (!ende && day(s) > 40) abschliessen();
     if (!ende && day(s) > muenzen.length) {
       notiz(`Morgens ${s.coins} Münzen, vor der Nacht Nebel ${s.fog}.`);
       muenzen.push(s.coins);
@@ -39,8 +48,8 @@ export function protokoll(s: RunState, c: GameContent, spieler: Spieler, patzer:
   });
   beobachte(s, "coins", x => { muenzen[day(s) - 1] = x; });
   beobachte(s, "ring", r => { ringe[r] = day(s); neu(); notiz(`Ring ${r} ist offen.`); });
-  beobachte(s, "lost", x => { if (x) ende = day(s); });
-  beobachte(n, "erinnert", x => { if (x) ende = day(s); });
+  beobachte(s, "lost", x => { if (x) abschliessen(); });
+  beobachte(n, "erinnert", x => { if (x) abschliessen(); });
   beobachte(n, "grenze", x => {
     if (x === "offen") { ringe[4] = day(s); neu(); offen.add("Nebelgrenze"); notiz("Der Grenzpfad ist frei."); }
     if (x === "kompass") { neu(); notiz("Der Kompass ist da."); }
@@ -61,7 +70,7 @@ export function protokoll(s: RunState, c: GameContent, spieler: Spieler, patzer:
     pfade.push(a ? requestOf(c, a)?.journey?.name ?? a.request : "Nebelgrenze");
     neu();
   });
-  const gesehen = new Set<string>();
+  const gesehen = new Set(s.facts.map(f => f.key));
   zuwachs(s.facts, f => {
     if (!gesehen.has(f.key)) { gesehen.add(f.key); aktiv.add(f.day); }
   });
@@ -70,7 +79,7 @@ export function protokoll(s: RunState, c: GameContent, spieler: Spieler, patzer:
   zuwachs(s.log, eintrag => {
     if (eintrag.kind === "danger" || eintrag.text.startsWith("Die Laterne ")) notiz(eintrag.text);
   });
-  function ergebnis() {
+  function auswerten() {
     const tag = Math.min(40, ende || day(s));
     const leer: number[] = [];
     let durst = 0, serie = 0;
@@ -83,11 +92,11 @@ export function protokoll(s: RunState, c: GameContent, spieler: Spieler, patzer:
     const z = zaehlerOf(s);
     const lauf: Lauf = {
       seed: s.seed, spieler, patzer, ergebnis: ende > 40 ? "Zeitlimit" : n.erinnert ? "Sieg" : s.lost ? "Verlust" : "Zeitlimit",
-      tag, ringe, nebel, muenzen: muenzen.slice(0, tag), anliegen: s.requests.filter(a => a.status === "done").length,
+      tag, ringe: [...ringe], nebel, muenzen: muenzen.slice(0, tag), anliegen: s.requests.filter(a => a.status === "done").length,
       versuche: s.facts.length, gesetze: s.codex.length, kaempfe: (z.fightsWon ?? 0) + (z.fightsLost ?? 0) + (z.fightsFled ?? 0),
-      wege: pfade.length, offen: [...offen], pfade, verloren: s.villagers.filter(v => v.lost).map(v => v.id), leer, durst,
+      wege: pfade.length, offen: [...offen], pfade: [...pfade], verloren: s.villagers.filter(v => v.lost).map(v => v.id), leer, durst,
     };
-    return { lauf, tagebuch };
+    return { lauf, tagebuch: [...tagebuch] };
   }
-  return { notiz, ergebnis };
+  return { notiz, ergebnis: () => abschluss ?? auswerten() };
 }

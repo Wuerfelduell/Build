@@ -21,7 +21,7 @@ async function reihen(labor: Labor, basis: Gruppe, zahlen: Zahl[], fein: boolean
 }
 
 export async function suche(labor: Labor): Promise<Bericht> {
-  const katalog = verzeichnis();
+  const katalog = verzeichnis(labor.root);
   console.error("Ausgangslage · alle Profile");
   const basis = (await labor.gruppen([{}], seeds(10)))[0]!;
   console.error("Grobe Suche · " + katalog.length + " Zahlen");

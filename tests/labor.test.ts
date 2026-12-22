@@ -1,17 +1,17 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import * as kampf from "../src/combat/werte.ts";
 import * as balance from "../src/game/balance.ts";
 import * as nebel from "../src/game/nebel-werte.ts";
 import { stufen, verzeichnis } from "../tools/labor/katalog.ts";
 import { setzen } from "../tools/labor/stellen.ts";
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import { loadContent } from "../src/dorf/load.ts";
 import { generateWorld } from "../src/magic/generate/world.ts";
 import { newRun } from "../src/game/run.ts";
+import { nebelOf } from "../src/game/nebel.ts";
 import { Labor, Zeitlimit } from "../tools/labor/messen.ts";
 import { sicht } from "../tools/labor/sicht.ts";
 import { effekt } from "../tools/labor/statistik.ts";
@@ -121,6 +121,27 @@ describe("Spieler und Labor", () => {
     s.time += tag;
     s.lost = true;
     expect(p.ergebnis().lauf).toMatchObject({ nebel: 9, tag: 4, durst: 2, leer: [1, 2], gesetze: 1 });
+  });
+
+  it("ignoriert jede weitere Aktion nach dem Sieg oder dem letzten vollen Tag", () => {
+    for (const sieg of [true, false]) {
+      const s = newRun(world.seed, c, { world });
+      const p = protokoll(s, c, "kenner", 0);
+      for (let i = 0; i < (sieg ? 10 : 40); i++) s.time += balance.BALANCE.daySeconds;
+      if (sieg) nebelOf(s).erinnert = true;
+      const ende = structuredClone(p.ergebnis());
+      expect(ende.lauf.ergebnis).toBe(sieg ? "Sieg" : "Zeitlimit");
+      expect(ende.lauf.tag).toBe(sieg ? 11 : 40);
+      expect(ende.lauf.muenzen).toHaveLength(ende.lauf.tag);
+      if (s.requests[0]) s.requests[0].status = "done";
+      s.coins += 10;
+      s.fog += 5;
+      s.ring++;
+      s.codex.push("nachher");
+      s.time += balance.BALANCE.daySeconds;
+      p.notiz("Epilog");
+      expect(p.ergebnis()).toEqual(ende);
+    }
   });
 
   it("liefert nach einer Unterbrechung dieselben Verläufe wie aus frischen Prozessen", async () => {

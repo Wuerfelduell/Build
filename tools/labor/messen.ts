@@ -82,7 +82,7 @@ export class Labor {
     this.patzer = opt.patzer;
     this.ordner = opt.ordner ?? cache;
     mkdirSync(this.ordner, { recursive: true });
-    const dateien = ["spieler", "sicht", "stellen", "kenner", "verlauf", "probe"];
+    const dateien = ["spieler", "sicht", "stellen", "kenner", "verlauf", "probe", "abbild", "frueh"];
     this.inhalt = hash([commit, process.version, process.platform, process.arch, Intl.DateTimeFormat().resolvedOptions().locale,
       ...dateien.map(x => readFileSync(resolve(this.root, "tools/labor/" + x + ".ts"), "utf8"))]);
   }
@@ -95,7 +95,7 @@ export class Labor {
       // Auch die erstmalige Prüfung läuft unter dem Zeitlimit, unabhängig von
       // den Stellwerten des einzelnen Versuchs.
       const code = 'import { welten } from "./tools/pruefstand/welten.ts"; const w=welten(process.argv[1]); if(w.some(x=>!x.report.ok)) throw Error("Welt nicht freigegeben"); console.log(JSON.stringify(w[3].world))';
-      this.welten.set(seed, kind<World>(this.root, ["--input-type=module", "-e", code, seed], null, this.bis));
+      this.welten.set(seed, kind<World>(this.root, ["--input-type=module", "-e", code, "--", seed], null, this.bis));
     }
     return this.welten.get(seed)!;
   }
