@@ -1,7 +1,7 @@
 // One run of the game: the whole state as plain JSON plus the actions that change it. No DOM, no Phaser.
 // The browser (src/ui, src/world) calls these and renders the state; tests call them directly.
 import {
-  ARCHETYPES, EFFECTS, PHASE_LABEL, PROCESS_LABEL, brew, describeLaw, describeObservation, observe, obsKey, stream, vesselById,
+  ARCHETYPES, EFFECTS, PHASE_LABEL, PROCESS_LABEL, brew, describeObservation, observe, obsKey, stream, vesselById,
   type Channel, type EffectId, type Experiment, type Weather, type Outcome, type Phase, type Process, type Step, type World,
 } from "../magic/index.ts";
 import { experimentSpace } from "../magic/engine/space.ts";
@@ -13,6 +13,7 @@ import { digUp, have, take } from "./verarbeiten.ts";
 import { SECONDS_PER_MINUTE, dayOf, moonOf, phaseOf } from "./clock.ts";
 import type { GameContent, Request, Villager } from "./content.ts";
 import type { Recipe } from "./rezepte.ts";
+import { gesetzText } from "./gesetzformen.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
 import { zaehle } from "./statistik.ts";
 import { STATIONEN } from "./stationen.ts";
@@ -260,7 +261,7 @@ export function doBrew(s: RunState, input: { steps: Step[]; vessel: string; heat
   const outcome = brew(s.world, exp, { ring: s.ring });
   const opts = { instruments: [...s.instruments], known: [...s.knownEffects] };
   const obs = observe(s.world, exp, outcome, { ring: s.ring, instruments: opts.instruments, knownEffects: new Set(opts.known) });
-  const fact: Fact = { id: s.nextId++, day: day(s), exp, obs, key: obsKey(obs), opts };
+  const fact: Fact = { id: s.nextId++, day: day(s), exp, obs, key: obsKey(obs), opts, ring: s.ring };
   s.facts.push(fact);
   zaehle(s, input.probe ? "probes" : "brews");
   if (outcome.backfire) zaehle(s, "backfires");
@@ -321,9 +322,9 @@ export function writeCodex(s: RunState, t: Theory): { ok: boolean; text: string 
   s.codex.push(r.lawId);
   s.fog = Math.max(0, s.fog - BALANCE.codexRelief);
   const law = s.world.laws.find((l) => l.id === r.lawId)!;
-  log(s, `Kodex: „${describeLaw(law, s.world)}“ Die Tinte wird golden.`, "win");
+  log(s, `Kodex: „${gesetzText(law, s.world)}“ Die Tinte wird golden.`, "win");
   s.achievements.push("codex");
-  return { ok: true, text: describeLaw(law, s.world) };
+  return { ok: true, text: gesetzText(law, s.world) };
 }
 
 // ---------- Village ----------

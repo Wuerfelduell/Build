@@ -1,10 +1,10 @@
 import { zeichenNicht } from "../game/einstieg.ts";
 import { CHANNEL_LABEL, EFFECTS, POTENCY_LABEL, VESSELS, type Channel } from "../magic/index.ts";
 import { FORM_NAME, type LogEntry, type Potion, type RunState } from "../game/run.ts";
-import type { Game } from "./app.ts";
+import type { Book, Game } from "./app.ts";
 import type { Option } from "./dom.ts";
 
-export type View = { g: Game; refresh(): void; changed(text?: string, kind?: LogEntry["kind"]): void; notify(text: string, kind?: LogEntry["kind"]): void; close(): void };
+export type View = { g: Game; refresh(): void; changed(text?: string, kind?: LogEntry["kind"]): void; notify(text: string, kind?: LogEntry["kind"]): void; close(): void; /** Opens a book over the current screen. */ book?(tab: Book): void };
 export const channels = (s: RunState): Channel[] => s.world.axes.filter(a => a.channel && !a.hidden && a.wakesAtRing <= s.ring).map(a => a.channel!);
 export const channelOptions = (s: RunState): Option[] => channels(s).map(c => [c, CHANNEL_LABEL[c]]);
 export const vesselOptions = (s: RunState): Option[] => s.vessels.map(id => [id, VESSELS.find(v => v.id === id)?.name ?? id]);

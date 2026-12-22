@@ -160,6 +160,10 @@ export class App {
   }
   /** Notebook -> bench: lay a fact's recipe on the bench (the keeper still walks there and brews). */
   private wireRebrew(){
+    this.notebook.onPlan=e=>{
+      this.bench.steps=e.steps.map(st=>({...st}));this.bench.vessel=e.vessel;this.bench.heat=e.heat;this.bench.probe=e.probe;
+      this.notify(`Der Prüfversuch liegt auf der Werkbank bereit. Brau ihn bei ${PHASE_LABEL[e.cond.phase]}.`,"info");
+    };
     this.notebook.onRebrew=f=>{
       this.bench.steps=f.exp.steps.map(st=>({...st}));this.bench.vessel=f.exp.vessel;this.bench.heat=f.exp.heat;this.bench.probe=false;
       this.notify(`Versuch ${this.s.facts.indexOf(f)+1} liegt auf der Werkbank bereit. Geh hin und brau.`,"info");
@@ -267,7 +271,7 @@ export class App {
     }
     for(const b of this.nav.querySelectorAll("button")){const active=b.dataset.tab===this.tab;b.classList.toggle("on",active);b.setAttribute("aria-pressed",String(active));}
     const view:View={
-      g:this.g,refresh:()=>this.render(),notify:(text,kind)=>this.notify(text,kind),close:()=>this.close(),
+      g:this.g,refresh:()=>this.render(),notify:(text,kind)=>this.notify(text,kind),close:()=>this.close(),book:tab=>this.open(tab),
       changed:(text,kind)=>{this.g.save();if(text)this.notify(text,kind);this.render();this.renderHud();}
     };
     const screen=({werkbank:()=>this.bench.render(view),kessel:()=>kettleScreen(view),flamme:()=>this.bench.fire(view),notizbuch:()=>this.notebook.render(view),anliegen:()=>this.books.requests(view,this.focus),inventar:()=>this.books.inventory(view),

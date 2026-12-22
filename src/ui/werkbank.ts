@@ -1,13 +1,15 @@
 import { describeObservation, HEAT_LABEL, PHASE_LABEL, PROCESS_LABEL, PROCESSES_BY_RING, TAG_LABEL, TUNING, vesselById, type Heat, type Process, type Step } from "../magic/index.ts";
 import { HIDDEN_TAGS } from "../magic/grammar/tags.ts";
 import { unlocked } from "../game/knowledge-general.ts";
-import { doBrew, phase, matName, FORM_NAME, type BrewResult } from "../game/run.ts";
+import { conditions, phase, matName, FORM_NAME } from "../game/run.ts";
 import { have, unkey } from "../game/verarbeiten.ts";
 import { button, card, empty, field, h, heading, row, select } from "./dom.ts";
 import { icon, art } from "./icons.ts";
 import { potionReading, type View } from "./views.ts";
 import { recipeBook } from "./rezeptbuch.ts";
 import { noteRecipe } from "../game/rezepte.ts";
+import { braue, erwarte, type Befund } from "../game/entdeckung.ts";
+import { abweichungsListe, erwartungsLeiste, insKodex, theorieText } from "./entdeckung.ts";
 import { zettelAktiv, zettelText } from "../game/einstieg.ts";
 
 export class Bench {
@@ -23,11 +25,33 @@ export class Bench {
       field("Flamme", select("Flamme", "heat", (["none","low","high"] as const).map(x => [x, HEAT_LABEL[x]]), this.heat, value => { this.heat = value as Heat; v.changed("Flamme: " + HEAT_LABEL[this.heat] + "."); })));
   }
   probe = false;
-  last: BrewResult | null = null;
+  last: Befund | null = null;
+  /** Laws written into the codex from the result card: what was said about it stays on the card. */
+  private kodexText = new Map<number, string>();
   private animate = false;
   /** Looks only (juice.css): the step just added, and the ingredient it came from, pop once on the next render. */
   private neuSchritt = -1;
   private neuZutat = "";
+
+  /** What the finding means to the keeper: foreseen, or a deviation that hides a law, and which theories moved. */
+  private einsicht(v: View, b: Befund): (HTMLElement | null)[] {
+    const s = v.g.s;
+    if (!b.result.ok) return [];
+    const st = b.result.fact.exp.steps, neu = st.length === 1 && b.erwartung.unbekannt.length === 1;
+    return [
+      b.getroffen ? h("p", "getroffen", "✦ Genau so hast du es vorhergesehen.") : null,
+      neu ? h("p", "getroffen", `Jetzt weißt du, was ${matName(s, st[0]!.material)} allein bewirkt. Das hilft bei jeder Vorhersage.`) : null,
+      b.abweichungen.length ? h("div", "abweichung", h("h4", "", "Das passt nicht zu dem, was du weißt"), abweichungsListe(b.abweichungen),
+        h("p", "small", "Hier wirkt etwas, das du noch nicht kennst."),
+        v.book ? button("Im Notizbuch nachsehen", () => v.book!("notizbuch"), { cls: "quiet small", key: "zum-raetsel" }) : null) : null,
+      ...b.theorien.map(({ theory, status, lawId }) => {
+        const geschrieben = this.kodexText.get(theory.id);
+        return h("div", "theorie-wandel", h("span", "stamp status-" + status, status), h("p", "theory-text" + (status === "widerlegt" ? " struck" : ""), theorieText(s, theory)),
+          geschrieben ? h("p", "success small", geschrieben) : status === "bewiesen" && lawId && !s.codex.includes(lawId)
+            ? button("In den Kodex schreiben", () => { const r = insKodex(s, theory); if (r.ok) this.kodexText.set(theory.id, r.text); v.changed(r.text, r.ok ? "win" : "info"); }, { cls: "primary", key: "bench-codex-" + theory.id }) : null);
+      }),
+    ];
+  }
 
   render(v: View) {
     const { g } = v, s = g.s, here = g.where === "werkstatt";
@@ -83,6 +107,8 @@ export class Bench {
       steps.append(li);
     });
     vessel.append(steps);
+    // What the keeper's own findings and codex say about this mix (never the world's hidden laws)
+    if (this.steps.length && enabled) vessel.append(erwartungsLeiste(s, erwarte(s, { steps: this.steps, vessel: this.vessel, heat: s.ring >= 1 ? this.heat : "none", probe: this.probe, cond: conditions(s) }), this.vessel));
     this.neuSchritt = -1; this.neuZutat = "";
     const probe = h("input"); probe.type = "checkbox"; probe.checked = this.probe; probe.dataset.control = "probe";
     probe.addEventListener("change", () => { this.probe = probe.checked; v.refresh(); });
@@ -90,9 +116,11 @@ export class Bench {
     const brew = button("Brauen", () => {
       if (g.where !== "werkstatt" || s.lost) return;
       // Engine speichert die übergebenen Schritte; spätere UI-Änderungen dürfen den Befund nicht ändern.
-      this.last = doBrew(s, { steps: this.steps.map(st => ({...st})), vessel: this.vessel, heat: s.ring >= 1 ? this.heat : "none", probe: this.probe });
-      this.animate = this.last.ok;
-      if (this.last.ok) { this.steps = []; v.changed(); } else v.refresh();
+      this.last = braue(s, { steps: this.steps.map(st => ({...st})), vessel: this.vessel, heat: s.ring >= 1 ? this.heat : "none", probe: this.probe });
+      this.animate = this.last.result.ok;
+      this.kodexText.clear();
+      if (this.last.result.ok) { this.steps = []; v.changed(); } else v.refresh();
+      document.querySelector("#panel .bench-rechts>.result")?.scrollIntoView({ block: "nearest" });
     }, {disabled: !enabled || !this.steps.length || lack, cls:"primary", key:"brew"});
     brew.prepend(icon("flask"));
     vessel.append(h("div", "form-grid", field("Gefäß", select("Gefäß", "vessel", s.vessels.map(id => [id, vesselById(id).name + (unlocked(g.known, "cap:"+id) ? ` · trägt ${vesselById(id).capacity}` : "")]), this.vessel, value => {this.vessel=value;})),
@@ -100,7 +128,9 @@ export class Bench {
       h("label", "check", probe, "nur eine Probe"),
       lack ? h("p","danger","Dafür reicht dein Vorrat nicht.") : document.createTextNode(""),
       row(brew, button("Leeren", () => { this.steps=[]; v.refresh(); }, {disabled: !this.steps.length, key:"clear"}), h("span","dim small",PHASE_LABEL[phase(s)])));
-    const controls = h("fieldset", "bench-controls", h("legend", "sr-only", "Brauen"), h("h3", "", "Zutaten"), ingredients, vessel);
+    // The finding sits where the keeper is looking: above the empty vessel, below it once the next mix is begun
+    const rechts = h("div", "bench-rechts", vessel);
+    const controls = h("fieldset", "bench-controls", h("legend", "sr-only", "Brauen"), h("h3", "", "Zutaten"), ingredients, rechts);
     controls.disabled = !enabled;
     // The old master's note (einstieg.ts): lays its ingredients out in order, one spoon each; the amounts are the puzzle
     const z = zettelAktiv(s);
@@ -109,8 +139,9 @@ export class Bench {
         { disabled: !enabled, key: "zettel", title: "Legt die Zutaten in dieser Reihenfolge ins Gefäß, mit den Mengen, die noch lesbar sind. Die verwischten musst du selbst finden." })) : null;
     const root = h("section", "bench", heading("Werkbank"), here ? null : h("p","notice","Geh in die Werkstatt, um zu brauen."), zettel, controls);
     if (this.last) {
-      const r = this.last;
-      if (!r.ok) root.append(h("article","result danger",r.error));
+      const r = this.last.result;
+      const zeige = (el: HTMLElement) => (this.steps.length ? rechts.append(el) : rechts.prepend(el));
+      if (!r.ok) zeige(h("article","result danger",r.error));
       else {
         const obs = r.fact.obs, colour = obs.readings.find(x => x.channel === "COLOUR" && !x.masked && x.sign), heat = obs.readings.find(x => x.channel === "HEAT" && !x.masked && x.sign);
         const tone = colour?.sign ? (colour.sign > 0 ? "warm" : "cold") : heat?.sign ? (heat.sign > 0 ? "warm" : "cold") : "neutral";
@@ -119,10 +150,11 @@ export class Bench {
         const mark = h("div", `brew-mark ${tone} ${this.animate ? "steam" : ""}`, ...(shown.length ? shown.map(x => brauZeichen(x.channel, x.sign > 0)) : [icon("flask")]));
         const frisch = this.animate;
         this.animate = false;
-        root.append(h("article", `result ${obs.backfire ? "bad" : ""}${frisch ? " frisch" : ""}`, mark, h("h3","","Versuch " + (Math.max(0, s.facts.findIndex(f => f.id === r.fact.id)) + 1) + (obs.backfire ? " · Rückschlag" : "")),
+        zeige(h("article", `result ${obs.backfire ? "bad" : ""}${frisch ? " frisch" : ""}`, mark, h("h3","","Versuch " + (Math.max(0, s.facts.findIndex(f => f.id === r.fact.id)) + 1) + (obs.backfire ? " · Rückschlag" : "")),
           h("p", "observation" + (obs.backfire || obs.warning ? " danger" : ""),describeObservation(obs)),
           obs.backfire && obs.warning ? h("p","danger", "Vorsicht: " + obs.warning) : null,
           obs.backfire && obs.signs.length ? h("p","dim", "Zeichen: " + obs.signs.join(" · ")) : null,
+          ...this.einsicht(v, this.last),
           r.potion ? (r.potion.sign ? h("p","sign-yes", `✦ Es trägt ein Zeichen: ${r.potion.sign}. Dieses Fläschchen wirkt auf etwas.`) : h("p","dim","Kein Zeichen. Dieses Fläschchen wirkt auf nichts, aber der Befund hilft beim Verstehen.")) : null,
           r.potion ? h("p","success", `Abgefüllt: ${r.potion.name} · ${FORM_NAME[r.potion.form] ?? r.potion.form}`) : !obs.backfire ? h("p","dim","Nur eine Probe. Nichts abgefüllt.") : null,
           r.potion && s.potions.some(p => p.id === r.potion!.id) ? row(button("Ins Rezeptbuch", () => { const n = noteRecipe(s, r.potion!.id); v.changed(n.text, n.ok ? "win" : "info"); }, { key: "note-recipe" })) : null));
