@@ -26,7 +26,12 @@ export const test = basis.extend<{ protokoll: string[] }>({
     page.on("pageerror", e => fund(e.stack ?? e.message));
     page.on("console", m => m.type() === "error" ? fund(m.text()) : log.push(m.type() + " " + m.text()));
     page.on("response", r => { if (r.status() >= 400) fund(r.status() + " " + r.url()); });
-    page.on("requestfailed", r => fund(r.failure()?.errorText + " " + r.url()));
+    // Neuladen mitten im Kampf bricht noch laufende Bildabrufe ab. Das ist der Browser, kein Fehler im Spiel;
+    // fehlende Dateien meldet weiter der Statuscode oben.
+    page.on("requestfailed", r => {
+      const s = r.failure()?.errorText + " " + r.url();
+      if (s.startsWith("net::ERR_ABORTED ")) log.push(s); else fund(s);
+    });
     await use(fehler);
     if (fehler.length || info.errors.length || info.status !== info.expectedStatus) {
       await info.attach("Konsole", { body: log.join("\n") || "Keine Meldungen", contentType: "text/plain" });
