@@ -8,6 +8,7 @@ import {
   MOON_LABEL, PHASE_LABEL, PROCESS_LABEL, TAG_LABEL, VESSELS, WEATHER_LABEL, describeLaw, stream,
   type Law, type World,
 } from "../magic/index.ts";
+import { imGefaess } from "../magic/grammar/vessels.ts";
 import type { Villager } from "./content.ts";
 import type { RunState } from "./run.ts";
 
@@ -69,7 +70,9 @@ function shift(text: string, law: Law, world: World, rnd: () => number): string 
   const others = Object.entries(LABELS[t.kind]).filter(([k]) => k !== t.value && (t.kind !== "vessel" || world.vessels.includes(k)));
   if (!others.length) return null;
   const [, label] = others[Math.floor(rnd() * others.length)]!;
-  return text.split(t.label).join(label);
+  // A vessel takes its article along: "Im Eisentopf" becomes "In der Steinschale"
+  const satz = t.kind === "vessel" ? text.split(imGefaess(t.label)).join(imGefaess(label)) : text;
+  return satz.split(t.label).join(label);
 }
 
 const LOESCHEN = "löschen einander: das Schwächere verschwindet, das Stärkere verliert genauso viel";
@@ -88,7 +91,7 @@ function invert(text: string, law: Law, world: World): string | null {
 
 function partial(text: string, law: Law): string {
   const t = trigger(law);
-  if (t) return `${t.kind === "vessel" ? `Im ${t.label}` : t.kind === "process" ? `Wenn's ${t.label} ist` : `Bei ${t.label}`}, da ist was anders. Was genau, hat er nie gesagt.`;
+  if (t) return `${t.kind === "vessel" ? imGefaess(t.label) : t.kind === "process" ? `Wenn's ${t.label} ist` : `Bei ${t.label}`}, da ist was anders. Was genau, hat er nie gesagt.`;
   const cut = text.split(/[:.]/)[0]!;
   return `${cut} … Weiter hab ich nicht zugehört.`;
 }
