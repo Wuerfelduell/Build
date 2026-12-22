@@ -1255,5 +1255,375 @@
         ]
       }
     ]
+  },
+  {
+    "id": "ein-fluch-fuer-alle",
+    "titel": "Ein Fluch für alle",
+    "art": "streit",
+    "ring": 0,
+    "zeit": "day",
+    "ort": "kapelle",
+    "leute": [
+      "ambros-zehnder",
+      "gerlinde-haas",
+      "wendelin-faehr"
+    ],
+    "text": "An der Kapellentür hängt ein Blatt mit allen Flüchen, die auf dem Platz verboten sind. Gerlinde will, dass du es abnimmst. Seit dem Anschlag versammelt sich das Dorf jede freie Stunde zum Vorlesen. Ambros besteht darauf, dass jeder den Wortlaut kennt. Wendelin schiebt sich durch die Menge. „Der längste ist von mir.“",
+    "wahl": [
+      {
+        "id": "ergaenzen",
+        "text": "Ergänzen, was Wendelin in der letzten Zeile vermisst.",
+        "ergebnis": "Der Fährmann sagt dir das Ende ins Ohr. Erst jetzt reimt sich der Fluch. Vor der Tür geht ein Raunen durch die Menge. Hinter der Tür klopft einer den Takt dazu.",
+        "wirkt": [
+          {
+            "vertrauen": "wendelin-faehr",
+            "um": 6
+          },
+          {
+            "zutat": "liquid",
+            "menge": 1
+          }
+        ]
+      },
+      {
+        "id": "abnehmen",
+        "text": "Abnehmen und hinter Gerlindes Schanktisch aufhängen.",
+        "ergebnis": "Für einen Heller darf jeder eine Zeile bestellen. Gerlinde gibt dir den ersten. Bis ganz hinunter kommt keiner, weil der Fährmann schon in der Mitte verlangt, dass man mit ihm von vorn anfängt.",
+        "wirkt": [
+          {
+            "vertrauen": "gerlinde-haas",
+            "um": 5
+          },
+          {
+            "muenzen": 1
+          }
+        ]
+      },
+      {
+        "id": "tauschen",
+        "text": "Austauschen, solange Ambros in die andere Richtung schaut.",
+        "braucht": {
+          "geheimnis": "ambros-zehnder#die-seiten"
+        },
+        "ergebnis": "Du hängst eine alte Rechnung hin. Ambros fährt mit dem Finger die Beträge hinunter und sagt die Flüche auswendig auf. Als ihm die Zeilen ausgehen, flüsterst du ihm die letzten drei zu.",
+        "wirkt": [
+          {
+            "vertrauen": "ambros-zehnder",
+            "um": 8
+          }
+        ],
+        "spaeter": {
+          "tage": 1,
+          "text": "Unter dem Blatt hängt ein Beutel für den, der dem Mesner bei der schweren Stelle so fromm beigestanden hat.",
+          "wirkt": [
+            {
+              "saat": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "auf-einem-brett",
+    "titel": "Auf einem Brett",
+    "art": "fest",
+    "ring": 1,
+    "zeit": "day",
+    "ort": "schmiede",
+    "leute": [
+      "leonhard-eisele",
+      "veit-reiter",
+      "agnes-ruoff"
+    ],
+    "nach": {
+      "ereignis": "der-fruehreigen",
+      "wahl": "stampfen"
+    },
+    "text": "Seit du mit Leonhard den Vorbau zum Tanzen gebracht hast, will jeder so ein Brett daheim. Der Schmied hat eins auf zwei Klötze gelegt. Veit probiert es mit den Nachbarn aus. Bei jedem Sprung hebt es am andern Ende ein altes Paar in die Luft. „Noch einmal!“, ruft die Frau. Agnes hält dir schon die Schienen hin.",
+    "wahl": [
+      {
+        "id": "wiegen",
+        "text": "Dich zu dem Paar setzen und die Beine im Takt baumeln lassen.",
+        "ergebnis": "Veit tritt nur noch mit der Fußspitze auf. Beim dritten Wippen schlüpft der Alte aus den Schuhen. Agnes nimmt ihm die Strümpfe ab. Jetzt hängen zehn Paar nackte Füße in der Sonne.",
+        "wirkt": [
+          {
+            "vertrauen": "agnes-ruoff",
+            "um": 5
+          },
+          {
+            "vertrauen": "veit-reiter",
+            "um": 3
+          }
+        ]
+      },
+      {
+        "id": "fangen",
+        "text": "Auffangen, wen das Brett über den Misthaufen schleudert.",
+        "ergebnis": "Die Alte schafft es mit Anlauf. Auf deinen Armen dreht sie sich zum Schmied um und brüllt „ZU KURZ!“ Leonhard misst den Haufen nach und gibt dir zwei Heller für eine zweite Landung.",
+        "wirkt": [
+          {
+            "vertrauen": "leonhard-eisele",
+            "um": 6
+          },
+          {
+            "muenzen": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vier-tueren-am-rain",
+    "titel": "Vier Türen am Rain",
+    "art": "streit",
+    "ring": 1,
+    "zeit": "dawn",
+    "ort": "haus",
+    "leute": [
+      "hedwig-saumer",
+      "elsbeth-reiter",
+      "ambros-zehnder"
+    ],
+    "nach": {
+      "ereignis": "der-fruehreigen",
+      "wahl": "ziehen"
+    },
+    "text": "Beim Tanz von Tür zu Tür hast du versprochen, dass jede an die Reihe kommt. Jetzt führt Hedwig den Zug zum vierten Mal um ihre Stube. Jedes Mal hängt der Messinggriff an einer andern Tuchwand. Ambros hat Blasen. Elsbeth kommt vom Tor herüber. „Das Laken bei mir, das hat gar keinen Griff.“",
+    "wahl": [
+      {
+        "id": "ausleihen",
+        "text": "Weiterreichen, bis jeder einmal eine Tür gehabt hat.",
+        "ergebnis": "Hedwig schraubt den Griff ab und legt ihn Elsbeth in die Hände. Die hält ihn ganz still an ihr Laken. Erst als Ambros zum zweiten Mal klopft, sagt sie laut und deutlich „Herein“.",
+        "wirkt": [
+          {
+            "vertrauen": "elsbeth-reiter",
+            "um": 6
+          },
+          {
+            "vertrauen": "hedwig-saumer",
+            "um": 2
+          }
+        ]
+      },
+      {
+        "id": "zaehlen",
+        "text": "Abzählen, wie viele Kopfkissen hinter jeder Tür liegen.",
+        "ergebnis": "Für jeden Schlafplatz einen Tanz, darauf lässt Ambros sich ein. Hedwig zählt neu. Die Kissen auf ihrer Truhe reichen für eine ganze Gasse. Eins davon bindet sie dem Mesner unter den Fuß.",
+        "wirkt": [
+          {
+            "vertrauen": "ambros-zehnder",
+            "um": 5
+          }
+        ],
+        "spaeter": {
+          "tage": 2,
+          "text": "Aus der Kasse für das neue Tanzpaar am Tor bleiben dir zwei Heller für die Mühe mit der Zählerei.",
+          "wirkt": [
+            {
+              "muenzen": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "die-tasche-der-gasse",
+    "titel": "Die Tasche der Gasse",
+    "art": "handel",
+    "ring": 1,
+    "zeit": "dusk",
+    "ort": "brunnen",
+    "leute": [
+      "elsbeth-reiter",
+      "veit-reiter",
+      "gerlinde-haas"
+    ],
+    "text": "Am Brunnenhaken hängt eine Schürze mit einer einzigen, großen Tasche. Du kannst bis zur Schulter hineinfassen. Elsbeth will alles, was beim Waschen aus den Kleidern fällt, hier zum Abholen lassen. Gerlinde beansprucht die Münzen für die Lauge. Veit fischt einen Zahn heraus. „Sachte, Bleß. Den haben wir gesucht.“",
+    "wahl": [
+      {
+        "id": "lauge",
+        "text": "Auszählen und Gerlinde die nächste Lauge abkaufen.",
+        "ergebnis": "Für zwei Kessel reicht es und fürs Auszählen auch. Als du Gerlinde die Hand gibst, schüttelt sie dir noch einen Heller aus dem Ärmel. „Und waschen lassen hast du den Kittel bei wem?“",
+        "wirkt": [
+          {
+            "vertrauen": "gerlinde-haas",
+            "um": 4
+          },
+          {
+            "muenzen": 2
+          }
+        ]
+      },
+      {
+        "id": "suchen",
+        "text": "Schnuppern lassen, wem was gehört.",
+        "ergebnis": "Veit läuft mit der Nase über die Schürzen, immer hinter dem Hund her, den du nirgends siehst. Den Kamm kriegt ein Mann mit blanker Glatze. An den Zinken hängt noch das Haar seiner Frau.",
+        "wirkt": [
+          {
+            "vertrauen": "veit-reiter",
+            "um": 6
+          },
+          {
+            "zutat": "organic",
+            "menge": 2
+          }
+        ]
+      },
+      {
+        "id": "futter",
+        "text": "Vergleichen, welcher Flicken in welche Tasche passt.",
+        "braucht": {
+          "geheimnis": "elsbeth-reiter#die-taschen"
+        },
+        "ergebnis": "Elsbeth bringt dir die alten Beutel vom Tor. An den Nähten kennt sie jeden Rock. Unter dem letzten Flicken kullert eine Erbse hervor. Du steckst sie ihr zu. „Die da, die gehört ins Bett.“",
+        "wirkt": [
+          {
+            "vertrauen": "elsbeth-reiter",
+            "um": 8
+          }
+        ],
+        "spaeter": {
+          "tage": 3,
+          "text": "Im Saum deiner frisch gewaschenen Schürze sitzt jetzt eine kleine Tasche für jede Sorte Saat, alle schon befüllt.",
+          "wirkt": [
+            {
+              "saat": 3
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "der-untere-rain",
+    "titel": "Am unteren Rain",
+    "art": "fund",
+    "ring": 1,
+    "zeit": "night",
+    "ort": "rand",
+    "leute": [
+      "hedwig-saumer",
+      "ottilie-brandauer",
+      "agnes-ruoff"
+    ],
+    "text": "Du hilfst Hedwig, zwei Hälften eines Gassenschilds aus dem Graben zu ziehen. „Am unteren Rain. Weißt noch, Nachbar?“ Hinter ihr stehen die Leute ohne festes Dach. Hier wollen sie wohnen, hier soll es so heißen. Ottilie will das Schild aufheben, bis die alten Anwohner kommen. Agnes zeigt auf Hedwig. „Eine steht vor dir.“",
+    "wahl": [
+      {
+        "id": "gasse",
+        "text": "Aufstellen, wo die neue Gasse anfangen soll.",
+        "ergebnis": "Die Hälften stehen ein paar Schritte auseinander. Zwischen „Am unteren“ und „Rain“ geht jeder einmal hin und her. Dann macht Hedwig den ersten Besuch bei Agnes und bittet um ein wenig Salz.",
+        "wirkt": [
+          {
+            "vertrauen": "hedwig-saumer",
+            "um": 5
+          },
+          {
+            "vertrauen": "agnes-ruoff",
+            "um": 3
+          }
+        ]
+      },
+      {
+        "id": "aufheben",
+        "text": "Einlagern, bis einer weiß, wo das Schild hingehört.",
+        "ergebnis": "Ottilie zahlt dir den Trägerlohn und legt beide Stücke über ihren Laden. Als sie zusperrt, lehnt draußen eine Reihe Besen an der Wand. Die Leute fangen schon mit dem Straßenkehren an.",
+        "wirkt": [
+          {
+            "vertrauen": "ottilie-brandauer",
+            "um": 6
+          },
+          {
+            "muenzen": 2
+          }
+        ]
+      },
+      {
+        "id": "fuge",
+        "text": "Zusammenfügen, was an der Bruchstelle fehlt.",
+        "braucht": {
+          "wirkung": "bind"
+        },
+        "ergebnis": "Das Holz schließt sich um einen alten Türnagel. An dem hängt ein Fingerhut. Hedwig stülpt ihn über die Kuppe und drückt ihn Ottilie auf die Hand. „Die Delle, weißt noch? Dein erster Stich.“",
+        "wirkt": [
+          {
+            "vertrauen": "alle",
+            "um": 1
+          },
+          {
+            "zutat": "metal",
+            "menge": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "das-krapfenschnappen",
+    "titel": "Krapfen an der Schnur",
+    "art": "fest",
+    "ring": 1,
+    "zeit": "dusk",
+    "ort": "backstube",
+    "leute": [
+      "kunigunde-pfister",
+      "walburga-imhof",
+      "veit-reiter"
+    ],
+    "text": "Die Hände auf dem Rücken, das Kinn in die Luft. Du bist als Nächster dran beim Krapfenschnappen. Walburga schneidet dir den Krapfen vor der Nase ab. Das Fett schmeckt nach Seife. Kunigunde will die ganze Leine abhängen. Veit rückt mit dem Stock nach. „Sachte, wir haben auch um die Wurst gespielt.“",
+    "wahl": [
+      {
+        "id": "wechsel",
+        "text": "Aufhängen, was Walburga an Rüben erübrigen kann.",
+        "ergebnis": "Veit nimmt einen ordentlichen Anlauf. Die Rübe schlägt um die Leine herum und kommt auf der anderen Seite wieder. Beim zweiten Versuch macht er einfach den Mund auf und wartet.",
+        "wirkt": [
+          {
+            "vertrauen": "walburga-imhof",
+            "um": 5
+          },
+          {
+            "saat": 2
+          }
+        ]
+      },
+      {
+        "id": "wurst",
+        "text": "Einlösen, was der Sieger für den ersten Biss kriegen soll.",
+        "braucht": {
+          "muenzen": 2
+        },
+        "ergebnis": "Du kaufst die Wurst und hängst sie quer über die Gasse. Veit und Kunigunde fangen von beiden Seiten an. Als sie in der Mitte ankommen, ist das Dorf mit dem Wetten erst halb fertig.",
+        "wirkt": [
+          {
+            "vertrauen": "alle",
+            "um": 1
+          }
+        ]
+      },
+      {
+        "id": "seife",
+        "text": "Nachhelfen, damit die Krapfen wieder nach Schmalz schmecken.",
+        "braucht": {
+          "wirkung": "purify"
+        },
+        "ergebnis": "An der Leine steigt eine Reihe schillernder Blasen auf. Eine platzt auf deiner Zunge. „Seife“, sagst du. Kunigunde beißt vorsichtig in den ersten Krapfen. „Zwetschke.“",
+        "wirkt": [
+          {
+            "vertrauen": "kunigunde-pfister",
+            "um": 6
+          }
+        ],
+        "spaeter": {
+          "tage": 1,
+          "text": "Die Bäckerin bringt dir deinen Anteil am zweiten Schub, noch klebrig vom Pflaumenmus an den Fingern der Käufer.",
+          "wirkt": [
+            {
+              "muenzen": 3
+            }
+          ]
+        }
+      }
+    ]
   }
 ]

@@ -6,7 +6,7 @@ import { BALANCE } from "./balance.ts";
 import type { GameContent } from "./content.ts";
 import { ARTEN, EREIGNIS_WERTE as W } from "./ereignisse-werte.ts";
 import { stand } from "./gespraech.ts";
-import { nebelRuhig } from "./nebel.ts";
+import type { NebelState } from "./nebel.ts";
 import { conditions, day, log, phase, resolveNight, seedsForSale, villagerOf, type RunState } from "./run.ts";
 import { zaehle } from "./statistik.ts";
 
@@ -42,6 +42,8 @@ type Stand = {
 };
 type MitEreignissen = RunState & { ereignisse?: Stand };
 const zustand = (s: MitEreignissen) => s.ereignisse;
+// nebelOf legt bei alten Spielständen das Feld an. Das Lesen eines Dialogs bleibt folgenlos.
+const nebelRuhig = (s: RunState & { nebel?: NebelState }) => s.nebel?.erinnert === true;
 const person = (slug: string) => "bewohner:" + slug;
 const da = (s: RunState, slug: string) => s.villagers.find(v => v.id === person(slug) && !v.lost && !v.fort);
 const kennt = (s: RunState, key: string) => s.secretsKnown?.includes(person(key));
