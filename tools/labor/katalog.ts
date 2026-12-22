@@ -76,7 +76,6 @@ export function verzeichnis(root = fileURLToPath(new URL("../../", import.meta.u
 
 function hinweisZu(pfad: string, wert: number): string | undefined {
   if (wert === 0) return "Der Ausgangswert ist null. Halbieren und Verdoppeln ergeben wieder null. Deshalb testen wir zusätzlich positive Werte.";
-  if (pfad === "balance.lampsToOpenRing") return "Für die Ringöffnung liest das Spiel nebel.lampenFuerRing, dieser ältere Wert bleibt unbenutzt.";
   if (pfad === "balance.phaseShares.1") return "Verdoppelt man den Taganteil auf 0,9, bleibt keine Zeit für Dämmerung und Nacht.";
   if (pfad.startsWith("balance.phaseShares.")) return "Der Tag hat eine feste Länge. Die Nacht bekommt die restliche Zeit, unabhängig vom vierten Anteil.";
   if (pfad.startsWith("kampf.fogAxis")) return "Die äußeren Testwerte können die Untergrenze über die Obergrenze schieben. Dann ist der Zufallsbereich für die Nebelachse ungültig.";

@@ -78,7 +78,6 @@ const regeln: Record<string, string> = {
   "balance.fogLevelsPerHouse": "Nach der ersten sicheren Spanne kostet jede weitere Spanne dieser Größe ein Haus.",
   "balance.lampNightsPerPotency": "Jede Stärkestufe des Brennstoffs verlängert die Brenndauer um so viele Nächte.",
   "balance.lampNightsBase": "So viele Nächte brennt eine Laterne vor den Zuschlägen für Stärke und Docht.",
-  "balance.lampsToOpenRing": "Dieser frühere Richtwert für die Laternenzahl hat heute keine Wirkung.",
   "balance.ringOpenRelief": "Um so viele Stufen weicht der Nebel zurück, wenn ein neuer Ring aufgeht.",
   "balance.ringGiftCoins.0": "Für Ring 0 ist keine Auszahlung vorgesehen. Das Spiel nutzt beim Start die Startmünzen.",
   "balance.ringGiftCoins.1": "So viele Münzen geben die Leute beim Eintritt in Ring 1 dazu.",
@@ -307,7 +306,6 @@ export function regel(pfad: string) {
 
 /** Eine unveränderte Stichprobe beweist keine Wirkungslosigkeit. */
 export function vermutung(pfad: string, laeufe: Lauf[]): string {
-  if (pfad === "balance.lampsToOpenRing") return "Das Spiel liest stattdessen nebel.lampenFuerRing für den jeweiligen Ring.";
   if (pfad === "balance.ringGiftCoins.0") return "Die erste Auszahlung kommt beim Wechsel in Ring 1.";
   if (/^kampf\.formMult\.(Tinktur|Salbe|Bannding)$/.test(pfad)) return "Nur Pulver und Rauch werden geworfen. Bei anderen Formen greift dieser Wurffaktor im Spiel nicht.";
   if (pfad === "kampf.strikeExtra.miss") return "Bei Streifschlägen setzt das Spiel den Zuschlag fest auf null.";
