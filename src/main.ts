@@ -10,7 +10,7 @@ import { epilogScreen } from "./ui/nebel-ort.ts";
 import { nebelOf } from "./game/nebel.ts";
 import { startWorld, type WorldView } from "./world/index.ts";
 import { ersterLauf, gelernt, Leitfaden, morgenBericht, willkommen } from "./ui/leitfaden.ts";
-import { istNeu } from "./game/einfuehrung.ts";
+import { istNeu, nebensachen } from "./game/einfuehrung.ts";
 import { pruefeSchritte } from "./game/einstieg.ts";
 import { pruefeMeister } from "./game/meisterschritte.ts";
 import { titelbild } from "./ui/titel.ts";
@@ -20,6 +20,8 @@ import "./ui/entdeckung.css"; // expectation, deviations, puzzles, codex by ring
 import "./ui/kampf-zuege.css"; // the fight stage: fixed panels, moves, creature rules
 import "./ui/einfuehrung.css"; // first days: books one by one, the brew bar on phones
 import "./ui/raster.ts";
+import { pruefeEreignis } from "./game/ereignisse.ts";
+import { ereignisSeite, ereignisWartet } from "./ui/ereignis.ts";
 import { besuch, nachtRuf, nachtZeichen, pruefeFaeden, verlustStimme } from "./game/gespraech.ts";
 
 const loader = document.getElementById("laden")!;
@@ -179,6 +181,7 @@ async function boot() {
   let neu = true;
   let saveTimer = 0;
   let renderTimer = 0;
+  let ruhe = 0;
   let warm = "";
   const schritt = (now: number) => {
     // After a start and after a ring opened: the heavy sums for this ring now, behind the title or the morning report
@@ -219,6 +222,15 @@ async function boot() {
       nachtGezeigt = g.s.nacht.day;
       morgenBericht(g, g.s.nacht);
     }
+    // An event in the village (every two or three days): only at home with empty hands, after a few quiet seconds
+    else if (!g.paused && !g.halte && !g.s.lost && !g.s.journey && !app.isOpen() && !view?.blocking() && !document.querySelector(".seite,.titel,.kampf,.lost")) {
+      ruhe += dt;
+      if (ruhe > 4) {
+        ruhe = 0;
+        if (nebensachen(g.s)) pruefeEreignis(g.s, content);
+        if (ereignisWartet(g)) ereignisSeite(g, () => { app.renderHud(); app.render(); });
+      }
+    } else ruhe = 0;
     harvestAchievements();
     renderTimer += dt;
     if (renderTimer > 0.5) { renderTimer = 0; app.renderHud(); leitfaden.render(); if (neu && g.s.neuling && (g.s.lost || !istNeu(g.s))) { neu = false; gelernt(true); } }

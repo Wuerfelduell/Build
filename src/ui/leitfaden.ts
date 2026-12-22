@@ -14,6 +14,7 @@ import { MEISTER_SCHRITTE, meisterErledigt, meisterFertig } from "../game/meiste
 import { istNeu, nachtWichtig } from "../game/einfuehrung.ts";
 import { button, h } from "./dom.ts";
 import type { Game } from "./app.ts";
+import { holzschnitt } from "./holzschnitt.ts";
 
 const KEY_FOLDED = "lw-leitfaden-zu";
 const KEY_WELCOMED = "lw-willkommen";
@@ -125,7 +126,7 @@ export function morgenBericht(g: Game, b: NachtBericht) {
   const lines: (string | Node)[] = [];
   // A dream first, when the night brought one (content/geschichte/traeume.json)
   const traum = traumDerNacht(g.s, b.day, Math.max(b.fogBefore, b.fogAfter));
-  if (traum) lines.push(h("p", "traum-kopf small", "Du hast geträumt."), h("blockquote", "traum", traum.text));
+  if (traum) lines.push(h("p", "traum-kopf small", "Du hast geträumt."), holzschnitt(traum.id), h("blockquote", "traum", traum.text));
   lines.push(h("p", `bilanz ${delta > 0 ? "danger" : "success"}`, bilanz), teile);
   if (nebelRuhig(g.s)) lines.push("Letzthof erinnert sich. Der Nebel bleibt, wo er ist, auch ohne Laternen.");
   if (b.lampsFlickered) lines.push(`${b.lampsFlickered === 1 ? "Eine Laterne flackerte und half nicht" : `${b.lampsFlickered} Laternen flackerten und halfen nicht`}. Am Pfahl steht, warum.`);
@@ -141,6 +142,8 @@ export function morgenBericht(g: Game, b: NachtBericht) {
   }
   // Tongues, arrivals and new requests word for word: nothing of it is shown as a toast any more (main.ts)
   for (const x of b.grenze ?? []) lines.push(h("p", "grenze", x));
+  // What an earlier decision about the village brings (ereignisse.ts)
+  for (const x of b.ereignisse ?? []) lines.push(h("p", "ereignis-spaeter", x));
   for (const z of b.zungen ?? []) lines.push(h("p", "zunge", z));
   if (b.ringOpened !== null) {
     const r = b.ringOpened, s = g.s;
