@@ -10,7 +10,9 @@ import { day, matName, phase, type RunState } from "../game/run.ts";
 import { BALANCE } from "../game/balance.ts";
 import { art } from "../ui/icons.ts";
 import { nebelOf } from "../game/nebel.ts";
-import { DEPTH, Lighting, lichtLage, mix, type Light } from "./licht.ts";
+import { DEPTH, Lighting, lichtLage, stundenLicht, type Light } from "./licht.ts";
+import { maleBoden, type Bodenwetter } from "./boden.ts";
+import { dayFraction } from "../game/clock.ts";
 import { moonOf } from "../game/clock.ts";
 import { station, usable } from "../game/stationen.ts";
 import { whereAt } from "../dorf/routine.ts";
@@ -19,12 +21,13 @@ import { Plausch } from "./plausch.ts";
 import type { Place } from "../dorf/vocab.ts";
 import { SOLID, T, TILE, findPath, fogDist, freieWege, fogRadius, makeLetzthof, makePfad, makeWerkstatt, tileAt, type Karte, type Spot } from "./karte.ts";
 import { LEUTE_FARBEN, SCALE, makeTextures } from "./platzhalter.ts";
-import { kunstDa, malen, preloadKunst, tex } from "./kunst.ts";
+import { kunstDa, malen, preloadKunst, tex, texSchnee } from "./kunst.ts";
 import { Wetter } from "./wetter.ts";
 import { Leben } from "./leben.ts";
+import { Spuk } from "./spuk.ts";
 import { Augen, Bildrand, Dunst, Fundflug, GRAFIK, Hinweis, Irrlichter, NebelDecke, funken, rauch, staub, stimmungsTexturen } from "./stimmung.ts";
 import { brauchtHilfe } from "../game/folgen.ts";
-import { STATION_BILD, bühneDorf, bühnePfad, bühneWerkstatt, figurOf, fundBild, hüterBild, merkmalBild, pfadKachel, type Bild, type Bühne, type Richtung } from "./kunst-wahl.ts";
+import { KAMIN_WERKSTATT, STATION_BILD, hausBild, hausFuß, kaminOf, pfadAbstand, schattenDorf, bühneDorf, bühnePfad, bühneWerkstatt, figurOf, fundBild, hüterBild, merkmalBild, type Bild, type Bühne, type Richtung } from "./kunst-wahl.ts";
 
 const SPEED = 64; // world units per second
 const REACH = 1.6 * TILE;
@@ -50,6 +53,18 @@ export class WeltSzene extends Phaser.Scene {
   karte!: Karte;
   private bauBilder: Phaser.GameObjects.GameObject[] = [];
   private bauStand = "";
+  /** Painted ground of this map: ring (undefined = village) and noise salt; null = tiled room. */
+  private bodenArt: { ring?: number; salt: number } | null = null;
+  private bodenWetter: Bodenwetter = "trocken";
+  private bodenDinge: Bühne["ground"] = [];
+  private schatten?: ReturnType<typeof schattenDorf>;
+  private verschneit = false;
+  /** Next tile row to repaint after a change of weather (null: nothing to do). */
+  private streifen: number | null = null;
+  private dorfBild?: { merk: string; c: HTMLCanvasElement };
+  private hausStand = "";
+  /** Bright panes over the house pictures, shown when someone is home and awake. */
+  private fensterLicht: Phaser.GameObjects.Image[] = [];
   private bauOrt: Karte | null = null;
   mode: "dorf" | "pfad" | "werkstatt" = "dorf";
   players: Player[] = [];
@@ -112,6 +127,7 @@ export class WeltSzene extends Phaser.Scene {
   private hinweis!: Hinweis;
   private leben!: Leben;
   private augen!: Augen;
+  private spuk!: Spuk;
   /** Phase of day last shown in the banner. */
   private lastPhase = "";
   /** Fog level the blanket was last drawn for (-1: new map, draw at once). */
@@ -142,6 +158,7 @@ export class WeltSzene extends Phaser.Scene {
     this.hinweis = new Hinweis(this);
     this.leben = new Leben(this);
     this.augen = new Augen(this);
+    this.spuk = new Spuk(this);
     if (this.game.canvas.parentElement) {
       this.rand = new Bildrand(this.game.canvas.parentElement);
       this.fund = new Fundflug(document.body, (k) => art(k, k === "ui:coin" ? "shield" : "flask"));
@@ -177,10 +194,15 @@ export class WeltSzene extends Phaser.Scene {
 
   // ---------- Building a map ----------
 
-  private build(k: Karte, bühne?: Bühne) {
+  private build(k: Karte, bühne?: Bühne, boden?: { ring?: number; seed: string }) {
     this.karte = k;
     for (const o of this.props) o.destroy();
     this.props = [];
+    this.fensterLicht = [];
+    this.schatten = undefined;
+    this.verschneit = false;
+    this.streifen = null;
+    this.hausStand = "";
     this.anim = [];
     const alterBoden = this.ground?.texture.key;
     this.ground?.destroy();
@@ -198,11 +220,15 @@ export class WeltSzene extends Phaser.Scene {
     this.lampLights = [];
     this.lastLamps = "";
     const key = `boden-${this.mode}-${Date.now()}`;
-    const S = TILE / SCALE;
+    // Painted ground (boden.ts) is one pixel per art pixel; the tiled rooms keep the double size of the drawings
+    this.bodenArt = this.kunst && boden ? { ring: boden.ring, salt: [...boden.seed].reduce((h, z) => (h * 31 + z.charCodeAt(0)) % 9973, 7) } : null;
+    this.bodenWetter = this.wetterBoden();
+    const S = this.bodenArt ? TILE : TILE / SCALE;
     const c = document.createElement("canvas");
     c.width = k.w * S; c.height = k.h * S;
-    const ctx = c.getContext("2d")!;
-    if (this.kunst && bühne) malen(this, ctx, bühne.ground, S);
+    const ctx = c.getContext("2d", { willReadFrequently: !!this.bodenArt })!;
+    if (this.bodenArt) { this.bodenDinge = bühne?.ground ?? []; this.maleGrund(k, ctx); }
+    else if (this.kunst && bühne) malen(this, ctx, bühne.ground, S);
     else for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
       const src = this.textures.get(`kachel-${tileAt(k, x, y)}`).getSourceImage() as HTMLCanvasElement;
       ctx.drawImage(src, x * S, y * S);
@@ -212,9 +238,12 @@ export class WeltSzene extends Phaser.Scene {
       const img = this.add.image(p.px, p.py, tex(this, p)).setOrigin(0.5, 1).setScale(SCALE).setDepth(p.py);
       if (p.tint !== undefined) img.setTint(p.tint);
       if (p.station) img.setData("station", p.station);
+      img.setData("bild", { a: p.a, f: p.f });
+      if (p.haus !== undefined) img.setData("haus", p.haus);
+      if (p.gebäude) img.setData("gebäude", p.gebäude);
       this.props.push(img);
     }
-    this.ground = this.add.image(0, 0, key).setOrigin(0).setScale(SCALE).setDepth(0);
+    this.ground = this.add.image(0, 0, key).setOrigin(0).setScale(TILE / S).setDepth(0);
     this.cameras.main.setBounds(-TILE * 4, -TILE * 4, (k.w + 8) * TILE, (k.h + 8) * TILE);
     this.cameras.main.resetFX();
     this.decke.neu();
@@ -223,9 +252,80 @@ export class WeltSzene extends Phaser.Scene {
     this.bannLichter = [];
     this.leben.abbauen();
     this.augen.weg();
+    this.spuk.neu(this.time.now);
     this.cameras.main.fadeIn(this.mode === "pfad" ? 1100 : 450, 4, 8, 6);
     this.biss = false;
     this.fitZoom();
+  }
+
+  /** Wet ground in rain, snow on frosty days (only in the village; the paths have their own ground). */
+  private wetterBoden(): Bodenwetter {
+    const w = this.g.s.weather;
+    return this.mode !== "dorf" ? "trocken" : w === "frost" ? "frost" : w === "rain" || w === "storm" ? "nass" : "trocken";
+  }
+
+  /** Paints the ground and what lies on it into the ground canvas (all of it, or a few tiles). */
+  private maleGrund(k: Karte, ctx: CanvasRenderingContext2D, teil?: { x: number; y: number; w: number; h: number }) {
+    if (!this.bodenArt) return;
+    // Coming back out of the workshop shows the same village: keep its last painting
+    const merk = this.mode === "dorf" && !teil ? `${this.bodenArt.salt}|${this.bodenWetter}|${this.bodenDinge.length}|${k.tiles.join("")}` : "";
+    if (merk && this.dorfBild?.merk === merk) { ctx.drawImage(this.dorfBild.c, 0, 0); return; }
+    const f = maleBoden(k, { ...this.bodenArt, wetter: this.bodenWetter, schatten: this.mode === "dorf" ? this.schatten ??= schattenDorf(k) : undefined }, teil);
+    ctx.putImageData(new ImageData(f.data, f.w, f.h), f.x, f.y);
+    const dinge = teil ? this.bodenDinge.filter((d) => d.x >= teil.x - 1 && d.y >= teil.y - 1 && d.x <= teil.x + teil.w && d.y <= teil.y + teil.h && tileAt(k, d.x, d.y) !== T.pfad) : this.bodenDinge;
+    malen(this, ctx, dinge, TILE, 1);
+    if (merk) {
+      const c = document.createElement("canvas");
+      c.width = ctx.canvas.width; c.height = ctx.canvas.height;
+      c.getContext("2d")!.drawImage(ctx.canvas, 0, 0);
+      this.dorfBild = { merk, c };
+    }
+  }
+
+  /** The weather turned: repaint the ground, and put snow on roofs, trees and fences (or take it off). */
+  private updateWetterBoden() {
+    const w = this.wetterBoden();
+    if (!this.bodenArt || !this.ground) return;
+    if (w !== this.bodenWetter) { this.bodenWetter = w; this.streifen = 0; }
+    if (this.streifen !== null) {
+      // A strip per frame, so the change of weather never makes the game stutter
+      const y = this.streifen, h = Math.min(3, this.karte.h - y), t = this.ground.texture as Phaser.Textures.CanvasTexture;
+      this.maleGrund(this.karte, (t.getSourceImage() as HTMLCanvasElement).getContext("2d")!, { x: 0, y, w: this.karte.w, h });
+      this.streifen = y + h < this.karte.h ? y + h : null;
+      if (this.streifen === null || y % 9 === 0) t.refresh();
+    }
+    const frost = w === "frost";
+    if (frost === this.verschneit) return;
+    this.verschneit = frost;
+    for (const img of this.props) {
+      const b = img.getData("bild") as Bild | undefined, g = img.getData("gebäude") as string | undefined;
+      if (g) img.setTexture(tex(this, { a: "bau", f: `${g}_${frost ? "frost" : "heil"}` }));
+      else if (b && b.a === "dorf") img.setTexture(frost ? texSchnee(this, b) : tex(this, b));
+    }
+    this.hausStand = "";
+  }
+
+  /** Houses show what happened to them: lived in, broken roof, taken by the fog; lit windows once it gets dark. */
+  private updateHausBilder() {
+    if (!this.kunst) return;
+    const s = this.g.s, frost = this.bodenWetter === "frost", f = dayFraction(s.time);
+    // Late at night half the village sleeps
+    const wach = (i: number) => this.lighting.lage.grad > 0.3 && !(f > 0.82 && (i * 7) % 5 < 3);
+    const bewohnt = (i: number) => s.villagers.find((v) => v.house === i);
+    const stand = `${frost}|` + s.villagers.map((v) => `${v.house}${v.lost ? "x" : v.bau ? "k" : "h"}${wach(v.house) ? 1 : 0}`).join() + (this.lighting.lage.grad > 0.3);
+    if (stand === this.hausStand) return;
+    this.hausStand = stand;
+    for (const img of this.props) {
+      const i = img.getData("haus") as number | undefined;
+      if (i === undefined) continue;
+      const v = bewohnt(i);
+      img.setTexture(tex(this, hausBild(i, s.seed, !v || v.lost ? "leer" : v.bau ? "kaputt" : frost ? "frost" : "heil")));
+    }
+    for (const l of this.fensterLicht) {
+      const i = l.getData("fenster") as number;
+      const v = i >= 0 ? bewohnt(i) : undefined;
+      l.setVisible(i < 0 ? this.lighting.lage.grad > 0.3 : !!v && !v.lost && !v.bau && wach(i));
+    }
   }
 
   private label(text: string, x: number, y: number, always = false, dim = false, reach = 9, size = 7) {
@@ -314,7 +414,7 @@ export class WeltSzene extends Phaser.Scene {
     mk(1, "hüter", koop ? P1_KOOP : P1_KEYS, 0);
     if (koop) mk(2, "hüter2", P2_KEYS, 1);
     this.cameras.main.startFollow(this.players[0]!.sprite, true, 0.1, 0.1);
-    for (const p of this.players) this.lighting.add({ x: 0, y: 0, follow: p.sprite, offsetY: -10, radius: 46, intensity: 0.9, color: p.n === 1 ? 0xffc070 : 0xa8c8ff, glowAlpha: 0.18, flicker: 0.12, nacht: 1 });
+    for (const p of this.players) this.lighting.add({ x: 0, y: 0, follow: p.sprite, offsetY: -10, radius: this.mode === "pfad" ? 78 : 54, intensity: 0.9, color: p.n === 1 ? 0xffc070 : 0xa8c8ff, glowAlpha: 0.18, flicker: 0.12, nacht: this.mode === "pfad" ? 0.35 : 1 });
   }
 
   showDorf(at?: { x: number; y: number }) {
@@ -325,7 +425,8 @@ export class WeltSzene extends Phaser.Scene {
     this.builtFor = s.villagers.length;
     this.verloren = null;
     this.beetStand = null;
-    this.build(k, this.kunst ? bühneDorf(k, s.seed) : undefined);
+    this.build(k, this.kunst ? bühneDorf(k, s.seed) : undefined, { seed: s.seed });
+    if (this.kunst) this.baueFenster(k, s.seed);
     this.kept = freieWege(k);
     for (const sp of k.spots) {
       if (sp.kind === "laterne") {
@@ -333,8 +434,11 @@ export class WeltSzene extends Phaser.Scene {
         img.setData("slot", sp.index);
         this.spotSprites.push(img);
       }
-      if (sp.kind === "haus") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 1) * TILE, radius: 26, intensity: 0.6, color: 0xffa860, glowAlpha: 0.2, flicker: 0.05, nacht: 1, active: () => !this.g.s.villagers.find((v) => v.house === sp.index && (v.lost || v.bau)) });
-      if (sp.kind === "werkstatt") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 1) * TILE, radius: 40, intensity: 0.85, color: 0xffb860, glowAlpha: 0.28, flicker: 0.15, nacht: 0.7 });
+      // Light falls out of the windows onto the ground before the house
+      const daheim = () => this.fensterLicht.length === 0 ? !this.g.s.villagers.find((v) => v.house === sp.index && (v.lost || v.bau)) : this.fensterLicht.some((l) => l.visible && l.getData("fenster") === sp.index);
+      if (sp.kind === "haus") { const f = hausFuß(sp); this.lighting.add({ x: f.px, y: f.py - 6, radius: 44, intensity: 0.75, color: 0xffa860, glowAlpha: 0.12, flicker: 0.05, nacht: 1, active: daheim }); }
+      if (sp.kind === "werkstatt") for (const dx of [-34, 34]) this.lighting.add({ x: (sp.x + 0.5) * TILE + dx, y: sp.y * TILE - 6, radius: 48, intensity: 0.85, color: 0xffb860, glowAlpha: 0.14, flicker: 0.15, nacht: 1 });
+      if (sp.kind === "kapelle") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 1) * TILE - 8, radius: 46, intensity: 0.6, color: 0xb0a0e0, glowAlpha: 0.1, flicker: 0.1, nacht: 1 });
     }
     s.villagers.forEach((v, i) => {
       const home = k.spots.find((sp) => sp.kind === "haus" && sp.index === v.house);
@@ -358,11 +462,35 @@ export class WeltSzene extends Phaser.Scene {
       }
     }
     this.makeFog();
-    if (this.kunst) this.leben.aufbauen(k, s.seed, this.props, (x, y) => !SOLID.has(tileAt(k, x, y)) && !this.inVillageFog(x, y) && tileAt(k, x, y) !== T.beet);
+    if (this.kunst) this.leben.aufbauen(k, s.seed, this.kamine(k, s.seed), (x, y) => !SOLID.has(tileAt(k, x, y)) && !this.inVillageFog(x, y) && tileAt(k, x, y) !== T.beet);
     this.makePlayers(at ?? k.start);
     this.lastFog = -1;
     if (!at || this.lastOrt !== "dorf") this.rand?.ort("Letzthof", `Tag ${day(s)}`);
     this.lastOrt = "dorf";
+  }
+
+  /** Chimneys that smoke: the workshop always, a house while someone lives there. */
+  private kamine(k: Karte, seed: string) {
+    return k.spots.flatMap((sp) => {
+      if (sp.kind === "werkstatt") return [{ x: (sp.x + 0.5) * TILE + KAMIN_WERKSTATT.x, y: sp.y * TILE + KAMIN_WERKSTATT.y }];
+      if (sp.kind !== "haus") return [];
+      const f = hausFuß(sp), c = kaminOf(sp.index!, seed);
+      return [{ x: f.px + c.x, y: f.py + c.y, an: () => !!this.g.s.villagers.find((v) => v.house === sp.index && !v.lost && !v.bau) }];
+    });
+  }
+
+  /** The lit panes of every house, the workshop and the chapel, and the smoke of their chimneys. */
+  private baueFenster(k: Karte, seed: string) {
+    const licht = (b: Bild, px: number, py: number, i: number) => {
+      const img = this.add.image(px, py, tex(this, b)).setOrigin(0.5, 1).setScale(SCALE).setDepth(py + 0.1).setVisible(false);
+      img.setData("fenster", i);
+      this.fensterLicht.push(img); this.props.push(img);
+    };
+    for (const sp of k.spots) {
+      if (sp.kind === "haus") { const f = hausFuß(sp); licht(hausBild(sp.index!, seed, "licht"), f.px, f.py, sp.index!); }
+      if (sp.kind === "werkstatt") licht({ a: "bau", f: "werkstatt_licht" }, (sp.x + 0.5) * TILE, sp.y * TILE, -1);
+      if (sp.kind === "kapelle") licht({ a: "bau", f: "kapelle_licht" }, (sp.x + 0.5) * TILE, (sp.y - 1) * TILE, -2);
+    }
   }
 
   /** Inside the workshop: bench, fire, shelf and measuring table are places of their own. */
@@ -416,15 +544,11 @@ export class WeltSzene extends Phaser.Scene {
     this.mode = "pfad";
     const k = makePfad(seed, ring, task);
     this.pfadRing = ring; this.pfadSeed = seed;
-    this.build(k, this.kunst ? bühnePfad(k, ring, destination) : undefined);
+    this.build(k, this.kunst ? bühnePfad(k, ring, destination) : undefined, { seed, ring });
     for (const sp of k.spots) {
       if (sp.kind === "fund") { const img = this.add.image((sp.x + 0.5) * TILE, (sp.y + 0.5) * TILE, this.bild(fundBild(seed, sp.index ?? 0, true), "fund")).setScale(SCALE).setDepth(1); img.setData("fund", sp.index); this.spotSprites.push(img); }
       if (sp.kind === "merkmal") { const m = this.add.image((sp.x + 0.5) * TILE, (sp.y + 1) * TILE, this.bild(merkmalBild, "fund")).setOrigin(0.5, 1).setScale(SCALE).setDepth((sp.y + 1) * TILE); if (!this.kunst) m.setTint(0x9fc8b0); this.props.push(m); this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y + 0.5) * TILE, radius: 22, intensity: 0.45, color: 0xb8d8c8, glowAlpha: 0.2, flicker: 0.4 }); }
       if (sp.kind === "ziel") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 0.5) * TILE, radius: 30, intensity: 0.5, color: 0x9fc8b0, glowAlpha: 0.3, flicker: 0.3 });
-    }
-    // The path's stones glow faintly, so the way is visible in the dark (and the fog beside it is not)
-    for (let y = 0; y < k.h; y += 1) for (let x = 0; x < k.w; x++) {
-      if (tileAt(k, x, y) === T.pfad && (x * 7 + y * 13) % 5 === 0) this.lighting.add({ x: (x + 0.5) * TILE, y: (y + 0.5) * TILE, radius: 20, intensity: 0.7, color: 0x9fb8a8, glowAlpha: 0.16, flicker: 0.2 });
     }
     // Fog over every fog tile, thick
     this.fogGfx?.destroy();
@@ -447,8 +571,9 @@ export class WeltSzene extends Phaser.Scene {
 
   /** The fog blanket over the path: thick on every fog tile, thicker in the outer rings, solid past the edge. */
   private pfadNebel(dauer = 0) {
-    const k = this.karte, dicht = 0.55 + Math.min(4, this.pfadRing) * 0.08;
-    this.decke.zeichne(k, (x, y) => (tileAt(k, x, y) === T.nebel ? dicht : 0), 1, dauer);
+    // Thin beside the path (you see what the fog swallowed), closing within a few tiles; thicker in the outer rings
+    const k = this.karte, ab = pfadAbstand(k), plus = Math.min(4, this.pfadRing) * 0.03;
+    this.decke.zeichne(k, (x, y) => { const d = x < 0 || y < 0 || x >= k.w || y >= k.h ? 9 : ab[y * k.w + x]!; return d < 0.5 ? 0 : Math.min(0.97, 0.16 + plus + (d - 1) * 0.17); }, 1, dauer);
   }
 
   /** Village fog: everything beyond fogRadius(level) on the ellipse is veiled; houses inside it are gone. */
@@ -540,6 +665,8 @@ export class WeltSzene extends Phaser.Scene {
       this.updateNpcs(dt);
       this.updateLamps();
       this.updateHaeuser();
+      this.updateWetterBoden();
+      this.updateHausBilder();
       this.updateBau();
       this.updateBeete();
       const k = this.karte, r = fogRadius(s.fog);
@@ -551,13 +678,10 @@ export class WeltSzene extends Phaser.Scene {
       for (const img of this.fogPuffs) img.x = img.getData("ox") + Math.sin(time * 0.0006 + img.getData("ph")) * 6;
     }
     this.lighting.lage = lichtLage(s.time, s.weather, this.mode === "pfad" ? 8 : s.fog, this.mode === "werkstatt");
-    // On the path it is always dusk-dark, but never so black that the way is lost (0.55..0.8)
-    if (this.mode === "pfad") this.lighting.lage = { ...this.lighting.lage, alpha: Math.min(0.8, Math.max(0.55, this.lighting.lage.alpha)) };
-    // Outdoors the moon lights the night a little (not through rain or storm clouds): the village stays readable
-    // even at new moon, and a full moon night is cold and blue
-    if (this.mode === "dorf") {
-      const L = this.lighting.lage, mond = { new: 0, waxing: 0.5, waning: 0.5, full: 1 }[moonOf(day(s))] * (s.weather === "clear" || s.weather === "frost" ? 1 : 0.3);
-      this.lighting.lage = { ...L, alpha: Math.min(0.86, L.alpha - 0.12 * mond * L.grad), color: mix(L.color, 0x0c1828, 0.6 * mond * L.grad) };
+    // The colour of the hour: moonlight outdoors (little through clouds), always half dark on the path
+    if (this.mode !== "werkstatt") {
+      const L = this.lighting.lage, mond = { new: 0, waxing: 0.5, waning: 0.5, full: 1 }[moonOf(day(s))] * (s.weather === "clear" || s.weather === "frost" ? 1 : 0.4);
+      this.lighting.lage = { ...L, licht: stundenLicht(L.grad, s.weather, mond, dayFraction(s.time) < 0.3, this.mode === "pfad") };
     }
     this.lighting.update(time);
     for (const a of this.anim) {
@@ -719,10 +843,11 @@ export class WeltSzene extends Phaser.Scene {
   clearFog(tile: { x: number; y: number }) {
     const k = this.karte;
     k.tiles[tile.y * k.w + tile.x] = T.pfad;
-    const S = TILE / SCALE;
-    const tex = this.ground!.texture.getSourceImage() as HTMLCanvasElement;
-    if (this.kunst) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) malen(this, tex.getContext("2d")!, pfadKachel(k, tile.x + dx, tile.y + dy, this.pfadRing), S);
-    else tex.getContext("2d")!.drawImage(this.textures.get(`kachel-${T.pfad}`).getSourceImage() as HTMLCanvasElement, tile.x * S, tile.y * S);
+    const c = (this.ground!.texture.getSourceImage() as HTMLCanvasElement).getContext("2d")!;
+    if (this.bodenArt) {
+      const x0 = Math.max(0, tile.x - 2), y0 = Math.max(0, tile.y - 2);
+      this.maleGrund(k, c, { x: x0, y: y0, w: Math.min(k.w, tile.x + 3) - x0, h: Math.min(k.h, tile.y + 3) - y0 });
+    } else c.drawImage(this.textures.get(`kachel-${T.pfad}`).getSourceImage() as HTMLCanvasElement, tile.x * (TILE / SCALE), tile.y * (TILE / SCALE));
     (this.ground!.texture as Phaser.Textures.CanvasTexture).refresh?.();
     for (const img of this.fogPuffs) if (Math.abs(img.getData("ox") - (tile.x + 0.5) * TILE) < TILE && Math.abs(img.y - (tile.y + 0.5) * TILE) < TILE) img.setVisible(false).setData("weg", true);
     this.pfadNebel(600);
@@ -840,10 +965,12 @@ export class WeltSzene extends Phaser.Scene {
     let dicke = 0;
     if (this.mode === "pfad") dicke = 0.4 + Math.min(4, this.pfadRing) * 0.07;
     else if (this.mode === "dorf") dicke = s.weather === "mist" || s.fog >= 5 ? Math.min(0.35, s.fog * 0.025 + (s.weather === "mist" ? 0.2 : 0)) : 0;
-    this.dunst.update(time, dicke, nacht);
-    this.decke.nacht(nacht);
+    // The fog shader draws the thin mist too; night and lamps colour it through the light map
+    this.decke.treibe(time, this.mode === "werkstatt" ? 0 : dicke);
+    this.dunst.update(time, this.decke.gezeichnet ? 0 : dicke, nacht);
+    if (!this.decke.gezeichnet) this.decke.nacht(nacht);
     // Simple graphics: no fog wisps (the blanket still carries the fog)
-    for (const img of this.fogPuffs) img.setVisible(!GRAFIK.einfach && !img.getData("weg"));
+    for (const img of this.fogPuffs) img.setVisible(!this.decke.gezeichnet && !GRAFIK.einfach && !img.getData("weg"));
     this.irr.feld = this.mode === "werkstatt" ? new Phaser.Geom.Rectangle(TILE, 2 * TILE, (this.karte.w - 2) * TILE, (this.karte.h - 3) * TILE) : null;
     this.irr.update(time, dt, this.mode, nacht, p ? { x: p.sprite.x, y: p.sprite.y } : undefined);
     const sp = p && !this.hooks.blocking() ? this.nearSpot(p) : null;
@@ -856,6 +983,11 @@ export class WeltSzene extends Phaser.Scene {
     this.rand?.lage(this.mode, nacht, nah);
     this.fundflug(time, s);
     this.augen.update(time, this.mode === "pfad" ? Math.max(0.6, nacht) : this.mode === "dorf" ? nacht : 0, () => this.augenOrt());
+    if (this.kunst) {
+      const ws = this.mode === "dorf" ? this.karte.spots.find((x) => x.kind === "werkstatt") : undefined;
+      // (attic window: the left dormer in tools/art/bauten.py)
+      this.spuk.update(time, dt, { ort: this.mode, nacht, keeper: p ? { x: p.sprite.x, y: p.sprite.y } : null, imNebel: () => this.augenOrt(), dachfenster: ws ? { x: (ws.x + 0.5) * TILE - 28, y: ws.y * TILE - 43.5 } : null });
+    }
     // Finds on the path glint now and then, so they are seen in the dark
     if (this.mode === "pfad" && Math.random() < dt * 0.8) {
       const funde = this.spotSprites.filter((o) => (o as Phaser.GameObjects.Image).getData?.("fund") !== undefined && !(o as Phaser.GameObjects.Image).getData("taken")) as Phaser.GameObjects.Image[];
@@ -1027,7 +1159,7 @@ export class WeltSzene extends Phaser.Scene {
       if (!v.bau || !sp) continue;
       // The roof lies over the two rows above the wall, four tiles wide; the door is the second or third tile (karte.ts)
       const x0 = sp.x - 1 - (v.house % 2), offen = 4 * (1 - v.bau.stufe / BALANCE.folgen.bauStufen), tiefe = (sp.y + 0.05) * TILE;
-      this.bauBilder.push(this.add.rectangle(x0 * TILE, (sp.y - 3) * TILE, offen * TILE, 2 * TILE, 0x0c0b0a, 0.82).setOrigin(0, 0).setDepth(tiefe));
+      if (!this.kunst) this.bauBilder.push(this.add.rectangle(x0 * TILE, (sp.y - 3) * TILE, offen * TILE, 2 * TILE, 0x0c0b0a, 0.82).setOrigin(0, 0).setDepth(tiefe));
       for (let i = 0; i < Math.ceil(offen); i++) this.bauBilder.push(this.add.image((x0 + i + 0.5) * TILE, (sp.y - 1 + (i % 2) * 0.3) * TILE, this.bild({ a: "nebel", f: "ruinen-deko_geroell" }, "laterne")).setOrigin(0.5, 1).setScale(SCALE).setDepth(tiefe + 1));
     }
   }
