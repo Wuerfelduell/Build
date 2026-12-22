@@ -5,6 +5,7 @@ import "./ereignis.css";
 import { angebote, antworten, danebenGegriffen, entscheide, offenesEreignis, type Wahl } from "../game/ereignisse.ts";
 import { EFFECTS, type EffectId } from "../magic/index.ts";
 import { day, villagerOf } from "../game/run.ts";
+import { HAELFTE, schale } from "../koop/partner.ts";
 import type { Game } from "./app.ts";
 import { button, card, h } from "./dom.ts";
 import { bildnis, grundAusdruck, type Ausdruck } from "./gesicht.ts";
@@ -24,8 +25,8 @@ function preis(w: Wahl, warum: string): string {
 }
 
 /** The event put off, and the day it was: it opens by itself again from the next day on. */
-let vertagt: { id: string; tag: number } | null = null;
-export const ereignisWartet = (g: Game): boolean => { const e = offenesEreignis(g.s); return !!e && !(vertagt?.id === e.id && vertagt.tag === day(g.s)); };
+const merk: { vertagt?: { id: string; tag: number } | null } = (HAELFTE && schale()) || {}; // co-op: put off by one, put off for both
+export const ereignisWartet = (g: Game): boolean => { const e = offenesEreignis(g.s); return !!e && !(merk.vertagt?.id === e.id && merk.vertagt.tag === day(g.s)); };
 
 export function ereignisSeite(g: Game, danach?: () => void) {
   const s = g.s, e = offenesEreignis(s);
@@ -66,7 +67,7 @@ export function ereignisSeite(g: Game, danach?: () => void) {
     taste = (n) => { if (n === 0) spaeter(); else if (liste[n - 1]?.offen) nimm(liste[n - 1]!.wahl); };
     zeige(...kopf, leute((id) => grundAusdruck(s, id)), h("p", "er-text", e.text), daneben ? h("p", "er-gewaehlt", daneben) : "", h("div", "bg-wahl", ...knoepfe), button("Später entscheiden (Esc)", spaeter, { cls: "er-spaeter", key: "spaeter" }));
   };
-  const spaeter = () => { vertagt = { id: e.id, tag: day(s) }; zu(); g.toast("Sie warten auf deine Antwort. Sie steht bei den Anliegen (Q).", "info"); };
+  const spaeter = () => { merk.vertagt = { id: e.id, tag: day(s) }; zu(); g.toast("Sie warten auf deine Antwort. Sie steht bei den Anliegen (Q).", "info"); };
 
   /** An answer that takes a flask: which one is the keeper's choice. */
   const nimm = (w: Wahl) => {
@@ -88,7 +89,7 @@ export function ereignisSeite(g: Game, danach?: () => void) {
     const vorher = new Map(s.villagers.map((v) => [v.id, v.trust]));
     const r = entscheide(s, g.c, w.id, trank);
     if (!r.ok) { fragen(r.text); return; }
-    vertagt = null;
+    merk.vertagt = null;
     g.save();
     // Their faces answer: who thinks better of the keeper now, and who does not
     const danachGesicht = (id: string): Ausdruck => { const d = (s.villagers.find((v) => v.id === id)?.trust ?? 0) - (vorher.get(id) ?? 0); return d > 0 ? "freundlich" : d < 0 ? "zorn" : grundAusdruck(s, id); };

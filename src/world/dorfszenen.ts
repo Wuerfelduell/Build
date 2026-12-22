@@ -51,12 +51,13 @@ export class Dorfszenen<N extends Spieler> {
   /** Talking right now: no mark hangs over this head (it would sit in the bubble). */
   redet(id: string) { return !!this.text && !!this.jetzt?.mit.some((n) => n.id === id); }
 
-  /** `still`: the game is paused, a window or page is open: everything holds and goes on after. */
-  update(dt: number, s: RunState, c: GameContent, dorf: Dorf<N>, keeper: Punkt | null, still: boolean) {
+  /** `keeper`: who could listen (two in co-op). `still`: the game is paused, a window or page is open: everything holds and
+   * goes on after. `verdeckt`: only this half shows no bubble, the other one listens on. */
+  update(dt: number, s: RunState, c: GameContent, dorf: Dorf<N>, keeper: readonly Punkt[], still: boolean, verdeckt = still) {
     this.platz();
-    this.text?.setVisible(!still);
-    this.zipfel?.setVisible(!still && !!this.sprecher);
-    if (still || !keeper) return;
+    this.text?.setVisible(!verdeckt);
+    this.zipfel?.setVisible(!verdeckt && !!this.sprecher);
+    if (still || !keeper.length) return;
     for (const [id, t] of this.pause) if (t <= dt) this.pause.delete(id); else this.pause.set(id, t - dt);
     const j = this.jetzt;
     if (!j) {
@@ -65,7 +66,7 @@ export class Dorfszenen<N extends Spieler> {
       return;
     }
     const mitte = j.mit[0]!.sprite;
-    if (Math.hypot(mitte.x - keeper.x, mitte.y - keeper.y) > FORT * TILE || j.mit.some((n) => !this.kann(s, n))) { this.abbruch(60); return; }
+    if (keeper.every((k) => Math.hypot(mitte.x - k.x, mitte.y - k.y) > FORT * TILE) || j.mit.some((n) => !this.kann(s, n))) { this.abbruch(60); return; }
     if (j.zeile < 0) {
       // Everyone on their way: begin once they stand together
       if (j.mit.every((n) => n.szene && !n.path.length && Math.hypot(feld(n).x - n.szene.x, feld(n).y - n.szene.y) <= 1)) { this.dreh(j.mit); this.zeile(0); }
@@ -88,7 +89,7 @@ export class Dorfszenen<N extends Spieler> {
     return !!v && !v.lost && !v.wunde && !gerufen(s, n.id);
   }
 
-  private suche(s: RunState, c: GameContent, dorf: Dorf<N>, keeper: Punkt) {
+  private suche(s: RunState, c: GameContent, dorf: Dorf<N>, keeper: readonly Punkt[]) {
     this.hinweis.clear();
     const ph = phase(s);
     const def = (n: N) => c.villagers.find((x) => x.id === n.id);
@@ -98,7 +99,7 @@ export class Dorfszenen<N extends Spieler> {
       const at = whereAt(def(n)!, ph).at, p = n.sprite.visible && !n.path.length && at !== "haus" && at !== "unterwegs" ? dorf.ort(n, at) : null;
       if (p && Math.hypot(feld(n).x - p.x, feld(n).y - p.y) <= 2) orte.set(at, [...(orte.get(at) ?? []), n]);
     }
-    const abstand = (n: N) => Math.hypot(n.sprite.x - keeper.x, n.sprite.y - keeper.y) / TILE;
+    const abstand = (n: N) => Math.min(...keeper.map((k) => Math.hypot(n.sprite.x - k.x, n.sprite.y - k.y))) / TILE;
     const sortiert = [...orte].map(([ort, hier]) => ({ ort, hier: hier.sort((a, b) => abstand(a) - abstand(b)) })).sort((a, b) => abstand(a.hier[0]!) - abstand(b.hier[0]!));
     for (const { ort, hier } of sortiert) {
       const anker = hier[0]!;
@@ -140,6 +141,22 @@ export class Dorfszenen<N extends Spieler> {
 
   private dreh(mit: readonly N[]) {
     for (const n of mit) { const o = mit.find((x) => x !== n)!; n.sprite.setFlipX(o.sprite.x < n.sprite.x); }
+  }
+
+  /** Co-op: the other half plays the scene; this one shows the same bubble over its own picture of the same people. */
+  folge(o: Dorfszenen<N>, leute: readonly N[], still: boolean) {
+    this.hinweis.clear();
+    for (const id of o.hinweis) this.hinweis.add(id);
+    const j = o.jetzt, hier = this.jetzt;
+    if (!j || j.zeile < 0 || hier?.szene.id !== j.szene.id) { if (hier) this.ende(); }
+    if (!j || j.zeile < 0) return;
+    if (!this.jetzt) this.jetzt = { ...j, mit: j.mit.map((n) => leute.find((x) => x.id === n.id)).filter((n): n is N => !!n), zeile: -1 };
+    if (this.jetzt.mit.length !== j.mit.length) { this.jetzt = null; return; }
+    if (this.jetzt.zeile !== j.zeile) this.zeile(j.zeile);
+    this.platz();
+    const blass = Math.max(0, Math.min(1, j.rest / 250));
+    this.text?.setVisible(!still).setAlpha(blass);
+    this.zipfel?.setVisible(!still && !!this.sprecher).setAlpha(blass * 0.8);
   }
 
   private zeile(i: number) {

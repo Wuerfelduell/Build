@@ -23,6 +23,7 @@ import { blaetterBuch } from "./geschichte.ts";
 import { holzschnitt } from "./holzschnitt.ts";
 import { abschied, type Antwort } from "../game/gespraech.ts";
 import { verlustGrund, waehleEnde } from "../game/geschichte.ts";
+import { TASTE } from "../koop/partner.ts";
 
 /** Books are carried and open anywhere; every other screen belongs to one station and opens only there. */
 export type Book = "notizbuch" | "anliegen" | "leute" | "blaetter" | "inventar" | "protokoll";
@@ -62,6 +63,8 @@ export type Game = {
   leben?: { jetzt: number; max: number };
   /** Open pages (welcome, morning report, help, a found page, the title …) that hold the time and the keeper; a count, so they can lie on top of each other. */
   halte: number;
+  /** Whether this keeper is out on the journey (in co-op the other one may have stayed at home). Set by the world. */
+  aufPfad?(): boolean;
   /** Where the guide's next step happens, for the arrow in the world (leitfaden.ts writes it). */
   schrittOrt?: Ort;
   /** Time speed (1, 2 or 4), T in the world. Real seconds times speed = game seconds. */
@@ -139,7 +142,7 @@ export class App {
     }
     const close=button("✕",()=>this.close(),{cls:"close-button",title:"Schließen (Esc)",key:"close"});
     close.setAttribute("aria-label","Schließen");
-    const header=h("header","book-header",h("div","binding",this.titelBild,this.titel,h("kbd","esc-hinweis","Esc"),close));
+    const header=h("header","book-header",h("div","binding",this.titelBild,this.titel,h("kbd","esc-hinweis",TASTE.zurueck),close));
     this.panel.setAttribute("aria-label","Bücher der Werkstatt");
     this.panel.append(this.nav,header,this.body);
     this.toastBox.setAttribute("role","status");
@@ -244,14 +247,16 @@ export class App {
     if(wasOpen&&document.activeElement instanceof HTMLElement&&(this.panel.contains(document.activeElement)||this.hotbar.contains(document.activeElement)))document.activeElement.blur();
   }
   notify(text:string,kind?:LogEntry["kind"]){this.g.toast(text,kind);}
+  /** The journey this keeper is on: in co-op the other one may be out alone. */
+  private get weg(){return this.g.aufPfad?.()===false?null:this.s.journey;}
   private context(){
     const s=this.s;
-    return [day(s),phase(s),s.weather,s.ring,this.g.where,s.journey?.requestId??"",this.g.known.join(","),s.lost].join("|");
+    return [day(s),phase(s),s.weather,s.ring,this.g.where,this.weg?.requestId??"",this.g.known.join(","),s.lost].join("|");
   }
   renderHud(){
     this.syncRun();this.guertel();
-    this.worldControls.showExpedition(!!this.s.journey);
-    const s=this.s,location=s.journey?(s.journey.requestId===GRENZE_ID?"Grenzpfad":"Pfad im Nebel"):{werkstatt:"Werkstatt",garten:"Garten",dorf:"Letzthof"}[this.g.where];
+    this.worldControls.showExpedition(!!this.weg);
+    const s=this.s,location=this.weg?(this.weg.requestId===GRENZE_ID?"Grenzpfad":"Pfad im Nebel"):{werkstatt:"Werkstatt",garten:"Garten",dorf:"Letzthof"}[this.g.where];
     const ph=phase(s),moon=moonOf(day(s));
     const tagAnteil=(s.time%BALANCE.daySeconds)/BALANCE.daySeconds;
     const bogen=h("div","hud-tagbogen",h("i",""));
@@ -274,7 +279,7 @@ export class App {
     this.nebel.classList.toggle("hoch",s.fog>=max-3);
     this.nebel.replaceChildren(h("div","nebel-kopf",h("span","hud-label","Nebel"),h("strong","",f+" / "+max)),marks,h("div","nebel-fuss",leben??h("span","",nebelOf(s).grenze==="kompass"?"An der Grenze":"Ring "+s.ring)));
     const coins=h("span","hud-pill hud-muenzen",art("ui:coin","log"),h("strong","",s.coins));coins.title=s.coins<0?"Schulden beim Krämer":"Münzen";coins.classList.toggle("schuld",s.coins<0);
-    const ort=h("span","hud-pill hud-ort",art(s.journey?"nebel:dense":this.g.where==="werkstatt"?"ui:werkbank":this.g.where==="garten"?"ui:garten":"ui:dorf","eye"),h("span","",location));ort.title="Ort";
+    const ort=h("span","hud-pill hud-ort",art(this.weg?"nebel:dense":this.g.where==="werkstatt"?"ui:werkbank":this.g.where==="garten"?"ui:garten":"ui:dorf","eye"),h("span","",location));ort.title="Ort";
     this.rechts.replaceChildren(coins,ort);
     this.pauseButton.replaceChildren(h("span","hud-knopf-zeichen",this.g.paused?"▶":"❚❚"));
     this.pauseButton.setAttribute("aria-label",this.g.paused?"Fortsetzen":"Pause");

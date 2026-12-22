@@ -17,6 +17,7 @@ import { runFightUi } from "../ui/kampf.ts";
 import { blattGefunden } from "../ui/geschichte.ts";
 import { grenzBlatt, kampfBlatt, werkstattBlatt, zielBlatt } from "../game/geschichte.ts";
 import { ersterKampf } from "../ui/leitfaden.ts";
+import { HAELFTE, partner } from "../koop/partner.ts";
 import { TILE, makeLetzthof, type Spot } from "./karte.ts";
 import { WeltSzene } from "./szene.ts";
 
@@ -25,20 +26,30 @@ export type WorldView = {
   /** Pointer/pad movement for player 1 (UI wish 4): same rules as WASD. */
   setMove(dx: -1 | 0 | 1, dy: -1 | 0 | 1): void;
   useNearby(): void;
+  /** Co-op: the scene, going home without walking, and bottles the other keeper brews while this one fights. */
+  szene(): WeltSzene | null;
+  heim(): void;
+  nachschub(): void;
+  amBoss(): boolean;
 };
 
 export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   let fighting = false;
+  /** In co-op only the left keeper's fight and life are kept for a reload: it is the one who then goes on out there. */
+  const merkt = HAELFTE !== 2;
   /** The keeper's life lasts for the whole journey, and what an encounter gave them for the next fight. */
-  let keeperHp = (g.s.journey && g.s.unterwegs?.leben) || lebenMax(g.s), mut = (g.s.journey && g.s.unterwegs?.mut) || 0;
+  let keeperHp = (merkt && g.s.journey && g.s.unterwegs?.leben) || lebenMax(g.s), mut = (merkt && g.s.journey && g.s.unterwegs?.mut) || 0;
   const aufbruch = () => { keeperHp = lebenMax(g.s); mut = 0; zeigeLeben(); };
   const zeigeLeben = () => {
     g.leben = g.s.journey ? { jetzt: keeperHp, max: lebenMax(g.s) } : undefined;
+    if (!merkt) return;
     if (g.s.journey) g.s.unterwegs = { leben: keeperHp, mut }; else delete g.s.unterwegs;
   };
   /** The tile the keeper stands on. */
   const ort = () => { const p = scene!.players[0]!.sprite; return { x: Math.floor(p.x / TILE), y: Math.floor((p.y - 3) / TILE) }; };
   let scene: WeltSzene | null = null;
+  let boss = false;
+  let nachschub: (() => void) | null = null;
   const prompt = document.createElement("div");
   prompt.id = "prompt";
   prompt.hidden = true;
@@ -52,8 +63,10 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
 
   const goHome = () => {
     scene!.pfad?.heim();
-    endJourney(g.s);
+    // In co-op the journey goes on while the other one is still out there
+    if (partner()?.szene()?.mode !== "pfad") endJourney(g.s);
     aufbruch();
+    g.leben = undefined;
     zumTor();
     g.where = "dorf";
     app.renderHud();
@@ -116,7 +129,8 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
       }
       case "tor":
         if (scene!.mode === "pfad") { g.toast("Du gehst zurück nach Letzthof.", "info"); goHome(); break; }
-        if (s.journey) { resume(); break; }
+        // (co-op: following the other one out, fresh)
+        if (s.journey) { if (HAELFTE) aufbruch(); resume(); break; }
         if (nebelOf(s).grenze !== "zu") { const r = startGrenze(s); g.toast(r.text + (s.potions.length ? "" : " Du trägst kein einziges Fläschchen. Am Ende des Pfads wärst du wehrlos."), "fog"); aufbruch(); resume(); g.save(); break; }
         g.toast("Ohne Auftrag führt kein Pfad hinaus. Frag die Leute, was sie brauchen.", "fog");
         app.open("anliegen");
@@ -124,11 +138,14 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
       case "ziel": {
         // The ring's boss guards the first destination of that ring (docs/KAMPF.md)
         const bossRing = s.journey && !s.requests.find((r) => r.id === s.journey!.requestId)?.journeyDone ? bossAt(s) : null;
-        const boss = bossRing !== null && !fighting ? spawnBoss(s.world, bossRing, conditions(s), { kompass: nebelOf(s).grenze === "kompass" }) : null;
-        if (boss) {
-          fight(boss, { art: "ziel", ort: ort() }, (done) => {
+        const wesen = bossRing !== null && !fighting ? spawnBoss(s.world, bossRing, conditions(s), { kompass: nebelOf(s).grenze === "kompass" }) : null;
+        if (wesen) {
+          if (partner()?.amBoss()) { g.toast(`${cap(wesen.name)} hat nur Augen für deine andere Hälfte. Solange der Kampf läuft, kommst du nicht vorbei.`, "fog"); scene!.pushBack(1); break; }
+          boss = true;
+          fight(wesen, { art: "ziel", ort: ort() }, (done) => {
+            boss = false;
             if (done.outcome === "won") { const text = arrive(s, g.c); if (text) g.toast(text, "voice"); zielFund(); scene!.pfad?.rueckweg(); }
-            else if (done.outcome === "fled") { g.toast(`Du weichst zurück. ${cap(boss.name)} wartet am Ziel.`, "fog"); scene!.pushBack(1); }
+            else if (done.outcome === "fled") { g.toast(`Du weichst zurück. ${cap(wesen.name)} wartet am Ziel.`, "fog"); scene!.pushBack(1); }
           });
           break;
         }
@@ -146,7 +163,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
         const [a, f] = b.bild.split(":") as ["fig", string];
         begegnungsSeite({
           g, slot, bild: scene!.bildLeinwand({ a, f }), kunde,
-          folgt: (e) => { keeperHp = Math.max(Math.min(keeperHp, WEGE.lebenMin), Math.min(lebenMax(s), keeperHp + e.leben)); mut += e.sammlung; zeigeLeben(); if (e.kampf) s.kampf = { art: "begegnung", slot, key: e.key, folge: e.kampf, ort: ort() }; app.renderHud(); g.save(); },
+          folgt: (e) => { keeperHp = Math.max(Math.min(keeperHp, WEGE.lebenMin), Math.min(lebenMax(s), keeperHp + e.leben)); mut += e.sammlung; zeigeLeben(); if (e.kampf && merkt) s.kampf = { art: "begegnung", slot, key: e.key, folge: e.kampf, ort: ort() }; app.renderHud(); g.save(); },
           ende: (e) => {
             if (e.kampf) wegKampf(e.kampf, e.key, slot, sp);
             else { scene!.pfad?.erledigt(sp); if (e.zeilen.length) scene!.pfad?.funkeln(sp); app.renderHud(); g.save(); }
@@ -172,8 +189,8 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   /** What guards the destination, read from afar (an encounter tells), or null when nothing does. */
   const kunde = () => {
     const s = g.s, ring = s.requests.find((r) => r.id === s.journey?.requestId)?.journeyDone ? null : bossAt(s);
-    const boss = ring === null ? null : rollBoss(s.world, ring, conditions(s), { kompass: nebelOf(s).grenze === "kompass" });
-    return boss && WEGE_TEXT.kundeBoss.replace("{Wer}", boss.name).replace("{Zeichen}", cap(tells(s.world, boss.ring, boss.C).join(", ")) + ".");
+    const wer = ring === null ? null : rollBoss(s.world, ring, conditions(s), { kompass: nebelOf(s).grenze === "kompass" });
+    return wer && WEGE_TEXT.kundeBoss.replace("{Wer}", wer.name).replace("{Zeichen}", cap(tells(s.world, wer.ring, wer.C).join(", ")) + ".");
   };
 
   /** Someone at the wayside attacks: the usual fight, and on a win what the encounter promised. */
@@ -201,22 +218,28 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   const fight = (c: Creature, anlass: KampfAnlass, after: (done: Fight) => void, lohn?: () => string[]) => {
     if (fighting) return;
     fighting = true;
-    g.s.kampf = { ...anlass, saat: g.s.kampf?.saat ?? `${g.s.seed}:${g.s.time}` };
+    if (merkt) g.s.kampf = { ...anlass, saat: g.s.kampf?.saat ?? `${g.s.seed}:${g.s.time}` };
     g.save();
     ersterKampf(g, () => kaempfe(c, after, lohn));
   };
   const kaempfe = (c: Creature, after: (done: Fight) => void, lohn?: () => string[]) => {
     const s = g.s;
-    const f = startFight(s.world, c.ring, c, keeperHp, s.kampf?.saat ?? `${s.seed}:${s.time}`, { leben: lebenMax(s) - KAMPF.keeperHp, sammlung: gabe(s, "sammlung") + mut, stock: gabe(s, "stock"), flucht: gabe(s, "flucht") > 0 });
+    const f = startFight(s.world, c.ring, c, keeperHp, (merkt && s.kampf?.saat) || `${s.seed}:${s.time}`, { leben: lebenMax(s) - KAMPF.keeperHp, sammlung: gabe(s, "sammlung") + mut, stock: gabe(s, "stock"), flucht: gabe(s, "flucht") > 0 });
     mut = 0;
     const potions = s.potions.map((p) => toCombatPotion(s, p));
+    // Co-op: what the other keeper brews (or gives away) during the fight is there from the next turn on
+    nachschub = () => {
+      for (const p of s.potions) if (!potions.some((x) => x.id === p.id)) { potions.push(toCombatPotion(s, p)); g.toast(`Neu in deiner Tasche: ${p.name}.`, "win"); }
+      for (let i = potions.length - 1; i >= 0; i--) if (!s.potions.some((p) => p.id === potions[i]!.id)) potions.splice(i, 1);
+    };
     let booked = false;
     let blatt: ReturnType<typeof kampfBlatt> = null;
     // Everything the fight changed is booked and saved while its result still shows: a reload there forgets no wound and no page
     const book = (done: Fight) => {
       if (booked) return [];
       booked = true;
-      delete s.kampf;
+      if (merkt) delete s.kampf;
+      nachschub = null;
       const zeilen = [...afterFight(s, done), ...(done.outcome === "won" ? lohn?.() ?? [] : [])];
       if (done.outcome === "won") blatt = kampfBlatt(s);
       keeperHp = Math.max(1, done.keeper.hp);
@@ -281,12 +304,17 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   });
   game.scene.add("welt", WeltSzene, true, {
     g, app,
-    hooks: { onSpot, onFogStep, blocking: () => fighting || g.halte > 0 },
+    hooks: {
+      onSpot, onFogStep,
+      // In co-op the pages are counted together: only the one who has a page open stands still
+      blocking: () => fighting || (g.halte > 0 && (!HAELFTE || !!document.querySelector(".seite"))),
+    },
   });
   game.events.once("ready", () => {
     scene = game.scene.getScene("welt") as WeltSzene;
     // A save made out on the path goes on there (from its start), not in the village with a journey nobody walks
-    scene.events.once(Phaser.Scenes.Events.CREATE, () => { if (g.s.journey && !g.s.lost) { resume(); kampfWeiter(); } });
+    // (in co-op the left keeper takes it up; the right one starts in the village and may follow through the gate)
+    scene.events.once(Phaser.Scenes.Events.CREATE, () => { if (g.s.journey && !g.s.lost && HAELFTE !== 2) { resume(); kampfWeiter(); } });
     if (import.meta.env.DEV) (window as unknown as { szene: WeltSzene }).szene = scene; // Playwright checks
     // Dev only: ?pfadvorschau=<ring> shows a fog path right away, ?wetter=rain|storm|frost|mist sets today's weather, to look at the art (npm run dev)
     const vorschau = import.meta.env.DEV ? new URLSearchParams(location.search).get("pfadvorschau") : null;
@@ -294,6 +322,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
     if (wetter) g.s.weather = wetter as typeof g.s.weather;
     if (vorschau !== null) setTimeout(() => scene!.showPfad(`${g.s.seed}:vorschau`, Number(vorschau) || 1, "witness", "bog"), 200);
   });
+  g.aufPfad = () => sceneNow()?.mode === "pfad";
   /** The scene once Phaser has created it (null for the first frames after start). */
   const sceneNow = () => (scene ??= (game.scene.getScene("welt") as WeltSzene | null) ?? null) as WeltSzene;
 
@@ -307,6 +336,10 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
     reset() { sceneNow(); aufbruch(); scene!.showDorf(); },
     blocking: () => fighting,
     setMove(dx, dy) { const sc = sceneNow(); if (sc?.players.length) sc.virtual = { dx, dy }; },
+    szene: () => sceneNow(),
+    heim: () => { if (scene?.mode === "pfad" && !fighting) goHome(); },
+    nachschub: () => nachschub?.(),
+    amBoss: () => boss,
     useNearby() { const sc = sceneNow(); if (sc?.players.length) sc.useNearby(1); },
   };
 }

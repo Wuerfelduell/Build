@@ -4,6 +4,7 @@ import { RING_CURVES } from "../combat/werte.ts";
 import { STIL, attackName, balken, drinkCost, eigenart, fensterMult, throwCost, blowType, isMirroring, canAct, endRound, enemyPlan, enemyResolve, fightTells, intentOf, strikeBonus, judgeDefense, judgeTiming, makeZone, playerAct, potionAction, statusList, type Action, type Attack, type Fight, type PotionLike, type Telegraph, type Zeichen } from "../combat/fight.ts";
 import { button, empty, h, meter, row } from "./dom.ts";
 import { art, icon } from "./icons.ts";
+import { FIGUR, TASTE } from "../koop/partner.ts";
 import "./kampf-juice.css";
 import "./kampf-takt.css";
 
@@ -36,7 +37,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
   const root=h("div","kampf");
   root.style.setProperty("--buehne",`url("${BASE}art/kampf/buehne_${buehneFuer(f.creature)}.png")`);
   const foeImg=pix(kreaturBild(f.creature.id,0,false,f.creature.hp),f.creature.name);
-  const keeperImg=pix(`${BASE}art/figuren/hueter_unten_stand.png`,"Du");
+  const keeperImg=pix(`${BASE}art/figuren/${FIGUR}_unten_stand.png`,"Du");
   const kennt=!!localStorage.getItem("lw-kampf-zuege");
   f.lage.tasche=potions.map(p=>p.id);
   /** A picture that takes over from lurking for a moment (attack, change of form, healed). */
@@ -115,8 +116,8 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     let i=1;
     const step=()=>{
       if(closed)return;
-      if(i>n){keeperImg.src=f.keeper.hp<=0?`${BASE}art/figuren/hueter_fallen_03.png`:`${BASE}art/figuren/hueter_unten_stand.png`;return;}
-      keeperImg.src=`${BASE}art/figuren/hueter_${name}_0${i++}.png`;
+      if(i>n){keeperImg.src=f.keeper.hp<=0?`${BASE}art/figuren/${FIGUR}_fallen_03.png`:`${BASE}art/figuren/${FIGUR}_unten_stand.png`;return;}
+      keeperImg.src=`${BASE}art/figuren/${FIGUR}_${name}_0${i++}.png`;
       poseTimer=window.setTimeout(step,ms);
     };
     step();
@@ -206,21 +207,22 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     if(closed)return;
     if(f.outcome){finish();return;}
     busy=false;
-    const strike=button("Zuschlagen",()=>act({kind:"strike",grade:"miss"}),{cls:"primary"});strike.append(h("kbd","","Leertaste"));
+    const strike=button("Zuschlagen",()=>act({kind:"strike",grade:"miss"}),{cls:"primary"});strike.append(h("kbd","",TASTE.schlag));
     strike.title=`Ein Schlag im Takt. +${KAMPF.apPerStrike} Sammlung, +${KAMPF.apPerPerfect} bei genauem Treffer.`;
     // The very first fight stays plain: the two other moves join in round 3, marked as new
     const zuege=kennt||f.round>2;
     const schwungNein=canAct(f,{kind:"schwung",grade:"miss"});
     const schwung=button("Voller Schwung",()=>act({kind:"schwung",grade:"miss"}),{disabled:!!schwungNein,cls:"zug"});
-    schwung.append(h("kbd","","2"),h("span","small dim",`${KAMPF.schwung.cost} Sammlung · bringt es ins Wanken`));
+    schwung.append(h("kbd","zahl","2"),h("span","small dim",`${KAMPF.schwung.cost} Sammlung · bringt es ins Wanken`));
     schwung.title=schwungNein??`Mit beiden Händen: ${KAMPF.schwung.dmg.good} Schaden, genau ${KAMPF.schwung.dmg.perfect}. Bricht Krusten, nimmt ihm gesammelte Kraft und einen Schlag. Die Marke läuft schneller.`;
     const wappnen=button("Wappnen",()=>act({kind:"wappnen"}),{cls:"zug"});
-    wappnen.append(h("kbd","","3"),h("span","small dim",`+${KAMPF.wappnen.ap} Sammlung · leichter abwehren`));
+    wappnen.append(h("kbd","zahl","3"),h("span","small dim",`+${KAMPF.wappnen.ap} Sammlung · leichter abwehren`));
     wappnen.title="Kein Schlag von dir. Ausweichen und Parieren sind diese Runde leichter, und was trifft, trifft nur halb.";
     if(!kennt)for(const b of [schwung,wappnen])b.classList.add("neu");
     const flee=button("Zurück auf den Pfad",()=>act({kind:"flee"}));
     // Known effects first, then bottles with a sign, the träge ones last
     const rank=(p:PotionView)=>p.known&&p.effect?0:p.effect?1:2;
+    f.lage.tasche=potions.map(p=>p.id); // co-op: the other keeper may have brewed one since
     const usable=potions.filter(p=>!f.spent.includes(p.id)).sort((a,b)=>rank(a)-rank(b));
     const choices=h("div","fight-potions");
     // Equal bottles share one button
@@ -241,7 +243,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
       pair.title = "Gebraut in: "+vesselById(vessel).name;
       taste.push(()=>{if(!why)act(a);});
       b.append(pair,h("strong","",p.name+" "+verb+(gleiche.length>1?` × ${gleiche.length}`:"")),h("span","sr-only",pair.title),h("span","small dim",`${cost} Sammlung${p.known&&p.effect?" · "+(EFFECTS[p.effect as keyof typeof EFFECTS]?.name??""):""}${why?" · "+why:""}`),...(weiss?[h("span","small potion-weiss",(weiss.gestalt===f.creature.phase?"Eben: ":"In seiner vorigen Gestalt: ")+weiss.text)]:p.seen?[h("span","small dim potion-seen",p.seen)]:[]));
-      if(taste.length<=6)b.append(h("kbd","potion-taste",String(taste.length+3)));
+      if(taste.length<=6)b.append(h("kbd","potion-taste zahl",String(taste.length+3)));
       choices.append(b);
     }
     display(h("h3","","Dein Zug"),h("div","zuege",strike,...(zuege?[schwung,wappnen]:[]),flee),h("h4","","Fläschchen"),usable.length?choices:empty("Keine Fläschchen dabei."));
@@ -277,7 +279,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
       if(grade==="perfect"||grade==="meister")ruck(box,"genau");
       delay=window.setTimeout(()=>then(grade),180);
     }
-    display(h("h3","",art==="schwung"?"Voller Schwung: triff die helle Mitte":dur<QTE.dur?"Der Stock rutscht: triff die helle Mitte":wandert?"Das Feld wandert: triff die helle Mitte":"Triff die helle Mitte"),qte,h("p","small dim","Drück die Leertaste oder tipp auf den Balken, wenn die Marke das helle Feld erreicht."),hit);
+    display(h("h3","",art==="schwung"?"Voller Schwung: triff die helle Mitte":dur<QTE.dur?"Der Stock rutscht: triff die helle Mitte":wandert?"Das Feld wandert: triff die helle Mitte":"Triff die helle Mitte"),qte,h("p","small dim",`Drück ${TASTE.schlag==="Enter"?"Enter":"die Leertaste"} oder tipp auf den Balken, wenn die Marke das helle Feld erreicht.`),hit);
     qte.addEventListener("pointerdown",e=>{e.preventDefault();stop();});
     focus(hit);t0=uhr(true);
     keys=e=>{if(e.key===" "){stopKey(e);stop();}};
@@ -307,8 +309,8 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     const fenster=fensterMult(f);
     if(fenster>1)ringWrap.classList.add("gewappnet");
     const pips=h("div","schlag-pips",...attacks.map(a=>h("span",a.unparryable?"schwer":a.kind==="echo"?"echo":"")));
-    const parry=button("Parieren",()=>press("parry"),{cls:"defense-button"});parry.append(h("kbd","","F"));
-    const dodge=button("Ausweichen",()=>press("dodge"),{cls:"defense-button"});dodge.append(h("kbd","","Leertaste"));
+    const parry=button("Parieren",()=>press("parry"),{cls:"defense-button"});parry.append(h("kbd","",TASTE.parade));
+    const dodge=button("Ausweichen",()=>press("dodge"),{cls:"defense-button"});dodge.append(h("kbd","",TASTE.schlag));
     parry.addEventListener("pointerdown",e=>{e.preventDefault();press("parry");});
     dodge.addEventListener("pointerdown",e=>{e.preventDefault();press("dodge");});
     const result=h("p","defense-result","");

@@ -34,7 +34,7 @@ function buehne() {
   // Whoever a scene calls is there at once
   const geh = () => { for (const n of leute) if (n.szene) { n.sprite.x = (n.szene.x + 0.5) * TILE; n.sprite.y = (n.szene.y + 0.8) * TILE; } };
   const bei = (o: string) => { const p = orte.get(o)!; return { x: (p.x + 0.5) * TILE, y: (p.y + 1) * TILE }; };
-  const lauf = (sek: number, keeper: { x: number; y: number }, still = false) => { for (let t = 0; t < sek; t += 0.1) { d.update(0.1, s, c, dorf as never, keeper, still); geh(); } };
+  const lauf = (sek: number, keeper: { x: number; y: number }, still = false) => { for (let t = 0; t < sek; t += 0.1) { d.update(0.1, s, c, dorf as never, [keeper], still); geh(); } };
   return { s, d, leute, texte, gehoert, bei, lauf, orte };
 }
 /** A place where a scene can play on the first day. */
@@ -79,6 +79,14 @@ describe("Dorfszenen in der Welt", () => {
     const n = b.texte.length;
     b.lauf(60, b.bei(ort), true);
     expect(b.texte.length).toBe(n);
+  });
+  it("co-op: the other half shows the same lines and books nothing", () => {
+    const b = buehne(), andere = buehne();
+    for (let i = 0; i < 900; i++) { b.lauf(0.1, b.bei(ort)); andere.d.folge(b.d, andere.leute, false); }
+    expect(b.texte.length).toBeGreaterThan(0);
+    expect(andere.texte).toEqual(b.texte);
+    expect(szenenStand(andere.s)).toBeUndefined();
+    expect(andere.gehoert).toEqual([]);
   });
   it("nobody lost takes part, and someone lost in the middle ends it", () => {
     const b = buehne();

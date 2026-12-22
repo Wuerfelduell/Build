@@ -13,6 +13,7 @@ import type { RunState } from "../game/run.ts";
 import { MEISTER_SCHRITTE, meisterErledigt, meisterFertig } from "../game/meisterschritte.ts";
 import { istNeu, nachtWichtig } from "../game/einfuehrung.ts";
 import { button, h } from "./dom.ts";
+import { tastenText } from "../koop/partner.ts";
 import type { Game } from "./app.ts";
 import { holzschnitt } from "./holzschnitt.ts";
 
@@ -66,7 +67,9 @@ export class Leitfaden {
 
   render() {
     const s = this.g.s;
-    const step = naechsterSchritt(s, this.g.c, this.g.where), nacht = nachtWichtig(s) && !s.journey; // out on a path only the path matters
+    // Co-op: whoever stayed at home gets the next step at home, not the way to the other one's destination
+    const lage = s.journey && this.g.aufPfad?.() === false ? { ...s, journey: null } : s;
+    const step = naechsterSchritt(lage, this.g.c, this.g.where), nacht = nachtWichtig(s) && !lage.journey; // out on a path only the path matters
     this.g.schrittOrt = step.ort;
     const v = nachtVorschau(s);
     const sign = v.delta > 0 ? `+${v.delta}` : String(v.delta);
@@ -83,7 +86,7 @@ export class Leitfaden {
     if (this.folded) { this.box.replaceChildren(h("div", "lf-head", fold, nacht ? night : h("span", "lf-ziel", step.kurz))); return; }
     this.box.replaceChildren(
       h("div", "lf-head", h("span", "lf-ziel", step.kurz), fold),
-      h("p", "lf-tipp", ohneTasten(step.tipp)),
+      h("p", "lf-tipp", tastenText(ohneTasten(step.tipp))),
       nacht ? h("p", "lf-ring dim small", step.ziel) : "",
       nacht ? night : "",
       this.schritte() ?? "",
