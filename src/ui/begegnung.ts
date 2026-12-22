@@ -29,10 +29,11 @@ export function begegnungsSeite(o: BegegnungUi) {
   const kopf = h("header", "bg-kopf", bild, h("h2", "", b.titel));
   let taste: (n: number) => void = () => {};
   const keys = (e: KeyboardEvent) => {
-    if (e.repeat) return;
-    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); taste(-1); return; }
+    // The help can lie on top of this page: then the keys are its own
+    if (e.repeat || [...document.querySelectorAll(".seite")].at(-1) !== root) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); taste(-1); return; }
     const n = Number(e.key);
-    if (n >= 1 && n <= 9) { e.preventDefault(); e.stopPropagation(); taste(n - 1); }
+    if (n >= 1 && n <= 9) { e.preventDefault(); e.stopImmediatePropagation(); taste(n - 1); }
   };
   window.addEventListener("keydown", keys, true);
 
