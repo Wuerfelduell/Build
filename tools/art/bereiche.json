@@ -284,5 +284,12 @@
         "rand": false
       }
     }
+  },
+  "holzschnitte": {
+    "ziel": "public/art/holzschnitte",
+    "umriss": false,
+    "rand": false,
+    "alpha": false,
+    "farben": 4
   }
 }

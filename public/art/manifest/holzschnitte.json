@@ -1,0 +1,44 @@
+[
+  {
+    "datei": "holz_r0-kerzen.png",
+    "schluessel": "holz:r0-kerzen",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r2-sieb.png",
+    "schluessel": "holz:r2-sieb",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r4-kette.png",
+    "schluessel": "holz:r4-kette",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_sieg-morgen.png",
+    "schluessel": "holz:sieg-morgen",
+    "b": 128,
+    "h": 80,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_traum-02.png",
+    "schluessel": "holz:traum-02",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_traum-40.png",
+    "schluessel": "holz:traum-40",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  }
+]
