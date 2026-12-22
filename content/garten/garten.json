@@ -86,10 +86,10 @@
  },
  "bestellung": [
   "„{n}× {Ding}, bis Tag {bis}. Frag nicht, für wen.“",
-  "„Einer am Tor hat nach {Ding} gefragt. {n} Stück, bis Tag {bis}. Er hat im Voraus bezahlt.“",
-  "„Die Kiste für {Ding} ist leer. {n}× brauche ich, bis Tag {bis}.“",
+  "„{Ding}, {n} Stück, bis Tag {bis}. Einer am Tor hat danach gefragt. Er hat im Voraus bezahlt.“",
+  "„{Ding}: die Kiste ist leer. {n}× brauche ich, bis Tag {bis}.“",
   "„{n}× {Ding}. Bis Tag {bis}, danach ist der Fuhrmann weg. Wenn er weg kommt.“",
   "„Für die Kapelle: {n}× {Ding}, bis Tag {bis}. Der Mesner sagt nicht, wozu.“",
-  "„Ich zahle gut für {Ding}. {n} Stück. Tag {bis}, nicht später.“"
+  "„{Ding}, {n} Stück. Ich zahle gut. Tag {bis}, nicht später.“"
  ]
 }

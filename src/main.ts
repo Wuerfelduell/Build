@@ -13,6 +13,7 @@ import { startWorld, type WorldView } from "./world/index.ts";
 import { Leitfaden, morgenBericht, willkommen } from "./ui/leitfaden.ts";
 import { pruefeSchritte } from "./game/einstieg.ts";
 import { pruefeMeister } from "./game/meisterschritte.ts";
+import { Meldungen } from "./ui/meldungen.ts";
 import { titelbild } from "./ui/titel.ts";
 import "./ui/werkstatt-ui.css"; // layout of the skin, loaded after every module's own CSS
 import "./ui/grimoire.css"; // the grimoire look on top (leather, paper, ink) on the shared pixel grid
@@ -24,28 +25,9 @@ import { ereignisSeite, ereignisWartet } from "./ui/ereignis.ts";
 import { besuch, nachtRuf, nachtZeichen, pruefeFaeden, verlustStimme } from "./game/gespraech.ts";
 
 const loader = document.getElementById("laden")!;
-const toastBox = document.getElementById("toast")!;
 
-function toast(text: string, kind: LogEntry["kind"] = "info") {
-  const d = document.createElement("div");
-  d.textContent = text;
-  d.dataset.kind = kind;
-  // Codex event signs (public/art/effekte/ereignis_*): what kind of news this is, four frames cycling in CSS
-  const ereignis = ({ win: "erkenntnis", fog: "nebelstoss", danger: "verlust" } as Record<string, string>)[kind];
-  if (ereignis) {
-    const span = document.createElement("span");
-    span.className = "ereignis-anim";
-    for (let i = 1; i <= 4; i++) {
-      const img = document.createElement("img");
-      img.src = `${import.meta.env.BASE_URL}art/effekte/ereignis_${ereignis}_0${i}.png`;
-      img.alt = "";
-      span.append(img);
-    }
-    d.prepend(span);
-  }
-  toastBox.appendChild(d);
-  setTimeout(() => d.remove(), 4500);
-}
+const meldungen = new Meldungen(document.getElementById("toast")!);
+const toast = (text: string, kind: LogEntry["kind"] = "info") => meldungen.zeige(text, kind);
 
 function freshSeed(): string {
   const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ";
@@ -116,6 +98,7 @@ async function boot() {
     },
     newRun: async () => {
       clearRun();
+      meldungen.leere();
       g.s = await makeRun(content);
       lostShown = false;
       nachtGezeigt = 0;

@@ -192,7 +192,7 @@ function anwenden(s: RunState, c: GameContent, folgen: readonly Folge[], key: st
       const m = rng.pick(auswahl);
       const n = begrenze("saat" in f ? f.saat : f.menge, W.gabe);
       s.stock[m.id] = (s.stock[m.id] ?? 0) + n;
-      zeilen.push(`${"saat" in f ? "Saat von " : ""}${m.name} +${n}`);
+      zeilen.push(`${"saat" in f ? "Saat: " : ""}${m.name} +${n}`);
     }
   }
   return zeilen;

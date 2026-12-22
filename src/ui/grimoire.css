@@ -425,3 +425,5 @@ body:has(#panel:not([hidden])) #toast {left:auto;right:calc(var(--u) * 12);botto
   #panel .subtabs {display:grid;grid-template-columns:repeat(4,auto)}
   #panel .subtabs button {min-width:0;padding:0 var(--u);font-size:calc(var(--t) * 5.5)}
 }
+/* The morning report is long on some days: its button stays in reach at the lower edge */
+.seite.morgen .seite-page>button.primary {position:sticky;bottom:0;z-index:1}

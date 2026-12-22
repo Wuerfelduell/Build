@@ -55,7 +55,7 @@ export function arrive(s: RunState, c: GameContent): string {
   if (r.journey.task === "fetch_material") {
     const m = stream(s.seed, `fund-ziel-${ar.id}`).pick(ringMaterials(s, j.ring, r.journey.materialTag));
     s.stock[m.id] = (s.stock[m.id] ?? 0) + 3;
-    extra = ` Du nimmst ${matName(s, m.id)} mit (3).`;
+    extra = ` Du nimmst etwas mit: ${matName(s, m.id)} (3).`;
   }
   log(s, `${r.journey.atDestination}${extra}`, "voice");
   s.achievements.push("journey");
