@@ -174,6 +174,7 @@ async function boot() {
   let last = performance.now();
   let saveTimer = 0;
   let renderTimer = 0;
+  let ruhe = 0;
   let warm = "";
   const schritt = (now: number) => {
     // After a start and after a ring opened: the heavy sums for this ring now, behind the title or the morning report
@@ -210,11 +211,15 @@ async function boot() {
       nachtGezeigt = g.s.nacht.day;
       morgenBericht(g, g.s.nacht);
     }
-    // An event in the village (every two or three days): only when the keeper is at home with empty hands
+    // An event in the village (every two or three days): only at home with empty hands, after a few quiet seconds
     else if (!g.paused && !g.halte && !g.s.lost && !g.s.journey && !app.isOpen() && !view?.blocking() && !document.querySelector(".seite,.titel,.kampf,.lost")) {
-      pruefeEreignis(g.s, content);
-      if (ereignisWartet(g)) ereignisSeite(g, () => { app.renderHud(); app.render(); });
-    }
+      ruhe += dt;
+      if (ruhe > 4) {
+        ruhe = 0;
+        pruefeEreignis(g.s, content);
+        if (ereignisWartet(g)) ereignisSeite(g, () => { app.renderHud(); app.render(); });
+      }
+    } else ruhe = 0;
     harvestAchievements();
     renderTimer += dt;
     if (renderTimer > 0.5) { renderTimer = 0; app.renderHud(); leitfaden.render(); }

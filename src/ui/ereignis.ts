@@ -3,6 +3,7 @@
 // book of requests (Q) and asks again the next morning, so there is time to brew what an answer needs.
 import "./ereignis.css";
 import { antworten, entscheide, offenesEreignis, type Wahl } from "../game/ereignisse.ts";
+import { EFFECTS, type EffectId } from "../magic/index.ts";
 import { day, villagerOf } from "../game/run.ts";
 import type { Game } from "./app.ts";
 import { button, card, h } from "./dom.ts";
@@ -15,6 +16,12 @@ const ORT: Record<string, string> = {
 };
 const ZEIT: Record<string, string> = { dawn: "im Morgengrauen", day: "am Tag", dusk: "in der Dämmerung", night: "in der Nacht" };
 const slug = (w: string) => (w.startsWith("bewohner:") ? w : `bewohner:${w}`);
+
+/** What an answer costs. A flask is named by what it must do, like in a request: which sign that is stays the puzzle. */
+function preis(w: Wahl, warum: string): string {
+  const b = w.braucht, wirkung = b?.wirkung ? `Fläschchen: ${EFFECTS[b.wirkung as EffectId]?.name ?? b.wirkung}` : "";
+  return wirkung ? (warum ? `${wirkung} (fehlt)` : wirkung) : warum || (b?.muenzen ? `${b.muenzen} ${b.muenzen === 1 ? "Münze" : "Münzen"}` : "");
+}
 
 /** The event put off, and the day it was: it opens by itself again from the next day on. */
 let vertagt: { id: string; tag: number } | null = null;
@@ -49,7 +56,7 @@ export function ereignisSeite(g: Game, danach?: () => void) {
     const liste = antworten(s, g.c, e);
     const knoepfe = liste.map(({ wahl, offen, warum }, i) => {
       const b = button("", () => nimm(wahl), { disabled: !offen, key: `wahl-${wahl.id}` });
-      b.append(h("span", "", `${i + 1}. ${wahl.text}`), warum || wahl.braucht?.muenzen ? h("span", "bg-preis", warum || `${wahl.braucht!.muenzen} Münzen`) : "");
+      b.append(h("span", "", `${i + 1}. ${wahl.text}`), h("span", "bg-preis", preis(wahl, warum)));
       return b;
     });
     taste = (n) => { if (n === 0) spaeter(); else if (liste[n - 1]?.offen) nimm(liste[n - 1]!.wahl); };
