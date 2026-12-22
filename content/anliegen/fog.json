@@ -545,7 +545,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "house_lost",
-      "text": "Der letzte Stich sitzt. Der Nebel zieht den Laden wie eine Tasche zu und nimmt ihn samt den sechs Gewichten mit."
+      "text": "Der letzte Stich sitzt. Der Nebel zieht den Laden wie eine Tasche zu und nimmt ihn samt den sechs Gewichten mit.",
+      "house": ["bewohner:ottilie-brandauer"]
     },
     "outcomes": {
       "ward": "Der Faden weicht vor der Wand aus. Am nächsten Tag steht ein hübsch umsäumter Erdfleck neben dem Laden. Ottilie tritt nie hinein.",
@@ -656,7 +657,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Josts Beine rennen los, als er über den Zaun steigt. Er liegt bis zum Morgen mit einem ausgerenkten Knie zwischen den Latten."
+      "text": "Josts Beine rennen los, als er über den Zaun steigt. Er liegt bis zum Morgen mit einem ausgerenkten Knie zwischen den Latten.",
+      "hurt": ["bewohner:jost-imhof"]
     },
     "outcomes": {
       "sever": "Die blauen Fäden schnellen zurück in den Graben. Jost muss beide Beine erst daran erinnern, wie man aufsteht. Den Heimweg kennen sie allein.",
@@ -940,7 +942,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Die Flut schlägt Wendelin gegen den Bootsboden. Er kommt mit einer blutigen Stirn hoch und ringt im knietiefen Gras nach Luft."
+      "text": "Die Flut schlägt Wendelin gegen den Bootsboden. Er kommt mit einer blutigen Stirn hoch und ringt im knietiefen Gras nach Luft.",
+      "hurt": ["bewohner:wendelin-faehr"]
     },
     "outcomes": {
       "ward": "Über dem Kahn bleibt eine Kuppel Luft. Wendelin streckt eine Angel nach oben. Den ersten Fisch muss er vom Kapellendach holen.",

@@ -100,8 +100,9 @@ export type Request = {
   journey?: Journey;
   /** Days until it is too late; null = no deadline. */
   deadlineDays: number | null;
-  /** gone (optional): who the text says has vanished; they really leave the village then (src/game/fort.ts). */
-  ifIgnored: { consequence: (typeof CONSEQUENCES)[number]; text: string; gone?: string[] };
+  /** Optional, who the text means: gone = has vanished and really leaves (src/game/fort.ts); hurt = is injured,
+   *  house = has lost the roof over their head (src/game/folgen.ts). */
+  ifIgnored: { consequence: (typeof CONSEQUENCES)[number]; text: string; gone?: string[]; hurt?: string[]; house?: string[] };
   /** Per effect from needs.anyOf: what happens after a delivery with that effect. Different effect, different story. */
   outcomes: Partial<Record<Effect, string>>;
   reward: { kind: (typeof REWARD_KINDS)[number]; amount: number };
@@ -306,7 +307,7 @@ export function parseRequest(x: unknown, issues: Issue[], path: string): Request
   if (o === null) return null;
   const before = issues.length;
   const needs = obj(at(c, "needs"), o.needs, ["anyOf", "minPotency"], ["form"]) ?? {};
-  const ign = obj(at(c, "ifIgnored"), o.ifIgnored, ["consequence", "text"], ["gone"]) ?? {};
+  const ign = obj(at(c, "ifIgnored"), o.ifIgnored, ["consequence", "text"], ["gone", "hurt", "house"]) ?? {};
   const rew = obj(at(c, "reward"), o.reward, ["kind", "amount"]) ?? {};
   const ask = obj(at(c, "askers"), o.askers, [], ["villagers", "trades", "minAge", "maxAge"]) ?? {};
   const outcomesRaw = isObj(o.outcomes) ? o.outcomes : (fail(at(c, "outcomes"), "Objekt erwartet"), {});
@@ -325,7 +326,8 @@ export function parseRequest(x: unknown, issues: Issue[], path: string): Request
     },
     constraints: arr(at(c, "constraints"), o.constraints, parseConstraint),
     deadlineDays: o.deadlineDays === null ? null : int(at(c, "deadlineDays"), o.deadlineDays, 1, 30),
-    ifIgnored: { consequence: oneOf(at(c, "ifIgnored.consequence"), ign.consequence, CONSEQUENCES), text: text(at(c, "ifIgnored.text"), ign.text), ...(ign.gone !== undefined ? { gone: arr(at(c, "ifIgnored.gone"), ign.gone, villagerRef, 1) } : {}) },
+    ifIgnored: { consequence: oneOf(at(c, "ifIgnored.consequence"), ign.consequence, CONSEQUENCES), text: text(at(c, "ifIgnored.text"), ign.text), ...(ign.gone !== undefined ? { gone: arr(at(c, "ifIgnored.gone"), ign.gone, villagerRef, 1) } : {}),
+      ...(ign.hurt !== undefined ? { hurt: arr(at(c, "ifIgnored.hurt"), ign.hurt, villagerRef, 1) } : {}), ...(ign.house !== undefined ? { house: arr(at(c, "ifIgnored.house"), ign.house, villagerRef, 1) } : {}) },
     outcomes,
     reward: { kind: oneOf(at(c, "reward.kind"), rew.kind, REWARD_KINDS), amount: int(at(c, "reward.amount"), rew.amount, 1, 99) },
     askers: {

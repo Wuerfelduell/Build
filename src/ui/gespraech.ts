@@ -31,7 +31,7 @@ export class Gespraech {
     const def = this.wer ? villagerOf(c, this.wer) : undefined;
     const vs = this.wer ? s.villagers.find((x) => x.id === this.wer) : undefined;
     if (!def || !vs || vs.lost) return h("section", "gespraech", heading("Gespräch"), empty("Hier ist niemand mehr."));
-    const does = gerufen(s, def.id) ? "schläft im Gehen, auf dem Weg zum Nebelrand" : whereAt(def, TIME[phase(s)]).does;
+    const does = gerufen(s, def.id) ? "schläft im Gehen, auf dem Weg zum Nebelrand" : vs.wunde ? "liegt verletzt im Bett" : whereAt(def, TIME[phase(s)]).does;
     const kopf = card(
       h("div", "person-head", bildnis(def.id, def as { sex?: string; age?: number }), h("div", "", h("h3", "", def.name), h("span", "dim", def.trade)),
         h("span", "small vertrauen", vertrauenWort(vs.trust))),
@@ -77,6 +77,7 @@ export function chronikBuch(v: View): HTMLElement {
         e.lost ? h("p", "small dim", e.fort ? "Fort im Nebel, weil niemand geholfen hat. Vielleicht findet jemand von dort zurück." : "Der Nebel hat dieses Haus genommen. Du weißt nicht mehr genau, wer hier gewohnt hat.") : meter(e.trust + 100, 200, "trust-meter", "Vertrauen"),
       );
       if (e.lost) { node.classList.add("vergessen"); return node; }
+      for (const x of e.not) node.append(h("p", "small danger", x));
       if (e.ganz) node.append(h("p", "small hilft", "Ganz erzählt."));
       if (e.gabe) node.append(h("p", "small hilft", `Hat etwas für dich. Rede mit ${e.name.split(" ")[0]}.`));
       const known = e.geheimnisse.filter((x) => x.known);

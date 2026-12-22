@@ -34,7 +34,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Am vierten Morgen ist die Graue im Stall und Kaspar nicht. Man findet ihn am Rand, schlafend, das Gesicht im Gras. Er weiß nicht, wie er hingekommen ist, und er riecht nach nassem Fell."
+      "text": "Am vierten Morgen ist die Graue im Stall und Kaspar nicht. Man findet ihn am Rand, schlafend, das Gesicht im Gras. Er weiß nicht, wie er hingekommen ist, und er riecht nach nassem Fell.",
+      "hurt": ["bewohner:kaspar-imhof"]
     },
     "outcomes": {
       "reveal": "Im Licht der ersten Stunde sieht man es: Die Graue ist zwei. Die echte steht mager und nass hinter der anderen, die sich in ihr Fell gelegt hat. Kaspar schreit. Dann nimmt er die nasse mit heim.",
@@ -109,7 +110,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Kaspar pfeift in der vierten Nacht. Zwei Ziegen kommen. Am Morgen hat er keinen Schatten mehr, und er lacht darüber, und das ist das Schlimmste daran."
+      "text": "Kaspar pfeift in der vierten Nacht. Zwei Ziegen kommen. Am Morgen hat er keinen Schatten mehr, und er lacht darüber, und das ist das Schlimmste daran.",
+      "hurt": ["bewohner:kaspar-imhof"]
     },
     "outcomes": {
       "lure": "Die trockene Graue folgt dir bis ans Tor und bleibt dort stehen. Kaspar geht hin und sagt ihr den Namen zurück. Sie dreht um und geht in den Nebel, langsam, und sein Schatten bleibt bei ihm.",
@@ -204,7 +206,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Walburga stemmt sich ins Seil, bis ihr die Schulter aus dem Gelenk springt. Oben kaut der Ochs an einem Sparren."
+      "text": "Walburga stemmt sich ins Seil, bis ihr die Schulter aus dem Gelenk springt. Oben kaut der Ochs an einem Sparren.",
+      "hurt": ["bewohner:walburga-imhof"]
     },
     "outcomes": {
       "anchor": "Der Ochs steht satt auf allen vieren. An der Stelle sinken die Hufe jeden Tag tiefer ein. Walburga legt Bretter nach.",

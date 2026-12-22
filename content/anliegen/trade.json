@@ -408,7 +408,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Die Fingerknöchel knacken der Reihe nach. Leonhard führt den Hammer links und trifft nur jeden zweiten Nagel."
+      "text": "Die Fingerknöchel knacken der Reihe nach. Leonhard führt den Hammer links und trifft nur jeden zweiten Nagel.",
+      "hurt": ["bewohner:leonhard-eisele"]
     },
     "outcomes": {
       "mend": "Die gequetschten Finger werden gerade. Mit der freien Hand schlägt Leonhard den hundertsten Nagel. Der Handschuh steckt ihn ein und kriecht vom Tisch.",
@@ -611,7 +612,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "house_lost",
-      "text": "Der Käufer fährt mit dem Schuppen davon. In Josts Hand liegt noch der Schlüssel. Als er ihn umdreht, bellt der alte Hofhund irgendwo zwischen den Brettern."
+      "text": "Der Käufer fährt mit dem Schuppen davon. In Josts Hand liegt noch der Schlüssel. Als er ihn umdreht, bellt der alte Hofhund irgendwo zwischen den Brettern.",
+      "house": ["bewohner:jost-imhof"]
     },
     "outcomes": {
       "anchor": "Die Pfosten stehen fest. Der Käufer zerrt so lange an den Zügeln, bis er mit dem leeren Karren dasteht. Die Tür geht jetzt nach beiden Seiten auf.",
@@ -668,7 +670,8 @@
     "deadlineDays": 6,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Ottilie zieht mit beiden Händen am Ärmel. Die Haut geht bis zum Ellenbogen mit. Zum Zuknöpfen holt sie Gerlinde."
+      "text": "Ottilie zieht mit beiden Händen am Ärmel. Die Haut geht bis zum Ellenbogen mit. Zum Zuknöpfen holt sie Gerlinde.",
+      "hurt": ["bewohner:ottilie-brandauer"]
     },
     "outcomes": {
       "open": "Die Naht springt auf, das alte Hemd fällt ab. In der Tasche des neuen liegt eine Rechnung über sechs Ellen Haut. Ottilie steckt sie dem Boten unters Hemd.",
@@ -880,7 +883,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "house_lost",
-      "text": "Der letzte Tisch gleitet aus der Schänke. Die Wände folgen ihm wie vier eilige Kellner. Gerlinde steht mit einem Tablett voll Krüge im Gras."
+      "text": "Der letzte Tisch gleitet aus der Schänke. Die Wände folgen ihm wie vier eilige Kellner. Gerlinde steht mit einem Tablett voll Krüge im Gras.",
+      "house": ["bewohner:gerlinde-haas"]
     },
     "outcomes": {
       "silence": "Beim dritten Aufruf bewegt der Ausrufer bloß den Mund. Die Möbel rücken zurück. Gerlinde führt die ganze Woche eine Schänke ohne Namen.",

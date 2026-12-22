@@ -93,7 +93,8 @@
     "deadlineDays": 3,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "In der dritten Nacht macht Kunigunde den Ofen auf. Am Morgen hat sie Brandblasen an beiden Händen, und der Ofen ist kalt. Sie riecht seitdem nichts mehr."
+      "text": "In der dritten Nacht macht Kunigunde den Ofen auf. Am Morgen hat sie Brandblasen an beiden Händen, und der Ofen ist kalt. Sie riecht seitdem nichts mehr.",
+      "hurt": ["bewohner:kunigunde-pfister"]
     },
     "outcomes": {
       "ward": "Das Kratzen hört auf, der Ofen bleibt kalt und leer. Kunigunde legt weiter jede Nacht ein kleines Brot hinein. Es bleibt liegen. Sie weint jedes Mal ein bisschen, wenn sie es morgens wegwirft.",
@@ -379,7 +380,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Leonhard nimmt den Krug mit beiden Händen. Zwei feine Schnitte laufen quer über die Handballen. Gerlinde hält ihm den Krug an den Mund."
+      "text": "Leonhard nimmt den Krug mit beiden Händen. Zwei feine Schnitte laufen quer über die Handballen. Gerlinde hält ihm den Krug an den Mund.",
+      "hurt": ["bewohner:leonhard-eisele"]
     },
     "outcomes": {
       "mend": "Die Griffe werden rund und glatt. Der Schleifer fährt prüfend über die Schneide seines Messers. Die hat jetzt die Breite eines Hammerstiels.",
@@ -630,7 +632,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Mitten im Schlag nickt Leonhard ein. Das heiße Eisen landet auf dem Schurz und brennt ihm einen schmalen Strich ins Bein."
+      "text": "Mitten im Schlag nickt Leonhard ein. Das heiße Eisen landet auf dem Schurz und brennt ihm einen schmalen Strich ins Bein.",
+      "hurt": ["bewohner:leonhard-eisele"]
     },
     "outcomes": {
       "quicken": "Der Wächter ist hellwach und läuft seine Runde. Leonhard schlägt mühelos bis zum Morgen durch. Beim Frühstück schlafen beide über derselben Schüssel ein.",

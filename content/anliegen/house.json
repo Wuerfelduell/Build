@@ -40,7 +40,8 @@
     "deadlineDays": 3,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "In der dritten Nacht macht Leonhard die Kammertür auf, um nachzusehen. Am Morgen sitzt er auf der Schwelle und schlägt Nägel hinein, mit der bloßen Hand. Er hört jetzt gar nichts mehr."
+      "text": "In der dritten Nacht macht Leonhard die Kammertür auf, um nachzusehen. Am Morgen sitzt er auf der Schwelle und schlägt Nägel hinein, mit der bloßen Hand. Er hört jetzt gar nichts mehr.",
+      "hurt": ["bewohner:leonhard-eisele"]
     },
     "outcomes": {
       "seal": "Die Tür bleibt zu, und das Klopfen auch, bis auf einmal, ganz am Morgen, leise wie ein Abschied. Leonhard schlägt trotzdem jede Nacht weiter seinen Nagel.",
@@ -183,7 +184,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Leonhard geht am fünften Tag selbst hinaus, ohne Pfad. Man findet ihn am Abend am Tor, mit Rost unter den Fingernägeln, und er spricht seitdem nur noch flüsternd."
+      "text": "Leonhard geht am fünften Tag selbst hinaus, ohne Pfad. Man findet ihn am Abend am Tor, mit Rost unter den Fingernägeln, und er spricht seitdem nur noch flüsternd.",
+      "hurt": ["bewohner:leonhard-eisele"]
     },
     "outcomes": {
       "quicken": "Vroni wird warm, ihre Wangen bekommen Farbe, und sie isst bei Kunigunde ein ganzes Brot. Sie wohnt jetzt in der Schmiede. Leonhard schläft im Stall und schlägt keinen einzigen Nagel mehr.",
@@ -233,7 +235,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Ottilie vertritt sich den Fuß. Vom Schemel aus reicht sie nur bis zum zweiten Regal. Die Preise darüber setzt sie aus dem Kopf an."
+      "text": "Ottilie vertritt sich den Fuß. Vom Schemel aus reicht sie nur bis zum zweiten Regal. Die Preise darüber setzt sie aus dem Kopf an.",
+      "hurt": ["bewohner:ottilie-brandauer"]
     },
     "outcomes": {
       "mend": "Ein Brett wächst aus der Wand in die Lücke. Ottilie probiert es mit dem kranken Knie zuerst. Das Brett knackt genau wie das Knie.",
@@ -370,7 +373,8 @@
     "deadlineDays": 3,
     "ifIgnored": {
       "consequence": "house_lost",
-      "text": "Der First bricht brennend in die Esse. Leonhard trägt den Amboss auf die Gasse. Für die Zange geht er noch einmal hinein, dann fällt die Wand."
+      "text": "Der First bricht brennend in die Esse. Leonhard trägt den Amboss auf die Gasse. Für die Zange geht er noch einmal hinein, dann fällt die Wand.",
+      "house": ["bewohner:leonhard-eisele"]
     },
     "outcomes": {
       "ward": "Die Funken prallen am Sparren ab und landen ordentlich im Löscheimer. Das Wasser kocht. Leonhard wäscht zum ersten Mal die Schürze.",
@@ -459,7 +463,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "house_lost",
-      "text": "Die letzte Diele rutscht ab. Der Laden steht jetzt unten am Randhof. Ottilie stellt sich mit ihrer Kasse auf den leeren Platz und wartet auf Kundschaft."
+      "text": "Die letzte Diele rutscht ab. Der Laden steht jetzt unten am Randhof. Ottilie stellt sich mit ihrer Kasse auf den leeren Platz und wartet auf Kundschaft.",
+      "house": ["bewohner:ottilie-brandauer"]
     },
     "outcomes": {
       "seal": "Am unteren Absatz wächst eine Falltür zu. Ottilie zählt die Bretter. Eines zu viel. Sie legt eine Münze drauf, vorsichtshalber.",
@@ -545,7 +550,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Leonhard steigt aufs Dach. Als er den Hut vom Schlot hebt, schlägt ihm heiße Asche ins Gesicht. Er findet die Leiter nur mit den Händen."
+      "text": "Leonhard steigt aufs Dach. Als er den Hut vom Schlot hebt, schlägt ihm heiße Asche ins Gesicht. Er findet die Leiter nur mit den Händen.",
+      "hurt": ["bewohner:leonhard-eisele"]
     },
     "outcomes": {
       "open": "Der eigene Schlot zieht in einem Zug allen alten Ruß heraus. Die Hemden auf der Leine haben jetzt die Farbe von Leonhards Schürze.",
@@ -645,7 +651,8 @@
     "deadlineDays": 6,
     "ifIgnored": {
       "consequence": "house_lost",
-      "text": "Die letzte Schindel rutscht Jost aus der Hand. In der Nacht weicht der Lehm auf. Morgens stehen die Betten zwischen vier flachen Hügeln."
+      "text": "Die letzte Schindel rutscht Jost aus der Hand. In der Nacht weicht der Lehm auf. Morgens stehen die Betten zwischen vier flachen Hügeln.",
+      "house": ["bewohner:jost-imhof"]
     },
     "outcomes": {
       "lure": "Jost singt den Schluss der Strophe. Dach und Dachdeckerin folgen bis zum Hof. Die Alte nimmt den trockenen Platz am Ofen, den er ihr damals versprochen hat.",
@@ -732,7 +739,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Der Amboss rollt vom Block. Leonhard kriegt den Fuß gerade noch weg, aber das Eisen reißt eine breite Furche ins Schienbein."
+      "text": "Der Amboss rollt vom Block. Leonhard kriegt den Fuß gerade noch weg, aber das Eisen reißt eine breite Furche ins Schienbein.",
+      "hurt": ["bewohner:leonhard-eisele"]
     },
     "outcomes": {
       "purge": "Aus dem Schlauch schießt ein Strahl Moorwasser bis an die Decke. Der Boden trägt. Im Eimer zappeln zwei kleine Aale.",
@@ -789,7 +797,8 @@
     "deadlineDays": 6,
     "ifIgnored": {
       "consequence": "house_lost",
-      "text": "Der letzte Träger geht mit dem First über die Brücke. Jost steht auf dem nackten Lehm und hält beide Hände hoch, bis Walburga ihn heruntersetzt."
+      "text": "Der letzte Träger geht mit dem First über die Brücke. Jost steht auf dem nackten Lehm und hält beide Hände hoch, bis Walburga ihn heruntersetzt.",
+      "house": ["bewohner:jost-imhof"]
     },
     "outcomes": {
       "anchor": "Die Balken sitzen fest in den Wänden. Jost stemmt sich noch einmal dagegen. Dann stellt er sich in die Ecke beim Bett und lässt endlich die Arme hängen.",
@@ -937,7 +946,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Das Haus fehlt jetzt auch in den Köpfen. Leonhard steht vor seiner eigenen Tür und klopft an, höflich, wie bei Fremden."
+      "text": "Das Haus fehlt jetzt auch in den Köpfen. Leonhard steht vor seiner eigenen Tür und klopft an, höflich, wie bei Fremden.",
+      "hurt": ["bewohner:leonhard-eisele"]
     },
     "outcomes": {
       "seal": "Der Faden verknotet sich von selbst, und der Stuhl steht. Das Tuch hört mitten in der Gasse auf. Hedwig hängt es so auf, dass man das Ende nicht sieht.",

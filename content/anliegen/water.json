@@ -415,7 +415,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Beim Schöpfen rutscht Wendelin ab. Die Eisplatte schneidet ihm die Handfläche auf. Er kann die Finger nur noch einzeln vom Eimer lösen."
+      "text": "Beim Schöpfen rutscht Wendelin ab. Die Eisplatte schneidet ihm die Handfläche auf. Er kann die Finger nur noch einzeln vom Eimer lösen.",
+      "hurt": ["bewohner:wendelin-faehr"]
     },
     "outcomes": {
       "mend": "Die Rolle läuft rund. Aus dem Wasser schmilzt eine Reihe Holzsplitter, genau lang genug für den fehlenden Speichenarm.",
@@ -929,7 +930,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Der Fleck hat Elsbeths Hals erreicht. Sie trägt jetzt einen Kragen, auch beim Waschen, und wer ihr nahe kommt, riecht einen fremden Mann."
+      "text": "Der Fleck hat Elsbeths Hals erreicht. Sie trägt jetzt einen Kragen, auch beim Waschen, und wer ihr nahe kommt, riecht einen fremden Mann.",
+      "hurt": ["bewohner:elsbeth-reiter"]
     },
     "outcomes": {
       "purge": "Der Fleck läuft Elsbeth über das Handgelenk in den Zuber und bleibt dort als Haut auf dem Wasser. Sie schöpft ihn ab und hängt ihn zum Trocknen. Als Putzlumpen taugt er.",
@@ -982,7 +984,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Ulrich ist beim Einschlafen in seine eigene Pfütze gerutscht. Man hat ihn an den Haaren wieder herausgezogen. Er war weiß von oben bis unten, vom Mehl."
+      "text": "Ulrich ist beim Einschlafen in seine eigene Pfütze gerutscht. Man hat ihn an den Haaren wieder herausgezogen. Er war weiß von oben bis unten, vom Mehl.",
+      "hurt": ["bewohner:ulrich-karg"]
     },
     "outcomes": {
       "seal": "Die Pfütze zieht sich zu wie ein Auge. Ulrich stampft dreimal auf, es klingt hohl. Er wettet mit keinem darüber, was darunter ist.",
