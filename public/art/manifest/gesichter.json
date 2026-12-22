@@ -168,6 +168,48 @@
     "ordner": "public/art/gesichter"
   },
   {
+    "datei": "gesicht_hieronymus-strobl_angst.png",
+    "schluessel": "gesicht:hieronymus-strobl_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hieronymus-strobl_ertappt.png",
+    "schluessel": "gesicht:hieronymus-strobl_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hieronymus-strobl_freundlich.png",
+    "schluessel": "gesicht:hieronymus-strobl_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hieronymus-strobl_misstrauisch.png",
+    "schluessel": "gesicht:hieronymus-strobl_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hieronymus-strobl_ruhig.png",
+    "schluessel": "gesicht:hieronymus-strobl_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hieronymus-strobl_zorn.png",
+    "schluessel": "gesicht:hieronymus-strobl_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
     "datei": "gesicht_jost-imhof_angst.png",
     "schluessel": "gesicht:jost-imhof_angst",
     "b": 40,
