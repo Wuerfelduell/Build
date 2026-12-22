@@ -394,5 +394,166 @@
       {"regie": "Walburga drückt mit dem Schuh eine Mulde in die Erde neben der größten Rübe."},
       {"wer": "ambros-zehnder", "text": "Ganz von vorn. Lass die Hacke liegen."}
     ]
+  },
+  {
+    "id": "zeichen-zinken",
+    "wer": ["kaspar-imhof", "leonhard-eisele"],
+    "ort": "schmiede",
+    "zeit": ["day"],
+    "ring": 0,
+    "nach": [],
+    "zeilen": [
+      {"wer": "kaspar-imhof", "text": "Wie sag ich dir was, wenn du so einen Krach machst?"},
+      {"wer": "leonhard-eisele", "text": "WAS? Was sagst?"},
+      {"wer": "kaspar-imhof", "text": "Also, ich könnt mit dem Halm da an die Zange …"},
+      {"wer": "leonhard-eisele", "text": "Zwei kurze auf den Amboss. Dann hör ich auf. Egal, was grad im Feuer ist."},
+      {"regie": "Kaspar legt den Halm hin und steckt die Hände unter die Schenkel."},
+      {"wer": "kaspar-imhof", "text": "Dann muss ich mir erst was ganz Wichtiges ausdenken."}
+    ]
+  },
+  {
+    "id": "zeichen-funke",
+    "wer": ["leonhard-eisele", "kaspar-imhof"],
+    "ort": "schmiede",
+    "zeit": ["day"],
+    "ring": 0,
+    "nach": ["zeichen-zinken"],
+    "zeilen": [
+      {"regie": "Kaspar klopft zweimal. Leonhard lässt das glühende Eisen in den Sand fallen."},
+      {"wer": "leonhard-eisele", "text": "WO? Wo brennt's?"},
+      {"wer": "kaspar-imhof", "text": "Da. Eigentlich bloß ein bissel. An deiner Schürze."},
+      {"wer": "leonhard-eisele", "text": "Pah! Das Loch ist älter als du."},
+      {"wer": "kaspar-imhof", "text": "Jetzt passt dein ganzer Daumen durch."},
+      {"wer": "leonhard-eisele", "text": "Dann war's höchste Zeit."}
+    ]
+  },
+  {
+    "id": "zeichen-feierabend",
+    "wer": ["kaspar-imhof", "leonhard-eisele"],
+    "ort": "schmiede",
+    "zeit": ["dawn"],
+    "ring": 0,
+    "nach": ["zeichen-funke"],
+    "zeilen": [
+      {"wer": "kaspar-imhof", "text": "Du, ich muss zu den Ziegen. Deine neue Schürze hab ich schon angeschaut."},
+      {"regie": "Leonhard klopft zweimal kurz auf den Amboss. Kaspar bleibt unter der Tür stehen."},
+      {"wer": "kaspar-imhof", "text": "Wo brennt's denn jetzt?"},
+      {"wer": "leonhard-eisele", "text": "Nirgends. Ich wollt dir was zeigen."},
+      {"wer": "kaspar-imhof", "text": "Das da unter dem …"},
+      {"wer": "leonhard-eisele", "text": "Nein, die Schürze! Die Tasche da vorn. Genau so lang wie deine Halme."}
+    ]
+  },
+  {
+    "id": "listenrand",
+    "wer": ["ottilie-brandauer", "ambros-zehnder"],
+    "ort": "kapelle",
+    "zeit": ["dusk"],
+    "ring": 0,
+    "spur": "ambros-zehnder#die-seiten",
+    "nach": [],
+    "zeilen": [
+      {"wer": "ottilie-brandauer", "text": "Drei Säcke hast du mir getragen, Zehnder. Für den vierten hätt ich was Leichteres."},
+      {"wer": "ambros-zehnder", "text": "Leg's mir auf die Schulter. Und dann hinaus!"},
+      {"wer": "ottilie-brandauer", "text": "Zwei Blatt Papier. Oben auf dem Stein genügt mir."},
+      {"regie": "Ambros kniet sich auf den Saum von Ottilies Rock, als sie sich zum Altar bückt."},
+      {"wer": "ambros-zehnder", "text": "Noch einen Sack, Brandauer. Bring mir lieber noch einen Sack."}
+    ]
+  },
+  {
+    "id": "krug-ohne-henkel",
+    "wer": ["leonhard-eisele", "gerlinde-haas"],
+    "ort": "schaenke",
+    "zeit": ["night"],
+    "ring": 0,
+    "nach": [],
+    "zeilen": [
+      {"wer": "leonhard-eisele", "text": "Was soll der neue Krug? WAS soll der?"},
+      {"wer": "gerlinde-haas", "text": "Warum fasst du ihn nicht an, Schätzchen? So teuer schaut er doch gar nicht aus."},
+      {"regie": "Gerlinde nimmt den neuen Krug vom Tisch. Aus seinem Bauch zieht sie den alten, henkellosen."},
+      {"wer": "leonhard-eisele", "text": "Du hast ihn doch noch! Die glatte Seite muss zum …"},
+      {"wer": "gerlinde-haas", "text": "Zum kleinen Finger, ich weiß. Den großen stülp ich nachts drüber. Sonst nimmt dir den noch wer."},
+      {"wer": "leonhard-eisele", "text": "Wer denn? WER hat denn noch so krumme Finger?"}
+    ]
+  },
+  {
+    "id": "duftprobe",
+    "wer": ["walburga-imhof", "kunigunde-pfister"],
+    "ort": "backstube",
+    "zeit": ["dawn"],
+    "ring": 0,
+    "spur": "kunigunde-pfister#das-kleine-brot",
+    "nach": [],
+    "zeilen": [
+      {"wer": "walburga-imhof", "text": "Du hast die Ofentür aufgelassen. Ich mach zu."},
+      {"wer": "kunigunde-pfister", "text": "Fingerchen weg, Walburga. Lass erst den Dampf heraus."},
+      {"wer": "walburga-imhof", "text": "Da dampft nichts. Der Ofen ist kalt."},
+      {"regie": "Kunigunde kniet sich hin und wischt mit der Schürze zwei kleine Halbmonde vom Ofenboden."},
+      {"wer": "kunigunde-pfister", "text": "Sag, Walburga. Wie alt war denn dein Bub, wie er die ersten Zähnchen gekriegt hat?"}
+    ]
+  },
+  {
+    "id": "knopflohn",
+    "wer": ["ottilie-brandauer", "kaspar-imhof"],
+    "ort": "rand",
+    "zeit": ["dawn"],
+    "ring": 0,
+    "spur": "kaspar-imhof#der-pfiff",
+    "wenn": {"wetter": ["rain"]},
+    "nach": [],
+    "zeilen": [
+      {"wer": "ottilie-brandauer", "text": "Es fehlen noch zwei Rufe, Imhof. Oder zwei Knöpfe."},
+      {"wer": "kaspar-imhof", "text": "Also, die Schwarze geht so. Und die … ach, eigentlich hört die gar nicht."},
+      {"regie": "Kaspar beugt sich zu Ottilies Ohr. Hinter dem Grenzstein hebt die Graue den Kopf."},
+      {"wer": "ottilie-brandauer", "text": "Der letzte war zu leise. Noch einmal."},
+      {"wer": "kaspar-imhof", "text": "Da musst erst die da wegschicken."}
+    ]
+  },
+  {
+    "id": "im-korb",
+    "wer": ["jost-imhof", "ottilie-brandauer"],
+    "ort": "rand",
+    "zeit": ["dawn"],
+    "ring": 0,
+    "spur": "ottilie-brandauer#die-ware",
+    "nach": [],
+    "zeilen": [
+      {"wer": "jost-imhof", "text": "Wo hast du die Klinke her?"},
+      {"wer": "ottilie-brandauer", "text": "Die wiegt ein gutes Pfund. Dafür muss ich dir drei Tage Holz anrechnen."},
+      {"wer": "jost-imhof", "text": "Holz. Links hinter der Weide, über den Steg, die erste Tür rechts. Da fehlt sie."},
+      {"regie": "Ottilie deckt den Korb mit dem Rock zu."},
+      {"wer": "ottilie-brandauer", "text": "Dann bring sie hin. Klopf dreimal. Wenn jemand aufmacht, frag, ob der Topfdeckel auch fehlt."}
+    ]
+  },
+  {
+    "id": "seit-der-flut",
+    "wer": ["wendelin-faehr", "gerlinde-haas"],
+    "ort": "brunnen",
+    "zeit": ["day"],
+    "ring": 0,
+    "wenn": {"boss": 0},
+    "nach": [],
+    "zeilen": [
+      {"wer": "wendelin-faehr", "text": "Die Flutmutter ist hin. Hol den Eimer."},
+      {"wer": "gerlinde-haas", "text": "Die Leute wollen alle runtersehen. Was meinst du, ein Heller fürs Schauen?"},
+      {"wer": "wendelin-faehr", "text": "Zwei fürs Festhalten."},
+      {"regie": "Gerlinde reicht ihm das Seil und beugt sich vor."},
+      {"wer": "gerlinde-haas", "text": "Halt einmal. Einmal ganz fest, Wendelin."}
+    ]
+  },
+  {
+    "id": "brotmesser",
+    "wer": ["walburga-imhof", "leonhard-eisele", "kaspar-imhof"],
+    "ort": "beet",
+    "zeit": ["dusk"],
+    "ring": 0,
+    "nach": [],
+    "zeilen": [
+      {"wer": "walburga-imhof", "text": "Kaspar kommt jetzt mit. Du steckst das Ding wieder weg."},
+      {"wer": "leonhard-eisele", "text": "DAS? Das ist ein Stück Horn!"},
+      {"wer": "kaspar-imhof", "text": "Mama, da ist bloß ein Loch drin, schau, für die …"},
+      {"wer": "walburga-imhof", "text": "Und was kommt ins Loch?"},
+      {"wer": "leonhard-eisele", "text": "Ein Band, Frau Imhof! Ein Lederband!"},
+      {"regie": "Leonhard zieht ein Lederband aus der Tasche. Walburga hält die Hand weiter hin."}
+    ]
   }
 ]
