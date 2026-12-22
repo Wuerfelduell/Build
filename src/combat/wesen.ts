@@ -39,6 +39,48 @@ export type Shift = "none" | "flip" | "wake" | "grow" | "mimic";
 /** Curses on the keeper. */
 export type Curse = "faeule" | "klamm" | "taub";
 
+/**
+ * Eigenart: the one rule a kind has for itself, on top of its moves, so that every creature asks for something else.
+ * Numbers in werte.ts EIGENART, rules in fight.ts. Each has an answer that works without a potion.
+ */
+export type Eigen =
+  | "nass" | "hohl" | "wolle" | "glocke" | "kachel"
+  | "nachhall" | "dunkel" | "satt" | "schwarm" | "faden"
+  | "vergisst" | "gesichtslos" | "zaehlen" | "kosten" | "grab" | "falter"
+  | "glieder" | "waage" | "pfand" | "rad"
+  | "pegel" | "chor" | "kraehen" | "spiegel";
+
+/** Shown under the creature: the name of its rule, and what it does and how to answer it. */
+export const EIGEN_TEXT: Record<Eigen, { name: string; text: string }> = {
+  nass: { name: "Nasse Hände", text: "Trifft sie dich, rutscht dir der Stock: Dein nächster Takt läuft schneller." },
+  hohl: { name: "Hohl", text: "Ein genauer Schlag bringt ihn ins Wanken." },
+  wolle: { name: "Lose Fäden", text: "Parierst du, bleibt die Wolle am Stock hängen: Dein Konter reißt doppelt so viel weg." },
+  glocke: { name: "Schwerer Kopf", text: "Weichst du dem schweren Schlag aus, rennt er ins Leere und ist eine Runde benommen." },
+  kachel: { name: "Spröde", text: "Ein genauer Schlag sprengt die Kruste." },
+  nachhall: { name: "Nachhall", text: "Es kennt deinen letzten Zug. Derselbe noch einmal wirkt nur halb." },
+  dunkel: { name: "Frisst Licht", text: "Ihre Ringe verlöschen, bevor sie ankommen. Sie kommen aber immer gleich schnell. Zähl mit." },
+  satt: { name: "Nie satt", text: "Fütterst du ihn mit einem Trank, der ihn nährt, heilt es ihn, aber er verdaut eine Runde lang." },
+  schwarm: { name: "Schwarm", text: "Rauch macht die Bienen träge: Eine Runde lang sticht nichts." },
+  faden: { name: "Dein Faden", text: "Solange dein Faden auf der Winde liegt, kosten Fläschchen 1 Sammlung mehr. Eine Parade reißt ihn ab." },
+  vergisst: { name: "Vergisst dich", text: "Kommst du ohne Wunde durch ihre Schläge, vergisst sie eine Runde lang, dass du da bist." },
+  gesichtslos: { name: "Kein Gesicht", text: "Du siehst nicht, was er vorhat, nur wie oft er zuschlägt. Ein genauer Schlag verrät es dir." },
+  zaehlen: { name: "Zählt mit", text: "Ein Schlag, zwei, drei, dann von vorn. Parierst du alle, verzählt er sich und beginnt bei eins." },
+  kosten: { name: "Kostet vor", text: "Der erste Trank wirkt in jeder Gestalt nur halb, jeder weitere stärker." },
+  grab: { name: "Dein Grab", text: "Jede Runde mit einer Wunde gräbt es tiefer. Eine Runde ohne Wunde schüttet es wieder zu." },
+  falter: { name: "Flattert", text: "Das helle Feld in deinem Takt wandert hin und her." },
+  glieder: { name: "Lose Glieder", text: "Ein kräftiger Treffer schlägt ihm ein Glied ab: ein Schlag weniger in dieser Runde." },
+  waage: { name: "Wägt ab", text: "Nach einem Schlag wiegt dein Wurf schwerer, nach einem Wurf dein Schlag." },
+  pfand: { name: "Pfändet", text: "Trifft dich sein letzter Schlag, hängt ein Fläschchen an seinem Haken. Eine Parade holt es zurück." },
+  rad: { name: "Dreht sich", text: "Alle drei Runden dreht es sich um: Was es eben zerlegt hat, nährt es dann." },
+  pegel: { name: "Das Wasser steigt", text: "Steht es ganz oben, kommt die Flutwelle. Genaue Schläge und Tränke, die treffen, drücken es zurück." },
+  chor: { name: "Verschluckte Stimmen", text: "Solange Echos vor ihr stehen, trifft sie alles nur halb. Parierst du ein Echo, zerfällt es." },
+  kraehen: { name: "Hundert Augen", text: "Parierst du alle Schläge einer Runde, stieben die Krähen auf, und sie steht offen da." },
+  spiegel: { name: "Seitenverkehrt", text: "Jeder zweite Ring läuft verkehrt herum: Er wächst von innen nach außen." },
+};
+
+/** How a kind strikes, always the same way, so its beat can be learned: ring curves, rhythm (werte.ts), pace of the rings. */
+export type Takt = { readonly curves?: readonly string[]; readonly rhythm?: string; readonly lead?: number };
+
 export type PhaseDef = {
   /** Share of max life at which this phase begins (phase 0: 1). */
   readonly at: number;
@@ -64,6 +106,9 @@ export type KindDef = {
   /** Extra blows per round on top of the ring's default. */
   readonly attacks?: number;
   readonly curse?: Curse;
+  /** Its own rule (EIGEN_TEXT); a list gives one per form. */
+  readonly eigen?: Eigen | readonly Eigen[];
+  readonly takt?: Takt;
   /** Name of its ordinary attack, shown in the announcement (Nebelakten: "Gegner: Attacke (2 Schläge)"). */
   readonly strike?: string;
   /** First line when it steps out of the fog. */
@@ -110,6 +155,7 @@ export const BESTIARY: readonly KindDef[] = [
   // ---------- Ring 0: read the tell, pick the opposing pole, don't feed it ----------
   {
     id: "ertrunkene", name: "die Ertrunkene", strike: "Nasser Griff", rings: [0, 1], hp: 1, dmg: 1,
+    eigen: "nass", takt: { curves: ["linear", "schnell_langsam"], lead: 1.1 },
     intro: "Wasser tropft aus ihren Haaren, obwohl es nicht regnet.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 3, saugen: 1 }, text: "" },
@@ -118,6 +164,7 @@ export const BESTIARY: readonly KindDef[] = [
   },
   {
     id: "hohle", name: "der Hohle", strike: "Hohler Hieb", rings: [0, 1], hp: 1.1, dmg: 0.9,
+    eigen: "hohl", takt: { curves: ["stocken"], lead: 1.05 },
     intro: "Wo sein Bauch sein sollte, pfeift der Wind hindurch.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 3, haut: 1 }, text: "" },
@@ -126,6 +173,7 @@ export const BESTIARY: readonly KindDef[] = [
   },
   {
     id: "wollkind", name: "das Wollkind", strike: "Kratzen", rings: [0, 2], hp: 0.8, dmg: 0.9, curse: "klamm",
+    eigen: "wolle", takt: { curves: ["schnell_langsam"], rhythm: "paare", lead: 0.85 },
     intro: "Es ist klein und aus nasser grauer Wolle, und es kichert.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 3, schwinden: 1, fluch: 1 }, text: "" },
@@ -135,6 +183,7 @@ export const BESTIARY: readonly KindDef[] = [
   // ---------- Ring 1: packs, forms and areas ----------
   {
     id: "nachhallding", name: "das Nachhallding", strike: "Widerhall", rings: [1, 4], hp: 0.9, dmg: 0.8, curse: "taub",
+    eigen: "nachhall", takt: { curves: ["linear"] },
     intro: "Jedes Geräusch, das du machst, kommt einen Atemzug später von ihm zurück.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 2, ruf: 2 }, text: "" },
@@ -143,6 +192,7 @@ export const BESTIARY: readonly KindDef[] = [
   },
   {
     id: "lichtfresserin", name: "die Lichtfresserin", strike: "Dunkler Saum", rings: [1, 2], hp: 0.7, dmg: 1.2,
+    eigen: "dunkel", takt: { curves: ["linear"] },
     intro: "Wo sie steht, wird es dunkel. Nur ihr Saum leuchtet, mit dem Licht, das sie gefressen hat.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 2, schwinden: 2, zehren: 1 }, text: "" },
@@ -150,7 +200,8 @@ export const BESTIARY: readonly KindDef[] = [
     ],
   },
   {
-    id: "hunger", name: "der Hunger", strike: "Kauen", rings: [1, 3], hp: 1.2, dmg: 1,
+    id: "hunger", name: "der Hunger", strike: "Kauen", rings: [1, 3], hp: 1.1, dmg: 0.85,
+    eigen: "satt", takt: { curves: ["langsam_schnell"], rhythm: "anziehen" },
     intro: "Er hat keinen Mund. Du hörst ihn trotzdem kauen.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 2, saugen: 2 }, text: "" },
@@ -161,6 +212,7 @@ export const BESTIARY: readonly KindDef[] = [
   // ---------- Ring 2: weather and moon change them, prepare per night ----------
   {
     id: "vergessene", name: "eine Vergessene", strike: "Kalte Hand", rings: [2, 4], hp: 1.1, dmg: 1, curse: "faeule",
+    eigen: "vergisst", takt: { curves: ["spaeter_start"], lead: 1.2 },
     intro: "Sie trägt ein Kleid aus Letzthof. Niemand weiß mehr ihren Namen.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 2, haut: 1, fluch: 1 }, text: "" },
@@ -170,6 +222,7 @@ export const BESTIARY: readonly KindDef[] = [
   },
   {
     id: "gesichtslos", name: "der Gesichtslose", strike: "Gesichtsloser Stoß", rings: [2, 4], hp: 1, dmg: 1.1, curse: "taub",
+    eigen: "gesichtslos", takt: { curves: ["schnell_langsam", "langsam_schnell"] },
     intro: "Er dreht sich zu dir. Es dauert lange, bis du merkst, dass er kein Gesicht hat.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 2, schwinden: 1, fluch: 1 }, text: "" },
@@ -178,15 +231,17 @@ export const BESTIARY: readonly KindDef[] = [
   },
   {
     id: "zaehlende", name: "der Zählende", strike: "Kerbe", rings: [2, 3], hp: 1, dmg: 1.1, curse: "klamm",
+    eigen: "zaehlen", takt: { curves: ["ruck"], rhythm: "gleich", lead: 1.1 },
     intro: "Ein dürrer Mann mit zu vielen Fingern. Er zählt sie ab, immer wieder, und bei jeder Zahl kerbt er sich in den Arm.",
     phases: [
-      { at: 1, shift: "none", behaviours: { sammeln: 2, schlag: 1, fluch: 1 }, text: "" },
-      { at: 0.5, shift: "grow", behaviours: { sammeln: 2, haut: 1, schlag: 1, wueten: 1 }, text: "{Name} hat sich verzählt. Er fängt von vorn an, schneller." },
+      { at: 1, shift: "none", behaviours: { schlag: 5, sammeln: 1, fluch: 1 }, text: "" },
+      { at: 0.5, shift: "grow", behaviours: { schlag: 4, sammeln: 1, haut: 1, wueten: 1 }, text: "{Name} hat sich verzählt. Er fängt von vorn an, schneller." },
     ],
   },
   // ---------- Ring 3: exceptions, mimics, doubt your assumptions ----------
   {
     id: "gliederbuendel", name: "das Gliederbündel", strike: "Klappernde Glieder", rings: [3, 4], hp: 1.2, dmg: 1,
+    eigen: "glieder", takt: { curves: ["ruck", "stocken"], rhythm: "salve" },
     intro: "Knochen und Äste, mit nassem Strick zusammengeschnürt. Es kriecht, und es klappert.",
     phases: [
       { at: 1, shift: "none", behaviours: { ruf: 2, schlag: 1, haut: 1 }, text: "" },
@@ -198,6 +253,7 @@ export const BESTIARY: readonly KindDef[] = [
   // Erst die Hornstöße parieren. Sobald die Glocke fällt, beim Ausholen zuschlagen und danach ausweichen.
   {
     id: "glockenbock", name: "der Glockenbock", strike: "Hornstoß", rings: [0, 1], hp: 1.15, dmg: 1,
+    eigen: "glocke", takt: { curves: ["langsam_schnell"], rhythm: "pendel" },
     intro: "In der Schelle am Hals des Bocks schlägt eine Zunge aus Fleisch an den Rand.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 3 }, text: "" },
@@ -207,16 +263,18 @@ export const BESTIARY: readonly KindDef[] = [
   // An der Kruste mit dem Stock Sammlung holen. Nach dem Sprung den Gegenpol neu wählen und erst dann werfen.
   {
     id: "ofenkachel", name: "die Ofenkachel", strike: "Scherbenbiss", rings: [0, 1], hp: 1.12, dmg: 0.9,
+    eigen: "kachel", takt: { curves: ["linear"], rhythm: "salve", lead: 0.9 },
     intro: "Eine Kachel kriecht auf vier rußigen Fingern aus dem Gras und bleckt die aufgemalten Zähne.",
     phases: [
       { at: 1, shift: "none", behaviours: { haut: 3 }, text: "" },
-      { at: 0.52, shift: "flip", behaviours: { schlag: 3 }, text: "Mit einem Knacks kehrt {name} die rußige Seite nach vorn. Die Zähne sitzen auch dort." },
+      { at: 0.52, shift: "flip", behaviours: { schlag: 3, haut: 1 }, text: "Mit einem Knacks kehrt {name} die rußige Seite nach vorn. Die Zähne sitzen auch dort." },
     ],
   },
 
   // Die Echos mit Rauch vertreiben, ehe sich die Waben schließen. Die Kruste danach mit Öffnen brechen.
   {
     id: "bienenkorb", name: "der Bienenkorb", strike: "Wabenstich", rings: [1, 2], hp: 1.07, dmg: 0.8,
+    eigen: "schwarm", takt: { curves: ["linear", "pulsieren"], rhythm: "salve", lead: 0.9 },
     intro: "Ein Strohkorb hängt frei in der Luft, und aus dem Flugloch ruft einer nach seiner Frau.",
     phases: [
       { at: 1, shift: "none", behaviours: { ruf: 3 }, text: "" },
@@ -227,6 +285,7 @@ export const BESTIARY: readonly KindDef[] = [
   // Sammlung vor dem Zehren für Rauch ausgeben. Er bleibt auch dann hängen, wenn die Winde schwindet.
   {
     id: "garnwinde", name: "die Garnwinde", strike: "Peitschenschlag", rings: [1, 2], hp: 1.08, dmg: 0.82,
+    eigen: "faden", takt: { curves: ["finte"], rhythm: "zoegern" },
     intro: "Ein Faden läuft aus deinem Ärmel auf eine Winde, obwohl du die Hand zur Faust geballt hast.",
     phases: [
       { at: 1, shift: "none", behaviours: { zehren: 4, schlag: 1 }, text: "" },
@@ -237,6 +296,7 @@ export const BESTIARY: readonly KindDef[] = [
   // Die Tinktur bis nach dem zweiten Kosten aufheben. Sonst kann sie zweimal Anteile des Tranks übernehmen.
   {
     id: "vorkosterin", name: "die Vorkosterin", strike: "Löffelhieb", rings: [2, 3], hp: 1.04, dmg: 0.82, curse: "faeule",
+    eigen: "kosten", takt: { curves: ["stocken", "linear"], rhythm: "bremsen" },
     intro: "Sie hält dir einen Löffel hin, auf dem noch der Abdruck deiner Lippen steht.",
     phases: [
       { at: 1, shift: "none", behaviours: { fluch: 3, schlag: 2 }, text: "" },
@@ -247,6 +307,7 @@ export const BESTIARY: readonly KindDef[] = [
   // Trotz Klamm mit Paraden Sammlung aufbauen. In der Mitte die Kruste öffnen, zuletzt dem Spatenblatt ausweichen.
   {
     id: "grabspaten", name: "der Grabspaten", strike: "Spatenstich", rings: [2, 3], hp: 1.14, dmg: 0.9, curse: "klamm",
+    eigen: "grab", takt: { curves: ["langsam_schnell"], rhythm: "bremsen", lead: 1.1 },
     intro: "Zwei Hände stecken noch in den Handschuhen am Stiel, die Ärmel liegen im Gras.",
     phases: [
       { at: 1, shift: "none", behaviours: { fluch: 4, haut: 1 }, text: "" },
@@ -257,6 +318,7 @@ export const BESTIARY: readonly KindDef[] = [
   // Taub rechtzeitig läutern, damit der Wechsel zwischen durchsichtigem und spiegelndem Flügel lesbar bleibt.
   {
     id: "leichenmotte", name: "die Leichenmotte", strike: "Flügelschnitt", rings: [2, 3], hp: 1.08, dmg: 0.78, curse: "taub",
+    eigen: "falter", takt: { curves: ["pulsieren"], rhythm: "paare" },
     intro: "Auf jedem Flügel sitzt ein schwarzes Kreuz aus den Stichen eines Leichentuchs.",
     phases: [
       { at: 1, shift: "none", behaviours: { fluch: 3, schwinden: 1 }, text: "" },
@@ -268,6 +330,7 @@ export const BESTIARY: readonly KindDef[] = [
   // Die blanke Schale mit dem Stock treffen. Beim Ausholen nach der Umkehr werfen, vor dem nächsten Spiegel salben.
   {
     id: "richtwaage", name: "die Richtwaage", strike: "Schalenschlag", rings: [3, 4], hp: 1.06, dmg: 0.79,
+    eigen: "waage", takt: { curves: ["schnell_langsam"], rhythm: "pendel" },
     intro: "In der linken Schale liegt ein abgetrennter Daumen, in der rechten dein Siegel.",
     phases: [
       { at: 1, shift: "none", behaviours: { spiegeln: 2, schlag: 3 }, text: "" },
@@ -278,6 +341,7 @@ export const BESTIARY: readonly KindDef[] = [
   // Die erste Salve parieren und die Sammlung in Verstummen stecken. Das stoppt den Entzug und die späteren Rufe.
   {
     id: "buettel", name: "der Büttel", strike: "Haken am Kragen", rings: [3, 4], hp: 1.12, dmg: 0.75,
+    eigen: "pfand", takt: { curves: ["letzte_pause"], rhythm: "zoegern" },
     intro: "Er zerrt einen leeren Rock vor Gericht und du erkennst den Flicken an deinem Ärmel.",
     phases: [
       { at: 1, shift: "none", behaviours: { wueten: 3, schlag: 2 }, text: "" },
@@ -288,6 +352,7 @@ export const BESTIARY: readonly KindDef[] = [
   // Versiegeln gegen Sog und Schwinden, Binden für die Salve nach dem Richtungswechsel aufheben.
   {
     id: "muehlrad", name: "das Mühlrad", strike: "Schaufelhieb", rings: [3, 4], hp: 1.03, dmg: 0.74,
+    eigen: "rad", takt: { curves: ["linear"], rhythm: "gleich", lead: 0.95 },
     intro: "Das Rad der abgebrannten Mühle rollt bergauf und schüttet aus jeder Schaufel einen nassen Schuh.",
     phases: [
       { at: 1, shift: "none", behaviours: { saugen: 2, sammeln: 3 }, text: "" },
@@ -299,16 +364,18 @@ export const BESTIARY: readonly KindDef[] = [
 
   // ---------- Bosses: one per ring, three phases each ----------
   {
-    id: "flutmutter", name: "die Flutmutter", strike: "Schlammwelle", rings: [0, 0], boss: true, hp: 2.2, dmg: 1.1,
+    id: "flutmutter", name: "die Flutmutter", strike: "Schlammwelle", rings: [0, 0], boss: true, hp: 2.2, dmg: 1.25,
+    eigen: "pegel", takt: { rhythm: "bremsen" },
     intro: "Der alte Brunnen am Weg ist übergelaufen. Was herausgestiegen ist, ist aus Schlamm und Wasser und schwappt bei jedem Schritt.",
     phases: [
       { at: 1, shift: "none", behaviours: { schlag: 2, saugen: 1 }, text: "" },
       { at: 0.66, shift: "grow", behaviours: { sammeln: 2, schlag: 1 }, text: "{Name} zieht den Brunnen hinter sich her. Das Wasser steigt dir bis an die Knöchel." },
-      { at: 0.33, shift: "flip", behaviours: { saugen: 2, schlag: 1, sammeln: 1, wueten: 1 }, text: "Das Gesicht von {name} kehrt sich nach innen. Sie riecht jetzt nach etwas anderem." },
+      { at: 0.33, shift: "flip", attacks: 1, behaviours: { saugen: 2, schlag: 1, sammeln: 1, wueten: 1 }, text: "Das Gesicht von {name} kehrt sich nach innen. Sie riecht jetzt nach etwas anderem." },
     ],
   },
   {
     id: "stimmlose", name: "die Stimmlose", strike: "Stummer Schrei", rings: [1, 1], boss: true, hp: 2.3, dmg: 1.05, curse: "taub",
+    eigen: "chor",
     intro: "Ihr Mund steht weit offen, aber es kommt nichts heraus. Die Geräusche ringsum laufen in ihn hinein.",
     phases: [
       { at: 1, shift: "none", behaviours: { ruf: 2, schlag: 2 }, text: "" },
@@ -318,6 +385,7 @@ export const BESTIARY: readonly KindDef[] = [
   },
   {
     id: "kraehenmutter", name: "die Krähenmutter", strike: "Krähenschwarm", rings: [2, 2], boss: true, hp: 2.4, dmg: 0.85, curse: "faeule",
+    eigen: "kraehen",
     intro: "Erst die Krähen, hunderte, still. Dann sie, und alle drehen den Kopf zu dir.",
     phases: [
       { at: 1, shift: "none", behaviours: { ruf: 2, schlag: 1, schwinden: 1, wueten: 1 }, text: "" },
@@ -327,6 +395,7 @@ export const BESTIARY: readonly KindDef[] = [
   },
   {
     id: "spiegelmann", name: "der Spiegelmann", strike: "Scherbenhieb", rings: [3, 3], boss: true, hp: 2.0, dmg: 0.8, curse: "taub",
+    eigen: "spiegel",
     intro: "Eine Gestalt aus Spiegelscherben. In jeder Scherbe stehst du, nur ein bisschen falsch.",
     phases: [
       { at: 1, shift: "none", behaviours: { fluch: 2, schwinden: 1, schlag: 1, spiegeln: 2 }, text: "" },
@@ -337,6 +406,8 @@ export const BESTIARY: readonly KindDef[] = [
   // Ring 4: the end of the fog (hidden axis revealed). Uses Ring 3 numbers until Ring 4 exists.
   {
     id: "nebelkern", name: "der Nebelkern", strike: "Nebelfinger", rings: [4, 4], boss: true, hp: 1.7, dmg: 0.6, curse: "taub", axes: 1,
+    // It wears the faces of what you have met: one rule per form
+    eigen: ["nachhall", "dunkel", "gesichtslos", "zaehlen"],
     intro: "Eine Kugel aus Nebel mit einem dunklen Kern. Aus ihr tauchen Gesichter auf, und du kennst einige davon.",
     phases: [
       { at: 1, shift: "none", behaviours: { ruf: 2, schlag: 1, fluch: 1 }, text: "" },
@@ -389,6 +460,30 @@ export const TRAIT_CHANCE = [0.3, 0.45, 0.6, 0.75, 0.75];
 /** "die Ertrunkene" + "flinke" → "die flinke Ertrunkene". */
 export const traitName = (name: string, adj: string) => { const i = name.indexOf(" "); return i < 0 ? `${adj} ${name}` : `${name.slice(0, i)} ${adj} ${name.slice(i + 1)}`; };
 
+/** Nouns made from adjectives, which take an -n outside the nominative ("den Hohlen", "der Ertrunkenen"). */
+const SCHWACH = /^(Hohle|Gesichtslose|Zählende|Ertrunkene|Vergessene|Stimmlose)$/;
+function beuge(name: string, artikel: Record<string, string>, maennlich: boolean): string {
+  const [a, ...rest] = name.split(" ");
+  const neu = artikel[a!] ?? a!, n = rest.length - 1;
+  // Accusative changes only the masculine; the dative changes everything
+  const wie = rest.map((x, i) => (!maennlich || a === "der" ? (i < n ? `${x}n` : SCHWACH.test(x) ? `${x}n` : x) : x));
+  return [neu, ...wie].join(" ");
+}
+/** Accusative: "den flinken Hohlen", "die Ertrunkene". */
+export const wen = (name: string) => beuge(name, { der: "den" }, true);
+/** Dative: "dem Spiegelmann", "der Ertrunkenen", "einer Vergessenen". */
+export const wem = (name: string) => beuge(name, { der: "dem", das: "dem", die: "der", eine: "einer" }, false);
+/** Puts a creature's name into a text line; after a preposition it takes the right case. */
+export const setzeNamen = (t: string, name: string) => t
+  .replace(/\b(von|aus|in|neben|mit) \{name\}/g, (_, p: string) => `${p} ${wem(name)}`)
+  .replace(/\b(um|über|für|durch|nährt|schließt|siehst|hast) \{name\}/g, (_, p: string) => `${p} ${wen(name)}`)
+  .replaceAll("{Name}", name.charAt(0).toUpperCase() + name.slice(1)).replaceAll("{name}", name);
+
 export const kindsForRing = (ring: number) => BESTIARY.filter((k) => !k.boss && ring >= k.rings[0] && ring <= k.rings[1]);
 export const bossOfRing = (ring: number) => BESTIARY.find((k) => k.boss && ring >= k.rings[0] && ring <= k.rings[1]) ?? null;
+/** The rule a creature follows in its current form, or null. */
+export const eigenOf = (c: { readonly id: string; readonly phase: number }): Eigen | null => {
+  const e = kindById(c.id)?.eigen;
+  return !e ? null : typeof e === "string" ? e : e[Math.min(c.phase, e.length - 1)] ?? null;
+};
 export const kindById = (id: string) => BESTIARY.find((k) => k.id === id);
