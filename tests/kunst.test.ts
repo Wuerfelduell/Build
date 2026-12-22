@@ -27,7 +27,8 @@ describe("Codex-Kunst im Spiel", () => {
   it("Atlanten passen zu den Manifesten", () => {
     // Atlases cut from another area's manifest (tools/art/atlas.py TEIL): the garden plants come from zutaten
     const teil: Record<string, [string, string]> = { garten: ["zutaten", "pfl_"] };
-    for (const file of Object.values(ATLANTEN)) {
+    // (bauten is drawn whole by tools/art/bauten.py and has no manifest)
+    for (const file of Object.values(ATLANTEN).filter((f) => f !== "bauten")) {
       const [quelle, praefix] = teil[file] ?? [file, ""];
       const manifest = (JSON.parse(readFileSync(`public/art/manifest/${quelle}.json`, "utf8")) as { datei: string }[]).filter((e) => e.datei.startsWith(praefix));
       const frames = new Set(Object.keys(JSON.parse(readFileSync(`public/art/atlas/${file}.json`, "utf8")).frames));

@@ -37,12 +37,41 @@ export function tex(scene: Phaser.Scene, bild: Bild): string {
 
 /** Draws decals into a ground canvas (tile size `S` at double resolution): top-left at the tile, shifted by dx/dy art
  * pixels (a 16×32 door drawn with dy −16 reaches one tile up). */
-export function malen(scene: Phaser.Scene, ctx: CanvasRenderingContext2D, decals: readonly Decal[], S: number) {
+export function malen(scene: Phaser.Scene, ctx: CanvasRenderingContext2D, decals: readonly Decal[], S: number, res = RES) {
   ctx.imageSmoothingEnabled = false;
   for (const d of decals) {
     if (!hat(scene, d)) continue;
     const fr = scene.textures.getFrame(atlasKey(d.a), d.f);
     ctx.drawImage(fr.source.image as CanvasImageSource, fr.cutX, fr.cutY, fr.cutWidth, fr.cutHeight,
-      d.x * S + (d.dx ?? 0) * RES, d.y * S + (d.dy ?? 0) * RES, fr.cutWidth * RES, fr.cutHeight * RES);
+      d.x * S + (d.dx ?? 0) * res, d.y * S + (d.dy ?? 0) * res, fr.cutWidth * res, fr.cutHeight * res);
   }
+}
+
+/**
+ * The same picture after a frosty night: snow lies two or three pixels deep on everything that has open sky above it.
+ * Made once from the drawing itself, so every tree, fence and lamp post can wear it without art of its own.
+ */
+export function texSchnee(scene: Phaser.Scene, bild: Bild): string {
+  const key = `s:${bild.a}:${bild.f}`;
+  if (scene.textures.exists(key)) return key;
+  const von = tex(scene, bild);
+  if (von === "__MISSING") return von;
+  const src = scene.textures.get(von).getSourceImage() as HTMLCanvasElement;
+  const c = document.createElement("canvas");
+  c.width = src.width; c.height = src.height;
+  const g = c.getContext("2d")!;
+  g.drawImage(src, 0, 0);
+  const w = c.width / RES, h = c.height / RES, d = g.getImageData(0, 0, c.width, c.height).data;
+  const da = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < h && d[(y * RES * c.width + x * RES) * 4 + 3]! > 40;
+  for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) {
+    if (!da(x, y) || da(x, y - 1)) continue;
+    // Not on thin things (ropes, twigs) and not at the foot
+    let dick = 0;
+    while (dick < 8 && da(x, y + dick)) dick++;
+    if (dick < 3 || y > h - 5) continue;
+    const tief = 1 + ((x * 7 + y * 3) % 3 === 0 ? 0 : 1) + (dick > 6 ? 1 : 0);
+    for (let i = 0; i < tief; i++) { g.fillStyle = i === tief - 1 ? "#8aa89b" : i === 0 ? "#d6e3d4" : "#b6c9c0"; g.fillRect(x * RES, (y + i) * RES, RES, RES); }
+  }
+  scene.textures.addCanvas(key, c);
+  return key;
 }
