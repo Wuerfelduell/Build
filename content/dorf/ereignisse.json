@@ -575,5 +575,382 @@
         ]
       }
     ]
+  },
+  {
+    "id": "der-kohlenmaler",
+    "titel": "Halt den Kopf still",
+    "art": "fremde",
+    "ring": 0,
+    "zeit": "day",
+    "ort": "tor",
+    "leute": [
+      "jost-imhof",
+      "walburga-imhof",
+      "ottilie-brandauer"
+    ],
+    "text": "Ein blinder Maler hockt auf Josts Bretterstapel. Wer ihm einen Vermissten beschreibt, dem zeichnet er den Kopf mit Kohle aufs Holz. Für die Nase führt er deinen Finger. Walburga will die Bilder an die Fensterläden hängen, damit jeder heimfindet. Ottilie hält ein Brett im Arm. „Und wer kein Fenster mehr hat?“ Die Leute warten mit den Hämmern.",
+    "wahl": [
+      {
+        "id": "fenster",
+        "text": "Anbringen, wo die Leute zuletzt gewohnt haben.",
+        "ergebnis": "Jost trägt die Bretter von Tür zu Tür. Wo ein Haus fehlt, rückt Walburga zwei Köpfe auf ihrem Laden zusammen. Über ihrem Bett hängen jetzt die Nachbarn, die sich zu Lebzeiten keinen Fußbreit gegönnt haben.",
+        "wirkt": [
+          {
+            "vertrauen": "walburga-imhof",
+            "um": 6
+          },
+          {
+            "vertrauen": "jost-imhof",
+            "um": 4
+          }
+        ]
+      },
+      {
+        "id": "kapelle",
+        "text": "Dich für eine gemeinsame Wand in der Kapelle aussprechen.",
+        "ergebnis": "Ottilie sagt dir für jedes Gesicht, wie hoch es hängen muss. Unten bleibt eine Lücke. Der Maler bittet dich um die Kohle und tastet dir von der Stirn bis zum Kinn. „So, jetzt kenn ich dich auch.“",
+        "wirkt": [
+          {
+            "vertrauen": "ottilie-brandauer",
+            "um": 7
+          },
+          {
+            "spur": "ottilie-brandauer#die-ware"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "der-wischlappen",
+    "titel": "Bis über die Ohren",
+    "art": "nebel",
+    "ring": 0,
+    "zeit": "dusk",
+    "ort": "rand",
+    "leute": [
+      "leonhard-eisele",
+      "walburga-imhof"
+    ],
+    "nach": {
+      "ereignis": "der-kohlenmaler",
+      "wahl": "fenster"
+    },
+    "text": "Du siehst einen grauen Arm aus dem Nebel kommen. Der Ellenbogen bleibt hinterm Zaun. Mit einem nassen Lappen wischt die Hand an den Bildern auf euren Fensterläden herum. Leonhard will die Bretter abheben. Walburga hält ihn an der Schürze fest. Unter der Kohle kommt Haut zum Vorschein, erst an der Stirn, jetzt schon bis über die Ohren.",
+    "wahl": [
+      {
+        "id": "bergen",
+        "text": "Abheben, was der Arm noch nicht erreicht hat.",
+        "ergebnis": "Zu zweit hebt ihr die Läden aus den Angeln. Der Arm tastet ins Leere. Leonhard rückt dir einen Haufen Beschläge hin. Eine Stunde lang hört ihr hinterm Holz, wie sich jemand die Nase putzt.",
+        "wirkt": [
+          {
+            "vertrauen": "leonhard-eisele",
+            "um": 5
+          },
+          {
+            "zutat": "metal",
+            "menge": 2
+          }
+        ]
+      },
+      {
+        "id": "abwarten",
+        "text": "Warten, bis du ein ganzes Gesicht siehst.",
+        "ergebnis": "Unter dem Lappen zwinkert eine alte Frau. Walburga legt die Wange an ihre Wange. Die Hand drückt ein letztes Mal zu und lässt den Lappen fallen. Als Walburga zurücktritt, fehlt ein Stück von ihrer Schürze. Die Alte kaut darauf herum.",
+        "wirkt": [
+          {
+            "vertrauen": "walburga-imhof",
+            "um": 9
+          }
+        ],
+        "spaeter": {
+          "tage": 1,
+          "text": "Von den Fenstern her riecht es nach nasser Wäsche, und zwischen den Kissen liegt der graue Dunst in sauber gefalteten Lagen.",
+          "wirkt": [
+            {
+              "nebel": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "kreis",
+        "text": "Schützen, was von der Zeichnung übrig ist.",
+        "braucht": {
+          "wirkung": "ward"
+        },
+        "ergebnis": "Du gehst mit dem Fläschchen von Haus zu Haus. Am letzten Laden kriegst du den Lappen zu fassen. Bis an den Zaun lässt sich der Arm von dir rückwärts führen, an jedem Gelenk knickt er höflich ein.",
+        "wirkt": [
+          {
+            "nebel": -1
+          },
+          {
+            "vertrauen": "walburga-imhof",
+            "um": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drei-witwen",
+    "titel": "Der treue Gatte",
+    "art": "tote",
+    "ring": 0,
+    "zeit": "dawn",
+    "ort": "kapelle",
+    "leute": [
+      "ambros-zehnder",
+      "gerlinde-haas"
+    ],
+    "nach": {
+      "ereignis": "der-kohlenmaler",
+      "wahl": "kapelle"
+    },
+    "text": "An der Bilderwand, die du den Vermissten eingeräumt hast, stehen drei Witwen aus drei Weilern. Alle drei haben denselben Mann an der Hasenscharte erkannt. Ambros hat ihn selbst begraben. Er will den Sterbepfennig aus der Dorfkasse der ersten Frau geben. Gerlinde fragt, ob er die erste am Grab meint oder die erste vorm Altar.",
+    "wahl": [
+      {
+        "id": "dritteln",
+        "text": "Teilen, was im Beutel des Mesners liegt.",
+        "ergebnis": "Der Pfennig ist aus Silber, das Messer stumpf. Während Ambros sägt, tauschen die drei ihre Hochzeitstage aus. Zweimal hat der Selige im Mai geheiratet. Am selben Sonntag. Zum Nachtmahl war er pünktlich.",
+        "wirkt": [
+          {
+            "vertrauen": "gerlinde-haas",
+            "um": 6
+          },
+          {
+            "zutat": "metal",
+            "menge": 1
+          }
+        ]
+      },
+      {
+        "id": "stiften",
+        "text": "Stiften, was den beiden anderen zusteht.",
+        "braucht": {
+          "muenzen": 2
+        },
+        "ergebnis": "Jede kriegt ihren Pfennig. Ambros betet noch für die vierte, falls es eine gibt. Vorn am Bild des Treuen tupft eine der Frauen mit dem Daumen die Ohren weg. „So groß waren die seinigen nie.“",
+        "wirkt": [
+          {
+            "vertrauen": "alle",
+            "um": 1
+          },
+          {
+            "vertrauen": "ambros-zehnder",
+            "um": 4
+          }
+        ]
+      },
+      {
+        "id": "nachlesen",
+        "text": "Prüfen, wann der Mann in der Schänke von welcher Frau sprach.",
+        "braucht": {
+          "geheimnis": "gerlinde-haas#das-schankbuch"
+        },
+        "ergebnis": "Gerlinde blättert zurück bis zu dem Tag, an dem er seine dritte Hochzeit ausgab. Ganz unten steht, wessen Mann er zuerst war. Die Älteste schiebt dir sein letztes Trinkgeld hin. „Das gehört jetzt dir. Schweig auch so gut wie er.“",
+        "wirkt": [
+          {
+            "muenzen": 4
+          },
+          {
+            "vertrauen": "gerlinde-haas",
+            "um": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "der-badeabend",
+    "titel": "Bis zum Kinn",
+    "art": "werkstatt",
+    "ring": 0,
+    "zeit": "night",
+    "ort": "werkstatt",
+    "leute": [
+      "kunigunde-pfister",
+      "gerlinde-haas",
+      "jost-imhof"
+    ],
+    "text": "Du willst das heiße Wasser aus dem Hof schaffen. Da steht schon die halbe Gasse mit Seife und Handtüchern um deinen Zuber. Jost hat ein Brett mit Haken für die Kleider gezimmert. Kunigunde schiebt die Alten vor, die seit Wochen nur den Waschlappen kennen. Gerlinde nimmt Gebote fürs erste Bad entgegen. Vom Erlös will sie Holz zum Nachheizen kaufen.",
+    "wahl": [
+      {
+        "id": "frei",
+        "text": "Baden lassen, wer daheim nicht in den Zuber steigen kann.",
+        "ergebnis": "Jost macht aus dem Kleiderbrett eine Stiege. Kunigunde dreht den ersten beiden den Rücken zu, damit sie sich unbeobachtet die Zehen zeigen können. Den halben Abend wird im Hof darüber gestritten, welcher Zeh krummer ist.",
+        "wirkt": [
+          {
+            "vertrauen": "kunigunde-pfister",
+            "um": 6
+          },
+          {
+            "vertrauen": "jost-imhof",
+            "um": 4
+          }
+        ],
+        "spaeter": {
+          "tage": 2,
+          "text": "An der Werkstatttür hängt ein Beutel mit dem Badegeld von Leuten, die es sich angeblich gar nicht leisten können.",
+          "wirkt": [
+            {
+              "muenzen": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "gebot",
+        "text": "Zuschlagen, wenn das erste Bad genug Holz einbringt.",
+        "ergebnis": "Gerlinde führt den Höchstbietenden am Arm herein. Das Wasser ist ihm zu heiß. Zum Abkühlen kauft er noch drei Eimer voll, und vom Wechselgeld kriegst du deinen Teil. Jost trägt Holz für zwei weitere Feuer in den Hof.",
+        "wirkt": [
+          {
+            "muenzen": 4
+          },
+          {
+            "vertrauen": "gerlinde-haas",
+            "um": 4
+          },
+          {
+            "vertrauen": "kunigunde-pfister",
+            "um": -2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perlen-im-ablauf",
+    "titel": "Der rote Faden",
+    "art": "fund",
+    "ring": 1,
+    "zeit": "dawn",
+    "ort": "werkstatt",
+    "leute": [
+      "elsbeth-reiter",
+      "hedwig-saumer",
+      "agnes-ruoff"
+    ],
+    "nach": {
+      "ereignis": "der-badeabend",
+      "wahl": "frei"
+    },
+    "text": "Seit du den Alten das freie Bad spendiert hast, trägt Elsbeth das Wasser fort. Heute hält sie dir eine Perlenkette hin. Am roten Faden ist eine Perle ausgerissen. Der Faden hat sich im Ablauf verfangen. Schon stehen Leute aus allen Häusern da und nennen die Farbe des Fadens. Hedwig will die Kette verkaufen und den Erlös ins Bad stecken. Agnes erkennt an der Schließe eine krumme Hand.",
+    "wahl": [
+      {
+        "id": "hand",
+        "text": "Dich mit Agnes vor die Tür stellen und Hände ansehen.",
+        "ergebnis": "Eine Frau schimpft, weil Agnes sie wieder am Handgelenk packt. Beim Schimpfen hat sie die Schließe schon mit dem Handrücken aufgeschoben. Agnes legt ihr die Kette um. Beim Zuknöpfen verfängt sich ihr Daumen in einem der vielen Knoten an Agnes' Hals.",
+        "wirkt": [
+          {
+            "vertrauen": "agnes-ruoff",
+            "um": 7
+          },
+          {
+            "spur": "agnes-ruoff#die-kinder"
+          }
+        ]
+      },
+      {
+        "id": "verkauf",
+        "text": "Verkaufen lassen und den Hof vom Erlös pflastern.",
+        "ergebnis": "Hedwig handelt einen halben Wagen flacher Steine heraus. Die legt sie so eng, dass im Hof keine Zehe mehr im Dreck steckt. Von den übrigen Hellern sollst du die Fugen ausbessern, sobald der erste Stein wackelt.",
+        "wirkt": [
+          {
+            "muenzen": 4
+          },
+          {
+            "vertrauen": "hedwig-saumer",
+            "um": 5
+          },
+          {
+            "vertrauen": "agnes-ruoff",
+            "um": -2
+          }
+        ]
+      },
+      {
+        "id": "beutel",
+        "text": "Suchen, in welcher Tasche die fehlende Perle steckt.",
+        "braucht": {
+          "geheimnis": "elsbeth-reiter#die-taschen"
+        },
+        "ergebnis": "Elsbeth holt einen Armvoll abgetrennter Taschen. In einem Seidenbeutel klappert es. Noch ehe du das Hauszeichen findest, räuspert sich hinterm Zaun eine Frau. Die Kette nimmt sie gern. Die Tasche nimmt sie auch.",
+        "wirkt": [
+          {
+            "vertrauen": "elsbeth-reiter",
+            "um": 7
+          },
+          {
+            "vertrauen": "hedwig-saumer",
+            "um": 3
+          }
+        ],
+        "spaeter": {
+          "tage": 1,
+          "text": "Aus dem Saum der zurückgebrachten Tasche rieseln dir Erbsen und allerlei andere Körner in die offene Hand.",
+          "wirkt": [
+            {
+              "saat": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "die-atempausen",
+    "titel": "Ein Loch zum Luftholen",
+    "art": "nebel",
+    "ring": 0,
+    "zeit": "night",
+    "ort": "tor",
+    "leute": [
+      "leonhard-eisele",
+      "wendelin-faehr",
+      "kaspar-imhof"
+    ],
+    "text": "Das Dorf steht in Nachthemden am Tor. In jeder Zaunlatte ist über Nacht ein Astloch aufgegangen. Aus jedem Loch zieht es dir den Atem vom Mund. Draußen bläht sich der Nebel wie ein gewaltiger Blasebalg. „Jetzt kommt's“, brüllt Leonhard und verteilt Holzpfropfen. Wendelin hält ihm das Handgelenk fest. Hinter einer Latte pfeift einer die drei Töne, mit denen Kaspar seinen Vater begrüßt. Der Bub steht neben dir.",
+    "wahl": [
+      {
+        "id": "pfropfen",
+        "text": "Zuschlagen, sobald der nächste Atemzug kommt.",
+        "ergebnis": "Auf Leonhards Zeichen haut jeder den Pfropfen vor seiner Nase ein. Draußen geht ein Seufzer um den Zaun. Erst als ihr drinnen nach Luft schnappt, merkt ihr, wie lange ihr selber die Luft angehalten habt.",
+        "wirkt": [
+          {
+            "vertrauen": "leonhard-eisele",
+            "um": 6
+          },
+          {
+            "zutat": "organic",
+            "menge": 2
+          }
+        ]
+      },
+      {
+        "id": "antworten",
+        "text": "Dich zu Kaspar beugen und um den vierten Ton bitten.",
+        "ergebnis": "Kaspar zeigt dir, wie du die Lippe einziehen musst. Nach dem vierten Ton fängt ihr vorn an, die ganze Gasse pfeift mit. Beim dritten Mal fällt Wendelin ein. Durchs Astloch reicht er einem den kleinen Finger.",
+        "wirkt": [
+          {
+            "vertrauen": "kaspar-imhof",
+            "um": 6
+          },
+          {
+            "vertrauen": "wendelin-faehr",
+            "um": 4
+          }
+        ],
+        "spaeter": {
+          "tage": 1,
+          "text": "Einer hat über Nacht unter jedes Astloch einen Kupferling für die Musik geklemmt, und deinen hat er vorher blank gerieben.",
+          "wirkt": [
+            {
+              "muenzen": 1
+            }
+          ]
+        }
+      }
+    ]
   }
 ]
