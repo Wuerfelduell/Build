@@ -630,6 +630,48 @@
     "ordner": "public/art/gesichter"
   },
   {
+    "datei": "gesicht_walburga-imhof_angst.png",
+    "schluessel": "gesicht:walburga-imhof_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_walburga-imhof_ertappt.png",
+    "schluessel": "gesicht:walburga-imhof_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_walburga-imhof_freundlich.png",
+    "schluessel": "gesicht:walburga-imhof_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_walburga-imhof_misstrauisch.png",
+    "schluessel": "gesicht:walburga-imhof_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_walburga-imhof_ruhig.png",
+    "schluessel": "gesicht:walburga-imhof_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_walburga-imhof_zorn.png",
+    "schluessel": "gesicht:walburga-imhof_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
     "datei": "gesicht_wendelin-faehr_angst.png",
     "schluessel": "gesicht:wendelin-faehr_angst",
     "b": 40,
