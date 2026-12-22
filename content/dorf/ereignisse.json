@@ -3113,5 +3113,375 @@
         ]
       }
     ]
+  },
+  {
+    "id": "der-rasen-loest-sich",
+    "titel": "Ein Stück vom Weg",
+    "art": "nebel",
+    "ring": 2,
+    "zeit": "dusk",
+    "ort": "rand",
+    "leute": [
+      "mechthild-raitz",
+      "trude-moos",
+      "ulrich-karg"
+    ],
+    "text": "Der Rasenstreifen zwischen Zaun und Pfählen löst sich. Du siehst ihn im Nebel abtreiben, mit den Abdrücken aller Füße, die hier auf Wache gestanden haben. In jedem Abdruck wachsen Zehen. Ulrich verlangt ein langes Brett, um noch trocken an die Pfähle zu kommen. Trude zerrt am Rock der Laternenträgerin. „Mechthild, wir haben doch ausgemacht, dass ich deine Spur krieg!“",
+    "wahl": [
+      {
+        "id": "steg",
+        "text": "Bauen lassen, was Ulrich vorschlägt.",
+        "ergebnis": "Ulrich balanciert über den neuen Steg und schleppt noch eine Fuhre Bretter an. „Gilt's, ich komm mit geschlossenen Augen hinüber?“ Mechthild hängt ihm statt einer Antwort zwei Eimer an die Arme und lässt ihn gleich weiterarbeiten.",
+        "wirkt": [
+          {
+            "vertrauen": "ulrich-karg",
+            "um": 6
+          },
+          {
+            "vertrauen": "mechthild-raitz",
+            "um": 3
+          }
+        ]
+      },
+      {
+        "id": "spur",
+        "text": "Dich mit einer Harke nach Mechthilds Spur ausstrecken.",
+        "ergebnis": "Mit einer Harke ziehst du das Gras heran. Mechthild schneidet die eigene Spur aus und legt sie Trude in die Hände. Darin steckt schon ein ganzer schmaler Fuß. Als Trude ihm die Sohle kitzelt, quietscht es oben im Glockenstuhl.",
+        "wirkt": [
+          {
+            "vertrauen": "trude-moos",
+            "um": 8
+          },
+          {
+            "vertrauen": "mechthild-raitz",
+            "um": 5
+          },
+          {
+            "nebel": 1
+          }
+        ]
+      },
+      {
+        "id": "bleiben",
+        "text": "Ausgießen, wo der Boden unter den Füßen nachgibt.",
+        "braucht": {
+          "wirkung": "anchor"
+        },
+        "ergebnis": "Du erwischst mit dem letzten Tropfen die äußerste Ecke. Das Gras kommt zum Stehen. Die Zehen krallen sich in die Erde und ziehen das Stück Weg so straff, dass Ulrich darauf hüpfen kann. Er gewinnt zwei Wetten und teilt mit dir.",
+        "wirkt": [
+          {
+            "muenzen": 3
+          },
+          {
+            "vertrauen": "mechthild-raitz",
+            "um": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "der-suendenrock",
+    "titel": "Noch ein Flicken",
+    "art": "fremde",
+    "ring": 2,
+    "zeit": "day",
+    "ort": "brunnen",
+    "leute": [
+      "ulrich-karg",
+      "salome-gruber",
+      "wendelin-faehr"
+    ],
+    "text": "Ein Fremder bietet an, eure Schandtaten mit sich fortzutragen. Von jedem, der ihm eine beichtet, näht er einen Flicken an seinen Rock. Für ein ganzes Dorf nimmt er den halben Preis. Ulrich hat schon ein Stück von seiner Schürze abgerissen. Salome zeigt dir das Futter. Da stehen die Namen aller Sünder, fein säuberlich gestickt. Wendelin versucht gerade, einen davon aufzutrennen.",
+    "wahl": [
+      {
+        "id": "wenden",
+        "text": "Wenden lassen, damit jeder das Futter sieht.",
+        "ergebnis": "Du hältst den Rock an den Schultern. Wendelin zeigt den Leuten, wo sie den Faden ziehen müssen. Beim dritten Namen prasselt Kleingeld ins Gras. Der Fährmann bückt sich so schnell, dass er dir den Hut vom Kopf stößt.",
+        "wirkt": [
+          {
+            "spur": "wendelin-faehr#die-muenzen"
+          },
+          {
+            "vertrauen": "salome-gruber",
+            "um": 6
+          }
+        ]
+      },
+      {
+        "id": "bezahlen",
+        "text": "Bezahlen, was der Fremde für die ganze Gasse verlangt.",
+        "braucht": {
+          "muenzen": 3
+        },
+        "ergebnis": "Du bezahlst für die ganze Gasse. Der Fremde näht bis zum Abend, dann prüft er das letzte Stück der Schürze zwischen den Zähnen. „Eins nach dem andern, junger Mann. Wie viel hast du denn noch auf dem Kerbholz?“",
+        "wirkt": [
+          {
+            "vertrauen": "alle",
+            "um": 2
+          }
+        ]
+      },
+      {
+        "id": "einsatz",
+        "text": "Wetten, dass der Mann auch selbst etwas zu beichten hat.",
+        "braucht": {
+          "vertrauen": {
+            "wer": "ulrich-karg",
+            "min": 10
+          }
+        },
+        "ergebnis": "Ulrich hält den Einsatz in beiden Händen. Auf deine Frage hin langt der Mann unter den Kragen und zieht den eigenen Flicken heraus. Darauf ist der Rock gestickt und drinnen noch ein Mann, der gerade unter den Kragen fasst.",
+        "wirkt": [
+          {
+            "muenzen": 4
+          },
+          {
+            "vertrauen": "ulrich-karg",
+            "um": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "die-kissenwaesche",
+    "titel": "Auf der kühlen Seite",
+    "art": "tote",
+    "ring": 2,
+    "zeit": "dawn",
+    "ort": "friedhof",
+    "leute": [
+      "trude-moos",
+      "mechthild-raitz",
+      "salome-gruber"
+    ],
+    "text": "Auf der Friedhofsmauer liegen Kopfkissen aus dem ganzen Dorf. Salome hat darum gebeten, für die Gräber, zu denen keiner mehr kommt. Jedes Haus soll ein Kissen stiften. Mechthild sieht die nassen Federn aus dem ersten Bezug quellen und will die Kissen lieber den Wachen bringen. Trude steckt deins unter den Kopf einer Frau, die schon seit gestern an einem Grab sitzt.",
+    "wahl": [
+      {
+        "id": "bleiben",
+        "text": "Dich ans andere Ende der Mauer setzen und Kissen austeilen.",
+        "ergebnis": "Wer bei einem Grab bleiben mag, kriegt ein Kissen und jemanden zum Reden. Trude wendet der Frau das ihre auf die kühle Seite. Ein Weilchen später ist die Kleine auf ihrem Schoß eingeschlafen, und die Frau streicht ihr das Haar aus den Augen.",
+        "wirkt": [
+          {
+            "vertrauen": "trude-moos",
+            "um": 7
+          },
+          {
+            "vertrauen": "salome-gruber",
+            "um": 4
+          }
+        ],
+        "spaeter": {
+          "tage": 2,
+          "text": "Auf der Friedhofsmauer liegt heute auf jedem Kissen eine frische Blume, auch dort, wo nur die Fremden liegen.",
+          "wirkt": [
+            {
+              "vertrauen": "alle",
+              "um": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "wache",
+        "text": "Trocknen lassen und an die Wachen verteilen.",
+        "ergebnis": "Mechthild drückt jedes Kissen mit dem Ellenbogen ein. Das flachste reicht fürs Fensterbrett im Glockenstuhl. Von dort aus kann sie den ganzen Kirchhof übersehen. Der Frau an der Mauer winkt sie zu, bis die zurückwinkt.",
+        "wirkt": [
+          {
+            "vertrauen": "mechthild-raitz",
+            "um": 8
+          }
+        ],
+        "spaeter": {
+          "tage": 1,
+          "text": "Eine ausgeschlafene Wache bringt dir ein kleines Säckchen voll Saat, die ihr in der Nacht ein Vogel aufs Kopfkissen gestreut hat.",
+          "wirkt": [
+            {
+              "saat": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "die-totenbirnen",
+    "titel": "Frisch vom Baum",
+    "art": "tote",
+    "ring": 3,
+    "zeit": "day",
+    "ort": "friedhof",
+    "leute": [
+      "salome-gruber",
+      "hieronymus-strobl",
+      "dietrich-gassner"
+    ],
+    "text": "Am Birnbaum über den Gräbern hängen die Früchte reif und gelb. Salome hat jedem Haus einen Korb zugesagt. Als du die erste Birne schüttelst, wackelt einem Toten im offenen Beinhaus der Kopf dazu. Dietrich nimmt die Leiter weg. Hieronymus hält ihm den Erntevertrag unter die Nase. „Es steht jedem frei, gegen die Ernte Einspruch zu erheben.“ Unten hebt sich ein Unterkiefer.",
+    "wahl": [
+      {
+        "id": "anhoeren",
+        "text": "Anhören, was das Beinhaus einzuwenden hat.",
+        "ergebnis": "Hieronymus kniet nieder. Aus dem Kiefer purzeln vier braune Kerne und noch ein fünfter, winzig und weiß. Der Schreiber hebt jeden einzeln auf. „Der Zeuge beantragt Neupflanzung.“ Salome gibt euch einen Streifen am Südzaun.",
+        "wirkt": [
+          {
+            "saat": 2
+          },
+          {
+            "vertrauen": "hieronymus-strobl",
+            "um": 5
+          }
+        ]
+      },
+      {
+        "id": "ernten",
+        "text": "Dich für die versprochenen Körbe einsetzen.",
+        "ergebnis": "Dietrich hält die Leiter, die Nachbarn tragen Körbe. Mit jedem Stiel, den du abdrehst, macht unten ein Kopf eine halbe Wendung. Als alle Körbe voll sind, schauen die Schädel geschlossen zur Backstube. Salome bestellt Kuchen für zwei Reihen mehr.",
+        "wirkt": [
+          {
+            "vertrauen": "salome-gruber",
+            "um": 7
+          },
+          {
+            "vertrauen": "alle",
+            "um": 1
+          },
+          {
+            "vertrauen": "dietrich-gassner",
+            "um": -3
+          }
+        ]
+      },
+      {
+        "id": "alt",
+        "text": "Fragen, wer den Baum vor den Gräbern gekannt hat.",
+        "braucht": {
+          "geheimnis": "dietrich-gassner#das-jahr"
+        },
+        "ergebnis": "Du legst Dietrichs Hand auf die Stelle, an der die Rinde um einen alten Nagel gewachsen ist. „Da hast du mich heuer auf die Schultern genommen, Jungspund.“ Er findet im hohlen Stamm die Kasse der Obstpflücker und zahlt dir deinen Lohn.",
+        "wirkt": [
+          {
+            "vertrauen": "dietrich-gassner",
+            "um": 8
+          },
+          {
+            "muenzen": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "das-grosse-ohr",
+    "titel": "Sprich leise",
+    "art": "nebel",
+    "ring": 3,
+    "zeit": "night",
+    "ort": "kapelle",
+    "leute": [
+      "anselm-feder",
+      "dietrich-gassner",
+      "ambros-zehnder"
+    ],
+    "text": "Über den Dächern liegt der Nebel in dicken Falten. Vom Glockenstuhl aus erkennst du die Windungen eines Ohrs. In der Mitte glänzt gelbes Schmalz. Ambros schließt die Läden, damit kein Gebet mehr nach draußen dringt. Anselm ruft die Leute zusammen. Endlich könne man eine Beschwerde so vortragen, dass sie oben ankommt. Dietrich lauscht unter seinem Hut. „Es brummt schon zurück.“",
+    "wahl": [
+      {
+        "id": "leise",
+        "text": "Flüstern, dass Ambros um Stille bittet.",
+        "ergebnis": "Du gibst die Warnung von Ohr zu Ohr weiter. Am Ende drückt dir einer zwei Finger auf die Lippen und zeigt nach oben. Überm Turm fährt ein Finger, dick wie der Stamm der Linde, in die Ohrmuschel. Es kratzt bis weit in die Nacht.",
+        "wirkt": [
+          {
+            "vertrauen": "ambros-zehnder",
+            "um": 7
+          },
+          {
+            "spur": "dietrich-gassner#der-schleier"
+          }
+        ]
+      },
+      {
+        "id": "beschwerde",
+        "text": "Vorlesen, was die Leute im Dorf geändert haben wollen.",
+        "ergebnis": "Anselm setzt die Klagen auf. Die erste gilt den morschen Stufen zum Glockenstuhl. Nach der letzten fühlst du einen Luftzug und hörst deine eigene Stimme von oben fragen, ob es sonst noch etwas sei. Anselm lässt um eine Abschrift bitten.",
+        "wirkt": [
+          {
+            "vertrauen": "anselm-feder",
+            "um": 8
+          }
+        ],
+        "spaeter": {
+          "tage": 2,
+          "text": "Die Treppe zum Glockenstuhl hat jetzt lauter neue Stufen, von denen jede beim Auftreten eine andere Beschwerde vorträgt.",
+          "wirkt": [
+            {
+              "vertrauen": "alle",
+              "um": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "die-aufnahme",
+    "titel": "Wer hier wen aufnimmt",
+    "art": "fremde",
+    "ring": 3,
+    "zeit": "dusk",
+    "ort": "tor",
+    "leute": [
+      "anselm-feder",
+      "hieronymus-strobl",
+      "hedwig-saumer"
+    ],
+    "text": "Eine Frau stellt am Tor zwei Schalen ins Gras. Jeder im Dorf soll eine Bohne hineinwerfen, schwarz für Nein, weiß für Ja. Anselm holt dir eine Handvoll weiße. Hieronymus besteht auf Verlesung der Frage. Die Fremde räuspert sich. „Darf ich euch bei mir aufnehmen?“ Hedwig hat die Bohne schon geworfen. Im Nebel hinter der Frau geht eine Tür auf, so breit wie das Dorf.",
+    "wahl": [
+      {
+        "id": "umkehr",
+        "text": "Einladen, erst einmal selbst bei euch zu Gast zu sein.",
+        "ergebnis": "Du trägst die Schalen über den Platz. Die Frau folgt dir und fragt von Haus zu Haus, ob man es drinnen gut habe. Nach jeder Antwort wirft sie selbst eine Bohne ein. Am Ende trägt sie beide Schalen zu Hedwig und fragt nach einem Topf.",
+        "wirkt": [
+          {
+            "vertrauen": "hedwig-saumer",
+            "um": 6
+          },
+          {
+            "saat": 2
+          }
+        ]
+      },
+      {
+        "id": "worte",
+        "text": "Verlangen, dass die Schreiber beide Antworten festhalten.",
+        "ergebnis": "Hieronymus liest vor, Anselm bessert aus. Jedes Haus darf wählen und der Frau einen Tag für einen Gegenbesuch nennen. Die Tür im Nebel geht eine Handbreit zu, dann noch eine. Den Rest erledigt die lange Rede des Schreibers.",
+        "wirkt": [
+          {
+            "vertrauen": "hieronymus-strobl",
+            "um": 6
+          },
+          {
+            "vertrauen": "anselm-feder",
+            "um": 4
+          }
+        ]
+      },
+      {
+        "id": "schluss",
+        "text": "Dich von Hedwig noch einmal an der Tür empfangen lassen.",
+        "braucht": {
+          "geheimnis": "hedwig-saumer#der-zettel"
+        },
+        "ergebnis": "Hedwig hängt ihren Messinggriff an den Torpfosten. Du wartest, bis sie dir aufmacht. Diesmal steht Anselm daneben und sieht ihr ins Gesicht. Die Fremde nimmt ihre Schalen auf und reiht sich als Nächste vor dem Griff ein.",
+        "wirkt": [
+          {
+            "vertrauen": "hedwig-saumer",
+            "um": 9
+          },
+          {
+            "spur": "anselm-feder#das-kreuz"
+          }
+        ]
+      }
+    ]
   }
 ]
