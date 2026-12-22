@@ -420,6 +420,48 @@
     "ordner": "public/art/gesichter"
   },
   {
+    "datei": "gesicht_veit-reiter_angst.png",
+    "schluessel": "gesicht:veit-reiter_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_veit-reiter_ertappt.png",
+    "schluessel": "gesicht:veit-reiter_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_veit-reiter_freundlich.png",
+    "schluessel": "gesicht:veit-reiter_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_veit-reiter_misstrauisch.png",
+    "schluessel": "gesicht:veit-reiter_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_veit-reiter_ruhig.png",
+    "schluessel": "gesicht:veit-reiter_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_veit-reiter_zorn.png",
+    "schluessel": "gesicht:veit-reiter_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
     "datei": "gesicht_wendelin-faehr_angst.png",
     "schluessel": "gesicht:wendelin-faehr_angst",
     "b": 40,
