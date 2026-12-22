@@ -46,3 +46,9 @@ export const nachtWichtig = (s: RunState): boolean => !istNeu(s) || laterneBrann
 
 /** The bench's extras (a mere probe, what to expect, empty lists): after a few brews. */
 export const werkbankGanz = (s: RunState): boolean => !istNeu(s) || s.facts.length >= BALANCE.einstieg.werkbankAb;
+
+/** The very first fight of a first run is still to come: it gets a plain creature (combat/fight.ts). */
+export const ersterKampfOffen = (s: RunState): boolean => {
+  const z = zaehlerOf(s);
+  return !!s.neuling && s.ring <= 1 && !z.fightsWon && !z.fightsFled && !z.fightsLost;
+};

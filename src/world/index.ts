@@ -1,7 +1,7 @@
 // Starts the Phaser world and connects it to the game: spots open panel tabs, the gate leads to expeditions, fog off the
 // path starts a fight.
 import Phaser from "phaser";
-import { nebensachen } from "../game/einfuehrung.ts";
+import { ersterKampfOffen, nebensachen } from "../game/einfuehrung.ts";
 import { rollBoss, spawnBoss, spawnCreature, startFight, tells, type Creature, type Fight } from "../combat/fight.ts";
 import { GRENZE_ID, afterFight, arrive, bossAt, endJourney, find, startGrenze, startJourney } from "../game/journey.ts";
 import { merkmalSehen, nebelOf } from "../game/nebel.ts";
