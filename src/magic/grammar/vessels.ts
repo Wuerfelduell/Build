@@ -21,3 +21,6 @@ export const vesselById = (id: string): VesselDef => {
   if (!v) throw new Error(`Unbekanntes Gefäß ${id}`);
   return v;
 };
+
+/** "Im Eisentopf", "In der Steinschale": where something happens, by a vessel's name. */
+export const imGefaess = (name: string): string => `${/(schale|phiole)$/.test(name) ? "In der" : "Im"} ${name}`;

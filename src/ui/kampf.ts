@@ -8,6 +8,7 @@ import "./kampf-juice.css";
 import "./kampf-takt.css";
 
 type PotionView = PotionLike & {readonly effect:string|null;readonly known:boolean;readonly seen?:string};
+const runden=(n:number)=>`${n} ${n===1?"Runde":"Runden"}`;
 const cap=(s:string)=>s.charAt(0).toUpperCase()+s.slice(1);
 const gradeText:Record<Grade,string>={meister:"Meistertreffer!",perfect:"Genau getroffen",good:"Gut getroffen",miss:"Daneben"};
 /** The announcement as Nebelakten shows it: "Attacke (2 Schläge)", damage and type per blow, warnings. */
@@ -88,7 +89,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     const concentration=h("div","concentration",...Array.from({length:KAMPF.apMax},(_,i)=>h("span",i<k.ap?"filled":"")));
     concentration.setAttribute("aria-label",`Sammlung ${k.ap} von ${KAMPF.apMax}`);
     const st=statusList(f),intent=intentOf(f);
-    const status=[f.open?`Blöße · nächster Schlag +${KAMPF.bloesse}`:"",strikeBonus(f)-(f.open?KAMPF.bloesse:0)>0?`Stock +${strikeBonus(f)-(f.open?KAMPF.bloesse:0)}`:"",f.salve?`Gesalbter Stock · ${f.salve.strikes} Schläge`:"",f.smoke?`Rauch · ${f.smoke.turns} Runden`:"",f.ward?`Bann · ${f.ward.turns} Runden`:"",k.kTurns?`Trankwirkung · ${k.kTurns} Runden`:"",...st.keeper].filter(Boolean);
+    const status=[f.open?`Blöße · nächster Schlag +${KAMPF.bloesse}`:"",strikeBonus(f)-(f.open?KAMPF.bloesse:0)>0?`Stock +${strikeBonus(f)-(f.open?KAMPF.bloesse:0)}`:"",f.salve?`Gesalbter Stock · ${f.salve.strikes} Schläge`:"",f.smoke?`Rauch · ${runden(f.smoke.turns)}`:"",f.ward?`Bann · ${runden(f.ward.turns)}`:"",k.kTurns?`Trankwirkung · ${runden(k.kTurns)}`:"",...st.keeper].filter(Boolean);
     const an=intent?ansage(intent):null;
     const plan=h("div","intent"+(intent?.behaviour==="schwer"||intent?.behaviour==="sammeln"?" danger":""),
       h("strong","",intent?.verborgen?`Du siehst nicht, was es vorhat: ${intent.tags[0]}`:an?`Als Nächstes: ${an.titel}`:f.outcome?"":"Du weißt nicht, was es vorhat."),
@@ -191,7 +192,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     const title=f.outcome==="won"?"Es ist fort.":f.outcome==="fled"?"Du bist zurück auf dem Pfad.":"Der Nebel hat dich.";
     const next=button("Weiter",close,{cls:"primary"});
     const st=f.stats, sauber=f.outcome==="won"&&st.taken===0;
-    const zeilen=[`${f.round} ${f.round===1?"Runde":"Runden"}`,`${st.dealt} Schaden ausgeteilt`,`${st.taken} eingesteckt`,st.parries?`${st.parries} pariert`:"",st.ripostes?`${st.ripostes}× Gegenschlag`:"",st.precise?`${st.precise} genaue Treffer`:""].filter(Boolean);
+    const zeilen=[runden(f.round),`${st.dealt} Schaden ausgeteilt`,`${st.taken} eingesteckt`,st.parries?`${st.parries} pariert`:"",st.ripostes?`${st.ripostes}× Gegenschlag`:"",st.precise?`${st.precise} genaue Treffer`:""].filter(Boolean);
     display(h("div","fight-result "+(f.outcome==="lost"?"niederlage":f.outcome??""), // not "lost": that is the page of a lost run
       h("h2","",title),
       ...(sauber?[h("p","sauber","Sauberer Sieg: nicht ein Kratzer. Mehr Beute.")]:[]),

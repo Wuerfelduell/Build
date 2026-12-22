@@ -222,7 +222,7 @@ export function gartenMorgen(s: RunState): string[] {
   let letzte: string | null = null;
   if (g.bestellung && g.bestellung.bis < d) {
     letzte = g.bestellung.material;
-    out.push(`Der Krämer hat ${matName(s, letzte)} jetzt woanders her. Er trägt es dir nicht nach.`);
+    out.push(`Bestellung verfallen: ${matName(s, letzte)}. Der Krämer hat es jetzt woanders her und trägt es dir nicht nach.`);
     delete g.bestellung;
     g.bestellAb = d + G.bestellung.pause;
   } else if (!g.bestellung && d >= g.bestellAb) {

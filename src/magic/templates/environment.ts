@@ -1,6 +1,7 @@
 // ENVIRONMENT templates (MAGIC.md 6.4): vessel, heat, time, weather, moon act on the essence.
 import { PHASES, WEATHERS, MOONS, HEAT_LABEL, MOON_LABEL, WEATHER_LABEL, type Heat, type Moon, type Weather } from "../grammar/invariants.ts";
 import type { Template } from "./types.ts";
+import { imGefaess } from "../grammar/vessels.ts";
 import { awake, axisName, list, num, phaseName, pole, str, trunc, vesselName, vesselsUpTo } from "./util.ts";
 
 /** Time gate: an axis (or a whole law) only acts in some phases. Law gates are resolved by the engine. */
@@ -64,7 +65,7 @@ export const vesselMute: Template = {
     s.essence[a] = 0;
     return true;
   },
-  describe: (p, w) => (num(p, "axis") < 0 ? `${vesselName(str(p, "vessel"))} bringt das Stärkste zum Schweigen.` : `Im ${vesselName(str(p, "vessel"))} verstummt ${axisName(w, num(p, "axis"))}.`),
+  describe: (p, w) => (num(p, "axis") < 0 ? `${vesselName(str(p, "vessel"))} bringt das Stärkste zum Schweigen.` : `${imGefaess(vesselName(str(p, "vessel")))} verstummt ${axisName(w, num(p, "axis"))}.`),
   paramSpace: (w, ring) => vesselsUpTo(w, ring).flatMap((vessel) => [-1, ...awake(w, ring)].map((axis) => ({ vessel, axis }))),
   subject: (p) => `vessel:${p.vessel}`,
 };
@@ -77,7 +78,7 @@ export const vesselAmplify: Template = {
     s.essence[num(p, "axis")]! *= 2;
     return true;
   },
-  describe: (p, w) => `Im ${vesselName(str(p, "vessel"))} verdoppelt sich ${axisName(w, num(p, "axis"))}.`,
+  describe: (p, w) => `${imGefaess(vesselName(str(p, "vessel")))} verdoppelt sich ${axisName(w, num(p, "axis"))}.`,
   paramSpace: (w, ring) => vesselsUpTo(w, ring).flatMap((vessel) => awake(w, ring).map((axis) => ({ vessel, axis }))),
   subject: (p) => `vessel:${p.vessel}`,
 };

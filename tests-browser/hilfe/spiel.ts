@@ -6,14 +6,20 @@ import { test as basis, expect, type Locator, type Page } from "@playwright/test
 import { readFileSync } from "node:fs";
 import type { App, Game } from "../../src/ui/app.ts";
 import type { RunState } from "../../src/game/run.ts";
+import type { Meldungen } from "../../src/ui/meldungen.ts";
 
 export { expect };
 type Punkt = { x: number; y: number };
 declare global {
-  interface Window { spiel: Game; app: App; fuss?: Punkt }
+  interface Window { spiel: Game; app: App; meldungen: Meldungen; fuss?: Punkt }
 }
 
 export const meldungen = (p: Page) => p.locator("#toast > div");
+/** Leert die Reihe am Rand vor einem Bild. Sie von selbst ablaufen zu lassen, kostet je Seite bis zu zehn Sekunden. */
+export async function randLeeren(p: Page) {
+  await p.evaluate(() => window.meldungen.leere());
+  await expect(meldungen(p)).toHaveCount(0);
+}
 export const panel = (p: Page) => p.locator("#panel");
 export const dialog = (p: Page) => p.getByRole("dialog").last();
 export const knopf = (p: Page, name: string | RegExp) => p.getByRole("button", { name, exact: true });

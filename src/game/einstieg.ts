@@ -9,7 +9,7 @@ import { NEBEL } from "./nebel-werte.ts";
 import { brew } from "../magic/engine/brew.ts";
 import { lampCandidates } from "../magic/generate/fog.ts";
 import { lampHolds, lampNights } from "../magic/engine/lamp.ts";
-import { vesselById } from "../magic/grammar/vessels.ts";
+import { imGefaess, vesselById } from "../magic/grammar/vessels.ts";
 import { stream } from "../magic/rng.ts";
 import type { EffectId, Experiment, Heat, Phase, Process } from "../magic/types.ts";
 import { HEAT_LABEL, PROCESS_LABEL } from "../magic/index.ts";
@@ -197,7 +197,7 @@ export function zettelText(s: RunState): string {
   const v = vesselById(z.vessel);
   const fire = (z.heat ? ` Flamme: ${HEAT_LABEL[z.heat]}.` : "") + (z.stunden?.length ? ` Nur ${z.stunden.map((p) => STUNDE[p]).join(" oder ")} brauen, sonst platzt es.` : "");
   const buy = s.vessels.includes(z.vessel) ? "" : ` (${v.name}: beim Krämer, ${v.price} Münzen)`;
-  return `„Laternenlicht: ${list}. ${/(schale|phiole)$/.test(v.name) ? "In der" : "Im"} ${v.name}.${fire}“${buy}${tail}`;
+  return `„Laternenlicht: ${list}. ${imGefaess(v.name)}.${fire}“${buy}${tail}`;
 }
 
 /** True while the master's own lamp still burns. */

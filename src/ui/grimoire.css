@@ -425,3 +425,18 @@ body:has(#panel:not([hidden])) #toast {left:auto;right:calc(var(--u) * 12);botto
   #panel .subtabs {display:grid;grid-template-columns:repeat(4,auto)}
   #panel .subtabs button {min-width:0;padding:0 var(--u);font-size:calc(var(--t) * 5.5)}
 }
+/* The morning report is long on some days: its button stays in reach at the lower edge */
+.seite.morgen .seite-page>button.primary {display:block;width:100%;position:sticky;bottom:-6px;z-index:1}
+/* Upright phones: a long trade ("Gerichtsschreiber für Zustellungen") keeps its line, the deadline moves below it */
+@media (max-width:500px) {
+  #panel .person-head>div {flex:1 1 62%;hyphens:auto;overflow-wrap:break-word}
+  /* the prompt often takes two lines here */
+  #toast {bottom:calc(var(--u) * 36)}
+}
+/* With mouse and keys the pad is not needed (WASD, or a click on the path): on journeys it lay under the belt of books.
+   Tablets keep it, at the right edge where nothing else stands. */
+@media (min-width:800px) and (min-height:501px) {
+  .world-controls {left:auto;right:calc(var(--u) * 8);bottom:calc(var(--u) * 26)}
+  #prompt {right:auto}
+  @media (pointer:fine) {.world-controls,.world-controls.expedition {display:none}}
+}
