@@ -4,8 +4,8 @@ import { staerke } from "./statistik.ts";
 import type { Bericht, Gruppe, Studie, Werte, Zahl } from "./typen.ts";
 
 const ideen: { name: string; werte: Werte }[] = [
-  { name: "ruhiger", werte: { "balance.fogBase": 0.5, "balance.fogPerOverdue": 0.5, "nebel.zungenChance": 0.2 } },
-  { name: "härter", werte: { "balance.fogBase": 1.5, "balance.fogPerBackfire": 2, "kampf.keeperHp": 20 } },
+  { name: "ruhiger", werte: { "balance.fogBase": 0.5, "nebel.grenzeMinStaerke": 3, "window.dodge": 210 } },
+  { name: "härter", werte: { "window.dodge": 90, "kampf.keeperHp": 20, "nebel.grenzeNaechte": 4 } },
   { name: "kürzer", werte: { "nebel.naechteFuerRing.1": 1, "nebel.naechteFuerRing.2": 1, "nebel.naechteFuerRing.3": 1, "nebel.grenzeNaechte": 2 } },
 ];
 const sortiere = (a: Studie, b: Studie) => b.staerke - a.staerke || a.pfad.localeCompare(b.pfad, "de");

@@ -168,7 +168,9 @@ export function bericht(b: Bericht) {
   titel("zahlen", "02", b.fein.length === 1 ? "Eine Zahl im Vergleich" : `Die ${b.fein.length} Zahlen mit der größten Wirkung`);
   if (b.fein.length) {
     const anzahl = welten(b.fein[0]!.gruppen[0]!);
-    absatz(`Für jede Einstellung liefen dieselben ${anzahl} Welten. Jede Reihe ändert nur eine Zahl.`);
+    const auswahl = b.grob[0]?.gruppen[0];
+    if (auswahl) absatz(`Die Vorauswahl beruht auf ${welten(auswahl)} Welten mit Forscher und Kämpfer. Sie kann seltene Effekte übersehen.`);
+    absatz(`Für jede Einstellung der Feinsuche liefen dieselben ${anzahl} Welten mit allen fünf Spielern. Jede Reihe ändert nur eine Zahl.`);
     absatz("Für die Rangfolge zählt pro Welt und Spieler ein Siegwechsel zehn Punkte. Jeder Tag Unterschied bei zwei Siegen, jeder zusätzliche oder eingesparte leere Tag und jede Nebelstufe zählen je einen Punkt. Entscheidend ist der höchste Mittelwert einer Einstellung.");
     html.push(`<p>Die Regler rasten bei den gemessenen Werten ein. Tippe auf die Zahl unter dem Regler, um sie direkt auszuwählen.</p>
       <label class="sprung">Direkt zur Zahl <select id="auswahl"><option value="">Zahl auswählen</option>${b.fein.map((s, i) => `<option value="zahl-${i}">${i + 1}. ${h(s.pfad)}</option>`).join("")}</select></label>`);
@@ -233,7 +235,7 @@ export function bericht(b: Bericht) {
   md.push(funde.md);
   html.push(funde.html);
   titel("ideen", "05", "Vorschläge im Spieltest");
-  if (b.vorschlaege.length) absatz("Die Werte jedes Vorschlags wurden gemeinsam in einem Lauf pro Welt und Spieler getestet. Die Änderungen und Spannen beziehen sich auf dieselben Welten mit den heutigen Werten.");
+  if (b.vorschlaege.length) absatz("Die Werte jedes Vorschlags wurden gemeinsam in einem Lauf pro Welt und Spieler getestet. Die Spannen zeigen die Änderung gegenüber heute. Diese Welten dienten auch zur Auswahl der Vorschläge. In neuen Welten können die Ergebnisse anders ausfallen.");
   else absatz("Für diese Messung liegen keine gemeinsam getesteten Vorschläge vor.");
   for (const g of b.vorschlaege) {
     const name = g.name.charAt(0).toUpperCase() + g.name.slice(1) + ` · ${welten(g)} Welten`;
