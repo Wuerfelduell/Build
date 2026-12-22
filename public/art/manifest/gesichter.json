@@ -126,6 +126,48 @@
     "ordner": "public/art/gesichter"
   },
   {
+    "datei": "gesicht_leonhard-eisele_angst.png",
+    "schluessel": "gesicht:leonhard-eisele_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_leonhard-eisele_ertappt.png",
+    "schluessel": "gesicht:leonhard-eisele_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_leonhard-eisele_freundlich.png",
+    "schluessel": "gesicht:leonhard-eisele_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_leonhard-eisele_misstrauisch.png",
+    "schluessel": "gesicht:leonhard-eisele_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_leonhard-eisele_ruhig.png",
+    "schluessel": "gesicht:leonhard-eisele_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_leonhard-eisele_zorn.png",
+    "schluessel": "gesicht:leonhard-eisele_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
     "datei": "gesicht_ottilie-brandauer_angst.png",
     "schluessel": "gesicht:ottilie-brandauer_angst",
     "b": 40,
