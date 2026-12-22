@@ -62,7 +62,7 @@ test.describe("C/D · Dorf", () => {
     const ui = dorf(page);
     await imDorf(page, "talg");
     const start = await zustand(page);
-    const bitte = start.requests.find(a => a.request === "das-einlaufende-band")!;
+    const bitte = start.requests.find(a => a.request === "der-kurze-wurf")!;
     await ui.fragen(bitte.symptom);
     const nachfrage = await zwischenstand(page, "nachfragen");
     const offen = nachfrage.requests.find(a => a.id === bitte.id)!;
@@ -73,8 +73,9 @@ test.describe("C/D · Dorf", () => {
     expect(s.requests.find(a => a.id === bitte.id)?.status).toBe("done");
     expect(s.potions).toHaveLength(0);
     const menge = (stock: Record<string, number>) => Object.values(stock).reduce((a, b) => a + b, 0);
-    expect(menge(s.stock)).toBe(menge(start.stock) + 2);
-    expect(s.coins).toBe(nachfrage.coins + BALANCE.einstieg.lohn);
+    // Der Lohn ist ein Gefallen: eine Münze, keine Zutaten. Dazu kommt der erste Schritt.
+    expect(menge(s.stock)).toBe(menge(start.stock));
+    expect(s.coins).toBe(nachfrage.coins + 1 + BALANCE.einstieg.lohn);
     await bewegen(page);
   });
 
