@@ -194,6 +194,8 @@ kbd {font:11px/1.25 Georgia,serif;color:var(--dim);border:1px solid var(--line);
 .subtabs button {flex:1;min-width:0}
 .page-inner>h3 {margin-top:3px}
 .fact-list {display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+/* A long run has hundreds of findings: only those in view are laid out */
+.fact-list>*,.overview-list>li {content-visibility:auto;contain-intrinsic-size:auto 130px}
 .fact {display:flex;min-width:0;flex-direction:column;text-align:left;align-items:stretch;gap:6px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--line);padding:11px;overflow-wrap:anywhere;line-height:1.4}
 .fact.sel {border-color:var(--accent);background:var(--surface-2)}
 .fact-top {display:flex;justify-content:space-between;align-items:center}

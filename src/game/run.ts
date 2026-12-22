@@ -76,6 +76,13 @@ export type VillagerState = { readonly id: string; trust: number; patience: numb
   bau?: { stufe: number; geholfen?: number; nachbarn: number } };
 export type LogEntry = { readonly day: number; readonly time: string; readonly text: string; readonly kind: "info" | "danger" | "win" | "fog" | "voice" };
 
+/** What started a fight on a journey, and where the keeper stood. */
+export type KampfAnlass = { readonly ort: { readonly x: number; readonly y: number }; /** Seed of the fight, so it is the same one after a reload. */ readonly saat?: string } & (
+  | { readonly art: "nebel"; readonly x: number; readonly y: number }
+  | { readonly art: "ziel" }
+  | { readonly art: "begegnung"; readonly slot: import("./wege.ts").Slot; readonly key: string; readonly folge: import("./wege.ts").Folge }
+);
+
 export type RunState = {
   readonly saveVersion: number;
   readonly seed: string;
@@ -123,6 +130,10 @@ export type RunState = {
   wege?: Record<string, import("./wege.ts").WegStand>;
   begegnet?: string[];
   fundstuecke?: string[];
+  /** The keeper's life out on the journey and the Sammlung waiting for the next fight, so a reload does not heal. */
+  unterwegs?: { leben: number; mut: number };
+  /** A fight that has begun: after a reload the same one starts again instead of being escaped. */
+  kampf?: KampfAnlass;
   /** Things the UI should celebrate (General Knowledge hooks): quest, lamp, codex, ring. */
   achievements: string[];
   usedLines: string[];
