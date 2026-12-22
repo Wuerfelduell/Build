@@ -228,6 +228,14 @@ export async function morgenbericht(p: Page) {
 }
 
 export async function kampffenster(p: Page) {
+  // Die Kampfsaat hängt an der Spielsekunde. Die normale Pause lässt
+  // die Figur laufen. So scheitert die erste Flucht reproduzierbar.
+  await p.keyboard.press("Shift+Space");
+  await p.evaluate(() => {
+    const g = window.spiel;
+    if (!g.paused || g.s.time > 652) throw Error("Falscher Zeitpunkt am Pfad");
+    g.debugAdvance(652 - g.s.time);
+  });
   await p.keyboard.down("a");
   try { await expect(p.getByRole("dialog", { name: "Kampf im Nebel" })).toBeVisible(); }
   finally { await p.keyboard.up("a"); }
@@ -236,17 +244,22 @@ export async function kampffenster(p: Page) {
 
 export async function zurueck(p: Page, zweiteRunde?: () => Promise<void>) {
   const weg = knopf(p, "Zurück auf den Pfad"), fertig = knopf(p,"Weiter");
-  await ausloesen(weg);
-  await expect(weg.or(fertig)).toBeVisible();
-  if (await weg.isVisible()) {
-    await zweiteRunde?.();
-    // In der zweiten Runde kann das Gegnerbild auf die Mitte ragen.
-    // Die Verdeckung wird im Kontaktbogen geprüft. Links bleibt Platz.
-    if (await touch(p)) await weg.tap({ position: { x: 14, y: 20 } });
-    else await weg.click();
-  }
+  await effektbilder(p);
+  // Das Gegnerbild kann auf die Knopfmitte ragen. Der Kontaktbogen
+  // misst diese Verdeckung. Links lässt sich die Flucht trotzdem auslösen.
+  const fliehen = async () => await touch(p) ? weg.tap({ position: { x: 14, y: 20 } }) : weg.click();
+  await fliehen();
+  await expect(kampf(p)).toContainText("Runde 2");
+  await expect(weg).toBeVisible();
+  await zweiteRunde?.();
+  await fliehen();
   await expect(dialog(p)).toContainText("Du bist zurück auf dem Pfad.");
+  await fertig.evaluate(async el => {
+    await Promise.all(el.closest('[role="dialog"]')!.getAnimations({ subtree: true })
+      .filter(a => Number(a.effect?.getComputedTiming().endTime) < 3000).map(a => a.finished.catch(() => {})));
+  });
   await ausloesen(fertig);
+  await expect(kampf(p)).toBeHidden();
 }
 
 export async function weiter(p: Page, name: string) {
@@ -308,11 +321,14 @@ export async function kampfFortsetzen(p: Page) {
   const kopf = kampf(p).getByRole("heading", { level: 2 }).first();
   const gegner = await kopf.innerText();
   await p.clock.pauseAt(new Date(await p.evaluate(() => Date.now()) + 5000));
+  await bilderBereit(kampf(p));
   try {
     await p.keyboard.press("Space");
     await expect(knopf(p, "Jetzt!")).toBeVisible();
+    await bilderBereit(kampf(p));
+    await p.reload();
   } finally { await p.clock.resume(); }
-  await neuLaden(p);
+  await bereit(p);
   await expect(kopf).toHaveText(gegner);
   await expect(knopf(p, /^Zuschlagen/)).toBeVisible();
   const neu = await zustand(p);
@@ -323,11 +339,40 @@ export async function kampfFortsetzen(p: Page) {
   expect(kampfstand(neu)).toEqual(kampfstand(alt));
 }
 
+/** Die Kreatur wechselt ihr Bild auch im Stand. Auf die wirkliche
+ * Ladebestätigung des aktuellen Bildes warten, auch bei einem Motivwechsel. */
+export async function bilderBereit(root: Locator) {
+  await root.evaluate(async el => {
+    await Promise.all([...el.querySelectorAll("img")].map(async img => {
+      if (!img.complete) await new Promise<void>(resolve => {
+        img.addEventListener("load", () => resolve(), {once:true});
+        img.addEventListener("error", () => resolve(), {once:true});
+      });
+      if (!img.naturalWidth) throw Error("Bild fehlt oder unlesbar: " + img.src);
+    }));
+  });
+}
+
+// Effekte wechseln schneller als ein einzelner Netzabruf dauern kann.
+// Alle drei echten Dateien vollständig laden und dekodieren, bevor der
+// Kampf sie im Abstand von 80 ms am selben Bildelement austauscht.
+async function effektbilder(p: Page) {
+  await p.evaluate(async () => {
+    await Promise.all(["01", "02", "03"].map(n => {
+      const bild = new Image();
+      bild.src = "/art/kampf/spritzer_" + n + ".png";
+      return bild.decode();
+    }));
+  });
+}
+
 /** Mit virtueller Browserzeit die tatsächliche, zufällig platzierte Mitte
  * treffen. Die Uhr des Kampfs ignoriert Bildpausen über 400 ms. */
 export async function duell(p: Page, gewinnen: boolean, verwunden = false) {
   await p.clock.pauseAt(new Date(await p.evaluate(() => Date.now()) + 5000));
+  await bilderBereit(kampf(p));
   const fertig = knopf(p, "Weiter");
+  await effektbilder(p);
   try {
     for (let runde = 1; runde <= 30 && !await fertig.isVisible(); runde++) {
       const ausweichen = gewinnen && !(verwunden && runde === 1);
@@ -345,13 +390,16 @@ export async function duell(p: Page, gewinnen: boolean, verwunden = false) {
 
       // Erst wenn der sichtbare Ring den Kern berührt, ausweichen. Ein
       // Zeitschritt bleibt immer innerhalb des echten Reaktionsfensters.
-      for (let bild = 0; bild < 100; bild++) {
-        await p.clock.fastForward(ausweichen ? WINDOW.dodge - 20 : 320);
+      for (let bild = 0; bild < 200; bild++) {
+        // Kürzer als die 80 ms eines Effektbildes. Sonst würde die
+        // beschleunigte Uhr laufende Bildanfragen selbst abbrechen.
+        await p.clock.fastForward(WINDOW.dodge / 2);
+        await bilderBereit(kampf(p));
         const phase = await kampf(p).evaluate(el => {
           const stage = el.querySelector('[aria-label="Kampfhandlung"]')!;
           if (stage.textContent?.includes("Dein Zug") || stage.textContent?.includes("Weiter")) return "bereit";
           const ring = stage.querySelector<HTMLElement>(".ring");
-          if (ring?.style.opacity === "1" && new DOMMatrix(getComputedStyle(ring).transform).a <= 1) return "jetzt";
+          if (ring?.style.opacity === "1" && new DOMMatrix(getComputedStyle(ring).transform).a < 1) return "jetzt";
         });
         if (phase === "bereit") break;
         if (ausweichen && phase === "jetzt") await p.keyboard.press("Space");
@@ -376,7 +424,7 @@ export function dorf(p: Page) {
     },
     async befund(zutat: string) {
       await buch(p, "Notizbuch");
-      const eintrag = taste(/^Versuch 1\b/);
+      const eintrag = taste(/^Versuch 1 (Vergleichen|✓ Markiert)/);
       await expect(eintrag).toContainText(zutat);
       await eintrag.click();
       await expect(eintrag).toHaveAttribute("aria-pressed", "true");
@@ -453,12 +501,15 @@ export function dorf(p: Page) {
     ansetzen: () => taste("Ansetzen").click(),
     async theorien() {
       await buch(p, "Notizbuch");
-      await taste("Theorien").click();
+      // Im breiten Buch stehen alle Seiten nebeneinander.
+      if (await taste("Theorien").isVisible()) await taste("Theorien").click();
+      await expect(fenster.getByRole("heading", { name: /^Theorien / })).toBeVisible();
     },
     async anpinnen() {
       await this.theorien();
       await auswahl("Satzbau", "shift");
-      await auswahl("Tageszeit", "dawn");
+      await fenster.getByRole("combobox", { name: "Tageszeit", exact: true })
+        .filter({ hasNot: p.locator("option", { hasText: /^Alle$/ }) }).selectOption("dawn");
       await auswahl("Sinn", "HEAT");
       await auswahl("Richtung", "-1");
       await taste("Anpinnen").click();

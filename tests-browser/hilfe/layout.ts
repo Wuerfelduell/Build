@@ -1,16 +1,17 @@
 import { mkdirSync, renameSync, writeFileSync } from "node:fs";
 import type { Locator, Page } from "@playwright/test";
-import { pruefen, test } from "./spiel.ts";
+import { bilderBereit, pruefen, test } from "./spiel.ts";
 
 export async function abbild(p: Page, name: string, root: Locator) {
   const { width, height } = p.viewportSize()!;
   const kennung = width + "×" + height + "/" + name;
   await root.evaluate(async el => {
     await document.fonts.ready;
-    await Promise.all([...el.querySelectorAll("img")].map(img => img.decode()));
+
     await Promise.all(el.getAnimations({subtree:true}).filter(a =>
       a.effect && Number(a.effect.getComputedTiming().endTime) < 3000).map(a => a.finished.catch(() => {})));
   });
+  await bilderBereit(root);
   const dir = "browser-bericht";
   mkdirSync(dir, {recursive:true});
   const bild = kennung.replace(/[^\p{L}\d]+/gu, "-") + ".jpg";
@@ -20,12 +21,10 @@ export async function abbild(p: Page, name: string, root: Locator) {
   const trennt = await p.evaluate(() => {
     const probe = document.createElement("div");
     probe.lang = "de";
-    probe.style.cssText = "all:initial;position:fixed;visibility:hidden;width:8ch;font:16px monospace;hyphens:auto";
-    probe.textContent = "Silbentrennung";
+    probe.style.cssText = "position:fixed;left:-1000px;top:0;width:115px;font:18.2px/20px var(--pix);hyphens:auto;overflow-wrap:normal;word-break:normal";
+    probe.textContent = "Gerichtstinte";
     document.body.append(probe);
-    const r = document.createRange();
-    r.selectNodeContents(probe);
-    const ja = r.getClientRects().length > 1;
+    const ja = probe.offsetHeight > 20;
     probe.remove();
     return ja;
   });

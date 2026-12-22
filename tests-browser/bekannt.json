@@ -492,5 +492,54 @@
       "Text horizontal in ingredient: Gerichtstinte",
       "Text horizontal in ingredient: Glockenbronze"
     ]
+  },
+  {
+    "kennung": "Kessel/Flaschennamen",
+    "grund": "Beim dritten Doppelansatz wiederholt der Kessel den Namen der siebten Flasche.",
+    "datum": "2026-12-22",
+    "funde": [
+      "Doppelter Name im Inventar: Pulver Nr. 7"
+    ]
+  },
+  {
+    "kennung": "D/Kampfergebnis",
+    "grund": "F5 vor Weiter behält die Beute, vergisst aber Wunden und Blatt.",
+    "datum": "2026-12-22",
+    "funde": [
+      "Verletzung verschwunden",
+      "Kampfblatt fehlt"
+    ]
+  },
+  {
+    "kennung": "390×844/Blatt per Touch",
+    "grund": "Der Tipp auf Benutzen schließt das gerade gefundene Blatt sofort.",
+    "datum": "2026-12-22",
+    "funde": [
+      "Blatt sofort wieder geschlossen"
+    ]
+  },
+  {
+    "kennung": "844×390/Blatt per Touch",
+    "grund": "Der Tipp auf Benutzen schließt das gerade gefundene Blatt sofort.",
+    "datum": "2026-12-22",
+    "funde": [
+      "Blatt sofort wieder geschlossen"
+    ]
+  },
+  {
+    "kennung": "390×844/Kampf",
+    "grund": "Der Gegnername ragt über die obere Kante des Kopfbereichs.",
+    "datum": "2026-12-22",
+    "funde": [
+      "Text vertikal in kopf: Der Hohle"
+    ]
+  },
+  {
+    "kennung": "390×844/Kampf zweite Runde",
+    "grund": "Der Gegnername ragt über die obere Kante des Kopfbereichs.",
+    "datum": "2026-12-22",
+    "funde": [
+      "Text vertikal in kopf: Der Hohle"
+    ]
   }
 ]

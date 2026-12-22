@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gruppe: [Bildschirme, Spielzuege]
+        gruppe: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["Bildschirme","Spielzuege"]' || '["Bildschirme","Spielzuege","Abnahme"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: ${{ github.event_name == 'pull_request' && 12 || 35 }}
     steps:
@@ -41,6 +41,9 @@ jobs:
         env:
           BROWSER_KURZ: '1'
         run: npm run browser -- --grep-invert '@tempo|B ·'
+      - name: Einmalige Abnahme des Prüfstands mit Tempo und langen Zufallsläufen
+        if: matrix.gruppe == 'Abnahme'
+        run: npm run browser -- tempo affe
       - name: Alle Spielzüge mit Tempo und fünf Spielminuten
         if: matrix.gruppe == 'Spielzuege' && github.event_name == 'workflow_dispatch'
         run: npm run browser -- --grep-invert 'B ·'
