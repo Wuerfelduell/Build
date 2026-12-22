@@ -35,7 +35,7 @@ Lokal läuft ein Worker, auf GitHub laufen zwei je Job. Die Endung `.pw.ts` tren
 
 Die Vorbereitung prüft den Inhalt von `src/`, `content/`, dem Bot und den Erzeugern. Der Zwischenspeicher liegt in `tools/.cache/pruefstand/` und `tests-browser/.cache/`. Zum erneuten Erzeugen der Stände genügt es, `tests-browser/.cache/staende.json` zu löschen. Ein Startskript legt den gewählten Stand genau einmal vor dem Laden in den lokalen Speicher. Beim Neuladen zählt nur, was das Spiel gespeichert hat.
 
-Sämtliche Bedienelemente und die Navigation sind in `tests-browser/hilfe/spiel.ts` zusammengefasst. Das Spiel übergibt der Oberfläche pro Bild die Fußkachel. Der Prüfstand liest diesen Wert mit und lenkt die Figur auf den begehbaren Kacheln der echten Karte. Beim Abbiegen misst er den vom Spiel begrenzten Zeitschritt, ohne den Rückgabewert zu verändern. Für den Kampf steuert Playwright die Browseruhr. Die Leertaste trifft die am Balken angezeigte Mitte. Abwehr, Flucht und Belohnungen entscheidet das Spiel.
+Sämtliche Bedienelemente und die Navigation sind in `tests-browser/hilfe/spiel.ts` zusammengefasst. Das Spiel übergibt der Oberfläche pro Bild die Fußkachel. Der Prüfstand liest diesen Wert mit und lenkt die Figur auf den begehbaren Kacheln der echten Karte. Zum Abbiegen liest er bei der Berechnung der Fußkachel die beiden Koordinaten vor dem Abrunden mit. Die Rundung gibt stets den ursprünglichen Wert zurück. Nach dem Laufen werden die Beobachter für die Nachkommastellen wieder entfernt. Für den Kampf steuert Playwright die Browseruhr. Die Leertaste trifft die am Balken angezeigte Mitte. Abwehr, Flucht und Belohnungen entscheidet das Spiel.
 
 ## Was ein Lauf meldet
 

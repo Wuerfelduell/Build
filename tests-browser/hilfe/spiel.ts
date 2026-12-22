@@ -117,18 +117,24 @@ export async function gehen(p: Page, weg: Punkt[]) {
   await p.evaluate(async weg => {
     const bild = () => new Promise<number>(resolve => requestAnimationFrame(resolve));
     const g = window.spiel;
-    // Phaser glättet das Delta, rAF-Zeitstempel allein reichen daher
-    // für enge Ecken nicht. Während des Laufens ausschließlich die von
-    // WeltSzene.update benutzte Schrittweite mitlesen (kein eigener Takt).
-    const minimum = Math.min;
-    let distanz = 0;
-    Math.min = (...args) => {
-      const wert = minimum(...args);
-      if (args.length === 2 && args[0] === .05) distanz += 64 * wert;
-      return wert;
+    // WeltSzene.feet rundet die beiden Fußkoordinaten direkt vor
+    // leftStation ab. Für enge Kurven die Nachkommastellen mitlesen.
+    // So hängt der Wendepunkt weder von der Bildrate noch von der
+    // Glättung des Zeitschritts durch Phaser ab.
+    const floor = Math.floor, melde = window.app.leftStation;
+    let vorletzter = NaN, letzter = NaN, x = NaN, y = NaN;
+    Math.floor = wert => {
+      vorletzter = letzter;
+      letzter = wert;
+      return floor(wert);
     };
-    let zeit = await bild();
+    window.app.leftStation = tile => {
+      x = vorletzter;
+      y = letzter;
+      melde(tile);
+    };
     try {
+      let zeit = await bild();
       for (let i = 0; i < weg.length; i++) {
         const ziel = weg[i]!, next = weg[i + 1], von = window.fuss!;
         const dx = Math.sign(ziel.x - von.x) as -1|0|1, dy = Math.sign(ziel.y - von.y) as -1|0|1;
@@ -140,14 +146,19 @@ export async function gehen(p: Page, weg: Punkt[]) {
           if (zeit - start > 8000) throw Error("Weg blockiert " + JSON.stringify({ von, ziel, bei: window.fuss }));
         }
         if (!next || next.x - ziel.x !== dx || next.y - ziel.y !== dy) {
-          distanz = 0;
-          while (distanz < 5.4) {
+          while ((x - ziel.x - .5) * dx + (y - ziel.y - .5) * dy < -.05) {
             zeit = await bild();
-            if (zeit - start > 10000) throw Error("Keine Bildzeit beim Laufen");
+            if (zeit - start > 10000) throw Error("Kachelmitte unerreichbar " + JSON.stringify({ziel, x, y}));
           }
+          if (floor(x) !== ziel.x || floor(y) !== ziel.y)
+            throw Error("Fußposition stimmt nicht mit Karte überein " + JSON.stringify({ziel, x, y}));
         }
       }
-    } finally { Math.min = minimum; g.move(0, 0); }
+    } finally {
+      Math.floor = floor;
+      window.app.leftStation = melde;
+      g.move(0, 0);
+    }
   }, weg);
 }
 
