@@ -1361,5 +1361,166 @@
       {"regie": "Agnes nimmt den Mehlsack ab. Kunigunde zieht einen kleinen Laib aus der Schürze."},
       {"wer": "agnes-ruoff", "text": "Ich bleib zum Frühstück. Für mich einen von den großen."}
     ]
+  },
+  {
+    "id": "staub-zum-kauf",
+    "wer": ["hedwig-saumer", "ottilie-brandauer"],
+    "ort": "kraemer",
+    "zeit": ["day"],
+    "ring": 1,
+    "nach": [],
+    "spur": "hedwig-saumer#die-schublade",
+    "zeilen": [
+      {"wer": "hedwig-saumer", "text": "Den Staub im Schubfach, den hast mir doch um einen Pfennig versprochen, weißt noch?"},
+      {"wer": "ottilie-brandauer", "text": "Unter einem Lot verlang ich immer zwei. Wo ist dein Säckchen, Saumer?"},
+      {"wer": "hedwig-saumer", "text": "Ich hätt ihn gern so, wie er jetzt liegt. Zum Zeichnen. Du weißt ja, als ich klein war …"},
+      {"regie": "Hedwig dreht die Schublade quer. Am Holz ist ein kleines H mit einem langen Bein."},
+      {"wer": "ottilie-brandauer", "text": "Na schön. Für zwei darfst du hier zeichnen. Bis ich zumach."}
+    ]
+  },
+  {
+    "id": "staub-am-weg",
+    "wer": ["ottilie-brandauer", "hedwig-saumer"],
+    "ort": "kraemer",
+    "zeit": ["dusk"],
+    "ring": 1,
+    "nach": ["staub-zum-kauf"],
+    "zeilen": [
+      {"wer": "ottilie-brandauer", "text": "Sechs Gassen, zwei Stege. Das hast du ja alles mit dem kleinen Finger gemacht."},
+      {"wer": "hedwig-saumer", "text": "Du bist doch als Mädel auch da lang, gelt? Hier bis zum Rain und dann an der Mauer hin."},
+      {"wer": "ottilie-brandauer", "text": "Du hast den Durchschlupf vergessen, vier Steine breit. Da konnt ich mit dem Korb durch."},
+      {"regie": "Hedwig haucht ein Stück Mauer fort. Ottilie hält die Luft an."},
+      {"wer": "hedwig-saumer", "text": "Da wärst du wieder. Zeigst mir morgen, wo ich weiterzeichnen soll?"}
+    ]
+  },
+  {
+    "id": "staub-vor-der-tuer",
+    "wer": ["hedwig-saumer", "ottilie-brandauer"],
+    "ort": "rand",
+    "zeit": ["dawn"],
+    "ring": 1,
+    "nach": ["staub-am-weg"],
+    "zeilen": [
+      {"wer": "hedwig-saumer", "text": "Du hast mir das ganze Schubfach hergetragen? Was schuld ich dir denn jetzt schon wieder?"},
+      {"wer": "ottilie-brandauer", "text": "Den Weg von der Mauer bis zu uns. Die letzten sieben Schritte."},
+      {"wer": "hedwig-saumer", "text": "Zu dir? Du weißt doch noch, wo …"},
+      {"regie": "Ottilie nimmt Hedwigs kleinen Finger und setzt ihn in den Staub."},
+      {"wer": "ottilie-brandauer", "text": "Ich weiß noch, was jedes Brett gekostet hat. Ich weiß nimmer, wo wir die Tür gehabt haben."}
+    ]
+  },
+  {
+    "id": "stuhl-mit-blumen",
+    "wer": ["elsbeth-reiter", "veit-reiter", "jost-imhof"],
+    "ort": "tor",
+    "zeit": ["day"],
+    "ring": 1,
+    "nach": [],
+    "zeilen": [
+      {"wer": "elsbeth-reiter", "text": "Den Waschschlägel, den machst mir noch einmal aus so einem Blumenbrett, Jost."},
+      {"wer": "jost-imhof", "text": "Blumenbrett. Dafür muss ich den …"},
+      {"wer": "veit-reiter", "text": "Sachte, Bleß, rutsch runter. Da sitzt er dir schon drauf, Elsbeth."},
+      {"regie": "Jost hebt einen Stuhl hoch. An der Lehne fehlt zwischen den Rosen ein schmales Stück."},
+      {"wer": "jost-imhof", "text": "Der Rest gibt noch … zwei."},
+      {"wer": "elsbeth-reiter", "text": "Den Stuhl, den stellst mir an den Zuber. Ich hab vor lauter Waschen ganz vergessen, wie man sitzt."}
+    ]
+  },
+  {
+    "id": "schlag-um-schlag",
+    "wer": ["agnes-ruoff", "walburga-imhof", "elsbeth-reiter"],
+    "ort": "beet",
+    "zeit": ["day"],
+    "ring": 1,
+    "nach": [],
+    "zeilen": [
+      {"wer": "agnes-ruoff", "text": "Sechzig Schläge. Derselbe Puls wie damals."},
+      {"wer": "walburga-imhof", "text": "Leiser, Agnes."},
+      {"wer": "elsbeth-reiter", "text": "Die Hacke, die nehm ich dir jetzt ab. Du machst mir sonst die ganze Reihe zu Brei."},
+      {"regie": "Walburga lässt den Stiel los. Agnes hält ihr das Handgelenk noch immer fest."},
+      {"wer": "walburga-imhof", "text": "Jost hat auch sechzig."},
+      {"wer": "agnes-ruoff", "text": "Zwei Leute können denselben Puls haben, Walburga Imhof."},
+      {"wer": "walburga-imhof", "text": "Gut. Sag das noch einmal."}
+    ]
+  },
+  {
+    "id": "brot-fuer-den-sueden",
+    "wer": ["hedwig-saumer", "kunigunde-pfister", "agnes-ruoff"],
+    "ort": "backstube",
+    "zeit": ["dawn"],
+    "ring": 1,
+    "nach": [],
+    "spur": "agnes-ruoff#woher",
+    "zeilen": [
+      {"wer": "hedwig-saumer", "text": "Den Korb hast bei mir am Rain schon unterm Arm gehabt, Agnes. Da war der Henkel noch ganz, gelt?"},
+      {"wer": "agnes-ruoff", "text": "Am Rain war ich nie. Ich bin vom Süden her gekommen."},
+      {"wer": "kunigunde-pfister", "text": "Gib mal her, Liebes. Unter dem Griff riecht's nach unserem Anis."},
+      {"regie": "Kunigunde zieht einen steinharten Anschnitt aus dem Geflecht."},
+      {"wer": "kunigunde-pfister", "text": "Laiberl mit Anis hab ich nur fürs Dorf hinterm Moor gemacht. Das ist aber ein Weilchen her."},
+      {"wer": "agnes-ruoff", "text": "Der Anschnitt bleibt drin."}
+    ]
+  },
+  {
+    "id": "zwei-unter-einem-dach",
+    "wer": ["hedwig-saumer", "elsbeth-reiter"],
+    "ort": "rand",
+    "zeit": ["dusk"],
+    "ring": 1,
+    "wenn": {"wetter": ["storm"]},
+    "nach": [],
+    "zeilen": [
+      {"wer": "hedwig-saumer", "text": "Wir haben uns doch im letzten Sturm mein Dach geteilt, weißt noch?"},
+      {"wer": "elsbeth-reiter", "text": "Das Dach, das ist schon fort. Was mir da um die Beine schlägt, das ist dein Schlafzimmer."},
+      {"wer": "hedwig-saumer", "text": "Dann bleib doch über Nacht. Hast du ja damals auch gemacht."},
+      {"regie": "Elsbeth steckt den Saum der Tuchwand an ihrem Rock fest."},
+      {"wer": "elsbeth-reiter", "text": "Das Fußende bindest du dir um. Wenn du dich umdrehst, sagst du's mir vorher."}
+    ]
+  },
+  {
+    "id": "atemprobe",
+    "wer": ["veit-reiter", "agnes-ruoff"],
+    "ort": "rand",
+    "zeit": ["dusk"],
+    "ring": 1,
+    "wenn": {"wetter": ["frost"]},
+    "nach": [],
+    "zeilen": [
+      {"wer": "veit-reiter", "text": "Nimm die Pfote von ihrem Mund, Bleß. Die Ruoff beißt."},
+      {"wer": "agnes-ruoff", "text": "Erst hält er sie unter die Nase. Jetzt vor die Lippen. Das macht er zum dritten Mal."},
+      {"regie": "Veit und Agnes hauchen auf die Pfote. Nur vor Veits Mund steht eine weiße Wolke."},
+      {"wer": "veit-reiter", "text": "Ja, Bursch, das ist bei der Agnes immer so."},
+      {"wer": "agnes-ruoff", "text": "Der Hund zittert."},
+      {"wer": "veit-reiter", "text": "Leg ihm die Hand auf die Brust. Er will bloß spüren, dass du noch da bist."}
+    ]
+  },
+  {
+    "id": "hinken-nach-gehoer",
+    "wer": ["agnes-ruoff", "veit-reiter"],
+    "ort": "beet",
+    "zeit": ["day"],
+    "ring": 1,
+    "nach": [],
+    "zeilen": [
+      {"wer": "agnes-ruoff", "text": "Dein rechtes Knie wird steif. Ich hör das von der Backstube bis hierher."},
+      {"wer": "veit-reiter", "text": "Hast gehört, Bleß? So ein feines Ohr wär was für uns. Augen zu, Agnes."},
+      {"regie": "Veit zieht den rechten Stiefel aus und lässt den Hund damit weglaufen."},
+      {"wer": "veit-reiter", "text": "So. Wo bin ich jetzt?"},
+      {"wer": "agnes-ruoff", "text": "Immer noch vor mir. Jetzt stehst du auf dem guten Bein."},
+      {"wer": "veit-reiter", "text": "Und der Bleß?"},
+      {"wer": "agnes-ruoff", "text": "Dem passt der Stiefel."}
+    ]
+  },
+  {
+    "id": "zwei-kurze",
+    "wer": ["kaspar-imhof", "veit-reiter", "leonhard-eisele"],
+    "ort": "schmiede",
+    "zeit": ["day"],
+    "ring": 1,
+    "nach": [],
+    "zeilen": [
+      {"wer": "kaspar-imhof", "text": "Also, wenn ich zweimal kurz pfeif, setzt sich der Bleß hin. Und wenn ich zweimal klopf …"},
+      {"wer": "leonhard-eisele", "text": "WAS? Wer soll sich hinsetzen? Zeig's mir, Bub!"},
+      {"wer": "veit-reiter", "text": "Sachte, Bursch. Der Bub will euch beide vorführen."},
+      {"regie": "Kaspar klopft zweimal. Leonhard legt den Hammer weg. Bleß bringt ihn zurück."},
+      {"wer": "leonhard-eisele", "text": "Einmal noch! Ich will sehen, wie er die Zange packt."}
+    ]
   }
 ]
