@@ -203,10 +203,10 @@ body:has(#panel:not([hidden]))::after {background:rgba(8,5,4,.6)}
 /* ==========================================================================
    Talk: a page torn out and held up at the bottom, the person's portrait in an ink frame
    ========================================================================== */
-#panel[data-tab=gespraech] {top:auto;bottom:calc(var(--u) * 6);height:min(calc(var(--u) * 150),calc(100vh - var(--u) * 40));width:min(calc(var(--u) * 520),calc(100vw - var(--u) * 16));
+#panel[data-tab=gespraech] {top:auto;bottom:calc(var(--u) * 6);height:min(calc(var(--u) * 180),calc(100vh - var(--u) * 40));width:min(calc(var(--u) * 520),calc(100vw - var(--u) * 16));
   border-image-source:url(/ui/grimoire/rahmen-leder.png)}
 body:has(#panel[data-tab=gespraech]:not([hidden]))::after {background:linear-gradient(transparent 40%,rgba(8,5,4,.7))}
-#panel .gespraech {grid-template-columns:calc(var(--u) * 60) minmax(0,1fr);gap:calc(var(--u) * 2) calc(var(--u) * 8)}
+#panel .gespraech {grid-template-columns:calc(var(--u) * 76) minmax(0,1fr);gap:calc(var(--u) * 2) calc(var(--u) * 8)}
 #panel .gespraech>.card:first-of-type .bildnis-rahmen {width:calc(var(--u) * 44);height:calc(var(--u) * 56);background:rgba(60,40,15,.08);border:0;box-shadow:inset 0 0 0 var(--u) var(--tinte)}
 #panel .gespraech>.card:first-of-type img.bildnis {width:calc(var(--u) * 24);height:calc(var(--u) * 48)}
 #panel .gespraech>.card:first-of-type h3 {color:var(--tinte);font-size:calc(var(--t) * 7)}
@@ -248,16 +248,6 @@ body:has(#panel[data-tab=gespraech]:not([hidden]))::after {background:linear-gra
 .kampf .combatant .intent::after {border-top-color:var(--papier)}
 .kampf .combatant h2 {font-size:calc(var(--t) * 10)}
 
-/* ---------- small screens: the strap folds, the book narrows ---------- */
-@media (max-width:799px) {
-  #hud {height:auto;padding:var(--u) calc(var(--u) * 4);background-size:calc(var(--u) * 32) 100%}
-  .hud-stats {flex-wrap:wrap;gap:calc(var(--u) * 3)}
-  .hud-tagbogen,.hud-wetter,.hud-ort {display:none}
-  .leitfaden {top:auto;bottom:calc(var(--u) * 50);left:calc(var(--u) * 4)}
-  #panel,#panel[data-tab=gespraech] {top:calc(var(--u) * 4);bottom:calc(var(--u) * 4);left:calc(var(--u) * 2);right:calc(var(--u) * 2);width:auto;transform:none}
-  .book-tabs {position:static;flex-direction:row}
-}
-
 /* ---------- fixes after the first look ---------- */
 #panel button.ingredient,#panel button.ingredient:disabled {border-image:none!important;border-color:transparent}
 @media (hover:hover) {#panel button.ingredient:hover:not(:disabled) {border-image:url(/ui/grimoire/tinte-rot.png) 4 / calc(var(--u) * 4) stretch!important}}
@@ -290,3 +280,122 @@ body:has(#panel:not([hidden])) #toast {left:auto;right:calc(var(--u) * 12);botto
 #panel .bench-controls>.ingredient-grid,#panel .bench-controls>h3 {align-self:start}
 #panel .ingredient strong {overflow-wrap:normal;word-break:keep-all;hyphens:manual}
 @container (min-width:700px) {#panel .bench-controls {grid-template-rows:auto 1fr}}
+
+/* fight: the figures on whole pixels, twice the grid (32 px art -> 64 u), the boss three times */
+.kampf-bild {width:calc(var(--u) * 64);height:calc(var(--u) * 64)}
+.keeper-sign .kampf-bild {width:calc(var(--u) * 32);height:calc(var(--u) * 64)}
+.combatant.boss .creature-sign .kampf-bild {width:calc(var(--u) * 96);height:calc(var(--u) * 96)}
+.creature-sign,.keeper-sign {min-height:0;width:auto;padding:0 calc(var(--u) * 10) calc(var(--u) * 2);background:radial-gradient(ellipse 45% 10% at 50% 94%,rgba(0,0,0,.6),transparent 70%)}
+
+/* the end of a run (lost or won): the last page of the book, torn at the edge, on black */
+.lost {background:radial-gradient(ellipse at 50% 40%,#1a120c,#050302 70%);overflow:auto}
+.lost-page {--ink:var(--tinte);--dim:var(--tinte-blass);--lamp:var(--tinte-rot);--fog:var(--tinte-blau);
+  border:calc(var(--u) * 8) solid transparent;border-image:url(/ui/grimoire/rahmen-leder.png) 8 / calc(var(--u) * 8) stretch;
+  background:url(/ui/grimoire/papier.png) 0 0 / calc(var(--u) * 32) repeat;background-clip:padding-box;color:var(--tinte);
+  padding:calc(var(--u) * 8) calc(var(--u) * 12);gap:calc(var(--u) * 5);max-width:min(calc(var(--u) * 300),calc(100vw - var(--u) * 8));max-height:calc(100vh - var(--u) * 8);overflow:auto;box-sizing:border-box;
+  box-shadow:0 calc(var(--u) * 4) 0 rgba(0,0,0,.6);image-rendering:pixelated}
+.lost-page>* {image-rendering:auto}
+.lost h2 {font:700 calc(var(--t) * 14)/1.1 var(--pix);color:var(--tinte-rot);text-shadow:none;letter-spacing:.04em}
+.lost h2,.lost:has(button + button) h2 {text-shadow:none}
+.lost:has(button + button) h2 {color:var(--tinte-gruen)}
+.lost .ende-text {font:italic calc(var(--t) * 7.5)/1.55 var(--hand);color:var(--tinte);max-width:none}
+.lost .dim {color:var(--tinte-blass)}
+.lost .stats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr) auto);background:none;max-height:none;gap:var(--u) calc(var(--u) * 6);width:100%;box-sizing:border-box;margin:0;padding:calc(var(--u) * 4) calc(var(--u) * 6);border:calc(var(--u) * 4) solid transparent;border-image:url(/ui/grimoire/tinte.png) 4 / calc(var(--u) * 4) stretch;text-align:left}
+.lost .stats dt {text-align:left;color:var(--tinte-blass);font:calc(var(--t) * 5.5) var(--pix)}
+.lost .stats dd {margin:0;color:var(--tinte);font:700 calc(var(--t) * 6.5) var(--pix);text-align:right}
+@media (max-width:560px) {.lost .stats {grid-template-columns:minmax(0,1fr) auto} .lost-page {padding:calc(var(--u) * 5) calc(var(--u) * 6)}}
+/* the world being rolled: one slip of paper in the dark */
+#laden {background:#0b0806;color:var(--papier);font:calc(var(--t) * 7) var(--pix);letter-spacing:.04em}
+
+/* a station is a sheet as tall as what lies on it, not an empty page */
+@media (min-width:800px) and (min-height:501px) {
+  #panel.at-station:not([data-tab=gespraech]) {bottom:auto;max-height:calc(100vh - var(--u) * 38)}
+  #panel.at-station .body {flex:0 1 auto;min-height:calc(var(--u) * 60)}
+}
+
+/* ==========================================================================
+   Phones and small windows (portrait or landscape): one slim strap, the guide as a slip of one goal,
+   the books as a column of tabs on the right, the walking pad bottom-left, every window full screen
+   ========================================================================== */
+@media (max-width:799px),(max-height:500px) {
+  #hud {height:calc(var(--u) * 18);padding:0 calc(var(--u) * 4);background-size:calc(var(--u) * 32) calc(var(--u) * 18)}
+  #hud::before,#hud::after {display:none}
+  .hud-stats {gap:calc(var(--u) * 4);flex-wrap:nowrap}
+  .hud-uhr {gap:calc(var(--u) * 3)}
+  .hud-uhr-kopf>.icon {display:none}
+  .hud-tag,.hud-zeit {font-size:calc(var(--t) * 7)}
+  .hud-phase,.hud-tagbogen,.hud-wetter,.hud-ort,.nebel-kopf,.wait-button {display:none}
+  .hud-knopf {height:calc(var(--u) * 12);padding:0 calc(var(--u) * 2);min-width:calc(var(--u) * 14)}
+  .nebel-marken {padding:var(--u);gap:1px}
+  .nebel-marken i {width:calc(var(--u) * 5);height:calc(var(--u) * 6)}
+  .nebel-fuss {font-size:calc(var(--t) * 5.5)}
+  .hud-muenzen strong {font-size:calc(var(--t) * 7)}
+  .hud-pill .icon {width:calc(var(--u) * 12);height:calc(var(--u) * 12)}
+  /* guide: the goal and one hint, the rest behind the fold */
+  .leitfaden {top:calc(var(--u) * 18);left:calc(var(--u) * 3);bottom:auto;right:auto;width:min(calc(var(--u) * 130),calc(100vw - var(--u) * 40));max-height:38vh;overflow:auto;padding:calc(var(--u) * 3) calc(var(--u) * 4) calc(var(--u) * 3) calc(var(--u) * 9)}
+  .leitfaden .lf-schritte,.leitfaden .lf-keys {display:none}
+  .lf-tipp {font-size:calc(var(--t) * 5.5)}
+  /* books: a column of tabs on the right edge */
+  .hotbar {left:auto;right:0;bottom:auto;top:calc(var(--u) * 22);flex-direction:column;padding:calc(var(--u) * 3) calc(var(--u) * 2);border-width:calc(var(--u) * 5);border-image-width:calc(var(--u) * 5)}
+  .hotbar::before {display:none}
+  .hotbar .slot {width:calc(var(--u) * 20);height:calc(var(--u) * 20)}
+  .hotbar .slot kbd {display:none}
+  .hotbar .slot.on {transform:translateX(calc(var(--u) * -3))}
+  /* walking pad: leather keys, bottom-left; tapping the world walks there too */
+  @media (pointer:fine) {.world-controls:not(.expedition) {display:none}}
+  .world-controls {left:calc(var(--u) * 4);bottom:calc(var(--u) * 4);grid-template-columns:repeat(3,calc(var(--u) * 24));grid-template-rows:repeat(3,calc(var(--u) * 24));gap:var(--u)}
+  .world-controls button {width:100%;height:100%;min-height:0;color:var(--messing-h);font:700 calc(var(--t) * 9)/1 var(--pix);text-shadow:0 var(--u) 0 var(--leder-d);
+    background:url(/ui/grimoire/leder.png) 0 0 / calc(var(--u) * 32) repeat;border:var(--u) solid var(--leder-d);box-shadow:inset 0 var(--u) 0 var(--leder-h),0 var(--u) 0 rgba(0,0,0,.5);image-rendering:pixelated}
+  .world-controls .world-use {color:#f6dcc4;background:none;border:calc(var(--u) * 5) solid transparent;border-image:url(/ui/grimoire/siegel.png) 6 fill / calc(var(--u) * 5) stretch;box-shadow:none}
+  .world-controls button:active {filter:brightness(1.25);transform:translateY(var(--u))}
+  #prompt {left:auto;right:calc(var(--u) * 4);bottom:calc(var(--u) * 6);transform:none;max-width:calc(100vw - var(--u) * 90)}
+  #toast,body:has(#panel:not([hidden])) #toast {left:auto;right:calc(var(--u) * 4);bottom:calc(var(--u) * 26);top:auto;transform:none;width:min(calc(var(--u) * 140),calc(100vw - var(--u) * 90))}
+  body.pausiert::before {font-size:calc(var(--t) * 12)}
+  /* windows: the whole screen is the book */
+  #panel,#panel[data-tab=gespraech] {top:0;bottom:0;left:0;right:0;width:auto;height:auto;transform:none;padding:0 calc(var(--u) * 3);border-width:calc(var(--u) * 6);border-image-width:calc(var(--u) * 6)}
+  .book-tabs {position:static;flex-direction:row;margin:0 0 calc(var(--u) * 2);gap:var(--u)}
+  .book-tabs button {flex:1;width:auto;height:calc(var(--u) * 18)}
+  .book-tabs button.on {transform:translateY(calc(var(--u) * 2))}
+  .book-tabs kbd {display:none}
+  .book-header {padding:calc(var(--u) * 3) 0 calc(var(--u) * 2)}
+  .fenster-titel {font-size:calc(var(--t) * 10)}
+  .esc-hinweis {display:none}
+  #panel .body {padding:calc(var(--u) * 2) var(--u) calc(var(--u) * 6)}
+  #panel button,.seite button,.lost button {min-height:calc(var(--u) * 20)}
+  /* talk: the person as a header row, then what they say, then the topics */
+  #panel .gespraech {grid-template-columns:1fr;grid-template-areas:"kopf" "verlauf" "themen" "anliegen"}
+  #panel .gespraech>.card:first-of-type {position:static;text-align:left;padding:calc(var(--u) * 2)}
+  #panel .gespraech>.card:first-of-type .person-head {flex-direction:row;align-items:center;gap:calc(var(--u) * 4)}
+  #panel .gespraech>.card:first-of-type .bildnis-rahmen {width:calc(var(--u) * 26);height:calc(var(--u) * 34);margin:0;flex:none}
+  #panel .gespraech>.card:first-of-type img.bildnis {width:calc(var(--u) * 16);height:calc(var(--u) * 32)}
+  #panel .gespraech>.card:first-of-type h3 {justify-content:flex-start}
+  #panel .gespraech>:not(.card:first-of-type):not(.gespraech-verlauf):not(.themen) {grid-column:1}
+  #panel .gespraech .themen {grid-template-columns:1fr}
+  .seite-page {max-width:calc(100vw - var(--u) * 4);max-height:calc(100vh - var(--u) * 4);overflow:auto;padding:calc(var(--u) * 4) calc(var(--u) * 5)}
+}
+/* short screens (phones held sideways): the fight stage shrinks so the moves stay in view */
+@media (max-height:500px) {
+  .kbox {padding:var(--u) calc(var(--u) * 4);grid-template-rows:auto minmax(0,1fr) minmax(0,46vh)}
+  .kampf .fight-round {padding:0 calc(var(--u) * 4);min-height:0}
+  .kampf .combatant h2 {font-size:calc(var(--t) * 7)}
+  .kampf .combatant .tells,.kampf .combatant>p.small.dim {display:none}
+  .kampf .combatant .intent {font-size:calc(var(--t) * 5.5);padding:var(--u) calc(var(--u) * 3)}
+  .creature-sign,.keeper-sign {min-height:0;width:auto}
+  .kampf-bild,.combatant.boss .creature-sign .kampf-bild {width:calc(var(--u) * 32);height:calc(var(--u) * 32)}
+  .keeper-sign .kampf-bild {width:calc(var(--u) * 16);height:calc(var(--u) * 32)}
+  .kampf .fight-stage,.kampf .klog {max-height:none;border-width:calc(var(--u) * 5);border-image-width:calc(var(--u) * 5);padding:var(--u) calc(var(--u) * 3)}
+}
+/* phones upright: the fight stacks, log under the moves */
+@media (max-width:799px) {
+  .kbox {grid-template-columns:1fr;grid-template-areas:"head" "kopf" "stage" "log";overflow:auto;padding:calc(var(--u) * 2)}
+  .kampf .klog {margin:calc(var(--u) * 2) 0 0;max-height:30vh}
+}
+
+/* talk: no title row, but the wax seal to close stays in the corner (phones have no Esc) */
+#panel[data-tab=gespraech] .book-header {display:block;position:absolute;top:calc(var(--u) * 2);right:calc(var(--u) * 2);z-index:3;padding:0;border:0;background:none;margin:0}
+#panel[data-tab=gespraech] .book-header::after,#panel[data-tab=gespraech] .book-header .binding>:not(.close-button) {display:none}
+#panel[data-tab=gespraech] .book-header .binding {display:block;padding:0;border:0;background:none}
+@media (max-width:799px),(max-height:500px) {#panel[data-tab=gespraech] .gespraech>.card:first-of-type h3 {padding-right:calc(var(--u) * 20)}}
+#panel .gespraech>.card:first-of-type {max-height:calc(min(calc(var(--u) * 180),calc(100vh - var(--u) * 40)) - var(--u) * 24);overflow:auto}
+/* the title asks for a tap where there are no keys */
+@media (pointer:coarse) {.titel-taste {font-size:0} .titel-taste::after {content:"Tipp, um anzufangen";font-size:calc(var(--t) * 7)}}
