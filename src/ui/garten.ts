@@ -194,3 +194,12 @@ export function handgriffeTeil(): HTMLElement[] {
       return k;
     }))];
 }
+
+/** The end of a run, lost or won: what the hands keep, and what is close. A run is never for nothing. */
+export function handgriffeEnde(): HTMLElement {
+  const w = ladeWerk(), offen = HANDGRIFFE.filter((x) => !w.kann.includes(x.id)).map((x) => ({ x, z: gesamt(w, x.zahl), ziel: zielVon(x.id) }));
+  offen.sort((a, b) => b.z / b.ziel - a.z / a.ziel);
+  return h("section", "handgriffe-ende", h("h3", "", `Was deine Hände behalten (${w.kann.length} von ${HANDGRIFFE.length})`),
+    w.kann.length ? h("p", "small", HANDGRIFFE.filter((x) => w.kann.includes(x.id)).map((x) => x.name).join(" · ")) : null,
+    ...offen.slice(0, 3).map(({ x, z, ziel }) => h("div", "handgriff-nah", h("p", "small", `${x.name}: ${z} von ${ziel} ${x.was}`), meter(Math.min(z, ziel), ziel, "erde", `${x.name}: ${z} von ${ziel}`))));
+}
