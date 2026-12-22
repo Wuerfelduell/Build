@@ -1,0 +1,128 @@
+[
+  {
+    "datei": "gesicht_jost-imhof_angst.png",
+    "schluessel": "gesicht:jost-imhof_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_jost-imhof_ertappt.png",
+    "schluessel": "gesicht:jost-imhof_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_jost-imhof_freundlich.png",
+    "schluessel": "gesicht:jost-imhof_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_jost-imhof_misstrauisch.png",
+    "schluessel": "gesicht:jost-imhof_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_jost-imhof_ruhig.png",
+    "schluessel": "gesicht:jost-imhof_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_jost-imhof_zorn.png",
+    "schluessel": "gesicht:jost-imhof_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ottilie-brandauer_angst.png",
+    "schluessel": "gesicht:ottilie-brandauer_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ottilie-brandauer_ertappt.png",
+    "schluessel": "gesicht:ottilie-brandauer_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ottilie-brandauer_freundlich.png",
+    "schluessel": "gesicht:ottilie-brandauer_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ottilie-brandauer_misstrauisch.png",
+    "schluessel": "gesicht:ottilie-brandauer_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ottilie-brandauer_ruhig.png",
+    "schluessel": "gesicht:ottilie-brandauer_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ottilie-brandauer_zorn.png",
+    "schluessel": "gesicht:ottilie-brandauer_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_trude-moos_angst.png",
+    "schluessel": "gesicht:trude-moos_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_trude-moos_ertappt.png",
+    "schluessel": "gesicht:trude-moos_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_trude-moos_freundlich.png",
+    "schluessel": "gesicht:trude-moos_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_trude-moos_misstrauisch.png",
+    "schluessel": "gesicht:trude-moos_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_trude-moos_ruhig.png",
+    "schluessel": "gesicht:trude-moos_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_trude-moos_zorn.png",
+    "schluessel": "gesicht:trude-moos_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  }
+]

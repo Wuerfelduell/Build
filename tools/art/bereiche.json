@@ -284,5 +284,6 @@
         "rand": false
       }
     }
-  }
+  },
+  "gesichter": { "ziel": "public/art/gesichter", "umriss": true, "rand": false, "alpha": false, "farben": 12 }
 }
