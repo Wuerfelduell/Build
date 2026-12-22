@@ -2,13 +2,13 @@ import { STATIONEN } from "../src/game/stationen.ts";
 import { test, expect, dialog, starten, stand, titel, ausloesen, wechseln, morgenbericht, kampffenster, zurueck, weiter, laden, buecher, bewegen, buch, panel, schliessen, station } from "./hilfe/spiel.ts";
 import { abbild } from "./hilfe/layout.ts";
 
-for (const [width, height] of [[1366, 768]] as const) {
+for (const [width, height] of [[1366, 768], [390, 844], [844, 390], [1920, 1080]] as const) {
   const mobil = width < 900;
   test.describe("B · " + width + "×" + height, () => {
     test.use({ viewport: { width, height }, hasTouch: mobil, isMobile: mobil });
     for (const ort of ["Bücher", "werkstatt", "dorf"]) {
       test(ort, async ({page}) => {
-        test.setTimeout(180_000);
+        test.setTimeout(300_000);
         await laden(page, "ring3");
         await page.keyboard.press("Shift+Space");
         const liste = ort === "Bücher" ? buecher : STATIONEN.filter(s => s.where === ort);

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { SAVE_VERSION } from "../src/game/run.ts";
-import { test, expect, dialog, ersterSchritt, knopf, stand, starten, titel, zustand } from "./hilfe/spiel.ts";
+import { test, expect, neuLaden, dialog, ersterSchritt, knopf, stand, starten, titel, zustand } from "./hilfe/spiel.ts";
 
 test("A · Neue Welt bis zum ersten Schritt", async ({ page }) => {
   await starten(page, {}, "/?seed=PROBE-1&neu");
@@ -29,5 +29,8 @@ test("A · Echter Spielstand aus Version 3 erhält seine Vorräte", async ({ pag
   expect(await zustand(page)).toMatchObject({
     seed: alt.seed, stock: alt.stock, facts: alt.facts, saveVersion: SAVE_VERSION, processed: {}, recipes: [], pending: [],
   });
+  await ersterSchritt(page);
+  await neuLaden(page);
+  expect((await zustand(page)).stock).toEqual(alt.stock);
   await ersterSchritt(page);
 });
