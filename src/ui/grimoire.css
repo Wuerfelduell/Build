@@ -399,3 +399,11 @@ body:has(#panel:not([hidden])) #toast {left:auto;right:calc(var(--u) * 12);botto
 #panel .gespraech>.card:first-of-type {max-height:calc(min(calc(var(--u) * 180),calc(100vh - var(--u) * 40)) - var(--u) * 24);overflow:auto}
 /* the title asks for a tap where there are no keys */
 @media (pointer:coarse) {.titel-taste {font-size:0} .titel-taste::after {content:"Tipp, um anzufangen";font-size:calc(var(--t) * 7)}}
+
+/* the strap never wraps a label; on middle widths the less needed parts give way first */
+#hud,#hud * {white-space:nowrap}
+.hud-stats {flex-wrap:nowrap;min-width:0}
+@media (max-width:1400px) {.hud-tagbogen,.nebel-kopf {display:none}}
+@media (max-width:1100px) {.hud-phase,.hud-wetter {display:none}}
+/* coins on credit: red ink on the brass */
+.hud-muenzen.schuld strong {color:#ff7a62}
