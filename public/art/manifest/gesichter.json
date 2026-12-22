@@ -210,6 +210,48 @@
     "ordner": "public/art/gesichter"
   },
   {
+    "datei": "gesicht_gerlinde-haas_angst.png",
+    "schluessel": "gesicht:gerlinde-haas_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_gerlinde-haas_ertappt.png",
+    "schluessel": "gesicht:gerlinde-haas_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_gerlinde-haas_freundlich.png",
+    "schluessel": "gesicht:gerlinde-haas_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_gerlinde-haas_misstrauisch.png",
+    "schluessel": "gesicht:gerlinde-haas_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_gerlinde-haas_ruhig.png",
+    "schluessel": "gesicht:gerlinde-haas_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_gerlinde-haas_zorn.png",
+    "schluessel": "gesicht:gerlinde-haas_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
     "datei": "gesicht_hedwig-saumer_angst.png",
     "schluessel": "gesicht:hedwig-saumer_angst",
     "b": 40,
