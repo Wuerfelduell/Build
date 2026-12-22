@@ -210,6 +210,48 @@
     "ordner": "public/art/gesichter"
   },
   {
+    "datei": "gesicht_hedwig-saumer_angst.png",
+    "schluessel": "gesicht:hedwig-saumer_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hedwig-saumer_ertappt.png",
+    "schluessel": "gesicht:hedwig-saumer_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hedwig-saumer_freundlich.png",
+    "schluessel": "gesicht:hedwig-saumer_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hedwig-saumer_misstrauisch.png",
+    "schluessel": "gesicht:hedwig-saumer_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hedwig-saumer_ruhig.png",
+    "schluessel": "gesicht:hedwig-saumer_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_hedwig-saumer_zorn.png",
+    "schluessel": "gesicht:hedwig-saumer_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
     "datei": "gesicht_hieronymus-strobl_angst.png",
     "schluessel": "gesicht:hieronymus-strobl_angst",
     "b": 40,
