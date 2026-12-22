@@ -54,6 +54,7 @@ const bewohner = (slug: string) => "bewohner:" + slug;
 
 function passt(s: MitSzenen, w: Bedingungen): boolean {
   const tag = day(s);
+  const vertrauen = w.vertrauen;
   return (w.nebelMin === undefined || s.fog >= w.nebelMin)
     && (w.nebelMax === undefined || s.fog <= w.nebelMax)
     && (w.tagMin === undefined || tag >= w.tagMin)
@@ -62,7 +63,7 @@ function passt(s: MitSzenen, w: Bedingungen): boolean {
     && (w.verlorenMin === undefined || s.villagers.filter(v => v.lost).length >= w.verlorenMin)
     && (!w.geheimnis || !!s.secretsKnown?.includes(bewohner(w.geheimnis)))
     && (!w.faden || !!s.faeden?.includes(w.faden))
-    && (!w.vertrauen || s.villagers.some(v => v.id === bewohner(w.vertrauen!.wer) && v.trust >= w.vertrauen!.min))
+    && (!vertrauen || s.villagers.some(v => v.id === bewohner(vertrauen.wer) && v.trust >= vertrauen.min))
     && (w.boss === undefined || !!s.bossesBeaten?.includes(w.boss))
     && (!w.gewonnen || !!s.nebel?.erinnert);
 }
@@ -85,8 +86,7 @@ export function moeglicheSzenen(s: RunState, c: GameContent, ort?: Place): Szene
 
 // Bei drei Sprechern zählt jedes der drei Paare einzeln, unabhängig von der Reihenfolge.
 function paare(x: Szene): string[] {
-  const namen = [...x.wer].sort();
-  return namen.flatMap((a, i) => namen.slice(i + 1).map(b => a + "/" + b));
+  return x.wer.flatMap((a, i) => x.wer.slice(i + 1).map(b => a < b ? a + "/" + b : b + "/" + a));
 }
 
 /** Rein lesend. Die Welt liefert die wirklich Anwesenden als Slugs oder Bewohner-IDs. */
