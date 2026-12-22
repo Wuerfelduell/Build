@@ -1,0 +1,82 @@
+[
+  {
+    "id": "heimweg-hin",
+    "wer": ["wendelin-faehr", "jost-imhof"],
+    "ort": "tor",
+    "zeit": ["day"],
+    "ring": 0,
+    "nach": [],
+    "zeilen": [
+      {"wer": "wendelin-faehr", "text": "Bis an mein Ufer, Holzmann. Wie komm ich?"},
+      {"wer": "jost-imhof", "text": "Links am Brunnen vorbei, drei Weiden, unter der letzten durch. Da liegt dein Kahn."},
+      {"wer": "wendelin-faehr", "text": "Und zurück? Weiden, Brunnen, Tor."},
+      {"regie": "Jost nimmt beide Hände vom Axtstiel. Eine zittert noch."},
+      {"wer": "jost-imhof", "text": "Du hast … das Bücken vergessen."}
+    ]
+  },
+  {
+    "id": "heimweg-buecken",
+    "wer": ["wendelin-faehr", "jost-imhof"],
+    "ort": "brunnen",
+    "zeit": ["day"],
+    "ring": 0,
+    "spur": "jost-imhof#die-karten",
+    "nach": ["heimweg-hin"],
+    "zeilen": [
+      {"wer": "wendelin-faehr", "text": "Schau. Drei Weiden. Hab mich gebückt."},
+      {"regie": "Wendelin steckt drei Zweige in den Lehm. Jost zieht eine Furche um den letzten."},
+      {"wer": "jost-imhof", "text": "Hinter der Weide ein Graben. Drüber mit dem linken Fuß."},
+      {"wer": "wendelin-faehr", "text": "Der war gestern noch nicht da."},
+      {"wer": "jost-imhof", "text": "Gestern … In der Früh hab ich ihn weggewischt."}
+    ]
+  },
+  {
+    "id": "heimweg-fahrgeld",
+    "wer": ["jost-imhof", "wendelin-faehr"],
+    "ort": "tor",
+    "zeit": ["dusk"],
+    "ring": 0,
+    "nach": ["heimweg-buecken"],
+    "zeilen": [
+      {"wer": "jost-imhof", "text": "Vom Kahn über den Graben, bücken, dann geradeaus zum … Was machst du da?"},
+      {"wer": "wendelin-faehr", "text": "Fahrgeld. Für dich."},
+      {"wer": "jost-imhof", "text": "Für mich? Du kennst doch den Weg."},
+      {"wer": "wendelin-faehr", "text": "Meinen schon. Sag mir jetzt deinen."},
+      {"wer": "jost-imhof", "text": "Vom Tor am Zaun entlang, links durch die Lücke. In der Küche … da ist noch ein Platz."},
+      {"wer": "wendelin-faehr", "text": "Deck für mich mit."}
+    ]
+  },
+  {
+    "id": "ziege-auf-probe",
+    "wer": ["kaspar-imhof", "kunigunde-pfister"],
+    "ort": "backstube",
+    "zeit": ["day"],
+    "ring": 0,
+    "nach": [],
+    "zeilen": [
+      {"wer": "kaspar-imhof", "text": "Also, die hat bloß vier Beine. Die musst du verkaufen."},
+      {"wer": "kunigunde-pfister", "text": "Ach, das arme Ziegerl. Schau, jetzt hat's fünf."},
+      {"regie": "Kunigunde drückt ein Röllchen Teig an den Bauch der gebackenen Ziege."},
+      {"wer": "kaspar-imhof", "text": "Aber das ist ja noch roh!"},
+      {"wer": "kunigunde-pfister", "text": "Dann wirst du wohl warten müssen. Bis ich die nächste Ladung raushol."},
+      {"wer": "kaspar-imhof", "text": "Also, eigentlich könnt ich derweil die Schüssel ausschlecken."}
+    ]
+  },
+  {
+    "id": "schmiede-nachschlag",
+    "wer": ["ambros-zehnder", "leonhard-eisele"],
+    "ort": "schmiede",
+    "zeit": ["night"],
+    "ring": 0,
+    "spur": "leonhard-eisele#die-schwelle",
+    "wenn": {"nebelMin": 4},
+    "nach": [],
+    "zeilen": [
+      {"wer": "ambros-zehnder", "text": "Eisele! Der Schlag war zu früh. Die Zwölf ruf ich erst!"},
+      {"wer": "leonhard-eisele", "text": "FRÜH? Wie früh? Der Nebel steht mir schon im Hof!"},
+      {"regie": "Leonhard legt den Hammer auf den Boden und drückt das Ohr an den Stiel."},
+      {"wer": "ambros-zehnder", "text": "Eins … zwei … Nimm ihn wieder auf."},
+      {"wer": "leonhard-eisele", "text": "ICH SCHLAG JA GAR NIMMER!"}
+    ]
+  }
+]
