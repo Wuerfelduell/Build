@@ -1680,5 +1680,163 @@
       {"wer": "trude-moos", "text": "Sechs Fuß. Fünf Fuß. Und da ist bloß Papier. Wie tief soll ich da sagen?"},
       {"wer": "salome-gruber", "text": "Da holst bloß Luft. Schön langsam. Ich blätter um."}
     ]
+  },
+  {
+    "id": "sieb-die-kerbe",
+    "wer": ["ulrich-karg", "kunigunde-pfister"],
+    "ort": "backstube",
+    "zeit": ["day"],
+    "ring": 2,
+    "nach": [],
+    "spur": "ulrich-karg#das-sieb",
+    "zeilen": [
+      {"wer": "kunigunde-pfister", "text": "Eine Erbse, zwei Steinchen und ein Hosenknopf. Mehr war heut nicht drin, Ulrich."},
+      {"wer": "ulrich-karg", "text": "Um das Weckerl dort, den Knopf kriegst du mir nicht über den Finger."},
+      {"wer": "kunigunde-pfister", "text": "Mit den vier Löchern? Wie soll ich denn …"},
+      {"regie": "Ulrich legt den Ringfinger in eine runde Spur im Mehl am Boden der Schale."},
+      {"wer": "kunigunde-pfister", "text": "Ach, Büblein. Da hab ich doch bloß den Löffelstiel abgestellt."}
+    ]
+  },
+  {
+    "id": "mass-im-mass",
+    "wer": ["ulrich-karg", "ottilie-brandauer"],
+    "ort": "kraemer",
+    "zeit": ["dawn"],
+    "ring": 2,
+    "nach": [],
+    "spur": "ulrich-karg#der-metzen",
+    "zeilen": [
+      {"wer": "ottilie-brandauer", "text": "Ein Metzen von dir, einer von mir. Für den Unterschied nehm ich zwei Eier."},
+      {"wer": "ulrich-karg", "text": "Mein Frühstück gegen deinen Messbecher. Dreh meinen um, der ist leer."},
+      {"regie": "Ottilie kippt das leere Maß. Im Holz raschelt es, doch es fällt kein Korn heraus."},
+      {"wer": "ottilie-brandauer", "text": "Drei Eier. Das dritte für die Maus, die dir da drinnen so fleißig arbeitet."}
+    ]
+  },
+  {
+    "id": "nasse-naht",
+    "wer": ["ulrich-karg", "elsbeth-reiter"],
+    "ort": "brunnen",
+    "zeit": ["night"],
+    "ring": 2,
+    "nach": [],
+    "spur": "ulrich-karg#das-rad",
+    "zeilen": [
+      {"wer": "elsbeth-reiter", "text": "Den Knoten, den machst du mir auf. Von dem Geklopf bin ich am Tor wach geworden."},
+      {"wer": "ulrich-karg", "text": "Um den ganzen Sack, beim nächsten Schlag sitzt er wieder."},
+      {"regie": "Ulrich hält den Kopf über den Trog. Aus den nassen Haaren rieselt trockene Spreu."},
+      {"wer": "elsbeth-reiter", "text": "Den Sack behalt. Deine Hände, die lass mir eine Weile überm Wasser."}
+    ]
+  },
+  {
+    "id": "frost-in-der-zange",
+    "wer": ["ulrich-karg", "leonhard-eisele"],
+    "ort": "schmiede",
+    "zeit": ["night"],
+    "ring": 2,
+    "wenn": {"wetter": ["frost"]},
+    "nach": [],
+    "zeilen": [
+      {"wer": "ulrich-karg", "text": "Drei Schläge, Eisele. Wenn du vier brauchst, gehört mir der Platz an der Esse."},
+      {"wer": "leonhard-eisele", "text": "WIE VIEL? WIE? Der sitzt mit einem!"},
+      {"regie": "Leonhard versenkt den Nagel auf einen Schlag und klopft dreimal den Reif von der Zange."},
+      {"wer": "ulrich-karg", "text": "Die letzten drei waren doch bloß fürs Eis."},
+      {"wer": "leonhard-eisele", "text": "Gezählt ist gezählt! Rück ran, du klapperst ja schlimmer als mein Werkzeug!"}
+    ]
+  },
+  {
+    "id": "kraehen-zur-miete",
+    "wer": ["ulrich-karg", "gerlinde-haas"],
+    "ort": "schaenke",
+    "zeit": ["dusk"],
+    "ring": 2,
+    "wenn": {"boss": 2},
+    "nach": [],
+    "zeilen": [
+      {"wer": "gerlinde-haas", "text": "Die Krähenmutter ist fort, Schätzchen. Und ihre ganze Brut hat sich bei mir unterm Dach eingemietet."},
+      {"wer": "ulrich-karg", "text": "Mein Nachtmahl gegen deins, ich krieg sie bis zum Eindunkeln runter."},
+      {"regie": "Ulrich schlägt mit dem Schanklöffel ans Fass. Krallen scharren auf der Fensterbank."},
+      {"wer": "gerlinde-haas", "text": "Bist du denn gescheit? Wie soll ich die alle satt kriegen?"},
+      {"wer": "ulrich-karg", "text": "Frag du sie, was sie zahlen. Ich hätt gern das große Stück vom Braten."}
+    ]
+  },
+  {
+    "id": "pfahl-im-wind",
+    "wer": ["ulrich-karg", "leonhard-eisele", "mechthild-raitz"],
+    "ort": "rand",
+    "zeit": ["dusk"],
+    "ring": 2,
+    "wenn": {"wetter": ["storm"]},
+    "nach": [],
+    "zeilen": [
+      {"wer": "mechthild-raitz", "text": "Unten ist er lose. Oben hält er."},
+      {"wer": "leonhard-eisele", "text": "WO? ZEIG HER! Da unten haut mir der Wind den Hammer weg!"},
+      {"wer": "ulrich-karg", "text": "Ein Schlag, dann lass ich los. Gilt's?"},
+      {"regie": "Die Laterne steht ruhig. Der Pfahl darunter schlägt gegen Ulrichs Schulter."},
+      {"wer": "mechthild-raitz", "text": "Lass oben los, Ulrich. Da hält schon wer."},
+      {"wer": "leonhard-eisele", "text": "Ich bin's nicht!"}
+    ]
+  },
+  {
+    "id": "rad-vorm-fenster",
+    "wer": ["ulrich-karg", "gerlinde-haas", "mechthild-raitz"],
+    "ort": "schaenke",
+    "zeit": ["night"],
+    "ring": 2,
+    "wenn": {"verlorenMin": 1},
+    "nach": [],
+    "zeilen": [
+      {"wer": "mechthild-raitz", "text": "Das kleine Fenster ist wieder hell."},
+      {"wer": "gerlinde-haas", "text": "Da wohnt doch keiner mehr. Ulrich, hast du den Karren dort stehen?"},
+      {"wer": "ulrich-karg", "text": "Jede Wette, der steht noch drüben am Zaun. Ein Rad fehlt ihm ja."},
+      {"regie": "Mechthild stellt sich auf die Zehenspitzen und schiebt den Laden weiter auf."},
+      {"wer": "mechthild-raitz", "text": "Das Rad lehnt an der Wand. An jeder Speiche eine Hand."},
+      {"wer": "gerlinde-haas", "text": "Mechthild, geh vom Fenster weg. Ulrich, wie viele Speichen hat so ein Rad?"}
+    ]
+  },
+  {
+    "id": "fahrt-im-tuch",
+    "wer": ["ulrich-karg", "wendelin-faehr", "salome-gruber"],
+    "ort": "brunnen",
+    "zeit": ["day"],
+    "ring": 2,
+    "wenn": {"faden": "tote"},
+    "nach": [],
+    "zeilen": [
+      {"wer": "salome-gruber", "text": "Dem Fähr konntest du alles anvertrauen. Heut zähl ich lieber nach."},
+      {"wer": "wendelin-faehr", "text": "Zwei Bündel. Zum andern Ufer, wie bestellt."},
+      {"wer": "ulrich-karg", "text": "Ich wett einen Ruderschlag, bis zum Ufer kommst mit einem aus."},
+      {"regie": "Salome packt das zweite Bündel am Zipfel. Es rollt bis an ihre Schuhspitze."},
+      {"wer": "salome-gruber", "text": "Das da hat schon einer zurückverlangt. Gib her, ich weiß, wo er liegt."},
+      {"wer": "wendelin-faehr", "text": "Den Weg gehst du vorm Kahn. Langsam."}
+    ]
+  },
+  {
+    "id": "drei-heller-fuers-schweigen",
+    "wer": ["ulrich-karg", "kunigunde-pfister"],
+    "ort": "kraemer",
+    "zeit": ["dusk"],
+    "ring": 2,
+    "nach": [],
+    "zeilen": [
+      {"wer": "ulrich-karg", "text": "Ein Heller, wenn du den Sack nimmst, Pfister. Zwei, wenn du mich nicht fragst, woher."},
+      {"wer": "kunigunde-pfister", "text": "Feuchter Strick. Speck vom Wagenrad. Und Apfelbrei, mit einem Hauch Zimt."},
+      {"wer": "ulrich-karg", "text": "Drei Heller, damit du jetzt den Mund hältst."},
+      {"wer": "kunigunde-pfister", "text": "Ach, Büblein. Für drei Heller kriegst du ein ganzes Töpfchen Apfelbrei. Da brauchst nimmer stibitzen."}
+    ]
+  },
+  {
+    "id": "ein-sack-voll-lohn",
+    "wer": ["ulrich-karg", "elsbeth-reiter"],
+    "ort": "tor",
+    "zeit": ["dusk"],
+    "ring": 2,
+    "nach": [],
+    "zeilen": [
+      {"wer": "elsbeth-reiter", "text": "Der Sack, der ist leer. Her mit dem Flicklohn."},
+      {"wer": "ulrich-karg", "text": "Wenn du ihn noch einmal flickst, zahl ich dir gleich das Doppelte."},
+      {"wer": "elsbeth-reiter", "text": "Wo soll ich den denn flicken? Der hält dir sogar Wasser."},
+      {"regie": "Ulrich stülpt den Sack um. In der Naht steckt ein halbes Dutzend Heller."},
+      {"wer": "ulrich-karg", "text": "Gilt's als bezahlt, wenn du sie selber eingenäht hast?"}
+    ]
   }
 ]
