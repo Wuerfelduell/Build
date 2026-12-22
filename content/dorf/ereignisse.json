@@ -1273,7 +1273,7 @@
       {
         "id": "ergaenzen",
         "text": "Ergänzen, was Wendelin in der letzten Zeile vermisst.",
-        "ergebnis": "Der Fährmann sagt dir das Ende ins Ohr. Erst jetzt reimt sich der Fluch. Vor der Tür geht ein Raunen durch die Menge. Hinter der Tür klopft einer den Takt dazu.",
+        "ergebnis": "Der Fährmann sagt dir das Ende ins Ohr. Erst jetzt reimt sich der Fluch. Vor der Tür geht ein Raunen durch die Menge. Hinter der Tür klopft der Mesner mit dem Absatz den Takt dazu.",
         "wirkt": [
           {
             "vertrauen": "wendelin-faehr",
@@ -2403,6 +2403,378 @@
           "wirkt": [
             {
               "muenzen": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "das-loch-im-lohn",
+    "titel": "Ein Loch bleibt ein Loch",
+    "art": "handel",
+    "ring": 2,
+    "zeit": "dawn",
+    "ort": "backstube",
+    "leute": [
+      "ulrich-karg",
+      "trude-moos",
+      "kunigunde-pfister"
+    ],
+    "nach": {
+      "ereignis": "der-lohnkringel",
+      "wahl": "loch"
+    },
+    "text": "Seit der Lohn nach Löchern geht, backt Kunigunde die Kringel kleiner. Trude hat ihren ganz aufgegessen. Zwischen Daumen und Finger hält sie dir das Loch hin. „Gilt.“ Hinter ihr warten die Schnitter mit lauter leeren Händen. Ulrich bietet für alle zusammen einen Metzen Korn. „Wetten, mehr ist das Loch nicht wert?“",
+    "wahl": [
+      {
+        "id": "kette",
+        "text": "Auffädeln, solange jeder sein Loch noch zwischen den Fingern hat.",
+        "ergebnis": "Du ziehst die Schnur durch jeden Fingerkreis. Trude macht hinter jedem Loch einen Knoten. Am letzten hängt sie eine Schleife an. „Jetzt musst du bloß aufpassen, wer als Erster loslässt.“",
+        "wirkt": [
+          {
+            "vertrauen": "trude-moos",
+            "um": 7
+          },
+          {
+            "saat": 2
+          }
+        ]
+      },
+      {
+        "id": "wette",
+        "text": "Einschlagen und das Korn auf dem Hof ausbreiten.",
+        "ergebnis": "Die Schnitter streichen das Korn in einen großen Kreis und legen sich hinein. Alle finden Platz. Ulrich stellt sich mitten ins Loch und bietet noch zwei Heller für eine Decke.",
+        "wirkt": [
+          {
+            "vertrauen": "ulrich-karg",
+            "um": 5
+          },
+          {
+            "muenzen": 2
+          }
+        ]
+      },
+      {
+        "id": "boden",
+        "text": "Nachmessen, wie viel Platz unter dem Korn für Löcher ist.",
+        "braucht": {
+          "geheimnis": "ulrich-karg#der-metzen"
+        },
+        "ergebnis": "Du klopfst den Boden heraus. Die Schnitter schieben reihum ihre leere Hand durch das Maß. Ulrich muss jedem den Durchgang mit einer Handvoll Korn vergüten. Als er fertig ist, stellt er sich selber hinten an.",
+        "wirkt": [
+          {
+            "vertrauen": "alle",
+            "um": 1
+          },
+          {
+            "vertrauen": "ulrich-karg",
+            "um": -4
+          },
+          {
+            "zutat": "organic",
+            "menge": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "der-kranz-fuer-die-letzte",
+    "titel": "Die Letzte macht das Tor zu",
+    "art": "fest",
+    "ring": 2,
+    "zeit": "day",
+    "ort": "tor",
+    "leute": [
+      "trude-moos",
+      "mechthild-raitz",
+      "salome-gruber"
+    ],
+    "text": "Zum Kehraus bekommt der letzte Helfer den Blumenkranz. Du siehst von der Mauer aus, wie Trude ein Blatt vors Tor kehrt und Mechthild es wieder hinein. Seit Mittag geht das so. Salome hält den Kranz über den Köpfen der beiden. „Fleißige Mädchen waren das. Jetzt tät ich gern meinen Arm wieder spüren.“",
+    "wahl": [
+      {
+        "id": "ausschmuecken",
+        "text": "Ausrufen, wer den Kranz am längsten getragen hat.",
+        "ergebnis": "Du senkst Salomes Arm, bis ihr die Blumen auf dem Kopf sitzen. Trude springt auf einen Stein und steckt das Blatt dazu. „Damit du morgen weißt, wo wir aufgehört haben.“",
+        "wirkt": [
+          {
+            "vertrauen": "salome-gruber",
+            "um": 7
+          },
+          {
+            "saat": 2
+          }
+        ]
+      },
+      {
+        "id": "bogen",
+        "text": "Auftrennen und den Kranz von einem Besen zum andern spannen.",
+        "ergebnis": "Mechthild hebt ihren Besen. Trude stellt sich auf die Zehen. Einer nach dem andern geht unter den Blumen heim. Ganz zum Schluss nimmst du beide Stiele, damit die Mädchen auch einmal dürfen.",
+        "wirkt": [
+          {
+            "vertrauen": "mechthild-raitz",
+            "um": 5
+          },
+          {
+            "vertrauen": "trude-moos",
+            "um": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "das-klopfen-der-wache",
+    "titel": "Ein freier Rücken",
+    "art": "streit",
+    "ring": 2,
+    "zeit": "night",
+    "ort": "kapelle",
+    "leute": [
+      "mechthild-raitz",
+      "salome-gruber",
+      "agnes-ruoff"
+    ],
+    "text": "Wer die Wache ablöst, tippt dem Vorgänger von hinten auf die Schulter. Dir hat gerade einer die Hand aufgelegt. Du stehst mit dem Rücken an der Kapellenwand. „Mir auch. Dreimal“, sagt Mechthild. Salome will die ganze Nachbarschaft wecken. Agnes hält die Tür zu. Jemand müsste erst prüfen, wer noch auf seinem Posten ist.",
+    "wahl": [
+      {
+        "id": "runde",
+        "text": "Dich bei Mechthild einhaken und die Runde abgehen.",
+        "ergebnis": "An jedem Pfahl steht einer und reibt sich die linke Schulter. Nur der Mann am Südweg hält dir beide Hände hin. Auf den Handflächen sitzt der weiße Kalk von der Kapellenwand.",
+        "wirkt": [
+          {
+            "vertrauen": "mechthild-raitz",
+            "um": 6
+          },
+          {
+            "vertrauen": "agnes-ruoff",
+            "um": 3
+          }
+        ]
+      },
+      {
+        "id": "wecken",
+        "text": "Wecken, wen Salome mit ihrer Schaufel erreichen kann.",
+        "ergebnis": "Salome fährt mit dem Blatt über die Läden. Aus jedem Fenster lehnt sich ein Kopf. Am Ende der Gasse steht ein einzelner Fensterladen im Gras. Dahinter dreht sich einer zur Wand.",
+        "wirkt": [
+          {
+            "vertrauen": "salome-gruber",
+            "um": 5
+          }
+        ],
+        "spaeter": {
+          "tage": 1,
+          "text": "Die Nachbarn haben für eine zweite Wache gesammelt und dir den ersten Lohn in die Mauerritze gesteckt.",
+          "wirkt": [
+            {
+              "muenzen": 3
+            }
+          ]
+        }
+      },
+      {
+        "id": "schulter",
+        "text": "Stillhalten, bis du die Hand auf deiner Schulter erkennst.",
+        "braucht": {
+          "vertrauen": {
+            "wer": "salome-gruber",
+            "min": 15
+          }
+        },
+        "ergebnis": "„Einen guten Rücken hattest du.“ Zwei Finger fegen dir Erde vom Rock. Salome bewegt die Lippen mit. Dann zeigt sie dir, wie man die Hand von der Schulter nimmt, ohne sich umzudrehen.",
+        "wirkt": [
+          {
+            "vertrauen": "salome-gruber",
+            "um": 9
+          },
+          {
+            "nebel": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "die-trockene-ueberfahrt",
+    "titel": "Eine Fahrt bis zum Herd",
+    "art": "handel",
+    "ring": 2,
+    "zeit": "dusk",
+    "ort": "schaenke",
+    "leute": [
+      "wendelin-faehr",
+      "ulrich-karg",
+      "gerlinde-haas"
+    ],
+    "text": "Ulrich hat für jeden Platz am Herd eine Überfahrt verkauft. An der Schanktür musst du auf ein Brett treten und dich am Ruder festhalten, während vier Männer dich über die Dielen ziehen. Wendelin verlangt seinen Anteil. „Mein Ruder. Meine Fahrt.“ Gerlinde hält den Fetzen in die Luft. Im Holz sieht man schon, wo der nächste Tisch anlegen soll.",
+    "wahl": [
+      {
+        "id": "fegen",
+        "text": "Unterlegen, was Gerlinde an Schankfetzen übrig hat.",
+        "ergebnis": "Die erste Fahrt macht eine blanke Bahn. Die zweite geht unter die Bänke. Ulrich hängt die Preise für die Heimfahrt aus und Gerlinde bestellt den Fährmann für morgen in die Küche.",
+        "wirkt": [
+          {
+            "vertrauen": "gerlinde-haas",
+            "um": 5
+          },
+          {
+            "vertrauen": "wendelin-faehr",
+            "um": 3
+          }
+        ]
+      },
+      {
+        "id": "eintreiben",
+        "text": "Eintreiben, was Ulrich dem Fährmann für das Ruder schuldet.",
+        "ergebnis": "Wendelin nimmt sein Geld und drückt dir zwei Heller in die Hand. „Fahr zurück.“ Ulrich geht in die Knie und zieht dich bis vor die Tür. Da draußen ist es einen Augenblick lang ganz still.",
+        "wirkt": [
+          {
+            "vertrauen": "wendelin-faehr",
+            "um": 6
+          },
+          {
+            "muenzen": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "die-erste-anschrift",
+    "titel": "Haus Nummer eins",
+    "art": "streit",
+    "ring": 3,
+    "zeit": "dawn",
+    "ort": "rand",
+    "leute": [
+      "hedwig-saumer",
+      "anselm-feder",
+      "hieronymus-strobl"
+    ],
+    "nach": {
+      "ereignis": "der-untere-rain",
+      "wahl": "gasse"
+    },
+    "text": "Zwischen den Hälften des Schilds, das du aufgestellt hast, stehen lauter Körbe. Jeder Haushalt am unteren Rain beansprucht die erste Anschrift. Anselm will beim ältesten Dach anfangen. „Beim ersten festen Dach, genauer.“ Hedwig hebt eine Ecke ihres Tuchs. Hieronymus taucht die Feder ein. „Ich höre einen Einspruch.“",
+    "wahl": [
+      {
+        "id": "nennen",
+        "text": "Aufrufen, wer schon am alten Rain gewohnt hat.",
+        "ergebnis": "Hedwig hebt die Hand. Nach und nach gehen noch andere hoch. Anselm fängt bei ihr an. Von jeder Tür bis zur nächsten lässt er sich von ihr begleiten. Sogar da, wo keine Tür ist.",
+        "wirkt": [
+          {
+            "vertrauen": "hedwig-saumer",
+            "um": 7
+          },
+          {
+            "vertrauen": "anselm-feder",
+            "um": 2
+          }
+        ]
+      },
+      {
+        "id": "zwei",
+        "text": "Anfangen mit der Zwei und die Eins für den Boten freihalten.",
+        "ergebnis": "Der Bote bekommt den Platz unter dem Schild. Anselm stellt den eigenen Korb hin. „Bis einer kommt. Bis ich komme, wollt ich sagen.“ Für die erste Zustellung an sich selbst braucht er dich als Zeugen.",
+        "wirkt": [
+          {
+            "vertrauen": "anselm-feder",
+            "um": 5
+          },
+          {
+            "muenzen": 2
+          }
+        ]
+      },
+      {
+        "id": "tafel",
+        "text": "Bestellen, was der Schreiber für lauter erste Häuser braucht.",
+        "braucht": {
+          "muenzen": 1
+        },
+        "ergebnis": "Auf jeder Tafel steht eine Eins. Darunter vermerkt Hieronymus, was man vom Haus aus sieht. „Erstes Haus mit Blick auf die flatternde Bettdecke. Zustellung nur bei Wind.“",
+        "wirkt": [
+          {
+            "vertrauen": "hieronymus-strobl",
+            "um": 8
+          },
+          {
+            "saat": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "die-nacht-der-geburtstage",
+    "titel": "Die Nacht der Geburtstage",
+    "art": "fest",
+    "ring": 3,
+    "zeit": "night",
+    "ort": "beet",
+    "leute": [
+      "dietrich-gassner",
+      "jost-imhof",
+      "kunigunde-pfister"
+    ],
+    "text": "Für alle, die ihren Geburtstag nicht mehr wissen, hat Kunigunde einen Kuchen gebacken. Dietrich trägt ihn durch die Reihen. Auf jedem Stück sitzt eine Biene und schlägt aufgeregt mit den Flügeln. Wer zugreift, muss sagen, was bei seiner Geburt geblüht hat. Jost schaut dich an. „Der Wald war … weiß.“ Kunigunde greift nach dem Messer. Das Spiel soll aufhören.",
+    "wahl": [
+      {
+        "id": "schnee",
+        "text": "Gelten lassen, was im Winter auf den Zweigen liegt.",
+        "ergebnis": "„Schnee“, sagt Jost, und gleich darauf sagen es noch sieben. Dietrich pustet die Bienen fort. Für eine Weile sitzt ihr alle mit weißem Zucker auf der Nase im Gras.",
+        "wirkt": [
+          {
+            "vertrauen": "jost-imhof",
+            "um": 6
+          },
+          {
+            "vertrauen": "kunigunde-pfister",
+            "um": 2
+          }
+        ]
+      },
+      {
+        "id": "blumen",
+        "text": "Dich mit dem Fläschchen zu den summenden Gästen trauen.",
+        "braucht": {
+          "wirkung": "calm"
+        },
+        "ergebnis": "Das Summen wird leiser. Die Bienen sitzen jetzt auf euren Ärmeln. Dietrich geht von einem zum andern und liest am Blütenstaub ab, wer mit dem Klee und wer mit der Hasel zur Welt gekommen ist.",
+        "wirkt": [
+          {
+            "vertrauen": "dietrich-gassner",
+            "um": 8
+          },
+          {
+            "saat": 3
+          }
+        ]
+      },
+      {
+        "id": "hut",
+        "text": "Dich unter Dietrichs Hut zum Gratulieren beugen.",
+        "braucht": {
+          "geheimnis": "dietrich-gassner#der-schleier"
+        },
+        "ergebnis": "Leise gratulierst du der kleinen Wache an seinem Ohr. Dietrich hält den Kuchen tiefer. „Jungspund, die hat heut wirklich Geburtstag.“ Dann schneidet er mit Kunigunde ein Stück so dünn wie ein Blatt.",
+        "wirkt": [
+          {
+            "vertrauen": "dietrich-gassner",
+            "um": 6
+          },
+          {
+            "zutat": "living",
+            "menge": 2
+          }
+        ],
+        "spaeter": {
+          "tage": 2,
+          "text": "Unter einem sauber gespülten Teller steckt ein Heller mit einem winzigen gelben Fußabdruck auf jeder Seite.",
+          "wirkt": [
+            {
+              "muenzen": 1
             }
           ]
         }
