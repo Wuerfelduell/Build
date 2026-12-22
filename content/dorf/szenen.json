@@ -1198,5 +1198,168 @@
       {"regie": "Elsbeth verschwindet hinter der Stoffwand. Vorn drückt sich die Klinke nach unten."},
       {"wer": "hedwig-saumer", "text": "Wir lassen zu, gelt? Ich möchte diesmal hören, wer da ist."}
     ]
+  },
+  {
+    "id": "lappen-vom-ofen",
+    "wer": ["elsbeth-reiter", "agnes-ruoff"],
+    "ort": "backstube",
+    "zeit": ["dawn"],
+    "ring": 1,
+    "nach": [],
+    "zeilen": [
+      {"wer": "elsbeth-reiter", "text": "Die Lappen auf dem Ofen, die sind für dich. Gib mir erst die Linke."},
+      {"wer": "agnes-ruoff", "text": "Der Löffel hat mir eben noch gegen die Zähne geschlagen. So stark war's noch nie."},
+      {"regie": "Elsbeth umwickelt Agnes die Handgelenke. Den Knoten zieht sie mit den Zähnen fest."},
+      {"wer": "elsbeth-reiter", "text": "Auspacken kannst dich selber. Morgen bin ich wieder da."},
+      {"wer": "agnes-ruoff", "text": "Zu fest am kleinen Finger. Sonst sauber."}
+    ]
+  },
+  {
+    "id": "lappen-zurueck",
+    "wer": ["agnes-ruoff", "elsbeth-reiter"],
+    "ort": "rand",
+    "zeit": ["dusk"],
+    "ring": 1,
+    "nach": ["lappen-vom-ofen"],
+    "spur": "elsbeth-reiter#der-schnitt",
+    "zeilen": [
+      {"wer": "agnes-ruoff", "text": "Zwei Streifen zurück. Vom rechten geht die Asche nicht mehr ab."},
+      {"wer": "elsbeth-reiter", "text": "Den behältst du. Das Laken, das ist mir ohnehin zu mürb geworden."},
+      {"regie": "Agnes legt die beiden Kanten aneinander. Am Saum bleibt eine halbe Blume übrig."},
+      {"wer": "agnes-ruoff", "text": "Glatt bis auf den letzten Faden. So reißt kein Stoff."},
+      {"wer": "elsbeth-reiter", "text": "Schau lieber, ob du den Löffel halten kannst."}
+    ]
+  },
+  {
+    "id": "lappen-fuer-morgen",
+    "wer": ["elsbeth-reiter", "agnes-ruoff"],
+    "ort": "brunnen",
+    "zeit": ["dawn"],
+    "ring": 1,
+    "nach": ["lappen-zurueck"],
+    "zeilen": [
+      {"wer": "elsbeth-reiter", "text": "Den Löffel, den hältst du wieder ganz ruhig. Da kann ich mir den Weg morgen sparen."},
+      {"wer": "agnes-ruoff", "text": "Seit sechs Tagen schon."},
+      {"wer": "elsbeth-reiter", "text": "Wieso sagst mir das erst heut?"},
+      {"regie": "Agnes holt die heißen Lappen aus dem Korb und wickelt sie um Elsbeths Hände."},
+      {"wer": "agnes-ruoff", "text": "Du brauchst zum Knoten die Zähne. Morgen komm ich zu dir."}
+    ]
+  },
+  {
+    "id": "drei-viertel-trauer",
+    "wer": ["hedwig-saumer", "ottilie-brandauer", "gerlinde-haas"],
+    "ort": "kraemer",
+    "zeit": ["day"],
+    "ring": 1,
+    "wenn": {"verlorenMin": 1},
+    "nach": [],
+    "zeilen": [
+      {"wer": "hedwig-saumer", "text": "Den schwarzen Stoff hast doch in ganzen Ellen verkauft, wie bei uns einer gefehlt hat, gelt?"},
+      {"wer": "ottilie-brandauer", "text": "Heut kriegst drei Viertel für denselben Preis. Den Rest braucht die Haas."},
+      {"wer": "gerlinde-haas", "text": "Ein schwarzes Band um den leeren Platz. Weißt du, wie oft ich da gestern noch aufgetragen hab?"},
+      {"regie": "Hedwig legt ihren Teil neben den der Wirtin und streicht die Schnittkanten glatt."},
+      {"wer": "hedwig-saumer", "text": "Nimm die ganze Elle, Gerlinde. Der Platz nebenan bleibt heut auch frei."},
+      {"wer": "gerlinde-haas", "text": "Aber das ist doch dein Platz!"},
+      {"wer": "hedwig-saumer", "text": "Ich setz mich doch zu dir. Wie damals, weißt noch?"}
+    ]
+  },
+  {
+    "id": "bank-fuer-den-rain",
+    "wer": ["hedwig-saumer", "ambros-zehnder"],
+    "ort": "kapelle",
+    "zeit": ["dawn"],
+    "ring": 1,
+    "wenn": {"nebelMin": 4},
+    "nach": [],
+    "zeilen": [
+      {"wer": "ambros-zehnder", "text": "Mit deiner Gasse will ich erst reden, wenn hier gefegt ist, Saumer!"},
+      {"wer": "hedwig-saumer", "text": "Das haben wir dir doch vor dem ersten Ruf gemacht. Schau mal, der ganze Gang glänzt."},
+      {"regie": "Unter der leeren Bank im letzten Gang stehen sechs Paar Schuhe im Nebel."},
+      {"wer": "ambros-zehnder", "text": "Ordnung! In der Kapelle behält man die Schuhe an!"},
+      {"wer": "hedwig-saumer", "text": "Jetzt sagst das noch mal so laut, gelt? Dass sie's bis heim hören."},
+      {"wer": "ambros-zehnder", "text": "Schuhe an, hab ich gesagt. Sonst … Sonst holt ihr euch den Tod."}
+    ]
+  },
+  {
+    "id": "huerde-mit-rueckweg",
+    "wer": ["jost-imhof", "veit-reiter"],
+    "ort": "tor",
+    "zeit": ["dusk"],
+    "ring": 1,
+    "nach": [],
+    "spur": "veit-reiter#die-huerde",
+    "zeilen": [
+      {"wer": "jost-imhof", "text": "Zwei Bretter quer. Die untere Lücke für deinen Hund. Die obere für …"},
+      {"wer": "veit-reiter", "text": "Für die Hand. Vom Steg aus soll man den Riegel auch innen heben können."},
+      {"wer": "jost-imhof", "text": "Innen. Ja. Jetzt kommst du rein."},
+      {"regie": "Veit greift durch die Lücke und legt den Riegel vor. Bleß beginnt zu winseln."},
+      {"wer": "veit-reiter", "text": "Heut bleibt sie zu, Bursch. Auch wenn ich dir was anderes sag."}
+    ]
+  },
+  {
+    "id": "nach-der-stimmlosen",
+    "wer": ["veit-reiter", "wendelin-faehr"],
+    "ort": "brunnen",
+    "zeit": ["day"],
+    "ring": 1,
+    "wenn": {"boss": 1},
+    "nach": [],
+    "zeilen": [
+      {"wer": "veit-reiter", "text": "Hörst du's, Bleß? Seit die Stimmlose hin ist, kläfft drüben wieder einer zurück."},
+      {"wer": "wendelin-faehr", "text": "Am andern Ufer ist kein Hund."},
+      {"wer": "veit-reiter", "text": "Eben drum setzt du uns über. Ich will wissen, wer das kann."},
+      {"regie": "Wendelin hält das Ruder quer vor den Brunnen. Veit beugt sich übers Holz."},
+      {"wer": "wendelin-faehr", "text": "Wuff."},
+      {"wer": "veit-reiter", "text": "Du? Der Hund sucht dich seit drei Tagen!"}
+    ]
+  },
+  {
+    "id": "die-hand-aus-stroh",
+    "wer": ["walburga-imhof", "elsbeth-reiter"],
+    "ort": "beet",
+    "zeit": ["day"],
+    "ring": 1,
+    "nach": [],
+    "spur": "elsbeth-reiter#der-aermel",
+    "zeilen": [
+      {"wer": "walburga-imhof", "text": "Streck die Hand aus. Jetzt mach eine Faust."},
+      {"wer": "elsbeth-reiter", "text": "Das Bündchen, das bring ich über meine nicht drüber, Walburga."},
+      {"regie": "Walburga stopft eine Handvoll Stroh in den Ärmel und bricht die Halme am Handgelenk ab."},
+      {"wer": "walburga-imhof", "text": "Dann nimm die da zum Anprobieren."},
+      {"wer": "elsbeth-reiter", "text": "Und wenn ich mit dem Hemd einfach zu euch komm?"},
+      {"wer": "walburga-imhof", "text": "Nein. Ich hol's. Allein."}
+    ]
+  },
+  {
+    "id": "ausbezahlte-ruebe",
+    "wer": ["veit-reiter", "walburga-imhof"],
+    "ort": "beet",
+    "zeit": ["day"],
+    "ring": 1,
+    "nach": [],
+    "spur": "veit-reiter#der-lohn",
+    "zeilen": [
+      {"wer": "veit-reiter", "text": "Sachte, Bleß, die da bleibt stehen. Über die hier haben wir uns mit dem Buben geeinigt."},
+      {"wer": "walburga-imhof", "text": "Die da ernt ich selber. Steck deinen Löffel weg."},
+      {"regie": "Walburga zieht eine Rübe heraus und hält sie ans Ohr. Etwas klirrt darin."},
+      {"wer": "veit-reiter", "text": "Das war jetzt der Hund. Dem sein Halsband."},
+      {"wer": "walburga-imhof", "text": "Dann grab ihn aus."}
+    ]
+  },
+  {
+    "id": "brot-vor-der-tuer",
+    "wer": ["kunigunde-pfister", "agnes-ruoff"],
+    "ort": "kraemer",
+    "zeit": ["dusk"],
+    "ring": 1,
+    "wenn": {"faden": "brot"},
+    "nach": [],
+    "zeilen": [
+      {"wer": "kunigunde-pfister", "text": "Jetzt weiß der Meister auch, wer nachts mitisst. Gib mir dein Händchen. Ich geh allein nimmer hin."},
+      {"wer": "agnes-ruoff", "text": "Bis zum Ofen bleib ich bei dir, Kunigunde Pfister."},
+      {"wer": "kunigunde-pfister", "text": "Bleib, bis wir die Tür aufgemacht haben. Und bis wir drin waren."},
+      {"regie": "Agnes nimmt den Mehlsack ab. Kunigunde zieht einen kleinen Laib aus der Schürze."},
+      {"wer": "agnes-ruoff", "text": "Ich bleib zum Frühstück. Für mich einen von den großen."}
+    ]
   }
 ]
