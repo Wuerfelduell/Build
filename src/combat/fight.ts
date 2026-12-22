@@ -105,12 +105,19 @@ export type Fight = {
   /** Seed of this round's blows (which axis, ring curve, rhythm): rolled with the announcement, so the telegraph can show them. */
   aim: number;
   /** Blows and parries of the round so far: every blow parried earns a counter-strike (Gegenschlag). */
-  turn: { blows: number; parried: number };
+  turn: { blows: number; parried: number; hit?: boolean };
+  /** Blöße: the keeper came through the last round unhurt, the next strike does KAMPF.bloesse more. */
+  open?: boolean;
+  /** What the keeper's keepsakes add (src/game/wege.ts). */
+  readonly gaben: Gaben;
   /** For the result screen and the notebook. */
   readonly stats: FightStats;
   /** Which kind of blow is landing right now (for FightStats.finish). */
   blowBy: FightStats["finish"];
 };
+
+/** What keepsakes and encounters bring into a fight: life, starting Sammlung, stick damage, a sure escape. */
+export type Gaben = { readonly leben?: number; readonly sammlung?: number; readonly stock?: number; readonly flucht?: boolean };
 
 export type FightStats = {
   taken: number; dealt: number; parries: number; dodges: number; precise: number; ripostes: number; rounds: number;
@@ -367,7 +374,8 @@ function previewNet(f: Fight, D: readonly number[], wucht: number, smoke: boolea
   return net > 0 ? Math.min(net, c.hp - phaseFloor(c)) : net;
 }
 function previewStrike(f: Fight) {
-  return f.salve ? previewNet(f, f.salve.D, KAMPF.strikeBase, false, null) : previewNet(f, [], KAMPF.strikeBase, false, null);
+  const n = f.salve ? previewNet(f, f.salve.D, KAMPF.strikeBase, false, null) : previewNet(f, [], KAMPF.strikeBase, false, null);
+  return n > 0 ? n + strikeBonus(f) : n;
 }
 function previewThrow(f: Fight, D: readonly number[], form: string, effect: Eff | null) {
   if (isMirroring(f.creature)) return -1;
@@ -458,12 +466,12 @@ export function statusList(f: Fight): { creature: string[]; keeper: string[] } {
 
 // ---------- Fight ----------
 
-export function startFight(w: World, ring: number, creature: Creature, keeperHp = KAMPF.keeperHp, seed = `${w.seed}:${creature.id}`): Fight {
+export function startFight(w: World, ring: number, creature: Creature, keeperHp = KAMPF.keeperHp, seed = `${w.seed}:${creature.id}`, gaben: Gaben = {}): Fight {
   const f: Fight = {
     world: w, ring, creature: cloneCreature(creature),
-    keeper: { hp: keeperHp, hpMax: KAMPF.keeperHp, K: w.axes.map(() => 0), kTurns: 0, ap: KAMPF.apStart, curses: {}, guard: 0 },
+    keeper: { hp: keeperHp, hpMax: KAMPF.keeperHp + (gaben.leben ?? 0), K: w.axes.map(() => 0), kTurns: 0, ap: Math.min(KAMPF.apMax, KAMPF.apStart + (gaben.sammlung ?? 0)), curses: {}, guard: 0 },
     salve: null, smoke: null, ward: null, round: 1, log: [], outcome: null, fleeTries: 0, spent: [], facts: [], startC: [...creature.C],
-    rng: makeRng(stream(seed, "kampf").next), aim: 0, turn: { blows: 0, parried: 0 }, blowBy: null,
+    rng: makeRng(stream(seed, "kampf").next), aim: 0, turn: { blows: 0, parried: 0 }, blowBy: null, gaben,
     stats: { taken: 0, dealt: 0, parries: 0, dodges: 0, precise: 0, ripostes: 0, rounds: 0 },
   };
   const base = kindById(creature.id), trait = TRAITS.find((t) => t.id === creature.trait);
@@ -482,6 +490,12 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 function essenceOf(f: Fight, p: PotionLike): { D: number[]; effect: Eff | null } {
   const o = brew(f.world, p.exp, { ring: f.ring });
   return { D: [...o.essence], effect: o.effect };
+}
+
+/** Extra stick damage right now: an opening, a worn-out creature, a keepsake. */
+export function strikeBonus(f: Fight): number {
+  const z = KAMPF.zerfasern;
+  return (f.open ? KAMPF.bloesse : 0) + (f.round >= z.ab ? 1 + Math.floor((f.round - z.ab) / z.alle) : 0) + (f.gaben.stock ?? 0);
 }
 
 const isVanished = (c: Creature) => c.intent === "schwinden" && !c.status.reveal && !c.status.seal && !c.status.bind;
@@ -569,13 +583,13 @@ function applyEffect(f: Fight, e: Eff) {
   }
 }
 
-function hitCreature(f: Fight, D: readonly number[], wucht: number, mult: number, what: string, opts: { smoke?: boolean; thrown?: boolean; effect?: Eff | null } = {}) {
+function hitCreature(f: Fight, D: readonly number[], wucht: number, mult: number, what: string, opts: { smoke?: boolean; thrown?: boolean; effect?: Eff | null; extra?: number } = {}) {
   const c = f.creature;
   if (isVanished(c) && !opts.smoke) { say(f, `${cap(what)} geht durch ${c.name} hindurch, als wäre es nicht da.`, "info"); return; }
   const scaled = D.map((v) => Math.trunc(v * mult));
   const r = resolveHit(f.world, f.ring, scaled, c.C, wucht * mult, fogHittable(f.world, c));
   f.facts.push({ D: scaled, C: [...c.C], result: r });
-  let net = Math.round(r.damage - r.heal);
+  let net = Math.round(r.damage - r.heal) + (opts.extra ?? 0);
   if (net > 0) net = Math.round(net * dmgMult(c));
   const total = scaled.reduce((s, v) => s + Math.abs(v), 0);
   const last = c.phase + 1 >= c.phases.length;
@@ -642,12 +656,14 @@ export function playerAct(f: Fight, a: Action): void {
     if (!k.curses.klamm) k.ap = Math.min(KAMPF.apMax, k.ap + (precise ? KAMPF.apPerPerfect : KAMPF.apPerStrike));
     const mult = GRADE_MULT[a.grade];
     f.blowBy = a.grade === "meister" ? "meister" : null;
+    const extra = a.grade === "miss" ? 0 : strikeBonus(f) + KAMPF.strikeExtra[a.grade];
+    f.open = false;
     if (f.salve) {
       const eff = f.salve.effect;
       f.salve.effect = null;
-      hitCreature(f, f.salve.D, KAMPF.strikeBase, mult, "der gesalbte Stock", { effect: eff });
+      hitCreature(f, f.salve.D, KAMPF.strikeBase, mult, "der gesalbte Stock", { effect: eff, extra });
       if (f.salve && --f.salve.strikes <= 0) f.salve = null;
-    } else hitCreature(f, [], KAMPF.strikeBase, mult, a.grade === "miss" ? "der Streifschlag" : "dein Stock");
+    } else hitCreature(f, [], KAMPF.strikeBase, mult, a.grade === "miss" ? "der Streifschlag" : "dein Stock", { extra });
   } else if (a.kind === "throw") {
     f.blowBy = null;
     const { D, effect } = essenceOf(f, a.potion);
@@ -678,7 +694,7 @@ export function playerAct(f: Fight, a: Action): void {
     else if (a.potion.form === "Bannding") { f.ward = { D, turns: KAMPF.wardTurns }; say(f, `Du legst ${a.potion.name} vor dich in den Matsch.`, "you"); }
     else { k.K = D; k.kTurns = KAMPF.tinctureTurns; say(f, `Du trinkst ${a.potion.name}. Etwas in dir verschiebt sich.`, "you"); drinkEffect(f, effect); }
   } else {
-    if (f.fleeTries++ > 0 || f.rng.chance(KAMPF.fleeChance)) { f.outcome = "fled"; say(f, "Du rennst zurück auf den Pfad. Es folgt dir nicht über die Steine.", "info"); }
+    if (f.gaben.flucht || f.fleeTries++ > 0 || f.rng.chance(KAMPF.fleeChance)) { f.outcome = "fled"; say(f, "Du rennst zurück auf den Pfad. Es folgt dir nicht über die Steine.", "info"); }
     else say(f, "Der Nebel hält dich fest. Du kommst nicht weg.", "danger");
   }
 }
@@ -838,6 +854,7 @@ export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
   const taken = a.axis < 0 || a.axis === w.fog.axis ? a.dmg : Math.max(0, net);
   k.hp = Math.max(0, Math.min(k.hpMax, k.hp - taken));
   f.stats.taken += Math.max(0, taken);
+  if (taken > 0) f.turn.hit = true;
   const heavy = a.kind === "heavy" ? " mit aller Kraft" : "";
   if (net < 0) say(f, `${who} trifft${heavy} mit ${typ}, aber es fließt in dich hinein, ohne zu schaden.`, "info");
   else say(f, `${who} trifft${heavy} mit ${typ}: ${taken}.`, "foe");
@@ -880,6 +897,9 @@ export function endRound(f: Fight): void {
     f.blowBy = null;
     if (f.outcome) return;
   }
+  // Through the round unhurt: an opening for the next strike
+  else if (f.turn.blows > 0 && !f.turn.hit) { f.open = true; say(f, `${cap(c.name)} greift ins Leere. Du siehst eine Blöße.`, "you"); }
+  if (f.round + 1 === KAMPF.zerfasern.ab) say(f, `${cap(c.name)} zerfasert an den Rändern. Von jetzt an trifft dein Stock tiefer.`, "you");
   if (f.smoke) { hitCreature(f, f.smoke.D, 0, 1, "der Rauch", { smoke: true }); if (f.smoke && --f.smoke.turns <= 0) f.smoke = null; }
   if (f.outcome) return;
   if (k.curses.faeule) { k.hp = Math.max(0, k.hp - KAMPF.faeuleDmg); f.stats.taken += KAMPF.faeuleDmg; say(f, `Die Fäule frisst an dir (${KAMPF.faeuleDmg}).`, "foe"); if (k.hp <= 0) { f.outcome = "lost"; say(f, "Der Nebel schließt sich über dir.", "danger"); return; } }

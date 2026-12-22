@@ -3,6 +3,7 @@
 import { stream } from "../magic/index.ts";
 import type { StationId } from "../game/stationen.ts";
 import { merkmaleFuer } from "../game/nebel.ts";
+import { WEGE } from "../game/wege-werte.ts";
 
 export const TILE = 16;
 
@@ -14,12 +15,14 @@ export type TileId = (typeof T)[keyof typeof T];
 export const SOLID = new Set<number>([T.mauer, T.dach, T.brunnen, T.zaun, T.baum, T.kapelle, T.stein, T.werkbank, T.wasser, T.feuer, T.regal, T.messtisch, T.geraet, T.kessel]);
 
 export type Spot = {
-  readonly kind: "werkstatt" | "beet" | "brunnen" | "kraemer" | "haus" | "laterne" | "kapelle" | "tor" | "ziel" | "fund" | "merkmal" | "station" | "ausgang";
+  readonly kind: "werkstatt" | "beet" | "brunnen" | "kraemer" | "haus" | "laterne" | "kapelle" | "tor" | "ziel" | "fund" | "merkmal" | "station" | "ausgang" | "begegnung";
   /** For kind "station": which station (src/game/stationen.ts). */
   readonly station?: StationId;
   readonly x: number; readonly y: number; // tile coordinates
   readonly index?: number;
   readonly label: string;
+  /** For kind "begegnung" (src/game/wege.ts): on the way itself ("w") or at the end of a side arm ("n"); index counts per art. */
+  readonly art?: "w" | "n";
   /** For kind "station": the tiles the station stands on (the art is drawn over them). */
   readonly area?: { x: number; y: number; w: number; h: number };
 };
@@ -30,6 +33,9 @@ export type Karte = {
   readonly spots: Spot[];
   readonly start: { x: number; y: number };
   readonly center: { x: number; y: number };
+  /** Fog paths: the way from the gate to the destination, and the bands the fog drifts over (mood "schwaden"). */
+  readonly weg?: readonly { x: number; y: number }[];
+  readonly schwaden?: readonly (readonly { x: number; y: number }[])[];
 };
 
 const idx = (k: { w: number }, x: number, y: number) => y * k.w + x;
@@ -270,47 +276,109 @@ export function findPath(k: Karte, from: { x: number; y: number }, to: { x: numb
 
 /**
  * An expedition: a narrow path through fog from the bottom to a destination at the top. Path length grows with the ring.
- * Everything off the path is fog: stepping into it starts a fight.
+ * Everything off the path is fog: stepping into it starts a fight. Side arms lead to small clearings (docs/WEGE.md);
+ * nobody has to walk them. How many encounters and arms: src/game/wege-werte.ts.
  */
 export function makePfad(seed: string, ring: number, task: string): Karte {
   const rng = stream(seed, `pfad-${ring}-${task}`);
-  const w = 30, h = 28 + ring * 10;
+  const w = 40, h = 32 + ring * 10;
   const k = { w, h, tiles: new Array<number>(w * h).fill(T.nebel), spots: [] as Spot[] };
   let x = Math.floor(w / 2), y = h - 2;
   const start = { x, y };
   k.tiles[idx(k, x, y)] = T.pfad;
   let dir = 0;
   while (y > 3) {
-    // Mostly up, with bends; never leave the margin
+    // Mostly up, with bends; the margin leaves room for the side arms
     const r = rng.next();
-    if (r < 0.2 && x > 3) dir = -1; else if (r < 0.4 && x < w - 4) dir = 1; else if (r < 0.75) dir = 0;
+    if (r < 0.2 && x > 9) dir = -1; else if (r < 0.4 && x < w - 10) dir = 1; else if (r < 0.75) dir = 0;
     if (dir && rng.chance(0.65)) x += dir; else y--;
-    x = Math.max(3, Math.min(w - 4, x));
+    x = Math.max(9, Math.min(w - 10, x));
     k.tiles[idx(k, x, y)] = T.pfad;
-    if (rng.chance(0.06)) {
-      const side = rng.pick([-1, 1]);
-      if (k.tiles[idx(k, x + side, y)] === T.nebel) { k.tiles[idx(k, x + side, y)] = T.stein; }
-    }
   }
   // Destination clearing
   rect(k, x - 2, 1, 5, 3, T.pfad);
   k.tiles[idx(k, x, 1)] = T.ziel;
-  k.spots.push({ kind: "ziel", x, y: 2, label: "Ziel" });
-  // A few finds along the path (materials of the ring)
-  const pathTiles = k.tiles.map((t, i) => (t === T.pfad ? i : -1)).filter((i) => i >= 0 && Math.floor(i / w) > 5 && Math.floor(i / w) < h - 4);
-  for (let n = 0; n < 2 + ring; n++) {
-    const i = rng.pick(pathTiles);
-    k.spots.push({ kind: "fund", x: i % w, y: Math.floor(i / w), index: n, label: "etwas am Wegrand" });
+  const ziel = { x, y: 2 };
+  k.spots.push({ kind: "ziel", ...ziel, label: "Ziel" });
+  const offen = (t: number) => t === T.pfad || t === T.ziel;
+  const weg = findPath({ ...k, start, center: ziel }, start, ziel, offen);
+  const frei = (tx: number, ty: number) => tx > 0 && ty > 0 && tx < w - 1 && ty < h - 1 && k.tiles[idx(k, tx, ty)] === T.nebel;
+  const mitte = weg.filter((p) => p.y > 6 && p.y < h - 6);
+
+  // Side arms: a few steps off the way, one bend, a 3x3 clearing. Fog stays between an arm and everything else.
+  const arme = stream(seed, `pfad-arme-${ring}`);
+  const n = WEGE.arme[Math.min(ring, WEGE.arme.length - 1)]!;
+  const abzweige: { x: number; y: number }[] = [];
+  for (let i = 0; i < n; i++) {
+    const teil = mitte.slice(Math.floor((mitte.length * i) / n), Math.floor((mitte.length * (i + 1)) / n));
+    for (const p of arme.shuffle([...teil])) {
+      const arm = armVon(p, arme.pick([-1, 1]), arme.int(3, 6), arme.pick([-1, 0, 1]), frei) ?? armVon(p, 1, 3, 0, frei) ?? armVon(p, -1, 3, 0, frei);
+      if (!arm) continue;
+      for (const q of arm.gang) k.tiles[idx(k, q.x, q.y)] = T.pfad;
+      rect(k, arm.ende.x - 1, arm.ende.y - 1, 3, 3, T.pfad);
+      k.spots.push({ kind: "begegnung", art: "n", index: abzweige.length, ...arm.ende, label: "Lichtung" });
+      abzweige.push(p);
+      break;
+    }
+  }
+
+  // Encounters on the way: someone stands on a little bulge beside the stones, evenly spread along the walk
+  const orte = stream(seed, `pfad-begegnungen-${ring}`);
+  const weit = (p: { x: number; y: number }, q: { x: number; y: number }) => Math.abs(p.x - q.x) + Math.abs(p.y - q.y);
+  const zahl = WEGE.begegnungen[Math.min(ring, WEGE.begegnungen.length - 1)]!;
+  const belegt = [...abzweige];
+  for (let i = 0; i < zahl; i++) {
+    const teil = mitte.slice(Math.floor((mitte.length * i) / zahl), Math.floor((mitte.length * (i + 1)) / zahl));
+    const platz = orte.shuffle([...teil]).flatMap((p) => ([-1, 1] as const).filter((d) => frei(p.x + d, p.y) && belegt.every((q) => weit(p, q) > 2)).map((d) => ({ p, x: p.x + d, y: p.y })))[0];
+    if (!platz) continue;
+    k.tiles[idx(k, platz.x, platz.y)] = T.pfad;
+    k.spots.push({ kind: "begegnung", art: "w", index: i, x: platz.x, y: platz.y, label: "Jemand am Weg" });
+    belegt.push(platz.p);
+  }
+
+  // A few finds along the way and in the arms (materials of the ring)
+  const besetzt = (p: { x: number; y: number }) => k.spots.some((s) => weit(s, p) < 2);
+  const pathTiles = k.tiles.map((t, i) => (t === T.pfad ? { x: i % w, y: Math.floor(i / w) } : null)).filter((p): p is { x: number; y: number } => !!p && p.y > 5 && p.y < h - 4);
+  for (let i = 0; i < WEGE.funde + ring; i++) {
+    const p = rng.pick(pathTiles.filter((q) => !besetzt(q)));
+    k.spots.push({ kind: "fund", ...p, index: i, label: "etwas am Wegrand" });
   }
   // Landmarks of the ring on the path (src/game/nebel.ts: text and the old keeper's pages): one about halfway,
   // the border path has one per third
   const marks = merkmaleFuer(seed, ring);
-  marks.forEach((m, n) => {
-    const yAt = (h * (n + 1)) / (marks.length + 1);
-    const band = pathTiles.filter((i) => Math.abs(Math.floor(i / w) - yAt) < h / (4 * marks.length + 2));
-    const at = band.length ? rng.pick(band) : rng.pick(pathTiles);
-    k.spots.push({ kind: "merkmal", x: at % w, y: Math.floor(at / w), index: m.index, label: m.name });
+  marks.forEach((m, i) => {
+    const yAt = (h * (i + 1)) / (marks.length + 1);
+    const da = mitte.filter((p) => !besetzt(p));
+    const band = da.filter((p) => Math.abs(p.y - yAt) < h / (4 * marks.length + 2));
+    k.spots.push({ kind: "merkmal", ...rng.pick(band.length ? band : da), index: m.index, label: m.name });
   });
+  // Loose stones beside the way
+  for (const p of weg) if (rng.chance(0.06)) { const s = rng.pick([-1, 1]); if (frei(p.x + s, p.y)) k.tiles[idx(k, p.x + s, p.y)] = T.stein; }
+
+  // Where the fog can drift over the stones: short bands clear of encounters, forks and both ends
+  const baender: { x: number; y: number }[][] = [];
+  const bandZahl = WEGE.schwaden.zahl + Math.floor(ring / 2);
+  for (let i = 0; i < bandZahl; i++) {
+    const von = Math.floor((mitte.length * i) / bandZahl), bis = Math.floor((mitte.length * (i + 1)) / bandZahl) - WEGE.schwaden.lang;
+    const moeglich = Array.from({ length: Math.max(0, bis - von) }, (_, j) => mitte.slice(von + j, von + j + WEGE.schwaden.lang))
+      .filter((b) => b.every((p) => !besetzt(p) && abzweige.every((q) => weit(p, q) > 1) && baender.flat().every((q) => weit(p, q) > 3)));
+    if (moeglich.length) baender.push(orte.pick(moeglich));
+  }
+
   k.spots.push({ kind: "tor", x: start.x, y: start.y, label: "Zurück nach Letzthof" });
-  return { ...k, start, center: { x, y: 2 } };
+  return { ...k, start, center: ziel, weg, schwaden: baender };
+}
+
+/** A side arm from p: `lang` tiles sideways, `knick` tiles up or down on the way, then a clearing. Null if it would touch anything. */
+function armVon(p: { x: number; y: number }, seite: number, lang: number, knick: number, frei: (x: number, y: number) => boolean): { gang: { x: number; y: number }[]; ende: { x: number; y: number } } | null {
+  const gang: { x: number; y: number }[] = [];
+  for (let i = 1; i <= lang; i++) {
+    if (i === 3 && knick) gang.push({ x: p.x + seite * i, y: p.y });
+    gang.push({ x: p.x + seite * i, y: p.y + (i >= 3 ? knick : 0) });
+  }
+  const ende = { x: p.x + seite * (lang + 2), y: p.y + (lang >= 3 ? knick : 0) };
+  // Room around the arm (from its second tile on) and around the clearing, so no shortcut opens
+  const ok = gang.every((q, i) => [-1, 0, 1].every((dy) => frei(q.x, q.y + dy) || (i === 0 && dy !== 0)));
+  for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (!frei(ende.x + dx, ende.y + dy) && !gang.some((q) => q.x === ende.x + dx && q.y === ende.y + dy)) return null;
+  return ok ? { gang, ende } : null;
 }
