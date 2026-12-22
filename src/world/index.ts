@@ -32,12 +32,16 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   prompt.hidden = true;
   document.body.appendChild(prompt);
 
+  /** Back in the village, just inside the gate. */
+  const zumTor = () => {
+    const tor = makeLetzthof(g.s.seed, g.s.villagers.length, g.s.beds.length).spots.find((x) => x.kind === "tor");
+    scene!.showDorf(tor ? { x: tor.x, y: tor.y - 1 } : undefined);
+  };
+
   const goHome = () => {
     endJourney(g.s);
     keeperHp = KAMPF.keeperHp;
-    scene!.showDorf();
-    const tor = scene!.karte.spots.find((s) => s.kind === "tor");
-    if (tor) scene!.showDorf({ x: tor.x, y: tor.y - 1 });
+    zumTor();
     g.where = "dorf";
     app.renderHud();
     g.save();
@@ -157,7 +161,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
       book(done);
       after(done);
       if (done.outcome === "won") blattGefunden(g, kampfBlatt(g.s), "Wo das Wesen stand, liegt ein Blatt im Matsch, als hätte es das bei sich getragen.");
-      if (done.outcome === "lost") { keeperHp = KAMPF.keeperHp; scene!.showDorf(); const tor = scene!.karte.spots.find((x) => x.kind === "tor"); if (tor) scene!.showDorf({ x: tor.x, y: tor.y - 1 }); }
+      if (done.outcome === "lost") { keeperHp = KAMPF.keeperHp; zumTor(); }
       app.renderHud();
       app.render();
       g.save();
@@ -188,11 +192,12 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   });
   game.scene.add("welt", WeltSzene, true, {
     g, app,
-    hooks: { onSpot, onFogStep, blocking: () => fighting },
+    hooks: { onSpot, onFogStep, blocking: () => fighting || g.halte > 0 },
   });
   game.events.once("ready", () => {
     scene = game.scene.getScene("welt") as WeltSzene;
-    if (import.meta.env.DEV) (window as unknown as { szene: WeltSzene }).szene = scene; // Playwright checks
+    // A save made out on the path goes on there (from its start), not in the village with a journey nobody walks
+    scene.events.once(Phaser.Scenes.Events.CREATE, () => { if (g.s.journey && !g.s.lost) resume(); });
     if (import.meta.env.DEV) (window as unknown as { szene: WeltSzene }).szene = scene; // Playwright checks
     // Dev only: ?pfadvorschau=<ring> shows a fog path right away, ?wetter=rain|storm|frost|mist sets today's weather, to look at the art (npm run dev)
     const vorschau = import.meta.env.DEV ? new URLSearchParams(location.search).get("pfadvorschau") : null;
