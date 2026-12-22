@@ -588,6 +588,48 @@
     "ordner": "public/art/gesichter"
   },
   {
+    "datei": "gesicht_ulrich-karg_angst.png",
+    "schluessel": "gesicht:ulrich-karg_angst",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ulrich-karg_ertappt.png",
+    "schluessel": "gesicht:ulrich-karg_ertappt",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ulrich-karg_freundlich.png",
+    "schluessel": "gesicht:ulrich-karg_freundlich",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ulrich-karg_misstrauisch.png",
+    "schluessel": "gesicht:ulrich-karg_misstrauisch",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ulrich-karg_ruhig.png",
+    "schluessel": "gesicht:ulrich-karg_ruhig",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
+    "datei": "gesicht_ulrich-karg_zorn.png",
+    "schluessel": "gesicht:ulrich-karg_zorn",
+    "b": 40,
+    "h": 48,
+    "ordner": "public/art/gesichter"
+  },
+  {
     "datei": "gesicht_veit-reiter_angst.png",
     "schluessel": "gesicht:veit-reiter_angst",
     "b": 40,
