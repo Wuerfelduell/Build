@@ -1,7 +1,21 @@
 [
   {
+    "datei": "holz_r0-amboss.png",
+    "schluessel": "holz:r0-amboss",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
     "datei": "holz_r0-die-linke.png",
     "schluessel": "holz:r0-die-linke",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r0-fenster.png",
+    "schluessel": "holz:r0-fenster",
     "b": 64,
     "h": 48,
     "ordner": "public/art/holzschnitte"
@@ -16,6 +30,13 @@
   {
     "datei": "holz_r0-glas.png",
     "schluessel": "holz:r0-glas",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r0-hohler.png",
+    "schluessel": "holz:r0-hohler",
     "b": 64,
     "h": 48,
     "ordner": "public/art/holzschnitte"
@@ -56,8 +77,43 @@
     "ordner": "public/art/holzschnitte"
   },
   {
+    "datei": "holz_r0-schichten.png",
+    "schluessel": "holz:r0-schichten",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
     "datei": "holz_r0-speicher.png",
     "schluessel": "holz:r0-speicher",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r0-stunden.png",
+    "schluessel": "holz:r0-stunden",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r1-bohlen.png",
+    "schluessel": "holz:r1-bohlen",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r1-fuhrlohn.png",
+    "schluessel": "holz:r1-fuhrlohn",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r1-torf.png",
+    "schluessel": "holz:r1-torf",
     "b": 64,
     "h": 48,
     "ordner": "public/art/holzschnitte"
