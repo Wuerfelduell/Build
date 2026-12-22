@@ -92,7 +92,7 @@ export class LichtPipeline extends Phaser.Renderer.WebGL.Pipelines.SinglePipelin
   override onBind() { this.set2f("uFeld", ...this.feld).set2f("uVersatz", ...this.versatz).set1f("uStufen", this.stufen).set3f("uGrund", ...farbe(this.grund)); }
 }
 
-export type Schattierer = { nebel: NebelPipeline; licht: LichtPipeline; mal2: number };
+export type Schattierer = { nebel: NebelPipeline; licht: LichtPipeline; mal2: number; plus: number };
 let fertig: { game: Phaser.Game; s: Schattierer } | null = null;
 
 /** Registers both shaders and the blend mode "times two" (0.5 leaves a pixel as it is, more brightens it). */
@@ -104,6 +104,8 @@ export function schattierer(scene: Phaser.Scene): Schattierer | null {
   r.pipelines.add("nebel", nebel);
   r.pipelines.add("lichtstufen", licht);
   const mal2 = r.addBlendMode([r.gl.DST_COLOR, r.gl.SRC_COLOR], r.gl.FUNC_ADD);
-  fertig = { game: scene.game, s: { nebel, licht, mal2 } };
+  // Phaser's own ADD also scales what is already there, so of two overlapping lights the later one cut a dark square
+  const plus = r.addBlendMode([r.gl.ONE, r.gl.ONE], r.gl.FUNC_ADD);
+  fertig = { game: scene.game, s: { nebel, licht, mal2, plus } };
   return fertig.s;
 }

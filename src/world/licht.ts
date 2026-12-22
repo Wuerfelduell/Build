@@ -88,7 +88,7 @@ export class Lighting {
     // In world space, sized to the camera's world view each frame (the camera is zoomed, so screen space would scale it).
     this.s = schattierer(scene);
     this.darkness = this.karte(Math.max(1, size.width), Math.max(1, size.height));
-    this.brush = scene.make.image({ key: "light", add: false }).setOrigin(0.5).setBlendMode(Phaser.BlendModes.ADD);
+    this.brush = scene.make.image({ key: "light", add: false }).setOrigin(0.5).setBlendMode(this.s?.plus ?? Phaser.BlendModes.ADD);
   }
 
   private karte(w: number, h: number) {
