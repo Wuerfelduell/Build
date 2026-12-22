@@ -463,3 +463,10 @@ export function dorf(p: Page) {
     },
   };
 }
+
+export const affenUi = {
+  seite: ".seite", ende: "body > .lost", kampf: '[role="dialog"][aria-label="Kampf im Nebel"]',
+  welt: "#spiel [data-ort]", hintergrund: ["#hud", "#panel", "#spiel"], uhr: "#hud",
+  aktion: "button:enabled,summary", auswahl: "select:enabled", oben: '[role="dialog"]',
+  offen: "#panel:not([hidden])", aufbruch: /^Aufbrechen /,
+};

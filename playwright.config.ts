@@ -4,7 +4,7 @@ const baseURL = "http://127.0.0.1:4173";
 export default defineConfig({
   testDir: "./tests-browser",
   testMatch: "**/*.pw.ts",
-  workers: 2, fullyParallel: true,
+  workers: process.env.CI ? 2 : 1, fullyParallel: true,
   retries: 0,
   forbidOnly: !!process.env.CI,
   timeout: 90_000,
