@@ -1,7 +1,8 @@
 // Leitfaden: what the keeper should do next, and what tonight will do to the fog. Pure, derived from the run state
 // only (no DOM), so it never gets out of step with the rules. Shown in the HUD (src/ui/leitfaden.ts).
+import { raetsel } from "./entdeckung.ts";
 import { BALANCE } from "./balance.ts";
-import { conditions, day, lampTest, phase, villagerOf, type RunState } from "./run.ts";
+import { conditions, day, lampTest, phase, villagerOf, theoryStatus, type RunState } from "./run.ts";
 import type { GameContent } from "./content.ts";
 import { lampenNoetig, lampenRing, naechteNoetig, nebelOf, nebelRuhig, ringNaechte } from "./nebel.ts";
 import { GRENZE_ID } from "./journey.ts";
@@ -116,6 +117,10 @@ export function naechsterSchritt(s: RunState, c: GameContent | null, where: "wer
   if (s.ring >= 1 && lampenRing(s) <= 3 && front(s) < needed && !s.lamps.some((l) => l.ring === lampenRing(s))) return { id: "neue-front", ziel: z, tipp: `An diesem Ring ist der Nebel anders. Was am letzten hielt, hält hier selten. Am Laternenpfahl (E) steht oben, woraus diese Front gemacht ist, und darunter für jedes deiner Fläschchen, ob es heute Nacht hält. Ein Bann muss genau dagegen stehen.` };
   const seeds = s.world.materials.filter((m) => m.plant && (s.stock[m.id] ?? 0) > 0);
   if (seeds.length && s.beds.some((b) => !b.material)) return { id: "garten", ziel: z, tipp: "Im Garten (südlich vom Platz) liegt ein Beet leer. Säen bringt Nachschub an Zutaten." };
+  const reif = s.theories.some((t) => { const r = theoryStatus(s, t); return r.status === "bewiesen" && !!r.lawId && !s.codex.includes(r.lawId); });
+  if (reif) return { id: "kodex", ziel: z, tipp: "Eine deiner Theorien ist bewiesen und ein Gesetz dieser Welt. Schreib sie im Notizbuch (N) in den Kodex: Das drängt den Nebel zurück und macht deine Vorhersagen genauer." };
+  const offen = s.codex.length < 2 ? raetsel(s)[0] : undefined;
+  if (offen) return { id: "raetsel", ziel: z, tipp: `Im Notizbuch (N) steht ein Rätsel: ${offen.titel}. Dort wirkt ein Gesetz, das du noch nicht kennst. Schau, was die Befunde gemeinsam haben, und schreib eine Theorie auf.` };
   if (!s.theories.length && s.facts.length >= 5) return { id: "theorie", ziel: z, tipp: "Schreib im Notizbuch (N) unter Theorien eine Vermutung auf. Bewiesene Gesetze im Kodex drängen den Nebel zurück." };
   if (open.length) return { id: "anliegen", ziel: z, tipp: `${open.length} ${open.length === 1 ? "Anliegen wartet" : "Anliegen warten"} (Q). Nachfragen verrät, was verboten ist und wann es wirken soll.` };
   return { id: "laternen", ziel: z, tipp: "Brenn mehr Laternen gegen die Front. Wenn genug in einer Nacht halten, weicht der Nebel einen Ring zurück." };

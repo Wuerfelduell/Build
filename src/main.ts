@@ -14,6 +14,7 @@ import { pruefeMeister } from "./game/meisterschritte.ts";
 import { titelbild } from "./ui/titel.ts";
 import "./ui/werkstatt-ui.css"; // layout of the skin, loaded after every module's own CSS
 import "./ui/grimoire.css"; // the grimoire look on top (leather, paper, ink) on the shared pixel grid
+import "./ui/entdeckung.css"; // expectation, deviations, puzzles, codex by ring
 import "./ui/raster.ts";
 import { besuch, nachtRuf, nachtZeichen, pruefeFaeden, verlustStimme } from "./game/gespraech.ts";
 import { HAELFTE, partner, schale } from "./koop/partner.ts";
