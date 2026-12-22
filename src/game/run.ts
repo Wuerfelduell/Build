@@ -257,6 +257,12 @@ export function conditions(s: RunState) {
 
 export type BrewResult = { ok: true; fact: Fact; potion: Potion | null; outcome: Outcome } | { ok: false; error: string };
 
+/** The number of the next bottle: brews so far, or the next one free (a kettle fills several bottles in one brew). */
+export function flaschenNummer(s: RunState): number {
+  const hoechste = Math.max(0, ...s.potions.map((p) => Number(/ Nr\. (\d+)$/.exec(p.name)?.[1] ?? 0)));
+  return Math.max(s.facts.filter((f) => !f.exp.probe).length, hoechste + 1);
+}
+
 export function doBrew(s: RunState, input: { steps: Step[]; vessel: string; heat?: Experiment["heat"]; probe?: boolean }): BrewResult {
   if (s.lost) return { ok: false, error: "Die Werkstatt ist verloren." };
   if (!input.steps.length) return { ok: false, error: "Leg erst etwas in das Gefäß." };
@@ -287,8 +293,7 @@ export function doBrew(s: RunState, input: { steps: Step[]; vessel: string; heat
     const tags = [...new Set(input.steps.flatMap((st) => s.world.materials.find((m) => m.id === st.material)?.tags ?? []))];
     potion = {
       id: s.nextId++,
-      // Numbered by brews so far, so two bottles never share a name once some are used up
-      name: `${outcome.form} Nr. ${s.facts.filter((f) => !f.exp.probe).length}`,
+      name: `${outcome.form} Nr. ${flaschenNummer(s)}`,
       exp,
       effect: outcome.effect?.id ?? null,
       potency: outcome.effect?.potency ?? 0,

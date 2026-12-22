@@ -199,14 +199,24 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
     mut = 0;
     const potions = s.potions.map((p) => toCombatPotion(s, p));
     let booked = false;
-    const book = (done: Fight) => { if (booked) return []; booked = true; delete s.kampf; return [...afterFight(s, done), ...(done.outcome === "won" ? lohn?.() ?? [] : [])]; };
-    runFightUi(f, potions, (done) => {
-      fighting = false;
+    let blatt: ReturnType<typeof kampfBlatt> = null;
+    // Everything the fight changed is booked and saved while its result still shows: a reload there forgets no wound and no page
+    const book = (done: Fight) => {
+      if (booked) return [];
+      booked = true;
+      delete s.kampf;
+      const zeilen = [...afterFight(s, done), ...(done.outcome === "won" ? lohn?.() ?? [] : [])];
+      if (done.outcome === "won") blatt = kampfBlatt(s);
       keeperHp = Math.max(1, done.keeper.hp);
       zeigeLeben();
+      g.save();
+      return zeilen;
+    };
+    runFightUi(f, potions, (done) => {
+      fighting = false;
       book(done);
       after(done);
-      if (done.outcome === "won") blattGefunden(g, kampfBlatt(g.s), "Wo das Wesen stand, liegt ein Blatt im Matsch, als hätte es das bei sich getragen.");
+      if (done.outcome === "won") blattGefunden(g, blatt, "Wo das Wesen stand, liegt ein Blatt im Matsch, als hätte es das bei sich getragen.");
       if (done.outcome === "lost") { aufbruch(); zumTor(); }
       app.renderHud();
       app.render();

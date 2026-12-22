@@ -51,6 +51,16 @@ describe("Rezeptbuch und Braukessel", () => {
     expect(same.every((p) => p.effect === same[0]!.effect && p.potency === same[0]!.potency)).toBe(true);
     expect(s.time - t0).toBeGreaterThan(0);
   });
+  it("three kettles of two in a row never give two bottles the same name", () => {
+    const s = newRun("TEST-1", content, { world });
+    const { r, m } = goodBrew(s);
+    if (!r.ok || !r.potion) throw new Error();
+    const rec = noteRecipe(s, r.potion.id).recipe!;
+    s.ring = 1; s.stock[m] = 20;
+    for (let i = 0; i < 3; i++) brewBatch(s, rec.id, 2);
+    expect(s.potions.length).toBeGreaterThan(1);
+    expect(new Set(s.potions.map((p) => p.name)).size).toBe(s.potions.length);
+  });
   it("refuses a batch without enough stock and says what is missing", () => {
     const s = newRun("TEST-1", content, { world });
     const { r, m } = goodBrew(s);
