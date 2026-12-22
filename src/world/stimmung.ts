@@ -118,8 +118,15 @@ export class NebelDecke {
   treibe(time: number, dunst: number) {
     const s = schattierer(this.scene);
     if (!s) return;
+    this.zeichenart();
     s.nebel.zeit = GRAFIK.einfach ? 0 : Math.floor(time / 90) * 0.09; // about eleven steps a second, like a drawn loop
     s.nebel.dunst = dunst;
+  }
+
+  /** Simple graphics: the blanket as a plain picture, without the shader (F may switch at any time). */
+  private zeichenart() {
+    const bild = this.img?.list[0] as Phaser.GameObjects.Image | undefined, art = GRAFIK.einfach ? "MultiPipeline" : "nebel";
+    if (bild && bild.pipeline?.name !== art) bild.setPipeline(art);
   }
 
   /** At night the fog does not glow: it sinks toward green-black and shows only where a light falls on it. */
@@ -158,7 +165,7 @@ export class NebelDecke {
     const s = schattierer(this.scene);
     // One image (cut into pieces, the linear filter shows seams); in a container so the cross-fade has one target
     const bild = this.scene.add.image(0, 0, key).setOrigin(0).setScale(TILE / PRO_KACHEL).setTint(this.farbe);
-    if (s) { bild.setPipeline("nebel"); s.nebel.feld = [(k.w + RAND * 2) * TILE, (k.h + RAND * 2) * TILE]; }
+    if (s) { if (!GRAFIK.einfach) bild.setPipeline("nebel"); s.nebel.feld = [(k.w + RAND * 2) * TILE, (k.h + RAND * 2) * TILE]; }
     const grp = this.scene.add.container(-RAND * TILE, -RAND * TILE, [bild]).setDepth(DEPTH.fog - 1);
     this.img = grp;
     this.räumAuf?.();

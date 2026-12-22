@@ -683,7 +683,7 @@ export class WeltSzene extends Phaser.Scene {
       const L = this.lighting.lage, mond = { new: 0, waxing: 0.5, waning: 0.5, full: 1 }[moonOf(day(s))] * (s.weather === "clear" || s.weather === "frost" ? 1 : 0.4);
       this.lighting.lage = { ...L, licht: stundenLicht(L.grad, s.weather, mond, dayFraction(s.time) < 0.3, this.mode === "pfad") };
     }
-    this.lighting.update(time);
+    this.lighting.update(time, GRAFIK.einfach);
     for (const a of this.anim) {
       if (!a.frames.length) { a.img.setAlpha(0.22 * (1 - this.lighting.lage.grad) * (0.9 + 0.1 * Math.sin(time * 0.0009))); continue; }
       a.img.setTexture(a.frames[Math.floor(time / a.ms) % a.frames.length]!);
