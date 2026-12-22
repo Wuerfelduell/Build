@@ -10,7 +10,7 @@
   background: radial-gradient(ellipse at 50% 55%, transparent 55%, rgba(154, 170, 162, calc(var(--nebelnah) * 0.35)) 100%);
 }
 .bildrand[data-ort="pfad"] {
-  background: radial-gradient(ellipse at 50% 55%, transparent 30%, rgba(2, 6, 4, 0.75) 100%);
+  background: radial-gradient(ellipse at 50% 55%, transparent 40%, rgba(2, 6, 4, 0.5) 100%);
 }
 .bildrand[data-ort="pfad"]::before { background: radial-gradient(ellipse at 50% 55%, transparent 40%, rgba(154, 170, 162, 0.22) 100%); }
 .bildrand[data-ort="werkstatt"] { background: radial-gradient(ellipse at 50% 60%, transparent 40%, rgba(10, 6, 2, 0.55) 100%); }

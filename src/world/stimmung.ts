@@ -5,6 +5,7 @@ import Phaser from "phaser";
 import "./stimmung.css";
 import { DEPTH } from "./licht.ts";
 import { TILE, type Karte } from "./karte.ts";
+import { schattierer } from "./schattierer.ts";
 
 /** Pale grey-green of the fog ("das Vergessene"). */
 export const NEBEL_FARBE = 0x9aaaa2;
@@ -45,6 +46,7 @@ export function stimmungsTexturen(scene: Phaser.Scene) {
     const c = rauschen(128, 1234);
     scene.textures.addCanvas("dunst", c)!.setFilter(Phaser.Textures.FilterMode.LINEAR);
   }
+  if (!scene.textures.exists("nebelrauschen")) scene.textures.addCanvas("nebelrauschen", rauschen(128, 77, true))!.setFilter(Phaser.Textures.FilterMode.LINEAR);
   if (!scene.textures.exists("staub")) {
     const c = document.createElement("canvas");
     c.width = c.height = 8;
@@ -67,8 +69,8 @@ export function stimmungsTexturen(scene: Phaser.Scene) {
   }
 }
 
-/** Tileable smooth value noise (a few octaves), white with alpha: the drifting mist. */
-function rauschen(size: number, seed: number): HTMLCanvasElement {
+/** Tileable smooth value noise (a few octaves): white with alpha for the drifting mist, or plain grey for the fog shader. */
+function rauschen(size: number, seed: number, grau = false): HTMLCanvasElement {
   const rnd = new Phaser.Math.RandomDataGenerator([String(seed)]);
   const octave = (cells: number) => {
     const g = Array.from({ length: cells * cells }, () => rnd.frac());
@@ -91,6 +93,7 @@ function rauschen(size: number, seed: number): HTMLCanvasElement {
     const n = os[0]!(u, v) * 0.55 + os[1]!(u, v) * 0.3 + os[2]!(u, v) * 0.15;
     const a = Math.max(0, Math.min(1, (n - 0.38) * 2.2));
     const i = (y * size + x) * 4;
+    if (grau) { img.data[i] = img.data[i + 1] = img.data[i + 2] = Math.round(Math.max(0, Math.min(1, (n - 0.5) * 1.9 + 0.5)) * 255); img.data[i + 3] = 255; continue; }
     img.data[i] = img.data[i + 1] = img.data[i + 2] = 255;
     img.data[i + 3] = Math.round(a * a * 255);
   }
@@ -106,8 +109,18 @@ export class NebelDecke {
   private img?: Phaser.GameObjects.Container;
   private keys: string[] = [];
   private farbe = 0xffffff;
+  /** Finishes a running cross-fade at once (the old blanket goes). */
+  private räumAuf?: () => void;
 
   constructor(private scene: Phaser.Scene) {}
+
+  /** Lets the fog drift; `dunst` (0..1) is a thin mist over everything (misty days, the fog paths). */
+  treibe(time: number, dunst: number) {
+    const s = schattierer(this.scene);
+    if (!s) return;
+    s.nebel.zeit = GRAFIK.einfach ? 0 : Math.floor(time / 90) * 0.09; // about eleven steps a second, like a drawn loop
+    s.nebel.dunst = dunst;
+  }
 
   /** At night the fog does not glow: it sinks toward green-black and shows only where a light falls on it. */
   nacht(grad: number) {
@@ -142,21 +155,29 @@ export class NebelDecke {
     const key = `nebeldecke-${nextKey++}`;
     this.keys = [key];
     this.scene.textures.addCanvas(key, c)!.setFilter(Phaser.Textures.FilterMode.LINEAR);
+    const s = schattierer(this.scene);
     // One image (cut into pieces, the linear filter shows seams); in a container so the cross-fade has one target
-    const grp = this.scene.add.container(-RAND * TILE, -RAND * TILE, [this.scene.add.image(0, 0, key).setOrigin(0).setScale(TILE / PRO_KACHEL).setTint(this.farbe)]).setDepth(DEPTH.fog - 1);
+    const bild = this.scene.add.image(0, 0, key).setOrigin(0).setScale(TILE / PRO_KACHEL).setTint(this.farbe);
+    if (s) { bild.setPipeline("nebel"); s.nebel.feld = [(k.w + RAND * 2) * TILE, (k.h + RAND * 2) * TILE]; }
+    const grp = this.scene.add.container(-RAND * TILE, -RAND * TILE, [bild]).setDepth(DEPTH.fog - 1);
     this.img = grp;
-    const fort = () => { alt?.destroy(); for (const k of altKeys) if (this.scene.textures.exists(k)) this.scene.textures.remove(k); };
+    this.räumAuf?.();
+    const fort = () => { this.räumAuf = undefined; alt?.destroy(); for (const k of altKeys) if (this.scene.textures.exists(k)) this.scene.textures.remove(k); };
     // The fog creeps: the new blanket fades in over the old one (dauer 0 = at once, e.g. a new map)
     if (alt?.visible && dauer > 0) {
+      this.räumAuf = fort;
       grp.setAlpha(0);
-      this.scene.tweens.add({ targets: grp, alpha: 1, duration: dauer, ease: "Sine.easeInOut", onComplete: fort });
+      this.scene.tweens.add({ targets: grp, alpha: 1, duration: dauer, ease: "Sine.easeInOut", onComplete: () => { if (this.räumAuf === fort) fort(); } });
     } else fort();
   }
 
   weg() { this.img?.setVisible(false); }
 
   /** Forget the old blanket on a map change, so the next one appears at once. */
-  neu() { this.img?.setVisible(false); }
+  neu() { this.räumAuf?.(); this.img?.setVisible(false); }
+
+  /** Whether the shader draws the fog (then the extra mist layer is not needed). */
+  get gezeichnet() { return schattierer(this.scene) !== null; }
 }
 
 /** Tint for fog at night grade 0..1: white by day, a little over half as bright at deep night (stepped, so tint changes are rare). */
