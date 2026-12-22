@@ -555,5 +555,166 @@
       {"wer": "leonhard-eisele", "text": "Ein Band, Frau Imhof! Ein Lederband!"},
       {"regie": "Leonhard zieht ein Lederband aus der Tasche. Walburga hält die Hand weiter hin."}
     ]
+  },
+  {
+    "id": "tanz-den-ersten",
+    "wer": ["walburga-imhof", "jost-imhof"],
+    "ort": "beet",
+    "zeit": ["day"],
+    "ring": 0,
+    "spur": "walburga-imhof#der-mann",
+    "nach": [],
+    "zeilen": [
+      {"wer": "walburga-imhof", "text": "Stell die Hacke weg. Linke Hand auf meinen Rücken. Wie bei der Hochzeit."},
+      {"wer": "jost-imhof", "text": "Hochzeit. War ich … bei der Hochzeit?"},
+      {"wer": "walburga-imhof", "text": "Mittendrin. Fass zu."},
+      {"regie": "Walburga schiebt Josts Hand eine Spanne tiefer und lässt sie gleich wieder los."},
+      {"wer": "jost-imhof", "text": "Ich bin dir auf den Fuß getreten."},
+      {"wer": "walburga-imhof", "text": "Das war damals. Heut noch nicht."}
+    ]
+  },
+  {
+    "id": "tanz-den-zweiten",
+    "wer": ["jost-imhof", "walburga-imhof"],
+    "ort": "tor",
+    "zeit": ["dusk"],
+    "ring": 0,
+    "nach": ["tanz-den-ersten"],
+    "zeilen": [
+      {"wer": "jost-imhof", "text": "Zwei links, einen her, dann auf der Stelle drehen. Da ist dein Fuß."},
+      {"wer": "walburga-imhof", "text": "Den lässt du heil. Und die Augen bleiben offen."},
+      {"wer": "jost-imhof", "text": "Offen. Dann seh ich die Leute."},
+      {"wer": "walburga-imhof", "text": "Da steht nur dein Holz."},
+      {"regie": "Auf dem Torbalken stehen in einer Reihe sechs frisch geschnitzte Paare kleiner Holzschuhe."},
+      {"wer": "jost-imhof", "text": "Die hab ich … noch nicht alle."}
+    ]
+  },
+  {
+    "id": "tanz-den-letzten",
+    "wer": ["walburga-imhof", "jost-imhof"],
+    "ort": "beet",
+    "zeit": ["day"],
+    "ring": 0,
+    "nach": ["tanz-den-zweiten"],
+    "zeilen": [
+      {"wer": "walburga-imhof", "text": "Jetzt sind's genug Schuhe. Noch ein Paar und wir müssen den Tisch raustragen."},
+      {"wer": "jost-imhof", "text": "Raustragen. Zu zweit. Du vorn, ich hinten, die Beine nach oben."},
+      {"wer": "walburga-imhof", "text": "So genau weißt du das noch?"},
+      {"wer": "jost-imhof", "text": "Ja. Du hast geweint im Hof. Weil keiner mit dir getanzt hat."},
+      {"regie": "Jost streckt die Hand aus. Walburga stellt sich mit beiden Füßen auf seine Schuhe."},
+      {"wer": "walburga-imhof", "text": "Heb mich ein bissel. Ich will wieder so groß sein wie an dem Tag."}
+    ]
+  },
+  {
+    "id": "hausschluessel",
+    "wer": ["wendelin-faehr", "ottilie-brandauer"],
+    "ort": "kraemer",
+    "zeit": ["dusk"],
+    "ring": 0,
+    "spur": "ottilie-brandauer#der-gruene-wagen",
+    "nach": [],
+    "zeilen": [
+      {"wer": "wendelin-faehr", "text": "Brandauer. Hab was vom Weg mitgebracht."},
+      {"wer": "ottilie-brandauer", "text": "Schlüssel zur Truhe unterm Kutschbock. Vier Heller, wenn der Bart noch ganz ist."},
+      {"regie": "Ottilie greift sich an den Hals. An ihrer Schnur hängt das Gegenstück mit grüner Farbe."},
+      {"wer": "wendelin-faehr", "text": "Und wenn ich dir den Kutscher bring?"},
+      {"wer": "ottilie-brandauer", "text": "Dann gehst du hinten am Haus vorbei. Vorn ist um sechs zu."}
+    ]
+  },
+  {
+    "id": "beifahrer",
+    "wer": ["leonhard-eisele", "wendelin-faehr"],
+    "ort": "brunnen",
+    "zeit": ["day"],
+    "ring": 0,
+    "spur": "wendelin-faehr#der-letzte-fahrgast",
+    "nach": [],
+    "zeilen": [
+      {"wer": "leonhard-eisele", "text": "Ein Nagel ohne Spitze, Fähr! Den treibst du nirgends durch."},
+      {"wer": "wendelin-faehr", "text": "Tauglich. Schlägst du ihn hinten ein?"},
+      {"wer": "leonhard-eisele", "text": "HINTEN? Wo hinten? Da ist doch bloß die Bank."},
+      {"regie": "Wendelin hält das Ruder quer vor Leonhard. Am Griff hängen zwei frische Schlingen."},
+      {"wer": "wendelin-faehr", "text": "Erst anklopfen. Und warte auf Antwort."}
+    ]
+  },
+  {
+    "id": "strophen",
+    "wer": ["ambros-zehnder", "kaspar-imhof"],
+    "ort": "kapelle",
+    "zeit": ["dawn"],
+    "ring": 0,
+    "nach": [],
+    "zeilen": [
+      {"wer": "ambros-zehnder", "text": "Imhof, wie viel haben wir noch? Zeig's mir über die Köpfe!"},
+      {"wer": "kaspar-imhof", "text": "Also, mit der Strophe, wo die Väter alle …"},
+      {"wer": "ambros-zehnder", "text": "Ohne die Väter!"},
+      {"wer": "kaspar-imhof", "text": "Dann bin ich eigentlich schon beim Heimgehen."},
+      {"regie": "Ambros lässt die Arme sinken. Kaspar zeigt ihm den kleinen Finger."},
+      {"wer": "ambros-zehnder", "text": "Eine für deinen. Die singen wir zwei allein."}
+    ]
+  },
+  {
+    "id": "kerbholz",
+    "wer": ["kunigunde-pfister", "jost-imhof"],
+    "ort": "backstube",
+    "zeit": ["day"],
+    "ring": 0,
+    "nach": [],
+    "zeilen": [
+      {"wer": "kunigunde-pfister", "text": "Jost, du bringst mir heut aber ein feines Bündelchen. Das da geht quer durch den ganzen Ofen."},
+      {"wer": "jost-imhof", "text": "Quer. Ich könnt's in der Mitte …"},
+      {"wer": "kunigunde-pfister", "text": "Halt. An dem da ist noch ein Strichlein. Ganz oben."},
+      {"regie": "Kunigunde zieht einen mit Kerben übersäten Pfosten aus dem Holz und stellt ihn aufrecht."},
+      {"wer": "jost-imhof", "text": "Den höchsten … den hat er sich selber gemacht. Ich sollt weggucken und hab ihn hochgehoben."}
+    ]
+  },
+  {
+    "id": "sargdeckel",
+    "wer": ["ambros-zehnder", "leonhard-eisele"],
+    "ort": "friedhof",
+    "zeit": ["day"],
+    "ring": 0,
+    "wenn": {"nebelMin": 6},
+    "nach": [],
+    "zeilen": [
+      {"wer": "ambros-zehnder", "text": "Eisele! Der Deckel passt nicht. Die Nägel langen nicht einmal durchs Brett!"},
+      {"wer": "leonhard-eisele", "text": "Wie dick? WIE DICK hast du das gemacht?"},
+      {"wer": "ambros-zehnder", "text": "Zwei Bretter übereinander. Bei dem Nebel."},
+      {"wer": "leonhard-eisele", "text": "Dann nimm zwei kurze. Einen von jeder Seite."},
+      {"regie": "Ambros reicht ihm den Hammer und tritt einen Schritt zurück."},
+      {"wer": "ambros-zehnder", "text": "Zeig mir, wie du den zweiten einschlägst."}
+    ]
+  },
+  {
+    "id": "restlicht",
+    "wer": ["walburga-imhof", "gerlinde-haas"],
+    "ort": "schaenke",
+    "zeit": ["dusk"],
+    "ring": 0,
+    "wenn": {"verlorenMin": 1},
+    "nach": [],
+    "zeilen": [
+      {"wer": "walburga-imhof", "text": "Im letzten Fenster brennt noch was. Mach den Strich wieder hin."},
+      {"wer": "gerlinde-haas", "text": "Ich zähl erst, wenn sich einer am Fenster rührt. Komm, stell dich hierher."},
+      {"wer": "walburga-imhof", "text": "Da hebt wer den Arm."},
+      {"regie": "Gerlinde nimmt Walburga die Kerze aus der Hand. Im leeren Haus gegenüber wird es dunkel."},
+      {"wer": "gerlinde-haas", "text": "Das warst du, Schätzchen."}
+    ]
+  },
+  {
+    "id": "sturmquartier",
+    "wer": ["kunigunde-pfister", "ambros-zehnder"],
+    "ort": "kapelle",
+    "zeit": ["night"],
+    "ring": 0,
+    "wenn": {"wetter": ["storm"]},
+    "nach": [],
+    "zeilen": [
+      {"wer": "kunigunde-pfister", "text": "Ambros, mach ein Türchen auf. Mein Dach liegt auf deinem Dach."},
+      {"wer": "ambros-zehnder", "text": "In der ersten Bank ist Platz. Und stell die Schuhe gerade!"},
+      {"wer": "kunigunde-pfister", "text": "Mein Kissen ist hin, das Deckchen auch. Ach, ich seh die Federn noch fliegen."},
+      {"regie": "Ambros schiebt Kunigunde seinen Strohsack hin und setzt sich auf die Stufen."},
+      {"wer": "ambros-zehnder", "text": "Wenn der Wind sich legt, holen wir den Rest. Du brauchst heut nichts zu backen."}
+    ]
   }
 ]
