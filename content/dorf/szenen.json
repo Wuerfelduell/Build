@@ -2325,5 +2325,91 @@
       {"wer": "salome-gruber", "text": "Die Post ist für dich, Feder. Aufmachen kannst du selber."},
       {"wer": "anselm-feder", "text": "Mein Siegel. Noch weich. Salome, wo war ich grad?"}
     ]
+  },
+  {
+    "id": "ruf-der-schreiber",
+    "wer": ["hieronymus-strobl", "anselm-feder"],
+    "ort": "schaenke",
+    "zeit": ["night"],
+    "ring": 3,
+    "wenn": {"gewonnen": true},
+    "nach": [],
+    "zeilen": [
+      {"wer": "hieronymus-strobl", "text": "Seit vorhin ruft einer von drüben meinen Namen. Ich ersuche um Feststellung der Person."},
+      {"wer": "anselm-feder", "text": "Von drüben. Aus dem Haus, das wieder ein Dach hat, meinst du."},
+      {"wer": "hieronymus-strobl", "text": "Hieronymus Strobl, zweimal vollständig, einmal nur der …"},
+      {"regie": "Anselm legt die Feder quer aufs Tintenfass und öffnet beide Fensterflügel."},
+      {"wer": "anselm-feder", "text": "Der Vorname. Die rufen uns zum Essen, Hieronymus."},
+      {"wer": "hieronymus-strobl", "text": "Anselm, ich weiß wieder, wie man hinten durch den Garten reinkommt."}
+    ]
+  },
+  {
+    "id": "antrag-zurueckgezogen",
+    "wer": ["hieronymus-strobl", "salome-gruber"],
+    "ort": "tor",
+    "zeit": ["dusk"],
+    "ring": 3,
+    "wenn": {"gewonnen": true},
+    "nach": [],
+    "zeilen": [
+      {"wer": "salome-gruber", "text": "Die beste Lage hatte dein Bett, Strobl. Teilweise Sonne, kurze Wege bis zum Tor."},
+      {"wer": "hieronymus-strobl", "text": "Dem Antrag, das Hinterzimmer der Schänke dem Friedhof zuzuschlagen, wird widersprochen."},
+      {"wer": "salome-gruber", "text": "Den Antrag zieh ich zurück. Hinter den Höfen, die wieder da sind, hab ich Land genug."},
+      {"regie": "Salome reißt den Plan in der Mitte durch und drückt Hieronymus eine Hälfte in die Hand."},
+      {"wer": "hieronymus-strobl", "text": "Und welcher Anteil, Gruber, fällt laut diesem Plan dem Schreiber zu?"},
+      {"wer": "salome-gruber", "text": "Die halbe Arbeit. Wir graben einen Krautgarten um."}
+    ]
+  },
+  {
+    "id": "der-richtige-topf",
+    "wer": ["dietrich-gassner", "agnes-ruoff"],
+    "ort": "backstube",
+    "zeit": ["dawn"],
+    "ring": 3,
+    "wenn": {"gewonnen": true},
+    "nach": [],
+    "zeilen": [
+      {"wer": "agnes-ruoff", "text": "Da steht der nächste Topf Honig. Die Schwellung hinterm Ohr ist längst weg, Dietrich Gassner."},
+      {"wer": "dietrich-gassner", "text": "Wie die Birnen geblüht haben, war das hier deine Haustür. Da stand dein Name dran."},
+      {"wer": "agnes-ruoff", "text": "Jetzt steht das Nachbarhaus wieder dazwischen. Die dort haben für deinen Honig bezahlt."},
+      {"regie": "Agnes öffnet die Schürzentasche. Darin liegen die Schalen von vier Eiern."},
+      {"wer": "dietrich-gassner", "text": "Eierschalen für den Honig? Das war heuer schon einmal ein besserer Handel."},
+      {"wer": "agnes-ruoff", "text": "Die Eier waren ganz. Den Kuchen für dich hol ich gleich aus dem Ofen."}
+    ]
+  },
+  {
+    "id": "vorsagen-fuer-die-glocke",
+    "wer": ["anselm-feder", "ambros-zehnder"],
+    "ort": "kapelle",
+    "zeit": ["day"],
+    "ring": 3,
+    "wenn": {"gewonnen": true},
+    "nach": [],
+    "zeilen": [
+      {"wer": "ambros-zehnder", "text": "Nach Länge geordnet, Feder? Erst die kurzen Lieder! Das lange kommt nach dem Läuten!"},
+      {"wer": "anselm-feder", "text": "Seit die Glocke wieder da ist, bist du leise geworden. Leiser, genauer gesagt."},
+      {"wer": "ambros-zehnder", "text": "Alles in Ordnung! Einer ruft die Stunde. Der andere schweigt."},
+      {"regie": "Anselm steckt sich in jedes Ohr den weichen Flaum einer Gänsefeder."},
+      {"wer": "anselm-feder", "text": "Ruf einmal, Zehnder. Bloß für dich."},
+      {"wer": "ambros-zehnder", "text": "Es ist drei! Das war bloß zum Vorsagen. Damit die Glocke weiß, wann sie anfangen muss."}
+    ]
+  },
+  {
+    "id": "ein-tag-ohne-wache",
+    "wer": ["dietrich-gassner", "mechthild-raitz", "trude-moos"],
+    "ort": "werkstatt",
+    "zeit": ["day"],
+    "ring": 3,
+    "wenn": {"gewonnen": true},
+    "nach": [],
+    "zeilen": [
+      {"wer": "trude-moos", "text": "Wir spielen Ausschlafen. Wer zuerst aufsteht, muss sich wieder hinlegen."},
+      {"wer": "mechthild-raitz", "text": "Alle Pfosten fest. Gläser sauber. Der Nebel ist ganz hinten geblieben."},
+      {"wer": "dietrich-gassner", "text": "Hinter den Wiesen. Heuer seh ich von hier bis zum Bienenhaus, wo du mir morgen das Dach flickst."},
+      {"regie": "Mechthild stellt die Laterne neben sich und macht auf der Stufe Platz."},
+      {"wer": "mechthild-raitz", "text": "Und wenn keiner aufsteht?"},
+      {"wer": "trude-moos", "text": "Dann muss der Dietrich das Frühstück bringen."},
+      {"wer": "dietrich-gassner", "text": "Gut, dass du mir das vorgestern gesagt hast. Hier, das Brot ist noch warm."}
+    ]
   }
 ]
