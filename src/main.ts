@@ -17,6 +17,8 @@ import "./ui/werkstatt-ui.css"; // layout of the skin, loaded after every module
 import "./ui/grimoire.css"; // the grimoire look on top (leather, paper, ink) on the shared pixel grid
 import "./ui/entdeckung.css"; // expectation, deviations, puzzles, codex by ring
 import "./ui/raster.ts";
+import { pruefeEreignis } from "./game/ereignisse.ts";
+import { ereignisSeite, ereignisWartet } from "./ui/ereignis.ts";
 import { besuch, nachtRuf, nachtZeichen, pruefeFaeden, verlustStimme } from "./game/gespraech.ts";
 
 const loader = document.getElementById("laden")!;
@@ -207,6 +209,11 @@ async function boot() {
     if (g.s.nacht && g.s.nacht.day !== nachtGezeigt && !g.s.lost && nebelOf(g.s).epilog !== "offen" && !view?.blocking() && !document.querySelector(".seite,.titel,.kampf,.lost")) {
       nachtGezeigt = g.s.nacht.day;
       morgenBericht(g, g.s.nacht);
+    }
+    // An event in the village (every two or three days): only when the keeper is at home with empty hands
+    else if (!g.paused && !g.halte && !g.s.lost && !g.s.journey && !app.isOpen() && !view?.blocking() && !document.querySelector(".seite,.titel,.kampf,.lost")) {
+      pruefeEreignis(g.s, content);
+      if (ereignisWartet(g)) ereignisSeite(g, () => { app.renderHud(); app.render(); });
     }
     harvestAchievements();
     renderTimer += dt;

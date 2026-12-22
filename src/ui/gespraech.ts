@@ -6,7 +6,7 @@ import { whereAt } from "../dorf/routine.ts";
 import { phase, villagerOf } from "../game/run.ts";
 import { button, card, details, empty, h, heading, meter } from "./dom.ts";
 import { icon } from "./icons.ts";
-import { figurOf } from "../world/kunst-wahl.ts";
+import { ausdruckNach, beimGruss, bildnis, type Ausdruck } from "./gesicht.ts";
 import type { View } from "./views.ts";
 
 const TIME = { dawn: "dawn", day: "day", dusk: "dusk", night: "night" } as const;
@@ -19,11 +19,15 @@ export class Gespraech {
   /** Who the keeper is talking to (for the goodbye when walking away). */
   get mit(): string | null { return this.wer; }
   private verlauf: Antwort[] = [];
+  /** The face after the last answer (null: the one they greet with), and whether it has just changed. */
+  private gesicht: Ausdruck | null = null;
+  private zuletzt: Ausdruck | null = null;
 
   /** A new talk begins (the screen opens): earlier lines go, the greeting and what happened on arrival come first. */
   beginne(villagerId: string, auftakt: readonly Antwort[]) {
     this.wer = villagerId;
     this.verlauf = [...auftakt];
+    this.gesicht = this.zuletzt = null;
   }
 
   render(v: View, anliegen: (v: View, focus: string) => HTMLElement): HTMLElement {
@@ -32,8 +36,11 @@ export class Gespraech {
     const vs = this.wer ? s.villagers.find((x) => x.id === this.wer) : undefined;
     if (!def || !vs || vs.lost) return h("section", "gespraech", heading("Gespräch"), empty("Hier ist niemand mehr."));
     const does = gerufen(s, def.id) ? "schläft im Gehen, auf dem Weg zum Nebelrand" : vs.wunde ? "liegt verletzt im Bett" : whereAt(def, TIME[phase(s)]).does;
+    const miene = this.gesicht ?? beimGruss(s, def.id), bild = bildnis(def.id, def as { sex?: string; age?: number }, miene);
+    if (this.zuletzt && this.zuletzt !== miene) bild.classList.add("regt");
+    this.zuletzt = miene;
     const kopf = card(
-      h("div", "person-head", bildnis(def.id, def as { sex?: string; age?: number }), h("div", "", h("h3", "", def.name), h("span", "dim", def.trade)),
+      h("div", "person-head", bild, h("div", "", h("h3", "", def.name), h("span", "dim", def.trade)),
         h("span", "small vertrauen", vertrauenWort(vs.trust))),
       meter(vs.trust + 100, 200, "trust-meter", "Vertrauen"),
       does ? h("p", "small dim", "Gerade: " + does) : null,
@@ -43,6 +50,7 @@ export class Gespraech {
     const knöpfe = h("div", "themen", ...liste.map((t) => h("div", "thema",
       button(t.label, () => {
         const a = reden(s, c, def.id, t.id);
+        this.gesicht = ausdruckNach(s, def.id, t.id, a);
         this.verlauf.push({ zeilen: [`Du: ${t.label}`], kind: "info" }, a);
         if (this.verlauf.length > 24) this.verlauf.splice(0, this.verlauf.length - 24);
         v.changed();
@@ -95,14 +103,4 @@ export function chronikBuch(v: View): HTMLElement {
       return node;
     }),
     leute.length ? null : empty("Niemand. Nur Nebel."));
-}
-
-/** The person's own figure from the village (Codex order 08), standing in a small lit niche at the head of the talk. */
-export function bildnis(id: string, def?: { sex?: string; age?: number }) {
-  const img = document.createElement("img");
-  img.className = "bildnis";
-  img.alt = "";
-  img.src = `${import.meta.env.BASE_URL}art/figuren/${figurOf(id, def)}.png`;
-  img.onerror = () => img.replaceWith(icon("hand"));
-  return h("span", "bildnis-rahmen", img);
 }

@@ -1,0 +1,35 @@
+/* An event in the village (src/ui/ereignis.ts): built on the page of a path encounter (world/wege.css) */
+.ereignis .er-ort {margin:0;color:var(--tinte-blau)}
+.ereignis .seite-page {max-height:calc(100vh - var(--u) * 12);overflow:auto;box-sizing:border-box}
+.ereignis h2 {margin:0}
+.er-leute {display:flex;flex-wrap:wrap;gap:calc(var(--u) * 6);margin:calc(var(--u) * 2) 0}
+.er-leute figure {margin:0;text-align:center}
+.er-leute figcaption {color:var(--tinte-blass);margin-top:var(--u)}
+.er-leute .bildnis-rahmen {margin:0;width:calc(var(--u) * 44);height:calc(var(--u) * 50);background:rgba(60,40,15,.08);border:0;box-shadow:inset 0 0 0 var(--u) var(--tinte)}
+.er-leute img.bildnis {width:calc(var(--u) * 24);height:calc(var(--u) * 48);margin:0}
+.er-leute .gesicht img.bildnis {width:calc(var(--u) * 40);height:calc(var(--u) * 48)}
+.ereignis .er-gewaehlt {color:var(--tinte-rot);margin-bottom:0}
+.ereignis .er-spaeter {margin-top:calc(var(--u) * 2)}
+.ereignis .bg-wahl .bg-preis {white-space:normal;text-align:right}
+
+/* Faces (src/ui/gesicht.ts): 40x48 art. In lists on half the grid, in the talk one art pixel per grid pixel */
+.bildnis-rahmen.gesicht {width:auto;height:auto;border:0;background:none;overflow:visible}
+.bildnis-rahmen.gesicht img.bildnis {width:calc(var(--g) * 40);height:calc(var(--g) * 48);margin:0}
+#panel .gespraech>.card:first-of-type .bildnis-rahmen.gesicht {width:calc(var(--u) * 44);height:calc(var(--u) * 50);place-items:end center}
+#panel .gespraech>.card:first-of-type .gesicht img.bildnis {width:calc(var(--u) * 40);height:calc(var(--u) * 48);margin:0 0 var(--u)}
+.gespraech .gesicht.regt img {animation:gesicht-regt .22s steps(2)}
+@keyframes gesicht-regt {from {transform:translateY(calc(var(--u) * 2))} to {transform:none}}
+@media (max-width:799px),(max-height:500px) {
+  #panel .gespraech>.card:first-of-type .bildnis-rahmen.gesicht {width:calc(var(--u) * 44);height:calc(var(--u) * 50)}
+  .er-leute {gap:calc(var(--u) * 3)}
+}
+@media (prefers-reduced-motion:reduce) {.gespraech .gesicht.regt img {animation:none}}
+
+/* Woodcuts (src/ui/holzschnitt.ts): 64x48 for pages and dreams, 128x80 for the endings */
+.holz {display:grid;place-items:center;margin:calc(var(--u) * 2) 0}
+.holz img {width:calc(var(--u) * 64);height:calc(var(--u) * 48);image-rendering:pixelated}
+.holz.gross img {width:calc(var(--u) * 128);height:calc(var(--u) * 96)}
+.holz.ende img {width:calc(var(--u) * 128);height:calc(var(--u) * 80)}
+@media (min-width:800px) and (min-height:760px) {.lost .holz.ende img {width:calc(var(--u) * 256);height:calc(var(--u) * 160)}}
+@media (max-height:640px) {.holz.gross img {width:calc(var(--u) * 64);height:calc(var(--u) * 48)}}
+.blatt .holz {margin:0 0 calc(var(--u) * 2)}
