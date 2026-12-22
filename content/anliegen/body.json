@@ -329,7 +329,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "villager_lost",
-      "text": "Kunigunde folgt der Spur über den Zaun. Der letzte warme Laib im Fenster riecht nach gelöschter Kohle."
+      "text": "Kunigunde folgt der Spur über den Zaun. Der letzte warme Laib im Fenster riecht nach gelöschter Kohle.",
+      "gone": ["bewohner:kunigunde-pfister"]
     },
     "outcomes": {
       "bind": "Die Nase zerfällt. Kunigunde riecht sich wieder und trägt dem Köhler von nun an Brot ans Tor. Den Weg findet er im Dunkeln.",
@@ -664,7 +665,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "villager_lost",
-      "text": "Der Arm geht voraus. Agnes folgt ihm steif durch das Tor. Am nächsten Tag hat der steinerne Arm draußen eine zweite Hand, die ihm den Puls nimmt."
+      "text": "Der Arm geht voraus. Agnes folgt ihm steif durch das Tor. Am nächsten Tag hat der steinerne Arm draußen eine zweite Hand, die ihm den Puls nimmt.",
+      "gone": ["bewohner:agnes-ruoff"]
     },
     "outcomes": {
       "sever": "Die Binde springt auf, Agnes senkt die Hand. Der Eid läuft draußen zu Ende. Zum Schluss hustet wieder einer.",

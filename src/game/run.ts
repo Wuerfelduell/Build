@@ -18,6 +18,7 @@ import { zaehle } from "./statistik.ts";
 import { STATIONEN } from "./stationen.ts";
 import { gatherMinutesOf, lampNightsExtra, sourceMaxOf, sourceRefillOf } from "./ausbau.ts";
 import { lerneAusFehlschlag, meistersErbe, ringZettel, zettelErgaenzen, type NachtBericht, type Zettel } from "./einstieg.ts";
+import { heimkehr, kehrtZurueck, verschwinden } from "./fort.ts";
 import { blockiert, grenzeNacht, grenzeRuft, naechteNoetig, nebelOf, lampHoldsTonight, lampStaerke, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
 
 export const SAVE_VERSION = 5;
@@ -42,7 +43,8 @@ export type ActiveRequest = {
   readonly villager: string;
   readonly symptom: string;
   readonly day: number;
-  readonly deadline: number | null;
+  /** Moves only while the asker is gone (fort.ts). */
+  deadline: number | null;
   status: "open" | "done" | "failed" | "expired";
   journeyDone?: boolean;
   /** Story requests adapt to the world when its laws make them unsolvable (see adaptRequest); fixed when offered. */
@@ -63,7 +65,9 @@ export type Lamp = { readonly id: number; readonly ring: number; readonly frame:
 /** What one lamp did on one night; kept after it burns out (UI wish 6). */
 export type LampNightResult = { readonly lampId: number; readonly ring: number; readonly frame: string; readonly fuelName: string; readonly held: boolean; readonly burnedOut: boolean; readonly day: number };
 export type Bed = { material: string | null; planted: number };
-export type VillagerState = { readonly id: string; trust: number; patience: number; lost: boolean; readonly house: number };
+export type VillagerState = { readonly id: string; trust: number; patience: number; lost: boolean; readonly house: number;
+  /** Vanished after a missed request (fort.ts): since that day, back on day `bis` (null: for good). Not set when the fog took the house. */
+  fort?: { readonly seit: number; readonly bis: number | null } };
 export type LogEntry = { readonly day: number; readonly time: string; readonly text: string; readonly kind: "info" | "danger" | "win" | "fog" | "voice" };
 
 export type RunState = {
@@ -506,7 +510,8 @@ export function adaptRequest(s: RunState, r: Request): Adaptation | null {
 export function chainOpen(s: RunState, c: GameContent, r: Request): boolean {
   return (r.after ?? []).every((id) => {
     const ar = s.requests.find((x) => x.request === id);
-    if (ar) return ar.status !== "open";
+    // Who vanished in the part before must be back before the story goes on
+    if (ar) return ar.status !== "open" && !requestOf(c, ar)?.ifIgnored.gone?.some((v) => kehrtZurueck(s, v));
     const p = c.requests.find((x) => x.id === id);
     if (!p) return true;
     const names = p.askers.villagers ?? [];
@@ -548,6 +553,7 @@ export function askState(s: RunState, c: GameContent, ar: ActiveRequest): AskSta
 export function askMore(s: RunState, c: GameContent, ar: ActiveRequest): { ok: boolean; text: string } {
   const r = requestOf(c, ar)!;
   const v = villagerOf(c, ar.villager)!;
+  if (s.villagers.find((x) => x.id === v.id)?.fort) return { ok: false, text: `${v.name} ist fort.` };
   const st = askState(s, c, ar);
   if (st === "gone") return { ok: false, text: `${v.name} weiß nichts Neues mehr.` };
   if (st === "empty") {
@@ -583,6 +589,7 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
   const r = requestOf(c, ar)!;
   const v = villagerOf(c, ar.villager)!;
   const vs = s.villagers.find((x) => x.id === v.id)!;
+  if (vs.fort) return { ok: false, text: `${v.name} ist fort. Das Fläschchen behältst du.` };
   if (r.journey && !ar.journeyDone && (r.journey.task === "place_item" || r.journey.task === "find_person" || r.journey.task === "retrieve_object" || r.journey.task === "witness")) {
     return { ok: false, text: `Erst ${r.journey.nameTo}: ${r.journey.goal}` };
   }
@@ -862,7 +869,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     const vs = s.villagers.find((v) => v.id === r.villager);
     if (vs) { vs.trust += BALANCE.trustOverdue; vs.patience--; }
     const req = c?.requests.find((x) => x.id === r.request);
-    if (req) { log(s, req.ifIgnored.text, "danger"); verpasst.push(req.ifIgnored.text); }
+    if (req) { log(s, req.ifIgnored.text, "danger"); verpasst.push(req.ifIgnored.text); if (c) lostNames.push(...verschwinden(s, c, req)); }
   }
   // Every lamp is tested against the front of the ring it was lit for; all working ones push the fog back,
   // but only those on the current front count toward opening the next ring (or holding the border)
@@ -971,6 +978,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     if ((s.stock[m.id] ?? 0) === 0 && !s.beds.some((b) => b.material === m.id)) { s.stock[m.id] = 1; log(s, `Am Zaun wächst ein Schössling: ${m.name}.`, "info"); }
   }
   s.weather = wetterAm(s, d);
+  if (c) mitschreiben(ankunft, () => heimkehr(s, c));
   if (c && ringOpened === null) neue.push(...mitschreiben(ankunft, () => settle(s, c, unterwegs(s, c).length >= BALANCE.settlersTwoFrom ? 2 : 1)));
   if (c) mitschreiben(bitten, () => {
     for (let i = 0; i < BALANCE.requestsPerDawn; i++) offerRequest(s, c);

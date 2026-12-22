@@ -74,7 +74,7 @@ export function chronikBuch(v: View): HTMLElement {
       const node = card(
         h("div", "person-head", e.lost ? icon("lock") : bildnis(e.id, c.villagers.find((x) => x.id === e.id) as { sex?: string; age?: number } | undefined), h("div", "", h("h3", "", e.name), h("span", "dim", e.lost ? "vergessen" : e.trade)),
           e.lost ? null : h("span", "small vertrauen", e.wort)),
-        e.lost ? h("p", "small dim", "Der Nebel hat dieses Haus genommen. Du weißt nicht mehr genau, wer hier gewohnt hat.") : meter(e.trust + 100, 200, "trust-meter", "Vertrauen"),
+        e.lost ? h("p", "small dim", e.fort ? "Fort im Nebel, weil niemand geholfen hat. Vielleicht findet jemand von dort zurück." : "Der Nebel hat dieses Haus genommen. Du weißt nicht mehr genau, wer hier gewohnt hat.") : meter(e.trust + 100, 200, "trust-meter", "Vertrauen"),
       );
       if (e.lost) { node.classList.add("vergessen"); return node; }
       if (e.ganz) node.append(h("p", "small hilft", "Ganz erzählt."));

@@ -680,7 +680,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_lost",
-      "text": "Eine glatte Spur führt bis zum Weidezaun. Wendelins Schuhe stehen davor. Aus dem Strick tropft es noch einen ganzen Tag lang."
+      "text": "Eine glatte Spur führt bis zum Weidezaun. Wendelins Schuhe stehen davor. Aus dem Strick tropft es noch einen ganzen Tag lang.",
+      "gone": ["bewohner:wendelin-faehr"]
     },
     "outcomes": {
       "purge": "Das Seil schwitzt ein letztes Mal. Im Gras liegt ein Häufchen Flusssand mit den Abdrücken zweier Knie. Wendelin steht wieder sicher.",
