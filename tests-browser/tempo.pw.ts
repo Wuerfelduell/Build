@@ -2,10 +2,6 @@ import type { CDPSession } from "@playwright/test";
 import { STATIONEN } from "../src/game/stationen.ts";
 import { test, expect, laden, buecher, bewegen, buch, panel, station, knopf, dialog, benutzen, affenUi } from "./hilfe/spiel.ts";
 
-// Eine Spur der Eingaben behalten. Hunderte komplette DOM-Kopien und
-// Bildschirmaufnahmen würden die Speichermessung selbst verfälschen.
-test.use({ trace: { mode: "retain-on-failure", snapshots: false, screenshots: false } });
-
 type Messung = { fenster: string; n: number; heap: number; knoten: number; listener: number };
 async function messen(cdp: CDPSession, fenster: string, n: number): Promise<Messung> {
   await cdp.send("HeapProfiler.collectGarbage");

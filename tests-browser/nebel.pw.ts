@@ -5,6 +5,7 @@ import { nebelOf } from "../src/game/nebel.ts";
 import { test, expect, bewegen, benutzen, kampffenster, laden, neuLaden, panel, pruefen, schliessen, station, zurueck, zustand, bossSuchen, duell, heimweg, kampf, kampfFortsetzen, lehrbuch, nebelAktionen } from "./hilfe/spiel.ts";
 
 async function bilanz(p: Page) {
+  await p.waitForFunction(() => window.spiel.s.achievements.length === 0);
   const s = await zustand(p);
   return {
     welt: s.seed, ring: s.ring, bestand: s.stock, quellen: s.sources, lampen: s.lamps,

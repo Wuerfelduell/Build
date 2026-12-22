@@ -1,7 +1,8 @@
 import { zaehlerOf as kampfstand } from "../../src/game/statistik.ts";
 import { QTE, WINDOW } from "../../src/combat/werte.ts";
-import { makePfad, TILE } from "../../src/world/karte.ts";
-import { test as basis, expect, type Page } from "@playwright/test";
+import { findPath, fogDist, fogRadius, freieWege, makeLetzthof, makeWerkstatt, makePfad, SOLID, TILE, tileAt, type Karte } from "../../src/world/karte.ts";
+import { station as daten, type StationId } from "../../src/game/stationen.ts";
+import { test as basis, expect, type Locator, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import type { App, Game } from "../../src/ui/app.ts";
 import type { RunState } from "../../src/game/run.ts";
@@ -93,10 +94,6 @@ export async function ersterSchritt(p: Page) {
   expect((await position(p)).x).toBeGreaterThan(vorher.x);
 }
 
-import type { Locator } from "@playwright/test";
-import { findPath, fogDist, fogRadius, freieWege, makeLetzthof, makeWerkstatt, SOLID, tileAt, type Karte } from "../../src/world/karte.ts";
-import { station as daten, type StationId } from "../../src/game/stationen.ts";
-
 export const buecher = ["Notizbuch", "Anliegen", "Leute", "Blätter", "Inventar", "Protokoll"];
 export const touch = (p: Page) => p.evaluate(() => navigator.maxTouchPoints > 0);
 export async function ausloesen(el: Locator) {
@@ -186,11 +183,12 @@ export async function benutzen(p: Page) {
   else await p.evaluate(() => window.spiel.use());
 }
 
-export async function wechseln(p: Page, hinein: boolean) {
+export async function wechseln(p: Page, hinein: boolean, mitPad = true) {
   const k = await karte(p);
   const tuer = k.spots.find(sp => sp.kind === (hinein ? "werkstatt" : "ausgang"))!;
   await route(p, k, tuer);
-  await benutzen(p);
+  if (mitPad) await benutzen(p);
+  else await p.evaluate(() => window.spiel.use());
   await p.waitForFunction(h => (window.spiel.where === "werkstatt") === h, hinein, { timeout: 5000 });
   await p.waitForFunction(h => window.fuss?.x === (h ? 8 : 23), hinein);
 }
@@ -212,13 +210,14 @@ export async function station(p: Page, id: StationId, index?: number) {
   if (index !== undefined) expect(await p.evaluate(() => window.app.station?.index)).toBe(index);
 }
 
-type Eintrag = { kennung: string; grund: string; datum: string; funde: string[] };
-export function pruefen(fall: string, befunde: string[]) {
+type Eintrag = { kennung: string; grund: string; datum: string; funde: string[]; ohneSilbentrennung?: string[] };
+export function pruefen(fall: string, befunde: string[], trennt = true) {
   const bekannt: Eintrag[] = JSON.parse(readFileSync("tests-browser/bekannt.json", "utf8"));
   const alt = bekannt.find(e => e.kennung === fall);
-  const neu = befunde.filter(f => !alt?.funde.includes(f));
-  const weg = alt?.funde.filter(f => !befunde.includes(f)) ?? [];
-  if (alt) test.info().annotations.push({type: "bekannt", description: fall + " · " + alt.grund});
+  const erwartet = (!trennt && alt?.ohneSilbentrennung) || alt?.funde || [];
+  const neu = befunde.filter(f => !erwartet.includes(f));
+  const weg = erwartet.filter(f => !befunde.includes(f));
+  if (alt && erwartet.length) test.info().annotations.push({type: "bekannt", description: fall + " · " + alt.grund});
   expect.soft(weg, fall + " behoben? Eintrag aus bekannt.json löschen").toEqual([]);
   expect.soft(neu, fall + " · neue Funde").toEqual([]);
 }
@@ -235,11 +234,17 @@ export async function kampffenster(p: Page) {
   await expect(knopf(p, /^Zuschlagen/)).toBeVisible();
 }
 
-export async function zurueck(p: Page) {
+export async function zurueck(p: Page, zweiteRunde?: () => Promise<void>) {
   const weg = knopf(p, "Zurück auf den Pfad"), fertig = knopf(p,"Weiter");
   await ausloesen(weg);
   await expect(weg.or(fertig)).toBeVisible();
-  if (await weg.isVisible()) await ausloesen(weg);
+  if (await weg.isVisible()) {
+    await zweiteRunde?.();
+    // In der zweiten Runde kann das Gegnerbild auf die Mitte ragen.
+    // Die Verdeckung wird im Kontaktbogen geprüft. Links bleibt Platz.
+    if (await touch(p)) await weg.tap({ position: { x: 14, y: 20 } });
+    else await weg.click();
+  }
   await expect(dialog(p)).toContainText("Du bist zurück auf dem Pfad.");
   await ausloesen(fertig);
 }
@@ -302,8 +307,11 @@ export async function kampfFortsetzen(p: Page) {
   const alt = await zustand(p);
   const kopf = kampf(p).getByRole("heading", { level: 2 }).first();
   const gegner = await kopf.innerText();
-  await p.keyboard.press("Space");
-  await expect(knopf(p, "Jetzt!")).toBeVisible();
+  await p.clock.pauseAt(new Date(await p.evaluate(() => Date.now()) + 5000));
+  try {
+    await p.keyboard.press("Space");
+    await expect(knopf(p, "Jetzt!")).toBeVisible();
+  } finally { await p.clock.resume(); }
   await neuLaden(p);
   await expect(kopf).toHaveText(gegner);
   await expect(knopf(p, /^Zuschlagen/)).toBeVisible();

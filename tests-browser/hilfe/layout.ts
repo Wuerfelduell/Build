@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, renameSync, writeFileSync } from "node:fs";
 import type { Locator, Page } from "@playwright/test";
 import { pruefen, test } from "./spiel.ts";
 
@@ -15,6 +15,20 @@ export async function abbild(p: Page, name: string, root: Locator) {
   mkdirSync(dir, {recursive:true});
   const bild = kennung.replace(/[^\p{L}\d]+/gu, "-") + ".jpg";
   await p.screenshot({path: dir + "/" + bild, quality: 85});
+  // Manche Chromium-Pakete enthalten kein deutsches Trennwörterbuch.
+  // Nur die Fähigkeit des Browsers messen, unabhängig vom CSS des Spiels.
+  const trennt = await p.evaluate(() => {
+    const probe = document.createElement("div");
+    probe.lang = "de";
+    probe.style.cssText = "all:initial;position:fixed;visibility:hidden;width:8ch;font:16px monospace;hyphens:auto";
+    probe.textContent = "Silbentrennung";
+    document.body.append(probe);
+    const r = document.createRange();
+    r.selectNodeContents(probe);
+    const ja = r.getClientRects().length > 1;
+    probe.remove();
+    return ja;
+  });
   const funde = await root.evaluate(async el => {
     const fehler: string[] = [];
     const kurz = (s: string) => s.trim().replace(/\s+/g," ").slice(0,55);
@@ -82,8 +96,10 @@ export async function abbild(p: Page, name: string, root: Locator) {
     for (const {e,x,y} of offsets) {e.scrollLeft = x; e.scrollTop = y;}
     return [...new Set(fehler)].sort();
   });
-  const daten = { kennung, name, width, height, bild, funde };
-  writeFileSync(dir + "/" + bild + ".json", JSON.stringify(daten));
+  const daten = { kennung, name, width, height, bild, funde, trennt };
+  const pfad = dir + "/" + bild + ".json";
+  writeFileSync(pfad + ".tmp", JSON.stringify(daten));
+  renameSync(pfad + ".tmp", pfad);
   test.info().annotations.push({ type:"Bild", description: bild });
-  pruefen(kennung, funde);
+  pruefen(kennung, funde, trennt);
 }

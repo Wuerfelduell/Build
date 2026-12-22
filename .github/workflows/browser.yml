@@ -10,6 +10,10 @@ permissions:
 
 jobs:
   chromium:
+    strategy:
+      fail-fast: false
+      matrix:
+        gruppe: [Bildschirme, Spielzuege]
     runs-on: ubuntu-latest
     timeout-minutes: ${{ github.event_name == 'pull_request' && 12 || 35 }}
     steps:
@@ -29,16 +33,19 @@ jobs:
             tests-browser/.cache
           key: browser-${{ hashFiles('src/**', 'content/**', 'tools/pruefstand/**', 'tools/lauf-cli.ts', 'tests-browser/**', 'package-lock.json') }}
       - run: npx playwright install --with-deps chromium --only-shell
-      - name: Start, Fenster, Spielzüge, Neuladen und kurzer Zufallslauf
-        if: github.event_name == 'pull_request'
+      - name: Alle Fenster und vier Bildschirmgrößen
+        if: matrix.gruppe == 'Bildschirme'
+        run: npm run browser -- bildschirme
+      - name: Start, Spielzüge, Neuladen und kurzer Zufallslauf
+        if: matrix.gruppe == 'Spielzuege' && github.event_name == 'pull_request'
         env:
           BROWSER_KURZ: '1'
-        run: npm run browser -- --grep-invert @tempo
-      - name: Vollständiger Lauf mit Tempo und fünf Spielminuten
-        if: github.event_name == 'workflow_dispatch'
-        run: npm run browser
+        run: npm run browser -- --grep-invert '@tempo|B ·'
+      - name: Alle Spielzüge mit Tempo und fünf Spielminuten
+        if: matrix.gruppe == 'Spielzuege' && github.event_name == 'workflow_dispatch'
+        run: npm run browser -- --grep-invert 'B ·'
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && matrix.gruppe == 'Bildschirme'
         with:
           name: Kontaktbogen
           path: browser-bericht/
@@ -46,7 +53,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Browserbericht
+          name: Browserbericht-${{ matrix.gruppe }}
           path: |
             playwright-report/
             test-results/
