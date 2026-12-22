@@ -21,6 +21,9 @@ Der Ablauf folgt Nebelakten (`src/core/Combat.js`, `CombatGegner.js`, `kampfWert
 - **Der schwere Schlag** (nach „holt aus“) kommt als langer, gerader, goldener Ring (`heavyLead`) und ist **nicht parierbar**: nur Ausweichen, Besänftigen/Abwehren/Vergessen vorher, oder einstecken.
 - **Gegenschlag:** Alle Schläge einer Runde pariert (auch vom Bann abgehalten) → am Rundenende ein voller Schlag (`riposteMult`), mit Salbe, wenn der Stock gesalbt ist.
 - **Bosse in ihrer letzten Gestalt** hängen manchmal einen Schlag an (`followupChance`, Ansage „in Rage: setzt nach!“).
+- **Blöße:** Kommst du ohne Treffer durch eine Runde (ausgewichen oder teils pariert), macht dein nächster Schlag `bloesse` mehr.
+- **Genau zählt:** Genaue Schläge und Meistertreffer machen auch mit dem bloßen Stock mehr (`strikeExtra`).
+- **Zerfasern:** Lange Kämpfe zehren am Wesen: ab Runde `zerfasern.ab` macht jeder Schlag 1 mehr, alle `zerfasern.alle` Runden noch 1. Nur mit dem Stock dauert der erste Boss damit etwa 8 bis 10 statt 11 bis 18 Runden, der von Ring 1 etwa 10 bis 12. Tränke bleiben der schnellere Weg.
 - **Stil:** Fällt das Wesen durch einen Meistertreffer, einen Gegenschlag oder einen Konter beim Parieren, liegt `BEUTE.styleBonus` mehr von der letzten Zutat da.
 - **Ergebnis:** Nach dem Kampf stehen Runden, ausgeteilter und eingesteckter Schaden, Paraden, Gegenschläge und die Beute. Ein **sauberer Sieg** (kein Schaden eingesteckt) lässt `BEUTE.cleanBonus` mehr von der ersten Zutat liegen.
 

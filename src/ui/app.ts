@@ -54,6 +54,8 @@ export type Game = {
   /** Testing only: let time pass with all phase events (nights resolve, beds grow). */
   debugAdvance(seconds: number): void;
   paused: boolean;
+  /** The keeper's life on a journey (it lasts from the gate and back), for the HUD. */
+  leben?: { jetzt: number; max: number };
   /** Open pages (welcome, morning report, help, a found page, the title …) that hold the time and the keeper; a count, so they can lie on top of each other. */
   halte: number;
   /** Whether this keeper is out on the journey (in co-op the other one may have stayed at home). Set by the world. */
@@ -243,8 +245,11 @@ export class App {
     const max=BALANCE.fogLossLevel,f=Math.max(0,Math.min(max,s.fog));
     const marks=h("div","nebel-marken",...Array.from({length:max},(_,i)=>h("i",(i<f?"voll":"")+(i>=max-3?" rand":""))));
     marks.setAttribute("role","meter");marks.setAttribute("aria-label","Nebelstufe");marks.setAttribute("aria-valuemin","0");marks.setAttribute("aria-valuemax",String(max));marks.setAttribute("aria-valuenow",String(f));
+    // Out on a path the keeper's life stands where the ring is named at home (also fits a phone)
+    const l=s.journey?this.g.leben:undefined,leben=l?h("strong","hud-leben"+(l.jetzt<=l.max*0.3?" schuld":""),`♥ ${l.jetzt}`):null;
+    if(leben)leben.title=`Dein Leben auf diesem Weg: ${l!.jetzt} von ${l!.max}`;
     this.nebel.classList.toggle("hoch",s.fog>=max-3);
-    this.nebel.replaceChildren(h("div","nebel-kopf",h("span","hud-label","Nebel"),h("strong","",f+" / "+max)),marks,h("div","nebel-fuss",h("span","",nebelOf(s).grenze==="kompass"?"An der Grenze":"Ring "+s.ring)));
+    this.nebel.replaceChildren(h("div","nebel-kopf",h("span","hud-label","Nebel"),h("strong","",f+" / "+max)),marks,h("div","nebel-fuss",leben??h("span","",nebelOf(s).grenze==="kompass"?"An der Grenze":"Ring "+s.ring)));
     const coins=h("span","hud-pill hud-muenzen",art("ui:coin","log"),h("strong","",s.coins));coins.title=s.coins<0?"Schulden beim Krämer":"Münzen";coins.classList.toggle("schuld",s.coins<0);
     const ort=h("span","hud-pill hud-ort",art(this.weg?"nebel:dense":this.g.where==="werkstatt"?"ui:werkbank":this.g.where==="garten"?"ui:garten":"ui:dorf","eye"),h("span","",location));ort.title="Ort";
     this.rechts.replaceChildren(coins,ort);

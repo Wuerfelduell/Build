@@ -115,7 +115,8 @@ export class Lighting {
 
   clear() { for (const l of [...this.lights]) this.remove(l); }
 
-  update(time: number) {
+  /** `einfach`: no steps in the light and no glows around the lamps (simple graphics, for weak machines). */
+  update(time: number, einfach = false) {
     const view = this.scene.cameras.main.worldView;
     const L = this.lage;
     const vw = Math.ceil(view.width) + 2, vh = Math.ceil(view.height) + 2;
@@ -128,6 +129,10 @@ export class Lighting {
     this.darkness.setPosition(vx, vy);
     // Without the "times two" blend a plain multiply has to do: twice as bright, nothing above the drawing itself
     this.darkness.clear().fill(this.s ? L.licht : mix(0, 0xffffff, Math.min(1, ((L.licht >> 8) & 255) / 128)), 1);
+    if (this.s) {
+      const art = einfach || L.innen ? "MultiPipeline" : "lichtstufen";
+      if (this.darkness.pipeline?.name !== art) this.darkness.setPipeline(art);
+    }
     if (this.s) { this.s.licht.feld = [vw, vh]; this.s.licht.versatz = [vx & 1023, vy & 1023]; this.s.licht.stufen = L.innen ? 0 : 12; this.s.licht.grund = L.licht; }
     // How much a light adds: up to full colour indoors, well above it outdoors (the dark is deeper there)
     const hell = (((L.licht >> 16) & 255) + ((L.licht >> 8) & 255) + (L.licht & 255)) / 765;
@@ -139,7 +144,7 @@ export class Lighting {
       const r = l.radius * L.radius;
       const off = l.x + r * 1.3 < view.x || l.x - r * 1.3 > view.right || l.y + r * 1.3 < view.y || l.y - r * 1.3 > view.bottom;
       const on = k > 0.02 && !off && l.active();
-      l.glow.setVisible(on);
+      l.glow.setVisible(on && !einfach);
       if (!on) continue;
       const f = l.flicker ? 1 - l.flicker * (0.5 + 0.5 * Math.sin(time * 0.011 + l.seed) * Math.sin(time * 0.0037 + l.seed * 3)) : 1;
       const rr = r * (0.96 + 0.04 * f);

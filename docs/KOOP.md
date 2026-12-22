@@ -18,7 +18,7 @@ Der Bildschirm ist geteilt: links Grün, rechts Rot. Jede Hälfte hat eigene Kam
 Ein Gamepad gehört Rot, bei zwei Gamepads gehört das erste Grün. Die Maus wirkt in der Hälfte, in der sie klickt. T, Z, G und H liegen bei Grün. Listen und Textfelder öffnet „benutzen“, Pfeile wählen, noch einmal „benutzen“ übernimmt.
 
 - **Zeit:** Sie steht, solange eine Person kämpft oder eine Seite offen ist (Morgenbericht, gefundenes Blatt). Die andere kann trotzdem gehen, brauen und reden.
-- **Pfad:** Wer den Auftrag annimmt, geht los. Die andere Person bleibt daheim oder folgt durchs Tor. Funde und geräumter Nebel gelten für beide. Der Weg endet, wenn beide zurück sind, oder für beide, wenn eine Person verliert.
+- **Pfad:** Wer den Auftrag annimmt, geht los. Die andere Person bleibt daheim oder folgt durchs Tor. Funde und geräumter Nebel gelten für beide. Begegnungen am Weg, wehende Schwaden und der Verfolger auf dem Rückweg auch: Wer zuerst davorsteht, entscheidet. Solange eine Person liest oder kämpft, halten die Gefahren für beide still. Das Horchen gilt jeder Person für sich, und jede hat ihr eigenes Leben. Der Weg endet, wenn beide zurück sind, oder für beide, wenn eine Person verliert.
 - **Kampf:** Jede Person kämpft allein. Was die andere währenddessen braut, ist ab dem nächsten Zug in der Tasche. Am Ziel kämpft nur eine Person gegen den Boss.
 
 ## Wie es gebaut ist (`src/koop`)
@@ -29,5 +29,6 @@ Ein Gamepad gehört Rot, bei zwei Gamepads gehört das erste Grün. Die Maus wir
 - Die Auswahl ist eine eigene Markierung (`.koop-wahl`), nicht der Fokus des Browsers: Den kann nur eine der beiden Seiten haben.
 - `partner.ts` ist die Naht zum Spiel. Allein ist `HAELFTE` 0 und `partner()` null.
 - Wer länger im Dorf ist, bewegt die Leute; die andere Hälfte zeichnet sie nach (`szene.ts`, `folgeLeuten`).
+- Auf dem Pfad hat jede Hälfte ihr eigenes `PfadLeben`. Hälfte 2 übernimmt Schwaden und Verfolger von Hälfte 1 (`gleiche`), Erledigtes und Zurückgedrängtes meldet jede der anderen (`mit`).
 - Neue Fenster gehen von selbst, solange sie echte `button`, `select`, `input`, `textarea` oder `summary` benutzen. Seiten, die die Zeit anhalten, zählen `g.halte` hoch und wieder herunter.
 - Rotes Hüterbild: `tools/art/zweite_figur.py` färbt die grünen Bilder um, danach `tools/art/atlas.py figuren`.

@@ -68,3 +68,5 @@ html[data-haelfte] #prompt {left:auto;right:calc(var(--u) * 6);bottom:calc(var(-
   html[data-haelfte] .hud-stats {gap:calc(var(--u) * 4)}
   html[data-haelfte] .kampf:has(.defense-button,.timing-button) :is(.tells,.fight-stage>p.dim) {display:none}
 }
+/* the path's calls (pfad-leben.ts) stand below the guide's slip */
+html[data-haelfte] .pfadruf {top:41%;width:max-content;max-width:90vw}
