@@ -70,7 +70,7 @@ const seen = new Map<string, string>();
 function prose(id: string, x: unknown, max: number) {
   if (typeof x !== "string" || !norm(x) || x.trim() !== x || /[\r\n{}]/.test(x) || [...x].length > max)
     return error(id, "Fertige Zeile mit 1–" + max + " Zeichen erwartet");
-  if (formalAddress(x) || /\bSie (?:sind|haben|werden|können|wollen|dürfen|sollen|müssen|wissen)\b/u.test(x))
+  if (formalAddress(x) || /\bSie\s+(?:sind|tun|[a-zäöüß]+(?:en|ern|eln))\b/u.test(x))
     error(id, "Siezen");
   if (/["”«»‹›‟‚‘]/u.test(x) || /[„“]/u.test(x.replace(/„[^„“]+“/gu, "")))
     error(id, "Nur paarige deutsche Anführungszeichen „…“");
@@ -165,7 +165,7 @@ function scene(x: unknown, index: number) {
     else clues.set(x.spur, (clues.get(x.spur) ?? 0) + 1);
   }
   const w = row(x.wenn) ? x.wenn : {};
-  if ("wenn" in x && !row(x.wenn)) error(id, "Objekt für wenn erwartet");
+  if ("wenn" in x && !Object.keys(w).length) error(id, "wenn braucht mindestens eine Bedingung");
   conditions(id + ".wenn", w, who.length);
   dialogue(id, x.zeilen, who);
   entries.set(id, { id, who, ring, after, times, place: x.ort, w });
@@ -173,9 +173,35 @@ function scene(x: unknown, index: number) {
 const raw = read("szenen.json");
 if (Array.isArray(raw)) raw.forEach(scene);
 else error("szenen.json", "Liste erwartet");
-for (const [a, b, j] of similarPairs(lines)) {
-  if (norm(a.text) !== norm(b.text)) error(b.id, "Fast gleich wie " + a.id + " (" + Math.round(100 * j) + " %)");
+const reported = new Set<string>();
+function near(a: Block, b: Block, score: number) {
+  const pair = a.id + "/" + b.id;
+  if (reported.has(pair) || norm(a.text) === norm(b.text)) return;
+  reported.add(pair);
+  error(b.id, "Fast gleich wie " + a.id + " (" + Math.round(100 * score) + " %)");
 }
+for (const [a, b, score] of similarPairs(lines)) near(a, b, score);
+
+// The village check needs three shared content words. Compare character
+// trigrams too, so a short reply with a changed ending is still caught.
+function trigrams(text: string) {
+  const s = norm(text);
+  const grams = new Set<string>();
+  for (let i = 0; i + 3 <= s.length; i++) grams.add(s.slice(i, i + 3));
+  return grams;
+}
+const grams = lines.map(l => trigrams(l.text));
+const threshold = 0.70;
+grams.forEach((b, i) => {
+  for (let j = 0; j < i; j++) {
+    const a = grams[j]!;
+    if (Math.min(a.size, b.size) < threshold * Math.max(a.size, b.size)) continue;
+    let shared = 0;
+    for (const g of a) if (b.has(g)) shared++;
+    const score = shared / (a.size + b.size - shared);
+    if (shared >= 3 && score >= threshold) near(lines[j]!, lines[i]!, score);
+  }
+});
 for (const [key, count] of clues) if (count > 2) error(key, count + " Spuren, höchstens zwei erlaubt");
 
 // Earliest possible listening slot along a chain. A new day resets the weather
@@ -253,7 +279,7 @@ let missed = 0;
 function target(label: string, value: number, goal: number, op: "=" | "≥" | "≤" = "≥") {
   const ok = op === "=" ? value === goal : op === "≥" ? value >= goal : value <= goal;
   if (!ok) missed++;
-  console.log(`| ${label} | ${value} | ${op} ${goal} |${ok ? "" : " ✗ |"}`);
+  console.log(`| ${label} | ${value}${ok ? "" : " ✗"} | ${op} ${goal} |`);
 }
 const count = (test: (e: Entry) => boolean) => all.filter(test).length;
 console.log("| Dorfszenen | ist | soll |\n|---|---:|---:|");
