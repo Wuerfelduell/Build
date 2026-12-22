@@ -166,7 +166,10 @@ function comparisons(truth: World, ring: number) {
       return sameReading(actual.outcome, o) ? actual : describe(m.world, e, o);
     } };
   }
-  return { t, hypothesis, brewTruth };
+  // Later lamp and reachability checks use the very same experiments. Changed conditions
+  // (day brew or a different night) need a separate evaluation, never a cached observation.
+  const outcome = (e: Experiment) => cache.get(e)?.outcome ?? brewTruth(e);
+  return { t, hypothesis, outcome };
 }
 
 /** Checks one ring of a world. */
@@ -198,15 +201,18 @@ export function identifyRing(input: World, ring = 0, opts: { bots?: boolean } = 
     world = { ...world, laws: world.laws.filter((l) => l.id !== dead.id && !(l.template === "timeGate" && l.params.law === dead.id)) };
   }
   const truth: World = { ...world, laws: world.laws.filter((l) => l.ring <= ring) };
-  const { t, hypothesis, brewTruth } = comparisons(truth, ring);
+  const { t, hypothesis, outcome } = comparisons(truth, ring);
   const order = rng.shuffle(space);
   const ms = mutants(world, ring).map(hypothesis);
   const live: Hypothesis[] = [];
+  // Every mutant scans a prefix of exactly this order. Resolve each position lazily once.
+  const observed: Seen[] = [];
   for (const m of ms) {
     let distinguishable = false;
     let relevantDiff = false;
-    for (const e of order) {
-      const actual = t(e);
+    for (let i = 0; i < order.length; i++) {
+      const e = order[i]!;
+      const actual = observed[i] ??= t(e);
       const s = m.look(e, actual);
       if (s.obs !== actual.obs) { distinguishable = true; break; }
       if (s.rel !== actual.rel) relevantDiff = true;
@@ -217,7 +223,12 @@ export function identifyRing(input: World, ring = 0, opts: { bots?: boolean } = 
   // Fog lamp (17.2): a ward fuel that beats the ring's fog front at night must exist
   const front = world.fog.fronts[ring] ?? [];
   const nights = lampNights(truth, ring);
-  const lamp = front.some((f) => f !== 0) && space.some((e) => e.cond.phase === "night" && lampOK(brewTruth({ ...e, cond: { ...e.cond, weather: "clear", moon: "new" } }), front, ring) && lampHolds(truth, ring, e, front, nights));
+  const holds = (e: Experiment) => {
+    const clear: Experiment = e.cond.weather === "clear" && e.cond.moon === "new"
+      ? e : { ...e, cond: { ...e.cond, weather: "clear", moon: "new" } };
+    return lampOK(outcome(clear), front, ring) && lampHolds(truth, ring, e, front, nights);
+  };
+  const lamp = front.some((f) => f !== 0) && space.some((e) => e.cond.phase === "night" && holds(e));
   if (!lamp) reasons.push("keine Nebellaterne baubar");
   else {
     const fuels = new Map<string, number>();
@@ -226,10 +237,10 @@ export function identifyRing(input: World, ring = 0, opts: { bots?: boolean } = 
       if (e.cond.phase !== "night") continue;
       const key = e.vessel + ":" + e.steps.map((st) => `${st.material}/${st.process}/${st.dose}`).join(">");
       if (fuels.has(key)) continue;
-      if (lampOK(brewTruth({ ...e, cond: { ...e.cond, weather: "clear", moon: "new" } }), front, ring) && lampHolds(truth, ring, e, front, nights)) {
+      if (holds(e)) {
         fuels.set(key, e.steps.length);
         // A keeper mostly brews by day: the lamp re-brews its fuel at night, so the day brew only must not backfire
-        if (!brewTruth({ ...e, cond: { ...e.cond, phase: "day", weather: "clear", moon: "new" } }).backfire) dayFuel = true;
+        if (!outcome({ ...e, cond: { ...e.cond, phase: "day", weather: "clear", moon: "new" } }).backfire) dayFuel = true;
       }
     }
     if (!dayFuel) reasons.push("kein Laternen-Brennstoff, der sich bei Tag brauen lässt");
@@ -239,7 +250,7 @@ export function identifyRing(input: World, ring = 0, opts: { bots?: boolean } = 
   }
   // Every effect of the ring must be reachable
   for (const sig of truth.effects.filter((s) => s.ring === ring)) {
-    if (!space.some((e) => brewTruth(e).effect?.id === sig.effect)) reasons.push(`Wirkung ${sig.effect} unerreichbar`);
+    if (!space.some((e) => outcome(e).effect?.id === sig.effect)) reasons.push(`Wirkung ${sig.effect} unerreichbar`);
   }
   const sample = order.slice(0, 300);
   const laws: LawScore[] = truth.laws.filter((l) => l.ring === ring).map((law) => {
@@ -292,8 +303,16 @@ function runBot(kind: "apprentice" | "scholar" | "fool", live: readonly Hypothes
         const c = space[rng.int(0, space.length - 1)]!;
         const groups = new Map<string, number>();
         const seenC = t(c);
-        groups.set(seenC.obs, 1);
-        for (const h of hyps) { const k = h.look(c, seenC).obs; groups.set(k, (groups.get(k) ?? 0) + 1); }
+        // The truth is always the first group. Count matches directly, then update its
+        // existing entry without changing the order of the floating-point sum below.
+        let matches = 1;
+        groups.set(seenC.obs, matches);
+        for (const h of hyps) {
+          const key = h.look(c, seenC).obs;
+          if (key === seenC.obs) matches++;
+          else groups.set(key, (groups.get(key) ?? 0) + 1);
+        }
+        groups.set(seenC.obs, matches);
         let sc = 0;
         const n = hyps.length + 1;
         for (const g of groups.values()) sc -= (g / n) * Math.log2(g / n);
