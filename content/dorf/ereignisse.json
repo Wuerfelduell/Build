@@ -2780,5 +2780,338 @@
         }
       }
     ]
+  },
+  {
+    "id": "die-schwalbentuer",
+    "titel": "Die Schwalbentür",
+    "art": "werkstatt",
+    "ring": 2,
+    "zeit": "night",
+    "ort": "werkstatt",
+    "leute": [
+      "mechthild-raitz",
+      "leonhard-eisele",
+      "salome-gruber"
+    ],
+    "text": "Oben auf dem Schrank deiner Werkstatt hat eine Schwalbe gebaut. Das Nest ist leer, der Vogel draußen, mitten in der Nacht. Seit er gegen das Glas fliegt, hält das halbe Dorf vor deiner Tür Wache. „Mach ein Loch ins Brett!“, brüllt Leonhard. Mechthild drückt den Laden zu. „Ein Schnabel am Fenster. Acht Krallen auf dem Dach.“ Salome sitzt mit dem Spaten auf dem Schoß daneben.",
+    "wahl": [
+      {
+        "id": "wache",
+        "text": "Dich zu Salome setzen und den Laden geschlossen halten.",
+        "ergebnis": "Der Schnabel klopft erst oben, dann ganz unten. Salome streicht Erde von deinem Knie. „Ein flinker Vogel war das.“ Unter der Tür schiebt sich eine Hand durch, den Schnabel zwischen zwei Fingern.",
+        "wirkt": [
+          {
+            "vertrauen": "salome-gruber",
+            "um": 5
+          },
+          {
+            "vertrauen": "mechthild-raitz",
+            "um": 4
+          }
+        ]
+      },
+      {
+        "id": "spalt",
+        "text": "Versuchen, dem Vogel durch das feste Holz Einlass zu geben.",
+        "braucht": {
+          "wirkung": "open"
+        },
+        "ergebnis": "Ein Durchlass tut sich auf, gerade so breit wie ein Vogelleib. Die Schwalbe schießt dir am Ohr vorbei ins Nest. Draußen zieht jemand mit einem langen Nagel den Umriss nach, sehr sorgfältig, auch die Spitzen an den Flügeln.",
+        "wirkt": [
+          {
+            "vertrauen": "leonhard-eisele",
+            "um": 8
+          },
+          {
+            "zutat": "organic",
+            "menge": 3
+          }
+        ],
+        "spaeter": {
+          "tage": 1,
+          "text": "Beim Fegen unter dem Nest findest du ein kleines Bündel Kräuter, ordentlich mit einem langen schwarzen Haar verschnürt.",
+          "wirkt": [
+            {
+              "zutat": "organic",
+              "menge": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "ein-scheffel-fuer-die-gaense",
+    "titel": "Der Lohn der Gänse",
+    "art": "vieh",
+    "ring": 2,
+    "zeit": "dawn",
+    "ort": "beet",
+    "leute": [
+      "ulrich-karg",
+      "walburga-imhof",
+      "trude-moos"
+    ],
+    "text": "Die Gänse haben die Schnecken aus den Beeten gelesen. Trude hält den Hut auf. „Wer mit dem Schnabel arbeitet, kriegt auch was dafür. Die hintere zählt doppelt, die hat gewürgt.“ Du sollst den Lohn in Korn festsetzen. Ulrich bietet sein Maß an. Walburga hat den Schaden an den Kohlköpfen nachgezählt und verlangt von den Gänsen einen halben Tag Arbeit zurück.",
+    "wahl": [
+      {
+        "id": "nachlesen",
+        "text": "Nachsehen, welches Beet noch Schnecken hat.",
+        "ergebnis": "Trude steckt jeder Gans eine Feder quer in den Schwanz. So weiß Walburga, welche schon durch ist. Am Ende stecken alle Federn an derselben Gans. Die sitzt satt im Kohl und kann sich kaum noch umdrehen.",
+        "wirkt": [
+          {
+            "vertrauen": "walburga-imhof",
+            "um": 6
+          },
+          {
+            "saat": 2
+          }
+        ]
+      },
+      {
+        "id": "schaetzen",
+        "text": "Wetten, dass unter Ulrichs leerem Maß noch ein Frühstück ist.",
+        "braucht": {
+          "geheimnis": "ulrich-karg#der-metzen"
+        },
+        "ergebnis": "Beim zweiten Klopfen löst sich der Boden. Trude pfeift die Gänse herbei. Ulrich zahlt seine Wette und schaut zum Dach hinauf. Dort sitzen dicht gedrängt die Krähen. Keine einzige macht den Schnabel auf.",
+        "wirkt": [
+          {
+            "vertrauen": "trude-moos",
+            "um": 7
+          },
+          {
+            "muenzen": 2
+          },
+          {
+            "vertrauen": "ulrich-karg",
+            "um": -3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eine-kindheit-auf-pump",
+    "titel": "Eine Kindheit auf Pump",
+    "art": "kinder",
+    "ring": 3,
+    "zeit": "day",
+    "ort": "tor",
+    "leute": [
+      "trude-moos",
+      "dietrich-gassner",
+      "hieronymus-strobl"
+    ],
+    "text": "Am Tor zahlen die Großen heute mit einer Geschichte aus ihrer Kindheit. Trude hütet den Durchgang. Du hörst Dietrich von einem Sommertag erzählen, an dem er mit nackten Beinen durch die Lindenblüte lief. Hieronymus hat den Wortlaut schon auf dem Blatt. „Zuletzt vorgetragen vom selben Mann, damals in der Rolle des Großvaters.“ Trude will wissen, ob sie den Imker jetzt zweimal durchlassen muss.",
+    "wahl": [
+      {
+        "id": "durchlassen",
+        "text": "Dich für den Buben und seinen Großvater anstellen.",
+        "ergebnis": "Auf dem Hinweg trägt Dietrich dich ein Stück huckepack. Auf dem Rückweg musst du ihn tragen. Trude setzt sich auf den Torbalken und schlenkert mit den Beinen. „Noch mal. Ich hab vergessen, wer jetzt wer ist.“",
+        "wirkt": [
+          {
+            "vertrauen": "trude-moos",
+            "um": 6
+          },
+          {
+            "vertrauen": "dietrich-gassner",
+            "um": 3
+          }
+        ]
+      },
+      {
+        "id": "beleg",
+        "text": "Nachlesen, was der Großvater am Ende des Tages macht.",
+        "ergebnis": "„Er zieht dem Buben den Stachel aus der Ferse.“ Dietrich setzt sich, streift den Schuh ab und dreht den Fuß ins Licht. Hieronymus legt die Feder weg und greift nach der Pinzette.",
+        "wirkt": [
+          {
+            "vertrauen": "hieronymus-strobl",
+            "um": 5
+          },
+          {
+            "spur": "dietrich-gassner#das-jahr"
+          }
+        ],
+        "spaeter": {
+          "tage": 2,
+          "text": "Der Bube und der Großvater haben dir für die Lauferei jeder einen Heller geschickt, beide mit demselben schiefen Kratzer am Rand.",
+          "wirkt": [
+            {
+              "muenzen": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "die-kleine-abloesung",
+    "titel": "Die kleine Ablösung",
+    "art": "kinder",
+    "ring": 3,
+    "zeit": "dusk",
+    "ort": "kapelle",
+    "leute": [
+      "mechthild-raitz",
+      "anselm-feder",
+      "hedwig-saumer",
+      "trude-moos"
+    ],
+    "text": "Mechthild ist auf der untersten Sprosse eingeschlafen. Die Laterne steht zwischen ihren Knien. Du hörst Trude oben im Glockenstuhl die Lichter zählen. Hedwig will die Mädchen heute beide ins Bett schicken und die Gasse zur Wache holen. Anselm besteht auf einer Unterschrift unter der Ablösung. „Sonst kann hinterher jeder sagen, er wär da gewesen.“ Hedwig fasst ihn am Kragen.",
+    "wahl": [
+      {
+        "id": "rufen",
+        "text": "Rufen, bis sich aus jedem Haus einer meldet.",
+        "ergebnis": "Hedwig teilt die Stunden zu. Du hältst die Leiter, bis Trude unten ist. Die beiden Mädchen schlafen nebeneinander unter Hedwigs Schal, die Köpfe an verschiedenen Enden. In der Mitte wackelt noch eine Weile ein Fuß.",
+        "wirkt": [
+          {
+            "vertrauen": "hedwig-saumer",
+            "um": 5
+          },
+          {
+            "vertrauen": "trude-moos",
+            "um": 4
+          }
+        ]
+      },
+      {
+        "id": "quittung",
+        "text": "Verlangen, dass Anselm den Empfang vor Hedwig bestätigt.",
+        "braucht": {
+          "geheimnis": "anselm-feder#das-kreuz"
+        },
+        "ergebnis": "„Anwesend“, schreibt Anselm, als Hedwig vortritt. „Persönlich angetroffen.“ Hedwig behält das Blatt. Als er die Leiter hinaufsteigt, sagt sie ihm noch, auf welcher Sprosse er achtgeben muss.",
+        "wirkt": [
+          {
+            "vertrauen": "anselm-feder",
+            "um": 7
+          },
+          {
+            "spur": "hedwig-saumer#der-zettel"
+          }
+        ],
+        "spaeter": {
+          "tage": 1,
+          "text": "Als die erste Wache abzieht, liegt auf dem Tisch eine Handvoll Samen für den Garten und daneben ein frisches Stück Brot.",
+          "wirkt": [
+            {
+              "saat": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "die-gesichter-im-obst",
+    "titel": "Ein Kopf für jedes Haus",
+    "art": "fund",
+    "ring": 3,
+    "zeit": "night",
+    "ort": "kraemer",
+    "leute": [
+      "anselm-feder",
+      "hieronymus-strobl",
+      "salome-gruber",
+      "ottilie-brandauer"
+    ],
+    "text": "Im Stroh eines Obstkorbs findet Ottilie geschnitzte Apfelköpfe. Für jedes Haus im Dorf liegt einer darin. Du erkennst deinen am schiefen Ohr. Vor den Augen der Schreiber kriegen die Äpfel tiefe Runzeln und eingefallene Backen. Anselm verlangt, dass du den letzten frischen Kopf vor dem Welken bewahrst. Salome will sehen, wer am Ende übrig bleibt. Hieronymus zeichnet schon mit beiden Händen.",
+    "wahl": [
+      {
+        "id": "zusehen",
+        "text": "Abwarten, bis auch der letzte Apfel Falten hat.",
+        "ergebnis": "Es ist Salomes Gesicht. Mit jeder Falte sieht es ihr ähnlicher. „Eine hübsche Alte war ich.“ Salome dreht den Kopf um. Am Hinterkopf geht ein Auge auf. Jetzt legt auch der zweite Schreiber die Feder hin.",
+        "wirkt": [
+          {
+            "vertrauen": "salome-gruber",
+            "um": 6
+          },
+          {
+            "saat": 2
+          }
+        ]
+      },
+      {
+        "id": "frisch",
+        "text": "Versuchen, dem letzten Gesicht seine glatten Wangen zu lassen.",
+        "braucht": {
+          "wirkung": "preserve"
+        },
+        "ergebnis": "Die Wangen bleiben rot. Anselm gibt dir das Bild. Auf dem Papier ist die Frau steinalt. Ottilie zahlt für die Zeichnung, noch bevor du sie nach dem Namen fragen kannst. Den Kopf legt sie ganz oben ins Regal.",
+        "wirkt": [
+          {
+            "vertrauen": "anselm-feder",
+            "um": 6
+          },
+          {
+            "muenzen": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "die-pforte-im-klee",
+    "titel": "Die Pforte im Klee",
+    "art": "vieh",
+    "ring": 3,
+    "zeit": "day",
+    "ort": "tor",
+    "leute": [
+      "dietrich-gassner",
+      "ulrich-karg",
+      "veit-reiter"
+    ],
+    "text": "Ein Bienenvolk hängt in zwei dicken Trauben am Tor. Du kommst mit angelegten Armen gerade noch zwischen den Flügeln durch. Für den breiten Mehlsack langt es nicht. Ulrich wettet, dass ein Zug am Riegel die Sache erledigt. Veit will die Last auf viele Rücken verteilen. Dietrich hat den Hut abgenommen. „Seit der Klee blüht, warten sie drauf, dass einer um Erlaubnis fragt.“",
+    "wahl": [
+      {
+        "id": "teilen",
+        "text": "Teilen, bis jeder eine Schürze voll tragen kann.",
+        "ergebnis": "Jeder geht einzeln unter den Bienen durch. Veit kniet sich zum Schluss hin und bindet dem Hund ein Säckchen um. Auf der anderen Seite hat der Hund noch das Säckchen. Eine weiße Spur führt zum Backofen. Veit greift ins Leere und krault drauflos.",
+        "wirkt": [
+          {
+            "vertrauen": "veit-reiter",
+            "um": 6
+          },
+          {
+            "zutat": "organic",
+            "menge": 2
+          }
+        ]
+      },
+      {
+        "id": "riegel",
+        "text": "Wetten, dass Ulrich den Riegel keine Handbreit bewegt.",
+        "ergebnis": "Ulrich streckt den Arm aus. Eine einzige Biene setzt sich auf den Riegel. Der Müllergeselle wartet. Die Biene putzt sich alle sechs Beine, eines davon zweimal. Beim dritten Mal zahlt Ulrich und schlitzt den Sack zum Umfüllen auf.",
+        "wirkt": [
+          {
+            "muenzen": 2
+          },
+          {
+            "vertrauen": "ulrich-karg",
+            "um": 3
+          }
+        ]
+      },
+      {
+        "id": "summen",
+        "text": "Fragen, ob die kleine Begleiterin im Hut für uns sprechen mag.",
+        "braucht": {
+          "geheimnis": "dietrich-gassner#der-schleier"
+        },
+        "ergebnis": "Du hältst Dietrich den Schleier auf. Die Biene schlüpft hinaus und kreist über den Köpfen der Wartenden. Zwischen den beiden Trauben geht ein breiter Gang auf. Dietrich braucht deine Hand, bis es an seinem Ohr wieder summt.",
+        "wirkt": [
+          {
+            "vertrauen": "dietrich-gassner",
+            "um": 8
+          },
+          {
+            "vertrauen": "alle",
+            "um": 1
+          }
+        ]
+      }
+    ]
   }
 ]
