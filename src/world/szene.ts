@@ -450,6 +450,11 @@ export class WeltSzene extends Phaser.Scene {
       const daheim = () => this.fensterLicht.length === 0 ? !this.g.s.villagers.find((v) => v.house === sp.index && (v.lost || v.bau)) : this.fensterLicht.some((l) => l.visible && l.getData("fenster") === sp.index);
       if (sp.kind === "haus") { const f = hausFuß(sp); this.lighting.add({ x: f.px, y: f.py - 6, radius: 44, intensity: 0.75, color: 0xffa860, glowAlpha: 0.12, flicker: 0.05, nacht: 1, active: daheim }); }
       if (sp.kind === "werkstatt") for (const dx of [-34, 34]) this.lighting.add({ x: (sp.x + 0.5) * TILE + dx, y: sp.y * TILE - 6, radius: 48, intensity: 0.6, color: 0xffb860, glowAlpha: 0.14, flicker: 0.15, nacht: 1 });
+      // An open fog blossom lights its bed in its own colour, so it can be seen from across the village at night
+      if (sp.kind === "beet") {
+        const blume = (): number | null => { const s = this.g.s, b = s.beds[sp.index ?? 0]; return b?.material && reif(s, b) && knospe(s, b.material) === "offen" ? blueteFarbe(b.material) : null; };
+        const licht = this.lighting.add({ x: (sp.x + 1) * TILE, y: (sp.y + 2) * TILE, radius: 40, intensity: 0.45, color: 0xffffff, glowAlpha: 0.16, flicker: 0.08, nacht: 1, active: () => { const f = blume(); if (f !== null) licht.color = f; return f !== null; } });
+      }
       if (sp.kind === "kapelle") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 1) * TILE - 8, radius: 46, intensity: 0.6, color: 0xb0a0e0, glowAlpha: 0.1, flicker: 0.1, nacht: 1 });
     }
     s.villagers.forEach((v, i) => {
@@ -1185,7 +1190,7 @@ export class WeltSzene extends Phaser.Scene {
     if (Math.random() < 0.02) {
       const fertig = spots.filter((sp) => stand[sp.index ?? 0]?.endsWith(":5"));
       const sp = fertig[Math.floor(Math.random() * fertig.length)];
-      const bed = sp && s.beds[sp.index ?? 0], blume = bed?.material && knospe(s, bed.material) === "offen" ? blueteFarbe(bed.material) : null;
+      const bed = sp && s.beds[sp.index ?? 0], blume = bed?.material && reif(s, bed) && knospe(s, bed.material) === "offen" ? blueteFarbe(bed.material) : null;
       if (sp && blume !== null) funken(this, (sp.x + 1) * TILE, (sp.y + 2) * TILE - 4, blume, 8);
       else if (sp) funken(this, sp.x * TILE + Phaser.Math.Between(2, 30), (sp.y + 1) * TILE + Phaser.Math.Between(2, 28), 0xe6d27a, 3);
     }

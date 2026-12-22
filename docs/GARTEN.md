@@ -1,0 +1,22 @@
+# Garten, Ausbau und Handgriffe
+
+Alles hier hilft nur. Kein Teil davon ist nötig, um zu gewinnen, und nichts davon ändert die Welt oder ihre Gesetze. Zahlen: `BALANCE.garten`, `BALANCE.ausbau`, `BALANCE.handgriffe`. Texte: `content/garten/garten.json`.
+
+## Garten (`src/game/garten.ts`)
+
+- **Gießen:** zweimal, während etwas wächst, bringt eine Zutat mehr. Regen zählt mit, wer nicht gießt, verliert nichts.
+- **Erde:** jede Ernte lockert ein Beet, Kompost geht schneller. Drei Stufen, jede bringt eine Zutat mehr und färbt das Beet dunkler.
+- **Nebelblüten:** drei je Pflanze. Die erste öffnet sich zur Stunde der Pflanze, die zweite braucht dazu ihren Mond, die dritte ihr Wetter. Eine reife Pflanze bleibt stehen, man darf warten. Nach 2, 4 und 6 Ernten steht am Trockengestell, was sie will. Eine offene Blüte leuchtet nachts. Je drei Blüten weicht der Nebel um eine Stufe.
+- **Bestellungen:** ab Tag 3 will der Krämer etwas, das nachwächst. Wer nicht liefert, verliert nichts.
+
+## Ausbau (`src/game/ausbau.ts`)
+
+19 Stücke am Krämerstand, jedes sieht man danach in der Werkstatt oder im Dorf. Mit 3, 7, 12 und 17 Stücken steigt der Rang der Werkstatt, und der Nebel weicht je eine Stufe. Neue Stücke bekommen einen eigenen freien Platz in `karte.ts`; nichts, was schon steht, rückt.
+
+## Handgriffe (`src/game/handgriffe.ts`)
+
+Zwölf bleibende Fertigkeiten im Lehrbuch, gezählt über alle Läufe und in jeder Welt gleich (Seb: nur Allgemeinwissen bleibt). Gespeichert unter `letzte-werkstatt:lebenswerk`; ein neu geladener Spielstand zählt nie doppelt. Manche helfen sofort, die übrigen ab der nächsten Welt.
+
+## Messen
+
+`GARTEN=1 npm run lauf -- SAAT` lässt den Prüfläufer gießen, kompostieren, auf Blüten warten, liefern und bauen.

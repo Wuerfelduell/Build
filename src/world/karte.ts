@@ -113,7 +113,7 @@ export function makeLetzthof(seed: string, houses: number, beds: number, lampSlo
   const angles = [200, 160, 330, 20, 240, 120, 300, 60, 270, 90, 350].slice(0, houses);
   const places: { x0: number; y0: number }[] = angles.map((deg) => {
     const a = (deg * Math.PI) / 180;
-    const hx = Math.round(cx + Math.cos(a) * 15) - 2, hy = Math.round(cy - Math.sin(a) * 11) - 1;
+    const hx = Math.round(cx + Math.cos(a) * 15) - 2, hy = Math.round(cy - Math.sin(a) * 11) - 1 + (deg === 270 ? 2 : 0); // 270° stands right behind the garden: its roof must not hide the middle bed
     return { x0: Math.max(2, Math.min(w - 7, hx)), y0: Math.max(2, Math.min(h - 6, hy)) };
   });
   const build = ({ x0, y0 }: { x0: number; y0: number }, i: number, upFirst = false) => {
