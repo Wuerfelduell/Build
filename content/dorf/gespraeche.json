@@ -700,6 +700,18 @@
       "Deine Schürze erkennt {name} im ersten Licht sofort. „Die hängt sonst drüben in der Werkstatt. Darfst du die überhaupt tragen?“"
     ]
   },
+  "_folgen": {
+    "_info": "Folgen verpasster Anliegen (src/game/folgen.ts). {Name} = Vorname, {Stufe} = Baustand wie 1 von 3.",
+    "verletzt": ["{Name} ist verletzt und bringt dir vorerst keine Anliegen. Ein Besuch mit einem Verband hilft."],
+    "obdachlos": ["{Name} hat kein Dach mehr und kann nur noch die Hälfte zahlen. Beim Aufbau kannst du mithelfen, im Gespräch."],
+    "gesund": ["{Name} ist wieder auf den Beinen. Die Wunde ist zu. Die Narbe sieht älter aus, als sie sein kann.", "Bei {Name} hängt der Verband auf der Leine. Er ist sauber. Er war nie schmutzig."],
+    "nachbarn": ["Die Nachbarn haben bei {Name} über Nacht weitergebaut: {Stufe}. Keiner von ihnen erinnert sich daran."],
+    "vonSelbst": ["Das Haus von {Name} steht wieder. Die Nachbarn haben es gebaut. Es hat ein Fenster mehr als früher."],
+    "gepflegt": ["Du wechselst den Verband und bleibst, bis die Suppe leer ist. {Name} sieht dir lange nach und steht dann auf.", "Du bindest den Verband fest. {Name} probiert einen Schritt, dann noch einen. „Es geht. Dank dir.“"],
+    "geheilt": ["{Name} trinkt das Fläschchen aus. Die Wunde schließt sich, während ihr beide hinseht. „Das kitzelt.“"],
+    "gebaut": ["Ihr setzt Balken auf Balken, bis es dunkel im Gebälk wird. {Stufe} steht. „Morgen weiter?“, fragt {Name}.", "Du hältst, {Name} nagelt. {Stufe} steht. Von drinnen klopft jemand mit, im selben Takt."],
+    "fertig": ["Der letzte Ziegel liegt. {Name} macht Licht in der Stube und lässt die Tür für dich offen."]
+  },
   "_faeden": {
     "_info": "Fäden: Geheimnisse verschiedener Leute, die zusammengehören. Sind alle bekannt, schreibt der Meister seine Erkenntnis ins Buch Leute. teile = bewohner#geheimnis. Der letzte Faden (urteil) ist die große Enthüllung.",
     "brunnen": {

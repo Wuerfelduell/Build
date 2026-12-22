@@ -115,7 +115,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Agnes reißt in der fünften Nacht den zwölften Knoten ab. Ihre Hand ist am Morgen schwarz bis zum Gelenk, und sie richtet seitdem keine Knochen mehr."
+      "text": "Agnes reißt in der fünften Nacht den zwölften Knoten ab. Ihre Hand ist am Morgen schwarz bis zum Gelenk, und sie richtet seitdem keine Knochen mehr.",
+      "hurt": ["bewohner:agnes-ruoff"]
     },
     "outcomes": {
       "calm": "Das Kind legt sich hin und schläft, mit dem Namen. Agnes macht keinen zwölften Knoten. Sie trägt die Schnur jetzt außen über dem Kleid, damit man sieht, dass es elf sind.",
@@ -838,7 +839,8 @@
     "deadlineDays": 3,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Trude hat ihn zum dritten Mal gefunden. Jetzt sitzt sie hinterm Fass und wartet, dass jemand sucht. Die Gänse haben sie heimgezogen, an beiden Zöpfen."
+      "text": "Trude hat ihn zum dritten Mal gefunden. Jetzt sitzt sie hinterm Fass und wartet, dass jemand sucht. Die Gänse haben sie heimgezogen, an beiden Zöpfen.",
+      "hurt": ["bewohner:trude-moos"]
     },
     "outcomes": {
       "reveal": "Trude hält ihm die hohle Hand hin, und er muss sagen, wer er ist. Er sagt es ihr ins Ohr. Danach spielen sie zu fünft, und Trude lässt immer einen Platz frei.",

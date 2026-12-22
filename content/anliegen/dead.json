@@ -253,7 +253,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Am vierten Morgen ist Agnes' Atem zu sehen, zum ersten Mal, eine weiße Wolke im Frost. Sie geht seitdem nicht mehr vor die Tür, und vor ihrer Tür hält der Nebel keinen Abstand mehr."
+      "text": "Am vierten Morgen ist Agnes' Atem zu sehen, zum ersten Mal, eine weiße Wolke im Frost. Sie geht seitdem nicht mehr vor die Tür, und vor ihrer Tür hält der Nebel keinen Abstand mehr.",
+      "hurt": ["bewohner:agnes-ruoff"]
     },
     "outcomes": {
       "seal": "Das Kästchen ist zu, für immer, und hört auf zu zählen. Agnes legt es unter ihre neue Schwelle in Letzthof. Sie sagt: Jetzt gehöre ich hierher. Ob sie das gut findet, sagt sie nicht.",
@@ -700,7 +701,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Am vierten Tag zieht Ambros einen Docht aus seinem Zahnfleisch. Einen Backenzahn bringt er gleich mit."
+      "text": "Am vierten Tag zieht Ambros einen Docht aus seinem Zahnfleisch. Einen Backenzahn bringt er gleich mit.",
+      "hurt": ["bewohner:ambros-zehnder"]
     },
     "outcomes": {
       "seal": "Die Mulde läuft voll und bleibt voll. Ambros kann wieder schlucken. Aus dem Wachs drückt sich die Form eines offenen Mundes.",
@@ -895,7 +897,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Agnes erwischt beim Greifen eine Rippe. Die Finger bleiben um den Knochen geschlossen. Auch mit der andern Hand bekommt sie sie nicht mehr auf."
+      "text": "Agnes erwischt beim Greifen eine Rippe. Die Finger bleiben um den Knochen geschlossen. Auch mit der andern Hand bekommt sie sie nicht mehr auf.",
+      "hurt": ["bewohner:agnes-ruoff"]
     },
     "outcomes": {
       "open": "Der Saum gibt nach. Der Weber rutscht aus dem Linnen, spuckt Schaum und legt sich unter die Bank. Agnes darf ihm diesmal die Augen schließen.",
@@ -1063,7 +1066,8 @@
     "deadlineDays": 6,
     "ifIgnored": {
       "consequence": "house_lost",
-      "text": "Das Hinterzimmer versinkt und zieht die Schänke mit. Vom Dach steht gerade noch genug heraus, um einen Kranz daran zu hängen."
+      "text": "Das Hinterzimmer versinkt und zieht die Schänke mit. Vom Dach steht gerade noch genug heraus, um einen Kranz daran zu hängen.",
+      "house": ["bewohner:gerlinde-haas"]
     },
     "outcomes": {
       "anchor": "Die Platte bleibt am Grab. Hieronymus bekommt sein Zimmer zurück und muss zur Unterzeichnung der Übernahmebestätigung noch einmal unter das Bett kriechen.",

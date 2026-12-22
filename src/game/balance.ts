@@ -38,6 +38,11 @@ export const BALANCE = {
    *  They come back after this many nights while a story, a secret or a page still needs them, or if fewer than
    *  `mindestens` people would be left. Otherwise they stay gone. */
   fort: { an: true, naechte: 4, mindestens: 8 },
+  /** Missed requests that hurt someone or cost them their house (ifIgnored.hurt, .house); an = false switches both off.
+   *  Hurt people rest and bring no new requests for wundeNaechte nights, or until the keeper cares for them (pflegeMuenzen,
+   *  or a healing bottle for more trust). Without a roof they pay ohneDachLohn of the coins until bauStufen parts are
+   *  rebuilt: the keeper can add one a day for bauMuenzen, the neighbours add one every nachbarnAlle nights by themselves. */
+  folgen: { an: true, wundeNaechte: 4, pflegeMuenzen: 3, pflegeVertrauen: 6, heilVertrauen: 12, ohneDachLohn: 0.5, bauStufen: 3, bauMuenzen: 4, bauVertrauen: 4, fertigVertrauen: 8, nachbarnAlle: 3, gesundMin: 4 },
   /** Anschreiben: how far below 0 coins the Krämer lets a vessel push the keeper (0 = no credit). Nothing else is sold on credit. */
   creditMax: 40,
   /** Meisterschritte (meisterschritte.ts): coins per milestone, after the Erste Schritte. */

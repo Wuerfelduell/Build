@@ -274,7 +274,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Kunigunde fasst zu fest ins Bündel. Das Tuch um ihren Daumen blüht rot auf, sobald sie das Brotmesser anhebt."
+      "text": "Kunigunde fasst zu fest ins Bündel. Das Tuch um ihren Daumen blüht rot auf, sobald sie das Brotmesser anhebt.",
+      "hurt": ["bewohner:kunigunde-pfister"]
     },
     "outcomes": {
       "purify": "Grauer Schleifstaub rieselt aus den Röhrchen. Der Schnittlauch ist zart, der Stein vom Schmied dafür bis zur Nabe abgenutzt.",
@@ -479,7 +480,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "house_lost",
-      "text": "Der Rain läuft über den First. Eine Hälfte des Hofs kippt nach außen, die andere steht offen im Regen. Zum Schlafen bleibt der Stall."
+      "text": "Der Rain läuft über den First. Eine Hälfte des Hofs kippt nach außen, die andere steht offen im Regen. Zum Schlafen bleibt der Stall.",
+      "house": ["bewohner:walburga-imhof"]
     },
     "outcomes": {
       "sever": "Der Rain reißt am Henkel des Korbs ab. Walburga trägt die Hälfte der Ernte hinaus und kommt mit einem halben Korb Äpfel heim.",
@@ -573,7 +575,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Walburga zieht mit aller Kraft. Sie kommt allein nach Hause, beide Handgelenke blau von ihren eigenen Fingern."
+      "text": "Walburga zieht mit aller Kraft. Sie kommt allein nach Hause, beide Handgelenke blau von ihren eigenen Fingern.",
+      "hurt": ["bewohner:walburga-imhof"]
     },
     "outcomes": {
       "open": "Der Boden klappt zur Seite. Walburga steigt über eine kurze Treppe an den zweiten Korb. Die Kartoffeln darin sind schon geschält.",
@@ -768,7 +771,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "house_lost",
-      "text": "Der unterste Balken zerläuft. Der Hof setzt sich langsam in die Erde. Walburga trägt die Stühle aufs Feld, einen nach dem anderen."
+      "text": "Der unterste Balken zerläuft. Der Hof setzt sich langsam in die Erde. Walburga trägt die Stühle aufs Feld, einen nach dem anderen.",
+      "house": ["bewohner:walburga-imhof"]
     },
     "outcomes": {
       "purge": "Die Balken schwitzen schwarzen Schlamm aus. Im Hof bleibt ein Haufen Torf für den halben Winter. Walburga verkauft ihn bis aufs letzte Stück.",
@@ -1040,7 +1044,8 @@
     "deadlineDays": 6,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Kaspar ist unter dem Baum eingeschlafen, der nicht mehr da ist. Er war einen Nachmittag lang fort und ist heiser wiedergekommen, mit Laub in den Taschen."
+      "text": "Kaspar ist unter dem Baum eingeschlafen, der nicht mehr da ist. Er war einen Nachmittag lang fort und ist heiser wiedergekommen, mit Laub in den Taschen.",
+      "hurt": ["bewohner:kaspar-imhof"]
     },
     "outcomes": {
       "sever": "Der Schatten löst sich vom Boden und weht davon wie ein Tuch. Darunter ist nur Gras, sehr überraschtes Gras, das gleich zu blühen anfängt.",

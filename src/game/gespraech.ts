@@ -5,6 +5,7 @@
 // they do at which hour (routine `reveals`: a trace), and once they trust you enough they tell you what they hide.
 // Every secret stays reachable in every world: none of this depends on the magic, only on talking and time.
 // Nothing here gates a request, so solvability (npm run loesbar / anliegen) is untouched.
+import { helfen, hilfeThemen, notText } from "./folgen.ts";
 import TEXTE from "../../content/dorf/gespraeche.json" with { type: "json" };
 import { describeLaw, stream, type Phase } from "../magic/index.ts";
 import type { TimeOfDay } from "../dorf/vocab.ts";
@@ -147,6 +148,7 @@ export function themen(s: RunState, c: GameContent, villagerId: string): Thema[]
   const t: Thema[] = [];
   // Called by the fog tonight: first wake them, nothing else matters
   if (gerufen(s, villagerId)) return [{ id: "wecken", label: `${first(v.name)} wecken`, offen: true }];
+  t.push(...hilfeThemen(s, vs));
   t.push({ id: "befinden", label: "Wie geht's dir?", offen: !used("befinden"), ...(used("befinden") ? { warum: "Heute schon gefragt." } : {}) });
   t.push({ id: "tratsch", label: "Was erzählt man sich?", offen: !used("tratsch"), ...(used("tratsch") ? { warum: "Für heute ist alles erzählt." } : {}) });
   {
@@ -218,6 +220,7 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
   const name = first(v.name);
   const rng = stream(s.seed, `gespraech-${villagerId}-${day(s)}-${themaId}`);
   if (themaId === "wecken") return wecken(s, v, vs);
+  if (themaId.startsWith("hilfe:")) return helfen(s, v, vs, themaId);
 
   if (themaId === "befinden") {
     const z: string[] = [];
@@ -515,6 +518,8 @@ export type ChronikEintrag = {
   readonly lost: boolean;
   /** Vanished after a missed request (fort.ts), not taken with the house. */
   readonly fort: boolean;
+  /** Injured or without a roof (folgen.ts): one line on it, and how to help. */
+  readonly not: readonly string[];
   readonly trust: number;
   readonly wort: string;
   readonly geheimnisse: readonly { readonly text: string; readonly known: boolean }[];
@@ -554,7 +559,7 @@ export function chronik(s: RunState, c: GameContent): ChronikEintrag[] {
     });
     const spuren = (st.spuren ?? []).filter((sec) => !known(s, v.id, sec)).map((sec) => Object.values(v.routine ?? {}).find((r) => r?.reveals === sec)?.does ?? "").filter(Boolean);
     return [{
-      id: v.id, name: vs.lost ? verblasst(v.name, s.seed) : v.name, trade: v.trade, lost: vs.lost, fort: !!vs.fort, trust: vs.trust, wort: vertrauenWort(vs.trust),
+      id: v.id, name: vs.lost ? verblasst(v.name, s.seed) : v.name, trade: v.trade, lost: vs.lost, fort: !!vs.fort, not: notText(s, vs), trust: vs.trust, wort: vertrauenWort(vs.trust),
       geheimnisse: v.secrets.map((x) => ({ text: x.text, known: known(s, v.id, x.id) })),
       spuren, ahnungen,
       behauptung: lie && st.luege ? { text: lie.claim, gelogen: known(s, v.id, lie.protects), gestanden: !!st.beichte } : null,

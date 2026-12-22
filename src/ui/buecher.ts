@@ -8,6 +8,7 @@ import { GK_POOL } from "../game/knowledge-general.ts";
 import { AUSBAU, gatherMinutesOf, hatAusbau, kaufeAusbau, priceOf } from "../game/ausbau.ts";
 import { laternenBlatt } from "../game/geschichte.ts";
 import { blattGefunden } from "./geschichte.ts";
+import { lohnAnliegen } from "../game/folgen.ts";
 import { INSTRUMENT_FOR, rewardText, wetterMorgen, conditions, sellPotions, sellPrice, seedsForSale, seedPrice, buySeed, askMore, askState, buyInstrument, buyVessel, vesselKauf, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
 import { bildnis } from "./gespraech.ts";
@@ -42,7 +43,7 @@ export class Books {
         const names=need.anyOf.map(e=>EFFECTS[e as EffectId]?.name??e);
         const list=names.length>1?names.slice(0,-1).join(", ")+" oder "+names.at(-1):names[0];
         node.append(h("p","small hilft","Helfen könnte: "+list+(need.minPotency>=2?" (mindestens "+POTENCY_LABEL[need.minPotency]+")":"")+"."));
-        const rq=requestOf(c,ar); if(rq) node.append(h("p","small dim lohn","Lohn: "+rewardText(rq)+"."));
+        const rq=requestOf(c,ar); if(rq) node.append(h("p","small dim lohn","Lohn: "+rewardText(lohnAnliegen(s,ar,rq))+"."));
       }
       if(active){
         const fits=(p:Potion)=>!p.effect||!s.knownEffects.includes(p.effect)||!need?"":need.anyOf.includes(p.effect as never)&&p.potency>=need.minPotency?"✓ ":"✗ ";

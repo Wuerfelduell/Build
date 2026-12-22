@@ -210,7 +210,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Ambros springt über die vermeintliche Lücke. Sein Knie trifft die Kante der untersten Altarstufe."
+      "text": "Ambros springt über die vermeintliche Lücke. Sein Knie trifft die Kante der untersten Altarstufe.",
+      "hurt": ["bewohner:ambros-zehnder"]
     },
     "outcomes": {
       "calm": "Ambros geht aufrecht durch den Gang. Die Leute sehen, wie er auf halbem Weg innehält und den Enten Platz macht.",
@@ -459,7 +460,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Ambros schläft im Stehen ein. Er kommt mit einer aufgeplatzten Braue und einem Stück Kerzenleuchter in der Faust zu sich."
+      "text": "Ambros schläft im Stehen ein. Er kommt mit einer aufgeplatzten Braue und einem Stück Kerzenleuchter in der Faust zu sich.",
+      "hurt": ["bewohner:ambros-zehnder"]
     },
     "outcomes": {
       "ward": "Der Alte bleibt vor der Tür. Ambros schläft bis zum Mittag und findet zwei fettige Abdrücke auf dem Riegel.",
@@ -766,7 +768,8 @@
     "deadlineDays": 6,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Hieronymus bricht beim Verlesen seines Geständnisses vor Schwäche zusammen. Die Gans frisst ihm die letzten Brotkrumen aus der Westentasche."
+      "text": "Hieronymus bricht beim Verlesen seines Geständnisses vor Schwäche zusammen. Die Gans frisst ihm die letzten Brotkrumen aus der Westentasche.",
+      "hurt": ["bewohner:hieronymus-strobl"]
     },
     "outcomes": {
       "reveal": "Im Abdruck der Hand fehlt ein Finger. Hieronymus zählt seine eigenen, nimmt den Widerruf auf und verlangt von der Wirtin zehn Portionen auf Rechnung des Unbekannten.",
@@ -916,7 +919,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Anselm hat versucht, es selbst auszubessern. Jetzt fehlt auch das Wort für das, womit man eine Tür aufmacht. Er steht seit dem Mittag davor."
+      "text": "Anselm hat versucht, es selbst auszubessern. Jetzt fehlt auch das Wort für das, womit man eine Tür aufmacht. Er steht seit dem Mittag davor.",
+      "hurt": ["bewohner:anselm-feder"]
     },
     "outcomes": {
       "mend": "Das Wort steht wieder da, mit einer dünnen Stelle in der Mitte. Seither bricht in Letzthof jeder Stuhl an derselben Sprosse. Aber man sitzt.",

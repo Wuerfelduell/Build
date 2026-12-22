@@ -24,6 +24,9 @@ Data format for the people of the settlement, the problems they bring to the wor
 5. Deadline missed: `ifIgnored.consequence` + text. Optional `ifIgnored.gone: ["bewohner:…"]` names who vanishes in the text: they
    really leave (`src/game/fort.ts`). Whoever a story, secret or page still needs returns after `BALANCE.fort.naechte`
    nights, others stay gone. `BALANCE.fort.an = false` switches it off.
+   `ifIgnored.hurt` and `ifIgnored.house` name who is injured or loses their house (`src/game/folgen.ts`, `BALANCE.folgen`):
+   the injured bring no requests until healed or cared for, people without a roof pay half until it is rebuilt part by
+   part. Both mend by themselves; the keeper helps in the talk screen for trust. Texts: `gespraeche.json` `_folgen`.
 6. Hints: a villager with `lore.topics` covering a real law gives `hint`; `{Hinweis}` = the magic template's `rumour(params, distortion)` with a distortion from `lore.distortions`.
 
 ## Magic link
