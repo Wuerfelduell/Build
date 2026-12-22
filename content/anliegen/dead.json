@@ -329,7 +329,8 @@
     "deadlineDays": 6,
     "ifIgnored": {
       "consequence": "villager_lost",
-      "text": "Am sechsten Morgen ist der Kahn leer. Ganz leer. Vorne liegt Wendelins Ruder, hinten sitzt niemand, und Wendelin ist nirgends. Im Gras führt eine nasse Spur nach Norden."
+      "text": "Am sechsten Morgen ist der Kahn leer. Ganz leer. Vorne liegt Wendelins Ruder, hinten sitzt niemand, und Wendelin ist nirgends. Im Gras führt eine nasse Spur nach Norden.",
+      "gone": ["bewohner:wendelin-faehr"]
     },
     "outcomes": {
       "sever": "Der Fahrgast steht auf, geht über die Brücke und ist weg. In dieser Nacht schläft Wendelin hinten im Kahn, auf der hinteren Bank, zum ersten Mal seit vierzig Jahren. Morgens klopft er nur noch einmal auf Holz.",
@@ -633,7 +634,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "villager_lost",
-      "text": "Am fünften Morgen endet eine nackte Fußspur neben den Stiefeln. Der frisch aufgeworfene Lehm hebt und senkt sich zweimal."
+      "text": "Am fünften Morgen endet eine nackte Fußspur neben den Stiefeln. Der frisch aufgeworfene Lehm hebt und senkt sich zweimal.",
+      "gone": ["bewohner:wendelin-faehr"]
     },
     "outcomes": {
       "anchor": "Wendelin rammt den Spaten, den du ihm bringst, am Ufer in den Lehm. Der Gräber zerrt bis zum Morgen. Wendelin setzt sich daneben und gibt ihm Ratschläge, die nichts taugen.",

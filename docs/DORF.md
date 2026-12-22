@@ -21,7 +21,9 @@ Data format for the people of the settlement, the problems they bring to the wor
 2. The villager tells it: occasion `bring_problem`, stance from her `problemHonesty`, `{Symptom}` = one of `request.symptoms`. Asking again gives `describe_symptom` with a `{Detail}`; constraint `clues` are mixed into details. **Follow-ups are limited** (Seb, playtest), matching the build's `askMore`/`askState` in `src/game/run.ts`: clues first, then details, each told once, at most `BALANCE.askPerDay` per request per day. State `tired` speaks a `not_today` line, state `empty` a `no_more` line. No block is used twice in one conversation (`pickBlock`'s `used` set; keep it per run, not per talk).
 3. If the request has a `journey`, the villager gives `directions` (`{Ziel}`, `{ZumZiel}`, `{AmZiel}` from the journey). The game opens one narrow path from the settlement to the destination in `journey.ring`; leaving the path starts a fight. On return: `journey_back`.
 4. The keeper delivers a brew. The magic engine (`src/magic`, docs/MAGIC.md) reports effect, potency, form, tags used, side-effect archetypes. The request checks `needs` and `constraints`. Then `thanks` / `side_effect` / `failed`, `outcomes[effect]` as the story text, `pay` or `refuse_pay`.
-5. Deadline missed: `ifIgnored.consequence` + text.
+5. Deadline missed: `ifIgnored.consequence` + text. Optional `ifIgnored.gone: ["bewohner:…"]` names who vanishes in the text: they
+   really leave (`src/game/fort.ts`). Whoever a story, secret or page still needs returns after `BALANCE.fort.naechte`
+   nights, others stay gone. `BALANCE.fort.an = false` switches it off.
 6. Hints: a villager with `lore.topics` covering a real law gives `hint`; `{Hinweis}` = the magic template's `rumour(params, distortion)` with a distortion from `lore.distortions`.
 
 ## Magic link

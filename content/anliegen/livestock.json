@@ -670,7 +670,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_lost",
-      "text": "Walburga geht rückwärts übers Moor. An der ersten fehlenden Bohle ist sie fort. Am Morgen wächst auf dem Weg jede Rübe, die sie gestern herausgezogen hat."
+      "text": "Walburga geht rückwärts übers Moor. An der ersten fehlenden Bohle ist sie fort. Am Morgen wächst auf dem Weg jede Rübe, die sie gestern herausgezogen hat.",
+      "gone": ["bewohner:walburga-imhof"]
     },
     "outcomes": {
       "silence": "Der Hahn reißt den Schnabel auf. Walburga geht probeweise einen Schritt vorwärts und dann, ganz aus freien Stücken, wieder einen zurück.",
@@ -735,7 +736,8 @@
     "deadlineDays": 6,
     "ifIgnored": {
       "consequence": "villager_lost",
-      "text": "Walburga greift nach den Leinen. Die Ochsen kommen ohne sie zurück. Im Stall endet eine saubere Furche genau an der Stelle, wo sie immer stand."
+      "text": "Walburga greift nach den Leinen. Die Ochsen kommen ohne sie zurück. Im Stall endet eine saubere Furche genau an der Stelle, wo sie immer stand.",
+      "gone": ["bewohner:walburga-imhof"]
     },
     "outcomes": {
       "sever": "Die Leinen schnellen unter die Erde. Im Stall stehen die Ochsen schief vor Müdigkeit. Am Morgen hat Walburga ihnen das Joch zu Brennholz gemacht.",
@@ -829,7 +831,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_lost",
-      "text": "Heute Nacht hat es das lange Zeichen gepfiffen. Bleß hat einen Schuh zurückgebracht, sehr stolz, und liegt seitdem daneben. Es war noch warm drin."
+      "text": "Heute Nacht hat es das lange Zeichen gepfiffen. Bleß hat einen Schuh zurückgebracht, sehr stolz, und liegt seitdem daneben. Es war noch warm drin.",
+      "gone": ["bewohner:veit-reiter"]
     },
     "outcomes": {
       "silence": "Der Pfiff draußen bricht mitten im Ton ab. Man hört, wie einer noch zweimal Luft holt. Bleß schläft den ganzen Tag und hat dabei die Pfoten auf Veits Stiefel.",

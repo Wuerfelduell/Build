@@ -707,7 +707,8 @@
     "deadlineDays": 5,
     "ifIgnored": {
       "consequence": "villager_lost",
-      "text": "Ambros steht vor der Frühmette auf und geht Fallen stellen. Am Abend sitzt ein Star auf der Kanzel und zieht Würmer aus der Erde zwischen den Dielen."
+      "text": "Ambros steht vor der Frühmette auf und geht Fallen stellen. Am Abend sitzt ein Star auf der Kanzel und zieht Würmer aus der Erde zwischen den Dielen.",
+      "gone": ["bewohner:ambros-zehnder"]
     },
     "outcomes": {
       "preserve": "Ambros behält den gestrigen Tag. Den Morgen im Wald hebt er sich für den Winter auf. Er kann dort inzwischen jeden Vogel beim Ruf nennen.",

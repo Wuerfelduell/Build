@@ -173,7 +173,8 @@
     "deadlineDays": 6,
     "ifIgnored": {
       "consequence": "fog_gain",
-      "text": "Am sechsten Morgen ist Hieronymus fort. Sein Hinterzimmer ist leer bis auf eine einzige Seite, gesiegelt: das Urteil über Letzthof. Das Siegel ist gebrochen."
+      "text": "Am sechsten Morgen ist Hieronymus fort. Sein Hinterzimmer ist leer bis auf eine einzige Seite, gesiegelt: das Urteil über Letzthof. Das Siegel ist gebrochen.",
+      "gone": ["bewohner:hieronymus-strobl"]
     },
     "outcomes": {
       "seal": "Das Siegel liegt jetzt in der Werkstatt, unter einer Kruste, die nichts aufbricht. Der Nebel weicht vom Werkstattzaun einen Schritt zurück und kommt nie wieder näher als bis dahin. Hieronymus schreibt einen Vermerk und weint dabei.",

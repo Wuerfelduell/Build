@@ -34,6 +34,10 @@ export const BALANCE = {
   },
   /** Settlers wait in the fog and move in one per dawn, two while at least this many are waiting. The first of a ring comes at once. */
   settlersTwoFrom: 4,
+  /** Missed requests whose text says someone vanishes (ifIgnored.gone): an = false switches it off, then only the text tells it.
+   *  They come back after this many nights while a story, a secret or a page still needs them, or if fewer than
+   *  `mindestens` people would be left. Otherwise they stay gone. */
+  fort: { an: true, naechte: 4, mindestens: 8 },
   /** Anschreiben: how far below 0 coins the Krämer lets a vessel push the keeper (0 = no credit). Nothing else is sold on credit. */
   creditMax: 40,
   /** Meisterschritte (meisterschritte.ts): coins per milestone, after the Erste Schritte. */

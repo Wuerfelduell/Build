@@ -513,6 +513,8 @@ export type ChronikEintrag = {
   readonly name: string;
   readonly trade: string;
   readonly lost: boolean;
+  /** Vanished after a missed request (fort.ts), not taken with the house. */
+  readonly fort: boolean;
   readonly trust: number;
   readonly wort: string;
   readonly geheimnisse: readonly { readonly text: string; readonly known: boolean }[];
@@ -552,7 +554,7 @@ export function chronik(s: RunState, c: GameContent): ChronikEintrag[] {
     });
     const spuren = (st.spuren ?? []).filter((sec) => !known(s, v.id, sec)).map((sec) => Object.values(v.routine ?? {}).find((r) => r?.reveals === sec)?.does ?? "").filter(Boolean);
     return [{
-      id: v.id, name: vs.lost ? verblasst(v.name, s.seed) : v.name, trade: v.trade, lost: vs.lost, trust: vs.trust, wort: vertrauenWort(vs.trust),
+      id: v.id, name: vs.lost ? verblasst(v.name, s.seed) : v.name, trade: v.trade, lost: vs.lost, fort: !!vs.fort, trust: vs.trust, wort: vertrauenWort(vs.trust),
       geheimnisse: v.secrets.map((x) => ({ text: x.text, known: known(s, v.id, x.id) })),
       spuren, ahnungen,
       behauptung: lie && st.luege ? { text: lie.claim, gelogen: known(s, v.id, lie.protects), gestanden: !!st.beichte } : null,
@@ -696,6 +698,10 @@ type FadenDef = { name: string; teile: string[]; erkenntnis: string; gross?: boo
 const FAEDEN: [string, FadenDef][] = Object.entries((TEXTE as unknown as { _faeden: Record<string, FadenDef | string> })._faeden).filter((e): e is [string, FadenDef] => typeof e[1] === "object");
 
 export type Faden = { readonly id: string; readonly name: string; readonly known: number; readonly total: number; readonly ganz: boolean; readonly gross: boolean; readonly wer: readonly string[]; readonly erkenntnis: string | null; readonly naechst: string | null };
+
+/** Does an unfinished thread still need a secret of this person? */
+export const fadenBraucht = (s: RunState, id: string): boolean =>
+  FAEDEN.some(([f, d]) => !(s.faeden ?? []).includes(f) && d.teile.some((x) => x.startsWith(`${id}#`) && !(s.secretsKnown ?? []).includes(x)));
 
 /** All story threads with progress. Who is involved shows only for parts already known. */
 export function faeden(s: RunState, c: GameContent): Faden[] {

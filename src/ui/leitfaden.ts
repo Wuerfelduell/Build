@@ -148,9 +148,9 @@ export function morgenBericht(g: Game, b: NachtBericht) {
     const rest = BALANCE.fogLossLevel - b.fogAfter;
     lines.push(h("p", "dim small", `Bis zur Werkstatt: noch ${rest} ${rest === 1 ? "Stufe" : "Stufen"}. Jede Laterne, die hält, nimmt eine Stufe weg.`));
   }
-  if (b.neue?.length) {
+  if (b.neue?.length || b.ankunft?.length) {
     const mehr = unterwegs(g.s, g.c).length;
-    for (const x of b.ankunft?.length ? b.ankunft : [`Aus dem Nebel gekommen: ${b.neue.join(", ")}.`]) lines.push(h("p", "ankunft", x));
+    for (const x of b.ankunft?.length ? b.ankunft : [`Aus dem Nebel gekommen: ${(b.neue ?? []).join(", ")}.`]) lines.push(h("p", "ankunft", x));
     if (mehr) lines.push(h("p", "dim small", "Draußen am Rand siehst du noch Lichter: Es kommen mehr."));
   }
   if (b.bitten?.length) lines.push(h("h3", "", b.bitten.length === 1 ? "Jemand bittet dich um Hilfe" : "Man bittet dich um Hilfe"), ...b.bitten.map((x) => h("p", "bitte", x)), h("p", "dim small", "Alle Anliegen stehen im Buch (Q)."));

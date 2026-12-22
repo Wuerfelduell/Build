@@ -688,7 +688,8 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_lost",
-      "text": "Der Schürzenknoten hält. Die Schürze ist leer. Aus dem Keller ruft Gerlinde eine letzte Bestellung herauf, dann rumpelt ein Fass darüber hinweg."
+      "text": "Der Schürzenknoten hält. Die Schürze ist leer. Aus dem Keller ruft Gerlinde eine letzte Bestellung herauf, dann rumpelt ein Fass darüber hinweg.",
+      "gone": ["bewohner:gerlinde-haas"]
     },
     "outcomes": {
       "anchor": "Das erste Fass bleibt am letzten Tritt stehen. Die anderen laufen auf. Gerlinde muss sich den Weg in den Keller mit einem Zapfhahn bahnen.",

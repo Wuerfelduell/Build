@@ -39,7 +39,8 @@
     "deadlineDays": 3,
     "ifIgnored": {
       "consequence": "villager_lost",
-      "text": "Am dritten Abend geht der Schatten in den Nebel. Am Morgen ist das Strohlager leer, und am Nebelrand stehen zwei Paar Fußspuren, die gleich groß sind."
+      "text": "Am dritten Abend geht der Schatten in den Nebel. Am Morgen ist das Strohlager leer, und am Nebelrand stehen zwei Paar Fußspuren, die gleich groß sind.",
+      "gone": ["bewohner:kaspar-imhof"]
     },
     "outcomes": {
       "bind": "Der Schatten folgt wieder. Aber er ist jetzt einen halben Schritt zu spät, immer, und manchmal dreht er den Kopf, wenn Kaspar es nicht tut.",
