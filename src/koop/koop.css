@@ -47,6 +47,7 @@ html[data-haelfte] #prompt {left:auto;right:calc(var(--u) * 6);bottom:calc(var(-
   html[data-haelfte] .nebel-fuss {white-space:nowrap}
   html[data-haelfte] .leitfaden {top:calc(var(--u) * 22);bottom:auto;width:calc(var(--u) * 116)}
   html[data-haelfte] .lf-schritte {display:none}
+  html[data-haelfte] #toast {bottom:calc(var(--u) * 42)}
 }
 /* the fight in a narrow half: both stand side by side above the move list; the course of the fight stays in the last lines */
 @media (max-width:959px) {
@@ -57,7 +58,7 @@ html[data-haelfte] #prompt {left:auto;right:calc(var(--u) * 6);bottom:calc(var(-
   html[data-haelfte] .klog::before {display:none}
   html[data-haelfte] .fight-stage .ring-wrap {height:calc(var(--u) * 58);min-height:0}
   html[data-haelfte] :is(.creature-sign,.keeper-sign) {width:auto;min-height:0}
-  html[data-haelfte] :is(.kampf-bild,.combatant.boss .creature-sign .kampf-bild) {width:96px;height:96px}
+  html[data-haelfte] .kampf-bild,html[data-haelfte] .combatant.boss .creature-sign .kampf-bild {width:96px;height:96px}
   html[data-haelfte] .keeper-sign .kampf-bild {width:48px;height:96px}
   html[data-haelfte] .combatant h2 {font-size:calc(var(--t) * 8);margin:0}
 }
