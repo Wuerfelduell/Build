@@ -28,7 +28,7 @@ Der Prüfstand vergleicht auch die Zahl der Siege und den Vorrat. Auf dem Ergebn
 
 - Den Prüfstand mit dem Stand `ring3` in PRUEF-2 starten. Inventar und Regal öffnen und die Felder um „Gerichtstinte“ und „Salzkraut“ ansehen. Auch die Werkbank zeigt in allen vier Größen Wortüberläufe.
 - Bei 1920 × 1080 reicht „Gerichtstinte“ an den Verarbeitungsstationen und beim Brunnen über das Namensfeld hinaus. Im Mörser mit „Glockenbronze“ vergleichen.
-- Bei 1366 × 768 zusätzlich ein Chromium ohne deutsche Silbentrennung verwenden. Im Mörser, an Feuerschale, Einweichbottich, Destille, Eiskiste, Grabkiste und Mondfenster laufen unter anderem „Galgenstrick“ und „Glockenbronze“ über. Weitere Beispiele sind „Bienenwachs“ am Brunnen und „Bernsteinphiole“ beim Krämer.
+- Bei 1366 × 768 zusätzlich ein Chromium ohne deutsche Silbentrennung verwenden. Im Mörser, an Feuerschale, Einweichbottich, Destille, Eiskiste, Grabkiste und Mondfenster laufen unter anderem „Galgenstrick“ und „Glockenbronze“ über. Weitere Beispiele sind „Bienenwachs“ am Brunnen und „Bernsteinphiole“ beim Krämer. Ohne Wörterbuch trifft es bei 1920 × 1080 bis zu 23 Namen am Krämerstand. Bei 844 × 390 ist es dort „Quecksilberthermometer“.
 
 Die Listen im Kontaktbogen nennen pro Fenster alle betroffenen Texte. Auf Systemen mit deutschem Trennwörterbuch trennt der Browser viele dieser Wörter korrekt.
 
