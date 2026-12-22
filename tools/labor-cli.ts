@@ -13,7 +13,7 @@ const datei = "docs/bericht/balance";
 const hilfe = `npm run labor -- lauf <seed> <spieler> [--patzer=0.1]
                  profil [welten=10]
                  zahl <pfad> <werte...>
-                 suche [--stunden=2] [--parallel=4]
+                 suche [--warm] [--stunden=2] [--parallel=4]
                  vergleich <commit>
                  bericht`;
 
@@ -23,7 +23,8 @@ function zeige(g: Gruppe, basis?: Gruppe) {
     const werte = merkmale.map(m => {
       const e = effekt(basis ?? g, g, wer, m);
       const fmt = (n: number | null) => n == null ? "–" : String(+n.toFixed(2));
-      const text = m + " " + fmt(e.wert) + (m === "sieg" ? "%" : "");
+      const label = { sieg: "Siegquote", siegtag: "Siegtag", leer: "Leere Tage", nebel: "Nebelspitze" };
+      const text = label[m] + " " + fmt(e.wert) + (m === "sieg" ? " %" : "");
       if (!basis) return text;
       if (e.von == null || e.bis == null) return text + " (zu wenige Paare)";
       const hinweis = e.von <= 0 && e.bis >= 0 ? ", kein messbarer Unterschied" : "";
@@ -57,10 +58,13 @@ async function main() {
   const werte = [...new Set(rest.map(Number))];
   if (modus === "zahl" && (!a || !felder().has(a) || !werte.length || !werte.every(Number.isFinite))) throw new Error(hilfe);
 
+  if (Date.now() >= bis) throw new Zeitlimit();
   const stand = festhalten(spielstand());
   try {
     const labor = new Labor(stand.commit, { root: stand.root, bis, patzer, warm: args.includes("--warm"), parallel: parallel || undefined });
-    const gesamt = modus === "suche" ? 4040 + 8 * felder().size : modus === "lauf" ? 1 :
+    // Je Zahl vier Paare grob, je Top-Zahl 4 × 50 Varianten abzüglich 8
+    // identischer Grobproben. Dazu kommen die Basis und drei Pakete.
+    const gesamt = modus === "suche" ? 4 * 50 + 20 * (4 * 50 - 8) + 8 * felder().size : modus === "lauf" ? 1 :
       n * 5 * (modus === "zahl" ? werte.length + 1 : modus === "vergleich" ? 2 : 1);
     console.error(`Spielstand ${labor.commit} · bis zu ${gesamt} Läufe · ${labor.parallel} Prozesse · vor Cachetreffern etwa ${Math.ceil(gesamt * 9 / Math.min(gesamt, labor.parallel))} s mit fertigen Welten.`);
     if (Date.now() >= bis) throw new Zeitlimit();
@@ -85,7 +89,7 @@ ${l.anliegen} Anliegen · ${l.versuche} Versuche · ${l.gesetze} Gesetze · ${l.
       } else if (modus === "vergleich") {
         const alt = festhalten(a!);
         try {
-          const laborAlt = new Labor(alt.commit, { root: alt.root, bis, patzer, parallel: labor.parallel });
+          const laborAlt = new Labor(alt.commit, { root: alt.root, bis, patzer, warm: args.includes("--warm"), parallel: labor.parallel });
           const gruppe = (await laborAlt.gruppen([{}], seeds(n)))[0]!;
           console.log(alt.commit + " · Änderung gegenüber " + stand.commit);
           zeige(gruppe, basis);

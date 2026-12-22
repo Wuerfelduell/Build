@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { execFileSync, spawn } from "node:child_process";
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { availableParallelism } from "node:os";
@@ -161,11 +161,16 @@ export class Labor {
 
   async gruppen(varianten: Werte[], welten: string[], typen: readonly Spieler[] = spieler): Promise<Gruppe[]> {
     const result = varianten.map(werte => ({ werte, laeufe: [] as Lauf[] }));
-    const jobs = result.flatMap(g => welten.flatMap(seed => typen.map(wer => {
-      return { g, seed, wer };
-    })));
+    const jobs = result.flatMap(g => welten.flatMap(seed => typen.map(wer => ({ g, seed, wer }))));
+    const dateien = new Set(readdirSync(this.ordner));
+    const fehlt = jobs.filter(({ g, seed, wer }) => {
+      const job = { seed, spieler: wer, patzer: this.patzer ?? standard[wer], werte: g.werte };
+      return !dateien.has(schluessel(this.inhalt, job) + ".json");
+    }).length;
+    const proLauf = this.anzahl ? this.sekunden / this.anzahl : 9;
+    console.error(`${jobs.length - fehlt} vorhanden · ${fehlt} offen · geschätzt ${Math.ceil(fehlt * proLauf / Math.max(1, Math.min(this.parallel, fehlt)))} s`);
     let pos = 0, fertig = 0;
-    const vor = Date.now();
+    const vor = Date.now(), anfang = this.neu;
     const arbeite = async () => {
       while (pos < jobs.length) {
         const nr = pos++, { g, seed, wer } = jobs[nr]!;
@@ -174,12 +179,16 @@ export class Labor {
         } catch (e) { pos = jobs.length; throw e; }
         fertig++;
         if (fertig % 100 === 0 || fertig === jobs.length) {
-          const rest = Math.round((Date.now() - vor) / fertig * (jobs.length - fertig) / 1000);
-          console.error(`${fertig}/${jobs.length} · noch etwa ${rest} s · insgesamt ${this.neu} neu`);
+          const erledigt = this.neu - anfang;
+          const rest = Math.max(0, Math.min(fehlt - erledigt, jobs.length - fertig));
+          const zeit = erledigt ? Math.round((Date.now() - vor) / erledigt * rest / 1000) : Math.ceil(rest * proLauf / this.parallel);
+          console.error(`${fertig}/${jobs.length} · noch etwa ${zeit} s · insgesamt ${this.neu} neu`);
         }
       }
     };
-    await Promise.all(Array.from({ length: Math.min(this.parallel, jobs.length) }, arbeite));
+    // Bei Fehlern vor dem Aufräumen auch die bereits laufenden Kinder abwarten.
+    const alle = await Promise.allSettled(Array.from({ length: Math.min(this.parallel, jobs.length) }, arbeite));
+    for (const a of alle) if (a.status === "rejected") throw a.reason;
     return result;
   }
 }

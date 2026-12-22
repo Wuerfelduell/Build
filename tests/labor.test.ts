@@ -6,6 +6,16 @@ import * as balance from "../src/game/balance.ts";
 import * as nebel from "../src/game/nebel-werte.ts";
 import { stufen, verzeichnis } from "../tools/labor/katalog.ts";
 import { setzen } from "../tools/labor/stellen.ts";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { loadContent } from "../src/dorf/load.ts";
+import { generateWorld } from "../src/magic/generate/world.ts";
+import { newRun } from "../src/game/run.ts";
+import { Labor, Zeitlimit } from "../tools/labor/messen.ts";
+import { sicht } from "../tools/labor/sicht.ts";
+import { effekt } from "../tools/labor/statistik.ts";
+import { protokoll } from "../tools/labor/verlauf.ts";
 
 describe("Stellwerte", () => {
   it("erfasst jede Zahl der drei Module genau einmal, auch in verschachtelten Listen", () => {
@@ -64,17 +74,6 @@ describe("Stellwerte", () => {
     expect(() => setzen({ "balance.daySeconds": NaN })).toThrow();
   });
 });
-
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { loadContent } from "../src/dorf/load.ts";
-import { generateWorld } from "../src/magic/generate/world.ts";
-import { newRun } from "../src/game/run.ts";
-import { Labor, Zeitlimit } from "../tools/labor/messen.ts";
-import { sicht } from "../tools/labor/sicht.ts";
-import { effekt } from "../tools/labor/statistik.ts";
-import { protokoll } from "../tools/labor/verlauf.ts";
 
 describe("Spieler und Labor", () => {
   const c = loadContent(), world = generateWorld("Laborprobe", { rings: 1 });
