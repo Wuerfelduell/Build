@@ -236,6 +236,15 @@ export type NachtBericht = {
   readonly expired: number;
   /** Who moved in this morning. Optional for older saves. */
   readonly neue?: readonly string[];
+  /** What was said and seen this morning, word for word: who arrived, who asks for help, what the fog did in the village. */
+  readonly ankunft?: readonly string[];
+  readonly bitten?: readonly string[];
+  readonly zungen?: readonly string[];
+  /** What the people say whose request ran out, and what happened at the border. */
+  readonly verpasst?: readonly string[];
+  readonly grenze?: readonly string[];
+  /** The note for the next front (and its seed packet), when a ring opened. */
+  readonly zettel?: readonly string[];
   /** The current front last night: lamps that held it, lamps needed, nights in a row so far. */
   readonly front?: { readonly ring: number; readonly held: number; readonly need: number; readonly nights: number };
 };

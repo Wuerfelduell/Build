@@ -295,6 +295,6 @@ export function lostScreen(g:Game){
   for(const el of background)el.inert=true;
   const again=button("Neue Welt",()=>{root.remove();for(const el of background)el.inert=false;g.newRun();},{cls:"primary"});
   root.firstElementChild!.append(again);
-  document.body.append(root);again.focus();
+  document.body.append(root);again.focus({preventScroll:true});
 }
 export type { Theory } from "../game/knowledge.ts";

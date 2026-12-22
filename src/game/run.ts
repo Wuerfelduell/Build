@@ -168,6 +168,8 @@ export function log(s: RunState, text: string, kind: LogEntry["kind"] = "info"):
   if (s.log.length > 300) s.log.splice(0, s.log.length - 300);
 }
 
+/** Log entries written after `letzter` (the log is cut at 300 entries, so counting its length would miss them in a long run). */
+export const logSeit = (s: RunState, letzter: LogEntry | undefined): LogEntry[] => s.log.slice(letzter ? s.log.lastIndexOf(letzter) + 1 : 0);
 export const phase = (s: RunState): Phase => phaseOf(s.time);
 export const day = (s: RunState): number => dayOf(s.time);
 export const matName = (s: RunState, id: string) => s.world.materials.find((m) => m.id === id)?.name ?? id;
@@ -846,6 +848,13 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   digUp(s);
   const fogBefore = s.fog, callsBefore = s.fogCalls, backfiresBefore = s.backfires;
   const lostNames: string[] = [], neue: string[] = [];
+  const zungen: string[] = [], ankunft: string[] = [], bitten: string[] = [], verpasst: string[] = [], grenze: string[] = [], zettel: string[] = [];
+  /** Runs one part of the dawn and keeps what it wrote into the log, so the morning report can say it in full. */
+  const mitschreiben = <X>(wohin: string[], teil: () => X): X => {
+    const letzter = s.log.at(-1), r = teil();
+    wohin.push(...logSeit(s, letzter).filter((e) => e.kind !== "info").map((e) => e.text));
+    return r;
+  };
   let ringOpened: number | null = null;
   const overdue = s.requests.filter((r) => r.status === "open" && r.deadline !== null && r.deadline < d);
   for (const r of overdue) {
@@ -853,7 +862,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     const vs = s.villagers.find((v) => v.id === r.villager);
     if (vs) { vs.trust += BALANCE.trustOverdue; vs.patience--; }
     const req = c?.requests.find((x) => x.id === r.request);
-    if (req) log(s, req.ifIgnored.text, "danger");
+    if (req) { log(s, req.ifIgnored.text, "danger"); verpasst.push(req.ifIgnored.text); }
   }
   // Every lamp is tested against the front of the ring it was lit for; all working ones push the fog back,
   // but only those on the current front count toward opening the next ring (or holding the border)
@@ -870,7 +879,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   if (out.length) log(s, `${out.length === 1 ? "Eine Laterne ist" : `${out.length} Laternen sind`} heruntergebrannt.`, "fog");
   s.lamps = s.lamps.filter((l) => l.nightsLeft > 0);
   const burnedOut = out.length;
-  const tongues = nebelNacht(s, d);
+  const tongues = mitschreiben(zungen, () => nebelNacht(s, d));
   const creep = tongues + BALANCE.fogBase + overdue.length * BALANCE.fogPerOverdue + s.fogCalls * BALANCE.fogPerCall + s.backfires * BALANCE.fogPerBackfire + working * BALANCE.fogPerLamp;
   // After the win the fog stays quiet (Seb: epilogue, then play on if you like)
   const delta = nebelRuhig(s) ? Math.min(0, creep) : creep;
@@ -901,7 +910,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   if (nebelRuhig(s)) teile.splice(0, teile.length);
   const bericht = (): NachtBericht => ({
     day: d, fogBefore, fogAfter: s.fog, teile, lampsHeld: working, lampsFlickered: s.lampNights.filter((n) => n.day === d - 1 && !n.held).length,
-    burnedOut, lost: lostNames, ringOpened, expired: overdue.length, neue,
+    burnedOut, lost: lostNames, ringOpened, expired: overdue.length, neue, ankunft, bitten, zungen, verpasst, grenze, zettel,
     front: { ring: target, held: front, need: lampenNoetig(target), nights: nebel.ringNaechte ?? 0 },
   });
   s.nacht = bericht();
@@ -948,13 +957,13 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     }
     // The first of the new ring comes at once, with the note; the others follow over the next days
     const erster = c?.villagers.find((v) => v.ring === s.ring);
-    if (c && erster && !s.villagers.some((v) => v.id === erster.id)) neue.push(...settle(s, c, [erster]));
-    ringZettel(s, erster?.name ?? null);
+    if (c && erster && !s.villagers.some((v) => v.id === erster.id)) neue.push(...mitschreiben(ankunft, () => settle(s, c, [erster])));
+    mitschreiben(zettel, () => ringZettel(s, erster?.name ?? null));
     const gift = BALANCE.ringGiftCoins[s.ring] ?? 0;
     if (gift) { s.coins += gift; log(s, `Die Leute legen zusammen, damit du dir neues Werkzeug kaufen kannst (${gift} Münzen).`, "win"); }
     s.achievements.push("ring");
-  } else if (enough && s.ring === 3 && target === 3) grenzeRuft(s);
-  grenzeNacht(s, target === 4 ? front : 0);
+  } else if (enough && s.ring === 3 && target === 3) mitschreiben(grenze, () => grenzeRuft(s));
+  mitschreiben(grenze, () => grenzeNacht(s, target === 4 ? front : 0));
   // Morning: sources refill, new request, garden
   for (const k of Object.keys(s.sources)) s.sources[k] = Math.min(sourceMaxOf(s), (s.sources[k] ?? 0) + sourceRefillOf(s));
   // No plant is ever lost for good: one with no seed left and nothing growing sprouts again by the fence
@@ -962,11 +971,11 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     if ((s.stock[m.id] ?? 0) === 0 && !s.beds.some((b) => b.material === m.id)) { s.stock[m.id] = 1; log(s, `Am Zaun wächst ein Schössling: ${m.name}.`, "info"); }
   }
   s.weather = wetterAm(s, d);
-  if (c && ringOpened === null) neue.push(...settle(s, c, unterwegs(s, c).length >= BALANCE.settlersTwoFrom ? 2 : 1));
-  if (c) {
+  if (c && ringOpened === null) neue.push(...mitschreiben(ankunft, () => settle(s, c, unterwegs(s, c).length >= BALANCE.settlersTwoFrom ? 2 : 1)));
+  if (c) mitschreiben(bitten, () => {
     for (let i = 0; i < BALANCE.requestsPerDawn; i++) offerRequest(s, c);
     if (s.ring >= 1 && s.requests.filter((r) => r.status === "open").length <= BALANCE.secondRequestUpTo) offerRequest(s, c);
-  }
+  });
   s.nacht = bericht();
   log(s, `Tag ${d}. ${({ clear: "Klarer Himmel.", rain: "Es regnet.", mist: "Dunst liegt über den Feldern.", frost: "Frost auf den Fenstern.", storm: "Sturm." } as const)[s.weather]}`, "info");
 }
