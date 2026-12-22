@@ -294,6 +294,13 @@
     "ordner": "public/art/holzschnitte"
   },
   {
+    "datei": "holz_r3-kette.png",
+    "schluessel": "holz:r3-kette",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
     "datei": "holz_r3-markt.png",
     "schluessel": "holz:r3-markt",
     "b": 64,
@@ -350,8 +357,43 @@
     "ordner": "public/art/holzschnitte"
   },
   {
+    "datei": "holz_r4-antwort.png",
+    "schluessel": "holz:r4-antwort",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r4-kerbe.png",
+    "schluessel": "holz:r4-kerbe",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
     "datei": "holz_r4-kette.png",
     "schluessel": "holz:r4-kette",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r4-kreis.png",
+    "schluessel": "holz:r4-kreis",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r4-kueche.png",
+    "schluessel": "holz:r4-kueche",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r4-licht.png",
+    "schluessel": "holz:r4-licht",
     "b": 64,
     "h": 48,
     "ordner": "public/art/holzschnitte"
@@ -366,6 +408,20 @@
   {
     "datei": "holz_traum-02.png",
     "schluessel": "holz:traum-02",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_traum-07.png",
+    "schluessel": "holz:traum-07",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_traum-08.png",
+    "schluessel": "holz:traum-08",
     "b": 64,
     "h": 48,
     "ordner": "public/art/holzschnitte"
