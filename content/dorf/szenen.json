@@ -879,5 +879,166 @@
       {"wer": "kaspar-imhof", "text": "Und wie heißt die?"},
       {"wer": "walburga-imhof", "text": "Wie deine Großmutter. Und jetzt lässt du ihr den Bart."}
     ]
+  },
+  {
+    "id": "milch-am-ufer",
+    "wer": ["kaspar-imhof", "wendelin-faehr", "walburga-imhof"],
+    "ort": "brunnen",
+    "zeit": ["day"],
+    "ring": 0,
+    "nach": [],
+    "zeilen": [
+      {"wer": "kaspar-imhof", "text": "Also, das ist für dich. Aber die Schüssel nehm ich gleich wieder mit."},
+      {"wer": "wendelin-faehr", "text": "Erst das Fahrgeld für die Schüssel."},
+      {"wer": "walburga-imhof", "text": "Wendelin. Du hast mir gestern die erste Milch abgebettelt."},
+      {"wer": "wendelin-faehr", "text": "Für die Herfahrt. Jetzt will sie zurück."},
+      {"regie": "Kaspar stellt ein Schneckenhaus in die Schüssel und schiebt sie noch einmal hin."},
+      {"wer": "kaspar-imhof", "text": "Die da will auch mit. Bis zum Stall, wenn du so nett bist."}
+    ]
+  },
+  {
+    "id": "haendevoll",
+    "wer": ["kunigunde-pfister", "ambros-zehnder"],
+    "ort": "backstube",
+    "zeit": ["dawn"],
+    "ring": 0,
+    "wenn": {"tagMin": 2},
+    "nach": [],
+    "zeilen": [
+      {"wer": "kunigunde-pfister", "text": "Stell das Kinn auf den Tisch, Ambros. So, jetzt siehst du, wie groß so ein Schemel sein muss."},
+      {"wer": "ambros-zehnder", "text": "Der ist fertig, Frau Pfister! Seit gestern steht er in der Kapelle."},
+      {"wer": "kunigunde-pfister", "text": "Aber der war doch für die Leutchen, die mir hier anstehen."},
+      {"wer": "ambros-zehnder", "text": "Einer ist schon drauf."},
+      {"regie": "Kunigunde nimmt zwei Wecken vom Brett und steckt sie ihm in beide Rocktaschen."},
+      {"wer": "kunigunde-pfister", "text": "Dann bring halt beide. Vor dem Mittag."}
+    ]
+  },
+  {
+    "id": "sturmknoedel",
+    "wer": ["kunigunde-pfister", "gerlinde-haas", "walburga-imhof"],
+    "ort": "schaenke",
+    "zeit": ["dusk"],
+    "ring": 0,
+    "wenn": {"wetter": ["storm"]},
+    "nach": [],
+    "zeilen": [
+      {"wer": "kunigunde-pfister", "text": "Ach, schau dir die Krume an. Lauter Löchlein vom Regen. Das kann ich doch keinem anbieten."},
+      {"wer": "gerlinde-haas", "text": "Schätzchen, schneid das Nasse runter. Vom Rest mach ich Knödel."},
+      {"wer": "walburga-imhof", "text": "Und was machst mit dem Nassen?"},
+      {"wer": "gerlinde-haas", "text": "Das verkauf ich als Knödel, die schon in der Suppe waren."},
+      {"wer": "walburga-imhof", "text": "Gib her. Daheim sitzt einer, der tunkt sie eh ein."}
+    ]
+  },
+  {
+    "id": "span-im-buch",
+    "wer": ["jost-imhof", "ottilie-brandauer"],
+    "ort": "kraemer",
+    "zeit": ["dusk"],
+    "ring": 0,
+    "nach": [],
+    "wenn": {"geheimnis": "ottilie-brandauer#die-ware"},
+    "zeilen": [
+      {"wer": "jost-imhof", "text": "Da fehlt ein Stück. Genau über dem Scharnier."},
+      {"wer": "ottilie-brandauer", "text": "Einen Span hab ich rausgezogen. Da stand noch der alte Preis drauf."},
+      {"regie": "Jost dreht den Span um und hält ihn gegen das letzte Brett der Verkaufstheke."},
+      {"wer": "jost-imhof", "text": "Links vom Fenster war das. Da hat die Frau immer die Ellbogen …"},
+      {"wer": "ottilie-brandauer", "text": "Zeig mir noch mal, wie sie das gemacht hat. Ich weiß den Vornamen nimmer."}
+    ]
+  },
+  {
+    "id": "lauter-als-der-wind",
+    "wer": ["leonhard-eisele", "ambros-zehnder"],
+    "ort": "rand",
+    "zeit": ["dusk"],
+    "ring": 0,
+    "wenn": {"nebelMin": 7},
+    "nach": [],
+    "zeilen": [
+      {"wer": "leonhard-eisele", "text": "Der Balg! Hörst du ihn auch, Zehnder? HÖRST DU DEN BALG?"},
+      {"wer": "ambros-zehnder", "text": "Still, Eisele. Da ist kein Wind, kein Vogel. Sogar die Schänke schweigt."},
+      {"wer": "leonhard-eisele", "text": "Das ist's ja! Einer zieht die Luft ein. Seit ich hier steh. Der muss doch auch mal …"},
+      {"regie": "Ambros hält einen Grashalm vor den Mund. Der Halm biegt sich zu ihm hin."},
+      {"wer": "ambros-zehnder", "text": "Eisele. Klopf für mich die Stunde. Ich krieg sie nicht heraus."}
+    ]
+  },
+  {
+    "id": "pfand-in-der-schuerze",
+    "wer": ["elsbeth-reiter", "gerlinde-haas"],
+    "ort": "schaenke",
+    "zeit": ["night"],
+    "ring": 1,
+    "nach": [],
+    "spur": "elsbeth-reiter#die-taschen",
+    "zeilen": [
+      {"wer": "gerlinde-haas", "text": "Mir fällt der Löffel aus der Schürze, Schätzchen. Gestern hat bloß der Stiel rausgeschaut."},
+      {"wer": "elsbeth-reiter", "text": "Die Schürze, die ist dir beim Kochen eingegangen."},
+      {"regie": "Gerlinde steckt den Löffel zurück. Er kippt zum dritten Mal auf den Tisch."},
+      {"wer": "gerlinde-haas", "text": "Bloß da, wo ich hineingreif? Gut, deinen Lohn gibt's in Erbsen. Eine Schürzentasche voll."},
+      {"wer": "elsbeth-reiter", "text": "Die Schürze, die nehm ich noch mal mit."}
+    ]
+  },
+  {
+    "id": "graues-ohr",
+    "wer": ["kaspar-imhof", "veit-reiter"],
+    "ort": "rand",
+    "zeit": ["dawn"],
+    "ring": 1,
+    "nach": [],
+    "spur": "veit-reiter#das-ohr",
+    "zeilen": [
+      {"wer": "kaspar-imhof", "text": "Also, ich hab der Grauen ein Band umgebunden. Damit du sie kennst. Schau …"},
+      {"wer": "veit-reiter", "text": "Sachte, Bleß. Die kenn ich, Kaspar, die kenn ich vom … Halt doch den Kopf still, Mädel."},
+      {"regie": "Veit zieht die Schleife bis übers linke Ohr. Am hellen Band bleibt ein schwarzes Dreieck."},
+      {"wer": "kaspar-imhof", "text": "Jetzt schaut sie aus wie eine, die heiratet. Kannst du das rechts auch?"}
+    ]
+  },
+  {
+    "id": "rueckstand-am-rain",
+    "wer": ["hedwig-saumer", "ambros-zehnder"],
+    "ort": "friedhof",
+    "zeit": ["day"],
+    "ring": 1,
+    "wenn": {"verlorenMin": 1},
+    "nach": [],
+    "zeilen": [
+      {"wer": "hedwig-saumer", "text": "Weißt noch, wie du am Rain vor jeder Tür den Segen gesagt hast?"},
+      {"wer": "ambros-zehnder", "text": "Saumer! Ich hab heut für einen mehr zu beten. Lass mich zählen!"},
+      {"regie": "Hedwig stellt sich zwischen zwei Gräber und hält einen Messinggriff in die Luft."},
+      {"wer": "hedwig-saumer", "text": "Bei der Tür da, gelt, da warst du noch nicht."},
+      {"wer": "ambros-zehnder", "text": "Mach auf. Ich kann doch dein ganzes Haus nicht im Freien segnen!"}
+    ]
+  },
+  {
+    "id": "weg-vom-sueden",
+    "wer": ["agnes-ruoff", "jost-imhof"],
+    "ort": "tor",
+    "zeit": ["dusk"],
+    "ring": 1,
+    "nach": [],
+    "spur": "agnes-ruoff#woher",
+    "zeilen": [
+      {"wer": "jost-imhof", "text": "Wo die Erlen aufhören, geht's links zur Mühle, rechts …"},
+      {"wer": "agnes-ruoff", "text": "Rechts über den Steg. Vier Häuser. Beim fünften geht's zum Brunnen."},
+      {"regie": "Jost streicht über vier Astlöcher im Tor. Beim fünften hält Agnes ihm die Hand fest."},
+      {"wer": "jost-imhof", "text": "Zum Brunnen. Und durchs Gatter in deinen …"},
+      {"wer": "agnes-ruoff", "text": "Da war ich nie. Und tritt auf dem Steg über die zweite Bohle weg. Die hält dich nicht."}
+    ]
+  },
+  {
+    "id": "eisern-weiss",
+    "wer": ["elsbeth-reiter", "leonhard-eisele"],
+    "ort": "schmiede",
+    "zeit": ["night"],
+    "ring": 1,
+    "wenn": {"wetter": ["frost"]},
+    "nach": [],
+    "zeilen": [
+      {"wer": "elsbeth-reiter", "text": "Die Hemden, die sind mir draußen steif gefroren. Ich häng sie dir hier auf."},
+      {"wer": "leonhard-eisele", "text": "HIER? Hier drin? Die sind nachher schwarz wie der Kessel!"},
+      {"wer": "elsbeth-reiter", "text": "Aus dem dritten, da holst du mir erst einmal die Zange raus."},
+      {"regie": "Leonhard stellt das Hemd auf den Amboss. Die Zange ragt waagrecht aus dem Ärmel."},
+      {"wer": "leonhard-eisele", "text": "So einen Gesellen hab ich lang gesucht! Was kriegt der am Tag?"},
+      {"wer": "elsbeth-reiter", "text": "Zweimal die Woche frische Luft. Den Lohn, den hol ich ab."}
+    ]
   }
 ]
