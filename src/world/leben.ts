@@ -24,14 +24,14 @@ const TIERE: { art: string; n: number; tag: boolean; nacht: boolean; tempo: numb
 export class Leben {
   private tiere: Tier[] = [];
   private wipp: Wipp[] = [];
-  private kamine: { x: number; y: number; next: number }[] = [];
+  private kamine: { x: number; y: number; next: number; an?: () => boolean }[] = [];
   private k?: Karte;
   private frei: (x: number, y: number) => boolean = () => true;
 
   constructor(private scene: Phaser.Scene) {}
 
   /** Builds the life of a village map; `frei` says where an animal may stand (not solid, not in the fog). */
-  aufbauen(k: Karte, seed: string, props: Phaser.GameObjects.Image[], frei: (x: number, y: number) => boolean) {
+  aufbauen(k: Karte, seed: string, kamine: readonly { x: number; y: number; an?: () => boolean }[], frei: (x: number, y: number) => boolean) {
     this.abbauen();
     this.k = k;
     this.frei = frei;
@@ -43,7 +43,7 @@ export class Leben {
       if (t === T.wasser && rnd.frac() < 0.5) this.wippe(x, y, "umwelt_wasser", 300 + rnd.frac() * 200, rnd.frac() * 3, 0.85);
     }
     // Smoke rises from every chimney
-    for (const p of props) if (p.texture.key.endsWith(":kamin_rauch")) this.kamine.push({ x: p.x + 2, y: p.y - p.displayHeight + 3, next: 0 });
+    this.kamine = kamine.map((c) => ({ ...c, next: 0 }));
     // The animals, scattered over free tiles
     const plätze: { x: number; y: number }[] = [];
     for (let y = 1; y < k.h - 1; y++) for (let x = 1; x < k.w - 1; x++) if (frei(x, y) && (tileAt(k, x, y) === T.gras || tileAt(k, x, y) === T.weg)) plätze.push({ x, y });
@@ -75,7 +75,7 @@ export class Leben {
       if (i !== w.i) { w.i = i; w.img.setTexture(w.frames[i]!); }
     }
     for (const c of this.kamine) {
-      if (time < c.next) continue;
+      if (time < c.next || c.an && !c.an()) continue;
       c.next = time + 380 + Math.random() * 260;
       const img = this.scene.add.image(c.x, c.y, "staub").setDepth(DEPTH.fog - 2).setTint(0x8a8f8a).setAlpha(0.5).setScale(0.6);
       this.scene.tweens.add({ targets: img, x: c.x + 10 + Math.random() * 8, y: c.y - 26 - Math.random() * 10, scale: 2.4, alpha: 0, duration: 2600, ease: "Sine.easeOut", onComplete: () => img.destroy() });
