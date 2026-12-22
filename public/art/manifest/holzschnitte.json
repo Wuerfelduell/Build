@@ -112,8 +112,64 @@
     "ordner": "public/art/holzschnitte"
   },
   {
+    "datei": "holz_r1-glasbruch.png",
+    "schluessel": "holz:r1-glasbruch",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r1-kreuzweg.png",
+    "schluessel": "holz:r1-kreuzweg",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r1-ruder.png",
+    "schluessel": "holz:r1-ruder",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r1-schicht.png",
+    "schluessel": "holz:r1-schicht",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r1-schreibfehler.png",
+    "schluessel": "holz:r1-schreibfehler",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r1-spur.png",
+    "schluessel": "holz:r1-spur",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
     "datei": "holz_r1-torf.png",
     "schluessel": "holz:r1-torf",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r1-zange.png",
+    "schluessel": "holz:r1-zange",
+    "b": 64,
+    "h": 48,
+    "ordner": "public/art/holzschnitte"
+  },
+  {
+    "datei": "holz_r1-zeichen.png",
+    "schluessel": "holz:r1-zeichen",
     "b": 64,
     "h": 48,
     "ordner": "public/art/holzschnitte"
