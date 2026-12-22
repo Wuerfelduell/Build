@@ -5,7 +5,7 @@ import { loadBrowserContent } from "./game/content-browser.ts";
 import { advance, logSeit, newRun, vorwaermen, type LogEntry, type RunState } from "./game/run.ts";
 import { clearRun, loadRun, saveRun } from "./game/save.ts";
 import { award, loadKnown, saveKnown } from "./game/knowledge-general.ts";
-import { ladeWerk, nachtragen, speichereWerk } from "./game/handgriffe.ts";
+import { HANDGRIFFE, ladeWerk, nachtragen, speichereWerk } from "./game/handgriffe.ts";
 import { App, lostScreen, type Game } from "./ui/app.ts";
 import { epilogScreen } from "./ui/nebel-ort.ts";
 import { nebelOf } from "./game/nebel.ts";
@@ -136,6 +136,9 @@ async function boot() {
   void titelbild(g, saved ? `Weiter in Welt ${s.seed} · Tag ${Math.floor(s.time / 600) + 1}` : `Neue Welt ${s.seed}`).then(() => willkommen(g));
   if (stale) toast("Der Spielstand stammt aus einer älteren Fassung der Welt. Eine neue Welt beginnt.", "fog");
   toast(saved ? `Weiter in Welt ${s.seed}, Tag ${Math.floor(s.time / 600) + 1}.` : `Welt ${s.seed}. Die Leute von Letzthof warten.`);
+  // A new world: say what the hands brought along from the last ones
+  const mit = HANDGRIFFE.filter((x) => s.handgriffe?.includes(x.id)).map((x) => x.name);
+  if (!saved && mit.length) toast(`Deine Hände wissen noch: ${mit.join(", ")}.`, "win");
 
   // Rings 1-3 are checked in the background; the next ring opens only once it has passed (src/magic/worker.ts)
   let worker: Worker | null = null;
