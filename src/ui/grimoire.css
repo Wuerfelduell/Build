@@ -418,3 +418,10 @@ body:has(#panel:not([hidden])) #toast {left:auto;right:calc(var(--u) * 12);botto
 @media (max-width:1100px) {.hud-phase,.hud-wetter {display:none}}
 /* coins on credit: red ink on the brass */
 .hud-muenzen.schuld strong {color:#ff7a62}
+
+/* notebook: two filters a row where four would run into each other, page tabs as wide as their word */
+#panel .form-grid.filters {grid-template-columns:repeat(auto-fit,minmax(calc(var(--t) * 42),1fr))}
+@media (max-width:799px) {
+  #panel .subtabs {display:grid;grid-template-columns:repeat(4,auto)}
+  #panel .subtabs button {min-width:0;padding:0 var(--u);font-size:calc(var(--t) * 5.5)}
+}
