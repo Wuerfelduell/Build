@@ -1,5 +1,5 @@
 import { STATIONEN } from "../src/game/stationen.ts";
-import { test, expect, dialog, zustand, pruefen, starten, stand, titel, ausloesen, wechseln, morgenbericht, kampffenster, zurueck, weiter, laden, buecher, bewegen, buch, panel, schliessen, station } from "./hilfe/spiel.ts";
+import { test, expect, meldungen, dialog, zustand, pruefen, starten, stand, titel, ausloesen, wechseln, morgenbericht, kampffenster, zurueck, weiter, laden, buecher, bewegen, buch, panel, schliessen, station } from "./hilfe/spiel.ts";
 import { abbild } from "./hilfe/layout.ts";
 
 for (const [width, height] of [[1366, 768], [390, 844], [844, 390], [1920, 1080]] as const) {
@@ -17,6 +17,7 @@ for (const [width, height] of [[1366, 768], [390, 844], [844, 390], [1920, 1080]
           await test.step(name, async () => {
             if (typeof eintrag === "string") await buch(page, eintrag);
             else await station(page, eintrag.id, eintrag.id === "haus" ? 2 : undefined);
+            await expect(meldungen(page)).toHaveCount(0);
             await abbild(page, name, panel(page));
             await schliessen(page);
             await bewegen(page);

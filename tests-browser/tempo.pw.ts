@@ -24,7 +24,7 @@ async function bericht(reihen: Messung[]) {
 }
 
 test("E @tempo · Erste Bewegung und Bildrate beim Weg über den Dorfplatz", async ({ page }, info) => {
-  await laden(page, "ring3");
+  await laden(page, "start"); // Tag 1, während des Messwegs kein Dorfereignis
   const lauf = await page.evaluate(async () => {
     const bild = () => new Promise<number>(resolve => requestAnimationFrame(resolve));
     const x = window.fuss!.x;

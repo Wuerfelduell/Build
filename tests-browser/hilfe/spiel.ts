@@ -13,6 +13,7 @@ declare global {
   interface Window { spiel: Game; app: App; fuss?: Punkt }
 }
 
+export const meldungen = (p: Page) => p.locator("#toast > div");
 export const panel = (p: Page) => p.locator("#panel");
 export const dialog = (p: Page) => p.getByRole("dialog").last();
 export const knopf = (p: Page, name: string | RegExp) => p.getByRole("button", { name, exact: true });
@@ -329,6 +330,7 @@ export async function kampfFortsetzen(p: Page) {
   const alt = await zustand(p);
   const kopf = kampf(p).getByRole("heading", { level: 2 }).first();
   const gegner = await kopf.innerText();
+  await effektbilder(p);
   await p.clock.pauseAt(new Date(await p.evaluate(() => Date.now()) + 5000));
   await bilderBereit(kampf(p));
   try {
@@ -367,14 +369,21 @@ export async function bilderBereit(root: Locator) {
   });
 }
 
-// Effekte wechseln schneller als ein einzelner Netzabruf dauern kann.
-// Alle drei echten Dateien vollständig laden und dekodieren, bevor der
-// Kampf sie im Abstand von 80 ms am selben Bildelement austauscht.
+// Zwischen zwei virtuellen Bildern können mehrere Animationstimer
+// dasselbe img austauschen. Vor dem Zeitsprung die wechselnden Motive
+// des sichtbaren Gegners wirklich aus dem Build laden und dekodieren.
 async function effektbilder(p: Page) {
-  await p.evaluate(async () => {
-    await Promise.all(["01", "02", "03"].map(n => {
+  await bilderBereit(kampf(p));
+  await kampf(p).evaluate(async el => {
+    const motive = ["01", "02", "03"].map(n => "/art/kampf/spritzer_" + n + ".png");
+    const gegner = el.querySelector<HTMLImageElement>('img[src*="_lauern_"]');
+    if (!gegner) throw Error("Kein Bild des Gegners am Rundenanfang");
+    for (const pose of ["lauern_01","lauern_02","angriff_01","angriff_02","angriff_03","getroffen","zerfall_03"]) {
+      motive.push(gegner.src.replace(/lauern_0[12]\.png$/, pose + ".png"));
+    }
+    await Promise.all(motive.map(src => {
       const bild = new Image();
-      bild.src = "/art/kampf/spritzer_" + n + ".png";
+      bild.src = src;
       return bild.decode();
     }));
   });
@@ -383,10 +392,10 @@ async function effektbilder(p: Page) {
 /** Mit virtueller Browserzeit die tatsächliche, zufällig platzierte Mitte
  * treffen. Die Uhr des Kampfs ignoriert Bildpausen über 400 ms. */
 export async function duell(p: Page, gewinnen: boolean, verwunden = false) {
+  await effektbilder(p);
   await p.clock.pauseAt(new Date(await p.evaluate(() => Date.now()) + 5000));
   await bilderBereit(kampf(p));
   const fertig = knopf(p, "Weiter");
-  await effektbilder(p);
   try {
     for (let runde = 1; runde <= 30 && !await fertig.isVisible(); runde++) {
       const ausweichen = gewinnen && !(verwunden && runde === 1);
