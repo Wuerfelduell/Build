@@ -34,6 +34,7 @@ import { Spuk } from "./spuk.ts";
 import { Augen, Bildrand, Dunst, Fundflug, GRAFIK, Hinweis, Irrlichter, NebelDecke, funken, rauch, staub, stimmungsTexturen } from "./stimmung.ts";
 import { brauchtHilfe } from "../game/folgen.ts";
 import { rang } from "../game/ausbau.ts";
+import { farbeVon } from "../game/chronik.ts";
 import { BLUETEN_JE, bluetenZahl, bodenStufe, knospe, lehrlingAufgabe, nass, pflanzen, reif, wuchsStufe } from "../game/garten.ts";
 import { blueteFarbe, bluetenTextur } from "./bluete.ts";
 import { KAMIN_WERKSTATT, STATION_BILD, hausBild, hausFuß, kaminOf, pfadAbstand, schattenDorf, bühneDorf, bühnePfad, bühneWerkstatt, figurOf, fundBild, hüterBild, merkmalBild, type Bild, type Bühne, type Richtung } from "./kunst-wahl.ts";
@@ -1379,7 +1380,8 @@ export class WeltSzene extends Phaser.Scene {
   /** Lamp posts: one per lit lamp, in slot order; burning ones light the fog edge. */
   private updateLamps() {
     const s = this.g.s;
-    const state = s.lamps.map((l) => `${l.id}:${l.nightsLeft}:${l.lastNight}`).join(",");
+    const state = s.lamps.map((l) => `${l.id}:${l.nightsLeft}:${l.lastNight}`).join(",") + (s.lichtfarbe ?? "");
+    const farbe = farbeVon(s.lichtfarbe).wert;
     if (state === this.lastLamps) return;
     this.lastLamps = state;
     for (const l of this.lampLights) this.lighting.remove(l);
@@ -1392,20 +1394,20 @@ export class WeltSzene extends Phaser.Scene {
       if (!burning) {
         // It went out (not on rebuilding the map): the flame gutters, shrinks and leaves smoke
         if (img.getData("brannte") === true) {
-          const tot = this.lighting.add({ x: img.x, y: img.y - 26, radius: 70, intensity: 0.95, color: 0xffd890, glowAlpha: 0.35, flicker: 0.5, nacht: 0.8 });
+          const tot = this.lighting.add({ x: img.x, y: img.y - 26, radius: 70, intensity: 0.95, color: farbe, glowAlpha: 0.35, flicker: 0.5, nacht: 0.8 });
           this.tweens.add({ targets: tot, radius: 0, intensity: 0, duration: 1100, ease: "Quad.easeIn", onComplete: () => this.lighting.remove(tot) });
           rauch(this, img.x, img.y - 24, 7);
         }
         img.setData("brannte", false);
         return;
       }
-      const l = this.lighting.add({ x: img.x, y: img.y - 26, radius: 70, intensity: 0.95, color: 0xffd890, glowAlpha: 0.35, flicker: 0.08, nacht: 0.8 });
+      const l = this.lighting.add({ x: img.x, y: img.y - 26, radius: 70, intensity: 0.95, color: farbe, glowAlpha: 0.35, flicker: 0.08, nacht: 0.8 });
       this.lampLights.push(l);
       // Newly lit (not on rebuilding the map): the flame catches with a flare and sparks
       if (img.getData("brannte") === false) {
         l.radius = 8;
         this.tweens.add({ targets: l, radius: 70, duration: 900, ease: "Back.easeOut" });
-        funken(this, img.x, img.y - 26, 0xffd890, 14);
+        funken(this, img.x, img.y - 26, farbe, 14);
       }
       img.setData("brannte", true);
     });

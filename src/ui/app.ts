@@ -1,4 +1,5 @@
 import { statsListe } from "./nebel-ort.ts";
+import { chronikEnde } from "./neue-welt.ts";
 import type { StationId } from "../game/stationen.ts";
 import { MOON_LABEL, PHASE_LABEL, WEATHER_LABEL } from "../magic/index.ts";
 import { BALANCE } from "../game/balance.ts";
@@ -329,7 +330,7 @@ export function lostScreen(g:Game){
   if(document.querySelector(".lost"))return;
   // The ending that fits how this run was lost (content/geschichte/enden.json), else the plain line
   const ende=waehleEnde(g.s,g.c,"niederlage",verlustGrund(g.s));g.save();
-  const root=h("div","lost",h("section","lost-page",h("h2","",ende?.titel??"Letzthof hat dich vergessen."),ende?holzschnitt(ende.id,"ende"):null,ende?h("p","ende-text",ende.text):null,h("p","dim",`Das Lehrbuch bleibt (${g.known.length} ${g.known.length===1?"Seite":"Seiten"}).`),handgriffeEnde(),statsListe(g)));
+  const root=h("div","lost",h("section","lost-page",h("h2","",ende?.titel??"Letzthof hat dich vergessen."),ende?holzschnitt(ende.id,"ende"):null,ende?h("p","ende-text",ende.text):null,h("p","dim",`Das Lehrbuch bleibt (${g.known.length} ${g.known.length===1?"Seite":"Seiten"}).`),chronikEnde(g),handgriffeEnde(),statsListe(g)));
   root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","Letzthof hat dich vergessen");
   const background=["hud","panel","spiel"].map(id=>document.getElementById(id)!).filter(Boolean);
   for(const el of background)el.inert=true;

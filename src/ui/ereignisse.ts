@@ -7,6 +7,7 @@ import { pruefeEreignis } from "../game/ereignisse.ts";
 import { nebensachen } from "../game/einfuehrung.ts";
 import { nebelOf } from "../game/nebel.ts";
 import { HAELFTE, partner } from "../koop/partner.ts";
+import { weltWahl } from "./neue-welt.ts";
 
 export class Ereignisse {
   private nachtGezeigt: number;
@@ -25,6 +26,11 @@ export class Ereignisse {
       return true;
     }
     return false;
+  }
+
+  /** A new world waits for the choice of its circumstance: both halves see the page in co-op, the first one decides. */
+  wahl(app: App) {
+    weltWahl(this.g, () => { app.renderHud(); app.render(); });
   }
 
   /** An event in the village (every two or three days): only at home with empty hands, after a few quiet seconds.

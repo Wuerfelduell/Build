@@ -3,6 +3,7 @@
 import { dayOf } from "./clock.ts";
 import { evaluateTheory } from "./knowledge.ts";
 import type { RunState } from "./run.ts";
+import { stufeOf, umstaendeOf } from "./umstand.ts";
 
 export type Zaehler = {
   brews: number; probes: number; backfires: number;
@@ -16,6 +17,8 @@ export type Zaehler = {
   encounters: number; keepsakes: number;
   /** Garden and workshop (garten.ts, ausbau.ts). */
   ernten: number; blueten: number; bestellungen: number; ausbauten: number;
+  /** Bottles sold to the Krämer. */
+  verkauft: number;
 };
 export type ZaehlerKey = keyof Zaehler;
 
@@ -40,7 +43,10 @@ export function statistik(s: RunState, lehrbuch?: number): StatZeile[] {
   const ringe = ["Die Lichtung", "Der Moorrand", "Die versunkenen Höfe", "Das stille Dorf"];
   const grenze = (s as RunState & { nebel?: { grenze?: string } }).nebel?.grenze;
   const tiefe = grenze === "kompass" ? "Die Nebelgrenze" : ringe[s.ring] ?? `Ring ${s.ring}`;
+  const us = umstaendeOf(s), stufe = stufeOf(s);
   const rows: [string, string | number][] = [
+    ...(us.length ? [["Umstand", us.map((u) => u.name).join(" + ")] as [string, string]] : []),
+    ...(stufe ? [["Prüfung", stufe] as [string, number]] : []),
     ["Tage", dayOf(s.time)],
     ["Gebräue", n("brews")],
     ["Proben", n("probes")],
@@ -64,6 +70,7 @@ export function statistik(s: RunState, lehrbuch?: number): StatZeile[] {
     ["Geflohen", n("fightsFled")],
     ["Kämpfe verloren", n("fightsLost")],
     ["Fläschchen verbraucht", n("potionsUsed")],
+    ["Fläschchen verkauft", n("verkauft")],
     ["Laternen angezündet", n("lampsLit")],
     ["Nebelzungen vertrieben", n("tonguesDriven")],
     ["Bannzeichen gesetzt", n("wardsSet")],

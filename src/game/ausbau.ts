@@ -5,6 +5,7 @@ import { BALANCE } from "./balance.ts";
 import { kann } from "./handgriffe.ts";
 import { log, type RunState } from "./run.ts";
 import { zaehle } from "./statistik.ts";
+import { GRENZEN, mitGrenze, plus } from "./umstand.ts";
 
 export type AusbauId = keyof typeof BALANCE.ausbau.price;
 export type AusbauOrt = "garten" | "werkstatt" | "dorf";
@@ -70,15 +71,15 @@ export const rang = (s: RunState): number => A.rangAb.filter((n) => (s.ausbau ??
 export const naechsterRang = (s: RunState): number | null => A.rangAb.find((n) => (s.ausbau ?? []).length < n) ?? null;
 
 export const gatherMinutesOf = (s: RunState): number => (hatAusbau(s, "korb") ? Math.ceil(BALANCE.gatherMinutes / 2) : BALANCE.gatherMinutes);
-export const sourceRefillOf = (s: RunState): number => BALANCE.sourceRefill + (hatAusbau(s, "winde") ? A.windeExtra : 0);
-export const sourceMaxOf = (s: RunState): number => BALANCE.sourceMax + (hatAusbau(s, "winde") ? A.windeExtra : 0);
+export const sourceRefillOf = (s: RunState): number => mitGrenze(s, BALANCE.sourceRefill, "quelleNach") + (hatAusbau(s, "winde") ? A.windeExtra : 0);
+export const sourceMaxOf = (s: RunState): number => mitGrenze(s, BALANCE.sourceMax, "quelleMax") + (hatAusbau(s, "winde") ? A.windeExtra : 0);
 export const lampNightsExtra = (s: RunState): number => (hatAusbau(s, "docht") ? A.dochtNaechte : 0);
 export const maxBatchOf = (s: RunState): number => BALANCE.kettle.maxBatch + (hatAusbau(s, "kessel") ? A.kesselExtra : 0);
-export const brewMinutesOf = (s: RunState): number => Math.max(5, BALANCE.brewMinutes - A.werkbankMinuten * (Number(hatAusbau(s, "werkbank2")) + Number(hatAusbau(s, "werkbank3"))));
+export const brewMinutesOf = (s: RunState): number => Math.max(GRENZEN.brauMinuten, BALANCE.brewMinutes + plus(s, "brauMinuten") - A.werkbankMinuten * (Number(hatAusbau(s, "werkbank2")) + Number(hatAusbau(s, "werkbank3"))));
 export const probeMinutesOf = (s: RunState): number => Math.max(1, BALANCE.probeMinutes - (kann(s, "ruhigeHand") ? BALANCE.handgriffe.probeMinuten : 0));
 export const processTimeOf = (s: RunState): number => (hatAusbau(s, "sanduhr") ? A.sanduhrZeit : 1);
 export const deadlineExtra = (s: RunState): number => (hatAusbau(s, "pinnwand") ? A.pinnwandTage : 0);
-export const lawCoinsOf = (s: RunState): number => BALANCE.entdeckung.gesetzMuenzen + (hatAusbau(s, "schrein") ? A.schreinMuenzen : 0) + (kann(s, "schoenschrift") ? BALANCE.handgriffe.gesetzMuenzen : 0);
+export const lawCoinsOf = (s: RunState): number => BALANCE.entdeckung.gesetzMuenzen + (hatAusbau(s, "schrein") ? A.schreinMuenzen : 0) + (kann(s, "schoenschrift") ? BALANCE.handgriffe.gesetzMuenzen : 0) + plus(s, "gesetzMuenzen");
 export const sellExtra = (s: RunState): number => (hatAusbau(s, "truhe") ? A.truheMuenzen : 0);
-export const lebenPlus = (s: RunState): number => (hatAusbau(s, "bett") ? A.bettLeben : 0) + (kann(s, "dickeHaut") ? BALANCE.handgriffe.leben : 0);
+export const lebenPlus = (s: RunState): number => (hatAusbau(s, "bett") ? A.bettLeben : 0) + (kann(s, "dickeHaut") ? BALANCE.handgriffe.leben : 0) + plus(s, "leben");
 export const talkTrustExtra = (s: RunState): number => (hatAusbau(s, "bank") ? A.bankVertrauen : 0);

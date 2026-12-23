@@ -8,12 +8,16 @@ import { award, loadKnown, saveKnown } from "./game/knowledge-general.ts";
 import { App, type Game } from "./ui/app.ts";
 import { Ereignisse } from "./ui/ereignisse.ts";
 import { HANDGRIFFE, ladeWerk, nachtragen, speichereWerk } from "./game/handgriffe.ts";
+import { ladeChronik, siegelName, siegelVon } from "./game/chronik.ts";
+import { anbieten, wahlOffen } from "./game/lauf.ts";
+import { chronikNachtragen } from "./ui/neue-welt.ts";
 import { startWorld, type WorldView } from "./world/index.ts";
 import { ersterLauf, gelernt, Leitfaden, willkommen } from "./ui/leitfaden.ts";
 import { istNeu } from "./game/einfuehrung.ts";
 import { pruefeSchritte } from "./game/einstieg.ts";
 import { pruefeMeister } from "./game/meisterschritte.ts";
 import { Meldungen } from "./ui/meldungen.ts";
+import { nebelOf } from "./game/nebel.ts";
 import { titelbild } from "./ui/titel.ts";
 import "./ui/werkstatt-ui.css"; // layout of the skin, loaded after every module's own CSS
 import "./ui/grimoire.css"; // the grimoire look on top (leather, paper, ink) on the shared pixel grid
@@ -54,7 +58,11 @@ async function makeRun(content: ReturnType<typeof loadBrowserContent>, wunsch: s
   const seed = wunsch || freshSeed();
   const { world } = generateCheckedWorld(seed);
   loader.hidden = true;
-  return newRun(seed, content, { world, neuling: ersterLauf(), handgriffe: ladeWerk().kann });
+  const neuling = ersterLauf(), s = newRun(seed, content, { world, neuling, handgriffe: ladeWerk().kann });
+  // From the second run on the keeper chooses what is different this time (ui/neue-welt.ts); the first stays plain
+  const c = ladeChronik();
+  if (!neuling) wahlOffen(s, anbieten(seed, (id) => siegelVon(c, id), c.welten[0]?.umstaende));
+  return s;
 }
 
 async function boot() {
@@ -175,6 +183,12 @@ async function boot() {
   const handgriffe = () => {
     const neu = nachtragen(werk, g.s), stand = JSON.stringify(werk);
     if (stand !== werkStand) { werkStand = stand; speichereWerk(werk); }
+    // Side goals and finished runs go into the Chronik; the end of a run says the rest on its own page
+    const c = chronikNachtragen(g.s);
+    if (!g.s.lost && !nebelOf(g.s).erinnert) {
+      for (const k of c.siegel) melde(`Siegel: ${siegelName(k)}`, "win");
+      for (const x of c.offen) melde(`Neu offen: ${x}. Im Lehrbuch steht mehr.`, "win");
+    }
     for (const x of neu) melde(`Handgriff gelernt: ${x.name}. ${x.hilft}${x.ab === "naechste" ? " Ab der nächsten Welt." : ""}`, "win");
   };
   handgriffe();
@@ -218,6 +232,7 @@ async function boot() {
       leitfaden.markNeu(x.schritt.id);
       app.renderHud();
     }
+    ereignisse.wahl(app);
     if (!ereignisse.morgen()) ereignisse.dorf(dt, app);
     harvestAchievements();
     renderTimer += dt;
@@ -280,6 +295,7 @@ async function zweiteHaelfte() {
   let seit = 0;
   let last = performance.now();
   const tick = (now: number) => {
+    ereignisse.wahl(app);
     if (!ereignisse.morgen()) ereignisse.dorf(Math.min(1, (now - last) / 1000), app);
     last = now;
     ereignisse.ende();

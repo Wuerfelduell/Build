@@ -16,6 +16,7 @@ import { button, h } from "./dom.ts";
 import { tastenText } from "../koop/partner.ts";
 import type { Game } from "./app.ts";
 import { holzschnitt } from "./holzschnitt.ts";
+import { laufZeilen } from "./neue-welt.ts";
 
 const KEY_FOLDED = "lw-leitfaden-zu";
 const KEY_WELCOMED = "lw-willkommen";
@@ -75,7 +76,8 @@ export class Leitfaden {
     const sign = v.delta > 0 ? `+${v.delta}` : String(v.delta);
     const now = performance.now();
     for (const [id, until] of this.neu) if (until < now) { this.neu.delete(id); this.last = ""; }
-    const key = [this.folded, nacht, step.kurz, wetterMorgen(s), schritteErledigt(s).length, meisterErledigt(s).length, this.neu.size, step.id, step.ziel, step.tipp, v.delta, v.zungen, v.hausFaellt, s.fog, v.teile.join()].join("|");
+    const lauf = laufZeilen(s);
+    const key = [lauf.join(), this.folded, nacht, step.kurz, wetterMorgen(s), schritteErledigt(s).length, meisterErledigt(s).length, this.neu.size, step.id, step.ziel, step.tipp, v.delta, v.zungen, v.hausFaellt, s.fog, v.teile.join()].join("|");
     if (key === this.last) return;
     this.last = key;
     const danger = s.fog + Math.max(0, v.delta) >= BALANCE.fogLossLevel - 2;
@@ -89,6 +91,7 @@ export class Leitfaden {
       h("p", "lf-tipp", tastenText(ohneTasten(step.tipp))),
       nacht ? h("p", "lf-ring dim small", step.ziel) : "",
       nacht ? night : "",
+      ...lauf.map((x) => h("p", "lf-lauf", x)),
       this.schritte() ?? "",
       h("p", "lf-keys dim small", "H Hilfe · G Leitfaden · T Zeit schneller"),
     );
@@ -232,6 +235,7 @@ export function hilfe(g: Game) {
     "Draußen: Ein Anliegen mit Weg schickt dich durchs Tor. Bleib auf den Steinen, daneben wartet ein Kampf. Im Kampf wirfst du Fläschchen, Leertaste weicht aus, F pariert. Fliehen klappt spätestens beim zweiten Versuch.",
     "Zeichen lernen: Gib ein Fläschchen mit Zeichen einer Person, deren Leiden passen könnte. Wirkt es, weißt du, was das Zeichen bedeutet.",
     "Nebel: steigt jede Nacht um 1, mehr für abgelaufene Anliegen. Jede Laterne, die nachts hält, senkt ihn um 1. Halten genug, öffnet sich der nächste Ring.",
+    "Neue Welt: Ab der zweiten wählst du einen Umstand, der den Lauf verändert. Gewonnene Welten öffnen Prüfungen. Siegel dafür stehen im Lehrbuch in der Werkstatt.",
     "Der Leitfaden oben links sagt dir immer den nächsten sinnvollen Schritt. G klappt ihn ein.",
   ].filter((x) => !istNeu(g.s) || ERSTE_HILFE.some((w) => x.startsWith(w))).map(stichwort), "hilfe", "Schließen", () => { hilfeZu = null; });
 }

@@ -1,5 +1,6 @@
 // Eingabegrenze der vier Gäste. Nur die Bedienung kennt den Spielstand.
 // Ergebnisse sind Momentaufnahmen, nie veränderliche Verweise auf den Lauf.
+import { wesenLeben } from "../../src/game/umstand.ts";
 import type { GameContent } from "../../src/game/content.ts";
 import type { Heat, Process, Step } from "../../src/magic/types.ts";
 import { TUNING } from "../../src/magic/grammar/invariants.ts";
@@ -86,7 +87,7 @@ export function sicht(s: R.RunState, c: GameContent) {
     const start = grenze ? startGrenze(s) : startJourney(s, c, id);
     if (!start.ok || !s.journey) return null;
     const ring = grenze ? 4 : Math.min(s.journey.ring, s.ring);
-    const opts = { kompass: nebel.grenze === "kompass" };
+    const opts = { leben: wesenLeben(s), kompass: nebel.grenze === "kompass" };
     const kaempfe: string[] = [];
     let leben = lebenMax(s), mut = 0;
     function kampf(gegner: Creature) {
@@ -162,7 +163,7 @@ export function sicht(s: R.RunState, c: GameContent) {
       else zielBlatt(s, c, s.journey.destination);
     }
     if (ziel && pfad.lage === "folgt" && tritt.chance(patzer)) {
-      kampf(spawnCreature(s.world, ring, id + ":verfolgt", R.conditions(s), { kompass: nebel.grenze === "kompass" }));
+      kampf(spawnCreature(s.world, ring, id + ":verfolgt", R.conditions(s), { leben: wesenLeben(s), kompass: nebel.grenze === "kompass" }));
     }
     endJourney(s);
     gehen(35);
@@ -186,7 +187,7 @@ export function sicht(s: R.RunState, c: GameContent) {
     get quellen() { return { ...s.sources }; },
     get pflanzen() { return R.seedsForSale(s).map(m => m.id); },
     get beete() { return s.beds.map(b => b.material); },
-    get ziel() { return lampenNoetig(lampenRing(s)); },
+    get ziel() { return lampenNoetig(lampenRing(s), s); },
     get lichter() {
       return s.lamps.filter(l => l.ring === lampenRing(s)).map(l => ({ naechte: l.nightsLeft, hielt: l.lastNight }));
     },
