@@ -1,8 +1,11 @@
 // The walkable world: Letzthof by day and night, and the narrow fog path of an expedition.
 // Built after the pattern of Forge's WeltSzene (itself after Nebelakten's WorldScene), new and slim; lighting from
-// Nebelakten (licht.ts). Movement is tile collision without physics. Two players are supported (local co-op later:
-// player 2 walks with the arrow keys and interacts with Enter when the URL has ?koop).
+// Nebelakten (licht.ts). Movement is tile collision without physics. In co-op (docs/KOOP.md) each half of the screen has
+// its own scene with its own keeper; this one shows the other keeper when both are on the same map.
+import { Wegweiser } from "./wegweiser.ts";
+import { istNeu, nebensachen } from "../game/einfuehrung.ts";
 import { raster } from "../ui/raster.ts";
+import { FIGUR, HAELFTE, TASTE, eigene, partner } from "../koop/partner.ts";
 import Phaser from "phaser";
 import type { Game } from "../ui/app.ts";
 import type { App } from "../ui/app.ts";
@@ -18,6 +21,7 @@ import { station, usable } from "../game/stationen.ts";
 import { whereAt } from "../dorf/routine.ts";
 import { gabeWartet, gerufen, verdaechtig } from "../game/gespraech.ts";
 import { Plausch } from "./plausch.ts";
+import { Dorfszenen } from "./dorfszenen.ts";
 import type { Place } from "../dorf/vocab.ts";
 import { PfadLeben } from "./pfad-leben.ts";
 import { nebelName, wegOf } from "../game/wege.ts";
@@ -29,6 +33,9 @@ import { Leben } from "./leben.ts";
 import { Spuk } from "./spuk.ts";
 import { Augen, Bildrand, Dunst, Fundflug, GRAFIK, Hinweis, Irrlichter, NebelDecke, funken, rauch, staub, stimmungsTexturen } from "./stimmung.ts";
 import { brauchtHilfe } from "../game/folgen.ts";
+import { rang } from "../game/ausbau.ts";
+import { BLUETEN_JE, bluetenZahl, bodenStufe, knospe, lehrlingAufgabe, nass, pflanzen, reif, wuchsStufe } from "../game/garten.ts";
+import { blueteFarbe, bluetenTextur } from "./bluete.ts";
 import { KAMIN_WERKSTATT, STATION_BILD, hausBild, hausFuß, kaminOf, pfadAbstand, schattenDorf, bühneDorf, bühnePfad, bühneWerkstatt, figurOf, fundBild, hüterBild, merkmalBild, type Bild, type Bühne, type Richtung } from "./kunst-wahl.ts";
 
 const SPEED = 64; // world units per second
@@ -36,11 +43,11 @@ const REACH = 1.6 * TILE;
 
 type Controls = { up: string[]; down: string[]; left: string[]; right: string[]; use: string[] };
 const P1_KEYS: Controls = { up: ["W", "UP"], down: ["S", "DOWN"], left: ["A", "LEFT"], right: ["D", "RIGHT"], use: ["E"] };
-const P1_KOOP: Controls = { up: ["W"], down: ["S"], left: ["A"], right: ["D"], use: ["E"] };
-const P2_KEYS: Controls = { up: ["UP"], down: ["DOWN"], left: ["LEFT"], right: ["RIGHT"], use: ["ENTER"] };
+/** Which keeper this scene plays (the red one in the right half). */
+const FIGUR_NR = HAELFTE === 2 ? 2 : 1;
 
 type Player = { n: 1 | 2; sprite: Phaser.GameObjects.Image; dir: Richtung; step: number; keys: Record<keyof Controls, Phaser.Input.Keyboard.Key[]>; path: { x: number; y: number }[]; lastSafe: { x: number; y: number } };
-type Npc = { id: string; house: number; sprite: Phaser.GameObjects.Image; path: { x: number; y: number }[]; wait: number; home: Spot; does?: string; fig?: string; step?: number };
+type Npc = { id: string; house: number; sprite: Phaser.GameObjects.Image; path: { x: number; y: number }[]; wait: number; home: Spot; does?: string; fig?: string; step?: number; szene?: { x: number; y: number } };
 
 export type SceneHooks = {
   onSpot(spot: Spot, player: 1 | 2): void;
@@ -96,6 +103,8 @@ export class WeltSzene extends Phaser.Scene {
   /** The villager the keeper stands next to (not only their door), see nearSpot. */
   nearNpc: Npc | null = null;
   private plausch = new Plausch(this);
+  /** Villagers talking to each other near the keeper (dorfszenen.ts). */
+  private szenen = new Dorfszenen<Npc>(this, (satz) => { this.g.toast(satz, "voice"); partner()?.g.toast(satz, "voice"); this.g.save(); });
   /** Tile of the villager the keeper stands next to (the talk screen closes when the keeper walks away from there). */
   /** Whether this villager is out on the map (visible), not at home behind the door. */
   draussen(id: string): boolean { return !!this.npcs.find((n) => n.id === id)?.sprite.visible; }
@@ -107,9 +116,12 @@ export class WeltSzene extends Phaser.Scene {
   /** Village tiles the fog never takes (lanes to the lamp posts and the gate, see freieWege). */
   private kept = new Set<number>();
   /** How many villagers the village map was built for (a settler moving in rebuilds it). */
-  private builtFor = 0;
+  /** What the village was built for: people, beds, upgrades. Anything new rebuilds it. */
+  private builtFor = "";
+  private dorfStand() { const s = this.g.s; return [s.villagers.length, s.beds.length, (s.ausbau ?? []).length].join(); }
   /** Each bed's look when last drawn ("-" empty, else "<material>:<stage 1..5>"); reset on rebuild. */
   private beetStand: string[] | null = null;
+  private beetZusatz = "";
   /** Villagers already lost when last looked (null: look again after a rebuild, without effects). */
   private verloren: Set<string> | null = null;
   /** On-screen pad for player 1 (Game.move), added to the keys. */
@@ -123,12 +135,19 @@ export class WeltSzene extends Phaser.Scene {
   /** Ring and seed of the path on screen, to repaint a tile a fight cleared. */
   private pfadRing = 0;
   private pfadSeed = "";
+  /** Fog tiles cleared on the path on screen, so a second keeper arriving sees the same path. */
+  private geräumt: { x: number; y: number }[] = [];
+  /** Co-op: the other keeper, when on the same map, and since when this scene shows the village (who leads the villagers). */
+  private mit?: Phaser.GameObjects.Image;
+  private mitLicht?: Light;
+  private dorfSeit = 0;
   private wetter?: Wetter;
   /** Atmosphere (stimmung.ts): soft fog blanket, drifting mist, motes, ground mark, screen overlay. */
   private decke!: NebelDecke;
   private dunst!: Dunst;
   private irr!: Irrlichter;
   private hinweis!: Hinweis;
+  private wegweiser!: Wegweiser;
   private leben!: Leben;
   private augen!: Augen;
   private spuk!: Spuk;
@@ -160,6 +179,7 @@ export class WeltSzene extends Phaser.Scene {
     this.dunst = new Dunst(this);
     this.irr = new Irrlichter(this);
     this.hinweis = new Hinweis(this);
+    this.wegweiser = new Wegweiser(this);
     this.leben = new Leben(this);
     this.augen = new Augen(this);
     this.spuk = new Spuk(this);
@@ -200,6 +220,7 @@ export class WeltSzene extends Phaser.Scene {
 
   private build(k: Karte, bühne?: Bühne, boden?: { ring?: number; seed: string }) {
     this.karte = k;
+    this.szenen.weg();
     this.pfad?.weg();
     this.pfad = null;
     for (const o of this.props) o.destroy();
@@ -363,8 +384,8 @@ export class WeltSzene extends Phaser.Scene {
     const want = new Map<string, boolean>();
     for (const r of s.requests) if (r.status === "open") want.set(r.villager, (want.get(r.villager) ?? false) || (r.deadline !== null && r.deadline <= today));
     // A trust gift waiting (gespraech.ts): a "+" over people without a request
-    const asks = new Set(want.keys());
-    for (const v of s.villagers) if (!asks.has(v.id) && gabeWartet(s, v.id)) want.set(v.id, false);
+    const asks = new Set(want.keys()), auchDas = nebensachen(s);
+    if (auchDas) for (const v of s.villagers) if (!asks.has(v.id) && gabeWartet(s, v.id)) want.set(v.id, false);
     // Someone injured or without a roof the keeper can help today (folgen.ts): a red "+"
     const not = new Set(s.villagers.filter((v) => !v.lost && brauchtHilfe(s, v)).map((v) => v.id));
     for (const id of not) if (!want.has(id)) want.set(id, true);
@@ -374,14 +395,17 @@ export class WeltSzene extends Phaser.Scene {
     // Something odd going on right now that the keeper has not noticed yet: a "?"
     const odd = new Set<string>();
     for (const n of this.npcs) {
-      if (want.has(n.id)) continue;
+      if (!auchDas || want.has(n.id)) continue;
       const def = this.g.c.villagers.find((x) => x.id === n.id);
       // Out on the map, or at home doing it (then the "?" sits over the door: knock to see)
       if (def && verdaechtig(s, def) && (n.sprite.visible || whereAt(def, phase(s)).at === "haus")) { odd.add(n.id); want.set(n.id, false); }
     }
+    // Something to say to each other, a few steps further on: a quiet "…"
+    const reden = new Set([...this.szenen.hinweis].filter((id) => !want.has(id) && nebensachen(s)));
+    for (const id of reden) want.set(id, false);
     for (const [id, m] of this.marks) if (!want.has(id)) {
       // A request settled: the mark bursts into a few golden sparks instead of just vanishing
-      if (m.visible) funken(this, m.x, m.y - 4, 0xd9c56a, 10);
+      if (m.visible && m.text !== "…") funken(this, m.x, m.y - 4, 0xd9c56a, 10);
       m.destroy(); this.marks.delete(id);
     }
     for (const n of this.npcs) {
@@ -394,12 +418,12 @@ export class WeltSzene extends Phaser.Scene {
         m = this.add.text(0, 0, "!", { fontFamily: "\"Pixelify Sans\", Georgia, serif", fontStyle: "bold", fontSize: "10px", color: "#d9c56a", stroke: "#060907", strokeThickness: 3, resolution: 4 }).setOrigin(0.5, 1).setDepth(DEPTH.ui);
         this.marks.set(n.id, m);
       }
-      const zeichen = n.id === ruf ? "!" : asks.has(n.id) ? "!" : odd.has(n.id) ? "?" : "+";
-      const farbe = n.id === ruf ? "#b9c8ff" : not.has(n.id) && !asks.has(n.id) ? "#e0705f" : urgent ? "#e0705f" : asks.has(n.id) ? "#d9c56a" : odd.has(n.id) ? "#8aa89b" : "#a7e3a0";
+      const zeichen = n.id === ruf ? "!" : asks.has(n.id) ? "!" : odd.has(n.id) ? "?" : reden.has(n.id) ? "…" : "+";
+      const farbe = n.id === ruf ? "#b9c8ff" : not.has(n.id) && !asks.has(n.id) ? "#e0705f" : urgent ? "#e0705f" : asks.has(n.id) ? "#d9c56a" : odd.has(n.id) ? "#8aa89b" : reden.has(n.id) ? "#e8eedf" : "#a7e3a0";
       // A Text draws itself anew on every setColor: only when something changed
       if (m.text !== zeichen) m.setText(zeichen);
       if (m.style.color !== farbe) m.setColor(farbe);
-      m.setVisible(true);
+      m.setVisible(!this.szenen.redet(n.id));
       const bob = Math.sin(this.time.now / 300) * 1.2;
       if (n.sprite.visible) m.setPosition(n.sprite.x, n.sprite.y - n.sprite.displayHeight - 1 + bob);
       else m.setPosition((n.home.x + 0.5) * TILE, (n.home.y - 1) * TILE + bob);
@@ -409,29 +433,32 @@ export class WeltSzene extends Phaser.Scene {
   private makePlayers(at: { x: number; y: number }) {
     for (const p of this.players) p.sprite.destroy();
     this.players = [];
-    const koop = new URLSearchParams(location.search).has("koop");
     const kb = this.input.keyboard!;
     const keysOf = (c: Controls) => Object.fromEntries(Object.entries(c).map(([k, v]) => [k, v.map((name: string) => kb.addKey(name, false))])) as Player["keys"];
     const mk = (n: 1 | 2, tex: string, c: Controls, dx: number) => { // tex: placeholder key
       const x = (at.x + 0.5 + dx) * TILE, y = (at.y + 0.9) * TILE;
-      const key = this.bild({ a: "fig", f: hüterBild(n, "unten", null) }, tex);
+      const key = this.bild({ a: "fig", f: hüterBild(FIGUR_NR, "unten", null) }, tex);
       this.players.push({ n, dir: "unten", step: 0, sprite: this.add.image(x, y, key).setOrigin(0.5, 1).setScale(SCALE), keys: keysOf(c), path: [], lastSafe: { x: at.x, y: at.y } });
     };
-    mk(1, "hüter", koop ? P1_KOOP : P1_KEYS, 0);
-    if (koop) mk(2, "hüter2", P2_KEYS, 1);
+    // The red keeper starts beside the green one, not on top (on the path there is only the one tile)
+    const daneben = FIGUR_NR === 2 && this.mode !== "pfad" && !SOLID.has(tileAt(this.karte, at.x + 1, at.y)) && !this.inVillageFog(at.x + 1, at.y);
+    mk(1, FIGUR_NR === 2 ? "hüter2" : "hüter", P1_KEYS, daneben ? 0.85 : 0); // near enough to reach the same door
+    this.mit?.destroy();
+    this.mit = undefined;
     this.cameras.main.startFollow(this.players[0]!.sprite, true, 0.1, 0.1);
-    for (const p of this.players) this.lighting.add({ x: 0, y: 0, follow: p.sprite, offsetY: -10, radius: this.mode === "pfad" ? 78 : 54, intensity: 0.9, color: p.n === 1 ? 0xffc070 : 0xa8c8ff, glowAlpha: 0.18, flicker: 0.12, nacht: this.mode === "pfad" ? 0.35 : 1 });
+    for (const p of this.players) this.lighting.add({ x: 0, y: 0, follow: p.sprite, offsetY: -10, radius: this.mode === "pfad" ? 78 : 54, intensity: 0.9, color: FIGUR_NR === 1 ? 0xffc070 : 0xffa080, glowAlpha: 0.18, flicker: 0.12, nacht: this.mode === "pfad" ? 0.35 : 1 });
   }
 
   showDorf(at?: { x: number; y: number }) {
+    if (this.mode !== "dorf" || !this.dorfSeit) this.dorfSeit = Date.now();
     this.mode = "dorf";
     this.plausch.weg();
     const s = this.g.s;
-    const k = makeLetzthof(s.seed, s.villagers.length, s.beds.length);
-    this.builtFor = s.villagers.length;
+    const k = makeLetzthof(s.seed, s.villagers.length, s.beds.length, undefined, s.ausbau);
+    this.builtFor = this.dorfStand();
     this.verloren = null;
     this.beetStand = null;
-    this.build(k, this.kunst ? bühneDorf(k, s.seed) : undefined, { seed: s.seed });
+    this.build(k, this.kunst ? bühneDorf(k, s.seed, s.ausbau, rang(s)) : undefined, { seed: s.seed });
     if (this.kunst) this.baueFenster(k, s.seed);
     this.kept = freieWege(k);
     for (const sp of k.spots) {
@@ -444,6 +471,11 @@ export class WeltSzene extends Phaser.Scene {
       const daheim = () => this.fensterLicht.length === 0 ? !this.g.s.villagers.find((v) => v.house === sp.index && (v.lost || v.bau)) : this.fensterLicht.some((l) => l.visible && l.getData("fenster") === sp.index);
       if (sp.kind === "haus") { const f = hausFuß(sp); this.lighting.add({ x: f.px, y: f.py - 6, radius: 44, intensity: 0.75, color: 0xffa860, glowAlpha: 0.12, flicker: 0.05, nacht: 1, active: daheim }); }
       if (sp.kind === "werkstatt") for (const dx of [-34, 34]) this.lighting.add({ x: (sp.x + 0.5) * TILE + dx, y: sp.y * TILE - 6, radius: 48, intensity: 0.6, color: 0xffb860, glowAlpha: 0.14, flicker: 0.15, nacht: 1 });
+      // An open fog blossom lights its bed in its own colour, so it can be seen from across the village at night
+      if (sp.kind === "beet") {
+        const blume = (): number | null => { const s = this.g.s, b = s.beds[sp.index ?? 0]; return b?.material && reif(s, b) && knospe(s, b.material) === "offen" ? blueteFarbe(b.material) : null; };
+        const licht = this.lighting.add({ x: (sp.x + 1) * TILE, y: (sp.y + 2) * TILE, radius: 40, intensity: 0.45, color: 0xffffff, glowAlpha: 0.16, flicker: 0.08, nacht: 1, active: () => { const f = blume(); if (f !== null) licht.color = f; return f !== null; } });
+      }
       if (sp.kind === "kapelle") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 1) * TILE - 8, radius: 46, intensity: 0.6, color: 0xb0a0e0, glowAlpha: 0.1, flicker: 0.1, nacht: 1 });
     }
     s.villagers.forEach((v, i) => {
@@ -459,6 +491,7 @@ export class WeltSzene extends Phaser.Scene {
       if (sp.kind === "kraemer") this.label("Krämer", sp.x + 1, sp.y - 0.4);
       if (sp.kind === "kapelle") this.label("Kapelle", sp.x, sp.y - 4.6);
       if (sp.kind === "tor") this.label("Tor zum Nebel", sp.x, sp.y);
+      if (sp.kind === "station") this.label("Kompost", sp.x + 0.5, sp.y + 0.8, false, true, 3);
       if (sp.kind === "beet" && sp.index === 1) this.label("Garten", sp.x + 0.5, sp.y + 0.2);
       if (sp.kind === "laterne") this.label("Laterne", sp.x, sp.y - 0.9, false, true);
       if (sp.kind === "haus") {
@@ -502,13 +535,14 @@ export class WeltSzene extends Phaser.Scene {
   /** Inside the workshop: bench, fire, shelf and measuring table are places of their own. */
   showWerkstatt() {
     this.mode = "werkstatt";
-    const k = makeWerkstatt();
+    const s = this.g.s, blueten = bluetenZahl(s);
+    const k = makeWerkstatt(s.ausbau, Object.keys(s.garten?.geerntet ?? {}).length > 0);
     const ring = this.g.s.ring;
-    this.build(k, this.kunst ? bühneWerkstatt(k, (id) => usable(id, ring), this.g.s.instruments.length) : undefined);
+    this.build(k, this.kunst ? bühneWerkstatt(k, (id) => usable(id, ring), s.instruments.length, { ausbau: s.ausbau ?? [], kodex: s.codex.length / Math.max(1, s.world.laws.length), laternen: s.lamps.length, blueten, alleBlueten: blueten > 0 && blueten >= pflanzen(s).length * BLUETEN_JE }) : undefined);
     for (const img of this.props) {
       const id = img.getData("station") as string | undefined;
       const def = id ? STATION_BILD[id] : undefined;
-      if (def && def.an.length > 1 && usable(id as never, ring)) this.anim.push({ img, frames: def.an.map((f) => tex(this, { a: "werk", f })), ms: id === "feuer" ? 160 : 420 });
+      if (def && def.an.length > 1 && usable(id as never, ring) && !(id === "lehrlingspult" && lehrlingAufgabe(s) === "frei")) this.anim.push({ img, frames: def.an.map((f) => tex(this, { a: "werk", f })), ms: id === "feuer" ? 160 : 420 });
     }
     this.fogGfx?.destroy(); this.fogGfx = undefined;
     for (const p of this.fogPuffs) p.destroy();
@@ -519,6 +553,7 @@ export class WeltSzene extends Phaser.Scene {
       if (sp.station === "werkbank") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 0.6) * TILE, radius: 36, intensity: 0.7, color: 0x9fe0a8, glowAlpha: 0.25, flicker: 0.1 });
     }
     for (const sp of k.spots) {
+      if (sp.kind === "moebel") { this.label(sp.label, sp.x, sp.area!.y - 0.9, false, true, 3, 6); continue; }
       if (sp.kind !== "station" || !sp.station) continue;
       // Usable stations are always named; covered ones only when the keeper comes close
       const open = usable(sp.station, this.g.s.ring);
@@ -550,6 +585,7 @@ export class WeltSzene extends Phaser.Scene {
     this.mode = "pfad";
     const k = makePfad(seed, ring, task);
     this.pfadRing = ring; this.pfadSeed = seed;
+    this.geräumt = [];
     this.build(k, this.kunst ? bühnePfad(k, ring, destination) : undefined, { seed, ring });
     for (const sp of k.spots) {
       if (sp.kind === "fund") { const img = this.add.image((sp.x + 0.5) * TILE, (sp.y + 0.5) * TILE, this.bild(fundBild(seed, sp.index ?? 0, true), "fund")).setScale(SCALE).setDepth(1); img.setData("fund", sp.index); if (wegOf(this.g.s)?.funde.includes(sp.index ?? 0)) { if (this.kunst) img.setTexture(tex(this, fundBild(seed, sp.index ?? 0, false))); else img.setVisible(false); img.setData("taken", true); } this.spotSprites.push(img); }
@@ -569,6 +605,8 @@ export class WeltSzene extends Phaser.Scene {
       this.fogPuffs.push(img);
     }
     this.pfadNebel();
+    const o = this.mitAufKarte();
+    if (o) for (const t of o.geräumt) this.clearFog(t, false);
     this.makePlayers(k.start);
     if (wegOf(this.g.s)) this.pfad = new PfadLeben({
       scene: this, karte: k, s: this.g.s, lighting: this.lighting,
@@ -579,6 +617,8 @@ export class WeltSzene extends Phaser.Scene {
       begegnung: (sp) => this.hooks.onSpot(sp, 1),
       decke: (dauer) => this.pfadNebel(dauer),
       halt: () => { for (const p of this.players) p.path = []; },
+      mit: () => this.mitAufKarte()?.pfad ?? null,
+      folgt: HAELFTE === 2,
     });
     const grenze = seed.endsWith(":grenze");
     this.rand?.ort(grenze ? "Die Nebelgrenze" : "Der Pfad", grenze ? "Hier endet, was man noch weiß." : ["Am Dorfrand", "Erster Ring", "Zweiter Ring", "Dritter Ring", "Vierter Ring"][Math.max(0, Math.min(4, ring))]! + (this.pfad ? ` · ${this.pfad.name}` : ""));
@@ -664,6 +704,53 @@ export class WeltSzene extends Phaser.Scene {
     return !(x >= 0 && y >= 0 && x < this.karte.w && y < this.karte.h && this.kept.has(y * this.karte.w + x));
   }
 
+  // ---------- Co-op ----------
+
+  /** The other keeper's scene, if it shows the same map right now. */
+  private mitAufKarte(): WeltSzene | null {
+    const o = partner()?.szene();
+    return o && o.mode === this.mode && (this.mode !== "pfad" || o.pfadSeed === this.pfadSeed) ? o : null;
+  }
+
+  /** Draws the other keeper where they stand in their own scene, with their lamp. */
+  private zeigeMit() {
+    const o = this.mitAufKarte()?.players[0]?.sprite;
+    if (!o?.scene) {
+      this.mit?.setVisible(false);
+      if (this.mitLicht) { this.lighting.remove(this.mitLicht); this.mitLicht = undefined; }
+      return;
+    }
+    // Texture keys are per game; the frame's name ("k:fig:<name>") is what both share
+    const f = /^k:fig:(.+)$/.exec(o.texture.key)?.[1];
+    const key = f ? tex(this, { a: "fig", f }) : FIGUR_NR === 1 ? "hüter2" : "hüter";
+    this.mit ??= this.add.image(0, 0, key).setOrigin(0.5, 1);
+    this.mit.setTexture(key).setVisible(true).setPosition(o.x, o.y).setScale(o.scaleX, o.scaleY).setFlipX(o.flipX).setDepth(o.y);
+    // A map change clears all lights; a fresh sprite then brings its light back
+    if (!this.mitLicht || this.mitLicht.follow !== this.mit) this.mitLicht = this.lighting.add({ x: 0, y: 0, follow: this.mit, offsetY: -10, radius: this.mode === "pfad" ? 78 : 54, intensity: 0.9, color: FIGUR_NR === 1 ? 0xffa080 : 0xffc070, glowAlpha: 0.18, flicker: 0.12, nacht: this.mode === "pfad" ? 0.35 : 1 });
+  }
+
+  /** The other half's village, if that one moves the people (null: this one does). */
+  private fuehrt(): WeltSzene | null {
+    const o = HAELFTE && this.mode === "dorf" ? this.mitAufKarte() : null;
+    return !o || o.dorfSeit > this.dorfSeit || (o.dorfSeit === this.dorfSeit && HAELFTE === 1) ? null : o;
+  }
+
+  /** Both halves must show the same villagers in the same place: whoever has been in the village longer moves them. */
+  private folgeLeuten(): boolean {
+    const o = this.fuehrt();
+    if (!o) return false;
+    for (const n of this.npcs) {
+      const v = o.npcs.find((x) => x.id === n.id);
+      if (!v?.sprite.scene) continue;
+      const f = /^k:fig:(.+)$/.exec(v.sprite.texture.key)?.[1];
+      if (f) n.sprite.setTexture(tex(this, { a: "fig", f }));
+      n.sprite.setPosition(v.sprite.x, v.sprite.y).setScale(v.sprite.scaleX, v.sprite.scaleY).setFlipX(v.sprite.flipX).setVisible(v.sprite.visible).setDepth(v.sprite.y);
+      n.does = v.does;
+      n.path = [];
+    }
+    return true;
+  }
+
   // ---------- Per frame ----------
 
   update(time: number, delta: number) {
@@ -672,15 +759,18 @@ export class WeltSzene extends Phaser.Scene {
     const blocked = this.hooks.blocking() || this.g.s.lost || this.biss;
     if (!blocked) for (const p of this.players) this.movePlayer(p, dt);
     for (const p of this.players) p.sprite.setDepth(p.sprite.y);
+    if (HAELFTE) this.zeigeMit();
     const erster = this.players[0];
-    if (!blocked && !this.g.paused && this.pfad && erster) this.pfad.update(dt, { x: erster.sprite.x, y: erster.sprite.y });
-    if (this.mode === "dorf" && this.builtFor !== s.villagers.length && this.players[0]) {
+    // Co-op: the path's dangers hold still for both while either one fights or reads, like the clock
+    const haelt = !!HAELFTE && (this.g.halte > 0 || !!partner()?.kaempft());
+    if (!blocked && !haelt && !this.g.paused && this.pfad && erster) this.pfad.update(dt, { x: erster.sprite.x, y: erster.sprite.y });
+    if (this.mode === "dorf" && this.builtFor !== this.dorfStand() && this.players[0]) {
       // Someone moved in (settler on ring open): rebuild the village with one more house, keep the keeper where they stand
       this.showDorf(this.feet(this.players[0]));
     }
     if (this.mode === "dorf") {
       this.drawFog();
-      this.updateNpcs(dt);
+      if (!HAELFTE || !this.folgeLeuten()) this.updateNpcs(dt);
       this.updateLamps();
       this.updateHaeuser();
       this.updateWetterBoden();
@@ -711,7 +801,20 @@ export class WeltSzene extends Phaser.Scene {
     if (this.mode === "dorf") this.leben.update(time, dt, this.players[0] ? { x: this.players[0].sprite.x, y: this.players[0].sprite.y } : null, this.lighting.lage.grad);
     this.updateLabels();
     if (this.mode === "dorf") this.updateMarks();
-    if (this.mode === "dorf") this.plausch.update(time, this.g.s, this.g.c, this.npcs, this.players[0] ? { x: this.players[0].sprite.x, y: this.players[0].sprite.y } : null, this.hooks.blocking());
+    if (this.mode === "dorf") {
+      const hier = this.players[0] ? { x: this.players[0].sprite.x, y: this.players[0].sprite.y } : null;
+      const still = this.hooks.blocking() || this.g.paused || s.lost || this.app.isOpen();
+      const o = this.fuehrt();
+      if (o) this.szenen.folge(o.szenen, this.npcs, still);
+      else {
+        // Co-op: people talk when either keeper is near and free to listen
+        const p = partner(), mit = p && this.mitAufKarte(), pos = mit?.players[0]?.sprite;
+        const da = p && pos && !p.kaempft() && !p.app.isOpen() ? { x: pos.x, y: pos.y } : null;
+        const steht = this.hooks.blocking() || this.g.paused || !!s.lost || (!!HAELFTE && this.g.halte > 0);
+        this.szenen.update(dt, s, this.g.c, this.dorfwege, [still ? null : hier, da].filter((x) => !!x), steht, still);
+      }
+      this.plausch.update(time, s, this.g.c, this.npcs, hier, this.hooks.blocking() || this.szenen.laeuft);
+    }
     else this.plausch.weg();
     this.updatePrompt();
   }
@@ -748,7 +851,7 @@ export class WeltSzene extends Phaser.Scene {
     if (!walking && this.time.now < this.gesteBis) return;
     this.gesteBis = 0;
     p.step = walking ? p.step + dt * 7 : 0;
-    p.sprite.setTexture(tex(this, { a: "fig", f: hüterBild(p.n, p.dir, walking ? Math.floor(p.step) : null) }));
+    p.sprite.setTexture(tex(this, { a: "fig", f: hüterBild(FIGUR_NR, p.dir, walking ? Math.floor(p.step) : null) }));
     // Standing still the keeper breathes (a hair taller and back, feet stay put)
     p.sprite.setScale(SCALE, walking ? SCALE : SCALE * (1 + 0.018 * Math.max(0, Math.sin(this.time.now * 0.0021 + p.n))));
   }
@@ -814,7 +917,7 @@ export class WeltSzene extends Phaser.Scene {
     if (!this.kunst || p.n !== 1) return;
     const art = sp.kind === "beet" ? "saeen" : sp.kind === "laterne" ? "anzuenden" : sp.kind === "brunnen" || sp.kind === "fund" ? "sammeln" : sp.kind === "station" && sp.station && usable(sp.station, this.g.s.ring) ? "brauen" : null;
     if (!art) return;
-    const frames = [1, 2, 3].map((n) => tex(this, { a: "fig", f: `hueter_${art}_0${n}` })).filter((k) => k !== "__MISSING");
+    const frames = [1, 2, 3].map((n) => tex(this, { a: "fig", f: `${FIGUR}_${art}_0${n}` })).filter((k) => k !== "__MISSING");
     if (!frames.length) return;
     this.gesteBis = this.time.now + frames.length * 140 + 160;
     frames.forEach((f, i) => this.time.delayedCall(i * 140, () => { if (p.sprite.scene && this.time.now < this.gesteBis) p.sprite.setTexture(f); }));
@@ -841,7 +944,8 @@ export class WeltSzene extends Phaser.Scene {
     this.nearNpc = null;
     for (const n of this.npcs) {
       if (!n.sprite.visible) continue;
-      const d = Math.hypot(n.sprite.x - p.sprite.x, n.sprite.y - p.sprite.y);
+      // Somebody passing by does not take the door or the post from a keeper who stands right at it
+      const d = Math.hypot(n.sprite.x - p.sprite.x, n.sprite.y - p.sprite.y) + (best && best.kind !== "haus" && n !== this.nearNpc ? 6 : 0);
       if (d < bd) { bd = d; best = n.home; this.nearNpc = n; }
     }
     if (this.nearNpc && best !== this.nearNpc.home) this.nearNpc = null;
@@ -866,7 +970,8 @@ export class WeltSzene extends Phaser.Scene {
     return c;
   }
 
-  takeFund(index: number) {
+  takeFund(index: number, beide = true) {
+    if (beide) this.mitAufKarte()?.takeFund(index, false);
     for (const o of this.spotSprites) {
       const img = o as Phaser.GameObjects.Image;
       if (img.getData?.("fund") !== index) continue;
@@ -877,8 +982,10 @@ export class WeltSzene extends Phaser.Scene {
     }
   }
 
-  clearFog(tile: { x: number; y: number }) {
+  clearFog(tile: { x: number; y: number }, beide = true) {
     const k = this.karte;
+    this.geräumt.push(tile);
+    if (beide) this.mitAufKarte()?.clearFog(tile, false);
     k.tiles[tile.y * k.w + tile.x] = T.pfad;
     const c = (this.ground!.texture.getSourceImage() as HTMLCanvasElement).getContext("2d")!;
     if (this.bodenArt) {
@@ -898,6 +1005,15 @@ export class WeltSzene extends Phaser.Scene {
     p.path = [];
   }
 
+  /** Puts the keeper on a tile of the path (a fight goes on after a reload), if one can stand there. */
+  stelle(at: { x: number; y: number }) {
+    const p = this.players[0], t = tileAt(this.karte, at.x, at.y);
+    if (!p || (t !== T.pfad && t !== T.ziel)) return;
+    p.sprite.setPosition((at.x + 0.5) * TILE, (at.y + 0.9) * TILE);
+    p.lastSafe = { x: at.x, y: at.y };
+    p.path = [];
+  }
+
   private updatePrompt() {
     const p = this.players[0];
     if (p) this.app.leftStation(this.feet(p));
@@ -914,7 +1030,7 @@ export class WeltSzene extends Phaser.Scene {
       const def = this.nearNpc && this.g.c.villagers.find((x) => x.id === this.nearNpc!.id);
       if (def && verdaechtig(this.g.s, def)) label += " (?)";
     }
-    this.prompt.textContent = `E: ${label}`;
+    this.prompt.textContent = `${TASTE.ja}: ${label}`;
     this.prompt.hidden = false;
   }
 
@@ -962,10 +1078,30 @@ export class WeltSzene extends Phaser.Scene {
     }
   }
 
-  /** Mist, motes, the ground mark and the screen rim, every frame. */
+  /** Where the guide's next step happens on this map: the place itself, or the door that leads there. */
+  private schrittOrt(): { x: number; y: number; hoch: number } | null {
+    const ort = this.g.schrittOrt, p = this.players[0];
+    if (!ort || !p || !istNeu(this.g.s) || this.mode === "pfad" || this.hooks.blocking()) return null;
+    const drinnen = "station" in ort || ("platz" in ort && ort.platz === "werkstatt");
+    const an = (sp: Spot | undefined, hoch: number) => sp ? { x: (sp.x + 0.5) * TILE, y: (sp.y + 0.6) * TILE, hoch } : null;
+    if (this.mode === "werkstatt") return an(this.karte.spots.find((x) => drinnen ? x.station === ("station" in ort ? ort.station : "werkbank") : x.kind === "ausgang"), drinnen ? 34 : 22);
+    if (drinnen) return an(this.karte.spots.find((x) => x.kind === "werkstatt"), 40);
+    if ("person" in ort) {
+      const n = this.npcs.find((x) => x.id === ort.person);
+      return !n ? null : n.sprite.visible ? { x: n.sprite.x, y: n.sprite.y, hoch: n.sprite.displayHeight + 16 } : an(n.home, 40);
+    }
+    if (!("platz" in ort)) return null;
+    // The nearest of its kind; lamp posts that already burn need nothing
+    const da = this.karte.spots.filter((x) => x.kind === ort.platz && !(ort.platz === "laterne" && (this.g.s.lamps[x.index ?? -1]?.nightsLeft ?? 0) > 0));
+    const d = (x: Spot) => Math.hypot((x.x + 0.5) * TILE - p.sprite.x, (x.y + 0.6) * TILE - p.sprite.y);
+    return an(da.sort((a, b) => d(a) - d(b))[0], ort.platz === "laterne" ? 40 : 26);
+  }
+
   /** Gains (stock, coins, potions) rise over the keeper's head. */
   private fundflug(time: number, s: RunState) {
     if (!this.fund) return;
+    // Co-op: what the other keeper just gained rises over their head, not over this one
+    if (HAELFTE && (partner()?.letzteTat ?? 0) > (eigene()?.letzteTat ?? 0)) this.fund.vergiss();
     if (this.fundStand !== s) { this.fundStand = s; this.fund.vergiss(); }
     const jetzt = new Map(Object.entries(s.stock));
     jetzt.set("@muenzen", s.coins);
@@ -980,6 +1116,7 @@ export class WeltSzene extends Phaser.Scene {
     });
   }
 
+  /** Mist, motes, the ground mark and the screen rim, every frame. */
   private stimmung(time: number, dt: number) {
     const s = this.g.s, nacht = this.lighting.lage.grad, p = this.players[0];
     // Until the player chooses: measure the frame rate a while, and go simple once if it stays low
@@ -1012,6 +1149,7 @@ export class WeltSzene extends Phaser.Scene {
     this.irr.update(time, dt, this.mode, nacht, p ? { x: p.sprite.x, y: p.sprite.y } : undefined);
     const sp = p && !this.hooks.blocking() ? this.nearSpot(p) : null;
     this.hinweis.zeige(sp ? (this.nearNpc ? { x: this.nearNpc.sprite.x, y: this.nearNpc.sprite.y } : { x: (sp.x + 0.5) * TILE, y: (sp.y + 0.85) * TILE }) : null, time);
+    this.wegweiser.zeige(this.schrittOrt(), p ? { x: p.sprite.x, y: p.sprite.y } : null, time);
     let nah = 0;
     if (this.mode === "dorf" && p) {
       const k = this.karte, f = this.feet(p);
@@ -1062,6 +1200,22 @@ export class WeltSzene extends Phaser.Scene {
     return null;
   }
 
+  /** The map as the scenes between villagers see it. */
+  private get dorfwege() {
+    const k = this.karte, passable = (t: number, x: number, y: number) => !SOLID.has(t) && !this.inVillageFog(x, y);
+    return {
+      leute: this.npcs,
+      ort: (n: Npc, place: Place) => this.placeTile(n, place),
+      weg: (n: Npc, nach: { x: number; y: number }) => {
+        const at = { x: Math.floor(n.sprite.x / TILE), y: Math.floor((n.sprite.y - 3) / TILE) };
+        if (at.x === nach.x && at.y === nach.y) return 0;
+        const w = findPath(k, at, nach, passable).length;
+        return w ? w : null;
+      },
+      frei: (p: { x: number; y: number }) => p.x > 0 && p.y > 0 && p.x < k.w && p.y < k.h && passable(tileAt(k, p.x, p.y), p.x, p.y),
+    };
+  }
+
   /** Villagers follow their routine (content field `routine`): at each time of day they walk to their place. */
   private updateNpcs(dt: number) {
     const s = this.g.s, ph = phase(s), k = this.karte;
@@ -1073,13 +1227,13 @@ export class WeltSzene extends Phaser.Scene {
       // Called by the fog tonight (gespraech.ts nachtRuf): asleep on the way to a lamp post at the edge
       const step = gerufen(s, n.id) ? { at: "rand" as Place, does: "schläft im Gehen" } : v.wunde ? { at: "haus" as Place, does: "ruht sich aus" } : def ? whereAt(def, ph) : { at: "haus" as Place, does: "" };
       const target = this.placeTile(n, step.at);
-      const goal = target ?? { x: n.home.x, y: n.home.y };
+      const goal = n.szene ?? target ?? { x: n.home.x, y: n.home.y };
       if (!n.path.length) {
         n.wait -= dt;
         if (n.wait <= 0) {
           n.wait = 2 + Math.random() * 3;
           const at = { x: Math.floor(n.sprite.x / TILE), y: Math.floor((n.sprite.y - 3) / TILE) };
-          if (Math.hypot(at.x - goal.x, at.y - goal.y) > 1) n.path = findPath(k, at, goal, passable);
+          if (Math.hypot(at.x - goal.x, at.y - goal.y) > (n.szene ? 0 : 1)) n.path = findPath(k, at, goal, passable);
         }
       } else {
         const wp = n.path[0]!;
@@ -1092,7 +1246,7 @@ export class WeltSzene extends Phaser.Scene {
       n.does = step.does;
       const atHome = Math.hypot(n.sprite.x - (n.home.x + 0.5) * TILE, n.sprite.y - (n.home.y + 0.8) * TILE) < 3;
       // At home or out of sight ("unterwegs"): indoors, not on the map
-      n.sprite.setVisible(!(atHome && (step.at === "haus" || step.at === "unterwegs")));
+      n.sprite.setVisible(!!n.szene || !(atHome && (step.at === "haus" || step.at === "unterwegs")));
       n.sprite.setDepth(n.sprite.y);
     }
   }
@@ -1125,23 +1279,29 @@ export class WeltSzene extends Phaser.Scene {
   /** The beds show what grows in them: sown earth, sprouts, and a glint when it is ripe. */
   private updateBeete() {
     if (!this.kunst) return;
-    const s = this.g.s, heute = day(s);
+    const s = this.g.s;
     // Each bed: "-" empty, else "<material>:<stage>" with stage 1..4 while it grows (by the hour) and 5 when ripe
-    const stand = s.beds.map((b) => {
-      if (!b.material) return "-";
-      if (heute - b.planted >= BALANCE.growDays) return `${b.material}:5`;
-      const alter = s.time / 600 + 1 - b.planted;
-      return `${b.material}:${Math.max(1, Math.min(4, 1 + Math.floor((alter / BALANCE.growDays) * 4)))}`;
-    });
+    const stand = s.beds.map((b) => (b.material ? `${b.material}:${wuchsStufe(s, b)}` : "-"));
     const alt = this.beetStand;
     const spots = this.karte.spots.filter((sp) => sp.kind === "beet");
-    if (!alt || stand.join() !== alt.join()) {
+    // Soil, water and blossoms change the picture too, without the puff of earth
+    const zusatz = s.beds.map((b) => `${bodenStufe(b)}${nass(s, b) ? "n" : ""}${b.material && reif(s, b) ? knospe(s, b.material) : ""}`).join();
+    if (!alt || stand.join() !== alt.join() || zusatz !== this.beetZusatz) {
       this.beetStand = stand;
+      this.beetZusatz = zusatz;
       for (const o of this.spotSprites.filter((o) => (o as Phaser.GameObjects.Image).getData?.("beet") !== undefined)) o.destroy();
       this.spotSprites = this.spotSprites.filter((o) => o.active);
       spots.forEach((sp) => {
         const st = stand[sp.index ?? 0] ?? "-", was = alt?.[sp.index ?? 0];
         const x0 = sp.x * TILE, y0 = (sp.y + 1) * TILE;
+        // Better soil is darker, watered soil darker and cooler
+        const bed = s.beds[sp.index ?? 0]!, tief = (farbe: number, a: number) => {
+          const r = this.add.image(x0, y0, "__WHITE").setOrigin(0).setDisplaySize(2 * TILE, 2 * TILE).setTint(farbe).setAlpha(a).setDepth(0.6);
+          r.setData("beet", sp.index); this.spotSprites.push(r);
+        };
+        if (bodenStufe(bed)) tief(0x120905, 0.17 * bodenStufe(bed));
+        if (nass(s, bed)) tief(0x0c1c2e, 0.34);
+        if (bed.material && reif(s, bed)) this.bluete(bed.material, x0, y0, sp.index ?? 0);
         if (st !== "-") for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) {
           const put = (f: string, depth: number) => { const img = this.add.image(x0 + dx * TILE, y0 + dy * TILE, tex(this, { a: "dorf", f })).setOrigin(0).setScale(SCALE).setDepth(depth); img.setData("beet", sp.index); this.spotSprites.push(img); return img; };
           put("beet_besaet", 0.5);
@@ -1159,9 +1319,24 @@ export class WeltSzene extends Phaser.Scene {
     }
     // Ripe beds glint now and then, so the keeper sees from afar that there is something to harvest
     if (Math.random() < 0.02) {
-      const reif = spots.filter((sp) => stand[sp.index ?? 0]?.endsWith(":5"));
-      const sp = reif[Math.floor(Math.random() * reif.length)];
-      if (sp) funken(this, sp.x * TILE + Phaser.Math.Between(2, 30), (sp.y + 1) * TILE + Phaser.Math.Between(2, 28), 0xe6d27a, 3);
+      const fertig = spots.filter((sp) => stand[sp.index ?? 0]?.endsWith(":5"));
+      const sp = fertig[Math.floor(Math.random() * fertig.length)];
+      const bed = sp && s.beds[sp.index ?? 0], blume = bed?.material && reif(s, bed) && knospe(s, bed.material) === "offen" ? blueteFarbe(bed.material) : null;
+      if (sp && blume !== null) funken(this, (sp.x + 1) * TILE, (sp.y + 2) * TILE - 4, blume, 8);
+      else if (sp) funken(this, sp.x * TILE + Phaser.Math.Between(2, 30), (sp.y + 1) * TILE + Phaser.Math.Between(2, 28), 0xe6d27a, 3);
+    }
+  }
+
+  /** The fog blossom of a ripe plant: a shut bud, a bud that stirs, or open and glowing. A plant that has given all its blossoms keeps blooming quietly. */
+  private bluete(material: string, x0: number, y0: number, bett: number) {
+    const k = knospe(this.g.s, material), offen = k === "offen" || k === "gezogen";
+    const key = bluetenTextur(this, material, offen);
+    for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) {
+      if (!offen && (dx + dy) % 2) continue;
+      const img = this.add.image(x0 + (dx + 0.5) * TILE, y0 + (dy + 0.5) * TILE - 5, key).setScale(SCALE).setDepth(y0 + dy * TILE + TILE + 0.1);
+      img.setData("beet", bett); this.spotSprites.push(img);
+      if (k === "regt sich") this.tweens.add({ targets: img, angle: { from: -14, to: 14 }, duration: 420, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
+      if (k === "offen") this.tweens.add({ targets: img, scale: { from: SCALE, to: SCALE * 1.25 }, duration: 900, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
     }
   }
 

@@ -26,6 +26,9 @@ export type PfadWelt = {
   decke(dauer: number): void;
   /** Stop walking to a clicked place (the keeper listens). */
   halt(): void;
+  /** Co-op: the same path in the other half, while the other keeper walks it too, and whether this half follows its clock. */
+  mit(): PfadLeben | null;
+  folgt: boolean;
 };
 
 type Band = { kacheln: readonly Kachel[]; bilder: Phaser.GameObjects.Image[]; t: number; zu: boolean };
@@ -86,6 +89,8 @@ export class PfadLeben {
       const bilder = kacheln.flatMap((p, j) => [0, 1].map((m) => this.merke(scene.add.image((p.x + 0.5 + (m - 0.5) * 1.6) * TILE, (p.y + 0.5) * TILE, ballen(i + j + m)).setAlpha(0).setDepth(DEPTH.fog + 1))));
       this.baender.push({ kacheln, bilder, t: WEGE.schwaden.offen * (0.4 + 0.6 * Math.random()), zu: false });
     });
+    const mit = w.mit();
+    if (mit) this.gleiche(mit);
     scene.time.delayedCall(1500, () => { if (this.ruf.isConnected) w.toast(auftakt(this.lage).text, "fog"); });
   }
 
@@ -119,9 +124,29 @@ export class PfadLeben {
     } else if (offen) lighting.add({ x, y: y - 6, radius: 26, intensity: 0.6, color: 0xb8d8c8, glowAlpha: 0.22, flicker: 0.3, active: () => slotOffen(this.w.s, slot) });
   }
 
+  // ---------- Two keepers on one path (co-op, docs/KOOP.md): each half draws it, both see the same fog ----------
+
+  /** Takes over the other half's drifting fog and chase. */
+  private gleiche(mit: PfadLeben) {
+    this.baender.forEach((b, i) => { const v = mit.baender[i]; if (v) { b.t = v.t; if (b.zu !== v.zu) this.schalte(b, v.zu); } });
+    if (!mit.front) return;
+    this.front ??= { weite: mit.front.weite, warte: mit.front.warte, schwaden: new Map(), gemalt: 0 };
+    this.front.weite = mit.front.weite;
+  }
+
+  private schalte(b: Band, zu: boolean) {
+    const k = this.w.karte;
+    b.zu = zu;
+    for (const p of b.kacheln) k.tiles[p.y * k.w + p.x] = zu ? T.nebel : T.pfad;
+  }
+
   /** The keeper has met this one: people walk off into the fog, things stay behind. */
-  erledigt(sp: Spot) {
+  erledigt(sp: Spot, beide = true) {
     const { scene } = this.w;
+    if (beide) {
+      const mit = this.w.mit(), dort = mit?.w.karte.spots.find((x) => x.kind === "begegnung" && x.art === sp.art && x.index === sp.index);
+      if (dort) mit!.erledigt(dort, false);
+    }
     const b = begegnungAn(this.w.s, { art: sp.art!, index: sp.index! });
     const img = this.leute.get(sp);
     if (img?.scene) {
@@ -130,7 +155,7 @@ export class PfadLeben {
       scene.tweens.add({ targets: img, alpha: mensch ? 0 : 0.55, duration: 1400 });
     }
     for (const o of this.dinge) if (o.scene && o.getData("licht") === sp) { scene.tweens.killTweensOf(o); scene.tweens.add({ targets: o, alpha: 0, duration: 500 }); }
-    if (this.front) this.weiche(this.zuletzt ? this.kachel(this.zuletzt) : this.w.karte.start);
+    if (beide && this.front) this.weiche(this.zuletzt ? this.kachel(this.zuletzt) : this.w.karte.start);
   }
 
   private kachel(p: { x: number; y: number }): Kachel { return { x: Math.floor(p.x / TILE), y: Math.floor((p.y - 3) / TILE) }; }
@@ -140,7 +165,8 @@ export class PfadLeben {
   }
 
   /** The destination is done: on some paths something now comes after the keeper. */
-  rueckweg() {
+  rueckweg(beide = true) {
+    if (beide) this.w.mit()?.rueckweg(false);
     if (this.lage.lage !== "folgt" || this.front) return;
     const ziel = this.w.karte.spots.find((x) => x.kind === "ziel")!;
     this.front = { weite: this.weite[ziel.y * this.w.karte.w + ziel.x]! + WEGE.folgt.vorsprung, warte: WEGE.folgt.wartet, schwaden: new Map(), gemalt: 0 };
@@ -162,6 +188,8 @@ export class PfadLeben {
       this.w.begegnung(sp);
       return;
     }
+    const mit = this.w.folgt ? this.w.mit() : null;
+    if (mit) this.gleiche(mit);
     if (this.lage.lage === "horchen") this.horchen(dt, bewegt, hier);
     if (this.baender.length) this.wehen(dt, hier);
     if (this.front) this.folgen(dt, hier);
@@ -218,16 +246,17 @@ export class PfadLeben {
   // ---------- The fog drifts over the stones ----------
 
   private wehen(dt: number, hier: Kachel) {
-    const S = WEGE.schwaden, k = this.w.karte;
+    const S = WEGE.schwaden;
     for (const b of this.baender) {
       b.t -= dt;
       const nah = !b.zu && b.t < S.warnung;
       const soll = b.zu ? 0.95 : nah ? 0.25 + 0.45 * (1 - b.t / S.warnung) : 0.06;
       b.bilder.forEach((img, i) => { img.setAlpha(img.alpha + (soll - img.alpha) * Math.min(1, dt * 7)); img.setScale(0.7 + 0.3 * img.alpha + 0.03 * Math.sin(b.t * 3 + i)); });
       if (b.t > 0) continue;
-      b.zu = !b.zu;
+      this.schalte(b, !b.zu);
       b.t = b.zu ? S.zu : S.offen;
-      for (const p of b.kacheln) k.tiles[p.y * k.w + p.x] = b.zu ? T.nebel : T.pfad;
+    }
+    for (const b of this.baender) {
       if (b.zu && b.kacheln.some((p) => gleich(p, hier))) { this.w.toast(WEGE_TEXT.schwadeZu, "danger"); this.w.ueberfall(hier); return; }
     }
   }
@@ -255,24 +284,32 @@ export class PfadLeben {
 
   /** The chase falls back behind the keeper, and the stones between them hold again. */
   private weiche(hier: Kachel) {
-    const f = this.front, k = this.w.karte;
+    const f = this.front;
     if (!f || f.warte > 0) return;
-    f.weite = Math.max(f.weite, Math.max(0, this.weite[hier.y * k.w + hier.x] ?? 0) + WEGE.folgt.zurueck);
+    const weite = Math.max(f.weite, Math.max(0, this.weite[hier.y * this.w.karte.w + hier.x] ?? 0) + WEGE.folgt.zurueck);
+    this.zurueck(weite);
+    this.w.mit()?.zurueck(weite);
+  }
+
+  private zurueck(weite: number) {
+    const f = this.front, k = this.w.karte;
+    if (!f) return;
+    f.weite = weite;
     const ziel = k.spots.find((x) => x.kind === "ziel")!;
     for (const [i, img] of f.schwaden) if (this.weite[i]! <= f.weite) { k.tiles[i] = i === (ziel.y - 1) * k.w + ziel.x ? T.ziel : T.pfad; img.destroy(); f.schwaden.delete(i); }
     this.w.decke(500);
   }
 
   /** After a fight at a tile: whatever came is driven off, or at least keeps its distance for a while. */
-  nachKampf(at: Kachel, gewonnen: boolean) {
-    const k = this.w.karte;
+  nachKampf(at: Kachel, gewonnen: boolean, beide = true) {
+    if (beide) this.w.mit()?.nachKampf(at, gewonnen, false);
     for (const b of this.baender) if (b.kacheln.some((p) => gleich(p, at))) {
-      for (const p of b.kacheln) k.tiles[p.y * k.w + p.x] = T.pfad;
-      b.zu = false;
+      this.schalte(b, false);
       // Won: this band never closes again
       b.t = gewonnen ? Infinity : WEGE.schwaden.offen;
       if (gewonnen) for (const img of b.bilder) img.setVisible(false);
     }
+    if (!beide) return;
     this.weiche(this.zuletzt ? this.kachel(this.zuletzt) : at);
     this.zuletzt = null;
   }

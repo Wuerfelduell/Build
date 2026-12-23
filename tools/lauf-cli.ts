@@ -3,9 +3,11 @@
 // fights, visits the fog wall after the compass). It measures pacing, not difficulty for a human: on which day each
 // ring opens, whether the border can be held, where fuel or coins run out.
 //   npm run lauf -- [seed=BOT-1] [maxDays=40] [roh]   (roh: brew raw ingredients only, no processing)
-// DUMPGRENZE=1 writes it once the border path opens. DUMP=<day> or DUMPRING=<ring> writes the run state to /tmp/lauf-state.json (load it as the save to look around).
+// GARTEN=1 plays the garden and the upgrades too. DUMPGRENZE=1 writes it once the border path opens. DUMP=<day> or DUMPRING=<ring> writes the run state to /tmp/lauf-state.json (load it as the save to look around).
 import { loadContent } from "../src/dorf/load.ts";
-import { kaufeAusbau, priceOf } from "../src/game/ausbau.ts";
+import { AUSBAU, kaufeAusbau, priceOf, rang } from "../src/game/ausbau.ts";
+import * as K from "../src/game/garten.ts";
+import { werte } from "../src/game/handgriffe.ts";
 import { generateCheckedWorld, solveRing } from "../src/magic/solver/identify.ts";
 import { brew, vesselById, VESSELS } from "../src/magic/index.ts";
 import { experimentSpace } from "../src/magic/engine/space.ts";
@@ -17,6 +19,14 @@ import { startJourney, arrive, endJourney } from "../src/game/journey.ts";
 import { BALANCE } from "../src/game/balance.ts";
 
 const content = loadContent();
+/** GARTEN=1: also waters, composts, waits for fog blossoms, delivers orders and buys every upgrade. */
+const GARTEN = !!process.env.GARTEN;
+function garten() {
+  s.beds.forEach((_, i) => { K.giesse(s, i); while (K.erdeEinarbeiten(s, i)); });
+  for (const [k, n] of Object.entries(s.stock)) if (n > 14) K.kompostiere(s, k, n - 14);
+  const b = K.liefereBestellung(s);
+  if (b) note(`Bestellung ${b.n}× ${b.material} +${b.lohn}`);
+}
 const PROC = process.argv[4] !== "roh"; // the keeper processes ingredients; "roh" = raw brews only
 const seed = process.argv[2] ?? "BOT-1";
 const maxDays = Number(process.argv[3] ?? 40);
@@ -59,8 +69,10 @@ while (R.day(s) <= maxDays && !s.lost && !nebelOf(s).erinnert) {
   if (process.env.DUMP && (R.day(s) >= Number(process.env.DUMP) || (process.env.DUMPRING && s.ring >= Number(process.env.DUMPRING)))) { (await import("node:fs")).writeFileSync("/tmp/lauf-state.json", JSON.stringify(s)); console.log("dumped day", R.day(s), "ring", s.ring); break; }
   // morning chores
   for (const k of Object.keys(s.sources)) R.gather(s, k);
-  s.beds.forEach((b, i) => { R.harvest(s, i); });
+  s.beds.forEach((b, i) => { if (!GARTEN || !b.material || K.knospe(s, b.material) === "gezogen" || (s.stock[b.material] ?? 0) < 4) R.harvest(s, i); });
+  if (GARTEN) garten();
   // workshop upgrades a keeper buys once the coins are there (more from every source, more nights per lamp)
+  if (GARTEN) for (const a of [...AUSBAU].sort((x, y) => priceOf(x.id) - priceOf(y.id))) if (s.coins >= priceOf(a.id) + 8) kaufeAusbau(s, a.id);
   for (const id of ["winde", "docht", "korb"] as const) if (s.coins >= priceOf(id) + 15) kaufeAusbau(s, id);
   // garden: keep every open plant around (seeds from the Krämer), sow the newest and scarcest first
   for (const m of R.seedsForSale(s)) if ((s.stock[m.id] ?? 0) < 2 && !s.beds.some((b) => b.material === m.id) && s.coins >= 20 + R.seedPrice(s, m.id)) R.buySeed(s, m.id);
@@ -139,9 +151,10 @@ while (R.day(s) <= maxDays && !s.lost && !nebelOf(s).erinnert) {
   }
   // to next dawn
   const d0 = R.day(s); let g = 0;
-  while (R.day(s) === d0 && g++ < 1000) R.advance(s, 10, content);
+  while (R.day(s) === d0 && g++ < 1000) { R.advance(s, 10, content); if (GARTEN && g % 6 === 0) s.beds.forEach((b, i) => { const m = b.material; if (m && K.knospe(s, m) === "offen" && R.harvest(s, i)) { note(`Nebelblüte ${m}`); R.plant(s, i, m); } }); }
   if (s.ring !== lastRing) { stats.ringDays.push(R.day(s)); note(`Ring ${s.ring} offen`); lastRing = s.ring; }
 }
 note(nebelOf(s).erinnert ? "GEWONNEN" : s.lost ? "VERLOREN" : "Zeit um");
 console.log(out.filter((l) => !l.includes("kein Brennstoff") || true).slice(-40).join("\n"));
+if (GARTEN) console.log(JSON.stringify({ ...werte(s), rang: rang(s), ausbau: s.ausbau?.length, boden: s.beds.map((b) => b.boden ?? 0), erde: K.gartenOf(s).erde }));
 console.log(JSON.stringify({ seed, ...stats, expired: s.requests.filter((r) => r.status === "expired").length, failed: s.requests.filter((r) => r.status === "failed").length, housesLost: s.housesLost, coins: s.coins, vessels: s.vessels, grenze: nebelOf(s).grenze }));

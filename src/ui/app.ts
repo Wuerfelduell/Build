@@ -8,21 +8,26 @@ import { clockText, moonOf } from "../game/clock.ts";
 import type { GameContent } from "../game/content.ts";
 import { day, phase, type LogEntry, type RunState } from "../game/run.ts";
 import { button, h } from "./dom.ts";
+import type { Ort } from "../game/leitfaden.ts";
+import { buecher, nachtWichtig } from "../game/einfuehrung.ts";
 import { art, icon, type IconName } from "./icons.ts";
 import { Bench } from "./werkbank.ts";
 import { kettleScreen } from "./rezeptbuch.ts";
 import { Notebook } from "./notizbuch.ts";
 import { Books } from "./buecher.ts";
+import { handgriffeEnde, beetSeite, bluetenSeite, kompostSeite, lehrlingSeite } from "./garten.ts";
 import { WorldControls } from "./weltbedienung.ts";
 import type { View } from "./views.ts";
 import { Gespraech, chronikBuch } from "./gespraech.ts";
 import { blaetterBuch } from "./geschichte.ts";
+import { holzschnitt } from "./holzschnitt.ts";
 import { abschied, type Antwort } from "../game/gespraech.ts";
 import { verlustGrund, waehleEnde } from "../game/geschichte.ts";
+import { TASTE } from "../koop/partner.ts";
 
 /** Books are carried and open anywhere; every other screen belongs to one station and opens only there. */
 export type Book = "notizbuch" | "anliegen" | "leute" | "blaetter" | "inventar" | "protokoll";
-export type StationScreen = "werkbank" | "kessel" | "verarbeiten" | "flamme" | "messen" | "beet" | "sammeln" | "laden" | "laternen" | "lehrbuch" | "gespraech";
+export type StationScreen = "werkbank" | "kessel" | "verarbeiten" | "flamme" | "messen" | "beet" | "kompost" | "blueten" | "lehrling" | "sammeln" | "laden" | "laternen" | "lehrbuch" | "gespraech";
 export type Tab = Book | StationScreen;
 const TABS: readonly [Book,string,string,IconName][] = [
   ["notizbuch","Notizbuch","N","book"],["anliegen","Anliegen","Q","hand"],["leute","Leute","L","eye"],["blaetter","Blätter","M","book"],["inventar","Inventar","I","flask"],["protokoll","Protokoll","P","log"]
@@ -30,12 +35,13 @@ const TABS: readonly [Book,string,string,IconName][] = [
 const STATION_SCREEN: Record<StationId, Tab> = {
   werkbank: "werkbank", feuer: "flamme", regal: "inventar", instrumente: "messen", beet: "beet", brunnen: "sammeln",
   kraemer: "laden", laterne: "laternen", lehrbuch: "lehrbuch", haus: "gespraech",
+  trockengestell: "blueten", lehrlingspult: "lehrling", kompost: "kompost",
   braukessel: "kessel", moerser: "verarbeiten", feuerschale: "verarbeiten", bottich: "verarbeiten", destille: "verarbeiten", eiskiste: "verarbeiten", grabkiste: "verarbeiten", mondfenster: "verarbeiten",
 };
 /** The Codex picture of each book (public/icons/letzthof/book_*). */
 const BOOK_ART: Record<Book,string> = { notizbuch:"book:notizbuch", anliegen:"ui:anliegen", leute:"stimmung:hope", blaetter:"frag:02", inventar:"book:inventar", protokoll:"book:protokoll" };
 /** Title picture of each screen in the window's head. */
-const SCREEN_ART: Partial<Record<Tab,string>> = { ...BOOK_ART, werkbank:"ui:werkbank", kessel:"ves:iron_voll", flamme:"heat:high", messen:"ins:HEAT", beet:"ui:garten", sammeln:"ui:vorrat", laden:"coin:beutel", laternen:"lan:an", lehrbuch:"book:lehrbuch", verarbeiten:"proc:grind", gespraech:"zeiger:reden" };
+const SCREEN_ART: Partial<Record<Tab,string>> = { ...BOOK_ART, werkbank:"ui:werkbank", kessel:"ves:iron_voll", flamme:"heat:high", messen:"ins:HEAT", beet:"ui:garten", kompost:"ui:garten", blueten:"ui:garten", lehrling:"ui:lehrbuch", sammeln:"ui:vorrat", laden:"coin:beutel", laternen:"lan:an", lehrbuch:"book:lehrbuch", verarbeiten:"proc:grind", gespraech:"zeiger:reden" };
 const isBook = (t: Tab): t is Book => TABS.some(([b]) => b === t);
 export type Game = {
   s: RunState;
@@ -57,6 +63,10 @@ export type Game = {
   leben?: { jetzt: number; max: number };
   /** Open pages (welcome, morning report, help, a found page, the title …) that hold the time and the keeper; a count, so they can lie on top of each other. */
   halte: number;
+  /** Whether this keeper is out on the journey (in co-op the other one may have stayed at home). Set by the world. */
+  aufPfad?(): boolean;
+  /** Where the guide's next step happens, for the arrow in the world (leitfaden.ts writes it). */
+  schrittOrt?: Ort;
   /** Time speed (1, 2 or 4), T in the world. Real seconds times speed = game seconds. */
   speed: number;
   newRun(): void;
@@ -87,6 +97,19 @@ export class App {
   private waitButton:HTMLButtonElement;
   private lastContext="";
   private archiveOpen=new Set<string>();
+  /** First run: which books are on the belt already (a new one glows until it is opened). */
+  private gezeigt:ReadonlySet<Book>|null=null;
+  private guertel(){
+    const da=buecher(this.s),vorher=this.gezeigt;
+    document.body.classList.toggle("noch-tag",!nachtWichtig(this.s));
+    if(vorher&&vorher.size===da.size&&[...da].every(b=>vorher.has(b)))return;
+    this.gezeigt=da;
+    for(const b of [...this.hotbar.querySelectorAll<HTMLButtonElement>(".slot"),...this.nav.querySelectorAll<HTMLButtonElement>("button")]){
+      const buch=b.dataset.tab as Book;
+      if(vorher&&!vorher.has(buch)&&da.has(buch))b.classList.add("neu");
+      b.hidden=!da.has(buch);
+    }
+  }
   private worldControls:WorldControls;
 
   constructor(private g:Game){
@@ -119,7 +142,7 @@ export class App {
     }
     const close=button("✕",()=>this.close(),{cls:"close-button",title:"Schließen (Esc)",key:"close"});
     close.setAttribute("aria-label","Schließen");
-    const header=h("header","book-header",h("div","binding",this.titelBild,this.titel,h("kbd","esc-hinweis","Esc"),close));
+    const header=h("header","book-header",h("div","binding",this.titelBild,this.titel,h("kbd","esc-hinweis",TASTE.zurueck),close));
     this.panel.setAttribute("aria-label","Bücher der Werkstatt");
     this.panel.append(this.nav,header,this.body);
     this.toastBox.setAttribute("role","status");
@@ -152,11 +175,13 @@ export class App {
   private pause(){this.g.paused=!this.g.paused;this.g.save();this.renderHud();}
   /** Dusk and night in the village: wait for dawn in one go (the night resolves as usual). Not on a path. */
   private canWait(){const ph=phase(this.s);return (ph==="dusk"||ph==="night")&&!this.s.journey&&!this.s.lost&&!document.querySelector(".kampf");}
-  private untilDawn(){
-    if(!this.canWait())return;
+  /** Waits for dawn (Z, or the bed in the workshop). False when it is not yet evening. */
+  untilDawn():boolean{
+    if(!this.canWait())return false;
     const left=BALANCE.daySeconds-(this.s.time%BALANCE.daySeconds)+1;
     this.close();
     this.g.debugAdvance(left);
+    return true;
   }
   /** Notebook -> bench: lay a fact's recipe on the bench (the keeper still walks there and brews). */
   private wireRebrew(){
@@ -172,7 +197,7 @@ export class App {
   private faster(){const steps=[1,2,4];this.g.speed=steps[(steps.indexOf(this.g.speed)+1)%steps.length]!;this.renderHud();if(this.g.speed>1)this.notify(`Die Zeit läuft ${this.g.speed}× so schnell.`);}
   private syncRun(){
     if(this.run===this.s)return;
-    this.run=this.s;this.bench=new Bench();this.notebook=new Notebook();this.wireRebrew();this.books=new Books();this.archiveOpen.clear();this.lastContext="";
+    this.run=this.s;this.gezeigt=null;this.bench=new Bench();this.notebook=new Notebook();this.wireRebrew();this.books=new Books();this.archiveOpen.clear();this.lastContext="";
     this.close();this.tab="notizbuch";
   }
   /** Talking to someone: their requests on top, marked. */
@@ -194,7 +219,9 @@ export class App {
     this.syncRun();
     this.panel.classList.toggle("at-station",!!this.station);
     const switched=this.tab!==tab||!this.isOpen();
-    this.worldControls.releaseAll();this.tab=tab;this.panel.hidden=false;this.panel.dataset.tab=tab;
+    this.worldControls.releaseAll();this.tab=tab;this.panel.hidden=false;
+    for(const b of document.querySelectorAll(`.hotbar .slot.neu[data-tab="${tab}"],.book-tabs .neu[data-tab="${tab}"]`))b.classList.remove("neu");
+    this.panel.dataset.tab=tab;
     for(const b of this.hotbar.querySelectorAll<HTMLButtonElement>(".slot"))b.classList.toggle("on",!this.station&&b.dataset.tab===tab);
     this.render();
     if(switched){this.body.scrollTop=0;this.nav.querySelector<HTMLButtonElement>('[data-tab="'+tab+'"]')?.focus({preventScroll:true});}
@@ -220,14 +247,16 @@ export class App {
     if(wasOpen&&document.activeElement instanceof HTMLElement&&(this.panel.contains(document.activeElement)||this.hotbar.contains(document.activeElement)))document.activeElement.blur();
   }
   notify(text:string,kind?:LogEntry["kind"]){this.g.toast(text,kind);}
+  /** The journey this keeper is on: in co-op the other one may be out alone. */
+  private get weg(){return this.g.aufPfad?.()===false?null:this.s.journey;}
   private context(){
     const s=this.s;
-    return [day(s),phase(s),s.weather,s.ring,this.g.where,s.journey?.requestId??"",this.g.known.join(","),s.lost].join("|");
+    return [day(s),phase(s),s.weather,s.ring,this.g.where,this.weg?.requestId??"",this.g.known.join(","),s.lost].join("|");
   }
   renderHud(){
-    this.syncRun();
-    this.worldControls.showExpedition(!!this.s.journey);
-    const s=this.s,location=s.journey?(s.journey.requestId===GRENZE_ID?"Grenzpfad":"Pfad im Nebel"):{werkstatt:"Werkstatt",garten:"Garten",dorf:"Letzthof"}[this.g.where];
+    this.syncRun();this.guertel();
+    this.worldControls.showExpedition(!!this.weg);
+    const s=this.s,location=this.weg?(this.weg.requestId===GRENZE_ID?"Grenzpfad":"Pfad im Nebel"):{werkstatt:"Werkstatt",garten:"Garten",dorf:"Letzthof"}[this.g.where];
     const ph=phase(s),moon=moonOf(day(s));
     const tagAnteil=(s.time%BALANCE.daySeconds)/BALANCE.daySeconds;
     const bogen=h("div","hud-tagbogen",h("i",""));
@@ -250,7 +279,7 @@ export class App {
     this.nebel.classList.toggle("hoch",s.fog>=max-3);
     this.nebel.replaceChildren(h("div","nebel-kopf",h("span","hud-label","Nebel"),h("strong","",f+" / "+max)),marks,h("div","nebel-fuss",leben??h("span","",nebelOf(s).grenze==="kompass"?"An der Grenze":"Ring "+s.ring)));
     const coins=h("span","hud-pill hud-muenzen",art("ui:coin","log"),h("strong","",s.coins));coins.title=s.coins<0?"Schulden beim Krämer":"Münzen";coins.classList.toggle("schuld",s.coins<0);
-    const ort=h("span","hud-pill hud-ort",art(s.journey?"nebel:dense":this.g.where==="werkstatt"?"ui:werkbank":this.g.where==="garten"?"ui:garten":"ui:dorf","eye"),h("span","",location));ort.title="Ort";
+    const ort=h("span","hud-pill hud-ort",art(this.weg?"nebel:dense":this.g.where==="werkstatt"?"ui:werkbank":this.g.where==="garten"?"ui:garten":"ui:dorf","eye"),h("span","",location));ort.title="Ort";
     this.rechts.replaceChildren(coins,ort);
     this.pauseButton.replaceChildren(h("span","hud-knopf-zeichen",this.g.paused?"▶":"❚❚"));
     this.pauseButton.setAttribute("aria-label",this.g.paused?"Fortsetzen":"Pause");
@@ -275,8 +304,8 @@ export class App {
       changed:(text,kind)=>{this.g.save();if(text)this.notify(text,kind);this.render();this.renderHud();}
     };
     const screen=({werkbank:()=>this.bench.render(view),kessel:()=>kettleScreen(view),flamme:()=>this.bench.fire(view),notizbuch:()=>this.notebook.render(view),anliegen:()=>this.books.requests(view,this.focus),inventar:()=>this.books.inventory(view),
-      beet:()=>this.books.bed(view,this.station?.index??0),verarbeiten:()=>this.books.processing(view,this.station?.id??"moerser"),sammeln:()=>this.books.gather(view),laden:()=>this.books.shop(view),messen:()=>this.books.measure(view),
-      laternen:()=>this.books.lamps(view),lehrbuch:()=>this.books.textbook(view),gespraech:()=>this.gespraech.render(view,(vw,f)=>this.books.requests(vw,f,true)),leute:()=>chronikBuch(view),blaetter:()=>blaetterBuch(view),protokoll:()=>this.books.log(view)} as Record<Tab,()=>HTMLElement>)[this.tab]();
+      beet:()=>beetSeite(view,this.station?.index??0),kompost:()=>kompostSeite(view),blueten:()=>bluetenSeite(view),lehrling:()=>lehrlingSeite(view),verarbeiten:()=>this.books.processing(view,this.station?.id??"moerser"),sammeln:()=>this.books.gather(view),laden:()=>this.books.shop(view),messen:()=>this.books.measure(view),
+      laternen:()=>this.books.lamps(view),lehrbuch:()=>this.books.textbook(view),gespraech:()=>this.gespraech.render(view,(vw,f,antwort)=>this.books.requests(vw,f,true,antwort)),leute:()=>chronikBuch(view),blaetter:()=>blaetterBuch(view),protokoll:()=>this.books.log(view)} as Record<Tab,()=>HTMLElement>)[this.tab]();
     // The screen's own heading moves into the window's head: one big title, nothing repeated below it.
     const kopf=screen.querySelector<HTMLElement>(":scope > .section-head h2, :scope > h2");
     this.titel.textContent=kopf?.textContent??"";
@@ -300,7 +329,7 @@ export function lostScreen(g:Game){
   if(document.querySelector(".lost"))return;
   // The ending that fits how this run was lost (content/geschichte/enden.json), else the plain line
   const ende=waehleEnde(g.s,g.c,"niederlage",verlustGrund(g.s));g.save();
-  const root=h("div","lost",h("section","lost-page",h("h2","",ende?.titel??"Letzthof hat dich vergessen."),ende?h("p","ende-text",ende.text):null,h("p","dim",`Das Lehrbuch bleibt (${g.known.length} ${g.known.length===1?"Seite":"Seiten"}).`),statsListe(g)));
+  const root=h("div","lost",h("section","lost-page",h("h2","",ende?.titel??"Letzthof hat dich vergessen."),ende?holzschnitt(ende.id,"ende"):null,ende?h("p","ende-text",ende.text):null,h("p","dim",`Das Lehrbuch bleibt (${g.known.length} ${g.known.length===1?"Seite":"Seiten"}).`),handgriffeEnde(),statsListe(g)));
   root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","Letzthof hat dich vergessen");
   const background=["hud","panel","spiel"].map(id=>document.getElementById(id)!).filter(Boolean);
   for(const el of background)el.inert=true;

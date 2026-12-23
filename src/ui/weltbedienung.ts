@@ -19,7 +19,7 @@ export class WorldControls {
       const up=()=>this.release(key);
       b.addEventListener("pointerdown",e=>{
         if(e.button!==0)return;
-        e.preventDefault();b.setPointerCapture(e.pointerId);this.press(key);
+        e.preventDefault();b.setPointerCapture(e.pointerId);this.klickVerschlucken(b);this.press(key);
       });
       b.addEventListener("pointerup",()=>{
         // Auch sehr kurze Taps müssen mindestens einen Szenen-Frame erreichen.
@@ -41,6 +41,18 @@ export class WorldControls {
     document.addEventListener("visibilitychange",()=>{if(document.hidden)this.releaseAll();});
     new MutationObserver(()=>{if(document.querySelector(".kampf,.lost"))this.releaseAll();}).observe(document.body,{childList:true});
     document.body.append(this.root);
+  }
+  /** The press may open a page under the finger. The click of the same tap would then hit that page (and close it, or
+   * pick a choice): it is dropped unless it lands on the pad. The next press ends the watch. */
+  private klickVerschlucken(b:HTMLElement){
+    const ende=()=>{window.removeEventListener("click",klick,true);window.removeEventListener("pointerdown",ende,true);};
+    const klick=(e:MouseEvent)=>{
+      if(e.detail===0)return;
+      ende();
+      if(!b.contains(e.target as Node)){e.preventDefault();e.stopImmediatePropagation();}
+    };
+    window.addEventListener("click",klick,true);
+    window.addEventListener("pointerdown",ende,true);
   }
   private press(key:Key){
     if(this.held.has(key)){const timer=this.timers.get(key);if(timer!==undefined)clearTimeout(timer);this.timers.delete(key);return;}

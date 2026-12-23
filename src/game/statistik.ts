@@ -14,6 +14,8 @@ export type Zaehler = {
   potionsUsed: number; lampsLit: number;
   tonguesDriven: number; wardsSet: number; journeys: number;
   encounters: number; keepsakes: number;
+  /** Garden and workshop (garten.ts, ausbau.ts). */
+  ernten: number; blueten: number; bestellungen: number; ausbauten: number;
 };
 export type ZaehlerKey = keyof Zaehler;
 
@@ -54,6 +56,10 @@ export function statistik(s: RunState, lehrbuch?: number): StatZeile[] {
     ["Wege in den Nebel", n("journeys")],
     ["Begegnungen am Weg", n("encounters")],
     ["Fundstücke", n("keepsakes")],
+    ["Ernten", n("ernten")],
+    ["Nebelblüten", n("blueten")],
+    ["Bestellungen erfüllt", n("bestellungen")],
+    ["Ausbauten", n("ausbauten")],
     ["Kämpfe gewonnen", n("fightsWon")],
     ["Geflohen", n("fightsFled")],
     ["Kämpfe verloren", n("fightsLost")],

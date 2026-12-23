@@ -284,5 +284,19 @@
         "rand": false
       }
     }
+  },
+  "gesichter": {
+    "ziel": "public/art/gesichter",
+    "umriss": true,
+    "rand": false,
+    "alpha": false,
+    "farben": 12
+  },
+  "holzschnitte": {
+    "ziel": "public/art/holzschnitte",
+    "umriss": false,
+    "rand": false,
+    "alpha": false,
+    "farben": 4
   }
 }
