@@ -2,6 +2,7 @@
 
 ## Stand
 
+- **Neu gemessen am 23. Dezember 2026** auf `28739db` (mit den neuen Kämpfen, Garten, Ausbau, Dorfereignissen und der Fehlerjagd aus PR 178, noch ohne den gemeinsamen Bosskampf und die Umstände und Prüfungen aus PR 179): 7.264 Läufe, die [Tabellen](bericht/balance.md) und der [Offline-Bericht](bericht/balance.html) zeigen diesen Stand. Siege von zehn: Kenner 9, Forscher 7, Probierer 1, Helfer 4, Kämpfer 3. Vorher waren es 10, 5, 3, 3 und 4; bei zehn Welten kann das Zufall sein. „Härter“ ist auf diesem Stand nicht messbar schwerer (der Probierer gewann damit sogar öfter). Die folgenden Punkte und Zahlen beschreiben die erste Messung vom 22. Dezember.
 - Ausgangspunkt für die Messung ist der Spielstand `22264df5b39105a5a1fe2313ebb7487688eff49e`. Die zehn geprüften Welten PRUEF-0 bis PRUEF-9 liegen im lokalen Prüfstand-Cache.
 - Der Prüfstand-Bot benötigt für PRUEF-0 mit fertiger Welt 2,70 Sekunden einschließlich Prozessstart. Bei sechs parallelen Aufträgen dauerten die zehn Einzelmessungen zwischen 2,64 und 6,32 Sekunden. Auf diesem Stand gewinnt er die zehn Welten an den Tagen 13, 12, 11, 11, 12, 16, 11, 12, 12 und 22.
 - Der Kenner nutzt das unveränderte Werkzeug `tools/lauf-cli.ts` über einen Importadapter. Der echte Prüfstand am obigen Commit bestätigte auf denselben zehn Welten alle zehn Siegtage (Median 12). Für PRUEF-2, -3 und -5 lag der abschließende CLI-Tag einen Tag nach dem Sieg. Das Labor friert beim Sieg auch die Nebenwerte ein. Dadurch zählen die drei noch nach dem Sieg abgegebenen Anliegen nicht mit.
