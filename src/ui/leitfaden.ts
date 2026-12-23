@@ -180,6 +180,7 @@ export function morgenBericht(g: Game, b: NachtBericht) {
     lines.push(h("p", "dim small", `Bis zur Werkstatt: noch ${rest} ${rest === 1 ? "Stufe" : "Stufen"}. Jede Laterne, die hält, nimmt eine Stufe weg.`));
   }
   for (const z of b.garten ?? []) lines.push(h("p", "garten", z));
+  for (const z of b.kunst ?? []) lines.push(h("p", "garten", z));
   if (b.neue?.length || b.ankunft?.length) {
     const mehr = unterwegs(g.s, g.c).length;
     for (const x of b.ankunft?.length ? b.ankunft : [`Aus dem Nebel gekommen: ${(b.neue ?? []).join(", ")}.`]) lines.push(h("p", "ankunft", x));

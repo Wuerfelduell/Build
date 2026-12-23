@@ -20,6 +20,7 @@ import { icon, art, letzthofKey } from "./icons.ts";
 import { forRecipes } from "./rezeptbuch.ts";
 import { nebelOrtTeile } from "./nebel-ort.ts";
 import { hilftSicher } from "../game/leitfaden.ts";
+import { reifeStufe, seiteMit } from "../game/kunst.ts";
 import { NACHSCHUB, plus } from "../game/umstand.ts";
 import { chronikTeil } from "./neue-welt.ts";
 import { bannErkannt, frontFor, kompassText, lampGrund, lampenNoetig, lampenRing, naechteNoetig, nebelOf, ringNaechte, ringName } from "../game/nebel.ts";
@@ -52,7 +53,7 @@ export class Books {
         const rq=requestOf(c,ar); if(rq) node.append(h("p","small dim lohn","Lohn: "+rewardText(lohnAnliegen(s,ar,rq))+"."));
       }
       if(active){
-        const fits=(p:Potion)=>!p.effect||!s.knownEffects.includes(p.effect)||!need?"":need.anyOf.includes(p.effect as never)&&p.potency>=need.minPotency?"✓ ":"✗ ";
+        const fits=(flasche:Potion)=>{const p=(need&&seiteMit(flasche,need.anyOf,need.minPotency))??flasche;return !p.effect||!s.knownEffects.includes(p.effect)||!need?"":need.anyOf.includes(p.effect as never)&&p.potency>=need.minPotency?"✓ ":"✗ ";};
         const choice=this.selection("delivery-"+ar.id,"Fläschchen für "+(person?.name??"Anliegen"),s.potions.map(p=>[String(p.id),fits(p)+potionLabel(s,p)] as const));
         const fragen=row((()=>{const st=askState(s,c,ar);return st==="gone"?null:button(st==="refused"?"Morgen wieder fragen":"Nachfragen",()=>{const r=askMore(s,c,ar);v.changed(r.ok?undefined:r.text,r.ok?undefined:"voice");},{disabled:st==="refused",key:"ask-"+ar.id});})(),req?.journey?button(ar.journeyDone?"Weg gegangen":"Aufbrechen "+req.journey.nameTo,()=>{v.close();g.onJourney(ar.id);g.save();},{disabled:!!ar.journeyDone,key:"journey-"+ar.id}):null);
         const weg=req?.journey&&!ar.journeyDone?h("p","small "+(s.potions.length?"dim":"danger"),s.potions.length?`Im Nebel hast du nur, was du trägst: ${s.potions.length} ${s.potions.length===1?"Fläschchen":"Fläschchen"}. Wer den Pfad verlässt oder am Ziel auf etwas trifft, kämpft damit.`:"Du trägst kein Fläschchen. Im Nebel wärst du fast wehrlos: brau vorher etwas, das sich werfen, trinken oder auftragen lässt."):"";
@@ -83,7 +84,7 @@ export class Books {
       h("p","dim",s.coins+" Münzen"),
       h("h3","","Zutaten"),stock.length?h("div","stock-list",...stock.map(([m,n])=>h("span","chip",art("mat:"+m,"flask"),matName(s,m)+" ×"+n))):empty("Keine Zutaten dabei."),
       ...(()=>{const pr=Object.entries(s.processed).filter(([,n])=>n>0);return pr.length?[h("h3","","Verarbeitet"),h("div","stock-list",...pr.map(([k,n])=>{const u=unkey(k);return h("span","chip",art("mat:"+u.material,"flask"),matName(s,u.material)+", "+PROCESS_LABEL[u.process]+" ×"+n);}))]:[];})(),
-      h("h3","","Fläschchen ("+s.potions.length+")"),s.potions.length?h("div","stock-list",...s.potions.map(p=>h("span","chip",icon("flask"),p.name))):empty("Kein Fläschchen abgefüllt."),
+      h("h3","","Fläschchen ("+s.potions.length+")"),s.potions.length?h("div","stock-list",...s.potions.map(p=>h("span","chip",icon("flask"),p.name+(reifeStufe(p)||p.zweit?" · "+potionReading(s,p):"")))):empty("Kein Fläschchen abgefüllt."),
       ...fundstueckListe(g),
       h("h3","","Saatgut"),seeds.length?h("div","stock-list",...seeds.map(m=>h("span","chip",samenBild(m.id),m.name))):empty("Kein Saatgut."),
       h("h3","","Gefäße"),h("div","stock-list",...s.vessels.map(id=>h("span","chip",art("ves:"+id,"flask"),VESSELS.find(x=>x.id===id)?.name??id))),

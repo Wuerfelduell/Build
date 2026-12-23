@@ -100,6 +100,23 @@ export const BALANCE = {
   },
   /** Brewing kettle (Braukessel, rezepte.ts): portions per batch, extra in-game minutes per portion beyond the first. */
   kettle: { maxBatch: 4, minutesPerExtra: 10 },
+  /** Die hohe Kunst, from ring 1 on (kunst.ts): bottles that ripen, two effects in one bottle, Meisterstücke, practised recipes.
+   *  Everything here only helps; no ring, request or lamp needs it. */
+  kunst: {
+    /** Reiferegal: places, points from which a bottle is "gereift" and "edel" (a good neighbour gives one point a night, a bad one
+     *  takes one), strength each stage adds (never above staerkeMax), and coins more per stage when sold. */
+    plaetze: 5, reifAb: [2, 6] as readonly number[], reifStaerke: 1, staerkeMax: 5, reifMuenzen: [0, 2, 5] as readonly number[],
+    /** Coins once everything about one basic tone is known. */
+    tonMuenzen: 2,
+    /** Mischkelch: from which ring two bottles can be joined, in-game minutes, coins more for such a bottle. */
+    mischenAbRing: 2, mischMinuten: 20, zweiklangMuenzen: 3,
+    /** Meisterstücke: coins and fog relief by ring (index = ring), and what the finished ones do. */
+    stueckMuenzen: [0, 10, 15, 25] as readonly number[], stueckNebel: [0, 1, 1, 1] as readonly number[],
+    regalPlus: 2, freieProben: 1, glockeNaechte: 1, dochtNaechte: 1, letztesNebel: 3,
+    /** Practised recipes: bottles from which a recipe is "geläufig", "sicher", "im Schlaf"; minutes saved from the first on,
+     *  free bottles in a kettle batch of at least `gratisAb` portions from the second on, ripening points a bottle starts with from the third on. */
+    uebungAb: [4, 10, 20] as readonly number[], uebungMinuten: 5, gratisAb: 3, gratis: 1, uebungReife: 1,
+  },
   /** Fog: level 0 (clear) .. lossLevel (workshop swallowed, run lost). */
   fogStart: 2,
   fogLossLevel: 10,

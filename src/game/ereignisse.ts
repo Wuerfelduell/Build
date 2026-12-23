@@ -102,7 +102,7 @@ export function offenesEreignis(s: RunState): Ereignis | null {
 const begrenze = (n: number, [min, max]: readonly [number, number]) => Math.max(min, Math.min(max, n));
 const preis = (w: Wahl) => Math.max(0, w.braucht?.muenzen ?? 0);
 const flasche = (s: RunState, wirkung: Effect, id?: number) =>
-  s.potions.find(p => p.effect === wirkung && (id === undefined || p.id === id));
+  s.potions.find(p => (p.effect === wirkung || p.zweit?.effect === wirkung) && (id === undefined || p.id === id));
 
 function sperre(s: RunState, c: GameContent, w: Wahl, potionId?: number): string {
   const b = w.braucht, v = b?.vertrauen;
@@ -204,13 +204,13 @@ function anwenden(s: RunState, c: GameContent, folgen: readonly Folge[], key: st
  */
 export function angebote(s: RunState, w: Wahl): RunState["potions"] | null {
   const wirkung = w.braucht?.wirkung;
-  return wirkung ? s.potions.filter(p => p.effect && (p.effect === wirkung || !s.knownEffects.includes(p.effect))) : null;
+  return wirkung ? s.potions.filter(p => p.effect && (p.effect === wirkung || p.zweit?.effect === wirkung || !s.knownEffects.includes(p.effect))) : null;
 }
 
 /** The offered flask does something else: it is used up, the answer stays open. False: it is the right one, or none. */
 export function danebenGegriffen(s: RunState, w: Wahl, potionId: number): string | null {
   const p = s.potions.find(x => x.id === potionId);
-  if (!p || !w.braucht?.wirkung || p.effect === w.braucht.wirkung) return null;
+  if (!p || !w.braucht?.wirkung || p.effect === w.braucht.wirkung || p.zweit?.effect === w.braucht.wirkung) return null;
   s.potions.splice(s.potions.indexOf(p), 1);
   zaehle(s, "potionsUsed");
   log(s, `${p.name} hat hier nichts geholfen. „${p.sign ?? "Das Zeichen"}“ bedeutet nicht ${EFFECTS[w.braucht.wirkung].name}.`, "info");

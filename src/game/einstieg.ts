@@ -266,6 +266,8 @@ export type NachtBericht = {
   readonly bitten?: readonly string[];
   /** The garden's morning: rain, compost, apprentices, the Krämer's order (garten.ts). */
   readonly garten?: readonly string[];
+  /** What ripened or suffered on the Reiferegal (kunst.ts). */
+  readonly kunst?: readonly string[];
   readonly zungen?: readonly string[];
   /** What the people say whose request ran out, and what happened at the border. */
   readonly verpasst?: readonly string[];

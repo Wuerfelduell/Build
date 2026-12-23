@@ -199,6 +199,8 @@ export const STATION_BILD: Record<string, { an: string[]; aus: string }> = {
   braukessel: { an: ["kessel_arbeitet_01", "kessel_arbeitet_02"], aus: "kessel_leer" },
   grabkiste: { an: ["grabkiste_leer"], aus: "grabkiste_leer" },
   mondfenster: { an: ["mondfenster_leer"], aus: "mondfenster_leer" },
+  reiferegal: { an: ["kraemer_flaschen"], aus: "kraemer_leer" },
+  mischkelch: { an: ["kapelle_kelch"], aus: "kapelle_kelch" },
   trockengestell: { an: ["trockengestell_arbeitet_01"], aus: "trockengestell_leer" },
   lehrlingspult: { an: ["lehrlingspult_arbeitet_01", "lehrlingspult_arbeitet_02"], aus: "lehrlingspult_leer" },
 };
@@ -206,7 +208,7 @@ export const STATION_BILD: Record<string, { an: string[]; aus: string }> = {
 export const messtisch = (n: number) => (n <= 0 ? "messtisch_leer" : `messtisch_${Math.min(3, n)}`);
 
 /** What the workshop looks like at this point of the run: upgrades bought, laws in the codex and in the world, lamps burning, fog blossoms hung up. */
-export type WerkstattStand = { readonly ausbau: readonly string[]; readonly kodex: number; readonly laternen: number; readonly blueten: number; readonly alleBlueten: boolean };
+export type WerkstattStand = { readonly ausbau: readonly string[]; readonly kodex: number; readonly laternen: number; readonly blueten: number; readonly alleBlueten: boolean; /** Bottles on the Reiferegal, and the pictures of the finished Meisterstücke (kunst.ts). */ readonly reifend?: number; readonly stuecke?: readonly string[] };
 const LEER: WerkstattStand = { ausbau: [], kodex: 0, laternen: 0, blueten: 0, alleBlueten: false };
 const stufe = (anteil: number) => Math.max(0, Math.min(5, anteil > 0 ? Math.max(1, Math.floor(anteil * 5)) : 0));
 
@@ -240,6 +242,7 @@ export function bühneWerkstatt(k: Karte, usable: (id: StationId) => boolean, in
     const f = sp.station === "instrumente" ? messtisch(instruments)
       : sp.station === "werkbank" ? `werkbank_stufe-${da("werkbank3") ? 3 : da("werkbank2") ? 2 : 1}`
       : sp.station === "trockengestell" ? (w.alleBlueten ? "trockengestell_fertig" : w.blueten ? def.an[0]! : def.aus)
+      : sp.station === "reiferegal" ? (w.reifend ? def.an[0]! : def.aus)
       : on ? def.an[0]! : def.aus;
     // Against a side wall the picture leans on the wall; otherwise it stands centred on its tiles
     const breit = /^(regal_)/.test(f) ? 16 : 32;
@@ -255,9 +258,11 @@ export function bühneWerkstatt(k: Karte, usable: (id: StationId) => boolean, in
   }
   if (da("sanduhr")) late.push({ ...b("werk", "moebel_sanduhr"), x: 14, y: 2 });
   if (da("docht")) late.push({ ...b("werk", "moebel_kerze"), x: 10, y: 2 });
+  // Finished Meisterstücke hang on the back wall over the bench
+  (w.stuecke ?? []).forEach((f, i) => { const x = [7, 8, 9, 10, 12, 13][i]; if (x !== undefined && tileAt(k, x, 1) === T.mauer) late.push({ ...b("werk", f), x, y: 1 }); });
   // A few things that live here
   const put = (f: string, x: number, y: number) => { if (tileAt(k, x, y) === T.dielen && !k.spots.some((s) => s.x === x && s.y === y)) late.push({ ...b("werk", f), x, y }); };
-  put("moebel_fass", 6, 2); put("moebel_scheite", 3, 3); put("moebel_korb", 14, 10); put("moebel_hocker", 10, 7); put("moebel_kiste", 6, 10);
+  put("moebel_scheite", 3, 3); put("moebel_korb", 14, 10); put("moebel_hocker", 10, 7); put("moebel_kiste", 6, 10);
   return { ground: [...ground, ...late], props };
 }
 
@@ -310,7 +315,7 @@ export function alleNamen(): Bild[] {
   for (const d of Object.values(STATION_BILD)) for (const f of [...d.an, d.aus]) out.push(b("werk", f));
   for (let n = 0; n <= 3; n++) out.push(b("werk", messtisch(n)));
   for (let n = 0; n <= 5; n++) out.push(b("werk", `kodex-schrein_stufe-${n}`), b("werk", `laternenstaender_stufe-${n}`));
-  for (const f of ["werkbank_stufe-2", "werkbank_stufe-3", "trockengestell_fertig", "moebel_bett", "pinnwand_voll", "moebel_truhe", "moebel_sanduhr", "moebel_kerze", "moebel_laterne"]) out.push(b("werk", f));
+  for (const f of ["werkbank_stufe-2", "werkbank_stufe-3", "trockengestell_fertig", "moebel_bett", "pinnwand_voll", "moebel_truhe", "moebel_sanduhr", "moebel_kerze", "moebel_laterne", "moebel_becher", "moebel_teekrug", "moebel_teller", "moebel_schluessel", "moebel_spiegel"]) out.push(b("werk", f));
   for (const f of ["kompost", "bank", "karren"]) out.push(b("dorf", f));
   out.push(b("fx", "umwelt_fahne_01"));
   for (const f of ["innen_tuer-zu", "innen_fenster-nebel", "innen_balken-kraeuter", "dielen-alt_01", "dielen-alt_02", "moebel_fass", "moebel_scheite", "moebel_korb", "moebel_hocker", "moebel_kiste"]) out.push(b("werk", f));

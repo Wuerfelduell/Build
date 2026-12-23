@@ -1,5 +1,6 @@
 import { zeichenNicht } from "../game/einstieg.ts";
 import { CHANNEL_LABEL, EFFECTS, POTENCY_LABEL, VESSELS, type Channel } from "../magic/index.ts";
+import { REIFE_NAME, reifeStufe } from "../game/kunst.ts";
 import { FORM_NAME, type LogEntry, type Potion, type RunState } from "../game/run.ts";
 import type { Book, Game } from "./app.ts";
 import type { Option } from "./dom.ts";
@@ -8,7 +9,12 @@ export type View = { g: Game; refresh(): void; changed(text?: string, kind?: Log
 export const channels = (s: RunState): Channel[] => s.world.axes.filter(a => a.channel && !a.hidden && a.wakesAtRing <= s.ring).map(a => a.channel!);
 export const channelOptions = (s: RunState): Option[] => channels(s).map(c => [c, CHANNEL_LABEL[c]]);
 export const vesselOptions = (s: RunState): Option[] => s.vessels.map(id => [id, VESSELS.find(v => v.id === id)?.name ?? id]);
-export function potionReading(s: RunState, p: Potion) {
+/** What a bottle is, in the keeper's words: sign or effect, a second one if it has one, and how ripe it is. */
+export function potionReading(s: RunState, p: Potion): string {
+  const z = p.zweit, st = reifeStufe(p);
+  return wirkungText(s, p) + (z ? ` + ${wirkungText(s, { ...p, effect: z.effect, potency: z.potency, sign: z.sign })}` : "") + (st ? ` · ${REIFE_NAME[st]}` : "");
+}
+function wirkungText(s: RunState, p: Potion) {
   if (p.effect && s.knownEffects.includes(p.effect)) return `${EFFECTS[p.effect].name} · ${POTENCY_LABEL[p.potency]}`;
   const nicht = p.effect ? zeichenNicht(s, p.effect) : [];
   return (p.sign ?? "träge") + (nicht.length ? ` · nicht: ${nicht.map(e => EFFECTS[e].name).join(", ")}` : "");

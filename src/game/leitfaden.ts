@@ -10,6 +10,7 @@ import { lampenNoetig, lampenRing, naechteNoetig, nebelOf, nebelRuhig, ringNaech
 import { GRENZE_ID } from "./journey.ts";
 import { NEBEL } from "./nebel-werte.ts";
 import { banntJetzt, meisterBrennt, passt, zettelAktiv, zettelFlasche, zettelText } from "./einstieg.ts";
+import { seiteMit } from "./kunst.ts";
 import { zaehlerOf } from "./statistik.ts";
 import { nebelMehr, plus, reifTage, wirksameLaternen } from "./umstand.ts";
 import { STATIONEN, usable, type StationId } from "./stationen.ts";
@@ -82,8 +83,8 @@ export function naechsterSchritt(s: RunState, c: GameContent | null, where: "wer
 }
 
 /** Does this bottle settle this open request, as far as the keeper can know (a known sign, strong enough)? */
-export function hilftSicher(s: RunState, c: GameContent, r: ActiveRequest, p: Pick<Potion, "effect" | "potency">): boolean {
-  const q = r.status === "open" ? requestOf(c, r) : undefined;
+export function hilftSicher(s: RunState, c: GameContent, r: ActiveRequest, flasche: Potion): boolean {
+  const q = r.status === "open" ? requestOf(c, r) : undefined, p = (q && seiteMit(flasche, q.needs.anyOf, q.needs.minPotency)) ?? flasche;
   return !!q && !!p.effect && s.knownEffects.includes(p.effect) && q.needs.anyOf.includes(p.effect as never) && p.potency >= q.needs.minPotency && (!q.journey || !!r.journeyDone);
 }
 

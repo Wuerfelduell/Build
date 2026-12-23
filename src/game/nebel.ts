@@ -18,6 +18,7 @@ import { experimentSpace } from "../magic/engine/space.ts";
 import TEXTE from "../../content/nebel/nebel.json" with { type: "json" };
 import { NEBEL } from "./nebel-werte.ts";
 import type { Fact } from "./knowledge.ts";
+import { kunstKann, seiteMit } from "./kunst.ts";
 import { BALANCE } from "./balance.ts";
 import { zaehle } from "./statistik.ts";
 import { GRENZEN, plus } from "./umstand.ts";
@@ -136,7 +137,8 @@ export function nebelNacht(s: RunState, d: number): number {
   if (n.erinnert) return 0;
   let delta = 0;
   // A tongue that lay long enough lets go: a cure whose ingredients are used up must never lock a place for good
-  for (const z of n.zungen.filter((x) => NEBEL.zungeNaechteMax > 0 && d - x.day > NEBEL.zungeNaechteMax)) {
+  const haelt = Math.max(1, NEBEL.zungeNaechteMax - (kunstKann(s, "edel") ? BALANCE.kunst.glockeNaechte : 0));
+  for (const z of n.zungen.filter((x) => NEBEL.zungeNaechteMax > 0 && d - x.day > haelt)) {
     n.zungen = n.zungen.filter((x) => x !== z);
     log(s, fill(T.zungen.laesstLos, { Ort: ortName(z.ort) }), "fog");
   }
@@ -202,12 +204,13 @@ export function zungenHinweis(effect: EffectId): string {
 export function vertreiben(s: RunState, zungeId: number, potionId: number): { ok: boolean; text: string } {
   const n = nebelOf(s);
   const z = n.zungen.find((x) => x.id === zungeId);
-  const p = s.potions.find((x) => x.id === potionId);
-  if (!z || !p) return { ok: false, text: "Das geht nicht." };
+  const flasche = s.potions.find((x) => x.id === potionId);
+  if (!z || !flasche) return { ok: false, text: "Das geht nicht." };
+  const p = seiteMit(flasche, [z.effect], z.potency) ?? flasche;
   advance(s, NEBEL.zungeMinuten * SECONDS_PER_MINUTE, null);
   const Ort = ortName(z.ort);
   if (p.effect !== z.effect) return { ok: false, text: fill(T.zungen.falsch, { Ort }) };
-  s.potions = s.potions.filter((x) => x !== p);
+  s.potions = s.potions.filter((x) => x !== flasche);
   if (p.potency < z.potency) return { ok: false, text: fill(T.zungen.zuSchwach, { Ort }) };
   n.zungen = n.zungen.filter((x) => x !== z);
   s.fog = Math.max(0, s.fog - NEBEL.zungeVertriebenRelief - plus(s, "zungeNebel"));
@@ -224,11 +227,11 @@ export function vertreiben(s: RunState, zungeId: number, potionId: number): { ok
 /** Set a ward potion at a free place: no tongue comes there for some nights. */
 export function bannen(s: RunState, ort: OrtId, potionId: number): { ok: boolean; text: string } {
   const n = nebelOf(s);
-  const p = s.potions.find((x) => x.id === potionId);
+  const flasche = s.potions.find((x) => x.id === potionId), p = flasche && (seiteMit(flasche, NEBEL.bannWirkungen) ?? flasche);
   if (!p || !orte(s).includes(ort)) return { ok: false, text: "Das geht nicht." };
   if (zungeAn(s, ort)) return { ok: false, text: fill(T.zungen.blockiert, { Ort: ortName(ort) }) };
   if (!p.effect || !NEBEL.bannWirkungen.includes(p.effect)) return { ok: false, text: "Das hält keinen Nebel ab." };
-  s.potions = s.potions.filter((x) => x !== p);
+  s.potions = s.potions.filter((x) => x !== flasche);
   advance(s, NEBEL.zungeMinuten * SECONDS_PER_MINUTE, null);
   zaehle(s, "wardsSet");
   zaehle(s, "potionsUsed");
