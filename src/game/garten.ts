@@ -2,13 +2,14 @@
 // other: at its hour, then under a moon, then in a weather) and the Krämer's orders. Pure rules on the run state, no DOM. Numbers in BALANCE.garten, texts in
 // content/garten/garten.json.
 //
-// Solvable by construction: everything here only adds to the plain harvest (BALANCE.harvest after growDays), nothing
-// takes a plant away, and an order that runs out costs nothing. No solvability check depends on this file.
+// Solvable by construction: everything here only adds to the plain harvest (BALANCE.harvest after growDays; talk of the village can
+// cost one of it, gerede-werte.ts, never the seed), nothing takes a plant away, and an order that runs out costs nothing. No solvability check depends on this file.
 import GARTEN_JSON from "../../content/garten/garten.json" with { type: "json" };
 import { stream, type Moon, type Phase, type Weather } from "../magic/index.ts";
 import { hatAusbau } from "./ausbau.ts";
 import { BALANCE } from "./balance.ts";
 import { SECONDS_PER_MINUTE, moonOf } from "./clock.ts";
+import { redet } from "./gerede-werte.ts";
 import { kann } from "./handgriffe.ts";
 import { blockiert } from "./nebel.ts";
 import { advance, day, log, matName, phase, plant, type Bed, type RunState } from "./run.ts";
@@ -74,6 +75,7 @@ export function ertragVon(s: RunState, b: Bed): Ertrag {
   const teile = [{ text: "Ernte", n: BALANCE.harvest as number }];
   if (plus(s, "ernte")) teile.push({ text: "gutes Jahr", n: plus(s, "ernte") });
   if ((b.guss ?? 0) >= G.guesse) teile.push({ text: "gut gegossen", n: G.gussPlus });
+  if (redet(s, "beete", "ernte")) teile.push({ text: "zertrampelt, weil im Dorf Angst umgeht", n: redet(s, "beete", "ernte") });
   const st = bodenStufe(b);
   if (st > 0) teile.push({ text: BODEN_NAME[st]!, n: G.bodenPlus[st - 1]! });
   const bl = b.material ? bluetenVon(s, b.material) : 0;
@@ -220,6 +222,10 @@ export function gartenMorgen(s: RunState): string[] {
     if (n) out.push("Der Regen gießt heute für dich.");
   }
   out.push(...lehrling(s, g));
+  // Who believes in these beds waters them (gerede.ts)
+  const hilfe = durstig(s).slice(0, redet(s, "beete", "beete"));
+  for (const i of hilfe) wasser(s, i);
+  if (hilfe.length) out.push(`Jemand aus dem Dorf hat heute früh ${hilfe.length === 1 ? "ein Beet" : `${hilfe.length} Beete`} gegossen.`);
   // Orders: one at a time; one that ran out is simply gone
   let letzte: string | null = null;
   if (g.bestellung && g.bestellung.bis < d) {
