@@ -291,6 +291,14 @@ export async function weiter(p: Page, name: string) {
   await expect(dialog(p)).toBeHidden();
 }
 
+/** Wer schon gespielt hat, wählt vor einer neuen Welt den Umstand. Hier ohne: das Spiel, wie es ist. */
+export async function neueWelt(p: Page) {
+  await p.waitForFunction(() => !window.spiel.s.lost, null, { timeout: 60_000 });
+  const seite = p.getByRole("dialog", { name: "Eine neue Welt" });
+  await ausloesen(seite.getByRole("button", { name: /^Beginnen/ }));
+  await expect(seite).toBeHidden();
+}
+
 export const kampf = (p: Page) => p.getByRole("dialog", { name: "Kampf im Nebel" });
 export const heimweg = (p: Page) => p.getByText("E: Zurück nach Letzthof", { exact: true });
 export const lehrbuch = (p: Page) => p.evaluate(() => window.spiel.known);
@@ -311,7 +319,7 @@ export function nebelAktionen(p: Page) {
       await weiter(p, "Weiter");
     },
     verloren: () => expect(dialog(p)).toContainText("Das Lehrbuch bleibt"),
-    neu: () => weiter(p, "Neue Welt"),
+    neu: () => ausloesen(dialog(p).getByRole("button", { name: "Neue Welt", exact: true })),
     quittieren: () => knopf(p, "Weiter").click(),
     einlegen: () => weiter(p, "Einlegen"),
     leben: async () => Number(await kampf(p).getByRole("meter", { name: "Dein Leben" }).getAttribute("aria-valuenow")),

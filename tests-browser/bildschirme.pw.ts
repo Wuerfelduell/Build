@@ -1,5 +1,5 @@
 import { STATIONEN } from "../src/game/stationen.ts";
-import { test, expect, randLeeren, dialog, zustand, pruefen, starten, stand, titel, ausloesen, wechseln, morgenbericht, kampffenster, zurueck, weiter, laden, buecher, bewegen, buch, panel, schliessen, station } from "./hilfe/spiel.ts";
+import { test, expect, randLeeren, dialog, zustand, pruefen, starten, stand, titel, ausloesen, wechseln, morgenbericht, kampffenster, zurueck, weiter, neueWelt, knopf, laden, buecher, bewegen, buch, panel, schliessen, station } from "./hilfe/spiel.ts";
 import { abbild } from "./hilfe/layout.ts";
 
 for (const [width, height] of [[1366, 768], [390, 844], [844, 390], [1920, 1080]] as const) {
@@ -78,8 +78,13 @@ for (const [width, height] of [[1366, 768], [390, 844], [844, 390], [1920, 1080]
         await laden(page, name.toLowerCase());
         await expect(dialog(page)).toContainText(aktion);
         await abbild(page, name, dialog(page));
-        await weiter(page, aktion);
-        if (name === "Verlust") await page.waitForFunction(() => !window.spiel.s.lost, null, {timeout:60_000});
+        if (name === "Verlust") {
+          await ausloesen(knopf(page, aktion));
+          await page.waitForFunction(() => !window.spiel.s.lost, null, {timeout:60_000});
+          await expect(dialog(page)).toContainText("Eine neue Welt");
+          await abbild(page, "Neue Welt", dialog(page));
+          await neueWelt(page);
+        } else await weiter(page, aktion);
         await bewegen(page);
       });
     }

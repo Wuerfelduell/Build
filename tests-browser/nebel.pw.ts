@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test";
 import { GK_POOL } from "../src/game/knowledge-general.ts";
 import { zaehlerOf } from "../src/game/statistik.ts";
 import { nebelOf } from "../src/game/nebel.ts";
-import { test, expect, bewegen, benutzen, kampffenster, laden, neuLaden, panel, pruefen, schliessen, station, zurueck, zustand, bossSuchen, duell, heimweg, kampf, kampfFortsetzen, lehrbuch, nebelAktionen } from "./hilfe/spiel.ts";
+import { test, expect, bewegen, benutzen, kampffenster, laden, neuLaden, panel, pruefen, schliessen, station, zurueck, zustand, bossSuchen, duell, heimweg, kampf, kampfFortsetzen, lehrbuch, nebelAktionen, neueWelt } from "./hilfe/spiel.ts";
 
 async function bilanz(p: Page) {
   await p.waitForFunction(() => window.spiel.s.achievements.length === 0);
@@ -138,7 +138,7 @@ test("C/D · Verlust, neue Welt und unverändertes Lehrbuch", async ({page}) => 
   expect(alt.lost).toBe(true);
   await behalten(page);
   await nebelAktionen(page).neu();
-  await page.waitForFunction(() => !window.spiel.s.lost, null, { timeout: 60_000 });
+  await neueWelt(page);
   const neu = await zustand(page);
   expect(neu.seed).not.toBe(alt.seed);
   expect(neu.ring).toBe(0);
