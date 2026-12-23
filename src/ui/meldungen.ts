@@ -12,6 +12,8 @@ export const DAUER = { min: 4500, max: 11000, sockel: 1800, jeZeichen: 55 } as c
 export const dauerVon = (text: string): number => Math.max(DAUER.min, Math.min(DAUER.max, DAUER.sockel + text.length * DAUER.jeZeichen));
 /** More than this share of its time left: nobody has read it yet. */
 const UNGELESEN = 0.6;
+const ungelesen = (m: Meldung & { rest: number }) => m.rest > dauerVon(m.text) * UNGELESEN;
+const zurueck = ({ text, kind, imBuch }: Meldung): Meldung => ({ text, kind, imBuch });
 /** A page of the textbook: worth reading, never urgent. Only one at a time. */
 const lehre = (m: Meldung) => m.text.startsWith("Lehrbuch: ");
 const eilig = (m: Meldung) => m.kind === "danger" || m.kind === "fog";
@@ -53,7 +55,15 @@ export class Meldungen {
     if (this.verdeckt()) return;
     for (const m of this.da) if ((m.rest -= dt) <= 0) m.el.remove();
     this.da = this.da.filter((m) => m.el.isConnected);
+    if (this.buchOffen()) this.raeume();
     this.nachruecken();
+  }
+  /** A book opens: older news steps aside, so it covers neither title nor buttons. What nobody has read yet comes again. */
+  private raeume() {
+    const weg = this.da.filter((m) => !m.imBuch && !eilig(m));
+    this.da = this.da.filter((m) => !weg.includes(m));
+    for (const m of weg) m.el.remove();
+    this.warten.unshift(...weg.filter(ungelesen).map(zurueck));
   }
   private nachruecken() {
     const platz = matchMedia("(max-width:799px),(max-height:500px)").matches ? 2 : 3;
@@ -64,8 +74,7 @@ export class Meldungen {
       while (this.da.length >= platz) {
         const [weg] = this.da.splice(Math.max(0, this.da.findIndex((x) => !eilig(x))), 1);
         weg!.el.remove();
-        // Pushed out before anyone could read it: it comes again
-        if (weg!.rest > dauerVon(weg!.text) * UNGELESEN) this.warten.unshift({ text: weg!.text, kind: weg!.kind, imBuch: weg!.imBuch });
+        if (ungelesen(weg!)) this.warten.unshift(zurueck(weg!));
       }
       const el = this.zeichne(m!);
       this.da.push({ ...m!, el, rest: dauerVon(m!.text) });
