@@ -1,0 +1,1402 @@
+[
+  {
+    "datei": "auswahl_rahmen-2.png",
+    "schluessel": "auswahl:rahmen-2",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "auswahl_rahmen.png",
+    "schluessel": "auswahl:rahmen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_ausdauer_links.png",
+    "schluessel": "balken:ausdauer_links",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_ausdauer_mitte.png",
+    "schluessel": "balken:ausdauer_mitte",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_ausdauer_rechts.png",
+    "schluessel": "balken:ausdauer_rechts",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_ausdauer_voll.png",
+    "schluessel": "balken:ausdauer_voll",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_gefahr_links.png",
+    "schluessel": "balken:gefahr_links",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_gefahr_mitte.png",
+    "schluessel": "balken:gefahr_mitte",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_gefahr_rechts.png",
+    "schluessel": "balken:gefahr_rechts",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_gefahr_voll.png",
+    "schluessel": "balken:gefahr_voll",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_gift_links.png",
+    "schluessel": "balken:gift_links",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_gift_mitte.png",
+    "schluessel": "balken:gift_mitte",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_gift_rechts.png",
+    "schluessel": "balken:gift_rechts",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_gift_voll.png",
+    "schluessel": "balken:gift_voll",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_konz_links.png",
+    "schluessel": "balken:konz_links",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_konz_mitte.png",
+    "schluessel": "balken:konz_mitte",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_konz_rechts.png",
+    "schluessel": "balken:konz_rechts",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_konz_voll.png",
+    "schluessel": "balken:konz_voll",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_leben_links.png",
+    "schluessel": "balken:leben_links",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_leben_mitte.png",
+    "schluessel": "balken:leben_mitte",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_leben_rechts.png",
+    "schluessel": "balken:leben_rechts",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_leben_voll.png",
+    "schluessel": "balken:leben_voll",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_nebel_links.png",
+    "schluessel": "balken:nebel_links",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_nebel_mitte.png",
+    "schluessel": "balken:nebel_mitte",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_nebel_rechts.png",
+    "schluessel": "balken:nebel_rechts",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "balken_nebel_voll.png",
+    "schluessel": "balken:nebel_voll",
+    "b": 4,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "dosis_1.png",
+    "schluessel": "dosis:1",
+    "b": 24,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "dosis_2.png",
+    "schluessel": "dosis:2",
+    "b": 24,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "dosis_3.png",
+    "schluessel": "dosis:3",
+    "b": 24,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "ecke_ranke-ol.png",
+    "schluessel": "ecke:ranke-ol",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "ecke_ranke-or.png",
+    "schluessel": "ecke:ranke-or",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "ecke_ranke-ul.png",
+    "schluessel": "ecke:ranke-ul",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "ecke_ranke-ur.png",
+    "schluessel": "ecke:ranke-ur",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "faden_knoten.png",
+    "schluessel": "faden:knoten",
+    "b": 8,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "faden_waagrecht.png",
+    "schluessel": "faden:waagrecht",
+    "b": 8,
+    "h": 4,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "haken_an.png",
+    "schluessel": "haken:an",
+    "b": 12,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "haken_aus.png",
+    "schluessel": "haken:aus",
+    "b": 12,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "haken_gesperrt.png",
+    "schluessel": "haken:gesperrt",
+    "b": 12,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "knp_gefahr_gedrueckt.png",
+    "schluessel": "knp:gefahr_gedrueckt",
+    "b": 24,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "knp_gefahr_gesperrt.png",
+    "schluessel": "knp:gefahr_gesperrt",
+    "b": 24,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "knp_gefahr_hover.png",
+    "schluessel": "knp:gefahr_hover",
+    "b": 24,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "knp_gefahr_normal.png",
+    "schluessel": "knp:gefahr_normal",
+    "b": 24,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "knp_gold_gedrueckt.png",
+    "schluessel": "knp:gold_gedrueckt",
+    "b": 24,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "knp_gold_gesperrt.png",
+    "schluessel": "knp:gold_gesperrt",
+    "b": 24,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "knp_gold_hover.png",
+    "schluessel": "knp:gold_hover",
+    "b": 24,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "knp_gold_normal.png",
+    "schluessel": "knp:gold_normal",
+    "b": 24,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "knp_haupt_gedrueckt.png",
+    "schluessel": "knp:haupt_gedrueckt",
+    "b": 24,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "knp_haupt_gesperrt.png",
+    "schluessel": "knp:haupt_gesperrt",
+    "b": 24,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "knp_haupt_hover.png",
+    "schluessel": "knp:haupt_hover",
+    "b": 24,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "knp_haupt_normal.png",
+    "schluessel": "knp:haupt_normal",
+    "b": 24,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "knp_neben_gedrueckt.png",
+    "schluessel": "knp:neben_gedrueckt",
+    "b": 24,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "knp_neben_gesperrt.png",
+    "schluessel": "knp:neben_gesperrt",
+    "b": 24,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "knp_neben_hover.png",
+    "schluessel": "knp:neben_hover",
+    "b": 24,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "knp_neben_normal.png",
+    "schluessel": "knp:neben_normal",
+    "b": 24,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "lesezeichen_band.png",
+    "schluessel": "lesezeichen:band",
+    "b": 8,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "nadel_gold.png",
+    "schluessel": "nadel:gold",
+    "b": 8,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "nadel_gruen.png",
+    "schluessel": "nadel:gruen",
+    "b": 8,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "nadel_rot.png",
+    "schluessel": "nadel:rot",
+    "b": 8,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "pip_leer.png",
+    "schluessel": "pip:leer",
+    "b": 8,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "pip_voll.png",
+    "schluessel": "pip:voll",
+    "b": 8,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_buch-links.png",
+    "schluessel": "rah:buch-links",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_buch-rechts.png",
+    "schluessel": "rah:buch-rechts",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_dialog.png",
+    "schluessel": "rah:dialog",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_feld.png",
+    "schluessel": "rah:feld",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_fenster-titel.png",
+    "schluessel": "rah:fenster-titel",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_fenster.png",
+    "schluessel": "rah:fenster",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_inventarfeld-gewaehlt.png",
+    "schluessel": "rah:inventarfeld-gewaehlt",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_inventarfeld.png",
+    "schluessel": "rah:inventarfeld",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_kampfkasten.png",
+    "schluessel": "rah:kampfkasten",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_karte-gefahr.png",
+    "schluessel": "rah:karte-gefahr",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_karte-gesperrt.png",
+    "schluessel": "rah:karte-gesperrt",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_karte-gewaehlt.png",
+    "schluessel": "rah:karte-gewaehlt",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_karte-gold.png",
+    "schluessel": "rah:karte-gold",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_karte-hover.png",
+    "schluessel": "rah:karte-hover",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_karte.png",
+    "schluessel": "rah:karte",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_nebelrand.png",
+    "schluessel": "rah:nebelrand",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_notiz-zettel.png",
+    "schluessel": "rah:notiz-zettel",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_protokoll-zeile.png",
+    "schluessel": "rah:protokoll-zeile",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_sprechblase.png",
+    "schluessel": "rah:sprechblase",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rah_tooltip.png",
+    "schluessel": "rah:tooltip",
+    "b": 24,
+    "h": 24,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "regler_knopf-hover.png",
+    "schluessel": "regler:knopf-hover",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "regler_knopf.png",
+    "schluessel": "regler:knopf",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "regler_schiene-voll.png",
+    "schluessel": "regler:schiene-voll",
+    "b": 16,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "regler_schiene.png",
+    "schluessel": "regler:schiene",
+    "b": 16,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "reiter-senkrecht_aktiv.png",
+    "schluessel": "reiter-senkrecht:aktiv",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "reiter-senkrecht_normal.png",
+    "schluessel": "reiter-senkrecht:normal",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "reiter_aktiv.png",
+    "schluessel": "reiter:aktiv",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "reiter_gesperrt.png",
+    "schluessel": "reiter:gesperrt",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "reiter_hover.png",
+    "schluessel": "reiter:hover",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "reiter_normal.png",
+    "schluessel": "reiter:normal",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rolle_griff-mitte.png",
+    "schluessel": "rolle:griff-mitte",
+    "b": 8,
+    "h": 4,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rolle_griff-oben.png",
+    "schluessel": "rolle:griff-oben",
+    "b": 8,
+    "h": 4,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rolle_griff-unten.png",
+    "schluessel": "rolle:griff-unten",
+    "b": 8,
+    "h": 4,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "rolle_schiene.png",
+    "schluessel": "rolle:schiene",
+    "b": 8,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "siegel_gold.png",
+    "schluessel": "siegel:gold",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "siegel_rot.png",
+    "schluessel": "siegel:rot",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "sprechblase_schwanz.png",
+    "schluessel": "sprechblase:schwanz",
+    "b": 8,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "stempel_erledigt.png",
+    "schluessel": "stempel:erledigt",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "stempel_gescheitert.png",
+    "schluessel": "stempel:gescheitert",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "stern_leer.png",
+    "schluessel": "stern:leer",
+    "b": 8,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "stern_voll.png",
+    "schluessel": "stern:voll",
+    "b": 8,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "timing_bahn.png",
+    "schluessel": "timing:bahn",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "timing_gut.png",
+    "schluessel": "timing:gut",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "timing_links.png",
+    "schluessel": "timing:links",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "timing_marke.png",
+    "schluessel": "timing:marke",
+    "b": 8,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "timing_mitte.png",
+    "schluessel": "timing:mitte",
+    "b": 8,
+    "h": 4,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "timing_perfekt.png",
+    "schluessel": "timing:perfekt",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "timing_rechts.png",
+    "schluessel": "timing:rechts",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "timing_treffer.png",
+    "schluessel": "timing:treffer",
+    "b": 8,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "timing_verfehlt.png",
+    "schluessel": "timing:verfehlt",
+    "b": 8,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "tooltip_pfeil.png",
+    "schluessel": "tooltip:pfeil",
+    "b": 8,
+    "h": 4,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "trenner_ornament.png",
+    "schluessel": "trenner:ornament",
+    "b": 48,
+    "h": 8,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "trenner_senkrecht.png",
+    "schluessel": "trenner:senkrecht",
+    "b": 4,
+    "h": 16,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "trenner_waagrecht.png",
+    "schluessel": "trenner:waagrecht",
+    "b": 16,
+    "h": 4,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "wahl_an.png",
+    "schluessel": "wahl:an",
+    "b": 12,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "wahl_aus.png",
+    "schluessel": "wahl:aus",
+    "b": 12,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_frost_0.png",
+    "schluessel": "zahl:frost_0",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_frost_1.png",
+    "schluessel": "zahl:frost_1",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_frost_2.png",
+    "schluessel": "zahl:frost_2",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_frost_3.png",
+    "schluessel": "zahl:frost_3",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_frost_4.png",
+    "schluessel": "zahl:frost_4",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_frost_5.png",
+    "schluessel": "zahl:frost_5",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_frost_6.png",
+    "schluessel": "zahl:frost_6",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_frost_7.png",
+    "schluessel": "zahl:frost_7",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_frost_8.png",
+    "schluessel": "zahl:frost_8",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_frost_9.png",
+    "schluessel": "zahl:frost_9",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_frost_ausruf.png",
+    "schluessel": "zahl:frost_ausruf",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_frost_mal.png",
+    "schluessel": "zahl:frost_mal",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_frost_minus.png",
+    "schluessel": "zahl:frost_minus",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_frost_plus.png",
+    "schluessel": "zahl:frost_plus",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_gift_0.png",
+    "schluessel": "zahl:gift_0",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_gift_1.png",
+    "schluessel": "zahl:gift_1",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_gift_2.png",
+    "schluessel": "zahl:gift_2",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_gift_3.png",
+    "schluessel": "zahl:gift_3",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_gift_4.png",
+    "schluessel": "zahl:gift_4",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_gift_5.png",
+    "schluessel": "zahl:gift_5",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_gift_6.png",
+    "schluessel": "zahl:gift_6",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_gift_7.png",
+    "schluessel": "zahl:gift_7",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_gift_8.png",
+    "schluessel": "zahl:gift_8",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_gift_9.png",
+    "schluessel": "zahl:gift_9",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_gift_ausruf.png",
+    "schluessel": "zahl:gift_ausruf",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_gift_mal.png",
+    "schluessel": "zahl:gift_mal",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_gift_minus.png",
+    "schluessel": "zahl:gift_minus",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_gift_plus.png",
+    "schluessel": "zahl:gift_plus",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_glut_0.png",
+    "schluessel": "zahl:glut_0",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_glut_1.png",
+    "schluessel": "zahl:glut_1",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_glut_2.png",
+    "schluessel": "zahl:glut_2",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_glut_3.png",
+    "schluessel": "zahl:glut_3",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_glut_4.png",
+    "schluessel": "zahl:glut_4",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_glut_5.png",
+    "schluessel": "zahl:glut_5",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_glut_6.png",
+    "schluessel": "zahl:glut_6",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_glut_7.png",
+    "schluessel": "zahl:glut_7",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_glut_8.png",
+    "schluessel": "zahl:glut_8",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_glut_9.png",
+    "schluessel": "zahl:glut_9",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_glut_ausruf.png",
+    "schluessel": "zahl:glut_ausruf",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_glut_mal.png",
+    "schluessel": "zahl:glut_mal",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_glut_minus.png",
+    "schluessel": "zahl:glut_minus",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_glut_plus.png",
+    "schluessel": "zahl:glut_plus",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_heilung_0.png",
+    "schluessel": "zahl:heilung_0",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_heilung_1.png",
+    "schluessel": "zahl:heilung_1",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_heilung_2.png",
+    "schluessel": "zahl:heilung_2",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_heilung_3.png",
+    "schluessel": "zahl:heilung_3",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_heilung_4.png",
+    "schluessel": "zahl:heilung_4",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_heilung_5.png",
+    "schluessel": "zahl:heilung_5",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_heilung_6.png",
+    "schluessel": "zahl:heilung_6",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_heilung_7.png",
+    "schluessel": "zahl:heilung_7",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_heilung_8.png",
+    "schluessel": "zahl:heilung_8",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_heilung_9.png",
+    "schluessel": "zahl:heilung_9",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_heilung_ausruf.png",
+    "schluessel": "zahl:heilung_ausruf",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_heilung_mal.png",
+    "schluessel": "zahl:heilung_mal",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_heilung_minus.png",
+    "schluessel": "zahl:heilung_minus",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_heilung_plus.png",
+    "schluessel": "zahl:heilung_plus",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_neutral_0.png",
+    "schluessel": "zahl:neutral_0",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_neutral_1.png",
+    "schluessel": "zahl:neutral_1",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_neutral_2.png",
+    "schluessel": "zahl:neutral_2",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_neutral_3.png",
+    "schluessel": "zahl:neutral_3",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_neutral_4.png",
+    "schluessel": "zahl:neutral_4",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_neutral_5.png",
+    "schluessel": "zahl:neutral_5",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_neutral_6.png",
+    "schluessel": "zahl:neutral_6",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_neutral_7.png",
+    "schluessel": "zahl:neutral_7",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_neutral_8.png",
+    "schluessel": "zahl:neutral_8",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_neutral_9.png",
+    "schluessel": "zahl:neutral_9",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_neutral_ausruf.png",
+    "schluessel": "zahl:neutral_ausruf",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_neutral_mal.png",
+    "schluessel": "zahl:neutral_mal",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_neutral_minus.png",
+    "schluessel": "zahl:neutral_minus",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_neutral_plus.png",
+    "schluessel": "zahl:neutral_plus",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_schaden_0.png",
+    "schluessel": "zahl:schaden_0",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_schaden_1.png",
+    "schluessel": "zahl:schaden_1",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_schaden_2.png",
+    "schluessel": "zahl:schaden_2",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_schaden_3.png",
+    "schluessel": "zahl:schaden_3",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_schaden_4.png",
+    "schluessel": "zahl:schaden_4",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_schaden_5.png",
+    "schluessel": "zahl:schaden_5",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_schaden_6.png",
+    "schluessel": "zahl:schaden_6",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_schaden_7.png",
+    "schluessel": "zahl:schaden_7",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_schaden_8.png",
+    "schluessel": "zahl:schaden_8",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_schaden_9.png",
+    "schluessel": "zahl:schaden_9",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_schaden_ausruf.png",
+    "schluessel": "zahl:schaden_ausruf",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_schaden_mal.png",
+    "schluessel": "zahl:schaden_mal",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_schaden_minus.png",
+    "schluessel": "zahl:schaden_minus",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  },
+  {
+    "datei": "zahl_schaden_plus.png",
+    "schluessel": "zahl:schaden_plus",
+    "b": 8,
+    "h": 12,
+    "ordner": "public/ui/schlicht"
+  }
+]
