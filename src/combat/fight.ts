@@ -118,6 +118,12 @@ export type Fight = {
   readonly stats: FightStats;
   /** Which kind of blow is landing right now (for FightStats.finish). */
   blowBy: FightStats["finish"];
+  /** Two keepers against one creature (zuzweit.ts): the other one's side of the same fight. Never set alone. */
+  mit?: Fight;
+  /** What the other one calls this keeper ("Grün", "Rot"). */
+  wer?: string;
+  /** Two keepers: does it look at this one? The looked-at keeper gets the attack, the other a side blow and the echoes. Undefined: everything comes here. */
+  gesehen?: boolean;
 };
 
 export type Move = "strike" | "schwung" | "throw" | "use" | "wappnen";
@@ -140,6 +146,8 @@ export type Lage = {
   tasche: readonly number[];
   /** Its last two moves, so it doesn't repeat itself. */
   zuege: Behaviour[];
+  /** Two keepers: this one is pulling the other up this round. */
+  hilft?: boolean;
 };
 export type Zeichen = { readonly art: "gegenpol" | "naehrt" | "treffer" | "wankt" | "benommen" | "wandel" | "eigen" | "echo"; readonly axis?: number; readonly text?: string };
 
@@ -480,7 +488,7 @@ export type Telegraph = {
 export function intentOf(f: Fight): Telegraph | null {
   if (f.keeper.curses.taub || f.outcome) return null;
   const c = f.creature, b = c.intent;
-  const { attacks, calls } = plannedBlows(f);
+  const { attacks: alle, calls } = plannedBlows(f), attacks = meineSchlaege(f, alle);
   const blows = attacks.map((a) => ({ type: blowType(f, a), ...blowPreview(f, a), kind: a.kind }));
   const tags: string[] = [];
   const stopped = stoppedBy(c);
@@ -550,6 +558,20 @@ export function startFight(w: World, ring: number, creature: Creature, keeperHp 
 }
 
 const say = (f: Fight, text: string, kind: FightLog["kind"] = "info") => { f.log.push({ text, kind }); };
+/** What happens to the creature: both keepers see it. */
+const sagAllen = (f: Fight, text: string, kind: FightLog["kind"] = "info") => { say(f, text, kind); if (f.mit) say(f.mit, text, kind); };
+const zeige = (f: Fight, z: Zeichen) => { f.zeichen.push(z); f.mit?.zeichen.push(z); };
+/** The keeper's life is gone. Alone that ends the fight; of two, the other one fights on and can pull them up. */
+function faellt(f: Fight) {
+  f.keeper.hp = 0;
+  if (f.mit && f.mit.keeper.hp > 0) {
+    say(f, `Du liegst im Matsch. ${f.mit.wer} kann dir aufhelfen.`, "danger");
+    say(f.mit, `${f.wer} liegt im Matsch. Hilf auf, bevor es dich auch holt.`, "danger");
+    return;
+  }
+  f.outcome = "lost";
+  sagAllen(f, f.mit ? "Der Nebel schließt sich über euch." : "Der Nebel schließt sich über dir.", "danger");
+}
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function essenceOf(f: Fight, p: PotionLike): { D: number[]; effect: Eff | null } {
@@ -603,22 +625,22 @@ function wanke(f: Fight, immer = false): boolean {
   z.wankt = true;
   if (!immer) z.fest = 1 + (c.boss ? KAMPF.wanken.festBoss : KAMPF.wanken.fest);
   const spann = c.charged || c.intent === "schwer" || c.intent === "sammeln";
-  say(f, spann ? `${cap(c.name)} wankt, und was es gesammelt hat, ist fort.` : `${cap(c.name)} wankt.`, "you");
-  f.zeichen.push({ art: "wankt" });
+  sagAllen(f, spann ? `${cap(c.name)} wankt, und was es gesammelt hat, ist fort.` : `${cap(c.name)} wankt.`, "you");
+  zeige(f, { art: "wankt" });
   return true;
 }
 /** The creature stands dazed: no blow in the round to come (or in this one, if it has not struck yet). */
 function betaeube(f: Fight, text: string) {
   if (f.outcome) return;
   f.creature.status.dazed = Math.max(f.creature.status.dazed ?? 0, EIGENART.benommen);
-  say(f, text, "you");
-  f.zeichen.push({ art: "benommen" });
+  sagAllen(f, text, "you");
+  zeige(f, { art: "benommen" });
 }
 /** The water sinks a little (Flutmutter). */
 function pegelSinkt(f: Fight) {
   if (eigenOf(f.creature) !== "pegel" || f.lage.zahl <= 0 || f.creature.charged || f.creature.intent === "schwer") return;
   f.lage.zahl--;
-  say(f, "Das Wasser weicht ein Stück zurück.", "you");
+  sagAllen(f, "Das Wasser weicht ein Stück zurück.", "you");
 }
 
 /** The keeper's timing bar for a move, as creature and move make it: how long it runs, and whether the bright field wanders. */
@@ -643,7 +665,7 @@ function damageCreature(f: Fight, net: number): number {
   const before = c.hp;
   c.hp = Math.max(floor, c.hp - net);
   f.stats.dealt += before - c.hp;
-  if (c.hp <= 0) { c.hp = 0; f.outcome = "won"; f.stats.finish = f.blowBy; say(f, `${cap(c.name)} ist fort. Nur Nebel, wo es stand.`, "win"); }
+  if (c.hp <= 0) { c.hp = 0; f.outcome = "won"; f.stats.finish = f.blowBy; sagAllen(f, `${cap(c.name)} ist fort. Nur Nebel, wo es stand.`, "win"); }
   else if (c.hp <= floor && floor > 0) enterPhase(f, c.phase + 1);
   return before - c.hp;
 }
@@ -666,16 +688,16 @@ function enterPhase(f: Fight, i: number) {
   const c = f.creature, def = c.phases[i];
   if (!def) return;
   c.phase = i;
-  f.zeichen.push({ art: "wandel" });
+  zeige(f, { art: "wandel" });
   // A new form knows nothing of the old one: the thread lies anew, it tastes again, the count begins at one
   const alt = f.lage.zahl;
   f.lage.offen = false;
   f.lage.zahl = 0;
   if (eigenOf(c) === "pegel" || eigenOf(c) === "grab") f.lage.zahl = alt;
-  say(f, fill(def.text || "{Name} verändert sich.", c), "danger");
+  sagAllen(f, fill(def.text || "{Name} verändert sich.", c), "danger");
   let shift = def.shift;
   if (shift === "none") return;
-  if (c.status.anchor) { say(f, `${cap(c.name)} zerrt an sich selbst, aber es bleibt, was es war.`, "you"); return; }
+  if (c.status.anchor) { sagAllen(f, `${cap(c.name)} zerrt an sich selbst, aber es bleibt, was es war.`, "you"); return; }
   if (shift === "mimic") {
     if (f.keeper.K.some((v) => v !== 0)) { c.C = c.C.map((v, a) => Math.max(-9, Math.min(9, v + (f.keeper.K[a] ?? 0)))); }
     else shift = "grow";
@@ -687,14 +709,14 @@ function enterPhase(f: Fight, i: number) {
   }
   if (shift === "flip") { const a = strongestAxis(c.C); if (a >= 0) c.C[a] = -c.C[a]!; }
   if (shift === "grow") c.C = c.C.map((v) => (v ? Math.sign(v) * Math.min(9, Math.abs(v) + 1) : 0));
-  say(f, `${cap(tells(f.world, f.ring, c.C).join(", "))}.`, "info");
+  sagAllen(f, `${cap(tells(f.world, f.ring, c.C).join(", "))}.`, "info");
 }
 
 /** A potion's effect on the creature it hits (docs/KAMPF.md). */
 function applyEffect(f: Fight, e: Eff) {
   const c = f.creature;
   const turns = Math.max(1, KAMPF.statusBase + Math.floor(e.potency * KAMPF.statusPerPotency) - (c.boss ? 1 : 0));
-  const put = (s: CStatus, text: string) => { c.status[s] = Math.max(c.status[s] ?? 0, turns); say(f, `${text} (${STATUS_NAME[s]}, ${turns} ${turns === 1 ? "Runde" : "Runden"}).`, "you"); };
+  const put = (s: CStatus, text: string) => { c.status[s] = Math.max(c.status[s] ?? 0, turns); sagAllen(f, `${text} (${STATUS_NAME[s]}, ${turns} ${turns === 1 ? "Runde" : "Runden"}).`, "you"); };
   switch (e.id) {
     case "calm": put("calm", `${cap(c.name)} wird still`); break;
     case "bind": put("bind", `Fäden legen sich um ${wen(c.name)}`); break;
@@ -742,7 +764,7 @@ function hitCreature(f: Fight, D: readonly number[], wucht: number, mult: number
     f.stats.taken += splashed;
     if (last) { say(f, `${cap(what)} ist zu viel für ${wen(c.name)}. Es zerfällt, und ein Teil davon spritzt auf dich (${back.damage}).`, "win"); damageCreature(f, c.hp); }
     else { say(f, `${cap(what)} ist zu viel für ${wen(c.name)}. Es reißt auf, ein Teil spritzt auf dich (${back.damage}), aber es fügt sich neu zusammen.`, "you"); damageCreature(f, c.hp); }
-    if (f.keeper.hp <= 0 && f.outcome !== "won") { f.outcome = "lost"; say(f, "Der Nebel schließt sich über dir.", "danger"); }
+    if (f.keeper.hp <= 0 && f.outcome !== "won") faellt(f);
   } else {
     const fed = r.perAxis.filter((p) => p.kind === "feed");
     const warum = gegen ? ` ${pol(scaled[gegen.axis]!, gegen.axis)} gegen ${pol(c.C[gegen.axis]!, gegen.axis)}: doppelt.` : "";
@@ -752,11 +774,11 @@ function hitCreature(f: Fight, D: readonly number[], wucht: number, mult: number
       const vor = f.log.length;
       const done = damageCreature(f, net);
       const lost = net - done;
-      f.zeichen.push({ art: gegen ? "gegenpol" : "treffer", axis: gegen?.axis ?? r.perAxis[0]?.axis });
+      zeige(f, { art: gegen ? "gegenpol" : "treffer", axis: gegen?.axis ?? r.perAxis[0]?.axis });
       say(f, `${cap(what)} trifft: ${done} Schaden${r.cross ? `, ${r.cross} davon über einen Gegensatz` : ""}.${warum}${crust}${(opts.eigen ?? 1) < 1 ? " Es wirkt nur halb." : ""}${lost > 0 && !f.outcome ? " Der Rest verpufft, während es sich wandelt." : ""}`, "you");
       f.log.splice(vor, 0, f.log.pop()!); // first the hit, then what it did
 
-    } else if (fed.length || net < 0) { const n = healCreature(f, -net); say(f, `${cap(what)} nährt ${wen(c.name)}. Es wächst (${n}).`, "danger"); f.zeichen.push({ art: "naehrt", axis: fed[0]?.axis }); if (opts.thrown && eigenOf(c) === "satt") betaeube(f, `${cap(c.name)} kaut und schluckt und hat dich vergessen.`); }
+    } else if (fed.length || net < 0) { const n = healCreature(f, -net); say(f, `${cap(what)} nährt ${wen(c.name)}. Es wächst (${n}).`, "danger"); zeige(f, { art: "naehrt", axis: fed[0]?.axis }); if (opts.thrown && eigenOf(c) === "satt") betaeube(f, `${cap(c.name)} kaut und schluckt und hat dich vergessen.`); }
     else say(f, `${cap(what)} prallt ab.`, "info");
   }
   if (f.outcome) return;
@@ -777,13 +799,17 @@ export type Action =
   | { kind: "wappnen" }
   | { kind: "throw"; potion: PotionLike; grade: Grade }
   | { kind: "use"; potion: PotionLike }
-  | { kind: "flee" };
+  | { kind: "flee" }
+  /** Two keepers: pull the other one up. They stand again at the end of the round, if you still do. */
+  | { kind: "helfen" };
 
 /** Which actions a potion form allows: Tinktur is drunk, Salbe coats the stick, Rauch and Pulver are thrown, Bannding is set down. */
 export const potionAction = (form: string): "throw" | "use" => (form === "Pulver" || form === "Rauch" ? "throw" : "use");
 
 export function canAct(f: Fight, a: Action): string | null {
   if (f.outcome) return "Der Kampf ist vorbei.";
+  if (f.keeper.hp <= 0) return "Du liegst im Matsch.";
+  if (a.kind === "helfen") return f.mit && f.mit.keeper.hp <= 0 ? null : "Niemand liegt am Boden.";
   if (a.kind === "schwung") return f.keeper.ap < KAMPF.schwung.cost ? "Zu wenig Sammlung." : null;
   if ((a.kind === "throw" || a.kind === "use") && f.lage.pfand.includes(a.potion.id)) return "Hängt am Haken. Eine Parade holt es zurück.";
   if (a.kind === "throw") return f.keeper.ap < throwCost(f, a.potion.form) ? "Zu wenig Sammlung." : null;
@@ -807,7 +833,7 @@ export function playerAct(f: Fight, a: Action): void {
   const why = canAct(f, a);
   if (why) { say(f, why); return; }
   const k = f.keeper, z = f.lage, c = f.creature, eigen = eigenOf(c);
-  const move: Move | null = a.kind === "flee" ? null : a.kind;
+  const move: Move | null = a.kind === "flee" || a.kind === "helfen" ? null : a.kind;
   const mult0 = move ? eigenMult(f, move) : 1;
   const extra0 = move ? eigenExtra(f, move) : 0;
   if (move) { z.prev = z.last; z.last = move; }
@@ -819,6 +845,7 @@ export function playerAct(f: Fight, a: Action): void {
     if (eigen === "pegel") pegelSinkt(f);
     if (eigen === "gesichtslos" && !z.offen) { z.offen = true; say(f, `Für einen Moment verstehst du, was ${c.name} vorhat.`, "you"); }
   };
+  if (a.kind === "helfen") { z.hilft = true; say(f, `Du greifst nach ${f.mit!.wer}s Arm und ziehst.`, "you"); return; }
   if (a.kind === "wappnen") {
     z.gewappnet = true;
     if (!k.curses.klamm) k.ap = Math.min(KAMPF.apMax, k.ap + KAMPF.wappnen.ap);
@@ -870,7 +897,7 @@ export function playerAct(f: Fight, a: Action): void {
       const n = Math.min(k.hp, Math.max(0, Math.round(back.damage - back.heal)));
       k.hp -= n; f.stats.taken += n;
       say(f, `${cap(a.potion.name)} fliegt in die Scherben und kommt zu dir zurück (${n}).`, "danger");
-      if (k.hp <= 0) { f.outcome = "lost"; say(f, "Der Nebel schließt sich über dir.", "danger"); }
+      if (k.hp <= 0) faellt(f);
       return;
     }
     if (a.potion.form === "Rauch") {
@@ -890,7 +917,7 @@ export function playerAct(f: Fight, a: Action): void {
     else if (a.potion.form === "Bannding") { f.ward = { D, turns: KAMPF.wardTurns }; say(f, `Du legst ${a.potion.name} vor dich in den Matsch.`, "you"); }
     else { k.K = D; k.kTurns = KAMPF.tinctureTurns; say(f, `Du trinkst ${a.potion.name}. Etwas in dir verschiebt sich.`, "you"); drinkEffect(f, effect); }
   } else {
-    if (f.gaben.flucht || f.fleeTries++ > 0 || f.rng.chance(KAMPF.fleeChance)) { f.outcome = "fled"; say(f, "Du rennst zurück auf den Pfad. Es folgt dir nicht über die Steine.", "info"); }
+    if (f.gaben.flucht || f.fleeTries++ > 0 || f.rng.chance(KAMPF.fleeChance)) { f.outcome = "fled"; sagAllen(f, f.mit ? "Ihr rennt zurück auf den Pfad. Es folgt euch nicht über die Steine." : "Du rennst zurück auf den Pfad. Es folgt dir nicht über die Steine.", "info"); }
     else say(f, "Der Nebel hält dich fest. Du kommst nicht weg.", "danger");
   }
 }
@@ -985,6 +1012,17 @@ export function plannedBlows(f: Fight): { attacks: Attack[]; calls: boolean } {
 }
 
 /**
+ * Two keepers: which of the round's blows come to this one. The keeper it looks at gets the attack; the other one a
+ * single plain blow in passing (none beside a heavy one) and whatever the echoes do. Alone: all of them.
+ */
+export function meineSchlaege(f: Fight, alle: Attack[]): Attack[] {
+  if (f.gesehen === undefined) return alle;
+  if (f.gesehen) return alle.filter((a) => a.kind !== "echo");
+  const neben = alle.find((a) => a.kind === "normal" || a.kind === "curse");
+  return [...(neben ? [{ ...neben, kind: "normal" as const, drain: false, steal: false }] : []), ...alle.filter((a) => a.kind === "echo")];
+}
+
+/**
  * The creature's blows this round, from its announced intent. Gathering and calling happen here, so call this exactly
  * once per round.
  */
@@ -993,17 +1031,17 @@ export function enemyPlan(f: Fight): Attack[] {
   const c = f.creature;
   const stopped = stoppedBy(c);
   if (stopped) {
-    if (c.intent === "schwer" || c.charged) { c.charged = false; say(f, `${cap(c.name)} ${stopped}. Die gesammelte Kraft verläuft im Nebel.`, "you"); }
-    else say(f, `${cap(c.name)} ${stopped}.`, "you");
+    if (c.intent === "schwer" || c.charged) { c.charged = false; sagAllen(f, `${cap(c.name)} ${stopped}. Die gesammelte Kraft verläuft im Nebel.`, "you"); }
+    else sagAllen(f, `${cap(c.name)} ${stopped}.`, "you");
     return [];
   }
   const { attacks, calls } = plannedBlows(f);
   if (c.intent === "sammeln" && f.lage.wankt) c.charged = false;
-  else if (c.intent === "sammeln") { c.charged = true; say(f, `${cap(c.name)} sammelt sich und schlägt nicht zu.`, "danger"); }
+  else if (c.intent === "sammeln") { c.charged = true; sagAllen(f, `${cap(c.name)} sammelt sich und schlägt nicht zu.`, "danger"); }
   if (c.intent === "schwer") c.charged = false;
   if (c.intent === "ruf") {
-    if (c.status.silence) say(f, `${cap(c.name)} ruft, aber kein Laut kommt heraus.`, "you");
-    else if (calls) { c.echoes++; say(f, `Aus dem Nebel antwortet etwas. Ein Echo steht neben ${wem(c.name)}.`, "danger"); }
+    if (c.status.silence) sagAllen(f, `${cap(c.name)} ruft, aber kein Laut kommt heraus.`, "you");
+    else if (calls) { c.echoes++; sagAllen(f, `Aus dem Nebel antwortet etwas. Ein Echo steht neben ${wem(c.name)}.`, "danger"); }
   }
   return attacks;
 }
@@ -1038,7 +1076,7 @@ export function wardHolds(f: Fight): boolean {
 }
 
 export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
-  if (f.outcome) return;
+  if (f.outcome || f.keeper.hp <= 0) return;
   const w = f.world, c = f.creature, k = f.keeper;
   const who = a.kind === "echo" ? "Ein Echo" : cap(c.name);
   const typ = blowType(f, a);
@@ -1051,8 +1089,8 @@ export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
     k.ap = Math.min(KAMPF.apMax, k.ap + KAMPF.apPerParry);
     const z = f.lage, eigen = eigenOf(c);
     if (z.pfand.length) { z.pfand.pop(); say(f, "Du reißt dein Fläschchen vom Haken.", "you"); }
-    if (eigen === "faden" && !z.offen) { z.offen = true; say(f, "Dein Stock fährt durch den Faden. Er reißt.", "you"); f.zeichen.push({ art: "eigen" }); }
-    if (a.kind === "echo") { c.echoes = Math.max(0, c.echoes - 1); say(f, `Pariert (${typ}). Das Echo zerfällt.`, "you"); f.zeichen.push({ art: "echo" }); return; }
+    if (eigen === "faden" && !z.offen) { z.offen = true; say(f, "Dein Stock fährt durch den Faden. Er reißt.", "you"); zeige(f, { art: "eigen" }); }
+    if (a.kind === "echo") { c.echoes = Math.max(0, c.echoes - 1); say(f, `Pariert (${typ}). Das Echo zerfällt.`, "you"); zeige(f, { art: "echo" }); return; }
     const counter = Math.max(1, Math.round(KAMPF.strikeBase * KAMPF.counterMult * 2 * (eigen === "wolle" ? EIGENART.wolleKonter : 1)));
     f.blowBy = "konter";
     const done = isVanished(c) ? 0 : damageCreature(f, counter);
@@ -1086,14 +1124,14 @@ export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
     if (k.guard) say(f, "Der Fluch findet keinen Halt an dir.", "you");
     else { k.curses[c.curse] = KAMPF.curseTurns; say(f, `${CURSE_TEXT[c.curse].onHit} (${CURSE_TEXT[c.curse].name}: ${CURSE_TEXT[c.curse].desc})`, "danger"); }
   }
-  if (k.hp <= 0) { f.outcome = "lost"; say(f, "Der Nebel schließt sich über dir.", "danger"); }
+  if (k.hp <= 0) faellt(f);
 }
 
 /** Picks and announces the creature's next move (telegraph), and rolls the seed of its blows so they can be shown. */
 function nextIntent(f: Fight) {
   const c = f.creature;
   f.aim = f.rng.next();
-  f.turn = { blows: 0, parried: 0 };
+  for (const x of f.mit ? [f, f.mit] : [f]) x.turn = { blows: 0, parried: 0 };
   if (c.charged) { c.intent = "schwer"; }
   else {
     const ph = c.phases[c.phase] ?? c.phases[0]!;
@@ -1108,15 +1146,15 @@ function nextIntent(f: Fight) {
     for (const [b, wgt] of opts) { roll -= wgt; if (roll < 0) { c.intent = b; break; } }
   }
   f.lage.zuege = [...f.lage.zuege.slice(-1), c.intent];
-  if (!f.keeper.curses.taub && !verbirgt(f)) say(f, fill(INTENT_TEXT[c.intent], c), c.intent === "schwer" ? "danger" : "info");
+  for (const x of f.mit ? [f, f.mit] : [f]) if (!x.keeper.curses.taub && !verbirgt(x)) say(x, fill(INTENT_TEXT[c.intent], c), c.intent === "schwer" ? "danger" : "info");
 }
 
 /** End of a round for the creature's own rule. Returns what must wait until this round's statuses have run down. */
 function eigenEnde(f: Fight): (() => void) | null {
-  const c = f.creature, k = f.keeper, z = f.lage, t = f.turn, e = eigenOf(c);
+  const c = f.creature, k = f.keeper, z = f.lage, u = f.mit?.turn, e = eigenOf(c);
+  const t = u ? { blows: f.turn.blows + u.blows, parried: f.turn.parried + u.parried, hit: f.turn.hit || u.hit, leer: f.turn.leer || u.leer, zuletzt: f.turn.zuletzt } : f.turn;
   const heil = t.blows > 0 && !t.hit;
-  z.nass = e === "nass" && !!t.hit;
-  z.gewappnet = false;
+  for (const x of f.mit ? [f, f.mit] : [f]) { x.lage.nass = e === "nass" && !!x.turn.hit; x.lage.gewappnet = false; }
   z.wankt = false;
   if (z.fest) z.fest--;
   if (e === "gesichtslos") z.offen = false;
@@ -1125,7 +1163,7 @@ function eigenEnde(f: Fight): (() => void) | null {
     case "vergisst": return heil && !c.status.dazed ? () => betaeube(f, `${cap(c.name)} sieht an dir vorbei. Sie weiß nicht mehr, warum sie hier steht.`) : null;
     case "zaehlen": {
       if (!t.blows) return null;
-      if (t.parried === t.blows) { if (z.zahl) say(f, `${cap(c.name)} hat sich verzählt und beginnt von vorn.`, "you"); z.zahl = 0; }
+      if (t.parried === t.blows) { if (z.zahl) sagAllen(f, `${cap(c.name)} hat sich verzählt und beginnt von vorn.`, "you"); z.zahl = 0; }
       else z.zahl = (z.zahl + 1) % EIGENART.zaehlen.bis;
       return null;
     }
@@ -1136,13 +1174,13 @@ function eigenEnde(f: Fight): (() => void) | null {
         const n = Math.min(EIGENART.grab.leben, k.hp - 1);
         k.hp -= n; k.ap = 0; f.stats.taken += n;
         say(f, `Der Rand gibt nach. Du rutschst in dein eigenes Grab und kletterst wieder heraus (${n}, alle Sammlung fort).`, "danger");
-        f.zeichen.push({ art: "eigen", text: "Ins Grab!" });
+        zeige(f, { art: "eigen", text: "Ins Grab!" });
       }
       return null;
     }
     case "pfand": {
       const frei = z.tasche.filter((id) => !f.spent.includes(id) && !z.pfand.includes(id));
-      if (t.zuletzt && !z.pfand.length && frei.length) { z.pfand.push(f.rng.pick(frei)); say(f, `${cap(c.name)} hakt dir ein Fläschchen vom Gürtel.`, "danger"); f.zeichen.push({ art: "eigen", text: "Gepfändet!" }); }
+      if (t.zuletzt && !z.pfand.length && frei.length) { z.pfand.push(f.rng.pick(frei)); say(f, `${cap(c.name)} hakt dir ein Fläschchen vom Gürtel.`, "danger"); zeige(f, { art: "eigen", text: "Gepfändet!" }); }
       return null;
     }
     case "rad": {
@@ -1150,21 +1188,21 @@ function eigenEnde(f: Fight): (() => void) | null {
       z.zahl = 0;
       const a = strongestAxis(c.C);
       if (c.status.anchor) say(f, `${cap(c.name)} ächzt, aber es dreht sich nicht.`, "you");
-      else if (a >= 0) { c.C[a] = -c.C[a]!; say(f, `${cap(c.name)} dreht sich um.`, "danger"); f.zeichen.push({ art: "eigen", text: "Dreht sich!" }); }
+      else if (a >= 0) { c.C[a] = -c.C[a]!; sagAllen(f, `${cap(c.name)} dreht sich um.`, "danger"); zeige(f, { art: "eigen", text: "Dreht sich!" }); }
       return null;
     }
     case "pegel": {
       if (c.intent === "schwer" || c.charged) { z.zahl = 0; return null; }
-      if (++z.zahl >= EIGENART.pegel) { z.zahl = 0; c.charged = true; say(f, "Das Wasser steht dir bis zur Brust. Es zieht sich zurück, um auszuholen.", "danger"); }
+      if (++z.zahl >= EIGENART.pegel) { z.zahl = 0; c.charged = true; sagAllen(f, "Das Wasser steht dir bis zur Brust. Es zieht sich zurück, um auszuholen.", "danger"); }
       return null;
     }
     default: return null;
   }
 }
 
-export function endRound(f: Fight): void {
-  if (f.outcome) return;
-  const k = f.keeper, c = f.creature;
+/** What the round leaves with one keeper before the creature stirs again: the counter-strike, or an opening. */
+function nachsetzen(f: Fight) {
+  const c = f.creature;
   // Every blow of the round parried: Gegenschlag (Nebelakten riposte), with the salve if the stick is coated
   if (f.turn.blows > 0 && f.turn.parried === f.turn.blows && !isVanished(c)) {
     f.stats.ripostes++;
@@ -1173,24 +1211,47 @@ export function endRound(f: Fight): void {
     hitCreature(f, f.salve?.D ?? [], KAMPF.strikeBase, KAMPF.riposteMult, "dein Gegenschlag");
     f.blowBy = null;
     if (f.outcome) return;
-    if (eigenOf(c) === "kraehen") { c.echoes = 0; c.status.reveal = Math.max(c.status.reveal ?? 0, 2); say(f, `Die Krähen stieben auf. ${cap(c.name)} steht allein da.`, "you"); f.zeichen.push({ art: "eigen" }); }
+    if (eigenOf(c) === "kraehen") { c.echoes = 0; c.status.reveal = Math.max(c.status.reveal ?? 0, 2); sagAllen(f, `Die Krähen stieben auf. ${cap(c.name)} steht allein da.`, "you"); zeige(f, { art: "eigen" }); }
   }
   // Through the round unhurt: an opening for the next strike
   else if (f.turn.blows > 0 && !f.turn.hit) { f.open = true; say(f, `${cap(c.name)} greift ins Leere. Du siehst eine Blöße.`, "you"); }
-  if (f.round + 1 === KAMPF.zerfasern.ab) say(f, `${cap(c.name)} zerfasert an den Rändern. Von jetzt an trifft dein Stock tiefer.`, "you");
-  if (f.smoke) { hitCreature(f, f.smoke.D, 0, 1, "der Rauch", { smoke: true }); if (f.smoke && --f.smoke.turns <= 0) f.smoke = null; }
+}
+
+/** Ends the round. With two keepers (f.mit) call it once, from either side: it does both. */
+export function endRound(f: Fight): void {
   if (f.outcome) return;
-  if (k.curses.faeule) { k.hp = Math.max(0, k.hp - KAMPF.faeuleDmg); f.stats.taken += KAMPF.faeuleDmg; say(f, `Die Fäule frisst an dir (${KAMPF.faeuleDmg}).`, "foe"); if (k.hp <= 0) { f.outcome = "lost"; say(f, "Der Nebel schließt sich über dir.", "danger"); return; } }
-  for (const key of Object.keys(k.curses) as Curse[]) if (k.curses[key] && --k.curses[key]! <= 0) { delete k.curses[key]; say(f, `${CURSE_TEXT[key].name} lässt nach.`); }
-  if (k.guard) k.guard--;
+  const c = f.creature;
+  const stehen = (f.mit ? [f, f.mit] : [f]).filter((x) => x.keeper.hp > 0);
+  for (const x of stehen) { nachsetzen(x); if (f.outcome) return; }
+  if (f.round + 1 === KAMPF.zerfasern.ab) sagAllen(f, `${cap(c.name)} zerfasert an den Rändern. Von jetzt an trifft dein Stock tiefer.`, "you");
+  for (const x of stehen) {
+    if (x.smoke) { hitCreature(x, x.smoke.D, 0, 1, "der Rauch", { smoke: true }); if (x.smoke && --x.smoke.turns <= 0) x.smoke = null; }
+    if (f.outcome) return;
+  }
+  for (const x of stehen) {
+    const k = x.keeper;
+    if (k.hp > 0 && k.curses.faeule) { k.hp = Math.max(0, k.hp - KAMPF.faeuleDmg); x.stats.taken += KAMPF.faeuleDmg; say(x, `Die Fäule frisst an dir (${KAMPF.faeuleDmg}).`, "foe"); if (k.hp <= 0) { faellt(x); if (f.outcome) return; } }
+    for (const key of Object.keys(k.curses) as Curse[]) if (k.curses[key] && --k.curses[key]! <= 0) { delete k.curses[key]; say(x, `${CURSE_TEXT[key].name} lässt nach.`); }
+    if (k.guard) k.guard--;
+  }
   const danach = eigenEnde(f);
-  for (const key of Object.keys(c.status) as CStatus[]) if (c.status[key] && --c.status[key]! <= 0) { delete c.status[key]; say(f, `${cap(c.name)}: ${STATUS_NAME[key]} lässt nach.`); }
-  if (k.kTurns > 0 && --k.kTurns === 0) { k.K = f.world.axes.map(() => 0); say(f, "Die Wirkung des Tranks lässt nach."); }
-  if (f.ward && --f.ward.turns <= 0) { f.ward = null; say(f, "Der Bann ist verbraucht."); }
+  for (const key of Object.keys(c.status) as CStatus[]) if (c.status[key] && --c.status[key]! <= 0) { delete c.status[key]; sagAllen(f, `${cap(c.name)}: ${STATUS_NAME[key]} lässt nach.`); }
+  for (const x of stehen) {
+    const k = x.keeper;
+    if (k.kTurns > 0 && --k.kTurns === 0) { k.K = f.world.axes.map(() => 0); say(x, "Die Wirkung des Tranks lässt nach."); }
+    if (x.ward && --x.ward.turns <= 0) { x.ward = null; say(x, "Der Bann ist verbraucht."); }
+  }
   danach?.();
   f.round++;
-  f.stats.rounds = f.round - 1;
+  for (const x of f.mit ? [f, f.mit] : [f]) x.stats.rounds = f.round - 1;
   nextIntent(f);
+}
+
+/** A second keeper steps in: the creature draws itself up by this factor, in the same form and with the same share of life left. */
+export function waechst(f: Fight, mal: number) {
+  const c = f.creature as { hpMax: number } & Creature, anteil = c.hp / c.hpMax;
+  c.hpMax = Math.round(c.hpMax * mal);
+  c.hp = Math.min(phaseCeil(c), Math.max(phaseFloor(c) + 1, Math.round(c.hpMax * anteil)));
 }
 
 // ---------- Spoils ----------

@@ -20,7 +20,19 @@ Ein Gamepad gehört Rot, bei zwei Gamepads gehört das erste Grün. Die Maus wir
 
 - **Zeit:** Sie steht, solange eine Person kämpft oder eine Seite offen ist (Morgenbericht, gefundenes Blatt). Die andere kann trotzdem gehen, brauen und reden.
 - **Pfad:** Wer den Auftrag annimmt, geht los. Die andere Person bleibt daheim oder folgt durchs Tor. Funde und geräumter Nebel gelten für beide. Begegnungen am Weg, wehende Schwaden und der Verfolger auf dem Rückweg auch: Wer zuerst davorsteht, entscheidet. Solange eine Person liest oder kämpft, halten die Gefahren für beide still. Das Horchen gilt jeder Person für sich, und jede hat ihr eigenes Leben. Der Weg endet, wenn beide zurück sind, oder für beide, wenn eine Person verliert.
-- **Kampf:** Jede Person kämpft allein. Was die andere währenddessen braut, ist ab dem nächsten Zug in der Tasche. Am Ziel kämpft nur eine Person gegen den Boss.
+- **Kampf:** Im Nebel und am Wegrand kämpft jede Person allein. Was die andere währenddessen braut, ist ab dem nächsten Zug in der Tasche.
+- **Boss am Ziel:** Wer zuerst ankommt, beginnt. Die andere Person geht ebenfalls zum Ziel und kämpft mit, jederzeit, auch mitten im Kampf (siehe unten).
+
+## Boss zu zweit
+
+- Beide wählen gleichzeitig, jede in ihrer Hälfte. Haben beide gewählt, schlägt das Wesen zu, beide wehren ab, dann beginnt die nächste Runde.
+- Das Wesen ist dasselbe, alles andere hat jede Person für sich: Leben, Sammlung, Salbe, Flüche. Die Tasche ist gemeinsam: Was eine in der Hand hat, ist für die andere gesperrt.
+- **Blick:** Es sieht eine Person an. Sie bekommt den Angriff, auch den schweren. Die andere streift ein einfacher Schlag, dazu kommen die Echos. Es sieht die an, die ihm zuletzt mehr wehgetan hat, höchstens zwei Runden nacheinander.
+- **Wappnen** zieht den Blick sofort auf sich, wenn die andere sich nicht auch wappnet.
+- **Am Boden:** Wer kein Leben mehr hat, liegt im Matsch. Die andere kämpft weiter und kann mit ihrem Zug aufhelfen. Hält sie die Runde durch, steht die erste wieder (10 Leben, jedes weitere Mal 2 weniger, mindestens 4). Verloren ist erst, wenn beide liegen.
+- „Zurück auf den Pfad“ nimmt beide mit. Beute, Blatt und Ankunft gibt es einmal.
+- Sein Leben wächst auf das 1,9-Fache, wenn die zweite Person dazukommt, der Anteil bleibt gleich. Zahlen: `ZU_ZWEIT` in `src/combat/werte.ts`. Nachmessen: `tools/koop-kampf-cli.ts` spielt jeden Boss allein und zu zweit mit derselben Tasche. Zu zweit darf nie schwerer sein.
+- Regeln: `src/combat/zuzweit.ts`. Jede Person hat ihr eigenes `Fight`, Wesen und Runde sind in beiden dasselbe (`mit` zeigt auf die andere Seite). Allein ist `mit` leer, und nichts davon greift.
 
 ## Wie es gebaut ist (`src/koop`)
 
