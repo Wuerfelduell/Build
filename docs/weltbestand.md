@@ -1,6 +1,6 @@
 # Weltbestand
 
-Bestandsaufnahme der Spielwelt von *The Last Workshop*, Stand 22.12.2026, Branch `claude/project-thread-hf0vqz` (Commit `4c3ef3c`). Hier steht nur, was in Code, Texten und Docs schon vorhanden ist. Lücken und Widersprüche stehen unter „Offene Fragen“.
+Bestandsaufnahme der Spielwelt von *The Last Workshop*, Stand 23.12.2026, Branch `claude/project-thread-hf0vqz` (Commit `ecbb63a`). Hier steht nur, was in Code, Texten und Docs schon vorhanden ist. Lücken und Widersprüche stehen unter „Offene Fragen“.
 
 **Achtung, Spoiler.** Das Dokument nennt alle Geheimnisse und die Auflösung aus `docs/GESCHICHTE.md`.
 
@@ -12,7 +12,7 @@ Bestandsaufnahme der Spielwelt von *The Last Workshop*, Stand 22.12.2026, Branch
 | **angedeutet** | Nur angedeutet. Es kommt bloß in einer Erwähnung, einem Gerücht, einer Materialherkunft, einer Wegszene oder einem Doc vor, oder es ist im Spiel nicht erreichbar. |
 
 - Nicht jeder Lauf zeigt alles. Welche Anliegen angeboten werden, entscheidet die Welt (`docs/DORF.md`). „Fest“ heißt also: vorhanden und erreichbar, nicht: in jedem Lauf zu sehen.
-- Der Ausgang eines Anliegens gilt nur in dem Lauf, in dem er eintritt (`docs/GESCHICHTE.md`). Er steht hier deshalb nicht als Tatsache.
+- Der Ausgang eines Anliegens oder Dorfereignisses gilt nur in dem Lauf, in dem er eintritt (für Anliegen: `docs/GESCHICHTE.md`). Er steht hier deshalb nicht als Tatsache.
 - Aussagen von Figuren können falsch sein. Jede hat eine Standardlüge (`standingLie` in `content/dorf/bewohner/*.json`).
 - `anliegen/x.json` → `y` heißt: Datei `content/anliegen/x.json`, Eintrag mit der id `y`.
 
@@ -31,8 +31,11 @@ Bestandsaufnahme der Spielwelt von *The Last Workshop*, Stand 22.12.2026, Branch
 | Brunnen | Sammelstelle. Unten liegen die Glocke und das Zeug, das Gerlinde hineingekippt hat. | fest | `src/game/stationen.ts`, `content/dorf/gespraeche.json` (`_faeden.brunnen`) |
 | Krämerstand | Laden von Ottilie Brandauer, verkauft Gefäße und Instrumente. | fest | `src/game/stationen.ts` |
 | Beete, Tor zum Nebel, Laternenpfähle | Begehbare Orte mit eigener Aufgabe. | fest | `src/world/karte.ts`, `src/game/stationen.ts` |
+| Neue Plätze durch Ausbau | Komposthaufen, bis zu drei weitere Beete, Regentonne, Brunnenwinde, Bank vor der Tür. In der Werkstatt unter anderem Lehrlingspult, Kodexschrein und Trockengestell für Nebelblüten. | fest | `src/game/ausbau.ts`, `src/game/stationen.ts`, `docs/GARTEN.md` |
 | Schänke „Zum letzten Licht“, Schmiede, Backstube, Friedhof | In Texten und Tagesabläufen fest. Auf der Karte haben sie noch kein eigenes Gebäude, die Leute stehen dafür an einer Ecke des Platzes. | fest | `content/dorf/bewohner/gerlinde-haas.json`, `src/dorf/vocab.ts`, `src/world/szene.ts` |
 | Einzelne Wohnplätze | Imhof-Hof am Südweg, umgedrehter Kahn am Nordrand, Torhaus, Bienenhütte am Rand und andere. Nur als Text. | angedeutet | `content/dorf/bewohner/*.json` (`home`) |
+| Neuer „unterer Rain“ | In einem Dorfereignis wollen Leute ohne festes Dach eine Gasse nach Hedwigs alter Gasse benennen. Auf der Karte gibt es sie nicht. | angedeutet | `content/dorf/ereignisse.json` (`der-untere-rain`, `die-erste-anschrift`) |
+| Beinhaus am Friedhof | Kommt in einem Dorfereignis und als Herkunft einer Zutat vor. | angedeutet | `content/dorf/ereignisse.json` (`die-totenbirnen`), `src/magic/grammar/materials.ts` |
 | Der Fluss | Wendelin hat dort übergesetzt. Er ist im Nebel verschwunden. | fest | `content/dorf/bewohner/wendelin-faehr.json` |
 | Irgendeine Stadt | Niemand weiß, ob es noch eine gibt. | angedeutet | `content/dorf/siedlung.json` |
 
@@ -87,7 +90,7 @@ Weitere feste Ziele sind unter anderem der Bildstock am Rain, die Schule ohne Da
 |---|---|---|---|
 | Alte Werkstatt im Nebel | Wegszene. Gleicht deiner, nur Jahre älter, mit einer Liste von Meisternamen. | angedeutet | `content/wege/begegnungen.json` (`alte-werkstatt`) |
 | Treppe nach unten, Tür ohne Haus, Kreidekreis, Pfahl voller Namen | Wegszenen ohne festen Platz und ohne Auflösung. | angedeutet | `content/wege/begegnungen.json` |
-| Herkunftsorte von Materialien | Zum Beispiel Galgenhügel, Beinhaus, Steinbruch, Salzwiese. Sie stehen nur als Herkunft bei der Zutat. | angedeutet | `src/magic/grammar/materials.ts` |
+| Herkunftsorte von Materialien | Zum Beispiel Galgenhügel, Steinbruch, Salzwiese. Sie stehen nur als Herkunft bei der Zutat. | angedeutet | `src/magic/grammar/materials.ts` |
 
 ---
 
@@ -98,6 +101,7 @@ Weitere feste Ziele sind unter anderem der Bildstock am Rain, die Schule ohne Da
 | Figur | Was existiert | Stand | Fundstelle |
 |---|---|---|---|
 | Der Spieler | Werkstattmeister, der Einzige, dessen Gebräue wirken. Alle duzen ihn. | fest | `docs/codex/regeln.md`, `CONCEPT.md` |
+| Zweiter Hüter | Zu zweit an einem Rechner spielen Grün und Rot gemeinsam in derselben Welt. Eine Geschichte hat die zweite Figur nicht. | fest | `docs/KOOP.md`, `src/koop/` |
 | Seine Herkunft | Bleibt ausdrücklich offen. | angedeutet | `docs/GESCHICHTE.md` (Abschnitt 5) |
 | Der alte Meister | Vorgänger des Spielers. Hinterlässt eine brennende Laterne für drei Nächte, einen Zettel, vier Notizbuchseiten und 60 Blätter. | fest | `src/game/einstieg.ts`, `src/game/balance.ts`, `content/nebel/nebel.json` (`fragmente`), `content/geschichte/seiten.json` |
 | Seine Schuld | Er nahm für einen Vergleichsversuch die Laterne vom Haus am Moorweg und trug das Haus als leer ein, obwohl die Frau am Herd noch dort war. | fest | `content/geschichte/seiten.json` (`r2-rechnung`, `r2-steg`, `r2-einwand`) |
@@ -153,6 +157,15 @@ Kennt der Spieler alle Teile eines Fadens, schreibt der Meister seine Erkenntnis
 | Das Urteil | Der Nebel ist eine Strafe. Ambros war Zeuge der Anklage. | fest | `_faeden.urteil` |
 | Niemand daheim | Hedwig war zu Hause, als der Bote kam. Aus ihrer Weigerung wurde ein Zettel „Niemand daheim“ und daraus ein leeres Grab. | fest | `_faeden.fremde` |
 
+### Leben im Dorf
+
+| Was | Was existiert | Stand | Fundstelle |
+|---|---|---|---|
+| Dorfszenen | 150 kurze Gespräche zwischen den Bewohnern, die man im Vorbeigehen hört. Manche geben eine Spur zu einem Geheimnis. | fest | `content/dorf/szenen.json`, `docs/SZENEN.md` |
+| Dorfereignisse | 60 Vorfälle mit Wahl: Tote, Streit, Nebel, Feste, Handel, Funde, Werkstatt, Fremde, Kinder, Vieh. | fest | `content/dorf/ereignisse.json`, `docs/EREIGNISSE.md` |
+| Feste und Bräuche | Totenwache mit einem Stuhl aus jedem Haus, Reigen von Tür zu Tür, Krapfenschnappen, Kehraus mit Blumenkranz. | fest | `content/dorf/ereignisse.json` |
+| Leben nach Siegen | Eigene Gespräche nach jedem Boss und nach dem Sieg an der Grenze. | fest | `content/dorf/szenen.json` |
+
 ### Randfiguren
 
 | Figur | Was existiert | Stand | Fundstelle |
@@ -163,11 +176,13 @@ Kennt der Spieler alle Teile eines Fadens, schreibt der Meister seine Erkenntnis
 | Vogt, Einnehmer, Boten | Leute des stillen Dorfs und des Gerichts, ohne Namen. | fest | `anliegen/trade.json` → `die-marktstunde`, `anliegen/field.json` → `der-zehnte-schatten`, `anliegen/visitor.json` → `der-brief-ohne-gesicht` |
 | Wendelins Fahrgast | Sitzt nachts auf der hinteren Bank. Wer er ist, bleibt offen. | fest | `content/dorf/bewohner/wendelin-faehr.json` |
 | Mutter der Geschwister Reiter | Blieb im Nebel zurück. Ihre Stimme rief zweimal zugleich. | angedeutet | `content/dorf/bewohner/elsbeth-reiter.json` |
+| Bleß | Veits Hund. Veit redet ständig mit ihm. In manchen Texten sieht der Spieler ihn nicht, in anderen handelt er sichtbar. | fest | `content/dorf/bewohner/veit-reiter.json`, `content/dorf/szenen.json`, `content/dorf/ereignisse.json` (`die-tasche-der-gasse`) |
+| Fremde am Tor | Blinder Kohlenmaler, Bader, Spielpfeiferin vom Moor, Frau mit der Wiege, Fremder mit dem Sündenrock, Frau mit den zwei Schalen. Sie kommen in je einem Ereignis vor, ihre Herkunft bleibt offen. | angedeutet | `content/dorf/ereignisse.json` |
 | Begegnungen am Weg | Händler ohne Karren, Wanderarzt, Kind am Wegrand, Bote, Doppelgänger, Prozession. Man trifft sie, ihre Herkunft bleibt offen. | angedeutet | `content/wege/begegnungen.json` |
 
 ### Wesen im Nebel
 
-Alle Wesen sind als Gegner **fest**. Quelle ist `src/combat/wesen.ts`. Die meisten haben keine ausgeschriebene Herkunft.
+Alle Wesen sind als Gegner **fest**, und jedes hat eine eigene Kampfregel (`docs/KAMPF.md`). Quelle ist `src/combat/wesen.ts`. Die meisten haben keine ausgeschriebene Herkunft.
 
 | Gruppe | Wesen | Stand | Fundstelle |
 |---|---|---|---|
@@ -190,7 +205,7 @@ Alle Wesen sind als Gegner **fest**. Quelle ist `src/combat/wesen.ts`. Die meist
 | Frühere Prozesse | Gegen Hexen, Brunnenvergifter und Meister, mit Folter. Nur eine Zeile. | angedeutet | `content/dorf/bewohner/hieronymus-strobl.json` (`lore.source`) |
 | Abgabenverwaltung | Zehnthaus, Einnehmer, Vogt und Zollsteg am stillen Dorf. Wie sie zum Gericht stehen, wird nicht erklärt. | angedeutet | `anliegen/field.json` → `der-zehnte-schatten`, `anliegen/trade.json` → `die-marktstunde`, `anliegen/visitor.json` → `das-freie-geleit` |
 | Imkerzunft | Dietrich erkennt ihre Jahresnägel in einem Pfosten. Die einzige erwähnte Zunft. | angedeutet | `content/dorf/bewohner/dietrich-gassner.json` (`das-jahr`) |
-| Nachtwache | Der alte Meister schreibt von Wachen, einer Ablösung und einem Wachbuch. | angedeutet | `content/geschichte/seiten.json` (`r0-kreis`, `r0-stunden`) |
+| Nachtwache | Der alte Meister schreibt von Wachen, Ablösung und Wachbuch. In Dorfereignissen stehen auch heute Leute auf Wache. Eine Gruppe mit Führung oder Namen ist sie nicht. | fest | `content/geschichte/seiten.json` (`r0-kreis`, `r0-stunden`), `content/dorf/ereignisse.json` (`das-klopfen-der-wache`, `die-kleine-abloesung`) |
 | Kette der Meister | Ein Amt, keine Gruppe. Wer die offene Werkstatt annimmt, übernimmt es, ohne Ernennung. | angedeutet | `docs/GESCHICHTE.md` (Abschnitt 4), `content/nebel/nebel.json` |
 | Mitwisser im Dorf | Einzelne kennen Geheimnisse anderer und schweigen. Eine Absprache des ganzen Dorfs gibt es nicht. | fest | `content/dorf/bewohner/*.json` (`knownBy`, `bonds`) |
 | Ein Kult aus Angst | Nur eine Idee für ein mögliches Spätspiel, nicht gebaut. | angedeutet | `CONCEPT.md` („automation of ideas“) |
@@ -203,7 +218,8 @@ Alle Wesen sind als Gegner **fest**. Quelle ist `src/combat/wesen.ts`. Die meist
 
 | Punkt | Was existiert | Stand | Fundstelle |
 |---|---|---|---|
-| Kapelle und Mesner | Ambros hütet die Kapelle. Einen Pfarrer gibt es nicht. | fest | `content/dorf/bewohner/ambros-zehnder.json` |
+| Kapelle und Mesner | Ambros hütet die Kapelle. Einen Pfarrer gibt es unter den Bewohnern nicht. | fest | `content/dorf/bewohner/ambros-zehnder.json` |
+| Ein Pfarrer | Salome sagt einmal, jemand habe gelesen „wie der Pfarrer“. Mehr steht dazu nirgends. | angedeutet | `content/dorf/szenen.json` (`lauter-lesen`) |
 | Gottesdienst | Kanzel, Gebet, Litanei, Segen, Amen, Stola, Kollekte, Opferstock, Sonntag. Ambros übernimmt das selbst, obwohl er nur Mesner ist. | fest | `content/anliegen/mind.json`, `content/anliegen/dead.json` |
 | Taufname | Ambros' Taufname steht auf der zweiten Abschrift. Der Name selbst wird nie genannt. | fest | `src/game/gespraech.ts` (`taufname`), `docs/GESCHICHTE.md` |
 | „Gott“, „Herrgott“, „Teufel“, „Hölle“ | Nur als Redensart, etwa „Vergelt's dir Gott“. Keine Figur, kein Wirken. | angedeutet | `content/stimmen/`, `content/anliegen/mind.json` |
@@ -214,6 +230,7 @@ Alle Wesen sind als Gegner **fest**. Quelle ist `src/combat/wesen.ts`. Die meist
 | Opfergaben an den Nebel | Halbes Brot am Rand, kleines Brot im Ofen. Der Brauch geht mindestens auf Walburgas Großmutter zurück. | fest | `content/dorf/bewohner/walburga-imhof.json`, `content/dorf/bewohner/kunigunde-pfister.json` |
 | Was gefüttert wird | Bleibt ohne Namen und Gestalt. | angedeutet | `content/dorf/gespraeche.json` (`_faeden.brot`) |
 | Totenbräuche | Münzen auf den Augen, gute Worte am Grab. | fest | `content/dorf/bewohner/wendelin-faehr.json`, `content/dorf/bewohner/salome-gruber.json` |
+| Beichte beim Fremden | Ein Fremder näht für jede gebeichtete Schandtat einen Flicken an seinen Rock und will sie forttragen. | angedeutet | `content/dorf/ereignisse.json` (`der-suendenrock`) |
 | Glocke und Häuser | Ambros glaubt, jedes Läuten koste ein Haus. Der Faden „Was im Brunnen liegt“ übernimmt das als Erkenntnis. | fest | `content/dorf/bewohner/ambros-zehnder.json`, `content/dorf/gespraeche.json` |
 | Aberglaube beim Brauen | Zehn Sprüche, etwa Salz über die linke Schulter oder rotes Garn um den Topf. Sie sagen nichts Wahres über die Magie. | fest | `src/game/geruechte.ts` (`SUPERSTITIONS`) |
 
@@ -235,6 +252,9 @@ Alle Wesen sind als Gegner **fest**. Quelle ist `src/combat/wesen.ts`. Die meist
 | Dorfwissen ist unzuverlässig | Hinweise können stimmen, halb stimmen, verschoben, verkehrt oder reiner Aberglaube sein. | fest | `src/game/geruechte.ts`, `docs/codex/regeln.md` |
 | Alles ist lösbar | Jeder Ring wird vor dem Öffnen geprüft. | fest | `CONCEPT.md` |
 | Allgemeinwissen | Kleine Einsichten, die in jeder Welt gelten und einen verlorenen Lauf überdauern. | fest | `src/game/knowledge-general.ts` |
+| Handgriffe | Zwölf bleibende Fertigkeiten, gezählt über alle Läufe und in jeder Welt gleich. | fest | `src/game/handgriffe.ts`, `docs/GARTEN.md` |
+| Nebelblüten | Jede Gartenpflanze trägt bis zu drei. Sie öffnen sich zu ihrer Stunde, ihrem Mond und ihrem Wetter. Je drei Blüten weicht der Nebel um eine Stufe. | fest | `content/garten/garten.json`, `src/game/garten.ts` |
+| Erde | Sie wird mit jeder Ernte besser, nicht schlechter. | fest | `src/game/garten.ts`, `src/game/knowledge-general.ts` |
 | Tote beleben | Bei „Beleben“ steht als Verwendung „vielleicht Tote“. Eine Regel dazu gibt es nicht. | angedeutet | `src/magic/grammar/effects.ts` |
 
 ### Nebel
@@ -245,6 +265,7 @@ Alle Wesen sind als Gegner **fest**. Quelle ist `src/combat/wesen.ts`. Die meist
 | Er ist eine Strafe | Ein Gericht verurteilte die Gegend zum Vergessen. Eine Strafe kann man aufheben. | fest | `content/dorf/gespraeche.json` (`_faeden.urteil`) |
 | Er nimmt Erinnerung | Wen der Nebel nimmt, den vergisst man. Namen verblassen auch im Buch des Spielers. | fest | `src/game/knowledge-general.ts`, `src/game/gespraech.ts` (`verblasst`) |
 | Er kommt nachts näher | Skala von 0 bis 10, Start bei 2. Unterwegs verschluckt er Häuser vom Rand her. Bei 10 ist Letzthof verloren. | fest | `src/game/balance.ts`, `src/game/run.ts` |
+| Er weicht vor der Werkstatt | Mit genug Ausbauten steigt ihr Rang. Jeder der vier Ränge drückt den Nebel eine Stufe zurück. | fest | `src/game/ausbau.ts` |
 | Laternen | Der Brennstoff muss ein Bann sein und dem Nebel an jeder seiner Eigenschaften widersprechen. | fest | `src/game/knowledge-general.ts`, `docs/NEBEL.md` |
 | Ringe öffnen | Ring 0 braucht vier haltende Laternen, danach sind es drei. Ab Ring 1 müssen sie zwei Nächte in Folge halten. | fest | `src/game/nebel-werte.ts`, `src/game/run.ts` |
 | Nebelzungen | Legen sich nachts auf Beete, Brunnen, Krämer oder Laternenpfähle. Sie liegen, rufen oder zehren. | fest | `src/game/nebel.ts`, `docs/NEBEL.md` |
@@ -255,6 +276,7 @@ Alle Wesen sind als Gegner **fest**. Quelle ist `src/combat/wesen.ts`. Die meist
 | Schmale Wege | Hinaus geht es nur mit einem Anliegen, später auch zur Grenze. Ein Schritt in den Nebel ist ein Kampf. | fest | `docs/WEGE.md` |
 | Fünf Wegstimmungen | Still, horchen, Schwaden, Lichter, folgt. | fest | `docs/WEGE.md`, `content/wege/wege.json` |
 | Zeit im Nebel | Dietrich verlor dort vierzig Jahre. Eine allgemeine Regel gibt es nicht. | angedeutet | `content/dorf/bewohner/dietrich-gassner.json` |
+| Nebel mit Körperteilen | In Dorfereignissen zeigt er einen Arm, ein gelbes Auge, ein Ohr und einen Atem. Was dahintersteckt, bleibt offen. | angedeutet | `content/dorf/ereignisse.json` (`der-wischlappen`, `der-hueter-draussen`, `das-grosse-ohr`, `die-atempausen`) |
 | Sieg | Halten die Grenzlaternen drei Nächte in Folge, gibt der Nebel Namen, Häuser und Menschen zurück. | fest | `src/game/nebel-werte.ts`, `content/nebel/nebel.json` (`grenze`, `epilog`) |
 
 ### Tod und Verschwinden
@@ -337,8 +359,10 @@ Das fiel beim Lesen auf. Hier ist jeder Punkt am Text oder Code belegt, die Lös
 |---|---|---|
 | `docs/MAGIC.md` wird als Grundlage genannt, fehlt aber auf diesem Branch. Es liegt nur auf `claude/project-thread-3ylimx`. | fest | `CONCEPT.md`, `docs/GESCHICHTE.md` |
 | `docs/GESCHICHTE.md` beschreibt zwölf Bewohner und sechs Fäden. Im Spiel sind es zwanzig und sieben. | fest | `docs/GESCHICHTE.md`, `content/dorf/bewohner/`, `content/dorf/gespraeche.json` |
-| Die Wesentabelle in `docs/KAMPF.md` nennt zehn gewöhnliche Wesen. Im Code sind es zwanzig. | fest | `docs/KAMPF.md`, `src/combat/wesen.ts` |
+| Die Ringtabelle in `docs/KAMPF.md` nennt zehn gewöhnliche Wesen. Im Code und in der Tabelle der Eigenarten sind es zwanzig. | fest | `docs/KAMPF.md`, `src/combat/wesen.ts` |
 | `CONCEPT.md` nennt drei Laternen je Ring. Im Code braucht Ring 0 vier. | fest | `CONCEPT.md`, `src/game/nebel-werte.ts` |
+| `docs/EREIGNISSE.md` nennt das Fenster für Dorfereignisse noch offen. Es ist inzwischen eingebaut. | fest | `docs/EREIGNISSE.md`, `src/ui/ereignis.ts` |
+| Bleß ist einmal unsichtbar und einmal ein Hund, den alle sehen. | fest | `content/dorf/ereignisse.json` (`die-tasche-der-gasse`), `content/dorf/szenen.json` (`zwei-kurze`) |
 | Das Gericht gibt es laut Strobl nicht mehr, es handelt aber weiter. | fest | `content/dorf/bewohner/hieronymus-strobl.json`, `anliegen/house.json` → `die-pfaendung` |
 | Die zweite Abschrift nennt Letzthof, das Datum der Vollstreckung ist aber noch leer. Trotzdem nimmt der Nebel dort schon Häuser. | fest | `anliegen/mind.json` → `die-zweite-abschrift`, `src/game/run.ts` |
 | Ambros ist nur Mesner und kann nicht lesen, steht in Anliegen aber auf der Kanzel und gibt den Segen. | fest | `content/dorf/bewohner/ambros-zehnder.json`, `anliegen/mind.json` |
