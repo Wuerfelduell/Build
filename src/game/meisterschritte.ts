@@ -30,9 +30,11 @@ export const MEISTER_SCHRITTE: readonly MeisterSchritt[] = [
   { id: "erde", text: "Ein Beet zu lockerer Erde bringen", done: (s) => s.beds.some((b) => bodenStufe(b) > 0) },
   { id: "bluete", text: "Eine Nebelblüte pflücken", done: (s) => (zaehlerOf(s).blueten ?? 0) > 0 },
   { id: "waechter", text: "Einen Wächter am Ziel besiegen", done: (s) => (s.bossesBeaten ?? []).length > 0 },
+  { id: "gereift", text: "Ein Fläschchen im Reiferegal reifen lassen", done: (s) => (zaehlerOf(s).gereift ?? 0) > 0 },
   { id: "drei", text: "Drei Laternen halten in einer Nacht", done: (s) => heldInOneNight(s) >= 3 },
   { id: "ringgesetze", text: "Alle Gesetze eines Rings im Kodex haben", done: (s) => [0, 1, 2, 3].some((r) => ringVerstanden(s, r)) },
   { id: "rang2", text: "Aus dem Erbe eine gute Werkstatt machen", done: (s) => rang(s) >= 2 },
+  { id: "meisterstueck", text: "Ein Meisterstück vollenden (Mischkelch)", done: (s) => (zaehlerOf(s).meisterstuecke ?? 0) > 0 },
   { id: "ring3", text: "Ring 3 öffnen", done: (s) => s.ring >= 3 },
   { id: "kompass", text: "Den Nebelkompass finden", done: (s) => nebelOf(s).grenze === "kompass" },
 ];

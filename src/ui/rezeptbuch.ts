@@ -5,6 +5,8 @@ import { BALANCE } from "../game/balance.ts";
 import { FORM_NAME, matName, type RunState } from "../game/run.ts";
 import { batchBlocker, brewBatch, missingFor, processForRecipe, stationFor, conditionChanges, forgetRecipe, recipeNeeds, renameRecipe, type Recipe } from "../game/rezepte.ts";
 import { button, card, empty, h, heading, row, select } from "./dom.ts";
+import { uebungZeile } from "./kunst.ts";
+import { mitGratis } from "../game/kunst.ts";
 import { icon } from "./icons.ts";
 import type { View } from "./views.ts";
 
@@ -19,7 +21,7 @@ function recipeCard(v: View, r: Recipe, ...actions: (HTMLElement | null)[]) {
   const name = h("input", "recipe-name");
   name.value = r.name; name.maxLength = 40; name.dataset.control = "recipe-name-" + r.id; name.setAttribute("aria-label", "Name des Rezepts");
   name.addEventListener("change", () => { if (renameRecipe(s, r.id, name.value)) v.changed(); });
-  return card(h("div", "item-head", icon("book"), name), h("p", "small", recipeResult(s, r)), h("p", "small dim", recipeHow(s, r)), row(...actions));
+  return card(h("div", "item-head", icon("book"), name), h("p", "small", recipeResult(s, r)), h("p", "small dim", recipeHow(s, r)), uebungZeile(s, r), row(...actions));
 }
 
 /** The recipe list at the bench: lay a recipe out on the bench (steps, vessel and flame) or strike it. */
@@ -59,6 +61,7 @@ export function kettleScreen(v: View) {
     h("h3", "", "Dafür brauchst du"),
     h("ul", "needs", ...needs.map((x) => h("li", x.have < x.need ? "danger" : "", `${x.name}: ${x.need} (da: ${x.have})${x.have < x.need && x.process !== "none" ? ` · an der Station ${stationFor(x.process)?.name ?? "?"}` : ""}`))),
     changes.length ? h("p", "notice", "Anders als beim ersten Mal: " + changes.join(" · ") + ". Es kann anders ausgehen.") : null,
+    mitGratis(s, r, kettle.n) ? h("p", "success small", `Diesen Ansatz kannst du sicher: ${mitGratis(s, r, kettle.n)} Fläschchen gratis dazu.`) : null,
     why ? h("p", "danger", why) : null,
     row(go));
 }

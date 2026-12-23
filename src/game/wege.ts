@@ -128,7 +128,7 @@ export function begegnungAn(s: RunState, x: Slot): Begegnung | null {
   return BEGEGNUNGEN.find((b) => b.id === id) ?? null;
 }
 
-const traenkeMit = (s: RunState, wirkung: readonly EffectId[]): Potion[] => s.potions.filter((p) => !!p.effect && wirkung.includes(p.effect) && s.knownEffects.includes(p.effect));
+const traenkeMit = (s: RunState, wirkung: readonly EffectId[]): Potion[] => s.potions.filter((p) => [p.effect, p.zweit?.effect].some((e) => !!e && wirkung.includes(e) && s.knownEffects.includes(e)));
 /** The bottle the keeper can best do without: one without a sign first, the oldest. */
 const entbehrlich = (s: RunState): Potion | undefined => s.potions.find((p) => !p.sign) ?? s.potions[0];
 const vorrat = (s: RunState) => Object.entries(s.stock).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));

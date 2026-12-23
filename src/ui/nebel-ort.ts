@@ -8,6 +8,7 @@ import type { Game } from "./app.ts";
 import { statistik } from "../game/statistik.ts";
 import { SEITEN, geschichteOf, waehleEnde } from "../game/geschichte.ts";
 import { NEBEL } from "../game/nebel-werte.ts";
+import { seiteMit } from "../game/kunst.ts";
 import { button, card, field, h, row, select } from "./dom.ts";
 import { potionLabel, type View } from "./views.ts";
 
@@ -38,7 +39,7 @@ export function nebelOrt(v: View, ort: OrtId): HTMLElement | null {
       button("Ausprobieren", () => { const r = vertreiben(s, z.id, Number(sel.value)); v.changed(r.text, r.ok ? "win" : "danger"); }, { disabled: !s.potions.length, key: `vertreiben-${ort}` }),
     );
   }
-  const wards = s.potions.filter((p) => p.effect && NEBEL.bannWirkungen.includes(p.effect));
+  const wards = s.potions.filter((p) => seiteMit(p, NEBEL.bannWirkungen));
   if (!wards.length && !st.bann) return null;
   const sel = pick(`bann-${ort}`, wards);
   return card(

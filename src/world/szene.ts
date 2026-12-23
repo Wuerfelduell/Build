@@ -30,6 +30,7 @@ import { bühneStatt, dingBild, makeStatt } from "./staetten-karte.ts";
 import { dingDa, dingName, stattName, type StattId } from "../game/staetten.ts";
 import { STAETTEN } from "../game/wege-werte.ts";
 import { nebelName, wegOf } from "../game/wege.ts";
+import { fertigeStuecke, stueckDef } from "../game/kunst.ts";
 import { SOLID, T, TILE, findPath, fogDist, freieWege, fogRadius, makeLetzthof, makePfad, makeWerkstatt, tileAt, type Karte, type Spot } from "./karte.ts";
 import { LEUTE_FARBEN, SCALE, makeTextures } from "./platzhalter.ts";
 import { kunstDa, malen, preloadKunst, tex, texSchnee } from "./kunst.ts";
@@ -555,7 +556,7 @@ export class WeltSzene extends Phaser.Scene {
     const s = this.g.s, blueten = bluetenZahl(s);
     const k = makeWerkstatt(s.ausbau, Object.keys(s.garten?.geerntet ?? {}).length > 0);
     const ring = this.g.s.ring;
-    this.build(k, this.kunst ? bühneWerkstatt(k, (id) => usable(id, ring), s.instruments.length, { ausbau: s.ausbau ?? [], kodex: s.codex.length / Math.max(1, s.world.laws.length), laternen: s.lamps.length, blueten, alleBlueten: blueten > 0 && blueten >= pflanzen(s).length * BLUETEN_JE }) : undefined);
+    this.build(k, this.kunst ? bühneWerkstatt(k, (id) => usable(id, ring), s.instruments.length, { ausbau: s.ausbau ?? [], kodex: s.codex.length / Math.max(1, s.world.laws.length), laternen: s.lamps.length, blueten, alleBlueten: blueten > 0 && blueten >= pflanzen(s).length * BLUETEN_JE, reifend: s.kunst?.regal.filter(Boolean).length ?? 0, stuecke: fertigeStuecke(s).map((id) => stueckDef(id).bild) }) : undefined);
     for (const img of this.props) {
       const id = img.getData("station") as string | undefined;
       const def = id ? STATION_BILD[id] : undefined;

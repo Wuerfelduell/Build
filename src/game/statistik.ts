@@ -19,6 +19,8 @@ export type Zaehler = {
   places: number; placesSolved: number;
   /** Garden and workshop (garten.ts, ausbau.ts). */
   ernten: number; blueten: number; bestellungen: number; ausbauten: number;
+  /** Ripening stages reached, bottles with two effects, Meisterstücke (kunst.ts). */
+  gereift: number; zweiklaenge: number; meisterstuecke: number;
   /** Bottles sold to the Krämer. */
   verkauft: number;
   /** Sleepers brought back from the fog edge (gespraech.ts wecken). */
@@ -72,6 +74,9 @@ export function statistik(s: RunState, lehrbuch?: number): StatZeile[] {
     ["Nebelblüten", n("blueten")],
     ["Bestellungen erfüllt", n("bestellungen")],
     ["Ausbauten", n("ausbauten")],
+    ["Fläschchen gereift", n("gereift")],
+    ["Zweiklänge", n("zweiklaenge")],
+    ["Meisterstücke", n("meisterstuecke")],
     ["Kämpfe gewonnen", n("fightsWon")],
     ["Geflohen", n("fightsFled")],
     ["Kämpfe verloren", n("fightsLost")],

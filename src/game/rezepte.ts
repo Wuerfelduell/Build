@@ -8,6 +8,7 @@ import { BALANCE } from "./balance.ts";
 import { SECONDS_PER_MINUTE } from "./clock.ts";
 import { advance, conditions, doBrew, flaschenNummer, matName, type BrewResult, type PotionForm, type RunState } from "./run.ts";
 import { STATIONEN, usable } from "./stationen.ts";
+import { mitGratis, uebe } from "./kunst.ts";
 import { have, processMaterial, take } from "./verarbeiten.ts";
 
 export type Recipe = {
@@ -23,20 +24,23 @@ export type Recipe = {
   readonly form: PotionForm;
   readonly sign: string | null;
   readonly day: number;
+  /** Bottles made by it so far (kunst.ts uebung). Optional for older saves. */
+  gebraut?: number;
 };
 
-const keyOf = (steps: readonly Step[], vessel: string, heat: Heat) => `${vessel}|${heat}|${steps.map((s) => `${s.material}:${s.dose}:${s.process}`).join(",")}`;
+/** Steps, vessel and flame as one key: the same key is the same recipe. */
+export const schluessel = (steps: readonly Step[], vessel: string, heat: Heat) => `${vessel}|${heat}|${steps.map((s) => `${s.material}:${s.dose}:${s.process}`).join(",")}`;
 
 /** Write a bottled potion down as a recipe. The same steps, vessel and flame are written only once. */
 export function noteRecipe(s: RunState, potionId: number, name?: string): { ok: boolean; text: string; recipe?: Recipe } {
   const p = s.potions.find((x) => x.id === potionId);
   if (!p) return { ok: false, text: "Dieses Fläschchen gibt es nicht mehr." };
-  const k = keyOf(p.exp.steps, p.exp.vessel, p.exp.heat);
-  const old = s.recipes.find((r) => keyOf(r.steps, r.vessel, r.heat) === k);
+  const k = schluessel(p.exp.steps, p.exp.vessel, p.exp.heat);
+  const old = s.recipes.find((r) => schluessel(r.steps, r.vessel, r.heat) === k);
   if (old) return { ok: false, text: `Steht schon im Rezeptbuch: ${old.name}.`, recipe: old };
   const recipe: Recipe = {
     id: s.nextId++, name: name?.trim() || `Rezept ${s.recipes.length + 1}`, steps: p.exp.steps.map((st) => ({ ...st })), vessel: p.exp.vessel, heat: p.exp.heat,
-    made: { ...p.exp.cond }, effect: p.effect, potency: p.potency, form: p.form, sign: p.sign, day: p.day,
+    made: { ...p.exp.cond }, effect: p.effect, potency: p.basis ?? p.potency, form: p.form, sign: p.sign, day: p.day, gebraut: 1,
   };
   s.recipes.push(recipe);
   return { ok: true, text: `Ins Rezeptbuch geschrieben: ${recipe.name}.`, recipe };
@@ -101,8 +105,10 @@ export function brewBatch(s: RunState, recipeId: number, n: number): BrewResult 
   for (const x of recipeNeeds(s, r, n - 1)) take(s, x.material, x.process, x.need);
   advance(s, BALANCE.kettle.minutesPerExtra * (n - 1) * SECONDS_PER_MINUTE, null);
   if (!res.potion) return { ...res, potions: 0 };
-  for (let i = 1; i < n; i++) s.potions.push({ ...res.potion, id: s.nextId++, name: `${res.potion.name.replace(/ Nr\. \d+$/, "")} Nr. ${flaschenNummer(s)}` });
-  return { ...res, potions: n };
+  const flaschen = n + mitGratis(s, r, n);
+  for (let i = 1; i < flaschen; i++) s.potions.push({ ...res.potion, id: s.nextId++, name: `${res.potion.name.replace(/ Nr\. \d+$/, "")} Nr. ${flaschenNummer(s)}` });
+  uebe(s, r, flaschen - 1);
+  return { ...res, potions: flaschen };
 }
 
 /** What is still missing of one process for n portions of a recipe (material -> missing processed units). */

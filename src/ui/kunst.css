@@ -1,0 +1,27 @@
+/* Reiferegal and Mischkelch (kunst.ts) */
+.reife-reihe {list-style:none; margin:0 0 calc(var(--u) * 4); padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(calc(var(--u) * 64),1fr)); gap:calc(var(--u) * 2); border-bottom:calc(var(--u) * 2) solid var(--tinte-braun, #5a3a20)}
+.reife-platz {display:flex; flex-direction:column; gap:calc(var(--u) * 1); min-width:0; padding:calc(var(--u) * 3); border:var(--u) solid transparent; box-sizing:border-box}
+.reife-platz p {margin:0}
+/* Two arrows side by side, the wide button below: fits five places on a phone */
+.reife-platz .row {margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--u) * 1)}
+.reife-platz .row button:nth-child(2) {grid-column:1/-1; order:1}
+.reife-platz.leer {align-items:center; justify-content:center; border-style:dashed; border-color:currentColor; opacity:.5; min-height:calc(var(--u) * 40)}
+.reife-platz.gut {border-color:var(--tinte-gruen)}
+.reife-platz.schlecht {border-color:var(--tinte-rot)}
+#panel .reife-platz button {padding-inline:calc(var(--u) * 3); min-width:0}
+.kunst-seite .ton {font-weight:700}
+.reife {display:flex; align-items:center; gap:calc(var(--u) * 2)}
+.reife .meter {flex:1; min-width:calc(var(--u) * 12)}
+#panel .meter.reifung .meter-fill {background:var(--tinte-gruen)}
+.toene {display:grid; grid-template-columns:repeat(auto-fill,minmax(calc(var(--u) * 74),1fr)); gap:calc(var(--u) * 2)}
+.toene .card {margin:0}
+.toene p {margin:calc(var(--u) * 1) 0 0}
+.stueck-liste {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(var(--u) * 130)),1fr)); gap:calc(var(--u) * 3)}
+.stueck-liste .card {margin:0}
+.stueck-bild img {width:calc(var(--u) * 16); height:calc(var(--u) * 16); image-rendering:pixelated; display:block}
+.stueck-bild.offen img {filter:grayscale(1) brightness(.6)}
+.stueck-platz {margin-top:calc(var(--u) * 3)}
+.stueck-platz p {margin:0 0 calc(var(--u) * 1)}
+.stueck-platz .row {flex-wrap:wrap}
+.stueck-platz select {flex:1 0 100%; min-width:0; max-width:100%}
+.uebung p {margin:calc(var(--u) * 1) 0}

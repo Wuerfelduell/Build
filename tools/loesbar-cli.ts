@@ -11,6 +11,7 @@ import { fightBot, rollBoss, spawnBoss, spawnCreature } from "../src/combat/figh
 import { newRun, solvable } from "../src/game/run.ts";
 import { BALANCE } from "../src/game/balance.ts";
 import { badWeathers, missingStations } from "../src/game/handwerk-pruefung.ts";
+import { kunstLuecken } from "../src/game/kunst-pruefung.ts";
 import { brewableNow, grenzFront } from "../src/game/nebel.ts";
 import { NEBEL } from "../src/game/nebel-werte.ts";
 
@@ -54,9 +55,11 @@ for (let i = off; i < off + n; i++) {
     const weatherBad = solv.map((q) => [q.id, badWeathers(s, q)] as const).filter(([, b]) => b.length);
     // Fog at places: a ward for Bannzeichen is brewable with the vessels every keeper has (tongue cures are chosen from brewableNow, so they are solvable by construction)
     const bann = brewableNow(s).some((x) => NEBEL.bannWirkungen.includes(x.effect));
-    const ringOk = cw.report.ok && fuels.length > 0 && cheapest <= budget && wins === 20 && bossOk === weathers.length && !stationsMissing.length && !weatherBad.length && bann;
+    // The later craft (kunst.ts): every tone can be bottled, every Meisterstück can be filled
+    const kunst = kunstLuecken(s);
+    const ringOk = !kunst.length && cw.report.ok && fuels.length > 0 && cheapest <= budget && wins === 20 && bossOk === weathers.length && !stationsMissing.length && !weatherBad.length && bann;
     allOk &&= ringOk;
-    rows.push(`  Ring ${r}: ${ringOk ? "ok" : "FEHLER"} · Bannzeichen ${bann ? "baubar" : "FEHLT"} · Gesetze ${cw.report.ok ? "eindeutig" : cw.report.reasons.join("; ")} (Lehrling ${cw.report.apprentice}, ${cw.attempts}. Wurf) · Laterne: ${fuels.length} Rezepte, Gefäß ab ${cheapest} von ${budget} Münzen · Kämpfe ${wins}/20 · Boss ${bossOk}/5 (ungeschwächt ${bossRaw}/5) · Anliegen lösbar ${ok}/${reqs.length} · Wetter ${weatherBad.length ? "FEHLER " + weatherBad.map(([id, b]) => `${id} (${b.join(",")})`).join(" ") : "fest"} · Stationen ${stationsMissing.length ? "fehlen: " + stationsMissing.join(",") : "da"}`);
+    rows.push(`  Ring ${r}: ${ringOk ? "ok" : "FEHLER"} · Bannzeichen ${bann ? "baubar" : "FEHLT"} · Gesetze ${cw.report.ok ? "eindeutig" : cw.report.reasons.join("; ")} (Lehrling ${cw.report.apprentice}, ${cw.attempts}. Wurf) · Laterne: ${fuels.length} Rezepte, Gefäß ab ${cheapest} von ${budget} Münzen · Kämpfe ${wins}/20 · Boss ${bossOk}/5 (ungeschwächt ${bossRaw}/5) · Anliegen lösbar ${ok}/${reqs.length} · Wetter ${weatherBad.length ? "FEHLER " + weatherBad.map(([id, b]) => `${id} (${b.join(",")})`).join(" ") : "fest"} · Kunst ${kunst.length ? "FEHLER " + kunst.join("; ") : "machbar"} · Stationen ${stationsMissing.length ? "fehlen: " + stationsMissing.join(",") : "da"}`);
   }
   // The fog border (late game): its front must be holdable by a fuel from every ring's materials, on every night
   const gf = grenzFront(cw.world);

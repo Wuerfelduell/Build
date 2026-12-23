@@ -65,7 +65,7 @@ export function folgenNacht(s: RunState, c: GameContent): void {
   }
 }
 
-const heiltrank = (s: RunState) => s.potions.filter((p) => p.effect === "mend" && s.knownEffects.includes("mend")).sort((a, b) => a.potency - b.potency)[0];
+const heiltrank = (s: RunState) => s.potions.filter((p) => (p.effect === "mend" || p.zweit?.effect === "mend") && s.knownEffects.includes("mend")).sort((a, b) => a.potency - b.potency)[0];
 const bauOffen = (s: RunState, vs: VillagerState) => !!vs.bau && vs.bau.geholfen !== day(s);
 
 /** Can the keeper do something for them right now (the mark over their head)? */

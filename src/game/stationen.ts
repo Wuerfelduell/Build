@@ -5,11 +5,12 @@
 export type StationId =
   | "werkbank" | "feuer" | "regal" | "instrumente" | "braukessel" // in the workshop
   | "moerser" | "feuerschale" | "bottich" | "destille" | "eiskiste" | "grabkiste" | "mondfenster" // processing, in the workshop
+  | "reiferegal" | "mischkelch" // the later craft (kunst.ts)
   | "trockengestell" | "lehrlingspult" | "kompost" // built up over a run (ausbau.ts, garten.ts)
   | "beet" | "brunnen" | "kraemer" | "laterne" | "lehrbuch" | "haus"; // in Letzthof
 
 /** Screens the UI can show. Books (notizbuch, anliegen, vorrat, protokoll) are carried, stations are not. */
-export type Screen = "verarbeiten" | "kessel" | "brauen" | "flamme" | "vorrat" | "messen" | "garten" | "sammeln" | "laden" | "laternen" | "lehrbuch" | "anliegen" | "blueten" | "lehrling" | "kompost";
+export type Screen = "verarbeiten" | "kessel" | "brauen" | "flamme" | "vorrat" | "messen" | "garten" | "sammeln" | "laden" | "laternen" | "lehrbuch" | "anliegen" | "blueten" | "lehrling" | "kompost" | "reifen" | "mischen";
 
 export type Station = {
   readonly id: StationId;
@@ -37,6 +38,8 @@ export const STATIONEN: readonly Station[] = [
   { id: "eiskiste", name: "Eiskiste", screen: "verarbeiten", where: "werkstatt", fromRing: 2, hint: "gefrieren", process: "freeze" },
   { id: "grabkiste", name: "Grabkiste", screen: "verarbeiten", where: "werkstatt", fromRing: 3, hint: "vergraben, bis zum nächsten Morgen", process: "bury" },
   { id: "mondfenster", name: "Mondfenster", screen: "verarbeiten", where: "werkstatt", fromRing: 3, hint: "ins Mondlicht legen, nur nachts", process: "moonlight" },
+  { id: "reiferegal", name: "Reiferegal", screen: "reifen", where: "werkstatt", fromRing: 1, hint: "Fläschchen nebeneinander reifen lassen" },
+  { id: "mischkelch", name: "Mischkelch", screen: "mischen", where: "werkstatt", fromRing: 1, hint: "Meisterstücke, später zwei Fläschchen vereinen" },
   { id: "trockengestell", name: "Trockengestell", screen: "blueten", where: "werkstatt", fromRing: 0, hint: "gesammelte Nebelblüten" },
   { id: "lehrlingspult", name: "Lehrlingspult", screen: "lehrling", where: "werkstatt", fromRing: 0, hint: "sagen, was morgens zu tun ist" },
   { id: "kompost", name: "Komposthaufen", screen: "kompost", where: "dorf", fromRing: 0, hint: "Übriges wird zu Erde" },

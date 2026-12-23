@@ -222,6 +222,7 @@ export function makeWerkstatt(ausbau: readonly string[] = [], bluetenGestell = f
   // front corners: grave box and moon window
   put("feuer", "Feuerstelle", T.feuer, 1, 2, 2, 3, 2, 1);
   put("werkbank", "Werkbank", T.werkbank, 7, 2, 8, 3, 3, 1);
+  put("reiferegal", "Reiferegal", T.geraet, 6, 2, 6, 3);
   put("moerser", "Mörser", T.geraet, 12, 2, 12, 3);
   put("regal", "Regal", T.regal, w - 2, 2, w - 3, 3, 1, 2);
   put("destille", "Destille", T.geraet, w - 2, 5, w - 3, 5);
@@ -231,6 +232,7 @@ export function makeWerkstatt(ausbau: readonly string[] = [], bluetenGestell = f
   put("bottich", "Einweichbottich", T.geraet, 4, 2, 4, 3);
   // The brewing kettle stands free in the middle of the room (rezepte.ts)
   put("braukessel", "Braukessel", T.kessel, 8, 6, 8, 7);
+  put("mischkelch", "Mischkelch", T.geraet, 10, 7, 10, 8);
   put("grabkiste", "Grabkiste", T.geraet, 1, 9, 2, 9);
   put("mondfenster", "Mondfenster", T.geraet, w - 2, 9, w - 3, 9);
   // What the keeper added over the run (ausbau.ts), each in a place of its own so nothing already there moves

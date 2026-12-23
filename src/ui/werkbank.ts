@@ -2,6 +2,7 @@ import { describeObservation, HEAT_LABEL, PHASE_LABEL, PROCESS_LABEL, PROCESSES_
 import { HIDDEN_TAGS } from "../magic/grammar/tags.ts";
 import { unlocked } from "../game/knowledge-general.ts";
 import { conditions, phase, matName, FORM_NAME } from "../game/run.ts";
+import { freieProben } from "../game/kunst.ts";
 import { have, unkey } from "../game/verarbeiten.ts";
 import { button, card, empty, field, h, heading, row, select } from "./dom.ts";
 import { icon, art } from "./icons.ts";
@@ -134,7 +135,7 @@ export class Bench {
     const leiste = this.steps.length ? h("div", "brau-leiste", h("span", "small", this.steps.map(st => `${st.dose}× ${matName(s, st.material)}`).join(" → ")), brauKnopf("brew-leiste")) : null;
     vessel.append(h("div", "form-grid", field("Gefäß", select("Gefäß", "vessel", s.vessels.map(id => [id, vesselById(id).name + (unlocked(g.known, "cap:"+id) ? ` · trägt ${vesselById(id).capacity}` : "")]), this.vessel, value => {this.vessel=value;})),
       s.ring >= 1 ? h("p", "small dim", "Flamme: " + HEAT_LABEL[this.heat] + " (an der Feuerstelle einstellen)") : null),
-      ganz ? h("label", "check", probe, "nur eine Probe") : "",
+      ganz ? h("label", "check", probe, freieProben(s) ? "nur eine Probe (heute noch frei: kostet keine Zutaten)" : "nur eine Probe") : "",
       lack ? h("p","danger","Dafür reicht dein Vorrat nicht.") : document.createTextNode(""),
       row(brew, button("Leeren", () => { this.steps=[]; v.refresh(); }, {disabled: !this.steps.length, key:"clear"}), h("span","dim small",PHASE_LABEL[phase(s)])));
     // The finding sits where the keeper is looking: above the empty vessel, below it once the next mix is begun

@@ -2,6 +2,7 @@
 // somewhere in the workshop or the village (world/kunst-wahl.ts), and enough of them raise the workshop's rank.
 // They only ever help, so no solvability check depends on them. Prices and amounts live in BALANCE.ausbau.
 import { BALANCE } from "./balance.ts";
+import { kunstKann } from "./kunst.ts";
 import { kann } from "./handgriffe.ts";
 import { mitGerede, redet } from "./gerede-werte.ts";
 import { log, type RunState } from "./run.ts";
@@ -74,7 +75,7 @@ export const naechsterRang = (s: RunState): number | null => A.rangAb.find((n) =
 export const gatherMinutesOf = (s: RunState): number => (hatAusbau(s, "korb") ? Math.ceil(BALANCE.gatherMinutes / 2) : BALANCE.gatherMinutes);
 export const sourceRefillOf = (s: RunState): number => mitGerede(s, mitGrenze(s, BALANCE.sourceRefill, "quelleNach") + (hatAusbau(s, "winde") ? A.windeExtra : 0), "brunnen", "brunnen");
 export const sourceMaxOf = (s: RunState): number => mitGrenze(s, BALANCE.sourceMax, "quelleMax") + (hatAusbau(s, "winde") ? A.windeExtra : 0);
-export const lampNightsExtra = (s: RunState): number => (hatAusbau(s, "docht") ? A.dochtNaechte : 0);
+export const lampNightsExtra = (s: RunState): number => (hatAusbau(s, "docht") ? A.dochtNaechte : 0) + (kunstKann(s, "doppel") ? BALANCE.kunst.dochtNaechte : 0);
 export const maxBatchOf = (s: RunState): number => BALANCE.kettle.maxBatch + (hatAusbau(s, "kessel") ? A.kesselExtra : 0);
 export const brewMinutesOf = (s: RunState): number => Math.max(GRENZEN.brauMinuten, BALANCE.brewMinutes + plus(s, "brauMinuten") - A.werkbankMinuten * (Number(hatAusbau(s, "werkbank2")) + Number(hatAusbau(s, "werkbank3"))));
 export const probeMinutesOf = (s: RunState): number => Math.max(1, BALANCE.probeMinutes - (kann(s, "ruhigeHand") ? BALANCE.handgriffe.probeMinuten : 0));

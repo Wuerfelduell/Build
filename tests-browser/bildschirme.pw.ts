@@ -24,6 +24,10 @@ for (const [width, height] of [[1366, 768], [390, 844], [844, 390], [1920, 1080]
               await ausloesen(el);
               await abbild(page, name + " " + (reiter === "Verkaufen" ? reiter : "Ausbau"), panel(page));
             }
+            if (typeof eintrag !== "string" && eintrag.id === "mischkelch") {
+              await ausloesen(panel(page).getByRole("button", { name: "Vereinen", exact: true }).first());
+              await abbild(page, name + " Vereinen", panel(page));
+            }
             await schliessen(page);
             await bewegen(page);
           });
