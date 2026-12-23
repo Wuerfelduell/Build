@@ -1,3 +1,6 @@
+/* style.css hides sub tabs on wide screens, where the notebook shows both pages at once; here they are the only way */
+#panel .leute-reiter {display:flex; margin:6px 0 12px}
+#panel .leute-reiter button {flex:0 1 auto; min-width:120px}
 /* Gerede: the page in the Leute book and the part of a talk (src/ui/gerede.ts) */
 .motte {display:inline-block; width:14px; height:10px; vertical-align:-1px; image-rendering:pixelated; background:currentColor; clip-path:polygon(0 0,30% 0,45% 30%,55% 30%,70% 0,100% 0,100% 45%,72% 62%,58% 100%,42% 100%,28% 62%,0 45%)}
 .motte.angst {color:#6a5a86}
@@ -19,7 +22,8 @@
 .wort-spitze {position:absolute; width:12px; height:12px; background:var(--ink); clip-path:polygon(0 0,100% 50%,0 100%); pointer-events:none}
 .wort-spitze.angst {background:#6a5a86}
 .wort-spitze.mut {background:#b8801c}
-.gerede-netz button.kopf {position:absolute; transform:translate(-50%,-50%); display:grid; justify-items:center; gap:0; min-width:0; min-height:0; width:auto; padding:2px; margin:0; border:0; background:none; box-shadow:none; filter:none; line-height:1.1}
+#panel .gerede-netz button.kopf {position:absolute; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:0; min-width:0; min-height:0; width:auto; height:auto; padding:2px; margin:0; border:0; border-image:none!important; background:none!important; box-shadow:none; filter:none; line-height:1.1}
+#panel .gerede-netz button.kopf:hover .name,#panel .gerede-netz button.kopf:focus-visible .name {background:var(--ink); color:#efe3c4}
 .gerede-netz .kopf .bildnis-rahmen {margin:0; outline:3px solid transparent}
 .gerede-netz .kopf.angst .bildnis-rahmen {outline-color:#6a5a86}
 .gerede-netz .kopf.mut .bildnis-rahmen {outline-color:#d09a2c}

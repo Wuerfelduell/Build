@@ -15,15 +15,18 @@ type Wer = { id: string; sprite: Phaser.GameObjects.Image; home: { x: number; y:
 type Flug = { t: ThemaId; wort: Wort; img: Phaser.GameObjects.Image; von: Wer; an: Wer; zeit: number; dauer: number; bogen: number; spur: number };
 
 const FARBE = { angst: ["#a79bb8", "#5b5168"], mut: ["#ffe9a6", "#c99a3c"] } as const;
-/** Two wing beats each, drawn once: "o" = wing, "x" = body and wing edge. */
-const FLUEGEL = [["oo...oo", "ooxxxoo", ".oxxxo.", "..oxo..", "...x..."], [".......", ".ox.xo.", ".oxxxo.", ".oxxxo.", "...x..."]];
+/** Two wing beats each, drawn once: "o" = wing, "x" = body, "k" = dark rim (they must show on snow too). */
+const FLUEGEL = [
+  [".kk...kk.", "koookoook", "kooxxxook", ".koxxxok.", "..kkxkk..", "....k...."],
+  ["..k...k..", ".kok.kok.", ".koxxxok.", ".koxxxok.", "..kkxkk..", "....k...."],
+];
 
 function bilder(scene: Phaser.Scene) {
   for (const [art, [hell, dunkel]] of Object.entries(FARBE)) FLUEGEL.forEach((zeilen, i) => {
     const key = `motte-${art}-${i}`;
     if (scene.textures.exists(key)) return;
-    const c = scene.textures.createCanvas(key, 7, 5)!, x = c.getContext();
-    zeilen.forEach((z, y) => [...z].forEach((p, n) => { if (p !== ".") { x.fillStyle = p === "o" ? hell : dunkel; x.fillRect(n, y, 1, 1); } }));
+    const c = scene.textures.createCanvas(key, 9, 6)!, x = c.getContext();
+    zeilen.forEach((z, y) => [...z].forEach((p, n) => { if (p !== ".") { x.fillStyle = p === "o" ? hell : p === "x" ? dunkel : "#1a1420"; x.fillRect(n, y, 1, 1); } }));
     c.refresh();
     c.setFilter(Phaser.Textures.FilterMode.NEAREST);
   });

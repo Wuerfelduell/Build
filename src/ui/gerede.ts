@@ -25,7 +25,7 @@ const seiteName = (w: number) => (w < 0 ? "Angst" : "Mut");
 export function geredeReiter(v: View): HTMLElement | null {
   if (!hatGerede(v.g.s)) return null;
   const n = laufend(v.g.s).length;
-  return h("nav", "subtabs", ...([[false, "Leute"], [true, `Gerede${n ? ` (${n})` : ""}`]] as const).map(([x, name]) => {
+  return h("nav", "subtabs leute-reiter", ...([[false, "Leute"], [true, `Gerede${n ? ` (${n})` : ""}`]] as const).map(([x, name]) => {
     const b = button(name, () => { offen = x; v.refresh(); }, { key: `leute-${x ? "gerede" : "leute"}` });
     if (x === offen) b.classList.add("on");
     b.setAttribute("aria-pressed", String(x === offen));
