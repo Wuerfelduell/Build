@@ -13,7 +13,7 @@ export function anbieten(seed: string, siegelVon: (id: string) => number = () =>
   const rng = stream(seed, "umstaende");
   const alle = rng.shuffle([...UMSTAENDE]).filter((u) => !letzte.includes(u.id));
   // Two of the least known, and one at random from the rest: a favourite may come back before all are done
-  const wenig = [...alle].sort((a, b) => siegelVon(a.id) - siegelVon(b.id)).slice(0, LAEUFE.angebot - 1);
+  const wenig = alle.map((u) => ({ u, siegel: siegelVon(u.id) })).sort((a, b) => a.siegel - b.siegel).slice(0, LAEUFE.angebot - 1).map((x) => x.u);
   const rest = alle.filter((u) => !wenig.includes(u));
   return [...wenig, ...rest.slice(0, LAEUFE.angebot - wenig.length)].map((u) => u.id);
 }
