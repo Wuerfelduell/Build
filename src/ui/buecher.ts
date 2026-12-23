@@ -1,5 +1,6 @@
 import { zettelAktiv, zettelHinweis } from "../game/einstieg.ts";
 import { fundstueckListe } from "./begegnung.ts";
+import { staettenListe } from "./staette.ts";
 import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, MOON_LABEL, POTENCY_LABEL, PROCESS_LABEL, TUNING, VESSELS, WEATHER_LABEL, type EffectId } from "../magic/index.ts";
 import { station, type StationId } from "../game/stationen.ts";
 import { moonOf } from "../game/clock.ts";
@@ -85,6 +86,7 @@ export class Books {
       ...(()=>{const pr=Object.entries(s.processed).filter(([,n])=>n>0);return pr.length?[h("h3","","Verarbeitet"),h("div","stock-list",...pr.map(([k,n])=>{const u=unkey(k);return h("span","chip",art("mat:"+u.material,"flask"),matName(s,u.material)+", "+PROCESS_LABEL[u.process]+" ×"+n);}))]:[];})(),
       h("h3","","Fläschchen ("+s.potions.length+")"),s.potions.length?h("div","stock-list",...s.potions.map(p=>h("span","chip",icon("flask"),p.name))):empty("Kein Fläschchen abgefüllt."),
       ...fundstueckListe(g),
+      ...staettenListe(g),
       h("h3","","Saatgut"),seeds.length?h("div","stock-list",...seeds.map(m=>h("span","chip",samenBild(m.id),m.name))):empty("Kein Saatgut."),
       h("h3","","Gefäße"),h("div","stock-list",...s.vessels.map(id=>h("span","chip",art("ves:"+id,"flask"),VESSELS.find(x=>x.id===id)?.name??id))),
       h("h3","","Instrumente"),s.instruments.length?h("div","stock-list",...s.instruments.map(ch=>h("span","chip",art("ins:"+ch,"eye"),INSTRUMENT_FOR[ch].name))):empty("Noch keine Instrumente."));
