@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { loadContent } from "../src/dorf/load.ts";
-import { newRun, doBrew, advance, deliver, addTheory, theoryStatus, lightLamp, lampTest, resolveNight, phase, day, conditions } from "../src/game/run.ts";
+import { newRun, doBrew, advance, deliver, addTheory, theoryStatus, lightLamp, lampTest, resolveNight, phase, day, conditions, potionLike, type Potion } from "../src/game/run.ts";
 import { brew, observe } from "../src/magic/index.ts";
-import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
+import { generateCheckedWorld, solveRing } from "../src/magic/solver/identify.ts";
 import { BALANCE } from "../src/game/balance.ts";
+import { moonOf } from "../src/game/clock.ts";
+import { experimentSpace } from "../src/magic/engine/space.ts";
 import { lampCandidates } from "../src/magic/generate/fog.ts";
 
 const content = loadContent();
@@ -69,6 +71,33 @@ describe("run", () => {
     const dark = structuredClone(s); dark.lamps = [];
     resolveNight(s, content); resolveNight(dark, content);
     expect(s.fog).toBeLessThan(dark.fog);
+  });
+  it("lamps burn under the moon of the evening they were lit in, not under tomorrow's", () => {
+    // A world whose ring 3 has a law of the moon: some fuels ward only under one moon
+    let mond = generateCheckedWorld("MOND-2").world;
+    for (let k = 1; k <= 3; k++) mond = solveRing(mond, k).world;
+    const s = newRun(mond.seed, content, { world: mond });
+    s.ring = 3;
+    let kippt = 0;
+    const alle = experimentSpace(mond, 3);
+    for (let i = 0; i < alle.length && kippt < 5; i += 11) {
+      const e = alle[i]!, o = brew(mond, e, { ring: 3 });
+      if (o.backfire || o.effect?.id !== "ward") continue;
+      const fuel = potionLike(s, o, e) as Potion;
+      for (const d of [2, 4, 6, 8]) {
+        s.time = d * BALANCE.daySeconds - 10;
+        expect(day(s)).toBe(d);
+        const nacht = { ...conditions(s), phase: "night" as const }, abends = lampTest(s, fuel, e.vessel, nacht, 3);
+        if (abends === lampTest(s, fuel, e.vessel, { ...nacht, moon: moonOf(d + 1) }, 3)) continue;
+        kippt++;
+        const morgens = structuredClone(s);
+        morgens.time = d * BALANCE.daySeconds;
+        morgens.lamps = [{ ...s.lamps[0]!, fuel, frame: e.vessel, ring: 3, nightsLeft: 3 }];
+        resolveNight(morgens, null);
+        expect(morgens.lampNights.at(-1)!.held).toBe(abends);
+      }
+    }
+    expect(kippt).toBeGreaterThan(0);
   });
   it("delivering a wrong potion fails", () => {
     const s = newRun("TEST-1", content, { world });

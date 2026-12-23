@@ -27,6 +27,11 @@ export const buehneFuer=(c:{ring:number;id:string})=>c.id==="flutmutter"?"brunne
 /** Pictures of a form changing: some bosses have their own (the Nebelkern three). */
 const WANDEL:Record<string,readonly string[]>={flutmutter:[""],stimmlose:[""],kraehenmutter:[""],spiegelmann:[""],nebelkern:["_01","_02","_03"]};
 /** The creature's picture: lurking (two frames), hit, or falling apart at 0 life. */
+/** A button where the moment counts: it acts when touched, not when let go, and the click that follows does not count again. */
+const sofort=(b:HTMLElement,los:()=>void)=>{
+  b.addEventListener("pointerdown",e=>{e.preventDefault();los();});
+  b.addEventListener("click",e=>{if(!e.detail)los();}); // keyboard, or .click() from the co-op keys
+};
 export const kreaturBild=(id:string,frame:number,hit:boolean,hp:number)=>`${BASE}art/kampf/kre_${id}_${hp<=0?"zerfall_03":hit?"getroffen":"lauern_0"+(frame%2+1)}.png`;
 const pix=(src:string,alt:string)=>{const i=document.createElement("img");i.src=src;i.alt=alt;i.className="pix kampf-bild";i.draggable=false;return i;};
 
@@ -117,8 +122,8 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
         ...(eigen&&!f.outcome?[h("p","eigenart small",h("strong","",eigen.name+": "),eigen.text)]:[]),
         h("div","status-list",...(f.outcome?[]:st.creature).map(t=>h("span","chip",t))),...(f.outcome?[]:[h("ul","tells",...fightTells(f).map(t=>h("li","",cap(t))))]))),
       h("section","combatant you"+(k.hp>0&&k.hp<=k.hpMax*0.3?" schwach":""),h("h2","","Du"),h("div","keeper-sign",keeperImg),meter(k.hp,k.hpMax,"you","Dein Leben"),h("p","small dim",`${k.hp}/${k.hpMax} Leben`),h("span","small dim","Sammlung"),concentration,h("div","status-list",...status.map(t=>h("span","chip",t))),...andere())));
-    logs.replaceChildren(...f.log.slice(-7).map(l=>h("li",l.kind,l.text)));
-    logs.scrollTop=logs.scrollHeight;
+    logs.replaceChildren(...(eigen&&!f.outcome&&f.round===1?[h("li","regel",h("strong","",eigen.name+": "),eigen.text)]:[]),...f.log.slice(-7).map(l=>h("li",l.kind,l.text)));
+    logs.scrollTop=f.round===1&&innerHeight<=500?0:logs.scrollHeight; // sideways phones read the rule there first
   };
   /** For two: the other keeper beside you, how they stand and what they are doing. */
   function andere():HTMLElement[]{
@@ -335,7 +340,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     setze(mitte(0));
     const qte=h("div","qte",good,perfect,meister,mark);
     qte.setAttribute("aria-label","Timing-Balken: Rot in der Mitte Meistertreffer, Hellgrün genau, Dunkelgrün gut");
-    const hit=button("Jetzt!",()=>stop(),{cls:"primary timing-button"});
+    const hit=button("Jetzt!",()=>{},{cls:"primary timing-button"});sofort(hit,()=>stop());
     let t0=0;
     let stopped=false;
     function stop(){
@@ -381,10 +386,9 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     const fenster=fensterMult(f);
     if(fenster>1)ringWrap.classList.add("gewappnet");
     const pips=h("div","schlag-pips",...attacks.map(a=>h("span",a.unparryable?"schwer":a.kind==="echo"?"echo":"")));
-    const parry=button("Parieren",()=>press("parry"),{cls:"defense-button"});parry.append(h("kbd","",TASTE.parade));
-    const dodge=button("Ausweichen",()=>press("dodge"),{cls:"defense-button"});dodge.append(h("kbd","",TASTE.schlag));
-    parry.addEventListener("pointerdown",e=>{e.preventDefault();press("parry");});
-    dodge.addEventListener("pointerdown",e=>{e.preventDefault();press("dodge");});
+    const parry=button("Parieren",()=>{},{cls:"defense-button"});parry.append(h("kbd","",TASTE.parade));
+    const dodge=button("Ausweichen",()=>{},{cls:"defense-button"});dodge.append(h("kbd","",TASTE.schlag));
+    sofort(parry,()=>press("parry"));sofort(dodge,()=>press("dodge"));
     const result=h("p","defense-result","");
     display(h("h3","ansage",titel),...(tags?[h("p","ansage-tags",tags)]:[]),pips,ringWrap,result,
       ...(kennt?[]:[h("p","dim small","Ausweichen geht leichter. Parieren gibt Sammlung und einen Konter, alles pariert einen Gegenschlag.")]),row(dodge,parry));

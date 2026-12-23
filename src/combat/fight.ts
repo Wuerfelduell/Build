@@ -1081,6 +1081,8 @@ export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
   const who = a.kind === "echo" ? "Ein Echo" : cap(c.name);
   const typ = blowType(f, a);
   f.turn.blows++;
+  // Only a last blow that lands counts (set again below); an echo after it changes nothing
+  if (a.kind !== "echo") f.turn.zuletzt = false;
   if (wardHolds(f)) { f.turn.parried++; say(f, `${who} stößt gegen den Bann und weicht zurück.`, "info"); return; }
   if (d === "parry" && a.unparryable) { d = "miss"; say(f, "Zu schwer zum Parieren. Der Stock wird dir aus der Hand geschlagen.", "danger"); }
   if (d === "parry") {
@@ -1114,7 +1116,7 @@ export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
   k.hp = Math.max(0, Math.min(k.hpMax, k.hp - taken));
   f.stats.taken += Math.max(0, taken);
   if (taken > 0) f.turn.hit = true;
-  f.turn.zuletzt = taken > 0 && a.kind !== "echo";
+  if (a.kind !== "echo") f.turn.zuletzt = taken > 0;
   const heavy = a.kind === "heavy" ? " mit aller Kraft" : "";
   if (net < 0) say(f, `${who} trifft${heavy} mit ${typ}, aber es fließt in dich hinein, ohne zu schaden.`, "info");
   else say(f, `${who} trifft${heavy} mit ${typ}: ${taken}.`, "foe");

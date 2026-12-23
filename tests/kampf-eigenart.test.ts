@@ -100,6 +100,14 @@ describe("Eigenarten", () => {
     enemyResolve(f, enemyPlan(f)[0]!, "parry");
     expect(f.lage.pfand).toEqual([]);
   });
+  it("Pfändet: only when the last blow lands, not one before it", () => {
+    for (const d of ["dodge", "parry"] as const) {
+      const f = kampf("buettel"); f.lage.tasche = [7];
+      const a = enemyPlan(f)[0]!;
+      enemyResolve(f, a, "miss"); enemyResolve(f, a, d); endRound(f);
+      expect(f.lage.pfand).toEqual([]);
+    }
+  });
   it("Dreht sich: every third round its strongest side turns, unless it is anchored", () => {
     const f = kampf("muehlrad"), a = awake[0]!;
     for (let i = 0; i < EIGENART.rad; i++) { f.creature.intent = "schlag"; runde(f, "dodge"); }
@@ -171,6 +179,7 @@ describe("Namen im Satz", () => {
     expect(wem("die Stimmlose")).toBe("der Stimmlosen");
     expect(wem("das flinke Wollkind")).toBe("dem flinken Wollkind");
     expect(wem("eine Vergessene")).toBe("einer Vergessenen");
+    expect(setzeNamen("Eine graue Kruste legt sich über {name}.", "der verblassende Grabspaten")).toBe("Eine graue Kruste legt sich über den verblassenden Grabspaten.");
     expect(setzeNamen("Die Scherben von {name} drehen sich. {Name} lacht.", "der Spiegelmann")).toBe("Die Scherben von dem Spiegelmann drehen sich. Der Spiegelmann lacht.");
   });
 });

@@ -476,7 +476,7 @@ export const wem = (name: string) => beuge(name, { der: "dem", das: "dem", die: 
 /** Puts a creature's name into a text line; after a preposition it takes the right case. */
 export const setzeNamen = (t: string, name: string) => t
   .replace(/\b(von|aus|in|neben|mit) \{name\}/g, (_, p: string) => `${p} ${wem(name)}`)
-  .replace(/\b(um|über|für|durch|nährt|schließt|siehst|hast) \{name\}/g, (_, p: string) => `${p} ${wen(name)}`)
+  .replace(/(?<!\p{L})(um|über|für|durch|nährt|schließt|siehst|hast) \{name\}/gu, (_, p: string) => `${p} ${wen(name)}`)
   .replaceAll("{Name}", name.charAt(0).toUpperCase() + name.slice(1)).replaceAll("{name}", name);
 
 export const kindsForRing = (ring: number) => BESTIARY.filter((k) => !k.boss && ring >= k.rings[0] && ring <= k.rings[1]);
