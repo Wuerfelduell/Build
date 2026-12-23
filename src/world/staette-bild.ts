@@ -55,14 +55,14 @@ export class StattBild {
     if (w.id === "bleiche") {
       const xs = this.teile.filter((t) => t.ding.startsWith("hemd")).map((t) => (t.sp.x + 0.5) * TILE), y = (this.teile[0]!.sp.y - 1) * TILE - 5;
       const l = Math.min(...xs) - 26, r = Math.max(...xs) + 26;
-      for (const x of [l, r]) this.dinge.push(w.scene.add.rectangle(x, y - 3, 2, 26, 0x4a3828).setOrigin(0.5, 0).setDepth(y + 20));
-      this.dinge.push(w.scene.add.rectangle(l, y, r - l, 1, 0x9a8a68).setOrigin(0, 0).setDepth(y + 19));
+      for (const x of [l, r]) this.dinge.push(w.scene.add.rectangle(x, y - 3, 2, 26, 0x7a5c40).setOrigin(0.5, 0).setDepth(y + 20));
+      this.dinge.push(w.scene.add.rectangle(l, y, r - l, 1, 0xd8ccb0).setOrigin(0, 0).setDepth(y + 19));
     }
     // Every bell in a frame of its own
     if (w.id === "laeuthaus") for (const t of this.teile) if (t.ding.startsWith("glocke")) {
       const { x, y } = this.ort(t);
-      for (const dx of [-11, 11]) this.dinge.push(w.scene.add.rectangle(x + dx, y - 25, 2, 25, 0x4a3828).setOrigin(0.5, 0).setDepth(y - 2));
-      this.dinge.push(w.scene.add.rectangle(x - 13, y - 26, 26, 3, 0x5c4630).setOrigin(0, 0).setDepth(y - 2));
+      for (const dx of [-11, 11]) this.dinge.push(w.scene.add.rectangle(x + dx, y - 25, 2, 25, 0x8a6a48).setOrigin(0.5, 0).setDepth(y - 2));
+      this.dinge.push(w.scene.add.rectangle(x - 13, y - 26, 26, 3, 0xa07c54).setOrigin(0, 0).setDepth(y - 2));
     }
     this.update();
   }

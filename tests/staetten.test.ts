@@ -74,7 +74,7 @@ describe("Orte im Nebel: Karten", () => {
   it("every thing stands on its map and can be reached and left without touching the fog", () => {
     for (const id of STATT_IDS) {
       const k = makeStatt(id);
-      expect(PLAENE[id].bild.every((z) => z.length === k.w), id).toBe(true);
+      expect(PLAENE[id].bild.every((z) => z.length === PLAENE[id].bild[0]!.length), id).toBe(true);
       expect(k.spots.filter((x) => x.kind === "ding").map((x) => x.ding).sort(), id).toEqual([...DINGE[id]].sort());
       expect(k.spots.filter((x) => x.kind === "ausgang").length).toBe(1);
       for (const sp of k.spots) {

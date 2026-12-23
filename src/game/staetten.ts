@@ -167,7 +167,8 @@ export function ruf(seed: string, n: number): { ruf: readonly number[]; antwort:
   return { ruf: r, antwort: n === 1 ? [...r].reverse() : n === 2 ? r.filter((g) => g !== 2) : r };
 }
 
-const reif = (s: RunState, t: { tag: number; weg: string }): boolean => t.tag < day(s) && t.weg !== hierWeg(s);
+/** Is what was sown ready to take? */
+export const reif = (s: RunState, t: { tag: number; weg: string }): boolean => t.tag < day(s) && t.weg !== hierWeg(s);
 
 // ---------- What the keeper can do there ----------
 

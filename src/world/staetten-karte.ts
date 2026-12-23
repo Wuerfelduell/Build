@@ -1,7 +1,7 @@
 // The places in the fog as maps (docs/WEGE.md "Orte im Nebel"): drawn by hand, the same in every world. Plain data, no
 // Phaser. "#" fog, "." stones to walk on, "E" the way back; a letter is a solid thing one uses from the tile below it.
 // Rules in src/game/staetten.ts.
-import { DINGE, bleichRaetsel, geloest, kerzen, type DingId, type StattId } from "../game/staetten.ts";
+import { DINGE, bleichRaetsel, geloest, kerzen, reif, type DingId, type StattId } from "../game/staetten.ts";
 import type { RunState } from "../game/run.ts";
 import { T, type Karte, type Spot } from "./karte.ts";
 import { pfadKachel, type Bild, type Bühne, type Decal, type Prop } from "./kunst-wahl.ts";
@@ -182,12 +182,17 @@ export const PLAENE: Record<StattId, Plan> = {
   },
 };
 
+/** Fog around every plan, in tiles: the picture stays full of it on wide screens too. Less of it below the way in, so
+ * that the camera shows the place and not what lies behind the keeper. */
+const SAUM = { x: 14, y: 8, unten: 1 };
+
 /** The map of a place. Things stand on solid tiles; their spot is the tile below. */
 export function makeStatt(id: StattId): Karte {
-  const p = PLAENE[id], w = p.bild[0]!.length, h = p.bild.length;
+  const p = PLAENE[id], voll = "#".repeat(p.bild[0]!.length + 2 * SAUM.x), rand = "#".repeat(SAUM.x), oben = Array.from({ length: SAUM.y }, () => voll);
+  const bild = [...oben, ...p.bild.map((z) => rand + z + rand), ...oben.slice(0, SAUM.unten)], w = voll.length, h = bild.length;
   const tiles: number[] = [], spots: Spot[] = [];
   let start = { x: 0, y: 0 };
-  p.bild.forEach((zeile, y) => [...zeile].forEach((z, x) => {
+  bild.forEach((zeile, y) => [...zeile].forEach((z, x) => {
     if (z === "E") { start = { x, y }; spots.push({ kind: "ausgang", x, y, label: "Zurück auf den Weg" }); }
     const ding = p.dinge[z];
     if (ding) spots.push({ kind: "ding", ding, x, y: y + 1, label: ding });
@@ -212,7 +217,7 @@ export function dingBild(s: RunState, id: StattId, d: DingId): DingBild {
     case "glashaus": {
       if (d === "schild") return { bild: dorf("schild_links", 0, 0) };
       const t = st?.toepfe?.[n];
-      return { bild: dorf(t ? "beet_besaet" : "beet_leer", 0, 0), ...(t ? { licht: { farbe: { zutat: 0x9fe87a, muenzen: 0xf0c860, haar: 0xe08080 }[t.was], r: 26 } } : {}) };
+      return { bild: werk(!t ? "grabkiste_leer" : reif(s, t) ? "grabkiste_fertig" : "grabkiste_arbeitet_01", 0, 0), ...(t ? { licht: { farbe: { zutat: 0x9fe87a, muenzen: 0xf0c860, haar: 0xe08080 }[t.was], r: 26 } } : {}) };
     }
     case "beinhaus":
       if (d === "altar") return { bild: werk("kapelle_altar", 0, 0), ...(da ? { licht: { farbe: 0xb0a0e0, r: 50 } } : {}) };
@@ -232,10 +237,11 @@ export function dingBild(s: RunState, id: StattId, d: DingId): DingBild {
 /** Surroundings of a place: the land of its ring in the fog, and what stands around the stones. The things themselves change and are drawn by the scene. */
 export function bühneStatt(k: Karte, id: StattId, ring: number): Bühne {
   const p = PLAENE[id], ground: Decal[] = [];
-  const nah = (x: number, y: number) => p.deko.some((d) => Math.abs(d.x - x - 0.5) < 3 && y + 1 >= d.y - 5 && y < d.y + 1);
+  const deko = p.deko.map((d) => ({ ...d, x: d.x + SAUM.x, y: d.y + SAUM.y }));
+  const nah = (x: number, y: number) => deko.some((d) => Math.abs(d.x - x - 0.5) < 3 && y + 1 >= d.y - 5 && y < d.y + 1);
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.tiles[y * k.w + x] === T.nebel && !nah(x, y)) ground.push(...pfadKachel(k, x, y, ring));
-  for (const d of p.boden ?? []) ground.push(d);
-  return { ground, props: p.deko.map((d): Prop => ({ a: d.a, f: d.f, px: d.x * 16, py: d.y * 16, ...(d.tint === undefined ? {} : { tint: d.tint }) })) };
+  for (const d of p.boden ?? []) ground.push({ ...d, x: d.x + SAUM.x, y: d.y + SAUM.y });
+  return { ground, props: deko.map((d): Prop => ({ a: d.a, f: d.f, px: d.x * 16, py: d.y * 16, ...(d.tint === undefined ? {} : { tint: d.tint }) })) };
 }
 /** Every picture a place can name (tests/kunst). */
 export const stattBilder = (): Bild[] => Object.values(PLAENE).flatMap((p) => [...p.deko, ...(p.boden ?? [])]);

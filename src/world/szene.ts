@@ -73,7 +73,8 @@ export class WeltSzene extends Phaser.Scene {
   private bauBilder: Phaser.GameObjects.GameObject[] = [];
   private bauStand = "";
   /** Painted ground of this map: ring (undefined = village) and noise salt; null = tiled room. */
-  private bodenArt: { ring?: number; salt: number } | null = null;
+  /** `unter`: the stones go on under solid things (places in the fog). */
+  private bodenArt: { ring?: number; salt: number; unter?: boolean } | null = null;
   private bodenWetter: Bodenwetter = "trocken";
   private bodenDinge: Bühne["ground"] = [];
   private schatten?: ReturnType<typeof schattenDorf>;
@@ -227,7 +228,7 @@ export class WeltSzene extends Phaser.Scene {
 
   // ---------- Building a map ----------
 
-  private build(k: Karte, bühne?: Bühne, boden?: { ring?: number; seed: string }) {
+  private build(k: Karte, bühne?: Bühne, boden?: { ring?: number; seed: string; unter?: boolean }) {
     this.karte = k;
     this.szenen.weg();
     this.pfad?.weg();
@@ -260,7 +261,7 @@ export class WeltSzene extends Phaser.Scene {
     this.lastLamps = "";
     const key = `boden-${this.mode}-${Date.now()}`;
     // Painted ground (boden.ts) is one pixel per art pixel; the tiled rooms keep the double size of the drawings
-    this.bodenArt = this.kunst && boden ? { ring: boden.ring, salt: [...boden.seed].reduce((h, z) => (h * 31 + z.charCodeAt(0)) % 9973, 7) } : null;
+    this.bodenArt = this.kunst && boden ? { ring: boden.ring, unter: boden.unter, salt: [...boden.seed].reduce((h, z) => (h * 31 + z.charCodeAt(0)) % 9973, 7) } : null;
     this.bodenWetter = this.wetterBoden();
     const S = this.bodenArt ? TILE : TILE / SCALE;
     const c = document.createElement("canvas");
@@ -309,7 +310,7 @@ export class WeltSzene extends Phaser.Scene {
     // Coming back out of the workshop shows the same village: keep its last painting
     const merk = this.mode === "dorf" && !teil ? `${this.bodenArt.salt}|${this.bodenWetter}|${this.bodenDinge.length}|${k.tiles.join("")}` : "";
     if (merk && this.dorfBild?.merk === merk) { ctx.drawImage(this.dorfBild.c, 0, 0); return; }
-    const f = maleBoden(k, { ...this.bodenArt, wetter: this.bodenWetter, schatten: this.mode === "dorf" ? this.schatten ??= schattenDorf(k) : undefined }, teil);
+    const f = maleBoden(this.bodenArt.unter ? { ...k, tiles: k.tiles.map((t) => (t === T.stein ? T.pfad : t)) } : k, { ...this.bodenArt, wetter: this.bodenWetter, schatten: this.mode === "dorf" ? this.schatten ??= schattenDorf(k) : undefined }, teil);
     ctx.putImageData(new ImageData(f.data, f.w, f.h), f.x, f.y);
     const dinge = teil ? this.bodenDinge.filter((d) => d.x >= teil.x - 1 && d.y >= teil.y - 1 && d.x <= teil.x + teil.w && d.y <= teil.y + teil.h && tileAt(k, d.x, d.y) !== T.pfad) : this.bodenDinge;
     malen(this, ctx, dinge, TILE, 1);
@@ -608,7 +609,7 @@ export class WeltSzene extends Phaser.Scene {
       if (sp.kind === "ziel") this.lighting.add({ x: (sp.x + 0.5) * TILE, y: (sp.y - 0.5) * TILE, radius: 30, intensity: 0.5, color: 0x9fc8b0, glowAlpha: 0.3, flicker: 0.3 });
     }
     for (const sp of k.spots) if (sp.kind === "abzweig") {
-      const x = (sp.x + 0.5) * TILE, y = (sp.y + 0.6) * TILE;
+      const x = (sp.x + 0.5) * TILE, y = (sp.y - 0.35) * TILE; // at the back of the clearing: the keeper in front never hides it
       this.props.push(this.add.image(x, y, this.bild({ a: "dorf", f: "schild_links" }, "fund")).setOrigin(0.5, 1).setScale(SCALE).setDepth(y - 2));
       this.lighting.add({ x, y: y - 12, radius: 40, intensity: 0.6, color: 0xd8c890, glowAlpha: 0.25, flicker: 0.25 });
     }
@@ -657,7 +658,7 @@ export class WeltSzene extends Phaser.Scene {
     const k = makeStatt(id), ring = STAETTEN.ring[id], seed = `statt:${id}`;
     this.pfadRing = ring; this.pfadSeed = seed;
     this.geräumt = [];
-    this.build(k, this.kunst ? bühneStatt(k, id, ring) : undefined, { seed, ring });
+    this.build(k, this.kunst ? bühneStatt(k, id, ring) : undefined, { seed, ring, unter: true });
     this.statt = id;
     this.wolken(k, seed);
     this.pfadNebel();
