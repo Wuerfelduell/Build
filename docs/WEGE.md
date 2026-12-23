@@ -32,6 +32,26 @@ Leben und Mut für den nächsten Kampf stehen in `unterwegs`, ein begonnener Kam
 
 16 Dinge, die du bis zum Ende des Laufs behältst (Inventar). Jedes gibt eine Kleinigkeit: Leben, Sammlung, Stock, sichere Flucht, Beute, mehr Zeit beim Horchen, bessere Funde. Obergrenzen in `WEGE.gaben`. Der Kampf-Bot rechnet ohne sie, sie machen also nie etwas erst lösbar.
 
+## Orte im Nebel
+
+Auf jedem Weg steht abseits ein Wegweiser. Er führt zu einem von acht kleinen Orten, auf jedem Weg nur zu einem und nur, wer will. Regeln: `src/game/staetten.ts`. Zahlen: `STAETTEN` in `src/game/wege-werte.ts`. Texte: `content/wege/staetten.json`. Karten (von Hand gezeichnet): `src/world/staetten-karte.ts`. Bild: `src/world/staette-bild.ts`. Seiten: `src/ui/staette.ts`.
+
+| Ort | ab Ring | Aufgabe | Lohn | Danach |
+|---|---|---|---|---|
+| Wachhaus | 0 | vier Lampen in der richtigen Reihenfolge anzünden | Nebel zurück | Bett: volles Leben |
+| Bleiche | 1 | vier Hemden den vier Verschwundenen zuordnen | mehr Leben für den Lauf | in den Taschen steckt etwas |
+| Glashaus | 1 | Zutat, Münzen oder Haar säen, nach einer Nacht auf einem anderen Weg ernten | je nach Saat | wer alle drei kennt, erntet doppelt |
+| Beinhaus | 2 | fünf Kerzen, jede kippt ihre Nachbarn mit | ein wahres Gesetz | für ein Fläschchen noch eins |
+| Näherin | 2 | über drei Wege helfen, dann wählen | Nebel zurück oder Flucht gelingt immer | sie flickt dich |
+| Zollhaus | 3 | die leichte unter neun Münzen finden, zweimal wiegen je Weg | Münzen | seltene Ware kaufen |
+| Läuthaus | 3 | drei Rufe nach den Regeln am Balken beantworten | Nebel zurück | Mut für den nächsten Kampf |
+| Deine Werkstatt | nach drei gelösten Orten | eins von drei Dingen nehmen | Nebel, zwei Gesetze oder jemand kommt heim | |
+
+**Regeln:** Jedes Rätsel hat genau eine Lösung, und alle Hinweise dafür stehen am Ort. Zwei Fehler schließen den Ort nur für diesen Weg. Die letzte Wahl jeder Seite kostet nichts. Kein Ort ist nötig, um zu gewinnen. Zeit vergeht wie auf dem Pfad, ein Schritt in den Nebel ist auch hier ein Kampf. Was offen ist, steht im Inventar und auf dem Wegweiser. Neu laden bringt dich an denselben Ort zurück. Zu zweit teilen sich beide denselben Ort und dasselbe Rätsel.
+
 ## Prüfen
+
+`npx vitest run tests/staetten.test.ts`: jedes Rätsel eindeutig und lösbar, jeder Ort erreichbar, jede letzte Wahl umsonst.
+
 
 `npx vitest run tests/wege.test.ts`: alles erreichbar, Lichtungen nie nötig, Schwaden querbar, jede Wahl jeder Begegnung.

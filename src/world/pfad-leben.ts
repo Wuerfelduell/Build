@@ -29,6 +29,8 @@ export type PfadWelt = {
   /** Co-op: the same path in the other half, while the other keeper walks it too, and whether this half follows its clock. */
   mit(): PfadLeben | null;
   folgt: boolean;
+  /** Back on a path already begun: it does not introduce itself again. */
+  still?: boolean;
 };
 
 type Band = { kacheln: readonly Kachel[]; bilder: Phaser.GameObjects.Image[]; t: number; zu: boolean };
@@ -91,7 +93,7 @@ export class PfadLeben {
     });
     const mit = w.mit();
     if (mit) this.gleiche(mit);
-    scene.time.delayedCall(1500, () => { if (this.ruf.isConnected) w.toast(auftakt(this.lage).text, "fog"); });
+    if (!w.still) scene.time.delayedCall(1500, () => { if (this.ruf.isConnected) w.toast(auftakt(this.lage).text, "fog"); });
   }
 
   get name() { return auftakt(this.lage).name; }

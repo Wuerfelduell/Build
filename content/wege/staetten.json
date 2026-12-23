@@ -1,0 +1,156 @@
+{
+  "gabelung": {
+    "titel": "Ein Wegweiser",
+    "text": "Ein Pfosten mit mehr Brettern, als es Orte geben kann. Der Nebel kennt keine Entfernungen. Er führt dich dahin, woran du denkst, aber auf jedem Weg nur einmal.",
+    "neu": "Dem Brett ohne Namen folgen",
+    "neuHinweis": "ein Ort, den du nicht kennst",
+    "bleiben": "Auf dem Weg bleiben",
+    "geblieben": "Du lässt den Pfosten stehen. Hinter dir knarrt ein Brett, als hätte es sich nach dir umgedreht."
+  },
+  "gesperrt": "Für heute ist hier nichts mehr zu machen. Der Ort hat dir den Rücken zugedreht. Auf einem anderen Weg versuchst du es wieder.",
+  "schonGenutzt": "Das gibt dieser Ort nur einmal auf jedem Weg.",
+  "wahrheitLeer": "Du hörst zu, aber alles, was gesagt wird, steht schon in deinem Kodex. Stattdessen drückt dir etwas eine Handvoll in die Finger.",
+  "orte": {
+    "wachhaus": {
+      "name": "Das Wachhaus",
+      "ankunft": "Vier Pfähle vor einem Haus, in dem Licht brennen müsste. Die Stiefel der Wache stehen vor der Tür, mit den Spitzen zu dir.",
+      "wieder": "Die Stiefel stehen noch vor der Tür. Jemand hat sie geputzt.",
+      "offen": "vier Lampen, die auf ihre Reihenfolge warten",
+      "geloest": "ein Bett, in dem du rasten kannst",
+      "zeichen": [
+        { "nom": "der Hase", "dat": "dem Hasen" },
+        { "nom": "die Krähe", "dat": "der Krähe" },
+        { "nom": "die Hand", "dat": "der Hand" },
+        { "nom": "der Fisch", "dat": "dem Fisch" }
+      ],
+      "hinweise": {
+        "vor": "{A} brennt früher als {B}.",
+        "gleich": "Gleich nach {dA} kommt {b}.",
+        "nichtErste": "Mit {dA} fängt keiner an.",
+        "nichtLetzte": "Mit {dA} hört keiner auf.",
+        "zwischen": "Zwischen {dA} und {dB} liegt genau eine Lampe."
+      },
+      "buch": { "titel": "Das Wachbuch", "text": "Jede Nacht derselbe Eintrag, in immer kleinerer Schrift: „Vier Lampen, eine nach der anderen, nie anders. Sonst zählt es uns.“ Darunter steht, was die Ablösung wissen musste:" },
+      "bank": { "titel": "Die Bank der Wache", "text": "In das Holz sind Striche geritzt, für jede Nacht einer. Zwischen den Strichen hat jemand Sätze für den Nächsten versteckt:" },
+      "lampe": "Lampe mit {dA}",
+      "entzuendet": "{A} brennt.",
+      "brennt": "{A} brennt schon.",
+      "falsch": "Die vierte Flamme steht kurz still. Dann gehen alle zugleich aus, und im Haus sagt jemand leise eine Zahl.",
+      "richtig": "Vier Flammen, und keine zuckt. Im Haus steht jemand auf, zieht die Stiefel an und geht. Er sieht dich nicht an. „Abgelöst“, sagt er, und der Nebel macht ihm Platz.",
+      "tuer": { "titel": "Die Tür des Wachhauses", "zu": "Drinnen atmet jemand. Ein Zettel klebt an der Tür: „Erst die Lampen.“", "text": "Das Bett ist gemacht. Die Decke ist noch warm, und daran darfst du dich jetzt nicht stören.", "rasten": "Dich hinlegen", "gerastet": "Du schläfst, bis dich jemand an der Schulter fasst. Als du aufsiehst, brennen die vier Lampen, und nichts tut mehr weh.", "gehen": "Die Tür wieder schließen", "gegangen": "Du ziehst die Tür zu. Drinnen dreht sich jemand um." }
+    },
+    "bleiche": {
+      "name": "Die Bleiche",
+      "ankunft": "Eine Leine zwischen zwei Pfosten, daran vier Hemden. Es geht kein Wind. Sie bewegen sich trotzdem, jedes in seinem eigenen Atem.",
+      "wieder": "Die Leine hängt voller als beim letzten Mal. Die Wäscherin nickt dir zu, ohne die Hände aus dem Wasser zu nehmen.",
+      "offen": "vier Hemden ohne Besitzer",
+      "geloest": "in den Taschen der Wäsche steckt wieder etwas",
+      "hemden": ["das geflickte", "das angesengte", "das nasse", "das bestickte", "das mit den drei Ärmeln"],
+      "leute": [
+        { "nom": "der Müller", "gen": "des Müllers", "dat": "dem Müller" },
+        { "nom": "die Magd", "gen": "der Magd", "dat": "der Magd" },
+        { "nom": "der Bote", "gen": "des Boten", "dat": "dem Boten" },
+        { "nom": "die Witwe", "gen": "der Witwe", "dat": "der Witwe" }
+      ],
+      "hinweise": {
+        "links": "Das Hemd {gA} hängt weiter links als das {gB}.",
+        "neben": "Das Hemd {gA} und das {gB} hängen nebeneinander.",
+        "nicht": "{A} hätte {hemd} nie angezogen.",
+        "nebenHemd": "Gleich neben dem Hemd {gA} hängt {hemd}."
+      },
+      "waescherin": { "titel": "Die Wäscherin", "text": "Sie wäscht, was längst sauber ist. „Ich hab gewusst, wem was gehört. Dann hab ich sie einmal zu lang im Nebel hängen lassen. Sag du es mir. Was ich noch weiß:“", "fertig": "„So hängen sie richtig“", "fehlt": "erst alle vier zuordnen, jedem ein eigenes", "gehen": "Weiter nachdenken", "gegangen": "„Lass dir Zeit“, sagt sie. „Die haben auch welche.“", "falsch": "Sie hält das Wasser an, indem sie es ansieht. „{n} hängen richtig. Die anderen frieren jetzt.“", "falsch1": "Sie hält das Wasser an, indem sie es ansieht. „Eins hängt richtig. Die anderen frieren jetzt.“", "falsch0": "Sie hält das Wasser an, indem sie es ansieht. „Keins“, sagt sie. „Kein einziges. Das muss man auch erst können.“", "richtig": "Sie ruft vier Namen. Vier Hemden heben die Ärmel, werden voll und gehen über die Bleiche davon, jedes in eine andere Richtung. Ein fünftes bleibt hängen. Es ist deins. Du ziehst es über, und die Kälte findet keine Naht mehr." },
+      "tasche": { "titel": "Die Leine", "text": "Neue Wäsche. In den Taschen steckt, was die Leute bei sich trugen.", "greifen": "In die Taschen greifen", "gegriffen": "In der dritten Tasche liegt schon eine Hand. Sie gibt dir, was sie hält, und lässt los.", "gehen": "Die Hände bei dir behalten", "gegangen": "Ein Ärmel streicht dir im Gehen über die Schulter." },
+      "hemd": { "titel": "Ein Hemd", "text": "Es ist {hemd}. Der Kragen steht offen, als hätte eben noch ein Hals darin gesteckt.", "wem": "Wem gehört es?", "niemand": "Niemandem, vorerst", "gemerkt": "Das Hemd {gA}, sagst du. Es hängt einen Moment lang ganz still.", "geleert": "Du nimmst den Namen zurück. Der Kragen sinkt ein Stück." }
+    },
+    "glashaus": {
+      "name": "Das Glashaus",
+      "ankunft": "Ein Haus aus Glas, von innen beschlagen. Drei Töpfe stehen davor. Auf den Scheiben sind Handabdrücke, alle von innen, alle auf Kniehöhe.",
+      "wieder": "Die Scheiben sind noch beschlagen. Jemand hat von innen deinen Namen hineingeschrieben und wieder verwischt.",
+      "offen": "drei Töpfe mit guter Erde",
+      "waechst": "in den Töpfen wächst etwas",
+      "reif": "in den Töpfen ist etwas reif",
+      "geloest": "die Töpfe tragen doppelt",
+      "schild": { "titel": "Ein Schild am Glas", "text": "„Die Erde fragt nicht, was du ihr gibst. Sie gibt mehr zurück. Sie braucht dafür eine Nacht, und dass du fort bist.“ Darunter, mit anderer Hand: „Wer alles drei gesät hat, dem trägt sie doppelt.“", "stand": "Gesät und geerntet hast du bisher: {liste}.", "nichts": "Geerntet hast du hier noch nichts." },
+      "topf": {
+        "titel": "Ein Topf", "leer": "Die Erde ist schwarz und warm. Sie hebt und senkt sich ein wenig.",
+        "waechst": "Etwas schiebt sich durch die Erde. Solange du hinsiehst, rührt es sich nicht. Komm nach einer Nacht wieder, auf einem anderen Weg.",
+        "zutat": "Eine Zutat säen", "zutatGesaet": "Du drückst sie in die Erde. Die Erde schluckt.",
+        "muenzen": "Münzen säen", "muenzenGesaet": "Du steckst die Münzen in die Erde wie Bohnen. Unten nimmt sie dir jemand ab.",
+        "haar": "Eine Haarsträhne und einen Tropfen Blut säen", "haarGesaet": "Die Erde nimmt beides und möchte mehr. Du ziehst die Hand weg.",
+        "gehen": "Den Topf lassen", "gegangen": "Die Erde glättet sich, enttäuscht.",
+        "ernten": "Ernten", "ernteZutat": "Es ist nicht, was du gesät hast. Es ist, was daneben gewachsen wäre.", "ernteMuenzen": "Ein Strauch, an dem Münzen hängen. Auf allen ist dasselbe Gesicht, auf jeder ein wenig älter.", "ernteHaar": "Eine Knolle mit deinem Haar. Als du sie aufbrichst, liegt etwas darin, das dir gehört haben könnte.",
+        "alle": "Hinter dem Glas gehen die Handabdrücke einer nach dem anderen aus, wie Lampen. Von jetzt an trägt die Erde doppelt."
+      },
+      "namen": { "zutat": "eine Zutat", "muenzen": "Münzen", "haar": "etwas von dir" }
+    },
+    "beinhaus": {
+      "name": "Das Beinhaus",
+      "ankunft": "Fünf Kerzen stehen im Kreis um einen Altar. Dahinter liegen die Schädel in Reihen, sauber gestapelt. In der untersten Reihe ist ein Platz frei.",
+      "wieder": "Der freie Platz in der untersten Reihe ist noch frei. Er ist genau so breit, wie du dachtest.",
+      "offen": "fünf Kerzen, die nicht zugleich brennen wollen",
+      "geloest": "die Toten antworten, wenn du etwas Warmes mitbringst",
+      "kerze": "Kerze", "beruehrt": "Du fasst an den Docht. Die Flammen links und rechts davon hören zu.",
+      "altar": { "titel": "Der Altar", "text": "In den Stein ist geschnitten: „Keine Flamme ist allein. Wer eine weckt oder löscht, tut es auch ihren beiden Nachbarn. Wenn alle fünf brennen, reden wir.“ Es brennen {n} von fünf.", "zurueck": "Die Kerzen in Ruhe betrachten", "betrachtet": "Fünf Kerzen, ein Kreis. Jede hat zwei Nachbarn. Mehr ist es nicht.", "fragen": "Ein Fläschchen ausgießen und fragen", "gefragt": "Du gießt es über den Stein. Die Kiefer in der dritten Reihe klappern, bis sie sich einig sind:", "geloest": "Fünf Flammen. Die Schädel sehen dich an, soweit sie können. „Etwas Warmes“, sagen sie. „Dann sagen wir dir etwas Wahres.“", "gehen": "Sie ruhen lassen", "gegangen": "„Wir haben Zeit“, sagt einer. Die anderen lachen, und Staub fällt aus den Reihen." },
+      "richtig": "Alle fünf brennen. In den Reihen klappert ein Kiefer, dann der nächste. Sie haben lange auf jemanden gewartet, der rechnen kann. Das Erste schenken sie dir:"
+    },
+    "naeherin": {
+      "name": "Die Näherin",
+      "ankunft": "Eine Frau sitzt am Wegrand und näht den Nebel an den Boden. Die Stiche sind sehr klein. Wo sie aufhört, hebt sich der Saum.",
+      "wieder": "Sie ist ein Stück weitergekommen. „Setz dich nicht“, sagt sie. „Das hab ich eben erst festgemacht.“",
+      "offen": "sie braucht noch etwas von dir",
+      "geloest": "sie flickt, was der Weg an dir zerrissen hat",
+      "frau": {
+        "titel": "Die Näherin",
+        "stufe0": "„Mir geht der Faden aus“, sagt sie. „Bring mir etwas, das gewachsen ist oder gegraben wurde. Drei Stück vom Selben. Ich spinne aus allem.“",
+        "gib0": "Ihr drei Zutaten geben", "gabe0": "Sie zieht aus der Handvoll einen Faden, so lang wie ein Abend. Mit dem ersten Stück näht sie deinen Mantel zu, dort, wo du kein Loch bemerkt hattest. Es zog schon lange herein.",
+        "stufe1": "„Jetzt die Nadel“, sagt sie. „Sie ist stumpf. Sie will in etwas getaucht werden, das du selbst gemacht hast. Ob es gelungen ist, ist der Nadel gleich.“",
+        "gib1": "Ihr ein Fläschchen geben", "gabe1": "Die Nadel trinkt es leer. Die Frau hält sie sich ans Ohr und lacht. „Weißt du, was sie sagt? Das hat dein Meister auch nie geglaubt:“",
+        "stufe2": "„Faden und Nadel“, sagt sie. „Für eine Naht reicht es noch, die hält. Was soll ich zunähen?“",
+        "riss": "Den Riss, durch den der Nebel kommt", "rissGenaeht": "Sie sticht in die Luft, und die Luft zuckt. Zwölf Stiche. Hinter dem Saum drückt etwas dagegen, probiert es noch einmal und geht.",
+        "schatten": "Meinen Schatten an meine Füße", "schattenGenaeht": "Es tut nicht weh. Das ist das Schlimme daran. Von jetzt an kommt er mit, wenn du rennst, und nichts hält dich mehr an ihm fest.",
+        "warten": "Heute nichts", "gewartet": "„Morgen ist der Faden kürzer“, sagt sie, aber sie sagt es freundlich.",
+        "zuFrueh": "Sie hat zu tun. „Beim nächsten Weg“, murmelt sie um die Nadel herum. „Eins nach dem anderen, sonst verzieht es sich.“",
+        "fertig": "„Du siehst zerrissen aus“, sagt sie. „Zwei Handvoll zum Spinnen, dann mach ich dich wieder zu.“",
+        "flicken": "Dich flicken lassen", "geflickt": "Sie näht dich mit dem Rücken zum Licht. Wenn sie fertig ist, fehlt dir nichts. Du suchst trotzdem danach."
+      }
+    },
+    "zollhaus": {
+      "name": "Das Zollhaus",
+      "ankunft": "Eine Schranke über einem Weg, der dahinter aufhört. Am Tisch sitzt der Zöllner. Vor ihm liegt eine Waage und daneben neun Münzen, wie man sie Toten auf die Augen legt.",
+      "wieder": "„Name“, sagt der Zöllner. Du sagst ihn. „Stimmt noch“, sagt er und macht einen Haken.",
+      "offen": "neun Augenmünzen, eine davon zu leicht",
+      "geloest": "der Zöllner verkauft, was andere verzollt haben",
+      "zoellner": { "titel": "Der Zöllner", "text": "„Neun Augen, acht davon tot“, sagt er. „Eine Münze ist leichter als die anderen. Die gehört einem, der noch zurückkommt. Auf jedem Weg darfst du zweimal wiegen. Dann sag mir, welche es ist.“", "falsch": "„Der ist tot“, sagt der Zöllner. „Der war sehr tot.“ Er dreht die Waage zur Wand. „Heute nicht mehr.“", "richtig": "Er hebt sie hoch, und sie sinkt nicht. „Die kommt zurück zu ihm“, sagt er und zahlt dir den Finderlohn aus einer Lade, in der noch Hände liegen.", "kaufen": "Aus der Lade mit dem Verzollten kaufen", "gekauft": "Er schiebt dir ein Bündel zu. „Nicht abgeholt“, sagt er. „Die Leute sind so vergesslich, seit sie fort sind.“", "laden": "„Nichts zu verzollen?“, fragt er. „Dann kannst du etwas kaufen. Alles gebraucht. Alles einmal geliebt.“", "gehen": "Heute nichts", "gegangen": "Er stempelt deinen Handrücken. Die Farbe ist noch nass, als du gehst, und geht danach nie ganz ab." },
+      "waage": { "titel": "Die Waage", "text": "Tipp eine Münze an: links, rechts, wieder auf den Tisch. Auf beide Schalen gehören gleich viele.", "wiegen": "Wiegen", "nennen": "Diese ist zu leicht", "nenneText": "Welche gehört dem, der zurückkommt?", "rest": "Auf diesem Weg darfst du noch {n}× wiegen.", "rest0": "Auf diesem Weg darfst du nicht mehr wiegen. Nenn die Münze, oder komm wieder: Was du gewogen hast, bleibt notiert.", "gleich": "gleich schwer", "links": "links ist leichter", "rechts": "rechts ist leichter", "gehen": "Zurücktreten", "bisher": "Bisher gewogen" }
+    },
+    "laeuthaus": {
+      "name": "Das Läuthaus",
+      "ankunft": "Vier Glocken an vier Balken, kein Dach darüber. Eine hat einen Sprung. Drüben im Nebel hängen noch einmal vier. Jemand steht dort an den Seilen.",
+      "wieder": "Drüben räuspert sich jemand. Dann ist es höflich still.",
+      "offen": "drüben ruft jemand und wartet auf Antwort",
+      "geloest": "ein Schlag mit der Kleinen macht dir Mut",
+      "glocken": ["die Kleine", "die Rote", "die Gesprungene", "die Taube"],
+      "balken": { "titel": "Der Balken", "text": "In den Balken ist geschnitten, wie man antwortet:", "regeln": ["Beim ersten Ruf antworte, wie du gerufen wirst.", "Beim zweiten Ruf antworte von hinten nach vorn.", "Beim dritten Ruf antworte wieder von vorn. Aber lass die Gesprungene aus. Die läutet drüben allein."], "stand": "Du bist beim {n}. Ruf.", "zahlen": ["ersten", "zweiten", "dritten"], "fertig": "Du hast dreimal richtig geantwortet." },
+      "seil": "Dem Ruf zuhören", "ruf": "Drüben läutet es. Sieh hin, welche Glocken mitschwingen.",
+      "falsch": "Der Schlag bleibt in der Luft hängen. Drüben zieht jemand scharf den Atem ein. Hör noch einmal zu.",
+      "falschZu": "Drüben werden die Seile losgelassen. Für heute ist Ruhe.",
+      "weiter": "Drüben wird es still, und dann lacht jemand vor Erleichterung. Der nächste Ruf kommt.",
+      "richtig": "Nach dem letzten Schlag läutet drüben alles auf einmal. In Letzthof wissen sie, dass nach jedem Läuten ein Haus fehlt. Diesmal fehlt es drüben. Der Nebel holt es ab und lässt euch so lange in Ruhe.",
+      "mut": "Du schlägst die Kleine an. Der Ton geht dir in die Zähne und bleibt dort, warm.",
+      "stumm": "Sie schwingt, aber es kommt nichts."
+    },
+    "kammer": {
+      "name": "Deine Werkstatt",
+      "ankunft": "Du kennst die Tür, den Rauch, die dritte Stufe, die knarrt. Es ist deine Werkstatt. Nur steht sie hier schon lange, und auf dem Tisch davor liegt bereit, was du vergessen haben wirst.",
+      "wieder": "Der Tisch ist leer. Im Fenster steht jemand und rührt in einem Topf. Du winkst nicht.",
+      "offen": "auf dem Tisch liegen drei Dinge, eins darfst du nehmen",
+      "geloest": "der Tisch ist leer",
+      "nimm": "Nur eins, sagt die Handschrift auf dem Zettel. Es ist deine.",
+      "lampe": { "titel": "Eine Lampe, die nach innen brennt", "text": "Um sie herum wird es dunkler, und die Dunkelheit ist sauber. Der Nebel hält Abstand davon.", "nehmen": "Die Lampe nehmen", "genommen": "Du trägst sie unter dem Mantel. Als du aufsiehst, ist der Nebel ein gutes Stück weiter weg und tut, als wäre er schon immer dort gewesen." },
+      "buch": { "titel": "Ein Notizbuch", "text": "Es ist deine Schrift, nur ruhiger. Auf den letzten Seiten steht, was du noch nicht weißt.", "nehmen": "Das Notizbuch nehmen", "genommen": "Zwei Seiten lassen sich lesen. Bei der dritten ist die Tinte noch nass:" },
+      "zettel": { "titel": "Ein Zettel mit einem Namen", "text": "Auf dem Zettel steht {Name}. Du hattest den Namen fast vergessen, und genau davon lebt der Nebel.", "leer": "Der Zettel ist leer. Es fehlt gerade niemand, den man zurückrufen könnte.", "nehmen": "Den Namen laut sagen", "genommen": "Du sagst den Namen. Im Nebel dreht sich jemand um. In Letzthof wird heute Abend ein Fenster hell, und {Name} fragt, warum alle so schauen." },
+      "gehen": "Liegen lassen", "gegangen": "Du ziehst die Hand zurück. Im Fenster nickt jemand.",
+      "vorbei": "Du hast dein Teil genommen. Das hier ist nur noch ein Tisch."
+    }
+  }
+}

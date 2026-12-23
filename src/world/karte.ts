@@ -16,7 +16,9 @@ export type TileId = (typeof T)[keyof typeof T];
 export const SOLID = new Set<number>([T.mauer, T.dach, T.brunnen, T.zaun, T.baum, T.kapelle, T.stein, T.werkbank, T.wasser, T.feuer, T.regal, T.messtisch, T.geraet, T.kessel]);
 
 export type Spot = {
-  readonly kind: "werkstatt" | "beet" | "brunnen" | "kraemer" | "haus" | "laterne" | "kapelle" | "tor" | "ziel" | "fund" | "merkmal" | "station" | "ausgang" | "begegnung" | "moebel";
+  readonly kind: "werkstatt" | "beet" | "brunnen" | "kraemer" | "haus" | "laterne" | "kapelle" | "tor" | "ziel" | "fund" | "merkmal" | "station" | "ausgang" | "begegnung" | "moebel" | "abzweig" | "ding";
+  /** For kind "ding": which thing of a place in the fog (src/game/staetten.ts). */
+  readonly ding?: string;
   /** For kind "station": which station (src/game/stationen.ts). */
   readonly station?: StationId;
   readonly x: number; readonly y: number; // tile coordinates
@@ -391,6 +393,30 @@ export function makePfad(seed: string, ring: number, task: string): Karte {
     const moeglich = Array.from({ length: Math.max(0, bis - von) }, (_, j) => mitte.slice(von + j, von + j + WEGE.schwaden.lang))
       .filter((b) => b.every((p) => !besetzt(p) && abzweige.every((q) => weit(p, q) > 1) && baender.flat().every((q) => weit(p, q) > 3)));
     if (moeglich.length) baender.push(orte.pick(moeglich));
+  }
+
+  // The signpost (src/game/staetten.ts): a short arm in the first two thirds of the way, off everything else. Drawn last,
+  // from its own stream, so nothing above moved when it came.
+  const post = stream(seed, `pfad-wegweiser-${ring}`);
+  const fern = (p: { x: number; y: number }) => baender.flat().every((q) => weit(p, q) > 1) && k.spots.every((q) => weit(p, q) > 2) && abzweige.every((q) => weit(p, q) > 1);
+  const vorn = post.shuffle(mitte.slice(0, Math.ceil((mitte.length * 2) / 3)).filter(fern)), sonst = post.shuffle(weg.slice(2, -3).filter(fern));
+  let steht = false;
+  for (const p of [...vorn, ...sonst]) {
+    const arm = [-1, 1].flatMap((d) => [3, 2].map((l) => armVon(p, d, l, 0, frei))).find((a) => a);
+    if (!arm) continue;
+    for (const q of arm.gang) k.tiles[idx(k, q.x, q.y)] = T.pfad;
+    rect(k, arm.ende.x - 1, arm.ende.y - 1, 3, 3, T.pfad);
+    k.spots.push({ kind: "abzweig", ...arm.ende, label: "Wegweiser" });
+    steht = true;
+    break;
+  }
+  // No room for an arm: the post stands right beside the way
+  if (!steht) for (const p of [...vorn, ...sonst, ...post.shuffle(weg.slice(2, -3))]) {
+    const d = [-1, 1].find((e) => frei(p.x + e, p.y) && frei(p.x + 2 * e, p.y));
+    if (!d) continue;
+    k.tiles[idx(k, p.x + d, p.y)] = T.pfad;
+    k.spots.push({ kind: "abzweig", x: p.x + d, y: p.y, label: "Wegweiser" });
+    break;
   }
 
   k.spots.push({ kind: "tor", x: start.x, y: start.y, label: "Zurück nach Letzthof" });

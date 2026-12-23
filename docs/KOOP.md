@@ -44,5 +44,6 @@ Ein Gamepad gehört Rot, bei zwei Gamepads gehört das erste Grün. Die Maus wir
 - Wer länger im Dorf ist, bewegt die Leute und spielt ihre Gespräche; die andere Hälfte zeichnet beides nach (`szene.ts`, `folgeLeuten`; `dorfszenen.ts`, `folge`).
 - Ein Ereignis im Dorf ruft die Person, die zuerst nichts anderes tut (`src/ui/ereignisse.ts`). Die andere bekommt eine Meldung, die Zeit steht.
 - Auf dem Pfad hat jede Hälfte ihr eigenes `PfadLeben`. Hälfte 2 übernimmt Schwaden und Verfolger von Hälfte 1 (`gleiche`), Erledigtes und Zurückgedrängtes meldet jede der anderen (`mit`).
+- An einem Ort im Nebel (`docs/WEGE.md`) zeichnet jede Hälfte aus dem gemeinsamen Spielstand. Nur das Läuten wird gemeldet (`StattBild.laeute`). Wer später nachkommt, geht über denselben Wegweiser.
 - Neue Fenster gehen von selbst, solange sie echte `button`, `select`, `input`, `textarea` oder `summary` benutzen. Seiten, die die Zeit anhalten, zählen `g.halte` hoch und wieder herunter.
 - Rotes Hüterbild: `tools/art/zweite_figur.py` färbt die grünen Bilder um, danach `tools/art/atlas.py figuren`.

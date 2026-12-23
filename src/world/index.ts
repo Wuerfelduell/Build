@@ -9,6 +9,8 @@ import { merkmalSehen, nebelOf } from "../game/nebel.ts";
 import { begegnungsSeite } from "../ui/begegnung.ts";
 import { WEGE_TEXT, beuteNehmen, begegnungAn, gabe, lebenMax, type Folge, type Slot } from "../game/wege.ts";
 import { WEGE } from "../game/wege-werte.ts";
+import { ansicht, beruehre, biegeAb, dingName, stattJetzt, type Antwort, type StattId } from "../game/staetten.ts";
+import { gabelungsSeite, stattSeite, waageSeite } from "../ui/staette.ts";
 import { KAMPF } from "../combat/werte.ts";
 import { conditions, speak, toCombatPotion, villagerOf, type KampfAnlass } from "../game/run.ts";
 import { geredeSehen } from "../game/gerede.ts";
@@ -44,11 +46,13 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
   const merkt = HAELFTE !== 2;
   /** The keeper's life lasts for the whole journey, and what an encounter gave them for the next fight. */
   let keeperHp = (merkt && g.s.journey && g.s.unterwegs?.leben) || lebenMax(g.s), mut = (merkt && g.s.journey && g.s.unterwegs?.mut) || 0;
-  const aufbruch = () => { keeperHp = lebenMax(g.s); mut = 0; zeigeLeben(); };
+  /** The place behind a signpost the keeper is in (staetten.ts), also after a reload. */
+  let statt: StattId | null = (merkt && g.s.journey && g.s.unterwegs?.statt) || null;
+  const aufbruch = () => { statt = null; keeperHp = lebenMax(g.s); mut = 0; zeigeLeben(); };
   const zeigeLeben = () => {
     g.leben = g.s.journey ? { jetzt: keeperHp, max: lebenMax(g.s) } : undefined;
     if (!merkt) return;
-    if (g.s.journey) g.s.unterwegs = { leben: keeperHp, mut }; else delete g.s.unterwegs;
+    if (g.s.journey) g.s.unterwegs = { leben: keeperHp, mut, ...(statt ? { statt } : {}) }; else delete g.s.unterwegs;
   };
   /** The tile the keeper stands on. */
   const ort = () => { const p = scene!.players[0]!.sprite; return { x: Math.floor(p.x / TILE), y: Math.floor((p.y - 3) / TILE) }; };
@@ -108,6 +112,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
         break;
       }
       case "ausgang": {
+        if (scene!.statt) { zurueckAufWeg(); break; }
         app.close();
         const door = makeLetzthof(s.seed, s.villagers.length, s.beds.length).spots.find((x) => x.kind === "werkstatt");
         scene!.showDorf(door ? { x: door.x, y: door.y } : undefined);
@@ -184,6 +189,29 @@ if (partner()?.amBoss()) {
         });
         break;
       }
+      case "abzweig": {
+        const da = stattJetzt(s);
+        if (da) betrete(da);
+        else gabelungsSeite(g, scene!.bildLeinwand({ a: "dorf", f: "schild_links" }), betrete);
+        break;
+      }
+      case "ding": {
+        const id = scene!.statt, d = sp.ding!;
+        if (!id) break;
+        const bild = () => { const b = scene!.dingBild(d); return b && scene!.bildLeinwand(b); };
+        if (id === "zollhaus" && d === "waage") { waageSeite(g, bild(), folgtStatt); break; }
+        const seite = ansicht(s, g.c, id, d);
+        if (seite) { stattSeite(g, seite, bild(), (a) => { folgtStatt(a); if (a.zeilen.length) scene!.stattBild?.funkeln(d); }); break; }
+        // While they ring over there nobody hears an answer
+        if (scene!.stattBild?.laeutet) break;
+        const a = beruehre(s, id, d);
+        if (!a) break;
+        if (a.ruf) scene!.stattBild?.laeute(a.ruf);
+        folgtStatt(a);
+        if (a.gross) { scene!.stattBild?.funkeln(d); stattSeite(g, { titel: dingName(s, id, d), text: "", liste: [], wahl: [] }, bild(), () => {}, a); }
+        else if (a.text) g.toast(a.text, "voice");
+        break;
+      }
       case "merkmal": {
         const j = s.journey;
         const text = j ? merkmalSehen(s, j.ring, sp.index ?? 0) : "";
@@ -197,6 +225,35 @@ if (partner()?.amBoss()) {
         break;
       }
     }
+  };
+
+  /** Behind the signpost: the place this path leads to. */
+  const betrete = (id: StattId) => {
+    const r = biegeAb(g.s, id);
+    if (!r) return;
+    statt = id;
+    zeigeLeben();
+    scene!.showStatt(id);
+    app.renderHud();
+    g.toast(r.text, "voice");
+    g.save();
+  };
+  const zurueckAufWeg = () => {
+    statt = null;
+    resume(true);
+    const post = scene!.karte.spots.find((x) => x.kind === "abzweig");
+    if (post && scene!.mode === "pfad") scene!.stelle(post);
+    g.save();
+  };
+  /** What a place gives or takes, as with an encounter: never below WEGE.lebenMin. */
+  const folgtStatt = (a: Antwort) => {
+    const max = lebenMax(g.s);
+    keeperHp = a.heil ? max : Math.max(Math.min(keeperHp, WEGE.lebenMin), Math.min(max, keeperHp + a.leben));
+    mut += a.sammlung;
+    zeigeLeben();
+    app.renderHud();
+    app.render();
+    g.save();
   };
 
   /** What guards the destination, read from afar (an encounter tells), or null when nothing does. */
@@ -214,15 +271,17 @@ if (partner()?.amBoss()) {
     fight(spawnCreature(s.world, ring, `begegnung:${key}`, conditions(s), { leben: wesenLeben(s), kompass: nebelOf(s).grenze === "kompass", erster: ersterKampfOffen(s) }), { art: "begegnung", slot, key, folge, ort: ort() }, () => scene!.pfad?.erledigt(sp), () => beuteNehmen(s, folge, key));
   };
 
-  const resume = () => {
+  const resume = (zurueck = false) => {
     const j = g.s.journey;
     if (!j) return;
+    if (statt && stattJetzt(g.s) !== statt) statt = null;
     zeigeLeben();
-    if (j.requestId === GRENZE_ID) { scene!.showPfad(`${g.s.seed}:grenze`, 4, "grenze", "shrine"); g.where = "dorf"; app.renderHud(); return; }
+    if (statt) { scene!.showStatt(statt); g.where = "dorf"; app.renderHud(); return; }
+    if (j.requestId === GRENZE_ID) { scene!.showPfad(`${g.s.seed}:grenze`, 4, "grenze", "shrine", zurueck); g.where = "dorf"; app.renderHud(); return; }
     const ar = g.s.requests.find((r) => r.id === j.requestId);
     const r = ar && g.c.requests.find((x) => x.id === ar.request);
     if (!ar || !r?.journey) { endJourney(g.s); return; }
-    scene!.showPfad(`${g.s.seed}:${ar.id}`, j.ring, r.journey.task, r.journey.destination);
+    scene!.showPfad(`${g.s.seed}:${ar.id}`, j.ring, r.journey.task, r.journey.destination, zurueck);
     g.where = "dorf";
     app.renderHud();
   };

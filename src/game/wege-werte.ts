@@ -1,6 +1,7 @@
 // Numbers of the fog paths (Seb balances): moods, encounters, side arms, finds, keepsakes. Texts in content/wege/*.json,
 // rules in wege.ts, the live part (listening, drifting fog, the chase) in src/world/pfad-leben.ts. Doc: docs/WEGE.md.
 import type { GabeId, LageId } from "./wege.ts";
+import type { StattId } from "./staetten.ts";
 
 export const WEGE = {
   /** How likely each mood is, by ring (0..4). The very first path of a run is always "still". */
@@ -41,4 +42,26 @@ export const WEGE = {
   } as Record<GabeId, { wert: number; max: number }>,
   /** Instead of a keepsake once all are found: rare materials. */
   ersatzSelten: 2,
+};
+
+/** Places in the fog (staetten.ts): behind the signpost every path has, one per path. */
+export const STAETTEN = {
+  /** Ring that has to be open before the signpost can lead there. */
+  ring: { wachhaus: 0, bleiche: 1, glashaus: 1, beinhaus: 2, naeherin: 2, kammer: 2, zollhaus: 3, laeuthaus: 3 } as Record<StattId, number>,
+  /** So many places have to be finished before the last one shows itself. */
+  kammerAb: 3,
+  /** Wrong answers a place takes on one path before it turns away until the next. */
+  versuche: 2,
+  /** Zollhaus: weighings on one path (two are always enough for nine coins), finder's fee, price of the drawer. */
+  zollhaus: { wiegen: 2, muenzen: 10, preis: 4 },
+  /** Läuthaus: strokes per call. */
+  rufe: [4, 4, 5] as readonly number[],
+  /** Glashaus: coins sown, coins harvested, life a strand of hair and a drop of blood cost. */
+  glashaus: { muenzen: 3, ernte: 7, leben: 4, zutat: 3 },
+  /** Fog levels taken back, once each. */
+  nebel: { wachhaus: 1, naeherin: 2, laeuthaus: 1, kammer: 2 },
+  /** Life more on every path: the shirt from the Bleiche, the mended coat. */
+  leben: { bleiche: 3, naeherin: 2 },
+  /** Sammlung for the next fight after a stroke of the small bell. */
+  mut: 2,
 };

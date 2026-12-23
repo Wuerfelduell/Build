@@ -12,6 +12,7 @@ import { day, log, matName, villagerOf, type Potion, type RunState } from "./run
 import { zaehle } from "./statistik.ts";
 import { WEGE } from "./wege-werte.ts";
 import { lebenPlus } from "./ausbau.ts";
+import { stattFlucht, stattLeben, type StattId } from "./staetten.ts";
 
 export type LageId = "still" | "horchen" | "folgt" | "lichter" | "schwaden";
 export type GabeId = "leben" | "sammlung" | "stock" | "flucht" | "beute" | "horchen" | "sammler";
@@ -46,6 +47,8 @@ export type WegStand = {
   readonly lichter: readonly Farbe[]; readonly luege: Farbe;
   /** Encounters already met ("w0", "n1"), finds already taken. */
   erledigt: string[]; funde: number[];
+  /** The place behind the signpost this path has led to (staetten.ts). */
+  statt?: StattId;
 };
 
 type Journey = NonNullable<RunState["journey"]>;
@@ -173,7 +176,7 @@ export function waehle(s: RunState, c: GameContent, slot: Slot, index: number, k
 
 export const mitName = (t: string, name: string) => t.replaceAll("{Name}", name);
 
-function zahlen(s: RunState, p: Preis | undefined) {
+export function zahlen(s: RunState, p: Preis | undefined) {
   if (!p) return;
   if (p.muenzen) s.coins -= p.muenzen;
   if (p.zutat) { const [m] = vorrat(s); if (m) s.stock[m[0]] = m[1] - p.zutat; }
@@ -217,7 +220,7 @@ function neuesFundstueck(s: RunState, key: string): Fundstueck | null {
 /** How much of a gift the keeper's keepsakes add up to. */
 export function gabe(s: RunState, id: GabeId): number {
   const n = FUNDSTUECKE.filter((x) => x.gabe === id && s.fundstuecke?.includes(x.id)).length;
-  return Math.min(WEGE.gaben[id].max, n * WEGE.gaben[id].wert);
+  return Math.min(WEGE.gaben[id].max, n * WEGE.gaben[id].wert + (id === "flucht" && stattFlucht(s) ? 1 : 0));
 }
 export const gabeText = (id: GabeId) => WEGE_TEXT.gaben[id].replace("{n}", String(WEGE.gaben[id].wert));
-export const lebenMax = (s: RunState) => KAMPF.keeperHp + gabe(s, "leben") + lebenPlus(s);
+export const lebenMax = (s: RunState) => KAMPF.keeperHp + gabe(s, "leben") + lebenPlus(s) + stattLeben(s);
