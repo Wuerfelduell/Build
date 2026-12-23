@@ -1,0 +1,17 @@
+# busch_dorn 16x16
+................
+.....kkkkk......
+..k.kmmmmmk.....
+.kBkMMMmmBmk....
+..kBBMMMBmmmk...
+..kmBMMBmmmmmk..
+.kMmmBBBmmmmmmk.
+kMMmmmBmmmmmmmmk
+kmMmmmBmmmmmmmmk
+kmmmmmmmmmmmmmmk
+kmmmmmmmmmmmmmmk
+kmmmmmmmmmmmmmmk
+.kmmmmmmmmmmmmk.
+..kmmmmmmmmmmk..
+...kkkkkkkkkknn.
+.....nnnnnnnnn..

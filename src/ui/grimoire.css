@@ -1,0 +1,442 @@
+/* ==========================================================================
+   Das Grimoire (Seb's pick, 2026-12-21): the UI is the old master's book.
+   Leather and brass around, paper inside, ink for text, red wax for the one thing to do.
+   Everything sits on one pixel grid with the world: --u screen pixels per art pixel (ui/raster.ts, 2-4).
+   Pieces: public/ui/grimoire/*.png from tools/art/grimoire.py. Loaded after werkstatt-ui.css (layout).
+   ========================================================================== */
+:root {
+  --u:3px;
+  --t:3px; /* type unit: the grid, but never smaller than 2.6px so text stays readable on small screens */
+  --g:/ui/grimoire;
+  --leder:#3d1f1c; --leder-d:#1a0f0e; --leder-h:#7b4334;
+  --messing:#d3ad55; --messing-h:#f3d98a; --messing-d:#5a4318;
+  --papier:#e9dbb8; --papier-s:#d0bd92;
+  --tinte:#2b1d14; --tinte-blass:#7a6648; --tinte-rot:#8e2a20; --tinte-blau:#2e4a63; --tinte-gruen:#3d5a2e;
+  --pix:"Pixelify Sans",ui-monospace,monospace;
+}
+body {font-size:calc(var(--t) * 7);-webkit-font-smoothing:antialiased}
+.icon.pix,img.pix,.kampf-bild {image-rendering:pixelated}
+
+/* ---------- the strap across the top: day, fog, coins ---------- */
+#hud {inset:0 0 auto;height:calc(var(--u) * 26);padding:0 calc(var(--u) * 10);display:flex;align-items:center;z-index:10;pointer-events:none;
+  background:url(/ui/grimoire/riemen.png) 0 0 / calc(var(--u) * 32) calc(var(--u) * 26) repeat-x;image-rendering:pixelated;
+  box-shadow:0 var(--u) 0 rgba(0,0,0,.45)}
+#hud::before,#hud::after {content:"";position:absolute;top:calc(var(--u) * 11);width:calc(var(--u) * 3);height:calc(var(--u) * 3);background:var(--messing);box-shadow:inset var(--u) var(--u) 0 var(--messing-h),inset calc(var(--u) * -1) calc(var(--u) * -1) 0 var(--messing-d)}
+#hud::before {left:calc(var(--u) * 3)} #hud::after {right:calc(var(--u) * 3)}
+.hud-stats {width:100%;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u) * 10);image-rendering:auto}
+.hud-uhr,.hud-nebel,.hud-pill {background:none;border:0;box-shadow:none;padding:0;min-width:0}
+.hud-uhr {display:flex;align-items:center;gap:calc(var(--u) * 6)}
+.hud-uhr-kopf {display:flex;align-items:center;gap:calc(var(--u) * 4)}
+.hud-uhr-kopf>.icon {width:calc(var(--u) * 16);height:calc(var(--u) * 16);--size:calc(var(--u) * 16)}
+.hud-uhr-text {display:flex;align-items:baseline;gap:calc(var(--u) * 4);line-height:1}
+.hud-tag {font-size:calc(var(--t) * 9);color:var(--messing-h);text-shadow:0 var(--u) 0 var(--leder-d)}
+.hud-zeit {font-size:calc(var(--t) * 9);color:#f0dcb0;text-shadow:0 var(--u) 0 var(--leder-d)}
+.hud-phase {font-size:calc(var(--t) * 6);color:#c9a774;text-transform:none;letter-spacing:0;grid-column:auto}
+.hud-uhr[data-phase=night] .hud-tag {color:#c8d4f4}
+.hud-tagbogen {width:calc(var(--u) * 40);height:calc(var(--u) * 4);border:var(--u) solid var(--leder-d);box-shadow:none}
+.hud-tagbogen i {top:calc(var(--u) * -2);width:var(--u);height:calc(var(--u) * 6);margin-left:0;box-shadow:0 0 0 var(--u) var(--leder-d)}
+.hud-wetter {gap:calc(var(--u) * 4);font-size:calc(var(--t) * 6);color:#c9a774}
+.hud-wetter .icon {width:calc(var(--u) * 16);height:calc(var(--u) * 16)}
+.hud-knoepfe {gap:var(--u)}
+.hud-knopf {min-height:0;height:calc(var(--u) * 14);padding:0 calc(var(--u) * 4);font-size:calc(var(--t) * 6)}
+/* fog: a brass gauge, ten panes */
+.hud-nebel {display:flex;align-items:center;gap:calc(var(--u) * 5);text-align:left}
+.nebel-kopf {display:flex;gap:calc(var(--u) * 3);align-items:baseline}
+.nebel-kopf .hud-label {font-size:calc(var(--t) * 6);color:#c9a774;letter-spacing:.12em}
+.nebel-kopf strong {display:none}
+.nebel-marken {display:flex;gap:var(--u);padding:calc(var(--u) * 2);background:#1b1310;border:var(--u) solid var(--messing-d);box-shadow:0 0 0 var(--u) var(--messing)}
+.nebel-marken i {width:calc(var(--u) * 9);height:calc(var(--u) * 7);border:0;background:#3a3f3a;box-shadow:none}
+.nebel-marken i.voll {background:#cfd8d2;box-shadow:inset 0 var(--u) 0 #fff}
+.nebel-marken i.rand {background:#4a2a26}
+.nebel-marken i.rand.voll {background:#e5604e;box-shadow:inset 0 var(--u) 0 #ffb2a0}
+.nebel-fuss {font-size:calc(var(--t) * 6);color:#f0dcb0;letter-spacing:0;text-transform:none}
+.hud-nebel.hoch .nebel-marken {animation:nebel-glut 1.6s ease-in-out infinite}
+@keyframes nebel-glut {50% {box-shadow:0 0 0 var(--u) #e5604e,0 0 calc(var(--u) * 8) rgba(229,96,78,.6)}}
+.hud-rechts {flex-direction:row;align-items:center;gap:calc(var(--u) * 8)}
+.hud-pill {gap:calc(var(--u) * 3);font-size:calc(var(--t) * 7);color:#f0dcb0}
+.hud-pill .icon {width:calc(var(--u) * 16);height:calc(var(--u) * 16);--size:calc(var(--u) * 16)}
+.hud-muenzen strong {font-size:calc(var(--t) * 9);color:var(--messing-h);text-shadow:0 var(--u) 0 var(--leder-d)}
+.hud-ort {color:#c9a774}
+body.pausiert::before {font-size:calc(var(--t) * 16);color:var(--papier);text-shadow:0 var(--u) 0 #000,0 0 calc(var(--u)*10) #000}
+
+/* ---------- the quest: a slip of paper with a red ribbon, hanging from the strap ---------- */
+.leitfaden {top:calc(var(--u) * 24);left:calc(var(--u) * 8);right:auto;width:calc(var(--u) * 150);max-width:calc(100vw - var(--u) * 16);
+  padding:calc(var(--u) * 5) calc(var(--u) * 6) calc(var(--u) * 5) calc(var(--u) * 12);
+  background:url(/ui/grimoire/papier.png) 0 0 / calc(var(--u) * 32) repeat;image-rendering:pixelated;border:0;
+  box-shadow:var(--u) var(--u) 0 rgba(0,0,0,.35),inset calc(var(--u) * -1) calc(var(--u) * -1) 0 var(--papier-s);color:var(--tinte);font-size:calc(var(--t) * 6)}
+.leitfaden>* {image-rendering:auto}
+.leitfaden::before {content:"";position:absolute;left:0;top:0;width:calc(var(--u) * 5);height:calc(100% + var(--u) * 8);background:var(--tinte-rot);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - var(--u) * 3),0 100%);padding:0;box-shadow:none;font-size:0}
+.lf-ziel {color:var(--tinte);font-size:calc(var(--t) * 7);line-height:1.2}
+.lf-tipp {color:var(--tinte);font-family:var(--pix);font-size:calc(var(--t) * 6);line-height:1.3}
+.lf-nacht {font-size:calc(var(--t) * 6)}
+.lf-nacht.rise {color:var(--tinte-rot)} .lf-nacht.fall {color:var(--tinte-gruen)} .lf-nacht.danger {color:var(--tinte-rot)}
+.lf-schritte {border-top:var(--u) dashed rgba(60,40,15,.3)}
+.lf-schritte li {font-size:calc(var(--t) * 5.5);color:var(--tinte)}
+.leitfaden .dim,.lf-keys {color:var(--tinte-blass)}
+.lf-fold {min-height:0;height:calc(var(--u) * 10);font-size:calc(var(--t) * 5)}
+
+/* ---------- the book bottom-left: its tabs are the books ---------- */
+.hotbar {left:calc(var(--u) * 8);bottom:calc(var(--u) * 6);transform:none;gap:calc(var(--u) * 2);padding:calc(var(--u) * 12) calc(var(--u) * 7) calc(var(--u) * 6);
+  background:none;border:calc(var(--u) * 8) solid transparent;border-image:url(/ui/grimoire/rahmen-leder.png) 8 fill / calc(var(--u) * 8) stretch;
+  box-shadow:0 calc(var(--u) * 2) 0 rgba(0,0,0,.4);image-rendering:pixelated;margin:0}
+.hotbar::before {content:"Buch";position:absolute;top:calc(var(--u) * -4);left:0;right:0;text-align:center;font-size:calc(var(--t) * 6);color:var(--messing-h);text-shadow:0 var(--u) 0 var(--leder-d);image-rendering:auto}
+.hotbar .slot {width:calc(var(--u) * 20);height:calc(var(--u) * 22);padding:var(--u) 0 0;background:none;border:calc(var(--u) * 4) solid transparent;
+  border-image:url(/ui/grimoire/reiter.png) 4 fill / calc(var(--u) * 4) stretch;box-shadow:none;display:grid;place-items:center}
+.hotbar .slot .icon,.hotbar .slot .icon.pix {width:calc(var(--u) * 16);height:calc(var(--u) * 16);--size:calc(var(--u) * 16)}
+.hotbar .slot .slot-name {display:none}
+.hotbar .slot kbd {top:auto;bottom:calc(var(--u) * -10);left:50%;transform:translateX(-50%);background:none;border:0;box-shadow:none;color:var(--messing-h);font-size:calc(var(--t) * 5);padding:0;text-shadow:0 var(--u) 0 var(--leder-d)}
+.hotbar .slot.on {border-image-source:url(/ui/grimoire/reiter-an.png);transform:translateY(calc(var(--u) * -3));box-shadow:none;background:none}
+@media (hover:hover) {.hotbar .slot:hover:not(:disabled) {background:none;transform:translateY(calc(var(--u) * -2))}}
+
+/* ---------- the prompt and the notes: torn slips ---------- */
+#prompt {left:50%;transform:translateX(-50%);bottom:calc(var(--u) * 12);padding:calc(var(--u) * 2) calc(var(--u) * 6);font-size:calc(var(--t) * 7);color:var(--tinte);
+  background:url(/ui/grimoire/papier.png) 0 0 / calc(var(--u) * 32) repeat;border:0;box-shadow:var(--u) var(--u) 0 rgba(0,0,0,.4);image-rendering:pixelated}
+#prompt kbd,kbd {font:calc(var(--t) * 6)/1 var(--pix);color:var(--tinte);background:none;border:calc(var(--u) * 3) solid transparent;border-image:url(/ui/grimoire/taste.png) 3 fill / calc(var(--u) * 3) stretch;
+  box-shadow:none;padding:0 calc(var(--u) * 1);image-rendering:pixelated;display:inline-block;vertical-align:middle}
+#toast {left:calc(var(--u) * 8);bottom:calc(var(--u) * 64);top:auto;width:calc(var(--u) * 150)}
+#toast>div {color:var(--tinte);font-size:calc(var(--t) * 6);padding:calc(var(--u) * 3) calc(var(--u) * 5);border:0;border-left:calc(var(--u) * 2) solid var(--tinte-blass);
+  background:url(/ui/grimoire/papier.png) 0 0 / calc(var(--u) * 32) repeat;box-shadow:var(--u) var(--u) 0 rgba(0,0,0,.35);image-rendering:pixelated}
+#toast [data-kind=danger] {border-left-color:var(--tinte-rot)} #toast [data-kind=win] {border-left-color:var(--messing)} #toast [data-kind=fog] {border-left-color:var(--tinte-blau)}
+#toast [data-kind=voice] {border-left-color:#6b3d7a;font-family:var(--pix)}
+
+/* ==========================================================================
+   The open book: every book and station screen
+   ========================================================================== */
+body:has(#panel:not([hidden]))::after {background:rgba(8,5,4,.6)}
+#panel {
+  --ink:var(--tinte);--dim:var(--tinte-blass);--accent:var(--tinte-gruen);--accent-strong:var(--tinte-gruen);--lamp:var(--tinte-rot);--lamp-hi:var(--tinte-rot);--lamp-dim:#b48a5a;
+  --fog:var(--tinte-blau);--danger:#a3291d;--proven:#7a5a12;--success:var(--tinte-gruen);--line:rgba(60,40,15,.25);--line-hi:rgba(60,40,15,.45);--surface:transparent;--surface-2:transparent;--paper:var(--papier);
+  top:calc(var(--u) * 30);bottom:calc(var(--u) * 8);width:min(calc(var(--u) * 580),calc(100vw - var(--u) * 16));
+  border:calc(var(--u) * 8) solid transparent;border-image:url(/ui/grimoire/rahmen-leder.png) 8 / calc(var(--u) * 8) stretch;
+  background:url(/ui/grimoire/papier.png) 0 0 / calc(var(--u) * 32) repeat;background-clip:padding-box;
+  box-shadow:0 calc(var(--u) * 4) 0 rgba(0,0,0,.5);color:var(--tinte);font-size:calc(var(--t) * 7);image-rendering:pixelated;padding:0 calc(var(--u) * 6)
+}
+#panel .body {padding:calc(var(--u) * 4) calc(var(--u) * 4) calc(var(--u) * 8);scrollbar-color:var(--tinte-blass) transparent}
+#panel .body::-webkit-scrollbar-thumb {background:var(--tinte-blass);border:0}
+.book-header {margin:0;padding:calc(var(--u) * 6) 0 calc(var(--u) * 3)}
+.book-header::after {height:var(--u);background:var(--tinte);opacity:.6;left:0;right:0}
+.binding {gap:calc(var(--u) * 5)}
+.fenster-bild {width:calc(var(--u) * 20);height:calc(var(--u) * 20);background:none;border:0;box-shadow:none}
+.fenster-bild .icon {width:calc(var(--u) * 16);height:calc(var(--u) * 16);--size:calc(var(--u) * 16)}
+.fenster-titel {font-size:calc(var(--t) * 14);color:var(--tinte);text-shadow:none;font-weight:600}
+.esc-hinweis {color:var(--tinte-blass)}
+.close-button {width:calc(var(--u) * 14);height:calc(var(--u) * 14);font-size:calc(var(--t) * 7)}
+.section-head p {color:var(--tinte-blass);font-size:calc(var(--t) * 6)}
+#panel h2 {color:var(--tinte);text-shadow:none}
+#panel h3 {font-size:calc(var(--t) * 6);color:var(--tinte-rot);letter-spacing:.12em;margin:calc(var(--u) * 6) 0 calc(var(--u) * 3)}
+#panel h3::after {height:var(--u);background:rgba(60,40,15,.25)}
+#panel .card h3,#panel .result h3,#panel .person-head h3 {color:var(--tinte);font-size:calc(var(--t) * 7);letter-spacing:0}
+#panel h4 {color:var(--tinte-blass);font-size:calc(var(--t) * 6)}
+#panel small,#panel .small {font-size:calc(var(--t) * 5.5)}
+#panel blockquote,#panel .voice,#panel .zettel p,#panel .observation,#panel .erzaehlt,#panel .geheimnis {font-family:var(--hand);color:var(--tinte)}
+#panel blockquote {background:none;border-left:var(--u) solid var(--tinte-blass);font-size:calc(var(--t) * 7)}
+#panel p {color:var(--tinte)}
+#panel .dim {color:var(--tinte-blass)}
+
+/* bookmarks: the books are paper tabs sticking out of the left edge */
+.book-tabs {left:calc(var(--u) * -30);top:calc(var(--u) * 6);gap:calc(var(--u) * 2)}
+.book-tabs button {width:calc(var(--u) * 24);height:calc(var(--u) * 22);background:none;border:calc(var(--u) * 4) solid transparent;
+  border-image:url(/ui/grimoire/reiter.png) 4 fill / calc(var(--u) * 4) stretch;box-shadow:none;image-rendering:pixelated}
+.book-tabs button .icon,.book-tabs button .icon.pix {width:calc(var(--u) * 16);height:calc(var(--u) * 16)}
+.book-tabs kbd {bottom:calc(var(--u) * -3);left:calc(var(--u) * -3);font-size:calc(var(--t) * 5)}
+.book-tabs button.on {border-image-source:url(/ui/grimoire/reiter-an.png);transform:translateX(calc(var(--u) * 4));box-shadow:none;background:none}
+
+/* ---------- controls: paper tabs with an ink rim; the main action is red wax ---------- */
+#panel button,.seite button,.lost button,.kampf button,.hud-knopf,.lf-fold {
+  color:var(--tinte);background:none;border:calc(var(--u) * 4) solid transparent;border-image:url(/ui/grimoire/knopf.png) 4 fill / calc(var(--u) * 4) stretch;
+  box-shadow:none;border-radius:0;min-height:calc(var(--u) * 14);padding:0 calc(var(--u) * 3);font-size:calc(var(--t) * 6);image-rendering:pixelated;text-shadow:none;filter:none}
+@media (hover:hover) {:is(#panel,.seite,.lost,.kampf) button:hover:not(:disabled),.hud-knopf:hover {border-image-source:url(/ui/grimoire/knopf-hover.png);background:none;color:var(--tinte-rot);box-shadow:none}}
+:is(#panel,.seite,.lost,.kampf) button:active:not(:disabled) {transform:translateY(var(--u));box-shadow:none}
+:is(#panel,.seite,.lost,.kampf) button:disabled {border-image-source:url(/ui/grimoire/knopf-aus.png);color:#8c7c62;background:none;box-shadow:none}
+:is(#panel,.seite,.lost,.kampf,#hud) button.primary,.pause-button[aria-pressed=true] {color:#f6dcc4;font-weight:700;border-width:calc(var(--u) * 6);border-image:url(/ui/grimoire/siegel.png) 6 fill / calc(var(--u) * 6) stretch;text-shadow:0 var(--u) 0 #5e1610;background:none;box-shadow:none;min-height:calc(var(--u) * 18)}
+@media (hover:hover) {:is(#panel,.seite,.lost,.kampf) button.primary:hover:not(:disabled) {border-image-source:url(/ui/grimoire/siegel.png);color:#fff;filter:brightness(1.12)}}
+:is(#panel,.seite,.lost,.kampf) button.primary:disabled {filter:grayscale(.8) brightness(.9);opacity:.7}
+.primary kbd {color:var(--tinte)}
+.close-button {border-image-source:url(/ui/grimoire/siegel.png)!important;border-width:calc(var(--u) * 4)!important;border-image-slice:6!important;color:#f6dcc4!important}
+#panel select,#panel textarea,#panel input[type=text] {color:var(--tinte);background:rgba(255,250,235,.5);border:0;border-bottom:var(--u) solid var(--tinte);box-shadow:none;font-family:var(--pix);font-size:calc(var(--t) * 6);min-height:calc(var(--u) * 12)}
+#panel input[type=checkbox] {accent-color:var(--tinte-rot);width:calc(var(--u) * 6);height:calc(var(--u) * 6)}
+#panel summary {color:var(--tinte-rot)}
+#panel .notice {background:none;border:0;border-left:calc(var(--u) * 2) solid var(--tinte-rot);color:var(--tinte);padding-left:calc(var(--u) * 4)}
+#panel .subtabs button.on,#panel .vessel[aria-pressed=true] {border-image-source:url(/ui/grimoire/knopf-hover.png);color:var(--tinte-rot);background:none;box-shadow:none}
+
+/* ---------- boxes on the page: ink frames, no dark plates ---------- */
+#panel :is(.card,.combatant,.archive,.mixing,.result,.fact,.lamp-fuel,.lehr-page,.chip,.comparison) {
+  background:none;color:var(--tinte);border:calc(var(--u) * 4) solid transparent;border-image:url(/ui/grimoire/tinte.png) 4 fill / calc(var(--u) * 4) stretch;box-shadow:none;border-radius:0;image-rendering:pixelated}
+#panel :is(.card,.mixing,.result,.fact,.lamp-fuel,.lehr-page)>* {image-rendering:auto}
+#panel .card.focus,#panel .fact.sel,#panel .lamp-fuel.holds,#panel .lehr-page.written {border-image-source:url(/ui/grimoire/tinte-rot.png);box-shadow:none;background:none}
+#panel .result {border-left-width:calc(var(--u) * 4)}
+#panel .result.bad {border-image-source:url(/ui/grimoire/tinte-rot.png)}
+#panel .zettel {background:url(/ui/grimoire/papier.png) 0 0 / calc(var(--u) * 32) repeat;border:0;box-shadow:var(--u) var(--u) 0 rgba(0,0,0,.25),inset calc(var(--u) * -1) calc(var(--u) * -1) 0 var(--papier-s);filter:brightness(1.05)}
+#panel .zettel strong {color:var(--tinte-rot)}
+#panel .meter {border:var(--u) solid var(--tinte);background:rgba(255,250,235,.5);box-shadow:none;height:calc(var(--u) * 4)}
+#panel .meter-fill {background:var(--tinte-blau)}
+#panel .stamp {color:var(--tinte-rot)}
+#panel .comparison th,#panel .comparison td {border:var(--u) solid rgba(60,40,15,.2)}
+#panel .law {color:var(--proven)}
+#panel .fact-top strong,#panel .step-head strong {color:var(--tinte)}
+#panel .step {border-bottom:var(--u) dotted rgba(60,40,15,.35)}
+#panel .log-day h3 {background:none}
+#panel .log-line {border-bottom:var(--u) dotted rgba(60,40,15,.2)}
+#panel .log-line time {color:var(--tinte-blass)}
+
+/* ingredients and stock: drawn into the book, a picture and a name, no slot */
+#panel .ingredient-grid {grid-template-columns:repeat(auto-fill,minmax(max(calc(var(--u) * 50),calc(var(--t) * 48)),1fr));gap:calc(var(--u) * 2)}
+#panel .ingredient {background:none;border:calc(var(--u) * 4) solid transparent;border-image:none;box-shadow:none;min-height:0;padding:calc(var(--u) * 2) 0;color:var(--tinte)}
+#panel .ingredient .icon,#panel .ingredient .icon.pix {width:calc(var(--u) * 32);height:calc(var(--u) * 32);--size:calc(var(--u) * 32);filter:none}
+#panel .ingredient strong {font-size:calc(var(--t) * 6.5);font-weight:600;color:var(--tinte)}
+#panel .ingredient .tags {font-size:calc(var(--t) * 5);color:var(--tinte-blass)}
+#panel .ingredient .quantity {top:0;right:calc(var(--u) * 4);background:none;box-shadow:none;color:var(--tinte-blass);font-size:calc(var(--t) * 6)}
+@media (hover:hover) {#panel .ingredient:hover:not(:disabled) {border-image:url(/ui/grimoire/tinte-rot.png) 4 / calc(var(--u) * 4) stretch;color:var(--tinte-rot)}}
+/* Cells as wide as the longest usual name in this type size; a longer one breaks instead of running into its neighbour */
+#panel .stock-list {grid-template-columns:repeat(auto-fill,minmax(max(calc(var(--u) * 40),calc(var(--t) * 42)),1fr))}
+#panel .stock-list .chip {hyphens:auto;overflow-wrap:anywhere;min-width:0}
+#panel .stock-list .chip {border-image:none;border-color:transparent;font-size:calc(var(--t) * 5.5)}
+#panel .stock-list .chip .icon,#panel .stock-list .chip .icon.pix {width:calc(var(--u) * 24);height:calc(var(--u) * 24)}
+#panel .item-head .icon,#panel .item-head .icon.pix {width:calc(var(--u) * 24);height:calc(var(--u) * 24);background:none;border:0;box-shadow:none}
+#panel .mixing {background:none}
+@container (min-width:700px) {
+  /* bench: the left page holds the shelf, the right page the attempt; the spine runs between them */
+  .bench-controls {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 calc(var(--u) * 16);position:relative}
+  .bench-controls::before {content:"";position:absolute;top:0;bottom:0;left:50%;width:calc(var(--u) * 4);margin-left:calc(var(--u) * -2);
+    background:linear-gradient(90deg,rgba(60,40,15,0),rgba(60,40,15,.35) 45%,var(--leder-d) 50%,rgba(60,40,15,.35) 55%,rgba(60,40,15,0))}
+}
+
+/* ==========================================================================
+   Talk: a page torn out and held up at the bottom, the person's portrait in an ink frame
+   ========================================================================== */
+#panel[data-tab=gespraech] {top:auto;bottom:calc(var(--u) * 6);height:min(calc(var(--u) * 180),calc(100vh - var(--u) * 40));width:min(calc(var(--u) * 520),calc(100vw - var(--u) * 16));
+  border-image-source:url(/ui/grimoire/rahmen-leder.png)}
+body:has(#panel[data-tab=gespraech]:not([hidden]))::after {background:linear-gradient(transparent 40%,rgba(8,5,4,.7))}
+#panel .gespraech {grid-template-columns:calc(var(--u) * 76) minmax(0,1fr);gap:calc(var(--u) * 2) calc(var(--u) * 8)}
+#panel .gespraech>.card:first-of-type .bildnis-rahmen {width:calc(var(--u) * 44);height:calc(var(--u) * 56);background:rgba(60,40,15,.08);border:0;box-shadow:inset 0 0 0 var(--u) var(--tinte)}
+#panel .gespraech>.card:first-of-type img.bildnis {width:calc(var(--u) * 24);height:calc(var(--u) * 48)}
+#panel .gespraech>.card:first-of-type h3 {color:var(--tinte);font-size:calc(var(--t) * 7)}
+#panel .gespraech-verlauf blockquote {font-size:calc(var(--t) * 7);color:var(--tinte);border:0}
+#panel .gespraech-verlauf p.k-info {color:var(--tinte-rot);font-size:calc(var(--t) * 5.5)}
+#panel .gespraech .themen {grid-template-columns:repeat(auto-fill,minmax(calc(var(--u) * 90),1fr))}
+#panel .gespraech .thema button::before {content:"✒";color:var(--tinte-rot)}
+#panel .symptom {color:var(--tinte)}
+
+/* ==========================================================================
+   Pages over the world (welcome, help, morning report, a found page) and the end
+   ========================================================================== */
+.seite {background:rgba(8,5,4,.7)}
+.seite-page {--ink:var(--tinte);--dim:var(--tinte-blass);--lamp:var(--tinte-rot);--lamp-hi:var(--tinte-rot);--fog:var(--tinte-blau);
+  border:calc(var(--u) * 8) solid transparent;border-image:url(/ui/grimoire/rahmen-leder.png) 8 / calc(var(--u) * 8) stretch;
+  background:url(/ui/grimoire/papier.png) 0 0 / calc(var(--u) * 32) repeat;background-clip:padding-box;color:var(--tinte);
+  padding:calc(var(--u) * 6) calc(var(--u) * 10);max-width:min(calc(var(--u) * 260),calc(100vw - var(--u) * 16));font-size:calc(var(--t) * 7);box-shadow:0 calc(var(--u) * 4) 0 rgba(0,0,0,.5)}
+.seite-page h2 {font-size:calc(var(--t) * 13);color:var(--tinte);text-shadow:none}
+.seite-page p,.seite-page li {color:var(--tinte);font-size:calc(var(--t) * 7)}
+.seite-page .dim {color:var(--tinte-blass)}
+.seite-page blockquote {color:var(--tinte);background:none;border-left:var(--u) solid var(--tinte-blass)}
+.seite.blatt-fund blockquote.blatt-text {background:none;border:0;box-shadow:none;padding:0;font-size:calc(var(--t) * 7.5)}
+.morgen .teile .fall {color:var(--tinte-gruen)} .morgen .teile .rise {color:var(--tinte-rot)}
+.morgen .traum-kopf {color:var(--tinte-blau)} .morgen blockquote.traum {color:var(--tinte-blau);background:none;border-left-color:var(--tinte-blau)}
+
+/* ==========================================================================
+   Fight: the stage stays a picture; the move list and the log are book pages under it
+   ========================================================================== */
+.kampf .fight-stage,.kampf .klog {--ink:var(--tinte);--dim:var(--tinte-blass);--lamp:var(--tinte-rot);--lamp-hi:var(--tinte-rot);--fog:var(--tinte-blau);--line:rgba(60,40,15,.25);--line-hi:rgba(60,40,15,.45);
+  color:var(--tinte);border:calc(var(--u) * 8) solid transparent;border-image:url(/ui/grimoire/rahmen-leder.png) 8 / calc(var(--u) * 8) stretch;
+  background:url(/ui/grimoire/papier.png) 0 0 / calc(var(--u) * 32) repeat;background-clip:padding-box;box-shadow:0 calc(var(--u) * 3) 0 rgba(0,0,0,.5);image-rendering:pixelated;font-size:calc(var(--t) * 6)}
+.kampf .fight-stage>*,.kampf .klog>* {image-rendering:auto}
+.kampf .fight-stage h3 {color:var(--tinte-rot)} .kampf .fight-stage h3::after {background:rgba(60,40,15,.25)}
+.kampf .klog::before {color:var(--tinte-rot)}
+.kampf .klog p,.kampf .klog li {color:var(--tinte)}
+.kampf .fight-round {background:none;border:calc(var(--u) * 4) solid transparent;border-image:url(/ui/grimoire/knopf.png) 4 fill / calc(var(--u) * 4) stretch;box-shadow:none;color:var(--tinte);image-rendering:pixelated}
+.kampf .fight-round strong {color:var(--tinte-rot)}
+.kampf .combatant .intent,.kampf .combatant .tells {--ink:var(--tinte);color:var(--tinte);background:url(/ui/grimoire/papier.png) 0 0 / calc(var(--u) * 32) repeat;box-shadow:var(--u) var(--u) 0 rgba(0,0,0,.4);image-rendering:pixelated}
+.kampf .combatant .intent *,.kampf .combatant .tells * {color:var(--tinte);image-rendering:auto}
+.kampf .combatant .intent::after {border-top-color:var(--papier)}
+.kampf .combatant h2 {font-size:calc(var(--t) * 10)}
+
+/* ---------- fixes after the first look ---------- */
+#panel button.ingredient,#panel button.ingredient:disabled {border-image:none!important;border-color:transparent}
+@media (hover:hover) {#panel button.ingredient:hover:not(:disabled) {border-image:url(/ui/grimoire/tinte-rot.png) 4 / calc(var(--u) * 4) stretch!important}}
+#panel button.ingredient:disabled .icon {opacity:.4;filter:grayscale(1) sepia(.4)}
+.close-button {font-size:0!important;padding:0!important;width:calc(var(--u) * 16)!important;height:calc(var(--u) * 16)!important;min-height:0!important}
+.close-button::before {content:"x";font:700 calc(var(--t) * 8)/1 var(--pix);color:#f6dcc4;text-shadow:0 var(--u) 0 #5e1610}
+#panel select {appearance:none;-webkit-appearance:none;padding-right:calc(var(--u) * 12);
+  background:rgba(255,250,235,.45) linear-gradient(45deg,transparent 50%,var(--tinte) 50%) right calc(var(--u) * 5) center / calc(var(--u) * 4) calc(var(--u) * 4) no-repeat}
+#panel input[type=checkbox] {appearance:none;-webkit-appearance:none;width:calc(var(--u) * 7);height:calc(var(--u) * 7);border:var(--u) solid var(--tinte);background:rgba(255,250,235,.5);margin:0 calc(var(--u) * 2) 0 0;vertical-align:middle;position:relative}
+#panel input[type=checkbox]:checked {background:var(--tinte-rot);box-shadow:inset 0 0 0 var(--u) var(--papier)}
+/* the guide is a slip, not a manual */
+.leitfaden {width:calc(var(--u) * 132);font-size:calc(var(--t) * 5.5)}
+.lf-ziel {font-size:calc(var(--t) * 6.5)}
+.lf-tipp {font-size:calc(var(--t) * 5.5);color:#4a3624}
+.lf-schritte li {font-size:calc(var(--t) * 5)}
+.lf-keys {font-size:calc(var(--t) * 4.5)!important}
+.lf-nacht.fall {color:var(--tinte-gruen)}
+/* notebook columns: pages of the same book, ruled faintly, a stitched fold between them */
+#panel .notebook-page {border:0;border-image:none;background:repeating-linear-gradient(transparent 0 calc(var(--u) * 11),rgba(46,74,99,.12) calc(var(--u) * 11) calc(var(--u) * 11 + 1px));padding:calc(var(--u) * 2) calc(var(--u) * 5)}
+#panel .notebook-page+.notebook-page {border-left:var(--u) dashed rgba(60,40,15,.35)}
+.close-button {border-width:calc(var(--u) * 5)!important;border-image-width:calc(var(--u) * 5)!important}
+body:has(#panel:not([hidden])) .hotbar {display:none}
+.kampf button:focus-visible {outline:0}
+.kampf .chip {background:url(/ui/grimoire/papier.png) 0 0 / calc(var(--u) * 32) repeat;color:var(--tinte);border:0;box-shadow:var(--u) var(--u) 0 rgba(0,0,0,.4)}
+#toast>div,#toast>div[data-kind] {color:var(--tinte);font-style:normal}
+#toast>div[data-kind=voice] {font-family:var(--hand);font-size:calc(var(--t) * 6.5)}
+body:has(#panel:not([hidden])) #toast {left:auto;right:calc(var(--u) * 12);bottom:calc(var(--u) * 14);transform:none;width:calc(var(--u) * 140)}
+.leitfaden .lf-nacht strong {color:inherit}
+#panel .ingredient-grid {align-content:start}
+#panel .bench-controls>.ingredient-grid,#panel .bench-controls>h3 {align-self:start}
+#panel .ingredient {grid-template-columns:minmax(0,1fr)}
+#panel .ingredient strong {overflow-wrap:break-word;hyphens:auto;max-width:100%}
+#panel .ingredient .tags {hyphens:auto;overflow-wrap:break-word;max-width:100%}
+#panel .item-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,max(190px,calc(var(--t) * 96))),1fr))}
+#panel .item-head strong {overflow-wrap:break-word}
+@media (max-width:799px) {
+  #panel .ingredient-grid {grid-template-columns:repeat(auto-fill,minmax(calc(var(--t) * 41),1fr))}
+  #panel .ingredient strong {font-size:calc(var(--t) * 5.5)}
+}
+@container (min-width:700px) {#panel .bench-controls {grid-template-rows:auto 1fr}}
+
+/* fight: the figures on whole pixels, twice the grid (32 px art -> 64 u), the boss three times */
+.kampf-bild {width:calc(var(--u) * 64);height:calc(var(--u) * 64)}
+.keeper-sign .kampf-bild {width:calc(var(--u) * 32);height:calc(var(--u) * 64)}
+.combatant.boss .creature-sign .kampf-bild {width:calc(var(--u) * 96);height:calc(var(--u) * 96)}
+.creature-sign,.keeper-sign {min-height:0;width:auto;padding:0 calc(var(--u) * 10) calc(var(--u) * 2);background:radial-gradient(ellipse 45% 10% at 50% 94%,rgba(0,0,0,.6),transparent 70%)}
+
+/* the end of a run (lost or won): the last page of the book, torn at the edge, on black */
+.lost {background:radial-gradient(ellipse at 50% 40%,#1a120c,#050302 70%);overflow:auto}
+.lost-page {--ink:var(--tinte);--dim:var(--tinte-blass);--lamp:var(--tinte-rot);--fog:var(--tinte-blau);
+  border:calc(var(--u) * 8) solid transparent;border-image:url(/ui/grimoire/rahmen-leder.png) 8 / calc(var(--u) * 8) stretch;
+  background:url(/ui/grimoire/papier.png) 0 0 / calc(var(--u) * 32) repeat;background-clip:padding-box;color:var(--tinte);
+  padding:calc(var(--u) * 8) calc(var(--u) * 12);gap:calc(var(--u) * 5);max-width:min(calc(var(--u) * 300),calc(100vw - var(--u) * 8));max-height:calc(100vh - var(--u) * 8);overflow:auto;box-sizing:border-box;
+  box-shadow:0 calc(var(--u) * 4) 0 rgba(0,0,0,.6);image-rendering:pixelated}
+.lost-page>* {image-rendering:auto}
+.lost h2 {font:700 calc(var(--t) * 14)/1.1 var(--pix);color:var(--tinte-rot);text-shadow:none;letter-spacing:.04em}
+.lost h2,.lost:has(button + button) h2 {text-shadow:none}
+.lost:has(button + button) h2 {color:var(--tinte-gruen)}
+.lost .ende-text {font:italic calc(var(--t) * 7.5)/1.55 var(--hand);color:var(--tinte);max-width:none}
+.lost .dim {color:var(--tinte-blass)}
+.lost .stats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr) auto);background:none;max-height:none;gap:var(--u) calc(var(--u) * 6);width:100%;box-sizing:border-box;margin:0;padding:calc(var(--u) * 4) calc(var(--u) * 6);border:calc(var(--u) * 4) solid transparent;border-image:url(/ui/grimoire/tinte.png) 4 / calc(var(--u) * 4) stretch;text-align:left}
+.lost .stats dt {hyphens:auto;overflow-wrap:break-word;min-width:0;text-align:left;color:var(--tinte-blass);font:calc(var(--t) * 5.5) var(--pix)}
+.lost .stats dd {margin:0;color:var(--tinte);font:700 calc(var(--t) * 6.5) var(--pix);text-align:right}
+@media (max-width:560px) {.lost .stats {grid-template-columns:minmax(0,1fr) auto} .lost-page {padding:calc(var(--u) * 5) calc(var(--u) * 6)}}
+/* the world being rolled: one slip of paper in the dark */
+#laden {background:#0b0806;color:var(--papier);font:calc(var(--t) * 7) var(--pix);letter-spacing:.04em}
+
+/* a station is a sheet as tall as what lies on it, not an empty page */
+@media (min-width:800px) and (min-height:501px) {
+  #panel.at-station:not([data-tab=gespraech]) {bottom:auto;max-height:calc(100vh - var(--u) * 38)}
+  #panel.at-station .body {flex:0 1 auto;min-height:calc(var(--u) * 60)}
+}
+
+/* ==========================================================================
+   Phones and small windows (portrait or landscape): one slim strap, the guide as a slip of one goal,
+   the books as a column of tabs on the right, the walking pad bottom-left, every window full screen
+   ========================================================================== */
+@media (max-width:799px),(max-height:500px) {
+  #hud {height:calc(var(--u) * 18);padding:0 calc(var(--u) * 4);background-size:calc(var(--u) * 32) calc(var(--u) * 18)}
+  #hud::before,#hud::after {display:none}
+  .hud-stats {gap:calc(var(--u) * 4);flex-wrap:nowrap}
+  .hud-uhr {gap:calc(var(--u) * 3)}
+  .hud-uhr-kopf>.icon {display:none}
+  .hud-tag,.hud-zeit {font-size:calc(var(--t) * 7)}
+  .hud-phase,.hud-tagbogen,.hud-wetter,.hud-ort,.nebel-kopf,.wait-button {display:none}
+  .hud-knopf {height:calc(var(--u) * 12);padding:0 calc(var(--u) * 2);min-width:calc(var(--u) * 14)}
+  .nebel-marken {padding:var(--u);gap:1px}
+  .nebel-marken i {width:calc(var(--u) * 5);height:calc(var(--u) * 6)}
+  .nebel-fuss {font-size:calc(var(--t) * 5.5)}
+  .hud-muenzen strong {font-size:calc(var(--t) * 7)}
+  .hud-pill .icon {width:calc(var(--u) * 12);height:calc(var(--u) * 12)}
+  /* guide: the goal and one hint, the rest behind the fold */
+  .leitfaden {top:calc(var(--u) * 18);left:calc(var(--u) * 3);bottom:auto;right:auto;width:min(calc(var(--u) * 130),calc(100vw - var(--u) * 40));max-height:38vh;overflow:auto;padding:calc(var(--u) * 3) calc(var(--u) * 4) calc(var(--u) * 3) calc(var(--u) * 9)}
+  .leitfaden .lf-schritte,.leitfaden .lf-keys {display:none}
+  .lf-tipp {font-size:calc(var(--t) * 5.5)}
+  /* books: a column of tabs on the right edge */
+  .hotbar {left:auto;right:0;bottom:auto;top:calc(var(--u) * 22);flex-direction:column;padding:calc(var(--u) * 3) calc(var(--u) * 2);border-width:calc(var(--u) * 5);border-image-width:calc(var(--u) * 5)}
+  .hotbar::before {display:none}
+  .hotbar .slot {width:calc(var(--u) * 20);height:calc(var(--u) * 20)}
+  .hotbar .slot kbd {display:none}
+  .hotbar .slot.on {transform:translateX(calc(var(--u) * -3))}
+  /* walking pad: leather keys, bottom-left; tapping the world walks there too */
+  @media (pointer:fine) {.world-controls:not(.expedition) {display:none}}
+  .world-controls {left:calc(var(--u) * 4);bottom:calc(var(--u) * 4);grid-template-columns:repeat(3,calc(var(--u) * 24));grid-template-rows:repeat(3,calc(var(--u) * 24));gap:var(--u)}
+  .world-controls button {width:100%;height:100%;min-height:0;color:var(--messing-h);font:700 calc(var(--t) * 9)/1 var(--pix);text-shadow:0 var(--u) 0 var(--leder-d);
+    background:url(/ui/grimoire/leder.png) 0 0 / calc(var(--u) * 32) repeat;border:var(--u) solid var(--leder-d);box-shadow:inset 0 var(--u) 0 var(--leder-h),0 var(--u) 0 rgba(0,0,0,.5);image-rendering:pixelated}
+  .world-controls .world-use {color:#f6dcc4;background:none;border:calc(var(--u) * 5) solid transparent;border-image:url(/ui/grimoire/siegel.png) 6 fill / calc(var(--u) * 5) stretch;box-shadow:none}
+  .world-controls button:active {filter:brightness(1.25);transform:translateY(var(--u))}
+  #prompt {left:auto;right:calc(var(--u) * 4);bottom:calc(var(--u) * 6);transform:none;max-width:calc(100vw - var(--u) * 90)}
+  #toast,body:has(#panel:not([hidden])) #toast {left:auto;right:calc(var(--u) * 4);bottom:calc(var(--u) * 26);top:auto;transform:none;width:min(calc(var(--u) * 140),calc(100vw - var(--u) * 90))}
+  body.pausiert::before {font-size:calc(var(--t) * 12)}
+  /* windows: the whole screen is the book */
+  #panel,#panel[data-tab=gespraech] {top:0;bottom:0;left:0;right:0;width:auto;height:auto;transform:none;padding:0 calc(var(--u) * 3);border-width:calc(var(--u) * 6);border-image-width:calc(var(--u) * 6)}
+  .book-tabs {position:static;flex-direction:row;margin:0 0 calc(var(--u) * 2);gap:var(--u)}
+  .book-tabs button {flex:1;width:auto;height:calc(var(--u) * 18)}
+  .book-tabs button.on {transform:translateY(calc(var(--u) * 2))}
+  .book-tabs kbd {display:none}
+  .book-header {padding:calc(var(--u) * 3) 0 calc(var(--u) * 2)}
+  .fenster-titel {font-size:calc(var(--t) * 10)}
+  .esc-hinweis {display:none}
+  #panel .body {padding:calc(var(--u) * 2) var(--u) calc(var(--u) * 6)}
+  #panel button,.seite button,.lost button {min-height:calc(var(--u) * 20)}
+  /* talk: the person as a header row, then what they say, then the topics */
+  #panel .gespraech {grid-template-columns:1fr;grid-template-areas:"kopf" "verlauf" "themen" "anliegen"}
+  #panel .gespraech>.card:first-of-type {position:static;text-align:left;padding:calc(var(--u) * 2)}
+  #panel .gespraech>.card:first-of-type .person-head {flex-direction:row;align-items:center;gap:calc(var(--u) * 4)}
+  #panel .gespraech>.card:first-of-type .bildnis-rahmen {width:calc(var(--u) * 26);height:calc(var(--u) * 34);margin:0;flex:none}
+  #panel .gespraech>.card:first-of-type img.bildnis {width:calc(var(--u) * 16);height:calc(var(--u) * 32)}
+  #panel .gespraech>.card:first-of-type h3 {justify-content:flex-start}
+  #panel .gespraech>:not(.card:first-of-type):not(.gespraech-verlauf):not(.themen) {grid-column:1}
+  #panel .gespraech .themen {grid-template-columns:1fr}
+  .seite-page {max-width:calc(100vw - var(--u) * 4);max-height:calc(100vh - var(--u) * 4);overflow:auto;padding:calc(var(--u) * 4) calc(var(--u) * 5)}
+}
+/* short screens (phones held sideways): the fight stage shrinks so the moves stay in view */
+@media (max-height:500px) {
+  .kbox {padding:var(--u) calc(var(--u) * 4);grid-template-rows:auto minmax(0,1fr) minmax(0,46vh)}
+  .kampf .fight-round {padding:0 calc(var(--u) * 4);min-height:0}
+  .kampf .combatant h2 {font-size:calc(var(--t) * 7)}
+  .kampf .combatant .tells,.kampf .combatant>p.small.dim {display:none}
+  .kampf .combatant .intent {font-size:calc(var(--t) * 5.5);padding:var(--u) calc(var(--u) * 3)}
+  .creature-sign,.keeper-sign {min-height:0;width:auto}
+  .kampf-bild,.combatant.boss .creature-sign .kampf-bild {width:calc(var(--u) * 32);height:calc(var(--u) * 32)}
+  .keeper-sign .kampf-bild {width:calc(var(--u) * 16);height:calc(var(--u) * 32)}
+  .kampf .fight-stage,.kampf .klog {max-height:none;border-width:calc(var(--u) * 5);border-image-width:calc(var(--u) * 5);padding:var(--u) calc(var(--u) * 3)}
+}
+/* phones upright: the fight stacks, log under the moves */
+@media (max-width:799px) {
+  .kbox {grid-template-columns:1fr;grid-template-areas:"head" "kopf" "stage" "log";overflow:auto;padding:calc(var(--u) * 2)}
+  .kampf .klog {margin:calc(var(--u) * 2) 0 0;max-height:30vh}
+}
+
+/* talk: no title row, but the wax seal to close stays in the corner (phones have no Esc) */
+#panel[data-tab=gespraech] .book-header {display:block;position:absolute;top:calc(var(--u) * 2);right:calc(var(--u) * 2);z-index:3;padding:0;border:0;background:none;margin:0}
+#panel[data-tab=gespraech] .book-header::after,#panel[data-tab=gespraech] .book-header .binding>:not(.close-button) {display:none}
+#panel[data-tab=gespraech] .book-header .binding {display:block;padding:0;border:0;background:none}
+@media (max-width:799px),(max-height:500px) {#panel[data-tab=gespraech] .gespraech>.card:first-of-type h3 {padding-right:calc(var(--u) * 20)}}
+#panel .gespraech>.card:first-of-type {max-height:calc(min(calc(var(--u) * 180),calc(100vh - var(--u) * 40)) - var(--u) * 24);overflow:auto}
+/* the title asks for a tap where there are no keys */
+@media (pointer:coarse) {.titel-taste {font-size:0} .titel-taste::after {content:"Tipp, um anzufangen";font-size:calc(var(--t) * 7)}}
+
+/* the strap never wraps a label; on middle widths the less needed parts give way first */
+#hud,#hud * {white-space:nowrap}
+.hud-stats {flex-wrap:nowrap;min-width:0}
+@media (max-width:1400px) {.hud-tagbogen,.nebel-kopf {display:none}}
+@media (max-width:1100px) {.hud-phase,.hud-wetter {display:none}}
+/* coins on credit: red ink on the brass */
+.hud-muenzen.schuld strong {color:#ff7a62}
+
+/* notebook: two filters a row where four would run into each other, page tabs as wide as their word */
+#panel .form-grid.filters {grid-template-columns:repeat(auto-fit,minmax(calc(var(--t) * 42),1fr))}
+@media (max-width:799px) {
+  #panel .subtabs {display:grid;grid-template-columns:repeat(4,auto)}
+  #panel .subtabs button {min-width:0;padding:0 var(--u);font-size:calc(var(--t) * 5.5)}
+}
+/* The morning report is long on some days: its button stays in reach at the lower edge */
+.seite.morgen .seite-page>button.primary {display:block;width:100%;position:sticky;bottom:-6px;z-index:1}
+/* Upright phones: a long trade ("Gerichtsschreiber für Zustellungen") keeps its line, the deadline moves below it */
+@media (max-width:500px) {
+  #panel .person-head>div {flex:1 1 62%;hyphens:auto;overflow-wrap:break-word}
+  /* the prompt often takes two lines here */
+  #toast {bottom:calc(var(--u) * 36)}
+}
+/* With mouse and keys the pad is not needed (WASD, or a click on the path): on journeys it lay under the belt of books.
+   Tablets keep it, at the right edge where nothing else stands. */
+@media (min-width:800px) and (min-height:501px) {
+  .world-controls {left:auto;right:calc(var(--u) * 8);bottom:calc(var(--u) * 26)}
+  #prompt {right:auto}
+  @media (pointer:fine) {.world-controls,.world-controls.expedition {display:none}}
+}

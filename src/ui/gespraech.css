@@ -1,0 +1,27 @@
+/* Gespräch (talk screen) and Chronik (Leute book), src/ui/gespraech.ts */
+.vertrauen {color:var(--proven);font-style:italic}
+.meter.trust-meter {margin:6px 0 2px}
+.meter.trust-meter .meter-fill {background:linear-gradient(90deg,var(--danger),var(--proven) 50%,var(--accent))}
+.gespraech-verlauf {max-height:46vh;overflow-y:auto;padding-right:4px}
+.gespraech-verlauf .erzaehlt {margin:0;color:var(--dim);font-style:italic}
+.gespraech-verlauf .k-win {color:var(--accent-strong)}
+.gespraech-verlauf .k-danger {color:var(--danger)}
+.gespraech-verlauf p.k-info:first-child, .gespraech-verlauf p.k-info {color:var(--fog)}
+.themen {display:flex;flex-direction:column;gap:6px;margin:8px 0 14px}
+.thema {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.thema button {text-align:left}
+.chronik h4 {margin:10px 0 4px;font-size:.95rem;color:var(--dim)}
+.chronik .geheimnis {border-left:2px solid var(--proven);padding-left:8px;margin:4px 0}
+.chronik .spur {border-left:2px dashed var(--fog);padding-left:8px;margin:4px 0;color:var(--fog)}
+.chronik .vergessen {opacity:.55;filter:blur(.3px)}
+.spur-hinweis {color:var(--fog);font-style:italic;border-left:2px dashed var(--fog);padding-left:8px}
+.chronik .faden.ganz {margin:8px 0}
+.chronik .faden.ganz strong {color:var(--proven)}
+/* Portrait: the villager's own figure, scaled 2x in a small lit niche */
+.bildnis-rahmen {flex:none; display:grid; place-items:end center; width:32px; height:44px; margin-right:2px; overflow:hidden; background:radial-gradient(ellipse at 50% 70%, rgba(240,220,150,.14), transparent 70%); border-bottom:1px solid var(--line)}
+img.bildnis {width:24px; height:48px; image-rendering:pixelated; margin-bottom:-4px}
+/* The talk screen's head shows the whole figure larger */
+.gespraech > .card:first-of-type .bildnis-rahmen {width:44px; height:66px; margin-right:4px}
+.gespraech > .card:first-of-type img.bildnis {width:32px; height:64px; margin-bottom:0}
+.belauscht {border-left:2px solid var(--fog);padding-left:8px;margin:6px 0}
+.belauscht p {margin:2px 0}

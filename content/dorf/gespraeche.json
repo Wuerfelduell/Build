@@ -1,0 +1,1128 @@
+{
+  "_info": "Gesprächstexte pro Bewohner (src/game/gespraech.ts). thema: wonach du fragst, wenn du nachbohrst (die Antwort ist standingLie.claim). beichte: was sie sagen, wenn du ihnen die Lüge vorhältst und sie dir genug vertrauen. abwehr: wenn nicht. erzaehlt: pro Geheimnis der Satz, mit dem sie es dir selbst erzählen (danach steht der Geheimnistext im Protokoll).",
+  "bewohner:agnes-ruoff": {
+    "thema": "Fragen, woher sie kommt",
+    "beichte": "Gut. Aus dem Dorf hinter dem zweiten Ring. Ich war die Letzte. Ich bin nicht vor dem Nebel weg. Ich bin weg, als er wieder ging. Er hat nichts übrig gelassen, was mich halten konnte. Schreib das nicht auf.",
+    "abwehr": "Süden. Hab ich gesagt. Der Befund ändert sich nicht, nur weil du ihn noch mal ansiehst.",
+    "erzaehlt": {
+      "woher": "Du willst es wissen. Gut. Ich sag es einmal.",
+      "die-kinder": "Elf Knoten. Fass sie nicht an. Ich zähl sie jeden Abend, damit keiner fehlt."
+    },
+    "abschluss": "Agnes nimmt die Schnur mit den Knoten vom Hals und legt sie dir in die Hand. „Halt du sie eine Nacht. Ich will einmal schlafen, ohne zu zählen.“",
+    "ruf": {
+      "wecken": [
+        "Schon beim ersten Blinzeln hat {name} zwei Finger an deinem Handgelenk. „Dein Puls geht schnell. Meiner auch.“ Die Finger rücken ein Stück höher. „Der langsame ist noch da. Nimm die Hand weg.“",
+        "Mitten im Schritt schließt {name} die Augen. „Sechs Schritte. Dann steht sie und atmet. Jetzt geht sie wieder.“ Du hörst bloß den Wind im Gras. „Das Kind kommt bald. Die Frau kenn ich am Gang.“",
+        "„Sauber durchgetrennt.“ {name} tastet mit dem Daumen am Hals entlang. Unter dem Hemd zieht sie eine Schnur hervor, ganz und fest verknotet. „Im Schlaf hab ich beide Enden in der Hand.“"
+      ],
+      "vergessen": [
+        "Vor der Backstube streckst du {name} wie gewohnt die Hand hin. „Erst die Leute, die ich kenn.“ Noch während du sie zurückziehst, suchen zwei Finger kurz nach deinem Puls.",
+        "Heut früh nennt dir {name} die Stelle, an der du dir beim Arbeiten immer die Haut aufscheuerst. Du nickst. „Dann arbeitest du wohl auch in der Werkstatt.“"
+      ]
+    }
+  },
+  "bewohner:ambros-zehnder": {
+    "thema": "Nach der Glocke fragen",
+    "beichte": "Ich hab sie abgenommen. Ich. Mit dem Seil, an dem sie hing. Jedes Mal, wenn sie geschlagen hat, war morgens ein Haus weniger. Also hab ich sie in den Brunnen gelassen. Und jetzt schlägt sie da unten. Einmal. Ganz dumpf. Ich zähl mit. Ordnung muss sein.",
+    "abwehr": "Für Kanonen, hab ich gesagt! Wer was anderes behauptet, lügt vor dem Altar. Raus.",
+    "erzaehlt": {
+      "die-glocke": "Hörst du's auch? Nein. Natürlich nicht. Dann hör zu, was ich höre.",
+      "die-seiten": "Der Stein. Du hast mich gesehen. Gut. Unter dem Stein liegen Seiten. Ich kann sie nicht lesen. Ich will sie nicht lesen."
+    },
+    "abschluss": "Ambros ruft keine Stunde mehr aus. Er steht neben dir an der Kapellentür, und zum ersten Mal sagt er die richtige Zeit. „Ordnung“, sagt er leise. „Endlich Ordnung.“",
+    "ruf": {
+      "wecken": [
+        "„Festhalten, Meister! Lass das Seil nicht …“ {name} schaut über seine leeren Fäuste hinweg zum Glockenstuhl. „Eins.“ Du hörst nichts. Er nimmt die Mütze ab und wartet auf den zweiten Schlag.",
+        "Du rufst, und {name} holt tief Luft. „Es ist die …“ Er legt die Hand vor den Mund. „Da draußen ruft schon einer die Stunde. Und die Leut stehen alle auf.“",
+        "{name} kniet im Gras und drückt mit beiden Händen etwas flach. „Selig sind, die da schweigen, denn …“ Unter seinen Händen raschelt es. „Tritt drauf, Meister. Mir fliegt der Schluss davon.“"
+      ],
+      "vergessen": [
+        "Beim ersten Ruf winkt dich {name} in die Kapelle. Wie jeden Morgen willst du nach vorn. Er legt den Arm quer über die Bank. „Die ist für den Meister. Hinten ist noch Platz.“",
+        "Du antwortest auf das Gebet, wo {name} immer die Worte fehlen. Heut dreht er sich mitten im Satz nach dir um. „Wer hat dir erlaubt, mir vorzusagen?“"
+      ]
+    }
+  },
+  "bewohner:gerlinde-haas": {
+    "thema": "Nach dem Eisengeschmack im Brunnen fragen",
+    "beichte": "Ach, Schätzchen. Ja. Ich hab was reingekippt, vor dem Winter. Damit die Leute zu mir kommen statt zum Brunnen. Hatte es von einem Händler mit grünem Wagen. Der kam nie wieder. Und das Wasser schmeckt seitdem nach Blut. Noch ein Bier?",
+    "abwehr": "Frost in den Steinen, Schätzchen. Willst du was trinken, oder willst du mir das Geschäft verderben?",
+    "erzaehlt": {
+      "das-wasser": "Setz dich. Nein, da nicht. Da hört der Wendelin mit. Hier.",
+      "das-schankbuch": "Du willst wissen, was ich nachts schreibe? Was die Leute erzählen, wenn sie zu viel hatten. Mit Datum. Irgendwer muss sich erinnern."
+    },
+    "abschluss": "Gerlinde schenkt dir ein Glas Wasser ein, aus einem Krug, den sie selbst vom Bach geholt hat. „Auf mich, Schätzchen. Das erste ehrliche Glas in diesem Haus.“",
+    "ruf": {
+      "wecken": [
+        "{name} zieht die nasse Hand zurück und wischt sie dir am Ärmel ab. „Schätzchen, hast du einen langen Löffel? Mir schwimmt da was im Brunnen. Wenn einer fragt, ich such einen Heller.“",
+        "„Noch offen? Für wen denn?“ {name} blinzelt ins Licht. „Vom Fenster aus zähl ich immer bis hierher. Heut sitzt hier einer und zählt mir die Gäste.“",
+        "„Still, jetzt kommt der Name.“ {name} hält das Ohr an den Pfahl. Dann sieht sie dich. „Was hast du gehört, Schätzchen? Nichts? Gut. Das Frühstück geht auf mich.“"
+      ],
+      "vergessen": [
+        "Beim Frühstück dreht {name} deinen Krug am Henkel gleich zur Tür. Du setzt zu einer Geschichte an. „Bei fremden Leuten nehm ich erst das Geld.“",
+        "Wie jeden Morgen kommst du durch die Küche. {name} stellt sich dir in den Weg. „Gäste gehen vorn herum.“ Der Schankfetzen in ihrer Hand tropft dir auf die Schuhe. Kein Schätzchen heut."
+      ]
+    }
+  },
+  "bewohner:hieronymus-strobl": {
+    "thema": "Fragen, wer das Urteil geschrieben hat",
+    "beichte": "Zu Protokoll: Der Schreiber hat geschrieben. Der Schreiber hat das Urteil geschrieben, Aktenzeichen fehlt, Datum unleserlich. Eine ganze Gegend, zum Vergessen. Ich hab die Abschrift. Das Siegel ist ganz. Wo es liegt, wagt sich der Nebel nicht hin. Ich schlafe darauf.",
+    "abwehr": "Aktenkundig ist: Ich schreibe auf, was gesagt wird. Sonst nichts. Die Sitzung ist geschlossen.",
+    "erzaehlt": {
+      "das-urteil": "Nachts les ich es noch einmal. Ohne das Siegel zu brechen. Man kann es durch das Papier lesen, wenn die Lampe richtig steht.",
+      "die-zweite-abschrift": "Es gibt eine zweite. Darauf steht ein Name, den du kennst. Ein Versehen. Bestimmt ein Versehen."
+    },
+    "abschluss": "Hieronymus streicht einen Satz in seinem Protokoll durch, sorgfältig, mit Lineal. „Vermerk: Der Schreiber ist nicht der Richter. Aber er war dabei.“ Dann schläft er am Tisch ein.",
+    "ruf": {
+      "wecken": [
+        "Auf deiner Handfläche zieht {name} mit dem Nagel eine Linie. „Hier unterschreiben. Der Zeuge bestätigt, dass ich das Dorf aus freiem Willen …“ Er hält inne. „Streich die letzten drei Wörter.“",
+        "„Anwesend sind der Schreiber und …“ {name} leckt den Daumen an. „Einen Augenblick. Die ganze Nacht ruft es mich auf, und jetzt, da ich hier bin, fehlt das Blatt.“",
+        "{name} tritt vom Pfahl zurück und macht dir Platz. „Sieh nach, Beschuldigter. Steht unten derselbe Ort wie oben?“ Am Holz ist nichts zu sehen. „Dann les ich ihn dir lieber nicht vor.“"
+      ],
+      "vergessen": [
+        "Im ersten Licht liest dir {name} euer Gespräch vom Vortag Wort für Wort vor. Bei jeder deiner Antworten sagt er „Unbekannter“. Auch dort, wo du dich vorstellst.",
+        "Jeden Morgen nennt dich {name} schon in der Tür Beschuldigter. Heut lässt er dich bis an den Tisch kommen. Er legt eine frische Seite auf. „Was legt man dir zur Last?“"
+      ]
+    }
+  },
+  "bewohner:jost-imhof": {
+    "thema": "Fragen, was im Holz war",
+    "beichte": "Im Holz. Holz. Ich war nicht ich, als ich rauskam. Ich weiß nicht, wer reingegangen ist. Ich weiß nur: Der andere steht noch draußen. Er wartet, dass ich Platz mache. Links vom dritten Stein. Da steht er.",
+    "abwehr": "Verlaufen. Verlaufen. Drei Tage. Mehr war nicht.",
+    "erzaehlt": {
+      "die-karten": "Morgens ist Lehm unter meinen Nägeln. Walburga sagt nichts. Sie wischt den Boden, bevor ich aufsteh.",
+      "der-andere": "Manchmal hör ich mich draußen reden. Mit meiner Stimme. Aber ich bin doch hier."
+    },
+    "abschluss": "Jost sagt deinen Namen, ohne dass ihn jemand vorgestellt hat. Er erschrickt selbst darüber. „Er wartet noch draußen“, sagt er. „Aber er kennt dich nicht. Nur ich.“",
+    "ruf": {
+      "wecken": [
+        "„Gib mir die Hand“, sagst du. „Hand. Ja.“ {name} dreht die Rechte im Licht. „Das ist … eine vom Holzfällen. Meine hat doch hier einen krummen Finger.“",
+        "{name} fährt hoch. „Links am Graben entlang, hinter der Weide zwei Schritte bergauf, dann durch die Hecke. Da steht unser …“ Er sieht sich um. „Unser Bett.“",
+        "Eine Weile reibt {name} über die Narbe am Handgelenk. „Sag meinen Namen noch …“ Du sagst ihn. „Jetzt halt still. Ich will hören, ob ich von da drüben auch … Ja.“"
+      ],
+      "vergessen": [
+        "Deinen Namen musst du {name} auch sonst morgens sagen. Heute führt er dich ohne Zögern bis an die Werkstatttür. Dann hält er dich am Ärmel fest. „Erst klopfen. Der Meister arbeitet.“",
+        "Am Tor legst du wie immer die Hand ans andere Ende des Bretts. {name} wartet, bis du loslässt. Dann hebt er es allein. „Der, der mir hilft, kommt noch.“"
+      ]
+    }
+  },
+  "bewohner:kaspar-imhof": {
+    "thema": "Fragen, wo er die Ziegen grasen lässt",
+    "beichte": "Also, eigentlich am Nebelrand. Da ist das Gras süßer. Und eine kommt immer trocken zurück, auch wenn's regnet. Ich hab ihr einen Namen gegeben. Den sag ich aber nicht. Sie hört nur auf den.",
+    "abwehr": "Also, hinterm Stall. Immer. Du kannst sie ja zählen. Sind alle da. Glaub ich.",
+    "erzaehlt": {
+      "der-pfiff": "Also, wenn ich pfeife, kommen alle. Die eine kommt aber von der falschen Seite. Aus dem Weißen.",
+      "der-schatten": "Also, versprich, dass du's der Mama nicht sagst. Mein Schatten. Der bleibt manchmal stehen."
+    },
+    "abschluss": "Kaspar flüstert dir den Namen der Ziege ins Ohr. Du vergisst ihn sofort wieder. „Siehst du“, sagt er zufrieden. „So soll's sein.“",
+    "ruf": {
+      "wecken": [
+        "Zwei Finger stecken noch im Mund, als {name} dich erkennt. „Also, eigentlich pfeif ich zuerst. Heut pfeift's da draußen, und ich …“ Er schaut an sich hinunter. „Ich lauf ja schon.“",
+        "„Steig da nicht drauf!“ {name} hockt sich neben deinen Schatten. „Ach, das ist deiner. Kannst du ein Stück gehen? Bloß bis dahin. Ich will was schauen.“",
+        "{name} blinzelt und meckert ganz leise. „Das ist die Graue. Also, das bin ich, wenn ich die Graue mach. Aber wer macht denn mich da hinten?“"
+      ],
+      "vergessen": [
+        "Du pfeifst euren Gruß über den Zaun. {name} nimmt den Halm aus dem Mund. Statt des letzten Tons kommt ein leises „Mama, da weiß einer, wie wir pfeifen.“",
+        "Früh am Stall hält dir {name} das Gatter zu. Die Graue schiebt die Nase unter deine Hand. Er zieht sie am Strick zurück. „Du, woher kennt die dich denn?“"
+      ]
+    }
+  },
+  "bewohner:kunigunde-pfister": {
+    "thema": "Fragen, woher das Mehl kommt",
+    "beichte": "Ach, Krümelchen. Von der Krämerin kommt es. Und keiner weiß, wo Korn wächst. Ich hab einmal einen Fingernagel drin gefunden. Einen ganzen. Mit Erde drunter. Ich hab weitergebacken. Das Dorf muss essen. Iss du auch was.",
+    "abwehr": "Gutes Mehl, Schätzchen. Riech mal. Riecht nach Mühle. Nach nichts sonst.",
+    "erzaehlt": {
+      "das-kleine-brot": "Das kleine Brot ohne Salz. Das ist nicht für uns. Frag nicht, für wen. Ich frag auch nicht mehr.",
+      "das-mehl": "Komm näher. Riech. Riechst du die Erde? Ich riech sie jeden Morgen."
+    },
+    "abschluss": "Kunigunde backt dir ein kleines Brot, mit Salz. „Das ist für dich. Für dich allein. Iss es, bevor es dunkel wird.“",
+    "ruf": {
+      "wecken": [
+        "„Ach, die Händchen. Komm, ich mach sie dir warm.“ {name} nimmt deine Hände zwischen ihre. „Meister, du bist das? In der Küche langen immer so kleine Händchen über den Tischrand.“",
+        "{name} schnuppert an deinem Kragen. „Rauch. Seife. Ein bissel Schweiß.“ Auf einmal steht sie kerzengerade. „Und eben noch frische Erde. Ganz unten im Mehl.“",
+        "„Zweihundertachtundneunzig.“ {name} knetet deinen Ärmel. „Meisterchen, halt mir den Mund zu. Wenn ich bis dreihundert komm, muss ich aufmachen.“"
+      ],
+      "vergessen": [
+        "Ein Stückchen vom Rand legt {name} dir sonst beim ersten Backen in die Hand. Heut wiegt sie es mit dem Laib zusammen. „Sagst du mir noch, zu welchem Haus du gehörst?“",
+        "Heut früh riecht {name} dreimal an deinen Händen. Dann ruft sie in die Backstube, ob dort jemand den Geruch kennt. Du stehst noch mit offenen Händen da, als die Tür schon zu ist."
+      ]
+    }
+  },
+  "bewohner:leonhard-eisele": {
+    "thema": "Fragen, wofür er die vielen Nägel braucht",
+    "beichte": "WAS? Ach so. Ja. Wenn ein Haus am Rand kippt, geh ich vorher hin. Nagel die Tür zu. Von außen. Damit der Nebel draußen bleibt. Einmal war noch wer drin. Ich hab's gehört. Ich hab weitergeschlagen. Ein Nagel ist ein Nagel.",
+    "abwehr": "Nägel braucht man immer! Särge, Dächer, Türen! Was willst du noch?",
+    "erzaehlt": {
+      "die-schwelle": "Dreihundertzwölf. Einen jede Nacht. Die eine Nacht, wo ich's vergessen hab, hat's geklopft. Von innen. An meiner Kammertür.",
+      "die-tueren": "Du hast mich mit dem Hammer gesehen. Am Rand. Nachts. Gut. Dann sag ich's dir."
+    },
+    "abschluss": "Leonhard zieht vor deinen Augen einen Nagel aus der Schwelle. Er wartet. Nichts klopft. „Krumm“, sagt er. „Alles war krumm. Der hier nicht.“ Er gibt ihn dir.",
+    "ruf": {
+      "wecken": [
+        "Du klopfst zweimal kurz an den Pfahl. {name} lässt die Fäuste sinken. „WAS? Was ist denn, Bub?“ Er erkennt dich. „Meister. Wer von euch klopft jetzt noch?“",
+        "„Den Balg loslassen! Loslassen!“ {name} wischt sich über die Stirn. „Hörst du's? Hörst du's jetzt? Der saugt mir die ganze Stube leer.“ Der schwarze Strich über den Brauen glänzt nass.",
+        "Mit der Wange am Holz hört {name} dir zu. „Sag's noch mal! Noch mal!“ Beim zweiten Mal weicht er zurück. „Genau so klingt's durch eine Tür, wenn der Mund dicht am Spalt ist.“"
+      ],
+      "vergessen": [
+        "Beim Morgengruß legst du wie immer die Hand auf den Amboss. {name} nimmt sie herunter und wischt mit der Schürze nach. „In der Schmiede fasst du erst was an, wenn ich's dir zeig.“",
+        "Beim ersten Hammerschlag hebst du zwei Finger zum Gruß. Gewöhnlich schlägt {name} zweimal auf die blanke Bahn zurück. Heute zählt er dir zwei Nägel ab und hält die Hand auf."
+      ]
+    }
+  },
+  "bewohner:mechthild-raitz": {
+    "thema": "Nach ihrer Laterne fragen",
+    "beichte": "Kein Docht. Ein Finger. Vom Laternenhaus bei uns. In der Nacht, als das Licht ausging, hab ich ihn mitgenommen. Solange er nicht brennt, findet er mich nicht. Der Nebel. Mach sie nicht an. Nie.",
+    "abwehr": "Kaputt. Von meiner Mutter. Fertig.",
+    "erzaehlt": {
+      "der-docht": "Du hast reingesehen. Dann weißt du es halb. Die andere Hälfte sag ich dir.",
+      "ihr-dorf": "Bei uns hab ich die Lampen angezündet. Alle. Bis auf eine. Ich war müde. Am Morgen war nur noch ich da."
+    },
+    "abschluss": "Mechthild hält dir die Laterne hin. „Wenn ich mal nicht mehr da bin, zündest du sie an. Nicht vorher. Versprich's.“",
+    "ruf": {
+      "wecken": [
+        "{name} hebt die eigene Laterne bis ans Kinn. „Glas heil. Bügel fest.“ Ein kurzer Blick auf deine Finger. „Gut. Kein Ruß.“",
+        "„Elf. Zwölf. Dreizehn.“ Als du {name} ansprichst, dreht sie den Kopf. „Noch mal von vorn. Diesmal zählst du. Laut.“",
+        "Mit einem Ruck zieht {name} den kleinen Finger aus der Lücke im Zaun. „Zwei Hände auf der andern Seite. Eine winkt. Die andere schiebt den Riegel hoch.“"
+      ],
+      "vergessen": [
+        "Auf der Morgenrunde zeigt dir {name} sonst jede Lampe, die vor der Zeit ausgeht. Heute musst du hinterherlaufen. „Wie lang die brennen, geht dich nichts an.“",
+        "Auf der Werkstattschwelle sitzt {name} mit der Laterne auf den Knien. Als du aufsperrst, steht sie auf und klopft sich den Rock ab. „Darf man hier sitzen?“"
+      ]
+    }
+  },
+  "bewohner:ottilie-brandauer": {
+    "thema": "Fragen, wann der Wagen das letzte Mal kam",
+    "beichte": "Gewicht ist Gewicht. Der Wagen kommt nicht. Ich hol es aus den Häusern, die der Nebel genommen hat. Morgens, wenn er dünn ist. In meinem Buch stehen die Namen, wem es gehört hat. Ich bin die Einzige, die sie noch weiß. Irgendwer muss die Schulden führen.",
+    "abwehr": "Jeden Frühling, war immer so. Willst du was kaufen oder nur die Waage anstarren?",
+    "erzaehlt": {
+      "die-ware": "Du warst früh auf. Du hast mich am Rand gesehen, mit dem Korb. Setz dich. Ich rechne dir das vor.",
+      "der-gruene-wagen": "Der mit dem grünen Wagen. Lorenz. Mein Mann. Er hat das Zeug nur mit Handschuhen angefasst. Das sagt doch alles."
+    },
+    "abschluss": "Ottilie schlägt das Hauptbuch auf und liest dir die Namen vor, alle, mit Gewicht und Schuld. Als sie fertig ist, ist es Nacht. „Jetzt wissen es zwei“, sagt sie.",
+    "ruf": {
+      "wecken": [
+        "„Zwei Lot zu viel.“ {name} tippt dir zweimal mit dem Nagel auf die hohle Hand. „Ach, Meister. Halt sie noch ein Weilchen so. Ich möchte sehen, was davonfliegt, wenn es leichter wird.“",
+        "{name} streicht über die leere Armbeuge. „Sechs Teller im Korb. Fünf klappern. Den sechsten hält noch jemand fest.“ Zum ersten Mal siehst du sie mit den Fingern nachrechnen.",
+        "Vom Weg her quietscht es. {name} stellt sich auf die Zehen. „Ein Rad bei jeder Umdrehung, das andere bei jeder dritten. Den Wagen kenn ich, Meister. Hilf mir vom Weg.“"
+      ],
+      "vergessen": [
+        "Beim ersten Einkauf schlägt {name} die richtige Seite im Hauptbuch auf, ohne zu suchen. Du siehst deinen Namen unter ihrem Finger. „Zu dem hier gehörst du also. Darfst du für ihn anschreiben lassen?“",
+        "Wie jeden Morgen hältst du {name} die Hand über die Waagschale. Heut legt sie erst ein Stück Papier dazwischen. Für die Leute von draußen liegt ein ganzer Stoß davon bereit."
+      ]
+    }
+  },
+  "bewohner:walburga-imhof": {
+    "thema": "Fragen, ob Jost noch derselbe ist",
+    "beichte": "Schluss. Gut. Ich weiß es nicht. Die Narbe stimmt. Die Hände nicht. Ich stell ihn jeden Morgen den Leuten vor, damit er's nicht merkt. Dass ich es nicht weiß. Sag ihm nichts.",
+    "abwehr": "Wie immer, hab ich gesagt. Frag wen du willst. Schluss jetzt.",
+    "erzaehlt": {
+      "der-mann": "Du hast's gesehen, wie ich ihn anschau. Gut. Dann red ich.",
+      "das-halbe-brot": "Jeden Morgen ein halbes Brot an den Rand. Seit er zurück ist, liegt es morgens noch da. Keiner draußen will es mehr."
+    },
+    "abschluss": "Walburga stellt dich Jost vor, wie jeden Morgen. Dann stellt sie Jost dir vor. „Schluss“, sagt sie. „Ab jetzt weiß er's, und ich weiß, dass er's weiß.“",
+    "ruf": {
+      "wecken": [
+        "„Zweimal hab ich erst gerufen.“ {name} stemmt die Hände in die Hüften. „Beim dritten Mal antwortet er. Halt dich still.“ Dann flüstert sie. „Ruf du. Ich trau mich nimmer.“",
+        "{name} fährt mit beiden Daumen über deine Handballen. „Zeig die andern.“ Du sagst, du hast bloß die zwei. Sie lässt dich los. „Gut. So gehört sich's.“",
+        "Schon im Aufwachen rafft {name} die Schürze zu einem Beutel. „Halt die Hände auf. Die Hälfte kriegst du.“ Ein Blick in die Schürze. „Bloß Krümel. Die streu ich nicht. Sonst findet's heim.“"
+      ],
+      "vergessen": [
+        "Wie jeden Morgen stellt {name} dir ihren Mann vor. Dann dreht sie sich zu ihm. „Und das hier ist …“ Du hilfst ihr aus. Sie wischt die Hände an der Schürze ab. „Wenn du's sagst.“",
+        "Du hebst den Fuß über den niedrigen Zaun. {name} stellt die Hacke quer. „Außen rum.“ Der kleine Durchlass, den sie dir eigens freihält, ist heut früh mit Reisig zugesteckt."
+      ]
+    }
+  },
+  "bewohner:wendelin-faehr": {
+    "thema": "Nach dem Fluss fragen",
+    "beichte": "Da war einer. Letzte Nacht am Fluss. Hat nicht bezahlt. Sitzt seitdem hinten. Jede Nacht. Ich schlaf vorne. Frag nicht nach hinten.",
+    "abwehr": "Gibt's noch. Liegt woanders. Fährgeld?",
+    "erzaehlt": {
+      "der-letzte-fahrgast": "Hinten im Kahn. Sieh nicht hin. Er sieht zurück.",
+      "die-muenzen": "Augenmünzen. Zwei Krüge. Der Nebel gibt sie her. Ich nehm sie nur."
+    },
+    "abschluss": "Wendelin zeigt auf die hintere Bank. Sie ist leer. „Bezahlt“, sagt er. „Von dir. Du weißt nicht womit. Besser so.“",
+    "ruf": {
+      "wecken": [
+        "Zweimal klopft {name} gegen den Pfahl. „Hörst du die Bank? Jetzt rückt er. Halt den Kahn fest, Junge.“",
+        "„Fährgeld?“ {name} blinzelt auf die leere Hand. „Grad war's noch da. Kalt und rund.“ Er reibt sich die Augen. „Jetzt weiß ich, wo's liegt.“",
+        "„Wie tief?“ Du sagst {name}, hier ist kein Wasser. Langsam streicht er sich den Schlamm vom Kinn. „So tief.“"
+      ],
+      "vergessen": [
+        "Am Brunnen reichst du {name} in der Früh das lose Ende des Taus. Er löst deinen Knoten. „Wer hat dir den gezeigt?“ Du sagst es ihm. Er schüttelt den Kopf. „Meine gehen anders.“",
+        "Heut früh hörst du {name} am Kahn nach dir rufen. Du gehst hin. „Aus dem Weg, Junge.“ Er legt die Hände an den Mund und ruft an dir vorbei noch einmal."
+      ]
+    }
+  },
+  "bewohner:elsbeth-reiter": {
+    "thema": "Fragen, wie das Laken am Steg entzwei ging",
+    "beichte": "Die Stimme meiner Mutter, die kenn ich doch. Und dann ruft sie hinter mir um Hilfe und noch einmal, mitten in den ersten Ruf hinein. Da hab ich geschnitten. Dem Veit hab ich die Kante ausgefranst, noch ehe er sich umgedreht hat.",
+    "abwehr": "Ein Laken, das so oft in der Lauge war, das reißt dir auch ohne Schere.",
+    "erzaehlt": {
+      "die-taschen": "Was die Leut in den Taschen lassen, das gehört mir mitsamt der Tasche.",
+      "der-aermel": "Die Hand, die heut durch Josts Ärmel passt, die hätt früher in seiner gelegen.",
+      "der-schnitt": "Den Riss, den hab ich mit der Schere gemacht, als die Mutter auf einmal mit zwei Mündern rief."
+    },
+    "abschluss": "Elsbeth legt dir die Schere auf die Knie. Mit der Nadel zupft sie Faser um Faser aus deinem Rock, bis ein langer Faden frei ist. „Den da, den halt mir.“ Sie näht eine dritte Schlaufe an das Laken.",
+    "ruf": {
+      "wecken": [
+        "Elsbeth windet den Saum ihres Hemds aus. „Die andere Seite, die hält mir doch wer.“ Du siehst nur ihre Hände.",
+        "„Lass du die Schere zu.“ Elsbeth blinzelt und nimmt dir ganz vorsichtig zwei Finger auseinander.",
+        "Du hältst Elsbeth an der Schulter. „Den Steg, den hab ich unter den Füßen gespürt, bis du gekommen bist.“"
+      ],
+      "vergessen": [
+        "Am Morgen hängt Elsbeth deine Schürze zu den fremden Sachen. Als du sie abnimmst, verlangt sie, dass du ihr das Zeichen im Saum beschreibst.",
+        "Elsbeth reicht dir früh den Kessel mit der heißen Seite voran. Das Tuch um den Griff spart sie auf, bis der Meister kommt."
+      ]
+    }
+  },
+  "bewohner:veit-reiter": {
+    "thema": "Fragen, wie ihm die Herde abhandenkam",
+    "beichte": "Treib, Bleß, hab ich gesagt und die Hürde aufgemacht. Und wie er bei der letzten war, hat die Mutter noch gerufen. Da hab ich ihm noch einmal den Arm rausgehalten. Weiter, immer weiter. So ein Hund, der tut das dann auch.",
+    "abwehr": "Frag den Bleß, ob ich nicht gepfiffen hab, die ganze Nacht, bis mir das Blut am Kinn stand.",
+    "erzaehlt": {
+      "der-lohn": "Sachte, der Kaspar kriegt für meine halbe Arbeit auch meinen halben Lohn.",
+      "das-ohr": "Das Dreieck am Ohr von der trockenen Ziege, das hab ich vor sechs Wintern meinem Schaf geschnitten.",
+      "die-huerde": "Auf meinen Wink hat der Bleß die ganze Herde am Steg ins Weiße gejagt."
+    },
+    "abschluss": "Veit winkelt deinen Arm an und legt sein Kinn in die Beuge. „So hat er sich entschuldigt, wenn ihm eins ausgekommen ist.“ Du spürst, wie schwer so ein Kopf wird. „Diesmal bin ich dran, Bleß.“",
+    "ruf": {
+      "wecken": [
+        "„Zurück, Bleß, zurück.“ Veit erwacht, die Lippen noch zum Pfiff gespitzt. Du schmeckst nasse Wolle.",
+        "Veit öffnet die Faust an deinem Mantel. „Da hab ich grad eine am Schopf gehabt, so sachte, dass sie mich gar nicht spürt.“",
+        "Du sagst seinen Namen und Veit geht in die Hocke. „Die will heim, hörst du, die hinten am Steg.“"
+      ],
+      "vergessen": [
+        "Beim ersten Licht hält dir Veit die flache Hand zum Beschnuppern hin. „Erst wenn der Hund dich kennt, darfst du in den Pferch.“",
+        "Veit stellt sich morgens zwischen dich und das Tor. Du pfeifst den Gruß, den er dir gezeigt hat, und er fragt, wer dich das gelehrt hat."
+      ]
+    }
+  },
+  "bewohner:ulrich-karg": {
+    "thema": "Fragen, ob die Mühle noch geht",
+    "beichte": "Um meinen Anteil hätt ich gewettet, da unten steht alles still. Dann bin ich durch die Luke und hab mitten im Trockenen gestanden, das Rad ist gegangen und oben ist der Nebel ins Mahlwerk gerutscht. Drei Säcke hab ich noch zugebunden, für die Brandauer. Dafür hab ich den vollen Lohn genommen.",
+    "abwehr": "Stell dir ein Dach vor und eine Forelle obendrauf, und dann sag mir, wer da noch mahlen soll.",
+    "erzaehlt": {
+      "der-metzen": "Um die Handvoll zwischen den beiden Böden lass ich mir keine Krähe mehr an die Augen.",
+      "das-sieb": "Vaters Ring hab ich an der Scharte gekannt und der Pfister hab ich ihn im Mehl mitgeschickt.",
+      "das-rad": "Drei Säcke hab ich unter Wasser zugebunden, und meine Schürze ist dabei trocken geblieben."
+    },
+    "abschluss": "Ulrich legt dir ein einzelnes Korn in die offene Hand und schließt deine Finger darum. „Welche Hand?“ Du zeigst auf deine eigene. Er nickt. Zum ersten Mal lässt er dich einschlagen.",
+    "ruf": {
+      "wecken": [
+        "Du ziehst Ulrich von der Laterne fort. Er prustet. „Wie lang hab ich's ausgehalten? Sag's mir, ehe ich wieder runter muss.“",
+        "Ulrich fasst sich in den Kragen. „Um alles, was ich hab, da war grad ein Fisch drin.“ Ein Tropfen läuft ihm aus dem Ohr.",
+        "„Die letzte Runde gilt noch.“ Ulrich macht die Augen auf und du musst ihm zeigen, dass der Boden unter ihm stillsteht."
+      ],
+      "vergessen": [
+        "Am Morgen zeigt dir Ulrich, wie man einschlägt. Als du ihn an eure Wette erinnerst, lacht er kurz und steckt beide Hände unter die Achseln.",
+        "Ulrich zieht früh den Karren weg, als du deine Sachen aufladen willst. Er hat die Fahrt schon einem andern versprochen, dem aus der Werkstatt."
+      ]
+    }
+  },
+  "bewohner:hedwig-saumer": {
+    "thema": "Fragen, wie lange sie fort war",
+    "beichte": "Du weißt doch, wie die Stufe am Rain gewackelt hat? Ich hab dem Boten aufgemacht, er hat noch den Fuß draufgestellt. Dann war ich im Weißen. Wie ich wieder rauskomm, hab ich den Griff in der Hand und drunter den Zettel, niemand daheim. Du glaubst mir doch, dass ich da war?",
+    "abwehr": "Gestern war's, Nachbar, dein Schürzenband ist dir über den Kies geschleift, soll ich dir noch die Farbe sagen?",
+    "erzaehlt": {
+      "die-elle": "Weißt noch, wie ich der Gerlinde die Elle abgesägt hab, bloß für den Vorhang?",
+      "die-schublade": "Die Ottilie hat meinen Namen aus ihrem Buch vorgelesen und dann hat sie mich gefragt, ob ich die Frau gekannt hab.",
+      "der-zettel": "Ich hab dem Mann selber aufgemacht, der mir bescheinigt hat, es sei keiner zu Hause."
+    },
+    "abschluss": "Hedwig legt dir den Messinggriff in die Hand und verschwindet hinter der Tuchwand. Du klopfst. „Wer ist da?“ Zum ersten Mal wartet sie, bis du deinen Namen gesagt hast, ehe sie dich hereinlässt.",
+    "ruf": {
+      "wecken": [
+        "Hedwig beugt sich zu deinem Ohr. „Wir haben doch gesagt, wir machen dem nimmer auf.“ Dann tastet sie am Pfahl nach einer Klinke.",
+        "„Da war doch unsere Gasse, weißt noch?“ Du legst Hedwig die Hand über die Augen und sie lehnt sich schwer gegen dich.",
+        "Ein Faden spannt sich von Hedwigs Mund bis zu deinem Knopf. „Den hast du mir gestern schon abgebissen, gelt?“"
+      ],
+      "vergessen": [
+        "Am Morgen fragt Hedwig dich, ob du den Weg zur Werkstatt kennst. Deine Antwort hört sie höflich an und geht bei der nächsten Tür fragen.",
+        "Hedwig grüßt jedes Gesicht am Brunnen mit einer alten Geschichte. Vor dir wird sie still und zieht den Korb an sich."
+      ]
+    }
+  },
+  "bewohner:salome-gruber": {
+    "thema": "Fragen, wer unter den Kreuzen auf ihrer Liste liegt",
+    "beichte": "Gehorsam war ich mein Lebtag. Sechs Zettel vom Gericht hat mir der Bote gebracht, sechsmal hab ich eine Grube gemacht. Eine Weile hat er mich warten lassen, dann hat er gesagt, jetzt wieder zu. Es ist keiner drin gelegen. Das hab ich mit den Füßen geprüft.",
+    "abwehr": "Ordentlich hab ich sie gebettet, jeden auf seinem eigenen Grund, und wenn du einen ausgraben willst, fang mit mir an.",
+    "erzaehlt": {
+      "das-lob": "Ein guter Sänger war der erste, die andern fünf haben sich den Gesang von ihm geliehen.",
+      "der-sechser": "Mein Mann hat den Sechser aufs linke Aug gekriegt, und der Fährmann hat mir ihn zum Wechseln hingehalten.",
+      "die-leerstellen": "Leer hab ich sechs Gruben zugeschaufelt und auf jede hat der Bote bestanden."
+    },
+    "abschluss": "Salome breitet die Liste vor dir aus. Sie nimmt dein Handgelenk und führt deine Feder von einem leeren Grab zum nächsten. „Kein Toter“, liest sie beim ersten. Beim sechsten lässt sie dich allein weiterschreiben.",
+    "ruf": {
+      "wecken": [
+        "Du erwischst Salome beim Ausholen. „Guter Boden war das.“ Langsam löst sie die Hände vom Laternenpfahl. „Wo hast du die Schaufel hingetan?“",
+        "„Zeitlebens hat er mir die Decke weggezogen.“ Salome wird wach und du siehst, wie sie mit den Füßen ein schmales Bett im Reif absteckt.",
+        "Als du Salome ansprichst, legt sie dir die Hand auf die Brust. „Ein stiller Gast warst du. Da drin rührt sich ja noch was.“"
+      ],
+      "vergessen": [
+        "Morgens lehnt dein Spaten wieder an der Werkstatttür. Salome besteht darauf, dass sie sich von fremden Leuten kein Werkzeug leiht.",
+        "Salome geht beim ersten Licht mit dir die Gräber ab. An jedem kennt sie noch eine Geschichte, nur an deinem Namen bleibt sie hängen."
+      ]
+    }
+  },
+  "bewohner:trude-moos": {
+    "thema": "Fragen, woher sie die fremden Namen weiß",
+    "beichte": "Raten wär geschummelt gewesen. Die standen im Ruß, bei jeder Lampe einer. Dreizehn hab ich abgelesen. Beim leeren Pfahl hat mein Finger selber geschrieben. Ich hab ihn festgehalten, ganz fest, und er hat trotzdem Mama hingeschrieben, mit ihrem langen Namen. Jetzt sag du, ob das gilt.",
+    "abwehr": "Du hast doch auch schon mal richtig geraten, sogar ohne dass dir einer vorgesagt hat.",
+    "erzaehlt": {
+      "die-gaense": "Die Mützen holen meine Gänse und für das Wiederfinden krieg ich Geschichten.",
+      "der-welpe": "Unterm Steg hat eine Frau die ganze Nacht den kleinen Namen vom Bleß gerufen.",
+      "die-fibel": "Dreizehn Namen konnt ich vom Ruß ablesen, den von meiner Mutter hat mein Finger allein gewusst."
+    },
+    "abschluss": "Trude malt dein Haus auf ihre Tafel. Du sollst den Finger auf die Tür legen und raten, wer herauskommt. Zwei kleine Finger laufen über deinen Handrücken heim. „Heute darf ich mir aussuchen, wer mitgeht.“",
+    "ruf": {
+      "wecken": [
+        "„Ich hab noch Augen zu, das gilt noch.“ Als du Trude an der Hand nimmst, kneift sie die weit offenen Augen endlich zu.",
+        "Trude wischt dir mit dem Daumen über die Stirn. „Da hat grad was gestanden. Du darfst's neu hinschreiben, wenn's deins war.“",
+        "Du hebst Trudes Hand vom Pfahl. „Pst, wer beim Suchen seinen Namen hört, muss sich ein neues Versteck nehmen.“"
+      ],
+      "vergessen": [
+        "Trude lässt dich am Morgen vor ihrem Kreidestrich stehen. Die Regel, nach der du immer in ihr Haus darfst, kennt sie heute nicht.",
+        "Beim Frühstück teilt Trude die Rollen aus. Du wartest, bis sie fertig ist. „Du kannst ja zuschauen, bis du uns kennst.“"
+      ]
+    }
+  },
+  "bewohner:anselm-feder": {
+    "thema": "Fragen, wer den Wortlaut auf den Zetteln bestimmt hat",
+    "beichte": "Ich hab die Worte gewählt. Der Bote machte ein Kreuz, wenn einer das Papier nicht nahm. Ich schrieb, es sei niemand daheim. Bei der Weberin stand ich daneben. Die hat mir die Tür bis an die Stiefel aufgemacht. Und ich hab den Zettel trotzdem zur Gruber geschickt.",
+    "abwehr": "Diktiert hat er's mir. Wort für Wort, wenn du's genau haben willst.",
+    "erzaehlt": {
+      "der-sand": "Die Wirtin gab mir den Sand, dafür hab ich beim Vorlesen aus einem Heller zwei gemacht.",
+      "die-hand": "Unter Strobls Ortsnamen läuft mein Strich quer durch meinen eigenen Hof.",
+      "das-kreuz": "Aus jedem Kreuz für verweigerte Annahme hab ich eigenhändig eine leere Stube gemacht."
+    },
+    "abschluss": "Anselm dreht deine Hand mit der Fläche nach oben. Mit dem stumpfen Ende der Feder schreibt er dir zwei Wörter hinein. Du liest sie an der Bewegung ab. „War da.“ Er wartet mit offener Hand, bis du ihm dasselbe schreibst.",
+    "ruf": {
+      "wecken": [
+        "„Abwesend.“ Du greifst nach Anselms Hand. „Anwesend“, verbessert er sich und legt deinen Finger an seine Lippen.",
+        "Anselm fährt zusammen. „Ein Bote war da. Ein Mund, genauer. Bis an mein Ohr ist er gekommen.“ Du löst seinen Arm vom Pfahl.",
+        "Du hältst Anselm den Ärmel hin. Er setzt an, darauf zu schreiben. „Empfangen. Wen hab ich denn empfangen?“"
+      ],
+      "vergessen": [
+        "Anselm bittet dich früh um eine Probe deiner Schrift. Er vergleicht sie lange mit deinem letzten Brief und schickt dich zum Beglaubigen fort.",
+        "Als du Anselm am Morgen grüßt, verbessert er deine Aussprache. Wessen Namen du eben genannt hast, fragt er dich erst beim Gehen."
+      ]
+    }
+  },
+  "bewohner:dietrich-gassner": {
+    "thema": "Fragen, in welchem Jahr er aufgebrochen ist",
+    "beichte": "Im Birnbaum bin ich dem Schwarm nach, und wie ich wieder rauswill, steh ich oben auf einem Zaunpfahl. Unten mein Zeichen und oben auch. Vierzig Sommer von einem Nagel zum andern, ich hab sie doch selber eingeschlagen. Du fragst nach dem Jahr. Hör hin. Jetzt hab ich's gesagt. Was ist bei dir angekommen?",
+    "abwehr": "Zur ersten Blüte, hab ich gesagt, und wenn wir uns länger kennen, sag ich dir auch das Jahr dazu.",
+    "erzaehlt": {
+      "der-schleier": "Ohne das Summen von einer einzigen Biene am Ohr komm ich seit der letzten Mahd durch keine Tür.",
+      "die-kerze": "Im Wachs meiner Kerze steht noch ein Stück von der Zeile, die der Mesner damals aus dem Lehrbuch geschnitten hat.",
+      "das-jahr": "Als ich aus dem Birnbaum stieg, war er schon ein Pfosten mit zwei Zeichen von mir, vierzig Sommer auseinander."
+    },
+    "abschluss": "Dietrich löst die Heftfäden aus dem neuen Mantel und zieht ihn dir an. Du hältst still, während er Tag und Monat ins Futter stickt. Bei der Jahreszahl reicht er dir die Nadel. „Bis hierher komm ich schon allein.“",
+    "ruf": {
+      "wecken": [
+        "Du zupfst Dietrich am Hemd. „Da hat mir im Geäst einer den Korb gereicht.“ Er schaut an der kahlen Stange hinauf, bis ihm die Augen tränen.",
+        "„Zu früh, die sitzen noch ganz eng.“ Dietrich öffnet beide Hände vor deinem Gesicht und erschrickt über die Kälte darin.",
+        "Als du Dietrich weckst, summt er noch einen tiefen Ton zu Ende. „Bist du heuer schon so groß?“ Er sucht mit der Hand deine Schulter."
+      ],
+      "vergessen": [
+        "Dietrich kennt am Morgen die Blume, die an deiner Schürze haftet. Als du ihn an euren Gang zur Wiese erinnerst, fragt er, wer dich mitgenommen hat.",
+        "Früh nimmt Dietrich an dir Maß wie für einen neuen Mantel. Die Kerbe mit deiner Größe am Pfosten sei für einen Freund, sagt er, und stellt dich weit davon weg."
+      ]
+    }
+  },
+  "_zurufe": {
+    "_info": "Kurze Zurufe im Vorbeigehen (Sprechblase über dem Kopf). Die Leute sagen Meister oder du. Nach Vertrauen sortiert, nachts eigene.",
+    "kalt": [
+      "(dreht sich weg)",
+      "Was glotzt du.",
+      "Geh weiter.",
+      "(spuckt aus)",
+      "Du riechst nach Werkstatt.",
+      "Der alte Meister hat wenigstens gegrüßt.",
+      "Nicht stehen bleiben. Nicht hier.",
+      "(sieht durch dich durch)",
+      "Der Weg ist breit genug für zwei, wenn du dort gehst.",
+      "(hält die Tasche zu)",
+      "Mein Name geht dich nichts an.",
+      "Den Hut heb ich für andere.",
+      "Kein Wort, Meister.",
+      "(tritt in deine Spur und verwischt sie)",
+      "Um dich mach ich gern den längeren Weg.",
+      "Du grüßt, als wär nichts gewesen.",
+      "Lass die Finger bei dir.",
+      "(wartet, bis du vorüber bist)",
+      "Geh, ehe mir was einfällt.",
+      "Mit dem Blick fängst du mich nicht.",
+      "Wer dich braucht, hat's eilig.",
+      "(zieht den Ärmel über die Hand)",
+      "Ich seh dich auch, wenn du schleichst.",
+      "Deinen Rat hab ich nicht bestellt.",
+      "Für dich rühr ich keinen Finger.",
+      "Siehst du nicht, dass ich ausweich?",
+      "(zählt die eigenen Knöpfe nach)",
+      "Dich hab ich heut noch gebraucht.",
+      "Trag deine Sorgen selber.",
+      "Nein, ich kenn den kürzeren Weg nicht.",
+      "(reibt den Türgriff sauber)",
+      "Mach mir den Tag nicht länger.",
+      "Dein Schatten stört.",
+      "Bei mir gibt's nichts zu holen.",
+      "(wechselt die Straßenseite)",
+      "Heut stinkt's sogar gegen den Wind nach dir.",
+      "Komm mir nicht mit dem Meisterblick.",
+      "Die Klinke kennst du. Lass sie in Ruh.",
+      "(zieht die Mütze bis zur Nase)",
+      "Wärst schon weiter, wenn du schneller gingst."
+    ],
+    "lau": [
+      "Na.",
+      "Meister.",
+      "Wieder unterwegs?",
+      "Viel Nebel heute.",
+      "Hast du was gebraut, das hilft?",
+      "Die Lampen. Denk an die Lampen.",
+      "(nickt knapp)",
+      "Morgen wird's kälter. Sagt mein Knie.",
+      "Hat's schon wieder angefangen zu nieseln?",
+      "Der Boden frisst mir die Sohlen weg.",
+      "Einmal durchlassen.",
+      "(prüft die Windrichtung mit dem Finger)",
+      "Heut fragt jeder nach der Zeit.",
+      "Ein Licht mehr tät uns gut.",
+      "Gehst du die Runde ganz?",
+      "Noch alle Finger dran, Meister?",
+      "Stell dich nicht in die Spur vom Karren.",
+      "(zupft einen losen Faden ab)",
+      "Die Luft hängt heut tief.",
+      "Mir wär ein trockener Schuh lieber.",
+      "Hast den Hahn verschlafen?",
+      "Muss weiter. Der Dreck wartet nicht.",
+      "Ein Gruß im Gehen tut's auch.",
+      "(mustert deine Schuhsohlen)",
+      "Da drüben fehlt ein Brett. Steig drüber.",
+      "Wie weit trägt das Licht heut?",
+      "Brauchst du freie Hände?",
+      "Wer hat denn jetzt gepfiffen?",
+      "Der Wind kommt von der falschen Seite.",
+      "(reibt die Handballen aneinander)",
+      "Halbe Arbeit, ganzer Tag.",
+      "Geht dein Weg noch weit?",
+      "Die Schwalben fliegen mir zu tief.",
+      "Heut merk ich jeden Stein.",
+      "(nimmt kurz die Kappe ab)",
+      "Wem gehört wohl der Abdruck da?",
+      "Hast du Zeit, den Himmel anzuschauen?",
+      "So still. Fast Feierabend.",
+      "Gute Sohlen hast du.",
+      "(zwickt die Augen zusammen)"
+    ],
+    "warm": [
+      "Meister! Gut, dass du da bist.",
+      "Komm später vorbei. Ich hab was für dich.",
+      "Du siehst müde aus. Iss was.",
+      "Seit du da bist, schlaf ich besser.",
+      "Pass draußen auf dich auf.",
+      "Ich hab für dich gebetet. Oder so was Ähnliches.",
+      "(winkt dir zu)",
+      "Wenn einer das schafft, dann du.",
+      "Du gehst so krumm. Gib mir die Hälfte.",
+      "(hält dir die Tür mit dem Fuß auf)",
+      "Schön, dich aufrecht zu sehen.",
+      "Bei mir steht noch eine Schale für dich.",
+      "Wenn du rufst, komm ich.",
+      "He, dein Ärmel geht auf. Ich flick dir das.",
+      "Du darfst auch mit leeren Händen kommen.",
+      "Ruh dich bei uns ein wenig aus.",
+      "(streicht dir einen Fussel vom Rock)",
+      "Sag's, wenn ich dir die Lampe halten soll.",
+      "Auf dich lass ich nichts kommen.",
+      "Den trockenen Weg überlass ich dir.",
+      "Was du heut nicht schaffst, tragen wir morgen.",
+      "Ich halt dir einen Platz am Feuer frei.",
+      "Deinen Schritt hör ich gern.",
+      "(hebt beide Hände zum Gruß)",
+      "Du brauchst nicht erst zu klopfen.",
+      "Atme durch, Meister. Ich pass auf.",
+      "Geh nicht allein die letzte Strecke.",
+      "Das Lächeln steht dir. Behalt's.",
+      "Würdest mir fehlen, wenn du ausbliebst.",
+      "(rückt näher, um dir Windschatten zu geben)",
+      "Ich bin heut in Rufweite.",
+      "Wer dir was nachsagt, soll zu mir kommen.",
+      "Leg bei mir ab, was dich drückt.",
+      "Die Nachtwache teil ich mit dir.",
+      "(drückt dir im Vorbeigehen die Hand)",
+      "Dein Licht seh ich gern beim Heimgehen.",
+      "Ich erzähl dir später den guten Teil.",
+      "Für deinen Rücken weiß ich eine warme Wand.",
+      "Lauf nicht, wir warten auf dich.",
+      "Behalt die Finger warm. Wir brauchen die noch."
+    ],
+    "nacht": [
+      "Hörst du das? Nein? Gut.",
+      "Geh rein. Es ist zu spät für draußen.",
+      "Jemand hat meinen Namen gerufen. Mit meiner Stimme.",
+      "(flüstert Namen, die du nicht kennst)",
+      "Nicht in die Lampen schauen. Nur daneben.",
+      "Der Brunnen. Hörst du den Brunnen?",
+      "Wie viele Häuser waren es gestern?",
+      "(zählt die Fenster und kommt jedes Mal auf eins weniger)",
+      "Den Docht höher, nur ein bisschen.",
+      "(schiebt den Riegel zweimal vor)",
+      "Einer geht barfuß hinter uns her.",
+      "Kein Name. Sag einfach du.",
+      "So weiß war's vorhin nur bis zum Knie.",
+      "Wer macht denn um die Stunde noch auf?",
+      "(hält sich ein Ohr zu und horcht)",
+      "Das Klopfen ist jetzt eine Tür weiter.",
+      "Da drüben brennt ein Licht zu tief.",
+      "Wirf keinen Blick in den Eimer.",
+      "Still. Ich war bei sieben.",
+      "Wenn's pfeift, geh ich schneller.",
+      "(prüft den Boden mit der Fußspitze)",
+      "Hat eben wer von unten geantwortet?",
+      "Wieso sind die Läden von außen zu?",
+      "Die Hunde schnuppern alle nach oben.",
+      "Zähl uns beide mit.",
+      "Ich will mich nur kurz an dir festhalten.",
+      "(hält die Hand schützend vor die Flamme)",
+      "Die Spur führt bloß her. Siehst du?",
+      "Das Licht reicht grad noch bis zu dir.",
+      "Das Tropfen setzt aus, wenn ich die Luft anhalt.",
+      "Lass mich zuerst um die Ecke schauen.",
+      "(lauscht mit offenem Mund)",
+      "Die Winde dreht sich ohne Seil.",
+      "Deine Schritte haben einen Nachschlag.",
+      "Hast du noch den ganzen Weg im Kopf?",
+      "Mein eigener Atem ist mir zu laut.",
+      "Mit wem redet da der leere Hof?",
+      "(sucht den eigenen Schatten)",
+      "Kehr um. Mir ist der Riegel lieber.",
+      "Da hat was die Nacht von innen angehaucht."
+    ],
+    "vergessen": [
+      "Wer hat da drüben gewohnt? Da war doch wer.",
+      "Ich hab heut Morgen für einen mehr gedeckt. Weiß nicht, für wen.",
+      "Komisch. Ich kenn das Haus. Ich kenn nur keinen, der drin war.",
+      "Da fehlt was. Im Dorf. Wie ein Zahn.",
+      "Ich hab noch einen Schlüssel ohne Tür.",
+      "(hält jemandem Platz frei)",
+      "Wem wollt ich das gleich bringen?",
+      "Der Weg biegt ab, wo nichts mehr steht.",
+      "Diese Kerbe ist nicht von mir.",
+      "Zwei Becher. Einen brauch ich.",
+      "Ich weiß noch, wie da einer gelacht hat.",
+      "(setzt zum Grüßen an und lässt die Hand sinken)",
+      "Da lag im Winter nie Schnee. Warum nur?",
+      "Wer hat mir das Flicken beigebracht?",
+      "Mein Mund kann den Anfang noch.",
+      "Der Zaun hat ein Tor ins Leere.",
+      "(zählt die eigenen Schritte zurück)",
+      "Wo wollte ich eigentlich klopfen?",
+      "Hier geh ich immer langsamer.",
+      "Eine Schuld hab ich noch. Bei wem?",
+      "Zu der Melodie fehlt die zweite Stimme.",
+      "(schaut lange auf einen leeren Fleck)",
+      "Ich hab für zwei gearbeitet. Wie immer.",
+      "Da war ein Fenster auf meiner Höhe.",
+      "Keiner holt das Bündel ab.",
+      "Warum geh ich da aus dem Weg?",
+      "(streicht über eine blanke Stelle am Zaun)",
+      "In der Nacht red ich noch mit wem.",
+      "Das eine Ende der Bank ist ganz glatt.",
+      "Ich kenn die Schrift. Lesen kann ich's nicht.",
+      "Dort bin ich doch früher abgebogen.",
+      "(faltet die Hände um etwas, das fehlt)",
+      "Wie hieß das Lied mit dem langen Namen?",
+      "Den Knoten kann nur noch ich. Seit wann?",
+      "Da fehlt die Antwort auf meinen Gruß.",
+      "Wieso hat der Haken noch den Mantel?",
+      "(öffnet die Hand, als ließe jemand los)",
+      "Eine Stimme fehlt beim Streiten.",
+      "Es war doch ausgemacht, wir treffen uns hier.",
+      "Mir fehlt wer, wenn ich an die Tür geh."
+    ]
+  },
+  "_ruf": {
+    "_info": "Der Ruf (gespraech.ts nachtRuf): at high fog the forgotten calls a sleeper to the fog edge at night. {name} = first name. beginn: the night sign; wecken: what they say when the keeper wakes them; vergessen: the morning after, when nobody came.",
+    "beginn": [
+      "Eine Tür schlägt im Wind. {name} geht barfuß durch Letzthof, zum Nebelrand, und sagt dabei einen Namen, den du nicht kennst. Weck {name}, bevor es hell wird.",
+      "Unten auf dem Weg geht jemand im Nachthemd. {name}. Die Augen offen, der Blick nirgends. Der Nebel am Rand atmet. Hol {name} zurück, bevor es dämmert.",
+      "Ein Hund bellt einmal und dann nicht mehr. {name} steht nicht im Bett, sondern draußen bei den Laternen und hört etwas, das du nicht hörst. Weck {name} vor dem Morgen.",
+      "Im Nebel singt etwas ein Kinderlied, falsch, mit einem Wort zu viel. {name} geht darauf zu wie gerufen. Du hast bis zur Dämmerung.",
+      "Du siehst eine Laterne schwanken, die keiner trägt. Dann siehst du {name} darunter, schlafend, auf dem Weg zum Rand. Wenn du bis zum Morgen wartest, kommt nicht alles zurück.",
+      "Im Lehm vor {name} erscheint ein nackter Fußabdruck. Gleich tritt ein Fuß hinein. So geht es bis zur Laterne am Rand. Weck {name}, ehe es dämmert.",
+      "Wo {name} im Schlaf vorbeigeht, schiebt drinnen jemand den Riegel vor. Am letzten Haus schiebt ihn jemand zurück. Lauf zum Nebelrand und weck {name} vor dem ersten Grau.",
+      "Schuhe scharren über den Weg. Du siehst {name} barfuß zur äußeren Laterne gehen. Die Schuhe stehen neben dir und scharren weiter. Noch vor der Dämmerung musst du {name} wecken.",
+      "„Komm, ich leuchte dir.“ Du hörst deine eigene Stimme vom Rand her. {name} folgt ihr mit offenen Augen. Hol {name} aus dem Schlaf, bevor der Tag graut.",
+      "Ein Hemdsärmel hängt straff in der Luft, als zöge ein Kind daran. So geht {name} quer über den Platz dem Nebel zu. Hin zur Laterne! Weck {name}, solange es noch finster ist.",
+      "Draußen zählt einer rückwärts. Bei jeder Zahl geht {name} im Schlaf einen Schritt auf die letzte Laterne zu. Sei vor dem Morgengrauen dort und weck {name}.",
+      "Mit der Wange an einer Handfläche geht {name} zum Nebelrand. Du siehst beide Arme lose an den Seiten hängen. Weck {name}, ehe der Himmel hell wird.",
+      "Am Rand hängt ein nasses Laken über dem Zaun. {name} geht mit ausgebreiteten Armen darauf zu. Von der andern Seite drückt sich ein Gesicht in den Stoff. Weck {name} noch vor Tagesgrauen.",
+      "Vom Zaun her klappert ein Löffel am Schüsselrand. {name} geht barfuß darauf zu und pustet im Schlaf, als sei die Suppe heiß. Bevor es dämmert, musst du {name} am Rand wecken.",
+      "Kein Hund schlägt an. Alle liegen mit der Schnauze auf den Pfoten und winseln, während {name} den Weg zum Nebel nimmt. Geh hinterher und weck {name} vor dem Morgenlicht.",
+      "An der Laterne ganz draußen beschlägt das Glas von innen. Ein Finger schreibt darauf. {name} geht näher, die Lippen lesen mit. Weck {name}, eh das erste Licht kommt.",
+      "Du erkennst {name} am Gang. Nur steigt der eine Fuß immer eine Stufe tiefer, mitten auf dem ebenen Weg zum Rand. Weck {name} jetzt, ehe es hell wird.",
+      "Über den Dächern ist es still. Unten im Graben kräht ein Hahn, und {name} tritt im Schlaf über den Graben zum Nebel hin. Weck {name}, bevor es wirklich dämmert.",
+      "Barfuß geht {name} zur Laterne. Bei jedem Schritt knarrt hinter dir eine Diele in der Werkstatt, bis an dein Bett. Weck {name} am Rand, bevor der Himmel grau wird.",
+      "In der Pfütze siehst du {name} vom Nebelrand heimkommen. Du hebst den Kopf. Die bloßen Füße gehen auf die letzte Laterne zu. Lauf hin und weck {name}, bevor der Morgen graut."
+    ],
+    "wecken": [
+      "{name} zuckt zusammen, als du die Schulter berührst. „Wo … ich war doch im Bett. Da hat einer meinen Namen gesagt. Mit meiner Stimme.“",
+      "„Lass los, sie wartet doch …“ Dann ist {name} wach und weiß nicht mehr, wer gewartet hat. „Bring mich heim. Und erzähl's keinem.“",
+      "{name} starrt auf die nackten Füße im Nebelreif. „Ich hab geträumt, ich hätte was vergessen. Ich wollt's nur holen.“ Die Hand in deiner ist eiskalt.",
+      "„Du bist das.“ {name} atmet aus, als wäre es das erste Mal heute Nacht. „Gut, dass du's bist. Ich hätt nicht gewusst, wie man umdreht.“",
+      "{name} wacht auf und lacht, zu laut. „Schlafwandeln. Hab ich als Kind auch gemacht.“ Dann, leiser: „Als Kind war da kein Nebel.“",
+      "„Noch ein Stück, dann bin ich …“ {name} blinzelt. Der ausgestreckte Fuß kommt langsam wieder neben dem anderen zu stehen. „Wie weit ist es von hier bis zu meiner Tür?“",
+      "Ein langer Seufzer. {name} zieht die Finger aus deiner Hand, einen nach dem andern. „Da hat mich schon wer so gehalten. Bloß war der Daumen auf der andern Seite.“",
+      "{name} spuckt einen Halm aus. „Ich lieg auf der Seite und hör das Gras wachsen. Und auf einmal sagt einer ganz dicht am Ohr, ich lieg ihm im Weg.“",
+      "„Kannst du das auch sehen?“ {name} wischt über das Laternenglas. „Ach, jetzt seh ich uns. Schau mal hinter uns. Da ist meine Stube. Im Bett dreht sich einer um.“",
+      "Als du den Namen ein zweites Mal sagst, fährt {name} herum. „Sag's noch mal. Wenn du rufst, weiß ich, wo ich hinschauen muss. Die andern stehen ja ringsum.“",
+      "Erde rieselt aus der Faust von {name}. „Das soll der Schlüssel sein. Ich drück ihn ganz fest, damit er mir auf dem Heimweg nicht zerbricht.“",
+      "„Mach die Tür zu, es zieht.“ {name} greift neben dir nach der Klinke. Die Hand fährt durch die kalte Luft. „Wo ist denn das Haus hin?“",
+      "Mit beiden Händen hält sich {name} die Ohren zu. „Sag was. Irgendwas.“ Du flüsterst. Die Hände sinken. „Gut. Jetzt hör ich wieder bloß dich.“",
+      "Du spürst, wie {name} auf einmal das ganze Gewicht auf deinen Arm legt. „Gib mir einen Augenblick. Im Schlaf ist hier noch Boden unter den Füßen.“",
+      "„Wart.“ {name} schließt die Augen und öffnet sie gleich wieder. „Wenn ich sie zumach, ist es heller. Geh vor mir her. Ich schau auf deinen Rücken.“"
+    ],
+    "vergessen": [
+      "Am Morgen sitzt {name} vor der eigenen Tür, die Füße voller Reif, und schaut dich an wie einen Fremden. Ein paar Tage, sagt man, dann kommt's wieder. Meistens.",
+      "{name} ist im Morgengrauen zurückgekommen, allein. Grüßt dich höflich. Fragt, ob du neu bist im Ort.",
+      "Bei Tagesanbruch steht {name} am Rand und weiß nicht, warum. Was du für {name} getan hast, hat der Nebel genommen, ein Stück davon.",
+      "{name} hat den Weg zurück gefunden. Nur nicht den zu dir. Der Gruß heute früh war kalt und ohne Namen.",
+      "Im ersten Licht drückt dir {name} ein Bündel in die Hand. „Gib das bitte dem Meister.“ Du wartest, bis der Blick von deinen Händen zu deinem Gesicht wandert. „Kennst du den Weg?“",
+      "Du klopfst morgens wie immer, zweimal kurz und einmal lang. Sonst geht die Tür schon beim zweiten Schlag auf. Heute fragt {name} durch das Holz, wer dich schickt.",
+      "Am Brunnen packst du das zweite Ende der Tragstange. {name} nimmt es dir aus der Hand. „Die Last teil ich mir mit wem aus dem Dorf.“",
+      "Die Bank in der Morgensonne ist leer bis auf {name}. Du willst dich dazusetzen. „Besetzt.“ Auf deinem Platz liegt dein eigener Hut.",
+      "„Woher weißt du, wie ich heiß?“ {name} schaut an dir vorbei zu den hellen Küchenfenstern. „Wer von denen redet mit dir über mich?“",
+      "Heut früh lacht {name} über eine Geschichte, die du gut kennst. Den Schluss sagt ihr beide zugleich. Das Lachen hört auf. „Wer erzählt dir denn so was von mir?“",
+      "An der Werkstatttür steht {name} mit der Mütze in der Hand. Du hältst die Tür auf. „Ich wart lieber, bis der da ist, der mir sonst aufmacht.“",
+      "{name} bringt dir zum Frühstück die Schale zurück, aus der ihr sonst beide esst. Sie ist sauber ausgescheuert. Auf dem Grund liegt eine kleine Münze.",
+      "Auf dem ersten Gang zum Brunnen summt {name} die erste Hälfte eures Lieds. Du fällst ein. „Ein bissel Ruhe wär mir lieb, so früh am Tag.“",
+      "Beim Frühstück bricht {name} den Kanten Brot entzwei. Du streckst die Hand aus. Das zweite Stück verschwindet in einer Tasche. „Du, das ist schon wem versprochen.“",
+      "Deine Schürze erkennt {name} im ersten Licht sofort. „Die hängt sonst drüben in der Werkstatt. Darfst du die überhaupt tragen?“"
+    ]
+  },
+  "_folgen": {
+    "_info": "Folgen verpasster Anliegen (src/game/folgen.ts). {Name} = Vorname, {Stufe} = Baustand wie 1 von 3.",
+    "verletzt": ["{Name} ist verletzt und bringt dir vorerst keine Anliegen. Ein Besuch mit einem Verband hilft."],
+    "obdachlos": ["{Name} hat kein Dach mehr und kann nur noch die Hälfte zahlen. Beim Aufbau kannst du mithelfen, im Gespräch."],
+    "gesund": ["{Name} ist wieder auf den Beinen. Die Wunde ist zu. Die Narbe sieht älter aus, als sie sein kann.", "Bei {Name} hängt der Verband auf der Leine. Er ist sauber. Er war nie schmutzig."],
+    "nachbarn": ["Die Nachbarn haben bei {Name} über Nacht weitergebaut: {Stufe}. Keiner von ihnen erinnert sich daran."],
+    "vonSelbst": ["Das Haus von {Name} steht wieder. Die Nachbarn haben es gebaut. Es hat ein Fenster mehr als früher."],
+    "gepflegt": ["Du wechselst den Verband und bleibst, bis die Suppe leer ist. {Name} sieht dir lange nach und steht dann auf.", "Du bindest den Verband fest. {Name} probiert einen Schritt, dann noch einen. „Es geht. Dank dir.“"],
+    "geheilt": ["{Name} trinkt das Fläschchen aus. Die Wunde schließt sich, während ihr beide hinseht. „Das kitzelt.“"],
+    "gebaut": ["Ihr setzt Balken auf Balken, bis es dunkel im Gebälk wird. {Stufe} steht. „Morgen weiter?“, fragt {Name}.", "Du hältst, {Name} nagelt. {Stufe} steht. Von drinnen klopft jemand mit, im selben Takt."],
+    "fertig": ["Der letzte Ziegel liegt. {Name} macht Licht in der Stube und lässt die Tür für dich offen."]
+  },
+  "_faeden": {
+    "_info": "Fäden: Geheimnisse verschiedener Leute, die zusammengehören. Sind alle bekannt, schreibt der Meister seine Erkenntnis ins Buch Leute. teile = bewohner#geheimnis. Der letzte Faden (urteil) ist die große Enthüllung.",
+    "brunnen": {
+      "name": "Was im Brunnen liegt",
+      "teile": [
+        "bewohner:gerlinde-haas#das-wasser",
+        "bewohner:ambros-zehnder#die-glocke",
+        "bewohner:ottilie-brandauer#der-gruene-wagen"
+      ],
+      "erkenntnis": "Im Brunnen liegt eine Glocke, die Häuser fortgeläutet hat, und darauf das Zeug vom grünen Wagen, das Lorenz nur mit Handschuhen anfasste. Gerlinde hat es hineingekippt, um Bier zu verkaufen. Ambros hat die Glocke versenkt, um das Läuten zu beenden. Jeder hat den Brunnen benutzt, um etwas loszuwerden. Und jeder trinkt daraus."
+    },
+    "zurueck": {
+      "name": "Wer aus dem Nebel zurückkam",
+      "teile": [
+        "bewohner:jost-imhof#der-andere",
+        "bewohner:walburga-imhof#der-mann",
+        "bewohner:jost-imhof#die-karten",
+        "bewohner:kaspar-imhof#der-schatten"
+      ],
+      "erkenntnis": "Der Mann, der aus dem Holz kam, zeichnet nachts Wege durch den Nebel. Seine Frau erkennt seine Hände nicht. Und dem Jungen bleibt der Schatten stehen, seit der Vater zurück ist. Was draußen wartet, wartet nicht auf Jost. Es wartet darauf, dass im Haus Imhof einer Platz macht."
+    },
+    "brot": {
+      "name": "Wer nachts isst",
+      "teile": [
+        "bewohner:kunigunde-pfister#das-kleine-brot",
+        "bewohner:walburga-imhof#das-halbe-brot",
+        "bewohner:kaspar-imhof#der-pfiff",
+        "bewohner:agnes-ruoff#die-kinder"
+      ],
+      "erkenntnis": "Das kleine Brot im Ofen, das halbe Brot am Rand, die Ziege mit dem trockenen Fell, die elf Knoten. Letzthof füttert etwas, seit Generationen, und es nimmt sich die Kinder, wenn keiner es füttert. Seit Jost zurück ist, rührt es das halbe Brot nicht mehr an. Es hat jetzt etwas Besseres."
+    },
+    "vergessen": {
+      "name": "Die Vergessenen",
+      "teile": [
+        "bewohner:ottilie-brandauer#die-ware",
+        "bewohner:leonhard-eisele#die-tueren",
+        "bewohner:mechthild-raitz#ihr-dorf",
+        "bewohner:agnes-ruoff#woher"
+      ],
+      "erkenntnis": "Leonhard nagelt die Türen zu, Ottilie räumt die Häuser danach aus und schreibt die Namen auf. Mechthild und Agnes waren die Letzten ihrer Dörfer. Der Nebel nimmt nicht die Häuser. Er nimmt, an wen sich keiner mehr erinnert. Ottilies Hauptbuch ist das Einzige, was Letzthof noch zusammenhält."
+    },
+    "tote": {
+      "name": "Was den Toten gehört",
+      "teile": [
+        "bewohner:wendelin-faehr#die-muenzen",
+        "bewohner:wendelin-faehr#der-letzte-fahrgast",
+        "bewohner:leonhard-eisele#die-schwelle",
+        "bewohner:mechthild-raitz#der-docht",
+        "bewohner:kunigunde-pfister#das-mehl"
+      ],
+      "erkenntnis": "Augenmünzen in Krügen, ein Fahrgast, der nicht bezahlt hat, Nägel in der Schwelle gegen das Klopfen, ein Fingerknochen statt eines Dochts, ein Fingernagel im Mehl. In Letzthof liegen die Toten nicht still, weil keiner ihnen gibt, was ihnen gehört. Wendelin weiß das. Er wartet nur, wer zuerst zahlt."
+    },
+    "urteil": {
+      "name": "Das Urteil",
+      "teile": [
+        "bewohner:hieronymus-strobl#das-urteil",
+        "bewohner:hieronymus-strobl#die-zweite-abschrift",
+        "bewohner:ambros-zehnder#die-seiten",
+        "bewohner:gerlinde-haas#das-schankbuch"
+      ],
+      "gross": true,
+      "erkenntnis": "Ein Gericht hat diese Gegend zum Vergessen verurteilt. Auf der zweiten Abschrift steht Letzthof, und darunter, als Zeuge der Anklage, ein Taufname, den hier keiner mehr benutzt: der von Ambros. In Gerlindes Schankbuch steht, mit Datum, was er in jener Nacht betrunken erzählt hat. Und auf den Seiten, die er aus dem Lehrbuch geschnitten hat, steht, wie der alte Meister das Urteil aufheben wollte. Ambros kann nicht lesen. Er hat die Seiten versteckt, weil er Angst hatte, dass sie seinen Namen tragen. Der Nebel ist kein Wetter. Er ist eine Strafe. Und eine Strafe kann man aufheben."
+    },
+    "fremde": {
+      "name": "Niemand daheim",
+      "teile": [
+        "bewohner:hedwig-saumer#der-zettel",
+        "bewohner:anselm-feder#das-kreuz",
+        "bewohner:salome-gruber#die-leerstellen",
+        "bewohner:ottilie-brandauer#die-ware"
+      ],
+      "erkenntnis": "Hedwig stand in der Tür. Sie wollte das Blatt nicht nehmen. Anselm machte daraus eine leere Stube und Salome musste dafür ein Grab ausheben. Sechsmal kam der Bote mit so einem Zettel. Ich schlage Ottilies Hauptbuch auf. Bei den Sachen aus den verschwundenen Häusern steht noch, wem sie gehört haben. Wenn mich einer fragt, wer damals zu Hause war, kann ich ihm jetzt die Namen vorlesen."
+    }
+  },
+  "_nachtzeichen": {
+    "_info": "Nachtzeichen: einmal pro Nacht zeigt das Dorf auf ein Geheimnis, das du noch nicht kennst. Ein Satz, unheimlich, zeigt auf Person, Ort oder Stunde, verrät nichts.",
+    "bewohner:agnes-ruoff#woher": [
+      "Am Nebelrand steht jemand und sieht hinaus, als suche er ein Dorf, das dort nicht mehr ist. Als du hinsiehst, ist es Agnes. Sie geht in der Abenddämmerung immer dorthin.",
+      "Bei Abend siehst du Agnes am Nebelrand die Hand heben, als grüße sie jemanden über einen Gartenzaun.",
+      "Wo Agnes in der Dämmerung am Rand steht, riechst du für einen Atemzug Herdrauch und hörst Geschirr klappern.",
+      "Wenn du dich abends hinter die Hebamme stellst, hörst du aus dem Weißen ein ganzes Dorf zu Bett gehen.",
+      "Am Rand siehst du im letzten Licht deine Atemwolke an Agnes vorbeiziehen und wartest vergebens auf ihre."
+    ],
+    "bewohner:agnes-ruoff#die-kinder": [
+      "Aus dem Haus der Hebamme hörst du leises Zählen. Bei elf hört es auf. Dann fängt es von vorn an.",
+      "Aus dem Haus der Hebamme hörst du am hellen Tag ein Wiegenlied, immer nur bis zur selben Stelle.",
+      "Mittags siehst du bei Agnes durchs Fenster, wie ihre Hand am Hals ein Stück weiterrückt, jedes Mal, wenn drinnen einer aufschreit.",
+      "Wenn du tagsüber bei der Hebamme anklopfst, zählt sie hinter der Tür erst leise zu Ende.",
+      "Bei Agnes im Haus hörst du am Tag zwischen zwei trockenen Knacken ein ganz leises „Du auch“."
+    ],
+    "bewohner:ambros-zehnder#die-glocke": [
+      "Von irgendwo unten, tief, schlägt etwas. Einmal. In der Kapelle geht ein Licht an.",
+      "Nachts spürst du die Bank in der Kapelle unter dir zittern, und Ambros hebt einen Finger.",
+      "Wenn du nachts unter dem leeren Glockenstuhl stehst, hörst du Ambros dem Brunnenplatz zugewandt „Noch einmal“ flüstern.",
+      "In der Kapelle siehst du nachts den Mesner mit beiden Händen die Ohren zuhalten, lange bevor du selbst etwas hörst.",
+      "Mitten in der Nacht klingt das Wasser in deinem Eimer, und drüben reißt Ambros die Kapellentür auf."
+    ],
+    "bewohner:ambros-zehnder#die-seiten": [
+      "In der Kapelle kniet jemand in der Dämmerung vor dem Altar, immer an derselben Stelle. Der Stein dort ist blanker als die anderen.",
+      "Beim letzten Licht hörst du es in der Kapelle unter der flachen Hand des Mesners rascheln.",
+      "Wenn du im Abendgrau zum Altar trittst, schiebt Ambros sein Knie über eine schmale helle Fuge.",
+      "Am Abend siehst du in der Kapelle einen dünnen Staubstreifen am Altar, der sich bei jedem Atemzug des Mesners hebt.",
+      "In der Dämmerung riechst du dort, wo Ambros vor dem Altar kniet, denselben Moder wie im Rücken deines Lehrbuchs."
+    ],
+    "bewohner:gerlinde-haas#das-wasser": [
+      "Im Morgengrauen kippt jemand den ersten Eimer aus dem Brunnen in die Gosse. Das Wasser dampft nicht. Es riecht nach Eisen.",
+      "Im Morgengrauen hörst du Gerlinde am Brunnen würgen, noch ehe der Eimer oben ist.",
+      "Wenn du früh zur Winde greifst, hat die Wirtin schon die Hand am Seil und den Blick auf der Gosse.",
+      "Beim ersten Hahnenschrei siehst du am Brunnen, wie Gerlinde den Rand des Eimers mit dem Ärmel blank reibt.",
+      "Im ersten Licht schmeckst du am Brunnen schon beim Einatmen den Rost, und Gerlinde hält sich die Nase zu."
+    ],
+    "bewohner:gerlinde-haas#das-schankbuch": [
+      "In der Schänke brennt die letzte Kerze. Jemand schreibt. Die Feder kratzt, bis die Kerze aus ist.",
+      "Wenn du nachts vor der Schänke husten musst, hört drinnen die Feder auf zu kratzen.",
+      "Im letzten Kerzenschein der Schänke siehst du die Wirtin lautlos deinen Mund beim Reden nachmachen.",
+      "Nachts hörst du in der leeren Schänke Gerlinde denselben halben Satz mit drei verschiedenen Stimmen vorsagen.",
+      "Durch den Spalt im Laden der Schänke siehst du nachts, wie Gerlinde eine Seite mit der Hand verdeckt, sobald ein Brett knarrt."
+    ],
+    "bewohner:hieronymus-strobl#das-urteil": [
+      "Aus der Schänke hörst du eine trockene Stimme, die nachts laut etwas vorliest. Aktenzeichen. Daten. Ein Urteil.",
+      "Wenn du nachts ans Hinterzimmer der Schänke trittst, riechst du heißes Wachs und hörst den Schreiber um Ruhe bitten.",
+      "Im Kerzenschein siehst du nachts hinter der Schänke einen schmalen trockenen Fleck am sonst ganz beschlagenen Fenster des Schreibers.",
+      "Nachts hörst du Hieronymus im Hinterzimmer der Schänke Blatt um Blatt wenden und jedes Mal eine Handvoll Leute aufstehen.",
+      "Beim Blick ins Hinterzimmer der Schänke siehst du nachts den Schreiber die Kerze hinter ein einziges Blatt halten."
+    ],
+    "bewohner:hieronymus-strobl#die-zweite-abschrift": [
+      "Hieronymus geht im Schlaf über den Platz und murmelt Ortsnamen. Bei einem bleibt er stehen und schüttelt den Kopf.",
+      "Wenn du in der Abenddämmerung am Krämerladen lauschst, hörst du Hieronymus einen Namen buchstabieren, den du täglich aussprichst.",
+      "Bei Ladenschluss siehst du den Schreiber neben Ottilie mit je einem Finger in zwei Büchern dieselbe Stelle suchen.",
+      "Am Krämerfenster hörst du abends zwischen lauter Namen den Schreiber dreimal „Schreibfehler“ sagen.",
+      "Früh im Hinterzimmer der Schänke siehst du, wie Hieronymus zwei Blätter gegen das Fenster legt und bei der letzten Zeile erbleicht."
+    ],
+    "bewohner:jost-imhof#die-karten": [
+      "Hinter dem Küchenfenster der Imhofs zeichnet ein Finger Linien in den Lehmboden. Langsam. Genau. Mit geschlossenen Augen.",
+      "Im ersten Licht siehst du durch das Küchenfenster der Imhofs, wie Jost auf den Knien rückwärts zur Tür rutscht.",
+      "Wenn du im Morgengrauen bei den Imhofs eintrittst, riecht die Küche nach frisch umgegrabenem Weg.",
+      "Noch vor dem Frühstück hörst du Jost in der Küche bei jedem Wisch mit dem Ärmel eine andere Entfernung murmeln.",
+      "Am Morgen erkennst du zu Josts Füßen im Küchenboden die Biegung, an der du dich draußen beinahe verläufst."
+    ],
+    "bewohner:jost-imhof#der-andere": [
+      "Am Tor steht in der Dämmerung ein Mann und sieht in den Nebel. Im Nebel steht einer, genauso groß, und sieht zurück.",
+      "Wenn du Jost bei Abend am Tor grüßt, dreht er sich erst beim zweiten Gruß um, und der kommt von draußen.",
+      "In der Dämmerung hörst du vor dem Tor eine Axt ins Holz fahren, während Jost seine schon schultert.",
+      "Am Tor siehst du Jost im letzten Licht die Mütze ziehen und lange warten, ehe er sie wieder aufsetzt.",
+      "Beim Einnachten hörst du Jost am Tor ganz leise „Noch nicht“ sagen und einen Schritt zurücktreten."
+    ],
+    "bewohner:kaspar-imhof#der-pfiff": [
+      "Im ersten Licht pfeift jemand am Nebelrand nach den Ziegen. Eine kommt aus dem Weißen zurück. Ihr Fell ist trocken.",
+      "Im ersten Grau hörst du draußen am Rand ein helles Glöckchen, und Kaspar hält den übrigen Ziegen die Schellen still.",
+      "Wenn du bei Tagesanbruch am Nebelrand die Herde zählst, presst Kaspar zwei Finger an die Lippen.",
+      "Noch ehe du morgens am Rand die Ziegen siehst, hörst du Kaspar einen einzigen Ton immer leiser wiederholen.",
+      "Wo der Tau am Nebelrand noch steht, siehst du früh den Hirtenbuben mit der hohlen Hand am Ohr ins Weiße lauschen."
+    ],
+    "bewohner:kaspar-imhof#der-schatten": [
+      "Bei den Beeten geht der Junge in der Dämmerung nach Hause. Sein Schatten bleibt noch einen Augenblick stehen.",
+      "Im letzten Licht bei den Beeten siehst du Kaspar im Laufen immer wieder nach seinen Fersen sehen.",
+      "Wenn du abends am Beet stehen bleibst, hörst du Kaspar „Jetzt komm schon“ zum leeren Weg sagen.",
+      "Bei den Rüben siehst du in der Dämmerung, wie der Junge am Boden etwas mit dem Fuß anzuschieben versucht.",
+      "Beim Heimlaufen durch die Beete springt Kaspar abends über einen dunklen Fleck, der eben noch hinter ihm liegt."
+    ],
+    "bewohner:kunigunde-pfister#das-kleine-brot": [
+      "Aus der Backstube kommt im Morgengrauen ein Geräusch, wie wenn jemand eine Ofentür von innen verriegelt.",
+      "Wenn du früh vor der Backstube wartest, hörst du es hinter der Ofentür knuspern, ehe das erste Feuer brennt.",
+      "Im Morgengrauen siehst du Kunigunde vor dem kalten Ofen mit der hohlen Hand ein paar Krümel auffangen.",
+      "Noch vor dem Anheizen hörst du die Bäckerin mit der Wange an der Ofentür „Satt?“ fragen.",
+      "Beim ersten Licht zieht dir aus dem kalten Backofen ein warmer Hauch übers Gesicht, als seufze drinnen jemand."
+    ],
+    "bewohner:kunigunde-pfister#das-mehl": [
+      "Vor dem Krämerladen riecht die Bäckerin in der Dämmerung an einem Mehlsack, lange, und bekreuzigt sich dann.",
+      "Vor dem Krämerladen hörst du abends etwas Hartes über das Sieb der Bäckerin hüpfen.",
+      "Wenn Kunigunde bei Ladenschluss in den Sack greift, riechst du mitten auf der Straße nasse Graberde.",
+      "Beim letzten Licht siehst du vor Ottilies Laden, wie die Bäckerin nach jeder Handvoll ihre Finger spreizt und nachzählt.",
+      "In der Dämmerung hörst du am Krämerfenster ein feines Scharren aus dem Sack, den Kunigunde eben zubindet."
+    ],
+    "bewohner:leonhard-eisele#die-schwelle": [
+      "Aus der Schmiede kommt im Morgengrauen ein einzelner Hammerschlag. Jeden Morgen genau einer.",
+      "Im Morgengrauen siehst du Leonhard vor der Schmiede knien und mit der Fingerspitze von einem blanken Punkt zum nächsten hüpfen.",
+      "Wenn du früh in die Schmiede willst, hebt Leonhard deinen Fuß an und zählt darunter weiter.",
+      "Bei Tagesanbruch hörst du am Eingang der Schmiede ein leises Ticken, das aussetzt, sobald der Schmied den Finger hebt.",
+      "Im ersten Licht blitzt dir aus dem Türholz der Schmiede ein einzelner heller Kopf unter lauter schwarzen entgegen."
+    ],
+    "bewohner:leonhard-eisele#die-tueren": [
+      "Am Rand, bei einem Haus, das schief steht, schlägt in der Dämmerung jemand Nägel in eine Tür. Von außen.",
+      "Wenn du dem Schmied abends bis an den Rand folgst, hörst du es in seinem Beutel klimpern, auf dem Heimweg nicht mehr.",
+      "Am letzten Haus siehst du in der Dämmerung Leonhard das Ohr ans Holz legen und lange den Atem anhalten.",
+      "Bevor es dunkel wird, hörst du draußen am Rand den Hammer und in der Pause dazwischen eine Klinke gehen.",
+      "Beim letzten Licht siehst du den Schmied am schiefen Haus die Stiefel ausziehen, bevor er sich der Tür nähert."
+    ],
+    "bewohner:mechthild-raitz#der-docht": [
+      "Das Mädchen mit der Laterne sitzt in der Kapelle und sieht hinein. Die Laterne brennt nicht. Sie hat nie gebrannt.",
+      "Wenn du abends zur Kapelle hinaufschaust, schiebt sich Mechthild jedes Mal zwischen ihre Laterne und das Fenster.",
+      "Von der Leiter zum Glockenstuhl hörst du beim Eindunkeln etwas Hartes in der Laterne des Mädchens anschlagen.",
+      "Im letzten Licht siehst du oben in der Kapelle am Glas von Mechthilds Laterne einen kurzen weißen Strich.",
+      "Als du in der Dämmerung mit deinem Licht an die Kapellentür kommst, klappt Mechthild oben hastig den Mantel zu."
+    ],
+    "bewohner:mechthild-raitz#ihr-dorf": [
+      "In der Kapelle zählt jemand nachts Lampen auf, die es hier nicht gibt. Bei einer stockt die Stimme.",
+      "Nachts hörst du über den Balken der Kapelle ein Mädchen zählen, und bei der Pause hältst du selber die Luft an.",
+      "Wenn du nachts vom Glockenstuhl auf die Lichter schaust, zeigt Mechthild zum Schluss noch auf ein Stück blanken Nebel.",
+      "Oben in der Kapelle hörst du Mechthild nachts ein verschlafenes „Gleich“ sagen und erschrocken von vorn anfangen.",
+      "Nachts hörst du aus dem Glockenstuhl nach der Dreizehn nur noch ein gepresstes „Morgen“."
+    ],
+    "bewohner:ottilie-brandauer#die-ware": [
+      "Im Morgengrauen geht die Krämerin mit einem leeren Korb an den Nebelrand. Später kommt sie mit einem vollen zurück.",
+      "Früh am Nebelrand hörst du in Ottilies Korb Geschirr klirren, das du am Klang zu kennen glaubst.",
+      "Wenn du dich bei Tagesanbruch an den Rand stellst, siehst du die Krämerin über eine Schwelle steigen, wo nur Gras wächst.",
+      "Im ersten Grau hörst du die Krämerin am Rand anklopfen und gleich darauf das Knarren ihres Korbhenkels.",
+      "Beim Heimweg der Krämerin vom Nebelrand erkennst du im Morgenlicht an ihrem Ärmel einen Fetzen von einem vertrauten Vorhang."
+    ],
+    "bewohner:ottilie-brandauer#der-gruene-wagen": [
+      "Im Laden der Krämerin hängt ein Paar alte Handschuhe an einem Nagel. Grün verfärbt. Sie fasst sie nie an.",
+      "Bei Ladenschluss hörst du draußen ein Rad quietschen, und Ottilie fährt mit dem Lineal quer über die ganze Seite.",
+      "Wenn du tagsüber bei der Krämerin an der Waage stehst, siehst du, dass sie um einen einzigen alten Nagel herum Staub wischt.",
+      "Abends hörst du im Laden der Krämerin zwischen zwei Namen ein leises Schnalzen, wie man es für Pferde macht.",
+      "Noch lange nach Ladenschluss siehst du hinter dem Kammerfenster der Krämerin an der Wand den Schatten einer viel zu großen Hand."
+    ],
+    "bewohner:walburga-imhof#der-mann": [
+      "Im Haus Imhof sitzt die Bäuerin nachts wach neben ihrem Mann und sieht auf seine Hände.",
+      "Wenn du nachts am Haus der Imhofs vorbeigehst, hörst du Walburga ganz leise einen Namen üben.",
+      "Im Nachtlicht der Imhofs siehst du die Bäuerin auf der Bettkante die eigene Hand über eine schlafende halten.",
+      "Nachts hörst du bei den Imhofs einen Axtstiel an die Bettstatt stoßen, sooft der Schläfer sich rührt.",
+      "Durch den Fensterladen siehst du Walburga nachts im vollen Arbeitszeug dasitzen und auf einen ganz bestimmten Atemzug warten."
+    ],
+    "bewohner:walburga-imhof#das-halbe-brot": [
+      "Am Nebelrand liegt im Morgengrauen ein halbes Brot. Unberührt. Daneben stehen Fußspuren, die zum Dorf zurückführen.",
+      "Wenn du morgens am Grenzstein vorbeikommst, riechst du frische Kruste, und Walburga schüttelt ein Tuch aus.",
+      "Im ersten Licht siehst du die Bäuerin am Nebelrand ein Bündel ablegen und ein gleich großes wieder einwickeln.",
+      "Im Morgengrauen hörst du Walburga am Grenzstein mit der Zunge schnalzen, als locke sie etwas zum Fressen an.",
+      "Noch vor Sonnenaufgang siehst du am Rand die Bäuerin mit dem Daumen eine alte Schnittfläche prüfen."
+    ],
+    "bewohner:wendelin-faehr#der-letzte-fahrgast": [
+      "Im Haus des Fährmanns sind nachts zwei Stimmen zu hören. Eine davon antwortet nie.",
+      "Wenn du nachts an Wendelins Kahn klopfst, knarrt es hinten, lange bevor vorn das Schnarchen aussetzt.",
+      "Am Nordrand hörst du nachts den Fährmann im Schlaf um ein Stück Platz auf der Bank bitten.",
+      "Im Schein deiner Lampe siehst du nachts unter Wendelins Kahn am hinteren Ende das Gras ganz langsam flach werden.",
+      "Nachts riechst du am Kahn des Fährmanns nasse Kleider und hörst ein langsames Tropfen auf Holz."
+    ],
+    "bewohner:wendelin-faehr#die-muenzen": [
+      "Auf dem Friedhof kniet im ersten Licht der Fährmann zwischen den Gräbern und sammelt etwas auf, das klimpert.",
+      "Sobald es hell wird, siehst du auf dem Friedhof den Fährmann jedem kurzen Blinken mit den Augen folgen.",
+      "Wenn du im Morgengrauen bei den Gräbern stehst, hörst du den Alten etwas mit dem Daumennagel sauber kratzen.",
+      "Im ersten Grau hörst du Wendelin zwischen den Gräbern immer paarweise zählen.",
+      "Früh auf dem Friedhof siehst du im Tau neben jedem Knieabdruck des Fährmanns zwei kleine trockene Kreise."
+    ],
+    "bewohner:elsbeth-reiter#die-taschen": [
+      "Beim ersten Licht rollen am Brunnen kleine grüne Kugeln gegen das Gefälle zu Elsbeth hin.",
+      "Im Morgengrauen zieht die Wäscherin am Brunnen ein nasses Stück Zeug hervor, in dem etwas zappelt.",
+      "Wenn Elsbeth früh den Zuber leert, schwimmt dein verlorener Pfennig obenauf.",
+      "Vor dem ersten Eimer hörst du am Brunnen eine Handvoll Erbsen auf Blech fallen, immer eine mehr.",
+      "Am Brunnen schüttelt Elsbeth bei Tagesanbruch die Schürze aus und aus deiner Tasche fällt ein Faden."
+    ],
+    "bewohner:elsbeth-reiter#der-aermel": [
+      "Mittags siehst du hinter Elsbeths Bettuch eine Hand winken, der das Handgelenk fehlt.",
+      "Unter dem Vordach der Wäscherin kriecht dir am hellen Tag ein Strohhalm den Arm hinauf.",
+      "Tagsüber hält Elsbeth daheim ein Hemd ins Licht, durch das du die Adern sehen kannst.",
+      "Beim Vorübergehen hörst du mittags aus Elsbeths Quartier eine Frau die Daumenbreite eines Mannes bestreiten.",
+      "Im Mittagsschatten vor Elsbeths Lager macht sich eine Faust auf, sobald drinnen die Nadel sticht."
+    ],
+    "bewohner:elsbeth-reiter#der-schnitt": [
+      "Abends klingt es am Rand, als fahre eine Schere ganz dicht an deinem Ohr vorbei.",
+      "Hinter der Wäscherin schlägt im letzten Licht eine Welle gegen eine unsichtbare Bohle.",
+      "Im Abendgrau spannt sich Elsbeths Laken am Rand so straff, dass die Säume summen.",
+      "Ein weißer Zipfel weht bei Sonnenuntergang aus dem Nebel und Elsbeth versteckt beide Hände.",
+      "Wo Elsbeth abends am Rand kniet, zieht sich eine schmale Falte durch das Gras bis ins Weiße."
+    ],
+    "bewohner:veit-reiter#der-lohn": [
+      "Früh am Rand steht eine Ziege so still, dass eine Spinne ihr Netz bis zu Veits Kinn spannt.",
+      "Bei Tagesanbruch fliegt am Rand ein Schwarm schwarzer Flocken von Veits Hand auf.",
+      "Im ersten Licht siehst du am Weidezaun ein spitzes Stück Himmel, das sich mit dem Kopf eines Tiers bewegt.",
+      "Aus dem Morgendunst am Rand kommt ein Blöken und Veit drückt sich den Daumen in die Ohrenmuschel.",
+      "Wo Veit im Tau kniet, frisst eine Ziege den Regen von seiner Jacke."
+    ],
+    "bewohner:veit-reiter#das-ohr": [
+      "Am hellen Tag hörst du im Rübenbeet eine kleine Kasse zuschnappen.",
+      "Bei den Beeten wischt sich Veit mittags den Mund ab und zwischen seinen Zähnen blinkt es.",
+      "Mittags nicken am Acker zwei breitkrempige Hüte tief ins Kraut, bis die Krempen einander berühren.",
+      "Zwischen Veits Stiefeln im Beet steckt am Tag ein Löffel, der sich langsam von selbst dreht.",
+      "Wenn der Hirte mittags die Hacke anhebt, hört das leise Feilschen unter den Blättern auf."
+    ],
+    "bewohner:veit-reiter#die-huerde": [
+      "Am Tor fährt bei Sonnenuntergang ein breiter Streifen Wollgeruch an dir vorbei.",
+      "Beim Eindunkeln schnellt Veits Arm vor und beide Torflügel fahren auseinander.",
+      "Zwischen den Latten am Tor schimmert im letzten Licht ein dichtes Feld waagrechter Pupillen.",
+      "Abends geht neben Veit ein tiefes Knurren auf und ab, immer quer zum Tor.",
+      "Im Abendrot klappen am Tor hundert kleine Hufe über eine einzige lose Bohle."
+    ],
+    "bewohner:ulrich-karg#der-metzen": [
+      "Im ersten Licht springt am Krämerladen Korn aus Ulrichs leerem Hut.",
+      "Noch ehe der Laden öffnet, drückt sich im Holz unter Ulrichs Arm ein runder Mund ab.",
+      "Von der Ladentür klingt morgens ein hohler Ton bis in deinen Frühstücksbrei.",
+      "Bei Tagesanbruch picken vor dem Krämerladen Krähen nach dem Schatten von Ulrichs Ellenbogen.",
+      "Wenn Ulrich morgens den Ladentisch abwischt, bleibt ein Kreis aus winzigen nassen Schnäbeln zurück."
+    ],
+    "bewohner:ulrich-karg#das-sieb": [
+      "Tagsüber schneidet vor der Backstube eine Sense durch die Luft, sobald Ulrich die Hand öffnet.",
+      "Mittags rückt auf dem Fensterbrett der Backstube ein Sieb vor Ulrich zurück.",
+      "In der Ofenhitze siehst du an Ulrichs Hand einen schmalen Streifen Reif.",
+      "Hinter dem Müllerburschen zeichnet sich am hellen Tag ein zweiter Rücken im Mehlstaub der Backstube ab.",
+      "Wenn Ulrich bei der Bäckerin die Finger spreizt, hörst du mitten am Tag einen Mann im Korn pfeifen."
+    ],
+    "bewohner:ulrich-karg#das-rad": [
+      "Nachts steigt aus dem Brunnentrog der Geruch von heiß gelaufenen Naben.",
+      "Am Brunnen dreht sich im Mondschein ein Kreis aus Schaum gegen Ulrichs Hand.",
+      "Um Mitternacht bläst der Müllerbursch am Trog Luftblasen in ein leeres Stück Sackleinwand.",
+      "Wo Ulrich nachts am Brunnen steht, läuft dir bei jedem dumpfen Schlag Wasser in die Schuhe.",
+      "Beim Brunnen hörst du nachts einen Riemen auf Holz klatschen, und der Müllerbursch duckt sich darunter weg."
+    ],
+    "bewohner:hedwig-saumer#die-elle": [
+      "In der Schänke liegen früh vor Hedwig zwei Messer, deren Spitzen sich mit dem Tisch mitbewegen.",
+      "Vor dem Frühstück zieht in der Schänke ein Tuch unter Hedwigs Hand von selber den Bauch ein.",
+      "Beim ersten Hahnenschrei fällt aus dem Schankraum ein schmaler Schatten quer über Hedwigs Schoß wie ein Gitterstab.",
+      "Im Frühlicht siehst du vor der Wirtin einen gedeckten Tisch, unter dem Hedwig eine zweite Kante abtastet.",
+      "Wenn die Weberin früh in die Schänke tritt, knackt es im Holz und alle Teller rücken zusammen."
+    ],
+    "bewohner:hedwig-saumer#die-schublade": [
+      "Mittags ruft jemand aus dem obersten Fach der Krämerin nach der Weberin.",
+      "Am hellen Tag zeichnet sich hinter Hedwig im Laden eine Wand mit aufgemalten Disteln ab.",
+      "Vor Ottilies Regal hält Hedwig mittags den Kopf schief und aus ihrem Ohr rieseln Späne.",
+      "Wenn die Weberin tagsüber einkauft, kratzt etwas hinter der Ladentheke so tief, dass Hedwig in die Hocke gehen muss.",
+      "Über Hedwigs Schulter siehst du mittags im Laden einen offenen Spalt, aus dem es nach Birnen riecht."
+    ],
+    "bewohner:hedwig-saumer#der-zettel": [
+      "Nachts bittet eine fremde Stimme bei Hedwig um Einlass und gleich darauf ums Herauslassen.",
+      "An der Tuchwand der Weberin läuft nachts ein Messingglanz von Türhöhe bis in den Boden.",
+      "Wo Hedwig schläft, schlägt mitten in der Nacht etwas Flaches gegen die Innenseite des Vorhangs.",
+      "Durch Hedwigs Wände siehst du im Mondlicht eine Hand nach einem Schlüssel fischen, immer auf der falschen Seite.",
+      "Wenn du nachts bei der Weberin vorbeigehst, klebt dir ein winziger dreieckiger Schnipsel am Gaumen."
+    ],
+    "bewohner:salome-gruber#das-lob": [
+      "Mittags singt in der Kapelle ein Männerchor aus Salomes geschlossenem Mund.",
+      "Wenn Salome tagsüber am Kapelleneingang lehnt, riecht es zwischen den Bänken nach frisch gestochenem Rasen.",
+      "Im hellen Schiff der Kapelle verbeugt sich hinter Salome ein Spaten vor einer leeren Bank.",
+      "Zur Mittagszeit flüstert an der Kapellentür jemand Salome ein gutes Wort für dich ein.",
+      "Als der Mesner mittags den Mund aufmacht, rutscht vor Salome Span um Span aus dem Gesangbuch."
+    ],
+    "bewohner:salome-gruber#der-sechser": [
+      "Im Frühlicht läuft auf dem Friedhof eine blanke Scheibe zwischen Salomes Zehen hindurch.",
+      "Noch vor Sonnenaufgang schließt Salome auf dem Friedhof abwechselnd das linke Auge und die linke Faust.",
+      "Früh ziehen sich vom Friedhofstor zwei Reihen Fersenabdrücke aufeinander zu und Salome steht genau dazwischen.",
+      "Unter dem ersten Schritt der Totengräberin am Morgen klingt der Friedhof wie eine volle Börse.",
+      "Wo Salome im Morgengrauen den Fuß hebt, schaut aus der Erde ein winziges rundes Bild von dir heraus."
+    ],
+    "bewohner:salome-gruber#die-leerstellen": [
+      "Nachts streicht in der Hütte der Totengräberin eine lange weiße Zunge über den Boden.",
+      "Unter Salomes Tür dringen im Mondschein sechs schmale Strahlen, obwohl in der Hütte kein Licht brennt.",
+      "Mitten in der Nacht hörst du aus der Gerätehütte Schaufel um Schaufel voll Papier fallen.",
+      "An der Wand über Salomes Bett wandert nachts eine Reihe kleiner Kreuze nach oben.",
+      "Nachts flüstert die Totengräberin in ihrer Hütte Zahlen, und bei jeder Pause fällt draußen ein Klumpen Erde um."
+    ],
+    "bewohner:trude-moos#die-gaense": [
+      "Mittags zieht eine Gans einen breiten Schatten vom Beet, unter dem ein schmalerer liegen bleibt.",
+      "Bei den Rüben hörst du am hellen Tag aus Trudes Schoß einen alten Mann vom Kleinsein erzählen.",
+      "Wenn Trude mittags die Arme hebt, zeigen sämtliche Gänseschnäbel im Beet auf deinen Scheitel.",
+      "Neben Trude geht am Tag zwischen den Beeten etwas auf zwei Schwimmfüßen spazieren, das oben Krempe trägt.",
+      "Über dem Acker dreht sich mittags eine Feder wie ein Schlüssel und Trude hält die Hand auf."
+    ],
+    "bewohner:trude-moos#der-welpe": [
+      "Am Tor wedelt im ersten Licht ein schmaler Streifen Nebel über die Bretter.",
+      "Sobald Trude morgens den Kopf auf die Bohlen legt, hörst du am Tor ein Halsband klirren.",
+      "In der Frühe drückt sich durch den Torboden eine feuchte kleine Nase an Trudes Ohr.",
+      "Im Morgengrauen hüpft Trude am Tor über eine Diele, die ihr nachfedert, ohne dass sie drauftritt.",
+      "Unter dem Tor scharrt es bei Tagesanbruch und Trude antwortet mit so hoher Stimme, dass dir die Zähne wehtun."
+    ],
+    "bewohner:trude-moos#die-fibel": [
+      "Am letzten Pfahl siehst du abends an Trudes Hand einen schwarzen Fingernagel nach dem andern auftauchen.",
+      "Im letzten Licht hängt neben Trude ein krummer Buchstabe in der Luft, den der Wind vergebens umzublättern versucht.",
+      "Wenn Trude in der Dämmerung am Rand die Arme verschränkt, kratzt etwas hoch oben am Lampenglas.",
+      "Vom Rand weht abends Ruß in dein Heft und auf der leeren Seite erkennt Trude etwas wieder.",
+      "An der äußersten Lampe hörst du beim Eindunkeln ein Mädchen das Abc rückwärts aufsagen, mit einem fremden Laut dazwischen."
+    ],
+    "bewohner:anselm-feder#der-sand": [
+      "Beim Frühstück in der Schänke knirscht es zwischen deinen Zähnen, wenn Anselm eine Seite wendet.",
+      "Im ersten Licht wandert hinter Anselms Rücken ein kleiner Wall aus Sand über den Schanktisch.",
+      "Frühmorgens fällt in der Schänke bei jeder Zahl aus Anselms Mund ein winziges Steinchen ins Glas.",
+      "Unter dem Brief des Schreibers hebt sich bei Tagesanbruch in der Schänke eine Ecke wie von einer scharrenden Maus.",
+      "Noch vor dem Ausschenken siehst du die Wirtin an Anselms Platz eine Ziffer vom Tisch fegen, die sich wieder aufrichtet."
+    ],
+    "bewohner:anselm-feder#die-hand": [
+      "Bei Ladenschluss geht ein Zittern durch die Regale, obwohl Anselm bloß einen Finger auf die Theke legt.",
+      "Im letzten Licht vor Ottilies Laden läuft ein schwarzer Strich über die Straße bis an Anselms Schuh.",
+      "Wenn das Licht beim Krämer schwindet, versucht Anselm dort vergeblich, zwei Schatten zur Deckung zu bringen.",
+      "In der Dämmerung gibt bei der Krämerin ein Lineal einen Laut von sich wie ein brechender Dachfirst.",
+      "Am Ladenfenster siehst du abends zwei Hände über das Papier fahren, die sich einen Daumen teilen."
+    ],
+    "bewohner:anselm-feder#das-kreuz": [
+      "Nachts schiebt sich unter dem Tor etwas Weißes herein, das bei jeder Unebenheit mit den Zähnen hakt.",
+      "Hoch im Torhaus sagt Anselm mitten in der Nacht ein Wort zu Ende, das unter deinen Schuhen anfängt.",
+      "Beim Nachtgang siehst du am Tor eine Reihe heller Spitzen aus Anselms Tasche ragen, jede mit einem schwarzen Punkt.",
+      "Wenn du nachts am Tor vorbeikommst, klopft es von beiden Seiten im Takt von Anselms scharrendem Fuß.",
+      "Im Torbogen wird nachts ein Blatt gefaltet und mit jedem Knick geht in der Gasse ein Fenster zu."
+    ],
+    "bewohner:dietrich-gassner#der-schleier": [
+      "Im ersten Licht vor der Backstube summt es um Dietrichs Kopf, bis dir ein Zahn im selben Ton wehtut.",
+      "Am Morgen krabbelt auf dem Fenster der Backstube Dietrichs Spiegelbild an der Scheibe hinauf.",
+      "Beim ersten Brot steht der Imker vor der Backstube und eine Haube aus Dunst bläht sich auf seinem Kopf.",
+      "Die Bäckerin stellt bei Tagesanbruch eine Schale vor Dietrich hin und weicht vor einem einzigen schwarzen Punkt zurück.",
+      "Vor der Backstube wirft Dietrichs Hut früh einen Schatten mit sechs dünnen Beinen."
+    ],
+    "bewohner:dietrich-gassner#die-kerze": [
+      "In der Kapelle steht Dietrich am hellen Tag über einer winzigen Flamme, die nur im Besteck brennt.",
+      "Zur Mittagszeit riecht es neben dem Imker in der Kapelle nach einem frisch aufgeschnittenen Buch.",
+      "Tagsüber schiebt sich am Altar ein Streifen Schrift gegen die Leserichtung über Dietrichs Wange.",
+      "Unter der Hand des Imkers wirft in der Kapelle ein Löffel mittags den Schatten einer langen Klinge.",
+      "Im hellen Kapellenfenster zergeht vor Dietrichs Lippen ein Wort und tropft auf die Bank."
+    ],
+    "bewohner:dietrich-gassner#das-jahr": [
+      "Am Grenzpfosten schüttelt sich der Imker bei Abend weiße Blüten aus einem verschneiten Mantel.",
+      "Wenn Dietrich im letzten Licht am Rand die Arme spreizt, treibt das Holz zwischen seinen Händen Knospen.",
+      "Beim Eindunkeln kriecht ein rostiger Kopf aus dem Grenzpfahl und spiegelt Dietrich als jungen Mann.",
+      "In der Dämmerung schnarrt am Rand ein ganzer Schwarm in einer Handbreit Holz.",
+      "Über dem Imker hängt abends am Rand ein Korb so hoch in der Luft, als stünde dort noch ein Baum."
+    ]
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "tier": "anchor",
+  "ring": 0,
+  "name": "Ottilie Brandauer",
+  "sex": "f",
+  "age": 58,
+  "trade": "Krämerin",
+  "home": "Laden mit Kammer dahinter, gegenüber der Werkstatt. Die Regale reichen bis unters Dach, und oben stehen Dinge, die sie nie verkauft.",
+  "temperament": "sly",
+  "fog": "knows",
+  "secrets": [
+    {
+      "id": "die-ware",
+      "text": "Ihre Ware kommt nicht vom Wagen. Sie geht in der Morgendämmerung an den Rand und holt aus den Häusern, die der Nebel genommen hat, was noch brauchbar ist. In ihrem Hauptbuch stehen die Namen der Besitzer. Sie ist die Einzige, die sich an diese Namen erinnert.",
+      "severity": 5,
+      "knownBy": []
+    },
+    {
+      "id": "der-gruene-wagen",
+      "text": "Der Händler mit dem grünen Wagen war ihr Mann, Lorenz. Er hat der Wirtin im Herbst das Zeug für den Brunnen verkauft. Ottilie weiß, was es war, und dass Lorenz es selbst nie angefasst hat, nur mit Handschuhen.",
+      "severity": 4,
+      "knownBy": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  ],
+  "standingLie": {
+    "claim": "Kommt alles vom Wagen. Der Wagen kommt jeden Frühling, war immer so.",
+    "protects": "die-ware"
+  },
+  "quirks": [
+    {
+      "text": "Legt alles, was man ihr reicht, auf die Waage, auch Briefe, auch Hände. Sie sagt, ehrliche Dinge wiegen immer gleich viel.",
+      "behaviour": "Ihre Preise steigen am Morgen, nachdem jemand im Nebel verschwunden ist, noch bevor es jemand weiß. Wer ihre Preistafel liest, liest den Nebel."
+    },
+    {
+      "text": "Verkauft nie das letzte Stück von etwas. Das letzte gehört dem, der es zuletzt besessen hat.",
+      "behaviour": "Ein Gefäß oder eine Ware, die nur einmal da ist, kann man bei ihr nicht kaufen, nur erbitten: mit einem Gefallen für die Toten."
+    },
+    {
+      "text": "Schneidet aus jeder ausgedienten Preistafel einen schmalen Span und steckt ihn mit der beschrifteten Seite zur Wand in den Türrahmen.",
+      "behaviour": "Zieht man zwei Späne nebeneinander heraus, kann man den alten Preis mit dem neuen vergleichen. Doppelte Kerben markieren die Tage, an denen sie noch vor dem Öffnen teurer wurde."
+    }
+  ],
+  "voice": {
+    "syntax": "Rechnet beim Reden. Zahlen, Gewichte, Schulden mitten im Satz. Freundlich, solange die Waage stimmt.",
+    "favouriteWord": "Gewicht",
+    "tic": "Tippt mit dem Fingernagel auf die Waagschale, zweimal, wenn sie nachdenkt.",
+    "sampleLines": [
+      "Drei Lot. Das ist kein Preis, das ist ein Gewicht. Gewicht lügt nicht.",
+      "Von wem das ist? Von jemandem, der es nicht mehr braucht.",
+      "Schreib ich an. Ich schreib alles an. Auch das, was du vergisst.",
+      "Die Knie gehen noch, Meister. Drei Sprossen hinauf, vier hinunter. Die unterste brauch ich zweimal.",
+      "Zwei Ellen für die Schürze, eine dritte für die Taschen. Du glaubst gar nicht, was da hineingeht.",
+      "Bei Regen wart ich mit dem Wiegen, bis du den Hut abgenommen hast.",
+      "Der alte Meister hat mir dreißig Jahre lang am Ersten die Gewichte gebracht. Einmal hat er mich mitwiegen lassen.",
+      "Eine Nadel fehlt. Bleib bitte stehen. Barfuß find ich sie geschwinder.",
+      "Sechs Eier zum Preis von fünf. Beim sechsten hat's drin gepiept, das verkauf ich ungern als Ei.",
+      "Einen Augenblick. Die Schale schwingt noch, und seit gestern dauert das einen Augenblick länger.",
+      "Du hast gut reden. Wenn ein Haus fehlt, hab ich am Morgen eine ganze Stube voller Schulden ohne Schuldner.",
+      "Für den Zehnder reicht ein halber Sack. Trägt er zwei halbe, ist er stolz auf sich.",
+      "Heut hab ich ein Paar Schuhe beisammen. Beides linke, aber schau, genau dieselbe Größe.",
+      "Nachts hör ich's oben im Regal rücken. Das schwere Stück steht jetzt vorn. Ich steig nimmer hinauf.",
+      "Dein Gewicht weiß ich aufs Lot. Sag mir noch einmal deinen Namen, Meister. Nur zur Sicherheit."
+    ]
+  },
+  "voiceRules": {
+    "address": "Meister",
+    "nameStyle": "surname",
+    "prefixes": [
+      "So."
+    ],
+    "suffixes": [
+      "Ich schreib's an."
+    ],
+    "affixChance": 0.1,
+    "forbiddenTags": [
+      "religious",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "coin",
+      "goods"
+    ],
+    "insultedBy": [
+      "favour"
+    ],
+    "favourite": "ein Gegenstand aus einem verschluckten Haus, dessen Besitzer noch jemand beim Namen nennen kann",
+    "favourAsk": "Geh in das Haus am Moorweg, das letzten Winter weg ist. In der Küche hängt eine Liste an der Tür. Bring sie mir, bevor ich vergesse, wer sie geschrieben hat."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Die Wirtin bringt jede leere Flasche gegen Pfand zurück. Nur um die eine vom Herbst feilscht sie nicht. Ottilie zieht ihr das Pfand seitdem bei jedem Einkauf aufs Neue ab."
+    },
+    {
+      "to": "bewohner:wendelin-faehr",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Verkauft ihm das Lampenöl, das er der Wirtin schuldet, auf Pump. Er zahlt mit Münzen, von denen sie nicht wissen will, woher sie sind."
+    },
+    {
+      "to": "bewohner:kunigunde-pfister",
+      "kind": "owed",
+      "strength": 4,
+      "note": "Die Bäckerin bekommt ihr Mehl nur von ihr und ist mit drei Säcken im Rückstand."
+    },
+    {
+      "to": "bewohner:ambros-zehnder",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Zehnder trägt die Säcke bis in die Kammer und lehnt selbst den Hocker ab. Beim Knien vor dem Altar hält er es länger aus als beim Sitzen unter ihren Augen."
+    },
+    {
+      "to": "bewohner:hieronymus-strobl",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Strobl bringt bei Ladenschluss bisweilen zu einem Vornamen zwei Zunamen. Den zweiten lässt sie sich ein zweites Mal vorsagen. Ein Verschreiber hat sie schon einmal einen ganzen Hausrat gekostet."
+    },
+    {
+      "to": "bewohner:jost-imhof",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Der Holzfäller erkennt die kleine Axt neben dem Betrag, selbst wenn er vor seinem eigenen Namen steht wie vor einer fremden Tür. Seitdem zahlt er auf den Heller genau."
+    },
+    {
+      "to": "bewohner:kaspar-imhof",
+      "kind": "owed",
+      "strength": 1,
+      "note": "Der kleine Imhof hat für sechs Knöpfe schon achtmal gemeckert. Zwei Rufe waren doppelt. Ottilie hat ihm den Bock trotzdem zweimal abgenommen."
+    },
+    {
+      "to": "bewohner:walburga-imhof",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Frau Imhof nennt beim Abliefern der Rüben zu jeder einen Namen. Einmal hat die Krämerin eine schon gewogene noch dreimal auflegen müssen, bis sie den Namen wieder schreiben konnte."
+    },
+    {
+      "to": "bewohner:ulrich-karg",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Dem Karg sein Maß kauft dir die halbe Gasse ab. Ich verkauf ihm das Wasser, das beim Nachmessen unten fehlt."
+    },
+    {
+      "to": "bewohner:hedwig-saumer",
+      "kind": "feud",
+      "strength": 4,
+      "note": "Saumer will mir ein Fach abkaufen. Den Schlüssel dazu hatte sie schon dabei, die Rechnung für den Schlüssel hab ich aber auch noch."
+    },
+    {
+      "to": "bewohner:anselm-feder",
+      "kind": "feud",
+      "strength": 4,
+      "note": "Feder legt mir zwei gezackte Streifen auf die Waage und fragt, ob beide einmal eins waren. Zusammen wiegen sie einen meiner alten Preise."
+    }
+  ],
+  "trust": 5,
+  "patience": 5,
+  "domains": [
+    "trade",
+    "house",
+    "fog"
+  ],
+  "problemHonesty": "sometimes",
+  "lore": {
+    "topics": [
+      "vessel",
+      "dose",
+      "tag:glass",
+      "tag:metal"
+    ],
+    "distortions": [
+      "true",
+      "shifted"
+    ],
+    "source": "Hat dem alten Meister dreißig Jahre lang Gefäße und Gewichte verkauft und zugesehen, was er damit gemacht hat."
+  },
+  "routine": {
+    "dawn": {
+      "at": "rand",
+      "does": "Geht mit einem leeren Korb zum Nebelrand und kommt mit einem vollen zurück. Sie sieht sich dabei nicht um.",
+      "reveals": "die-ware"
+    },
+    "day": {
+      "at": "kraemer",
+      "does": "Steht hinter der Waage und schreibt. Wer kauft, wird gewogen."
+    },
+    "dusk": {
+      "at": "kraemer",
+      "does": "Rechnet das Hauptbuch nach und streicht mit dem Lineal Namen durch, langsam, als täte es ihr leid."
+    },
+    "night": {
+      "at": "haus",
+      "does": "Licht in der Kammer, lange. Man hört die Waage klicken."
+    }
+  }
+}

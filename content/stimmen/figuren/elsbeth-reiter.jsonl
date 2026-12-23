@@ -1,0 +1,15 @@
+{"id":"fig.elsbeth-reiter.001","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:elsbeth-reiter","text":"Den Zuber, den stell ich hier ab. Meinem Bruder zeigst du den Weg zu mir, und wenn eine Frau fragt, dann weck mich selber."}
+{"id":"fig.elsbeth-reiter.002","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:elsbeth-reiter","text":"Das Laken lass mir, Meister. Zu dritt sind wir damit vom Hof, für uns zwei langt jetzt die Hälfte."}
+{"id":"fig.elsbeth-reiter.003","occasion":"greeting","feeling":"*","stance":"*","villager":"bewohner:elsbeth-reiter","text":"Den Rücken, den kannst du mir ruhig zeigen. Am Kragen kenn ich dich auch so."}
+{"id":"fig.elsbeth-reiter.004","occasion":"bring_problem","feeling":"*","stance":"hiding","villager":"bewohner:elsbeth-reiter","text":"Den Anfang, den lassen wir aus. {Symptom}"}
+{"id":"fig.elsbeth-reiter.005","occasion":"describe_symptom","feeling":"*","stance":"hiding","villager":"bewohner:elsbeth-reiter","text":"Halt einmal still beim Auswringen. {Detail}"}
+{"id":"fig.elsbeth-reiter.006","occasion":"try_item","feeling":"*","stance":"*","villager":"bewohner:elsbeth-reiter","text":"Da nehm ich den Schürzenzipfel drum. Was an den Händen bleibt, das krieg ich schlecht wieder weg."}
+{"id":"fig.elsbeth-reiter.007","occasion":"side_effect","feeling":"*","stance":"*","villager":"bewohner:elsbeth-reiter","text":"{Nebenwirkung} Das, Meister, das hättest du mir vorm Waschtag sagen können."}
+{"id":"fig.elsbeth-reiter.008","occasion":"pay","feeling":"*","stance":"*","villager":"bewohner:elsbeth-reiter","text":"{Preis} kriegst du, das Ausbessern geht auf mich.","tags":["money"]}
+{"id":"fig.elsbeth-reiter.009","occasion":"gossip","feeling":"*","stance":"*","villager":"bewohner:elsbeth-reiter","text":"{Person}? Wart, den Mund voll Nadeln, da redet sich's schlecht. {Geruecht}","tags":["gossip"]}
+{"id":"fig.elsbeth-reiter.010","occasion":"hint","feeling":"*","stance":"unsure","villager":"bewohner:elsbeth-reiter","text":"Beim Spülen hat er's gesagt, da geht die Hälfte im Plätschern unter. {Hinweis}"}
+{"id":"fig.elsbeth-reiter.011","occasion":"fog_fear","feeling":"*","stance":"*","villager":"bewohner:elsbeth-reiter","text":"Den weißen Streifen da, den hab ich heut früh abgehängt. Wer hält ihn jetzt so hoch?","tags":["fog"]}
+{"id":"fig.elsbeth-reiter.012","occasion":"farewell","feeling":"*","stance":"*","villager":"bewohner:elsbeth-reiter","text":"Du gehst da drunter durch, ich heb dir die Leine."}
+{"id":"fig.elsbeth-reiter.013","occasion":"thanks","feeling":"*","stance":"*","villager":"bewohner:elsbeth-reiter","text":"Die Ärmel, die kannst du unten lassen. Heut trag ich dir das Wasser heim."}
+{"id":"fig.elsbeth-reiter.014","occasion":"not_today","feeling":"*","stance":"*","villager":"bewohner:elsbeth-reiter","text":"Mit der letzten Lauge ist für heut auch das Reden aus."}
+{"id":"fig.elsbeth-reiter.015","occasion":"fog_loss","feeling":"*","stance":"*","villager":"bewohner:elsbeth-reiter","text":"{Person}. Den Saum, den hätt ich doppelt legen sollen, wo ich doch weiß, was eine Klinge aushält.","tags":["fog"],"secret":"der-schnitt"}

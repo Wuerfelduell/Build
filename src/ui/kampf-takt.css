@@ -1,0 +1,22 @@
+/* Combat rhythm (Nebelakten-style enemy turn): announcement, blow pips, heavy ring, red master core, result screen. */
+.kampf .intent {display:flex;flex-direction:column;gap:2px}
+.kampf .intent-schlaege {color:var(--ink);font-weight:normal}
+.kampf .intent-tags {color:#e0b05f;font-weight:normal}
+.kampf .ansage {margin:0 0 2px;color:var(--danger)}
+.kampf .ansage-tags {margin:0 0 6px;color:#e0b05f;font-weight:bold}
+.schlag-pips {display:flex;gap:6px;justify-content:center;margin:4px 0}
+.schlag-pips span {width:12px;height:12px;border:2px solid var(--danger);background:transparent;transform:rotate(45deg)}
+.schlag-pips span.schwer {border-color:#e0b05f;width:16px;height:16px}
+.schlag-pips span.echo {border-style:dashed;opacity:.8}
+.schlag-pips span.abgewehrt {background:var(--accent);border-color:var(--accent)}
+.schlag-pips span.getroffen {background:var(--danger)}
+.ring-wrap.schwer .ring {border-color:#e0b05f;border-width:4px;box-shadow:0 0 12px #e0b05f88}
+.ring-wrap.schwer .ring-label {color:#e0b05f}
+.ring {transition:opacity .08s}
+.qte .meister {position:absolute;top:0;bottom:0;background:#d8483a;box-shadow:0 0 6px #d8483a}
+.timing-result.meister {color:#ff6a55}
+.fight-result .sauber {color:#2f6b3a;font-weight:bold}
+.fight-result .beute {list-style:none;padding:0;margin:4px 0 12px}
+.fight-result .beute li::before {content:"◆ ";color:var(--accent)}
+.potion-action.gefahr {border-color:#e0705f;box-shadow:inset 0 0 0 1px #e0705f55}
+.potion-action.gefahr strong::after {content:" · kommt zurück";color:#e0705f;font-weight:normal}

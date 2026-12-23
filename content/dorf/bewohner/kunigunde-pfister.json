@@ -1,0 +1,202 @@
+{
+  "tier": "core",
+  "ring": 0,
+  "name": "Kunigunde Pfister",
+  "sex": "f",
+  "age": 29,
+  "trade": "Bäckerin",
+  "home": "Backstube am Brunnenplatz, sie schläft auf dem Ofen, weil es dort warm ist und weil man von dort die Tür sieht",
+  "temperament": "soft",
+  "fog": "afraid",
+  "secrets": [
+    {
+      "id": "das-kleine-brot",
+      "text": "Formt zu jedem Schub ein kleines Brot ohne Salz und lässt es über Nacht im kalten Ofen. Morgens ist es weg und die Ofentür von innen verriegelt. Sie hat aufgehört zu fragen, wer es isst, weil das Dorf, seit sie es tut, keinen Säugling mehr verloren hat.",
+      "severity": 3,
+      "knownBy": [
+        "bewohner:agnes-ruoff"
+      ]
+    },
+    {
+      "id": "das-mehl",
+      "text": "Das Mehl kommt von der Krämerin, und niemand weiß, wo Korn wächst. Kunigunde hat einmal einen Fingernagel darin gefunden, einen ganzen, mit Erde darunter. Sie hat weitergebacken. Sie hat nichts gesagt. Das Dorf muss essen.",
+      "severity": 4,
+      "knownBy": []
+    }
+  ],
+  "standingLie": {
+    "claim": "Gutes Mehl, das. Vom Wagen, gemahlen in einer echten Mühle.",
+    "protects": "das-mehl"
+  },
+  "quirks": [
+    {
+      "text": "Riecht an jedem Kunden, bevor sie ihm Brot gibt, ganz offen, an Hals und Händen.",
+      "behaviour": "Wer an dem Tag im Nebel war, bekommt kein Brot und sie sagt es laut. Ihr Geruchssinn verrät dem Dorf, wer draußen war, auch den Meister."
+    },
+    {
+      "text": "Zählt beim Kneten bis dreihundert, und wenn sie sich verzählt, wirft sie den Teig weg.",
+      "behaviour": "Wer sie beim Kneten anspricht, verdirbt einen Teig und ihre Laune. Wer still wartet, bekommt das Stück vom Rand umsonst."
+    },
+    {
+      "text": "Drückt den Daumen in die Unterseite jedes Laibs, den einer bestellt hat. Für jedes Kind im Haus kommt ein kleiner Abdruck vom Fingerchen dazu.",
+      "behaviour": "An den Mulden unter den Broten lässt sich nachzählen, wie viele Kinder sie in einem Haus noch erwartet. Fehlt ein Abdruck, lohnt sich ein Gang zu der Familie."
+    }
+  ],
+  "voice": {
+    "syntax": "Weich, mit Verkleinerungen, mütterlich auch zu Älteren. Wird scharf und genau, wenn es um Gerüche geht.",
+    "favouriteWord": "Krume",
+    "tic": "Klopft sich Mehl von der Schürze, eine Wolke bei jedem Satz.",
+    "sampleLines": [
+      "Komm her, lass dich riechen. Nein, stillhalten.",
+      "Du riechst nach draußen, Meister. Heut kein Brot für dich. Morgen vielleicht.",
+      "Ein Brötchen ohne Salz, für die Kleinen. Frag nicht, welche Kleinen.",
+      "Ein bissel wund sind die Hände. Schau, in den Fältchen hält sich die Krume bis zum Abend.",
+      "Setz dich, Meisterchen. Der Schemel wackelt bloß, wenn man aufstehen will.",
+      "Heut ist mir ein Laib aufgeplatzt wie ein großes Maul. Den kriegt die Gerlinde.",
+      "Nasser Hund. Alter Sack. Und drunter der süße Geruch von faulen Birnen. Wo hast du die Schuhe her?",
+      "Vom Dach tropft's mir aufs Kopfkissen. Ich rück halt jede Nacht ein Stückerl weiter.",
+      "Der alte Meister hat die Krume rausgezupft und die Kruste wie ein Schüsselchen in der Hand behalten. Für den Heimweg, hat er gesagt.",
+      "Horch, wie die Laibe knistern. So redet's hier nach dem Backen, wenn alle fort sind.",
+      "Ach, dein Ärmchen ist ja ganz dünn. Ja, ich weiß, das ist der leere Ärmel. Wo steckt denn die Hand?",
+      "Zwei Laiberl gehen heut zurück ins Regal. Gestern hab ich noch gewusst, wer sie holt.",
+      "Still. Ganz nah am Kragen riechst du nach dem nassen Fell unter einer Maus. Genau da.",
+      "Für die Alten schneid ich dünn. Die beschweren sich dann über die Scheibchen und essen sechs.",
+      "Magst du noch ein Weilchen dasitzen? Vom Ofen aus seh ich die Tür so schlecht, wenn's dämmert."
+    ]
+  },
+  "voiceRules": {
+    "address": "Meister",
+    "nameStyle": "firstname",
+    "prefixes": [
+      "Ach."
+    ],
+    "suffixes": [
+      "Iss was."
+    ],
+    "affixChance": 0.1,
+    "forbiddenTags": [
+      "crude",
+      "violence"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "coin",
+      "labour",
+      "goods"
+    ],
+    "insultedBy": [],
+    "favourite": "ein Säckchen Mehl, von dem sie weiß, wo das Korn gewachsen ist",
+    "favourAsk": "Hinterm Moor soll eine Mühle stehen, die noch mahlt, obwohl keiner mehr dort ist. Sieh nach, was sie mahlt."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:ottilie-brandauer",
+      "kind": "owes",
+      "strength": 4,
+      "note": "Drei Säcke Mehl im Rückstand. Die Krämerin mahnt nie. Das ist schlimmer."
+    },
+    {
+      "to": "bewohner:walburga-imhof",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Backt ihr das Brot für den Nebelrand und nimmt nichts dafür. Sie hat Walburga einmal weinen sehen, beim Grenzstein."
+    },
+    {
+      "to": "bewohner:agnes-ruoff",
+      "kind": "loyalty",
+      "strength": 2,
+      "note": "Die Hebamme kam ins Dorf, und am selben Abend war das kleine Brot zum ersten Mal weg. Kunigunde hält das für ein gutes Zeichen."
+    },
+    {
+      "to": "bewohner:ambros-zehnder",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Ambros trägt die abgeschnittene Rinde bis hinter die Kapelle und weicht sie dort heimlich ein. Die Bäckerin wartet immer noch auf den versprochenen Schemel für die alten Leutchen."
+    },
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Gerlinde füllt den Napf der Bäckerin bis an den Rand, auch wenn am Laib eine ganze Ecke fehlt. Schimpft Kunigunde vorn über die Preise, gibt es hinten noch einen Nachschlag."
+    },
+    {
+      "to": "bewohner:jost-imhof",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Jost bringt ihr das Brennholz mit den Kerben vom Großwerden immer ganz nach oben gebunden. Das darf sie aussortieren, bevor es einer klein macht."
+    },
+    {
+      "to": "bewohner:kaspar-imhof",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Kaspar beißt den Ziegen aus Teig zuerst das fünfte Bein ab. Dann dürfen die vier übrigen einmal übers Fensterbrett spazieren, ehe sie auch dran sind."
+    },
+    {
+      "to": "bewohner:leonhard-eisele",
+      "kind": "loyalty",
+      "strength": 2,
+      "note": "Leonhard riecht bis in die Haare nach der Schmiede. Wenn in der Backstube der Riegel klemmt, ist das der liebste Geruch der Bäckerin. Er schiebt ihn mit dem kleinen Finger auf."
+    },
+    {
+      "to": "bewohner:ulrich-karg",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Der Ulrich dreht mir jeden Krümel im Sieb um. Seit ich ihm ein Schälchen hinstell, schluckt er vorm Reden erst einmal leer."
+    },
+    {
+      "to": "bewohner:hedwig-saumer",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Hedwig hat mir ein Tuch mit einem Schlitz fürs Messer gewebt. Endlich greif ich nimmer in die Schneide."
+    },
+    {
+      "to": "bewohner:dietrich-gassner",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Dietrich hebt mir die Bienchen mit einer Krume aus dem Wasser. Hinterher muss ich ihm versprechen, dass ich die Krume nicht verback."
+    }
+  ],
+  "trust": 20,
+  "patience": 6,
+  "domains": [
+    "field",
+    "house",
+    "body"
+  ],
+  "problemHonesty": "never",
+  "lore": {
+    "topics": [
+      "process",
+      "time",
+      "tag:organic",
+      "tag:salt"
+    ],
+    "distortions": [
+      "partial",
+      "true"
+    ],
+    "source": "Teig ist auch nur ein Gebräu, sagt sie. Was im Ofen geht, geht manchmal auch in der Werkstatt."
+  },
+  "routine": {
+    "dawn": {
+      "at": "backstube",
+      "does": "Öffnet den kalten Ofen, schaut hinein, nickt und macht ihn wieder zu.",
+      "reveals": "das-kleine-brot"
+    },
+    "day": {
+      "at": "backstube",
+      "does": "Verkauft Brot und riecht an jedem, der kommt."
+    },
+    "dusk": {
+      "at": "kraemer",
+      "does": "Trägt einen Sack Mehl von der Krämerin heim. Sie siebt ihn noch auf der Straße, Hand für Hand.",
+      "reveals": "das-mehl"
+    },
+    "night": {
+      "at": "backstube",
+      "does": "Schläft auf dem Ofen, das Gesicht zur Tür."
+    }
+  }
+}

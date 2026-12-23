@@ -1,0 +1,1006 @@
+[
+  {
+    "id": "brunnen-eisen",
+    "domain": "water",
+    "ring": 0,
+    "symptoms": [
+      "Der Brunnen schmeckt nach Eisen. Nach altem Eisen, wie ein Nagel, den man zu lang im Mund hatte.",
+      "Wer aus dem Brunnen trinkt, hat morgens Rost am Zahnfleisch. Ich hab's gestern an meinem Mann gesehen.",
+      "Die Eimer kommen aus dem Brunnen rauf und sind innen braun. Jeden Morgen. Ich schrubb sie jeden Abend."
+    ],
+    "details": [
+      "Die Kinder trinken das auch. Was du da reinkippst, muss man runterschlucken können, ohne dass einem was wächst.",
+      "Angefangen hat es nach dem ersten Frost. Oder nach dem Händler mit dem grünen Wagen. Eins von beiden.",
+      "Nachts, wenn man den Eimer runterlässt, zieht unten was dagegen. Nicht stark. Wie ein Kind."
+    ],
+    "needs": {
+      "anyOf": [
+        "purify",
+        "purge",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "hunger",
+        "clues": [
+          "Und nichts, wovon man Hunger kriegt. Wir haben eh zu wenig."
+        ]
+      },
+      {
+        "kind": "forbidTag",
+        "tag": "bone",
+        "clues": [
+          "Keine Knochen in meinen Brunnen. Da sind schon genug unten."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Am vierten Morgen kann der alte Bäcker nicht mehr schlucken. Er sitzt am Brunnenrand und spuckt rostrotes Wasser in den Schnee."
+    },
+    "outcomes": {
+      "purify": "Das Wasser ist klar. Ganz unten im Brunnen liegt jetzt etwas Grünes, das vorher nicht da war, und es bewegt sich nicht mehr.",
+      "purge": "Der Brunnen spuckt drei Tage lang braunen Schlamm aus, dann ist das Wasser sauber. Im Schlamm liegt eine Flasche mit einem Etikett, das keiner lesen kann.",
+      "reveal": "Im Eimer sieht man es jetzt: Am Grund des Brunnens liegt etwas Rundes, Grünes, groß wie ein Fass, und eine zerbrochene Flasche mit einem Etikett, das keiner lesen kann. Gerlinde schaut nicht hin. Ambros auch nicht."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "trades": [
+        "Wirtin der Schänke „Zum letzten Licht“",
+        "Bäckerin",
+        "Hebamme und Knochenrichterin"
+      ]
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:gerlinde-haas",
+        "secret": "das-wasser"
+      }
+    ],
+    "outcomeOther": "Das Wasser schmeckt am nächsten Morgen nach nichts, nicht nach Eisen, nicht nach Wasser. Gerlinde schöpft als Erste, trinkt, und sagt beim Absetzen leise, mehr zu sich: Dann war's wohl doch nicht der Frost."
+  },
+  {
+    "id": "das-fass-singt",
+    "domain": "water",
+    "ring": 0,
+    "symptoms": [
+      "Mein Bier gärt nicht mehr. Dafür summt das Fass, wenn keiner im Keller ist.",
+      "Aus meinem Bierfass kommt nachts eine Stimme. Sie singt ein Lied, das ich nicht kenne, auf einem Ton.",
+      "Wer von meinem Bier trinkt, summt danach den ganzen Abend, und keiner merkt's an sich selbst."
+    ],
+    "details": [
+      "Das Wasser fürs Bier kommt aus dem Brunnen. Wie immer. Woher denn sonst.",
+      "Das Summen ist lauter in Nächten, in denen der Mesner Stunden ruft, die nicht stimmen.",
+      "Ich hab ein Fass ausgekippt. Auf dem Boden lag ein grüner Bodensatz, wie Grünspan von altem Erz."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "silence",
+        "quicken"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Die Schänke summt. Das ganze Dorf summt, abends, beim Heimgehen, dasselbe Lied. Gerlinde schreibt jeden Abend auf, wer am lautesten summt."
+    },
+    "outcomes": {
+      "purge": "Das Fass speit grünen Schaum, die ganze Nacht lang, und dann gärt das Bier wieder. Gerlinde kippt den Schaum in den Bach, nicht in den Brunnen. Sie weiß, warum.",
+      "silence": "Das Fass schweigt, das Bier schmeckt wie immer. Nur wer es trinkt, wird still für den Abend, ganz still. Die Schänke ist jetzt der ruhigste Ort im Dorf, und der vollste.",
+      "quicken": "Das Bier gärt so stark, dass das Fass platzt. Im Keller schwimmt etwas Grünes, Kleines, Glockenförmiges. Gerlinde wirft es in den Nebel, bevor jemand fragt."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "der-gruene-wagen",
+    "domain": "water",
+    "ring": 3,
+    "after": [
+      "brunnen-eisen",
+      "die-glocke-im-brunnen"
+    ],
+    "symptoms": [
+      "Ich hab den grünen Wagen gesehen. Draußen, im dritten Ring, vom Glockenstuhl aus. Er steht still, und aus ihm tropft es.",
+      "Seit gestern schmeckt das Bier wieder nach Eisen, wie damals. Irgendwo da draußen ist noch mehr von dem Zeug.",
+      "Der Händler mit dem grünen Wagen ist zurück. Nicht er. Sein Wagen. Ohne Pferd."
+    ],
+    "details": [
+      "Er hat das Zeug nie selbst angefasst. Nur mit Handschuhen, und die Handschuhe hat er hinterher verbrannt.",
+      "Unter dem Wagen ist die Erde grün, wie Grünspan, und der Grünspan wandert, jeden Tag ein Stück zum Dorf hin.",
+      "Ottilie wird blass, wenn man den Wagen erwähnt. Frag sie nicht. Oder doch. Aber nicht von mir."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "seal",
+        "purify"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Nichts Flüssiges an den Wagen. Was da drin ist, verträgt sich mit Wasser, und genau das ist das Problem."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "wreck",
+      "name": "der grüne Wagen",
+      "nameTo": "zum grünen Wagen",
+      "nameAt": "am grünen Wagen",
+      "ring": 3,
+      "task": "retrieve_object",
+      "goal": "Am grünen Wagen die Kiste unter dem Kutschbock holen und das Gefertigte dort lassen, wo es tropft.",
+      "directions": [
+        "Den grünen Spuren nach. Wo das Gras grün ist und die Bäume nicht, da lang.",
+        "Der Wagen steht schief, mit einem Rad im Graben. Die Deichsel zeigt auf Letzthof. Das tat sie im Herbst auch."
+      ],
+      "atDestination": "Der Wagen ist voll Flaschen, alle mit demselben Etikett, das keiner lesen kann. Auf dem Kutschbock liegen zwei Handschuhe, gefüllt mit Erde, so gefaltet, als hielten sie noch Zügel. In der Kiste unter dem Bock: ein Hauptbuch, und in der Schrift von Ottilie Brandauer steht darin „für Lorenz, damit er heimkommt“."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Der Grünspan erreicht den Brunnen. Das Wasser schmeckt nicht mehr nach Eisen, sondern nach nichts, und wer davon trinkt, vergisst für einen Tag, wie er heißt."
+    },
+    "outcomes": {
+      "purge": "Der Wagen speit grünen Schaum, die Flaschen springen, einer nach der anderen. Als du heimkommst, sitzt Ottilie vor ihrem Laden und weint, und Gerlinde sitzt daneben. Sie reden zum ersten Mal miteinander.",
+      "seal": "Der Wagen ist zu, eine Kruste über allem, auch über den Handschuhen. Das Bier schmeckt wieder nach Bier. Ottilie stellt das Hauptbuch auf ihr oberstes Regal und sagt nichts dazu.",
+      "purify": "Das Grün wird klar und das Zeug in den Flaschen wird zu Wasser, nur Wasser. Gerlinde kauft Ottilie die letzte Flasche ab, für viel Geld, und kippt sie vor der Kapelle aus. Ambros dankt ihr nicht, aber er grüßt sie."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 4
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:ottilie-brandauer",
+        "secret": "der-gruene-wagen"
+      }
+    ],
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    },
+    "outcomeOther": "Der Wagen hört auf zu tropfen. Als du das Hauptbuch auf Ottilies Waage legst, wiegt es nichts. Sie liest den Namen darin und sagt: Lorenz. Er hat immer Handschuhe getragen. Ich hab sie ihm gestrickt."
+  },
+  {
+    "id": "das-ruder-in-der-muehle",
+    "domain": "water",
+    "ring": 1,
+    "symptoms": [
+      "Mein Ruder hängt in der ersoffenen Mühle an der Wand. Ich hab's da nicht hingehängt.",
+      "Ich rudere jeden Abend mit einem Ruder. Mit einem. Das zweite ist in der Mühle. Ohne zweites komm ich nicht ans andere Ufer.",
+      "Klopf, klopf. In der ersoffenen Mühle rudert einer, nachts. Mit meinem Ruder. Ich hör's am Takt."
+    ],
+    "details": [
+      "Neben dem Ruder steht eine Bank. Eine hintere Bank. Rühr sie nicht an. Wer auf ihr sitzt, sitzt hinten.",
+      "Die Mühle hat gemahlen, solange der Fluss da war. Jetzt dreht sich das Rad trotzdem. Was es treibt, will ich nicht wissen.",
+      "Wenn ich das Ruder hab, kann ich den Fahrgast übersetzen. Dann sitzt er nicht mehr hinten. Dann kann ich schlafen."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "repel",
+        "silence"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Abends, wenn ich rudere. Da hat er keine Zeit für dich. Da rudert er mit."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "mill",
+      "name": "die ersoffene Mühle",
+      "nameTo": "zur ersoffenen Mühle",
+      "nameAt": "in der ersoffenen Mühle",
+      "ring": 1,
+      "task": "retrieve_object",
+      "goal": "In der ersoffenen Mühle Wendelins Ruder von der Wand holen. Die Bank daneben nicht anrühren.",
+      "directions": [
+        "Dem trockenen Flussbett nach, nach Norden. Wo die Steine nass sind, obwohl es nicht regnet, bist du richtig.",
+        "Das Mühlrad dreht sich. Geh nicht unter dem Rad durch, geh drumherum, auf der Seite, wo das Moos wächst."
+      ],
+      "atDestination": "Das Rad dreht sich in einem Fluss, den es nicht gibt, und tropft. Drinnen hängt ein Ruder an der Wand, nass. Davor steht eine Bank, und auf der Bank liegen zwei Münzen, auf denen Augen gemalt sind."
+    },
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Wendelin rudert jetzt die ganze Nacht, mit einem Ruder, im Kreis. Er redet mit niemandem mehr, auch nicht gegen Fährgeld."
+    },
+    "outcomes": {
+      "ward": "Das Ruder ist leicht und trocken, als es Wendelin in die Hand fällt. Er rudert in dieser Nacht mit zwei Rudern, und der Kahn bewegt sich ein Stück, auf dem Gras, nach Norden.",
+      "repel": "Das Ruder kommt mit, die Bank bleibt. Wendelin schläft in dieser Nacht im Freien, neben dem Kahn, nicht darin. Er sagt, hinten ist jetzt Platz für zwei.",
+      "silence": "In der Mühle rudert keiner mehr. Wendelin hängt das Ruder über seinen Kahn und fasst es nie an. Er sagt, er braucht es noch. Für einmal."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 6
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  },
+  {
+    "id": "der-spuelzuber",
+    "domain": "water",
+    "ring": 0,
+    "symptoms": [
+      "Ich hör beim Spülen, was gestern an Tisch vier geredet wurde.",
+      "Was einer in den Krug murmelt, plappert mir der Zuber nach.",
+      "Bei mir stehen sie Schlange zum Abwaschen. Jeder will im Wasser hören, was der Nachbar gesagt hat."
+    ],
+    "details": [
+      "Die Stimmen hängen unten im Schaum. Schöpft man ihn ab, ist Ruh.",
+      "Der neue Zuber war ein Beichtstuhl. Jost hat mir die Bretter billig gelassen.",
+      "Gestern hab ich was gehört, das hab ich bloß aufgeschrieben."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "purify",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Gerlinde nimmt den Zuber aus der Küche. Wer wissen will, was über ihn geredet wird, zahlt jetzt an der Kellertreppe."
+    },
+    "outcomes": {
+      "silence": "Das Gerede verstummt. Zum ersten Mal hört Gerlinde, wie deutlich man durch die Wand vom Hinterzimmer jedes Wort versteht.",
+      "purify": "Die Seifenblasen platzen, jede mit einem letzten Wort. Bei „gestohlen“ wenden sich drei Gäste gleichzeitig zur Tür.",
+      "ward": "Der Schaum schweigt, solange Gerlinde die Hände im Wasser hat. Jetzt wäscht sie selber ab. Ihre Gäste trocknen auffallend langsam.",
+      "reveal": "Am Boden des Zubers sieht man ein Ohr aus Holz. Jost hobelt es ab und gibt es der Wirtin. Die steckt es ein."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "der-schiefregen",
+    "domain": "water",
+    "ring": 0,
+    "symptoms": [
+      "Mein Regen fällt seit gestern von unten.",
+      "Unter meinem Kahn regnet's aus dem Boden.",
+      "Ich fang Regen in umgedrehten Eimern. Am Nordzaun."
+    ],
+    "details": [
+      "Im Boden steckt ein Stück Dachrinne.",
+      "Stopf ich Gras hinein, bleibt's trocken.",
+      "Die Tropfen hängen nachher oben am Himmel. Grau."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "reveal",
+        "repel"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Eine graue Decke sinkt über den Nordzaun. Wendelin steckt sein Ruder senkrecht hinein und lässt los. Es bleibt stehen."
+    },
+    "outcomes": {
+      "seal": "Der letzte Tropfen sitzt wie ein Pfropfen im Rohr. Wendelin setzt den Eimer drauf. Von Zeit zu Zeit hüpft er.",
+      "reveal": "Unter der Rinne liegt ein Dach verkehrt im Boden. Wendelin nimmt eine Schindel heraus. Der Regen läuft endlich ab, unten in eine Stube.",
+      "repel": "Der Regen weicht dem Kahn aus und fällt außen herum. Im trockenen Fleck wächst Gras in der Form eines Boots."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  },
+  {
+    "id": "das-durstige-tuch",
+    "domain": "water",
+    "ring": 0,
+    "symptoms": [
+      "Mein Schankfetzen säuft mir den Gästen die Krüge leer, quer über den Tisch.",
+      "Ich häng den Lappen auf, und das Wasser steigt aus dem Eimer hinterher.",
+      "Seit mir das Spültuch in den Brunnen gefallen ist, muss ich den Gästen den Krug zuhalten."
+    ],
+    "details": [
+      "Die Fransen richten sich auf wie Schnurrhaare.",
+      "Im Saum steckt ein Stück Brunnenschnur. Ich hab halt zum Flicken genommen, was da war.",
+      "Wring ich ihn aus, kommt bloß ein Fingerhut voll. Wohin mit dem Rest, frag ich dich."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "ward",
+        "bind"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Die Gäste trinken auf der Gasse. Gerlinde hängt den Lappen über ein Loch im Dach und spart sich den Eimer."
+    },
+    "outcomes": {
+      "sever": "Die Fransen kriechen davon. Den Rest kann Gerlinde wieder zum Wischen nehmen. Am Brunnen trägt das Seil eine kleine Quaste.",
+      "ward": "In den Krügen bleibt das Bier. Nur verschüttete Tropfen flitzen noch zum Tuch. Gerlinde kippt einen um, bloß um es zu zeigen.",
+      "bind": "Das Tuch saugt sich am eigenen Eimer fest. Der Schanktisch klebt, aber die Gäste kriegen wieder ein volles Maß."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "die-eisnaht",
+    "domain": "water",
+    "ring": 0,
+    "symptoms": [
+      "Mein Eimer kommt halb zugefroren hoch. Senkrecht.",
+      "Mir friert ein Brett ins Brunnenwasser. Mitten durch.",
+      "Beim Schöpfen schneid ich mich am Wasser. Eisscharf."
+    ],
+    "details": [
+      "Die Kante sitzt unter der losen Rolle.",
+      "Dreh ich das Rad zurück, bricht das Eis.",
+      "Gestern war ein Hemdzipfel eingefroren. Mein eigener."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Bei Tagesanbruch steht die Kante blank. Dann zugreifen."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Beim Schöpfen rutscht Wendelin ab. Die Eisplatte schneidet ihm die Handfläche auf. Er kann die Finger nur noch einzeln vom Eimer lösen.",
+      "hurt": ["bewohner:wendelin-faehr"]
+    },
+    "outcomes": {
+      "mend": "Die Rolle läuft rund. Aus dem Wasser schmilzt eine Reihe Holzsplitter, genau lang genug für den fehlenden Speichenarm.",
+      "reveal": "Eine dünne Säge läuft im Schacht mit dem Seil. Wendelin hängt sie aus. Am Griff sind noch fünf Finger aus Eis.",
+      "ward": "Das Eis hört eine Handbreit vor dem Eimer auf. Jetzt zieht man mit jedem Eimer einen hohlen Eimer aus Eis herauf."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  },
+  {
+    "id": "fettaugen",
+    "domain": "water",
+    "ring": 0,
+    "symptoms": [
+      "Bei mir schaut die Suppe den Gästen nach. Jedes Fettaug für sich.",
+      "Ich rühr die Brühe um und dreißig kleine Augen gehen zu. Heb ich den Löffel, gehen sie auf.",
+      "Ich kann den Suppentopf nicht mehr aufdecken, ohne dass mir was aus der Brühe zublinzelt."
+    ],
+    "details": [
+      "Im selben Wasser ohne Schmalz siehst du bloß die Wimpern.",
+      "Der erste, dem sie nachgeschaut hat, war der Fremde mit der leeren Augenhöhle.",
+      "Stell ich den Topf ans Fenster, drehen sich alle zum Weg. Da kommt aber keiner."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "reveal",
+        "calm",
+        "lure"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Ein Blinder steht mit einem Löffel vor der Schänke. Auf Gerlindes Frage, was er will, zeigt er auf seine Augen und dann auf den Topf."
+    },
+    "outcomes": {
+      "purge": "Ein letzter Schwall spritzt unter die Tür. Die Brühe ist mager. Draußen verfolgen dreißig kleine Pfützen den Heimweg der Gäste.",
+      "reveal": "Im Topf schwimmt eine gläserne Linse, dünn wie eine Zwiebelschale. Gerlinde fischt sie heraus. Durchs Glas sieht sie alle Gäste von unten.",
+      "calm": "Die Augen schlafen ein. Gerlinde schöpft leise aus und verbietet das Schlürfen. Der erste Gast, der schnarcht, kriegt Hausverbot.",
+      "lure": "Ein einziger Tropfen Brühe am Fenstersims genügt. Die Augen schwimmen nach draußen und versammeln sich in der Regenrinne. Dort gibt es mehr zu sehen."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "der-zweite-abwasch",
+    "domain": "water",
+    "ring": 1,
+    "after": [
+      "der-spuelzuber"
+    ],
+    "symptoms": [
+      "Die Brüder wollen das Holz vom Beichtstuhl zurück. In meinem Spülwasser schwimmen jetzt lauter kleine Bußzettel.",
+      "Seit der Geschichte mit dem Zuber steht mir jeden Morgen eine Sünde auf dem Spülwasser. Heut war's meine.",
+      "Ich brauch bloß den alten Zuber zu kippen, schon klebt mir ein nasser Beichtzettel an der Schürze."
+    ],
+    "details": [
+      "Auf den Zetteln ist ein Krug mit zwei Henkeln. So einen haben die Brüder draußen am Ziehbrunnen gehabt.",
+      "Nur auf dem ersten Blatt steht kein Name. Es ist aber meine Schrift.",
+      "Ein Tropfen vom Seifenwasser hat ein Wort weggefressen. Grad das teuerste."
+    ],
+    "needs": {
+      "anyOf": [
+        "purify",
+        "seal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "well",
+      "name": "der Brüderbrunnen",
+      "nameTo": "zum Brüderbrunnen",
+      "nameAt": "am Brüderbrunnen",
+      "ring": 1,
+      "task": "fetch_material",
+      "materialTag": "ash",
+      "goal": "Aus der Pfanne am Brüderbrunnen eine Handvoll Asche vom verbrannten Papier holen.",
+      "directions": [
+        "Beim Birnbaum mit den zwei Stämmen rechts am Hang bleiben.",
+        "Hinter der eingefallenen Waschküche steht die Winde mit dem Krug oben drauf."
+      ],
+      "atDestination": "Der Eimer kommt von selbst herauf, voller trockener Zettel. Einer nach dem anderen fällt in die glühende Pfanne. Auf dem letzten steht, dass du den ersten gelesen hast."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Gerlinde liest die Zettel vor dem Frühstück laut vor. Ihren eigenen hat sie vorher auf der Zunge zergehen lassen."
+    },
+    "outcomes": {
+      "purify": "Die Schrift löst sich im Wasser. Gerlinde schöpft die Tinte ab und schreibt damit drei Seiten voll, ehe sie dünn wird.",
+      "seal": "Die Zettel kleben als feste Schicht am Zuberboden. Gerlinde stellt einen zweiten Boden darüber. Beim Scheuern spart sie die Mitte aus.",
+      "ward": "Im Zuber bleibt das Wasser blank. Am Brüderbrunnen hängt ein Zettel mit Gerlindes Namen. Darunter steht in kleinerer Schrift „ortsabwesend“."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "das-hochwasser-am-steg",
+    "domain": "water",
+    "ring": 1,
+    "symptoms": [
+      "Mein Kahn hebt sich. Der Steg draußen sinkt.",
+      "Die Flut steht bei mir im Gras. Drüben hängt der Steg in der Luft.",
+      "Ich mess am Kahn zwei Spannen Wasser. Am alten Steg fehlen genau zwei."
+    ],
+    "details": [
+      "Der Steg hängt an meinem alten Tau.",
+      "Löse ich's hier, zieht dort einer an.",
+      "Gestern schwamm schon die unterste Zaunlatte."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "anchor",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Bei Abendflut spannt sich das Tau. Früher nicht."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "bridge",
+      "name": "der Kälbersteg",
+      "nameTo": "zum Kälbersteg",
+      "nameAt": "am Kälbersteg",
+      "ring": 1,
+      "task": "place_item",
+      "goal": "Das Gefertigte an den unteren Ring des Stegpfahls setzen.",
+      "directions": [
+        "Folge den Weidenkörben im trockenen Bachbett.",
+        "Hinterm zerbrochenen Salzleckstein ragt der Steg heraus."
+      ],
+      "atDestination": "Am unteren Ring hängt der ganze Bach in einer Schlaufe. Darin schwimmt ein Kalb auf der Stelle. Es ist schon so lange hier, dass ihm Hörner gewachsen sind."
+    },
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Das Wasser hebt die erste Kate aus dem Lehm. Am Morgen sitzt ein Hahn auf dem First, weit draußen vor dem Steg."
+    },
+    "outcomes": {
+      "sever": "Das Tau schnellt aus dem Ring und der Bach fällt zurück ins Bett. Das Kalb steht am Ufer. Wendelin nennt es beim Namen.",
+      "anchor": "Der Pfahl sitzt wieder im Grund. Das Wasser sinkt unter den Kahn. An der Bordwand zeigt ein nasser Streifen, wie knapp es war.",
+      "ward": "Die Flut macht vor dem Zaun kehrt. Auf dem Rückweg nimmt sie das Tau mit. Wendelin steht noch lange mit der offenen Hand im Gras."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  },
+  {
+    "id": "das-wasser-im-sieb",
+    "domain": "water",
+    "ring": 1,
+    "symptoms": [
+      "Im Sieb von der verlassenen Küche bleibt mir das Wasser stehen. Die Erbsen fallen durch.",
+      "Ich hol das Sieb hoch, hab alle Löcher voll Brühe und den ganzen Fisch im Abwasch.",
+      "Aus dem Randhof hab ich mir ein Sieb geholt, jetzt muss ich die Suppe mit der Gabel essen."
+    ],
+    "details": [
+      "Ein Loch hat die Form von einem Mund. Da passt der größte Knödel durch.",
+      "Die Köchin vom Randhof hat jedem das Dicke gegeben und vom Dünnen selber gelebt.",
+      "Wenn ich sie beim Vornamen nenn, läuft ein Löffel voll ab."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "calm",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Gerlinde macht aus dem Sieb eine Schöpfkelle. Die Gäste angeln ihre Einlage aus dem Topf."
+    },
+    "outcomes": {
+      "open": "Mit einem Seufzer läuft das Sieb ab. Ein einziger Knödel hängt noch im Mund. Gerlinde lässt ihn der Köchin.",
+      "calm": "Die kleinen Löcher lassen wieder Brühe durch. Das große verlangt vor jedem Essen einen Kostlöffel. Gerlinde kostet mit.",
+      "reveal": "Ein Haargeflecht spannt sich über das Drahtgewebe. Gerlinde rollt es auf. Der Zopf reicht von der Küche bis zum leeren Hof."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "der-tau-am-strick",
+    "domain": "water",
+    "ring": 1,
+    "symptoms": [
+      "Am Weidezaun hängt mein Strick voll Tau. Jeder Tropfen zieht mich ein Stück hinaus.",
+      "Ich bleib am Randhof mit der Hand kleben. Am nassen Seil. Auch von hier aus.",
+      "Am Randhof fällt Tau. Mich zieht's nordwärts. Schau meine Sohlen an. Schon blank."
+    ],
+    "details": [
+      "Der Strick hat mir mal das Leben gerettet.",
+      "Am andern Ende hing damals ein Knecht.",
+      "Den Knoten krieg ich trocken auf. Nass nicht."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Früh hängt der Tau dran. Dann geht's los."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Eine glatte Spur führt bis zum Weidezaun. Wendelins Schuhe stehen davor. Aus dem Strick tropft es noch einen ganzen Tag lang.",
+      "gone": ["bewohner:wendelin-faehr"]
+    },
+    "outcomes": {
+      "purge": "Das Seil schwitzt ein letztes Mal. Im Gras liegt ein Häufchen Flusssand mit den Abdrücken zweier Knie. Wendelin steht wieder sicher.",
+      "sever": "Ein Strang dreht sich aus dem Tau. Wendelin nimmt ihn um die Hüfte und geht heim. Der Rest zieht weiter nach Norden.",
+      "ward": "Die Tropfen rollen um Wendelins Füße herum. Er setzt sich freiwillig an den Zaun. Bis Mittag erzählt er dem Knecht, was er versäumt hat."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  },
+  {
+    "id": "der-atem-im-moor",
+    "domain": "water",
+    "ring": 2,
+    "symptoms": [
+      "Mein Trinkwasser hebt und senkt sich. Im Moor atmet einer mit.",
+      "Draußen holt das Moor Luft. Mir läuft der Becher über.",
+      "Ich hör das Moor schnaufen. Mein Wasser schwappt im selben Takt."
+    ],
+    "details": [
+      "Am Grund vom Becher liegt Torf.",
+      "Die lange Pause kommt nach sieben Atemzügen.",
+      "Damals hab ich das Moorloch mit Schilf zugedeckt."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "seal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "bog",
+      "name": "das schnaufende Moorloch",
+      "nameTo": "zum schnaufenden Moorloch",
+      "nameAt": "am schnaufenden Moorloch",
+      "ring": 2,
+      "task": "witness",
+      "goal": "Beim achten Atemzug ins Moorloch sehen und feststellen, was unter der Schilfmatte liegt.",
+      "directions": [
+        "Geh zwischen den beiden umgekippten Torfkarren durch.",
+        "Hinter der Pechbirke federn drei Bohlen. Da ist's."
+      ],
+      "atDestination": "Die Schilfmatte hebt sich. Im schwarzen Wasser liegt ein Dorf mit den Dächern nach unten. Aus jedem Kamin steigt eine Blase. Die letzte platzt erst, als du wieder Luft holst."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Beim achten Zug quillt Nebel aus jedem Krug im Dorf. Wendelin dreht seinen um. Er rutscht schnaufend über den Tisch."
+    },
+    "outcomes": {
+      "calm": "Die Atemzüge werden flach. Wendelin kann wieder trinken. Vor jedem achten Schluck setzt er ab und wartet höflich.",
+      "seal": "Die Matte sinkt auf den letzten Kamin. Aus dem stillen Becher fischt Wendelin einen winzigen rußigen Wetterhahn.",
+      "ward": "Das Wasser im Dorf liegt ruhig. Am Rand atmet der ganze Graben weiter. Wendelin bringt ihm früh einen Schluck vorbei."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  },
+  {
+    "id": "der-fisch-im-krug",
+    "domain": "water",
+    "ring": 2,
+    "symptoms": [
+      "Ich gieß aus dem Krug vom versunkenen Dorf eine Forelle ins Glas. Aus dem nächsten Glas kommt der Schwanz.",
+      "Wenn ich das Wasser auf sechs Becher teil, schwimmt mir derselbe Fisch durch alle sechs.",
+      "Der Fisch in meinem Krug wird länger, sobald einer nachschenkt. Der Kopf ist schon am andern Tisch."
+    ],
+    "details": [
+      "Im Bauch vom Fisch seh ich die Münze, die ich beim Spülen verloren hab.",
+      "Auf dem Henkel ist ein Fischer eingeritzt. Dem fehlt die Angelschnur.",
+      "Stell ich die Becher der Reihe nach, findet er den Rückweg. Die Gäste tauschen dauernd."
+    ],
+    "needs": {
+      "anyOf": [
+        "lure",
+        "bind",
+        "purify"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Gerlinde nummeriert die Becher. Wer einen umstellt, zahlt für den Fisch. Gefangen hat ihn noch keiner."
+    },
+    "outcomes": {
+      "lure": "Die Forelle folgt dem blanken Löffel in einen Bottich. Im letzten Glas bleibt die Münze. Der Fisch verlangt sie mit offenem Maul zurück.",
+      "bind": "Der Fisch schwimmt jetzt rund um den Bauch des Kruges, blau in der Glasur. Beim Einschenken muss Gerlinde ihm noch ausweichen.",
+      "purify": "Die Forelle wird klares Wasser. Auf dem Boden jedes Bechers liegt eine Schuppe aus Silber. Gerlinde deckt für zwölf nach."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "das-geschworene-wasser",
+    "domain": "water",
+    "ring": 3,
+    "symptoms": [
+      "Seit der Schreiber bei mir wohnt, muss mein Wasser vor jedem Einschenken schwören. Sonst bleibt es kopfüber im Krug.",
+      "Ich kipp den Krug um und hör eine Stimme fragen, ob ich die Wahrheit sag. Kein Tropfen kommt.",
+      "Ich hab beim Wasserholen gelogen. Jetzt hängt mir das Wasser als dicker Klumpen am Ausguss, bis ich's widerruf."
+    ],
+    "details": [
+      "Bier geht durch. Der Herr Schreiber hält Bier für befangen.",
+      "Unten im Ton hat er mit der Feder einen Kreis gezogen. Aus Langeweile, sagt er.",
+      "Als ich die wirkliche Zeche genannt hab, ist ein Tropfen gefallen. Die war niedriger."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "silence",
+        "purify",
+        "ward"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Gerlinde setzt die Krüge leer auf den Tisch. Wer trinken will, muss vor allen sagen, was er der Wirtin schuldet. Du kommst zuerst dran."
+    },
+    "outcomes": {
+      "open": "Der Ton springt am Kreis, das Wasser fließt. Gerlinde hält einen Becher darunter. Der fragt nur noch, ob es wirklich dabei bleibt.",
+      "silence": "Die Stimme schweigt. Gerlinde schenkt ein, ohne zu schwören. Hieronymus vermerkt am Rand, das Wasser habe die Aussage verweigert.",
+      "purify": "Die Tinte schwimmt als schwarzer Ring obenauf. Gerlinde schöpft ihn ab und legt ihn dem Schreiber auf den Teller. Er schneidet ihn zum Frühstück an.",
+      "ward": "Sobald Gerlinde die Hand um den Henkel legt, läuft das Wasser frei. Hieronymus muss sie für jeden Schluck rufen. Sie schreibt jeden Gang einzeln an."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "das-letzte-ufer",
+    "domain": "water",
+    "ring": 3,
+    "symptoms": [
+      "Ich hab beim Schöpfen das Ufer abgerissen. Es hängt am Eimer.",
+      "Mein Eimer hat einen Strand. Draußen fehlt er.",
+      "Ich trag das Ufer heim. Das Wasser folgt."
+    ],
+    "details": [
+      "Auf dem Sand steht ein Grenzpfahl.",
+      "Vom Gericht aus sieht man jetzt hierher.",
+      "Schütte ich aus, wird der Strand länger."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "repel",
+        "ward"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Nachts ist Ebbe. Da liegt der Pfahl frei."
+        ]
+      }
+    ],
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Wendelin setzt den Eimer ab. Der Sand läuft bis zum Brunnen. Über die neue Landzunge kommt der Nebel trockenen Fußes herein."
+    },
+    "outcomes": {
+      "anchor": "Der Pfahl sitzt wieder draußen. Wendelin hat Sand in den Schuhen. Er schüttet ihn in einen Beutel und näht ihn zu.",
+      "repel": "Die Brandung läuft mit dem Sand rückwärts zum Gericht. Die unterste Stufe ist noch lange nass. Wendelin erklärt sie zum Anleger.",
+      "ward": "Das Ufer endet am Eimerrand. Im Henkel nistet eine Möwe. Wendelin gibt ihr jeden Morgen einen Teil seines Brotes."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  },
+  {
+    "id": "der-fleck-zieht-um",
+    "domain": "water",
+    "ring": 1,
+    "symptoms": [
+      "Den Fleck, den hab ich dem Holzfäller aus dem Hemd gerieben. Jetzt sitzt er auf meinem Unterarm und will zum Ellbogen.",
+      "Das Hemd, das ist sauber. Ich bin's nicht mehr. Der Weinfleck geht mir den Arm hinauf, jeden Tag um einen Knopf weiter.",
+      "Rausgegangen ist der Fleck schon. Nur hat er sich gleich was Neues zum Sitzen gesucht, und das bin ich."
+    ],
+    "details": [
+      "Wenn ich die Hand ins Wasser halte, schwimmt er obenauf und wartet, bis ich fertig bin.",
+      "Gestern, da hab ich ihn an ein Handtuch abgegeben. In der Früh lag das Handtuch auf meinem Gesicht.",
+      "Der riecht nach keinem Wein. Der riecht nach dem, der das Hemd vorher angehabt hat."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "sever",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "ash",
+        "clues": [
+          "Mit Asche, da hab ich's schon versucht. Von der wird er satt und breit."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Der Fleck hat Elsbeths Hals erreicht. Sie trägt jetzt einen Kragen, auch beim Waschen, und wer ihr nahe kommt, riecht einen fremden Mann.",
+      "hurt": ["bewohner:elsbeth-reiter"]
+    },
+    "outcomes": {
+      "purge": "Der Fleck läuft Elsbeth über das Handgelenk in den Zuber und bleibt dort als Haut auf dem Wasser. Sie schöpft ihn ab und hängt ihn zum Trocknen. Als Putzlumpen taugt er.",
+      "sever": "Er löst sich am Rand und fällt ihr vom Arm wie nasses Laub. Darunter ist die Haut so weiß, dass sie seither im Dunkeln weiß, wo ihre Hand ist.",
+      "reveal": "Im Fleck steht eine Hemdgröße. Sie passt nicht zu Jost, eher zu zweien von ihm. Elsbeth näht den Kragen enger, da wird der Arm blass und still.",
+      "ward": "Der Fleck kommt bis zum Ellbogen und dreht um. Er sitzt jetzt auf dem Waschbrett. Elsbeth rubbelt jeden Morgen einmal darüber, damit er nicht auf Gedanken kommt."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:elsbeth-reiter"
+      ]
+    }
+  },
+  {
+    "id": "die-pfuetze-unter-dem-gesellen",
+    "domain": "water",
+    "ring": 2,
+    "symptoms": [
+      "Wo ich steh, wird's nass. Um meine Stiefel, Meister: In der Pfütze siehst du ein Dach, und hier drin ist gar kein Dach nass.",
+      "Ich setz einen Pfennig, dass du unter mir gleich ein Mühlrad siehst. Schau in die Lache. Siehst du's? Her mit dem Pfennig.",
+      "Seit ich zum letzten Mal unten war, geht das Wasser mit mir mit. Im Karren steht's mir nachts bis an die Knie."
+    ],
+    "details": [
+      "In der Pfütze ist Licht an. Bei uns in der Mühle war das Fenster nie so hell.",
+      "Ich hab einen Kiesel reingeworfen. Er ist lang gefallen, dann hat's auf ein Blech geschlagen.",
+      "Die Haas will Bodengeld von mir, weil ihr die Dielen aufquellen. Die Dielen riechen nach Mehl."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "repel",
+        "ward",
+        "anchor"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Bloß nichts Flüssiges. Nass bin ich selber, da halt ich jede Wette."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Ulrich ist beim Einschlafen in seine eigene Pfütze gerutscht. Man hat ihn an den Haaren wieder herausgezogen. Er war weiß von oben bis unten, vom Mehl.",
+      "hurt": ["bewohner:ulrich-karg"]
+    },
+    "outcomes": {
+      "seal": "Die Pfütze zieht sich zu wie ein Auge. Ulrich stampft dreimal auf, es klingt hohl. Er wettet mit keinem darüber, was darunter ist.",
+      "repel": "Das Wasser läuft vor ihm davon, in jede Ecke, unter jede Tür. Im Brunnen geht er seither auf Nummer sicher und schickt andere.",
+      "ward": "Um seine Stiefel bleibt ein trockener Rand. Dahinter glänzt es noch, wenn er lang steht. Also steht er nicht mehr lang.",
+      "anchor": "Die Pfütze bleibt, wo sie zuletzt war, mitten in der Schänke. Gerlinde hat einen Stuhl daneben gestellt und nimmt Eintritt. Ab und zu sieht man unten einen gehen."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ulrich-karg"
+      ]
+    }
+  }
+]

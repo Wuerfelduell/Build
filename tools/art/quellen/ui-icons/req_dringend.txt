@@ -1,0 +1,17 @@
+# req_dringend 16x16
+................
+..kkkkkkkkkk....
+..kwwwwwwwFkk...
+..kwwwwwwwFFkk..
+..kwwwRppRFFFk..
+..kwwwRppRwwFk..
+..kwwwRppRwwFk..
+..kwwwwppwwwFk..
+..kwwwwppwwwFk..
+..kwwwwwwwwwFk..
+..kwwwwRRwwwFk..
+..kwwwwppwwwFk..
+..kwwwwwwwwwFk..
+..kFFFFFFFFFFk..
+..kkkkkkkkkkkk..
+................

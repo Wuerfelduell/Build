@@ -1,0 +1,17 @@
+# moebel_bett 32x16
+................................
+..kkkk..........................
+.koooBkkkkk.....................
+.kBBBBkhhhhkkkkkkkkkkkkkkk......
+.kBBBBhhhhhMMMmmmmmmmmmmmmk.....
+.kBBohhhhhhMMMmmmmmmmmmmmmBkkk..
+.kBBBBhhhhhMMMmmmmmmmmmmmmBooBk.
+.kBBBBBhhhhMMMmmmmmmmmmmmmBBBBk.
+.kBBBBBBBBBMMMmmmmmmmmmmmmBBBBk.
+.kBBBBBBBBBMMMllllllllllllBBBBk.
+.kBBBBBBBBBlllllllllllllllBBBBk.
+.kBBBBBBBBBBBBBBBBBBBBBBBBBBBBk.
+.kBBBBkkkkkkkkkkkkkkkkkkkkBBBBk.
+.kBBBBk..................kBBBBk.
+..kkkk....................kkkk..
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn

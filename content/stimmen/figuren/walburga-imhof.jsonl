@@ -1,0 +1,14 @@
+{"id": "fig.walburga-imhof.001", "occasion": "greeting", "feeling": "*", "stance": "*", "text": "Morgen. Das ist Jost. Jost, das ist der Meister. So. Jetzt kennt ihr euch.", "villager": "bewohner:walburga-imhof", "secret": "der-mann"}
+{"id": "fig.walburga-imhof.002", "occasion": "try_item", "feeling": "*", "stance": "*", "text": "{Ding}. Riecht's nach Eisen? Halt still, ich riech selbst. Gut. Kein Eisen.", "villager": "bewohner:walburga-imhof"}
+{"id": "fig.walburga-imhof.003", "occasion": "thanks", "feeling": "*", "stance": "*", "text": "Es geht. Ich sag nicht danke, ich bring dir Rüben. Das ist mehr wert.", "villager": "bewohner:walburga-imhof"}
+{"id": "fig.walburga-imhof.004", "occasion": "fog_fear", "feeling": "*", "stance": "*", "text": "Heut lag das Brot noch da, am Stein. Ganz. Das war früher nie so.", "villager": "bewohner:walburga-imhof", "secret": "das-halbe-brot"}
+{"id":"fig.walburga-imhof.005","occasion":"greeting","feeling":"anger","stance":"*","villager":"bewohner:walburga-imhof","text":"Raus aus der Furche. Du bist mir heut weniger wert als das Unkraut."}
+{"id":"fig.walburga-imhof.006","occasion":"greeting","feeling":"distrust","stance":"*","villager":"bewohner:walburga-imhof","text":"Hände an die Hosennaht. Was da an der Koppel klappert, bleibt draußen."}
+{"id":"fig.walburga-imhof.007","occasion":"greeting","feeling":"indifference","stance":"*","villager":"bewohner:walburga-imhof","text":"Stell dich an den Rand. Ich hack bis zu dir. Dabei redest."}
+{"id":"fig.walburga-imhof.008","occasion":"greeting","feeling":"hope","stance":"*","villager":"bewohner:walburga-imhof","text":"Pack die Schürze am andern Zipfel. Mit dir trag ich heut zusammen."}
+{"id":"fig.walburga-imhof.009","occasion":"greeting","feeling":"gratitude","stance":"*","villager":"bewohner:walburga-imhof","text":"Dir dreh ich beim Arbeiten den Rücken zu. Größeres Lob hab ich keins."}
+{"id":"fig.walburga-imhof.010","occasion":"greeting","feeling":"fear","stance":"*","villager":"bewohner:walburga-imhof","text":"Rein. Schuhe anlassen. Und den Mund zu."}
+{"id":"fig.walburga-imhof.011","occasion":"fog_fear","feeling":"fear","stance":"*","villager":"bewohner:walburga-imhof","text":"Laden vor. Schürze in den Spalt. Fest.","tags":["fog"]}
+{"id":"fig.walburga-imhof.012","occasion":"fog_fear","feeling":"fear","stance":"*","villager":"bewohner:walburga-imhof","text":"Vom Brunnen ruft's. Keiner holt was. Schluss.","tags":["fog"]}
+{"id":"fig.walburga-imhof.013","occasion":"fog_fear","feeling":"fear","stance":"*","villager":"bewohner:walburga-imhof","text":"Ich zähl die Köpfe. Du zählst die Füße. Leis.","tags":["fog"]}
+{"id":"fig.walburga-imhof.014","occasion":"fog_fear","feeling":"fear","stance":"*","villager":"bewohner:walburga-imhof","text":"Die Namen sag ich den Rüben morgen. Heut hört wer zu.","tags":["fog"]}

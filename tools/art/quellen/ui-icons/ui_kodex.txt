@@ -1,0 +1,17 @@
+# ui_kodex 16x16
+................
+..kkkkkkkkkkkk..
+..kwwmmmmmmmmk..
+..kwwmmmmmmmmk..
+..kwwmmmYYYmmk..
+..kwwmmYwwYYmk..
+..kwwmYYYYYYYk..
+..kwwmYYYYYYYk..
+..kwwmYYYYYYYk..
+..kwwmmYYYYYmk..
+..kwwmmyYYYymk..
+..kwwwwyywyywk..
+..kwwwwyywyywk..
+..kwwwwwwwwwwk..
+..kkkkkkkkkkkk..
+................

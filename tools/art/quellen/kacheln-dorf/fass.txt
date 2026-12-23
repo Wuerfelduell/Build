@@ -1,0 +1,17 @@
+# fass 16x16
+................
+...kkkkkkkkkk...
+..kooooooooook..
+..kBooBBBBBBok..
+.kBBooBBBBBBBBk.
+.kSSSSSSSSSSSSk.
+.kBBooBBBBBBBBk.
+.kBBooBBBBBBBBk.
+.kBBooBBBBBBBBk.
+.kSSSSSSSSSSSSk.
+.kBBooBBBBBBBBk.
+..kBooBBBBBBok..
+..kooooooooook..
+...kkkkkkkkkk...
+...nnnnnnnnnnnn.
+.....nnnnnnnnn..

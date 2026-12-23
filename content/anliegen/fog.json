@@ -1,0 +1,1250 @@
+[
+  {
+    "id": "jost-geht-im-schlaf",
+    "domain": "fog",
+    "ring": 0,
+    "symptoms": [
+      "Mein Mann steht nachts auf und geht zum Tor. Mit offenen Augen. Er schläft dabei.",
+      "Jost war heute früh barfuß und hatte Nebel in den Haaren. Er hat das Bett nicht verlassen, sagt er.",
+      "Mein Mann zeichnet nachts Wege in den Lehmboden. Gestern ging einer bis zur Tür hinaus."
+    ],
+    "details": [
+      "Er bleibt am Tor stehen und wartet. Als würde ihm draußen jemand entgegenkommen, der genauso groß ist.",
+      "Ruft man ihn beim Namen, bleibt er stehen. Ruft man ihn zweimal, dreht er sich um. Ich hab ihn noch nie dreimal gerufen.",
+      "Ich hab eine von seinen Zeichnungen abgemalt. Sie endet am Holzschlag, wo sie ihn gefunden haben."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "bind",
+        "calm",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Eisen, gar kein Metall. Er ist mit der Axt in den Wald, und ohne zurück. Was der Nebel aus Eisen gemacht hat, will ich nicht wissen."
+        ]
+      }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "In der dritten Nacht ruft niemand. Am Morgen ist das Bett kalt und am Tor stehen zwei Paar Fußspuren, die aufeinander zugehen und dann aufhören.",
+      "gone": ["bewohner:jost-imhof"]
+    },
+    "outcomes": {
+      "anchor": "Jost schläft. Die ganze Nacht, wie ein Stein, und wacht morgens mit wunden Fingern auf, als hätte er sich am Bett festgehalten. Draußen am Tor klopft jemand, bis es hell wird.",
+      "bind": "Jost geht nicht mehr allein. Er geht jetzt Walburga hinterher, überall hin, einen halben Schritt hinter ihr. Sie sagt, das sei besser. Ihr Gesicht sagt was anderes.",
+      "calm": "Er geht nachts noch zum Tor, aber langsamer, und kehrt um, bevor er es erreicht. Walburga folgt ihm jede Nacht. Sie schläft jetzt am Tag.",
+      "ward": "Jost kommt nachts bis an die Haustür, nicht weiter. Er steht dort bis zum Morgen, die Hand auf der Klinke, und draußen steht jemand und hat die Hand auch auf der Klinke."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-andere-am-holzschlag",
+    "domain": "fog",
+    "ring": 1,
+    "symptoms": [
+      "Am Holzschlag steht einer, der aussieht wie mein Mann. Kaspar hat ihn gesehen, vom Rand aus.",
+      "Jost wird jeden Tag ein bisschen durchsichtiger. Heute morgen konnte ich durch seine Hand die Rüben sehen.",
+      "Jemand ruft draußen mit Josts Stimme nach mir. Jost sitzt dabei neben mir am Tisch."
+    ],
+    "details": [
+      "Der draußen hat eine Axt. Jost kam ohne Axt zurück.",
+      "Jost weiß den Weg zum Holzschlag genau. Er sagt ihn auf wie ein Gebet, wenn man fragt, und dann weiß er nicht mehr, dass er geredet hat.",
+      "Ich will wissen, welcher der echte ist. Und dann will ich nicht wählen müssen.",
+      "Agnes sagt, beide haben einen Puls. Sie hat beide gefühlt. Sie sagt nicht, wann sie draußen war."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "sever",
+        "anchor"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Eisen, auch draußen nicht. Der andere hat die Axt. Eisen gehört jetzt ihm."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "grove",
+      "name": "der Holzschlag",
+      "nameTo": "zum Holzschlag",
+      "nameAt": "am Holzschlag",
+      "ring": 1,
+      "task": "witness",
+      "goal": "Zum Holzschlag gehen und sehen, wer dort steht. Nicht mit ihm reden. Dann zurück zu Walburga.",
+      "directions": [
+        "Bis zum dritten Grenzstein am Südweg, dann links, wo es nach Kupfer riecht. Nicht stehen bleiben, nicht beim Namen rufen.",
+        "Die Baumstümpfe sind alle gleich hoch geschnitten, bis auf einen. Bei dem steht er."
+      ],
+      "atDestination": "Ein Mann steht am hohen Stumpf, die Axt in der Hand, und schlägt in die Luft, gleichmäßig, als fälle er einen Baum, den es nicht gibt. Er hat Josts Gesicht und die richtigen Hände. Als du näher kommst, hört er auf und schaut zum Dorf."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Am fünften Tag sitzt beim Frühstück ein Jost am Tisch, der Walburga beim Namen kennt, ohne vorgestellt zu werden. Er hat eine Axt dabei. Den anderen hat niemand gehen sehen."
+    },
+    "outcomes": {
+      "reveal": "Walburga weiß jetzt, welcher es ist. Sie sagt es niemandem, auch dir nicht. Am nächsten Morgen stellt sie Jost nicht mehr vor. Sie nennt ihn nur noch du.",
+      "sever": "Der draußen fällt in sich zusammen wie ein leerer Mantel. Jost bricht am selben Tag am Tisch weinend zusammen und kennt plötzlich alle Namen im Dorf, aber keinen einzigen Weg mehr.",
+      "anchor": "Jost wird wieder fest, so fest, dass er die Stube nicht mehr verlassen mag. Draußen am Holzschlag hackt der andere weiter, und man hört es jetzt bis ins Dorf, jede Nacht."
+    },
+    "reward": {
+      "kind": "settler",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    },
+    "after": [
+      "jost-geht-im-schlaf"
+    ],
+    "reveals": [
+      {
+        "villager": "bewohner:jost-imhof",
+        "secret": "die-karten"
+      }
+    ],
+    "outcomeOther": "Der andere am Holzschlag hört auf zu hacken. Jost findet in der Nacht seinen Weg nicht mehr zum Tor. Morgens ist der Lehmboden in der Küche voll mit Wegen, und Walburga zeichnet sie ab."
+  },
+  {
+    "id": "die-vierzehnte-lampe",
+    "domain": "fog",
+    "ring": 2,
+    "symptoms": [
+      "In meinem Dorf brennen dreizehn Lampen. Ich seh sie von eurem Glockenstuhl aus. Es müssten vierzehn sein.",
+      "Meine Laterne ist warm geworden. Sie war noch nie warm. Ich hab sie nicht angezündet.",
+      "Jede Nacht kommt das Licht aus meinem Dorf ein Stück näher an eures. Bald steht es am Zaun."
+    ],
+    "details": [
+      "Die vierzehnte Lampe war meine. Die am Laternenhaus, ganz außen. Ich hab sie nicht angezündet, die eine Nacht.",
+      "Wer die Lampen in meinem Dorf jetzt anzündet, weiß ich nicht. Es ist keiner mehr da.",
+      "Es muss etwas sein, das dort hängen bleibt. Ein Ding, keine Suppe. Bei uns hatten die Lampen eiserne Haken.",
+      "Wenn das Licht am Zaun steht, will es hereingelassen werden. Bei uns hat es auch gefragt."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "repel"
+      ],
+      "minPotency": 3,
+      "form": [
+        "ward_object",
+        "salve"
+      ]
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Anbringen musst du's, wenn bei uns die Lampen angingen. In der Dämmerung. Sonst ist es zu spät oder zu früh."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "ruin",
+      "name": "das Laternenhaus von Raitzbach",
+      "nameTo": "zum Laternenhaus von Raitzbach",
+      "nameAt": "am Laternenhaus von Raitzbach",
+      "ring": 2,
+      "task": "place_item",
+      "goal": "Das Gefertigte an den leeren vierzehnten Haken am Laternenhaus von Raitzbach hängen. Nicht in die Häuser sehen.",
+      "directions": [
+        "Den Lichtern nach. Dreizehn, dann eine Lücke. Wo die Lücke ist, steht das Laternenhaus.",
+        "Zwischen den Häusern sind Leute. Sie stehen an den Fenstern. Geh in der Mitte der Straße, und schau auf das Pflaster."
+      ],
+      "atDestination": "Dreizehn Lampen brennen ohne Docht und ohne Öl. An jedem Fenster der Straße steht jemand und sieht hinaus, still, die Hände an der Scheibe, und alle haben Mechthilds Augen. Der vierzehnte Haken ist leer und warm."
+    },
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "In der vierten Nacht stehen dreizehn Lichter am Zaun von Letzthof. Sie fragen, mit Mechthilds Stimme, ob sie hereindürfen. Mechthild ist am Morgen fort, ihre Laterne liegt am Tor. Sie brennt.",
+      "gone": ["bewohner:mechthild-raitz"]
+    },
+    "outcomes": {
+      "ward": "Die vierzehnte Lampe brennt, und die dreizehn anderen gehen eine nach der anderen aus. Mechthild schläft eine ganze Nacht durch, unten in der Werkstatt. Morgens ist ihre Laterne leicht, und sie trägt sie trotzdem.",
+      "repel": "Das Licht weicht zurück, weit, bis man es vom Glockenstuhl aus nicht mehr sieht. Mechthild steigt jede Nacht hinauf und sucht es. Sie zählt jetzt bis vierzehn und fängt dann von vorn an."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:mechthild-raitz"
+      ]
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:mechthild-raitz",
+        "secret": "ihr-dorf"
+      }
+    ],
+    "outcomeOther": "Am Laternenhaus brennen jetzt vierzehn Lampen, und keine davon hat Öl. Mechthild sieht es vom Glockenstuhl und zählt bis vierzehn, zum ersten Mal ohne zu stocken. Dann erzählt sie, welche Lampe ihre war."
+  },
+  {
+    "id": "die-kate-aus-dem-lehm",
+    "domain": "fog",
+    "ring": 2,
+    "after": [
+      "der-andere-am-holzschlag"
+    ],
+    "symptoms": [
+      "Die Wege, die Jost nachts in den Lehm zeichnet, enden jetzt alle am selben Ort. Eine Kate bei den versunkenen Höfen.",
+      "Jost hat heute Nacht mit dem Finger ein Haus in den Boden gemalt. Mit Fenster. Am Fenster ein Gesicht.",
+      "Ich hab Josts Zeichnung abgemalt und neben eine alte Karte gelegt. Sie passt. Da draußen steht eine Kate, die nicht auf der Karte ist."
+    ],
+    "details": [
+      "In der Kate hat der andere gewohnt, bevor er Jost wurde. Oder Jost, bevor er der andere wurde. Ich weiß nicht mehr, wie man das richtig sagt.",
+      "Jost wird ruhig, wenn man von der Kate redet, und kennt plötzlich alle Namen im Dorf. Dann ist es wieder vorbei.",
+      "Ich will, dass du hineinsiehst. Ich will wissen, wer da gewohnt hat, und ob er Kinder hatte."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "bind",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Wie immer. Kein Eisen. Auch nicht da draußen, gerade nicht da draußen."
+        ]
+      },
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Wenn du's Jost gibst, dann morgens, bevor er den Boden wischt. Danach weiß er nichts mehr."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "farm",
+      "name": "die Kate aus dem Lehm",
+      "nameTo": "zur Kate aus dem Lehm",
+      "nameAt": "an der Kate aus dem Lehm",
+      "ring": 2,
+      "task": "witness",
+      "goal": "Zur Kate gehen, die Jost in den Lehm zeichnet, und hineinsehen. Walburga erzählen, wer dort gewohnt hat.",
+      "directions": [
+        "Josts Weg ist genau, also nimm seinen: vom Tor bis zum dritten Grenzstein, dann links, wo es nach Kupfer riecht, und weiter, als ginge er dort jeden Tag.",
+        "Die Kate steht, wo die anderen Höfe versunken sind, als einzige gerade. Am Fenster ist ein Gesicht. Es ist nur Lehm."
+      ],
+      "atDestination": "In der Kate stehen zwei Betten. In einem liegt eine Axt, sauber zugedeckt. Auf dem Lehmboden sind Wege gezeichnet, frisch, alle zum Dorf hin, und an der Wand stehen mit Kreide die Namen Walburga und Kaspar, oft, durchgestrichen und neu geschrieben."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Am sechsten Morgen sind in der Imhof-Küche keine Wege mehr im Lehm. Jost auch nicht. Walburga stellt den Leuten niemanden mehr vor.",
+      "gone": ["bewohner:jost-imhof"]
+    },
+    "outcomes": {
+      "anchor": "Jost bleibt, und er bleibt Jost, so wie er jetzt ist. Walburga stellt ihn am nächsten Morgen nicht mehr vor. Sie sagt nur: Das ist meiner. Er nickt, als wüsste er es.",
+      "bind": "Jost und die Kate sind jetzt verbunden: Er schläft ruhig, solange dort draußen niemand die Wege wegwischt. Walburga geht jede Woche hin und zeichnet sie nach.",
+      "reveal": "Walburga erfährt, wer in der Kate gewohnt hat. Sie geht nach Hause, setzt sich zu Jost und hält seine Hand, die falsche, die ganze Nacht. Am Morgen sagt sie, sie wisse jetzt, dass es egal ist."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 3
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:walburga-imhof",
+        "secret": "der-mann"
+      },
+      {
+        "villager": "bewohner:jost-imhof",
+        "secret": "der-andere"
+      }
+    ],
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    },
+    "outcomeOther": "Die Wege im Lehm hören auf. Jost wacht morgens auf und nennt Walburga beim Namen, ohne dass sie ihn vorstellt. Sie fragt ihn, wer in der Kate gewohnt hat. Er antwortet. Sie geht danach lange spazieren."
+  },
+  {
+    "id": "der-knochen-in-der-laterne",
+    "domain": "fog",
+    "ring": 3,
+    "after": [
+      "die-vierzehnte-lampe"
+    ],
+    "symptoms": [
+      "Meine Laterne ist schwer geworden. Sie war leicht. Etwas darin will heim.",
+      "In meiner Laterne klopft es, wie ein Finger gegen Glas.",
+      "Im stillen Dorf ist ein Grab offen. Ich seh's vom Glockenstuhl. Es ist das von dem, dem der Knochen gehört."
+    ],
+    "details": [
+      "In der Laterne ist kein Docht. Da ist ein Fingerknochen. Vom Laternenwärter, der vor mir die Lampen hatte.",
+      "Er ist nicht aus meinem Dorf. Er ist aus dem stillen Dorf, im dritten Ring. Dort hat er angefangen, die Lampen anzuzünden, und es nie zu Ende gebracht.",
+      "Wenn er heimkommt, findet der Nebel mich vielleicht. Wenn nicht, findet er alle anderen. Ich hab nachgerechnet.",
+      "Ich will mit. Ich darf nicht. Wer den Knochen trägt, darf nicht zu dem Grab, sagt er."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "preserve",
+        "ward"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Wenn die Lampen angingen. In der Dämmerung. Wie immer. Er war ein Laternenwärter."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "grave",
+      "name": "das Grab des Laternenwärters",
+      "nameTo": "zum Grab des Laternenwärters",
+      "nameAt": "am Grab des Laternenwärters",
+      "ring": 3,
+      "task": "place_item",
+      "goal": "Den Fingerknochen aus Mechthilds Laterne ins offene Grab des Laternenwärters im stillen Dorf legen und das Gefertigte dazu.",
+      "directions": [
+        "Ins stille Dorf, wo keiner redet. Auch du nicht. Wer redet, wird geantwortet.",
+        "Das Grab liegt hinter dem Laternenhaus, unter einem Pfahl ohne Lampe. Es ist offen und sauber, wie frisch gemacht."
+      ],
+      "atDestination": "Im Grab liegt ein Mann mit einer Laterne auf der Brust, und seiner rechten Hand fehlt ein Finger. Er öffnet die Augen nicht. Er hebt nur die Hand mit dem fehlenden Finger, und wartet."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "In der fünften Dämmerung brennt Mechthilds Laterne. Mechthild ist fort. Im Glockenstuhl liegt nur ihr Mantel, ordentlich gefaltet, wie für jemanden, der ihn holen kommt.",
+      "gone": ["bewohner:mechthild-raitz"]
+    },
+    "outcomes": {
+      "seal": "Das Grab schließt sich über dem Mann und seiner Laterne. Mechthild trägt ihre leere Laterne weiter, aber sie stellt sie nachts ab, neben das Bett, und schläft. Sie zählt nicht mehr bis vierzehn.",
+      "preserve": "Der Laternenwärter bleibt, wie er ist, mit dem Finger zurück an der Hand. Im stillen Dorf brennt jetzt eine Lampe mehr. Mechthild sieht sie vom Glockenstuhl aus und sagt: Er macht weiter. Gut.",
+      "ward": "Der Nebel um das Grab weicht, und um Mechthild auch. Sie kann jetzt an den Brunnen gehen. Sie tut es nicht, aber sie könnte, und sie sagt es jedem, der fragt."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 4
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:mechthild-raitz",
+        "secret": "der-docht"
+      }
+    ],
+    "askers": {
+      "villagers": [
+        "bewohner:mechthild-raitz"
+      ]
+    },
+    "outcomeOther": "Der Knochen liegt im Grab, und das Grab schließt sich von selbst. Mechthilds Laterne ist leer und leicht. Sie erzählt dir, was darin war, und lässt dich die Laterne halten."
+  },
+  {
+    "id": "der-kurze-wurf",
+    "domain": "fog",
+    "ring": 0,
+    "symptoms": [
+      "Ich werf Steine an den Zaun. Gestern hat der Nebel einen zurückgeworfen, bevor ich losgelassen hab.",
+      "Ich hab am Tor einen Kiesel in jeder Hand. Einen davon hat mir der Nebel zurückgeworfen. Den andern hab ich noch gar nicht geworfen.",
+      "Wenn ich am Zaun zum Wurf aushol, fällt mir derselbe Stein von draußen vor die Füße."
+    ],
+    "details": [
+      "Auf meinem ist ein weißes Kreuz. Das hab ich mit Kreide gemacht. Auf dem andern ist es innen drin.",
+      "Mit der linken Hand geht's nie. Die hab ich dem da draußen noch nicht gezeigt.",
+      "Gestern hab ich bloß so getan, als ob. Da ist vor mir eine Faust aus dem Nebel gekommen.",
+      "Der dritte Stein ist mir bis in den Stall gefolgt. Eigentlich wollt ich ihn behalten."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "ward",
+        "repel"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Eine Faust schiebt sich durch die Latten und geht auf. Ein kleiner Mann in einem Rock aus Kieseln fragt, wer angefangen hat."
+    },
+    "outcomes": {
+      "reveal": "Hinter jeder Latte kauert ein Werfer und wartet auf ein Zeichen. Kaspar steckt die Hände in die Taschen. Alle tun es ihm nach, und die Steine fallen auf der anderen Seite zu Boden.",
+      "ward": "Der erste Stein bleibt zwischen zwei Latten hängen. Kaspar kann ungestört werfen. Bei jedem Treffer sagt der Zaun „Au“.",
+      "repel": "Der Kiesel fliegt in hohem Bogen zurück in den Nebel. Von draußen kommt ein wütendes „Gilt nicht“. Kaspar erklärt sich zum Sieger."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-nebel-im-fassreifen",
+    "domain": "fog",
+    "ring": 0,
+    "symptoms": [
+      "Ich seh durch den Reifen am Tor bloß … Nebel. Daneben seh ich den ganzen Platz.",
+      "Mir läuft der Nebel aus einem leeren Eisenring auf die Stiefel. So viel passt in kein Fass.",
+      "Ich hab einen Reifen am Tor angelehnt. Jetzt steht der Nebel kreisrund drin. Wie eine Scheibe in der Fassung."
+    ],
+    "details": [
+      "Der Reifen war an einem … Fass vom Rand. Unten am Stoß fehlt der Niet.",
+      "Drück ich die Enden zusammen, zieht er die weiße Brühe wieder ein.",
+      "Vom Platz her seh ich im Ring den Rücken von einem, der auf der andern Seite drückt."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "seal",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Der Reifen kippt nach innen. Der Nebel schwappt auf den Platz und bleibt bis zum Abend knöcheltief stehen."
+    },
+    "outcomes": {
+      "mend": "Der fehlende Niet sitzt. Jost hängt den klaren Ring über den Hauklotz. Beim Umdrehen sieht er noch manchmal einen Ärmel hindurchfahren.",
+      "seal": "Im Ring bildet sich eine feste Scheibe. Jost legt sie als Deckel auf die Regentonne. Von unten putzt einer daran.",
+      "ward": "Der Nebel bleibt außerhalb des Reifens. Jost rollt ihn am Zaun entlang. Eine schmale Gasse bleibt frei, bis der Ring umfällt."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:jost-imhof"
+      ]
+    }
+  },
+  {
+    "id": "das-lange-seil",
+    "domain": "fog",
+    "ring": 0,
+    "symptoms": [
+      "Mein Tau hängt im Nebel. Ich hol ein und hol ein. Das Ende kommt nicht.",
+      "Ich hab sechs Klafter Leine rausgelegt. Jetzt liegen vierzig vor meinem Kahn.",
+      "Am Nordzaun füttert mich der Nebel mit Seil. Mit meinem eigenen."
+    ],
+    "details": [
+      "Nach jeder sechsten Klafter kommt mein Spleiß.",
+      "Lass ich los, zieht's den Kahn hinaus.",
+      "Im trockenen Stück sitzt ein harter Knoten. Dahinter ist das Tau klatschnass.",
+      "Ich hab einmal selber dran gezogen. Als Einladung."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "sever",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Nichts Nasses. Das trockene Stück rutscht schon."
+        ]
+      }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Der Kahn steckt quer im Zaun. Das Tau läuft noch über den Rand, und Wendelin hält draußen irgendwo dagegen.",
+      "gone": ["bewohner:wendelin-faehr"]
+    },
+    "outcomes": {
+      "anchor": "Die Leine hält am Knoten. Wendelin schneidet vierzig Klafter ab und verkauft sie. Jeder Käufer bekommt dasselbe Ende.",
+      "sever": "Das Tau trennt sich am Spleiß. Aus dem Nebel hört man einen schweren Mann nach hinten umfallen. Wendelin reibt sich das Kreuz.",
+      "reveal": "Im Knoten steckt eine winzige Rolle. Wendelin nimmt sie heraus und zieht sechs Klafter ein. Auf der Rolle dreht sich ein ganzer Wald von Masten.",
+      "ward": "Der Nebel lässt die Leine fahren. Wendelin braucht den halben Platz zum Aufschießen. Über Nacht hat einer das Seil fein säuberlich zu einem Zaun geknüpft."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  },
+  {
+    "id": "die-weisse-naht",
+    "domain": "fog",
+    "ring": 0,
+    "symptoms": [
+      "Ich hab zwischen meinem Laden und der Werkstatt einen weißen Strich entdeckt. Der Nebel trennt da die Häuser vom Boden.",
+      "Mein Laden hebt sich eine Fingerbreit. Darunter zieht der Nebel einen Faden durch wie beim Heften.",
+      "Ich steh im Laden schief, weil der Nebel unter der einen Wand schon drei Stiche höher ist als unter der andern."
+    ],
+    "details": [
+      "Angefangen hat's in der Ecke, wo ich die leeren Säcke staple. Der unterste ist am Boden angenäht.",
+      "Eine Stichlänge ist genau so lang wie meine Stopfnadel. Die vermiss ich übrigens.",
+      "Leg ich ein Gewicht auf die Naht, bleibt sie flach. Ich hab aber bloß sechs Gewichte."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "reveal",
+        "bind"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "In der Dämmerung wird genäht. Komm, wenn ich zusperr. Da siehst du die Nadel noch blitzen."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Der letzte Stich sitzt. Der Nebel zieht den Laden wie eine Tasche zu und nimmt ihn samt den sechs Gewichten mit.",
+      "house": ["bewohner:ottilie-brandauer"]
+    },
+    "outcomes": {
+      "ward": "Der Faden weicht vor der Wand aus. Am nächsten Tag steht ein hübsch umsäumter Erdfleck neben dem Laden. Ottilie tritt nie hinein.",
+      "reveal": "Im Saum des untersten Sacks glänzt die Stopfnadel. Ottilie zieht sie heraus. Der Laden setzt so hart auf, dass alle Eier springen.",
+      "bind": "Der letzte Stich heftet den Laden am Boden fest. Ottilie muss beim Kehren aufpassen, dass sie den Knoten nicht mit hinausfegt."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
+  },
+  {
+    "id": "die-kullerbahn",
+    "domain": "fog",
+    "ring": 1,
+    "after": [
+      "der-kurze-wurf"
+    ],
+    "symptoms": [
+      "Also, wegen den Steinen am Zaun. Der Nebel hat jetzt eine Rinne bis zum Birkenstück gezogen und murmelt mit mir um die Wette.",
+      "Mit meinen Kieseln vom Tor spielt draußen einer in der Birke. Bei jedem Wurf kommt der Nebel eine Mulde näher.",
+      "Die Steine mit dem Kreuz drauf rollen jetzt bergauf zu uns. In der Spur bleibt der Nebel liegen, auch bei Sonne."
+    ],
+    "details": [
+      "Der Gewinner kriegt den Einsatz. Als Einsatz hab ich die Klinke vom Tor gezeigt. Bloß gezeigt!",
+      "Die Rinne fängt zwischen zwei Wurzeln an. Da kommt immer erst die Hand raus und dann der Stein.",
+      "Wenn ein Stein quer liegt, muss der andere aussetzen. Ich weiß, wie das geht. Ich hab's ihm beigebracht."
+    ],
+    "needs": {
+      "anyOf": [
+        "bind",
+        "ward",
+        "repel"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "grove",
+      "name": "das krumme Birkenstück",
+      "nameTo": "zum krummen Birkenstück",
+      "nameAt": "im krummen Birkenstück",
+      "ring": 1,
+      "task": "place_item",
+      "goal": "Das Gefertigte zwischen die Wurzeln am Anfang der Murmelrinne setzen.",
+      "directions": [
+        "Hinter der Viehtränke siehst du einen weiß geschälten Ast im Zaun stecken.",
+        "Der zeigt auf zwei Birken, die oben zusammengewachsen sind. Genau dazwischen ist der Start."
+      ],
+      "atDestination": "Eine schmutzige Hand schiebt einen Kiesel an den Start. Im glatten Stein siehst du das Tor samt Zaun und einem winzigen Kaspar, der dir mit beiden Armen zuwinkt."
+    },
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Die letzte Murmel fällt ins Loch unterm Tor. Eine weiße Hand greift nach der Klinke und zieht den Nebel bis in den Hof."
+    },
+    "outcomes": {
+      "bind": "Die Kiesel sitzen fest wie Pflastersteine. Kaspar erklärt die Bahn für geschlossen. Von unten wird noch ein Weilchen an jedem einzelnen Stein gerüttelt.",
+      "ward": "Am Rand der Rinne dreht der Nebel um. Ein letzter Kiesel rollt quer über den Weg. Kaspar steckt ihn ein und trägt das Tor fortan in der Hosentasche.",
+      "repel": "Sämtliche Steine schießen zurück ins Birkenstück. Es raschelt, dann fliegt die Klinke hinterher. Kaspar meldet ein Unentschieden."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-zug-in-den-beinen",
+    "domain": "fog",
+    "ring": 1,
+    "symptoms": [
+      "Vom verlassenen Flachshof zieht der Nebel an meinen Beinen. Den Oberkörper lässt er hier.",
+      "Ich geh zur Schmiede. Meine Knie biegen vorher ab zum Flachshof. Immer wenn der Nebel am Graben liegt.",
+      "Ich hab mich auf den Hauklotz gesetzt. Die Beine marschieren im Sitzen weiter, raus zum … Flachs."
+    ],
+    "details": [
+      "An der Hose hängen blaue Fäden vom Hof. Die gehen durch den Stoff bis in die Haut.",
+      "Wenn ich rückwärts geh, komm ich vor die Schmiede. Der Rückweg wird lang.",
+      "Die Frau hat einen Faden durchgerissen. Auf der Seite bleibt der Fuß jetzt da."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "anchor",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Metall. An der Schnalle ziehen alle Fäden zugleich."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Josts Beine rennen los, als er über den Zaun steigt. Er liegt bis zum Morgen mit einem ausgerenkten Knie zwischen den Latten.",
+      "hurt": ["bewohner:jost-imhof"]
+    },
+    "outcomes": {
+      "sever": "Die blauen Fäden schnellen zurück in den Graben. Jost muss beide Beine erst daran erinnern, wie man aufsteht. Den Heimweg kennen sie allein.",
+      "anchor": "Beide Füße stehen auf demselben Fleck, bis Jost den ersten Schritt laut ansagt. Er beschreibt jetzt auch den Weg vom Bett zur Bank.",
+      "ward": "Der Zug lässt nach. Auf dem Flachshof marschiert eine leere Hose die Furchen ab. Jost schaut kurz hinunter, ob er seine anhat."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:jost-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-luft-im-eimer",
+    "domain": "fog",
+    "ring": 1,
+    "symptoms": [
+      "Vom Brunnen am leeren Hof bringt der Nebel Eimer voll Luft. Mach ich den Deckel auf, geht im Laden die ganze Luft aus.",
+      "Mir schnürt's im Laden die Kehle zu, sobald vom Hof so ein weißer Eimer angerollt kommt.",
+      "Der Nebel stellt mir jeden Tag einen Eimer mehr vor die Tür. Drinnen reicht die Luft gerade noch für zwei Kunden."
+    ],
+    "details": [
+      "Unter dem Deckel riecht's nach meinen getrockneten Birnen. Die hab ich ganz hinten im Laden.",
+      "Der letzte Eimer hat ein Loch. Neben dem kann ich frei atmen.",
+      "Am Hof hat der Brunnenschwengel früher bei jedem Zug gequietscht. Jetzt quietscht er, wenn ich tief Luft hol."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "seal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Nichts Flüssiges in die Eimer, bitte. Ich hab einen ausgespült und wär beim Ausgießen beinahe erstickt."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "well",
+      "name": "der Ziehbrunnen im Birnhof",
+      "nameTo": "zum Ziehbrunnen im Birnhof",
+      "nameAt": "am Ziehbrunnen im Birnhof",
+      "ring": 1,
+      "task": "fetch_material",
+      "materialTag": "organic",
+      "goal": "Ein Stück vom aufgedunsenen Leder am Schwengel mitbringen.",
+      "directions": [
+        "Folge der Reihe dürrer Birnbäume am Graben. Der letzte hat eine Leiter im Stamm.",
+        "Hinter dem Baum steht der Schöpftrog. Den langen Balken darüber siehst du erst, wenn er sich senkt."
+      ],
+      "atDestination": "Der Schwengel hebt sich mit deinem Atem. Um die Achse liegt ein Lederstreifen, weich und rosig wie eine Zunge. Als sich ein Stück löst, japst es im Schacht nach Luft."
+    },
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Der erste Kunde steht vor Ladenöffnung da, den Kopf in einem Eimer. Er nimmt ihn zum Grüßen kurz ab. Darunter sitzt ein kleinerer."
+    },
+    "outcomes": {
+      "open": "Die Deckel fliegen ab. Der Laden füllt sich mit Luft, die nach Birnen riecht, und mit den Beschwerden des letzten Winters, Wort für Wort.",
+      "seal": "Das Leder legt sich dicht um den Spalt an der Ladentür. Die Eimer rollen leer davon. Von innen kriegt man die Tür bloß noch zu zweit auf.",
+      "ward": "Die Eimer drehen vor dem Laden ab. Ottilie kann wieder frei atmen. Zum ersten Mal hört sie vom Hof her jemanden den Preis dafür aushandeln."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
+  },
+  {
+    "id": "das-lager-unterm-reif",
+    "domain": "fog",
+    "ring": 1,
+    "symptoms": [
+      "Ich find morgens Reif an der Kapellenwand. Im Reif liegt der ganze Hof vom Moorrand, winzig klein, und raucht aus allen Fenstern.",
+      "Mir zieht der Nebel ein Haus aus Eisblumen an der Kapelle hoch. Die kleinen Leute drin frieren, ich hör sie jammern.",
+      "Ich hauch jeden Morgen ein winziges Gehöft vom Fenster. Bevor es taut, schieben mir die Leute ihre Betten entgegen."
+    ],
+    "details": [
+      "Der erste Reif kam mit einem Fensterladen vom abgebrannten Hof. Ich hab ihn bloß gegen den Wind aufgestellt.",
+      "Wisch ich eine Kammer weg, stehen die Bewohner in der nächsten. Viel Platz bleibt da nimmer.",
+      "Unter dem Mantelzipfel taut es langsamer. Dann haben sie Zeit, das Vieh hinauszutreiben."
+    ],
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Ambros beschlägt das Fenster jeden Morgen mit dem Atem, bis der ganze Hof mitsamt den Betten wieder Platz hat."
+    },
+    "outcomes": {
+      "preserve": "Der Reif hält bis weit in den Tag. Die Leute bessern das Dach aus. Ambros muss am Sonntag durch die Hintertür, weil vor der Kapelle gerade Heu eingefahren wird.",
+      "reveal": "Unter den Eisblumen kommt eine winzige Pforte zum Vorschein. Der Hof zieht hindurch. Im Glas bleibt ein Haussegen hängen, den Ambros sich vorlesen lassen will.",
+      "ward": "Der Reif zieht auf den alten Laden um. Ambros lehnt ihn mit der bemalten Seite zur Sonne. Vor dem Hof sitzen die Bauern in Hemdsärmeln."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "der-abgeschnittene-ruf",
+    "domain": "fog",
+    "ring": 2,
+    "symptoms": [
+      "Vom Moor ruft eine um Hilfe. Gestern kam noch „Hilf“ durch den Nebel. Heut hab ich bloß das H gehört.",
+      "Ich seh eine Frau am Torfstich schreien. Was vom Ruf durch den Nebel kommt, langt kaum mehr für ein Wort.",
+      "Ich hab der Frau am Moor zurückgerufen. Vom ganzen Satz kommt drüben bloß noch ein bisschen Luft an."
+    ],
+    "details": [
+      "Die Frau bindet Torf zu Bündeln. Sie hat einen Handschuh ausgezogen und zeigt damit nach unten.",
+      "Im Graben liegen lauter weiße Klumpen. Jeder hüpft, wenn sie den Mund aufmacht.",
+      "Einmal hat sie gepfiffen. Den Ton hab ich ganz gehört. Das hab ich ihr vorgepfiffen.",
+      "Hinterm Tor hören sie bloß den Wind. Da hab ich gesagt, ich auch."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "ward",
+        "bind"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "echo",
+        "clues": [
+          "Keinen Nachhall. Ich muss wissen, aus welchem Graben sie wirklich ruft."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "bog",
+      "name": "der tiefe Torfstich",
+      "nameTo": "zum tiefen Torfstich",
+      "nameAt": "am tiefen Torfstich",
+      "ring": 2,
+      "task": "find_person",
+      "goal": "Die Torfbinderin am Grund des Grabens suchen. Auf ihren Pfiff hören.",
+      "directions": [
+        "Am Schilfdach neben dem schwarzen Teich hängt eine zerrissene Matte. Geh unter dem langen Ende durch.",
+        "Ab dem Bohlenstück mit den weißen Pilzen führt eine Treppe aus Torf hinunter. Die vierte Stufe fehlt."
+      ],
+      "atDestination": "Die Frau hängt an einer Wurzel. Unter ihren Stiefeln liegen Hunderte kleine Münder im Torf und formen lautlos den Rest des Wortes. Als sie pfeift, spucken sie alle gleichzeitig Wasser aus."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Beim letzten Versuch macht die Frau nur noch den Mund auf. Dann rutscht der Rand vom Torfstich ab. Der einzelne Handschuh bleibt auf dem Wasser liegen."
+    },
+    "outcomes": {
+      "open": "Der Graben gibt jedes verschluckte Wort auf einmal frei. Du ziehst die Frau heraus. Das erste, was sie im Dorf sagt, ist eine Bitte um ein paar Tage Ruhe.",
+      "ward": "Der nächste Ruf kommt ganz durch. Mechthild pfeift den Weg zurück vor. Die Frau findet das Tor und hängt ihren Handschuh als Wegweiser an den Pfosten.",
+      "bind": "Die Laute fügen sich zu einem langen Hilferuf, an dem die Frau sich aus dem Loch zieht. Er hängt noch in der Luft, als sie längst bei der Wirtin isst."
+    },
+    "reward": {
+      "kind": "settler",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:mechthild-raitz"
+      ]
+    }
+  },
+  {
+    "id": "der-saum-der-strasse",
+    "domain": "fog",
+    "ring": 2,
+    "symptoms": [
+      "Hinter den versunkenen Höfen rollt der Nebel die Straße auf. Ich seh schon die Unterseite vom Pflaster.",
+      "Ich bin dem Steinweg bis zur Mühle gefolgt. Auf dem Rückweg war er bis zur Hälfte eingerollt wie ein Fell.",
+      "Unsere Straße wird kürzer. Der Nebel wickelt sie um eine Walze. Ich hab den Meilenstein oben vorbeikommen sehen."
+    ],
+    "details": [
+      "Die Walze liegt quer vorm Hohlweg. Sie hat zwei Naben. In der linken fehlt ein Keil.",
+      "Alle sechs Umdrehungen kommt ein Wagenrad heraus. Es dreht sich gegen die Walze.",
+      "Unter den Steinen sind Abdrücke von … Füßen. Die laufen auch, wenn die Straße stillsteht."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "mend",
+        "repel"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "bridge",
+      "name": "die Brücke am Hohlweg",
+      "nameTo": "zur Brücke am Hohlweg",
+      "nameAt": "auf der Brücke am Hohlweg",
+      "ring": 2,
+      "task": "place_item",
+      "goal": "Das Gefertigte an der linken Nabe der Straßenwalze anbringen.",
+      "directions": [
+        "Am letzten Mühlstein im Straßengraben links, geradeaus bis zu den beiden abgebrochenen Kastanien.",
+        "Zwischen den Stämmen läuft das Pflaster auf einen Bogen aus Feldsteinen. Die Walze liegt auf der vorderen Kante."
+      ],
+      "atDestination": "Bei jeder Drehung taucht ein Fuhrwerk auf, kopfüber zwischen zwei Schichten Pflaster. Der Kutscher stemmt beide Stiefel gegen die Steine. Er dreht sich nach dir um und schreit, du sollst die Bremse finden."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Die Rolle stößt gegen das Tor. Hinter der ersten Lage Pflaster schält sich eine breite Bahn Nebel ab und legt sich über den Weg zur Werkstatt."
+    },
+    "outcomes": {
+      "anchor": "Die Walze bleibt stehen. Jost führt den Wagen rückwärts heraus. Die Pferde weigern sich, auf die Straße zu treten, solange sie noch zuckt.",
+      "mend": "Die Nabe schnappt ein. In einem Ruck liegt die Straße bis zur Mühle frei. Ein paar Pflastersteine wiehern leise, wenn ein Rad über sie fährt.",
+      "repel": "Die Walze rollt zurück und verschwindet hinter den Höfen. Jost misst die Strecke neu. Er braucht jetzt einen halben Tag mehr, obwohl er jede Abkürzung kennt."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:jost-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-umgekehrte-flut",
+    "domain": "fog",
+    "ring": 2,
+    "symptoms": [
+      "Der Nebel hat Flut. Ich merk's oben am Kahn. Unten bleibt alles trocken.",
+      "Ich seh vom Kahn aus Fische überm Moor. Der Nebel schwappt schon ans Kapellendach.",
+      "Mir wird oben am Kopf die Mütze nass. Die Flut kommt von oben herunter."
+    ],
+    "details": [
+      "Die Brandung hängt an der höchsten Wetterfahne.",
+      "Halt ich die Mütze hoch, schwimmt sie weg. Gegen den Wind.",
+      "Unter einer Planke bleibt die Luft trocken. Aber die Arme werden müd."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "purge",
+        "reveal",
+        "lure"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Nachts steht das Wasser tief genug. Komm dann."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Die Flut schlägt Wendelin gegen den Bootsboden. Er kommt mit einer blutigen Stirn hoch und ringt im knietiefen Gras nach Luft.",
+      "hurt": ["bewohner:wendelin-faehr"]
+    },
+    "outcomes": {
+      "ward": "Über dem Kahn bleibt eine Kuppel Luft. Wendelin streckt eine Angel nach oben. Den ersten Fisch muss er vom Kapellendach holen.",
+      "purge": "Aus dem Nebel prasselt ein kurzer Regen von Schlick und Muscheln. Der Himmel bleibt trocken. Wendelin liest die Muscheln auf und hält jede einzeln ans Ohr.",
+      "reveal": "Hoch über der Wiese wird ein Ablauf sichtbar. Wendelin zieht am herabhängenden Pfropfen. Das Wasser läuft ab, und über ihm knarrt ein zweiter Kahn.",
+      "lure": "Ein einziger Tropfen fällt in den Eimer, die ganze Flut hinterher. Wendelin legt ein Brett darüber. Darunter schlägt ein Fisch mit dem Schwanz gegen die Küste."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  },
+  {
+    "id": "der-scherenschneider",
+    "domain": "fog",
+    "ring": 3,
+    "symptoms": [
+      "Ich kann vom Turm durch das stille Dorf schauen. Wo der Nebel ein Haus ausspart, fehlt hier schon das Dach.",
+      "Im Nebel drüben ist ein Loch in der Form von unserer Werkstatt. Ich seh bis an die Werkbank.",
+      "Ich hab drüben im weißen Fleck die Hand gehoben. Hier an der Wand fehlt jetzt ein handbreites Stück."
+    ],
+    "details": [
+      "Durch die Finger seh ich auch, wer die Löcher ausschneidet. Ein Mann mit dem Ohr am Papier.",
+      "Die Schere schnappt bloß zu, wenn sich am Haus etwas bewegt. Die Läden hab ich festgemacht.",
+      "Der letzte Schnipsel liegt bei mir in der Tasche. Auf einer Seite ist noch frischer Kalk."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "ward",
+        "silence"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Beim Eindunkeln siehst du die Schneide. Später bloß noch die Löcher."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "ruin",
+      "name": "die Stube des Scherenschneiders",
+      "nameTo": "zur Stube des Scherenschneiders",
+      "nameAt": "in der Stube des Scherenschneiders",
+      "ring": 3,
+      "task": "witness",
+      "goal": "Beim Schnitt in den weißen Bogen zusehen, welche Seite der Schneider wegwirft.",
+      "directions": [
+        "Hinterm Gericht hängt eine schwarze Fahne an der Dachrinne. Geh bis zum ausgebrannten Torbogen.",
+        "Die Stube links hat kein Dach. An der Wand sind alle Fenster aufgemalt bis auf das kleinste."
+      ],
+      "atDestination": "Ein Mann legt sein Ohr auf einen weißen Bogen und schneidet dem Geräusch nach. Durch das Loch siehst du deine Werkbank. Unter dem Tisch kauert Mechthild und presst beide Hände auf den Mund."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Der nächste Schnitt geht durch den Giebel neben der Werkstatt. Eine ganze Stube fällt flach aufs Pflaster und weht unter dem Tor durch."
+    },
+    "outcomes": {
+      "mend": "Die Schnipsel fügen sich an ihre alten Plätze. Nur das kleine Stück in Mechthilds Tasche sitzt jetzt innen im Ärmel. Es hat ein Fenster zum Hof.",
+      "ward": "Die Schere rutscht am Umriss ab. Der Schneider legt die Finger an die Klinge und horcht. Aus der Werkstatt wirft Mechthild absichtlich einen Schemel um.",
+      "silence": "Der Schneider verliert die Spur. Mechthild setzt ihren Schuh auf die Stelle, wo das Holz sonst knarrt. Erst als sie ihn wegnimmt, hört man, wie schwer sie atmet."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:mechthild-raitz"
+      ]
+    }
+  },
+  {
+    "id": "der-laengste-winter",
+    "domain": "fog",
+    "ring": 3,
+    "symptoms": [
+      "Ich hab am Tor einen Korb in den Nebel gestellt. Eine Stunde später waren drei Winter drübergegangen. Ich seh's an den Weidenruten.",
+      "Draußen vor dem stillen Dorf sitzt der Winter im Nebel fest. Mit jeder Handbreit, die er näher rückt, wird mir die Ware ein Jahr älter.",
+      "Ich zieh einen Apfel aus dem Nebel, und in der Hand hab ich schon ein Bäumchen mit drei Jahresringen."
+    ],
+    "details": [
+      "Zwischen den Höfen steht ein Schlitten auf blankem Gras. Unter der Kufe klemmt ein Stück von einem Kalender.",
+      "Die vordere Hälfte vom Korb ist morsch. Hinten liegt noch der Schnee vom ersten Winter.",
+      "Auf meinem Daumen sind seit gestern die gleichen Flecken wie auf der Hand meiner Mutter im letzten Jahr."
+    ],
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "wreck",
+      "name": "der festgefrorene Schlitten",
+      "nameTo": "zum festgefrorenen Schlitten",
+      "nameAt": "am festgefrorenen Schlitten",
+      "ring": 3,
+      "task": "retrieve_object",
+      "goal": "Das Kalenderblatt unter der Kufe herausziehen, ohne es umzuwenden.",
+      "directions": [
+        "Am Ortsausgang vom stillen Dorf liegen drei schmutzige Schneehaufen. Folg der Schmelzrinne vom mittleren.",
+        "Bei der nackten Linde steht eine Truhe im Gras. Dahinter ragen die Kufen aus dem Reif."
+      ],
+      "atDestination": "Der Schlitten ist voll alter Äpfel. Unter der Kufe steht auf einem Blatt dreimal derselbe Sonntag. Beim Herausziehen wird deine Hand runzlig. Der Daumenabdruck auf dem Papier bleibt jung."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Vier Winter schieben sich unter dem Tor durch. Am Rand stirbt das Gras und der Nebel legt sich in die Risse der gefrorenen Erde."
+    },
+    "outcomes": {
+      "preserve": "Das Alter steht still. Ottilie stellt den Korb ans Tor und holt nach einer Stunde einen frischen Apfel heraus. Den ersten Bissen nimmt sie mit der alten Hand.",
+      "sever": "Die drei Sonntage fallen auseinander. Der Schlitten fährt ab. In drei Häusern deckt man gleichzeitig den Festtagstisch, und Ottilie geht der Reihe nach zu jedem.",
+      "ward": "Der Winter bleibt vor dem Zaun. Ottilie vermietet den schmalen Streifen am Tor als Eiskeller. Wer etwas abholt, muss lange Handschuhe tragen."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
+  },
+  {
+    "id": "das-nicken",
+    "domain": "fog",
+    "ring": 3,
+    "symptoms": [
+      "Ich hab im stillen Dorf einem Herrn im Nebel zugenickt. Seitdem holt mich bei jedem Nicken der Kopf eine Spanne weiter hinaus.",
+      "Bei jeder Zustimmung zieht mir der Nebel das Kinn zum Tor. Die Füße müssen mit, ob ich will oder nicht.",
+      "Ich kann eine Frage nicht mehr bejahen, ohne im selben Augenblick ein Stück näher beim Gericht zu stehen."
+    ],
+    "details": [
+      "Es war ein stummer Gruß. Solange ich laut antworte, bleibt mir der Weg erspart.",
+      "Gerlinde hat mir ein steifes Brett unter das Kinn geschoben. Bei Tisch ist das hinderlich.",
+      "Der Herr wartet noch auf die zweite Hälfte des Grußes. Sein Kopf ist unten geblieben."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "sever",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "dream",
+        "clues": [
+          "Halte mir Träume fern. Ich hab schon im Schlaf Verträgen zugestimmt, die mich bis zur Tür gebracht haben."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Hieronymus schläft über einem Protokoll ein. Bei jedem Einnicken rückt der Stuhl ein Stück weiter, bis nur noch zwei Rillen in den Nebel führen.",
+      "gone": ["bewohner:hieronymus-strobl"]
+    },
+    "outcomes": {
+      "anchor": "Beim nächsten Nicken bleibt der Schreiber sitzen. Der Stuhl legt den Weg allein zurück. Hieronymus nimmt den Vorfall im Stehen auf.",
+      "sever": "Der Gruß bricht ab. Draußen hebt der Herr den Kopf. Hieronymus nimmt vorsichtshalber den Hut künftig mit beiden Händen ab.",
+      "reveal": "Unter der Hutkrempe des Herrn erscheint ein kleiner Spiegel. Hieronymus grüßt zur Probe sich selbst und kommt auf demselben Weg wieder am Tisch an."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:hieronymus-strobl"
+      ]
+    }
+  },
+  {
+    "id": "die-wolle-am-dorn",
+    "domain": "fog",
+    "ring": 1,
+    "symptoms": [
+      "Such, Bleß, such. An den Dornen draußen hängt Wolle, Meister. Frische. In einer Reihe, wie wenn's einer für mich hingehängt hätt.",
+      "Vom Tor weg hängt an jedem dritten Busch ein Büschel. Das ist meine Zeichnung drauf, die rote. Die hab ich keinem Tier mehr gemalt, seit dem Steg.",
+      "Der Hund hat Wolle heimgebracht. Warme. Leg's hin, Bleß, das gehört jemandem, der noch drinsteckt."
+    ],
+    "details": [
+      "Die Büschel gehn alle in eine Richtung. Zum Erlenwald hin. Schafe machen das nicht, die gehn kreuz und quer.",
+      "Heut waren sie höher am Busch als gestern. Ein Schaf ist nicht so groß.",
+      "In einem Büschel war ein Knopf. Den kenn ich. Den hat meine Schwester damals gesucht."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "ward",
+        "lure",
+        "sever"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "grove",
+      "name": "der Erlenwald hinterm Steg",
+      "nameTo": "zum Erlenwald hinterm Steg",
+      "nameAt": "im Erlenwald hinterm Steg",
+      "ring": 1,
+      "task": "witness",
+      "goal": "Den Wollbüscheln folgen und sehen, wo sie enden.",
+      "directions": [
+        "Den Büscheln nach. Wo keins hängt, bist du falsch, dann geh rückwärts bis zum letzten.",
+        "Wo die Erlen eng stehen, bück dich. Oben hängt auch was, aber das ist nicht für dich."
+      ],
+      "atDestination": "In der Mitte des Wäldchens steht ein Pferch, aus Wolle geflochten statt aus Holz. Er ist leer und die Hürde ist offen. An der Hürde hängt ein Hirtenstab, und die Stelle, wo die Hand hingehört, ist blank von heute."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Die Büschel hängen jetzt auch innen am Zaun. Das letzte hängt an Veits Tür. Dahinter schläft er, und neben ihm im Stroh liegt noch einer, in Wolle."
+    },
+    "outcomes": {
+      "reveal": "Veit sieht jetzt, wer die Wolle hinhängt. Er sagt es nicht. Er geht einen ganzen Tag lang neben dem Hund, und einmal hält er dabei etwas an der Hand.",
+      "ward": "Die Büschel hängen nur noch bis zur Mitte des Wegs. Dahinter sind die Dornen leer und zeigen nach draußen, alle, als hätte sie einer gekämmt.",
+      "lure": "Am Abend steht am Tor eine einzelne Aue, nass, rot gezeichnet. Sie frisst Veit aus der Hand. Sie hat sehr müde, sehr kluge Augen.",
+      "sever": "Die Wolle wird grau und fällt von den Büschen. Veit sammelt sie auf. Es reicht genau für ein Paar Socken, und die kratzen an der Stelle, wo er zum Steg hin auftritt."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:veit-reiter"
+      ]
+    }
+  },
+  {
+    "id": "der-finger-an-der-lampe",
+    "domain": "fog",
+    "ring": 2,
+    "symptoms": [
+      "Mein Finger schreibt, wenn ich schlaf. In den Ruß, an der Lampe. Ich spiel gar nicht mit, der spielt allein.",
+      "Die anderen Finger schlafen, bloß der eine nicht. In der Früh steht ein Name an der Lampe, und ich bin schwarz bis hier.",
+      "Ich muss meinen Finger bewachen. Zwei passen immer auf. Heut Nacht sind sie eingeschlafen, und jetzt steht bei der Torlampe schon ein halber Name."
+    ],
+    "details": [
+      "Ich kann die Buchstaben gar nicht alle. Der Finger schon.",
+      "Wer da steht, der hustet am nächsten Tag. Beim Schmied haben wir's schnell abgewischt, da hat's nicht gegolten.",
+      "Der halbe Name fängt an wie deiner. Oder wie Brot. Es kann auch Brot werden."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "bind",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Nachts muss es sein, wenn er wach ist. Am Tag tut er, als wär er ein ganz normaler Finger."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Der Name an der Torlampe ist fertig. Es war deiner. Du hustest seit dem Morgen, und in deinem Taschentuch ist Ruß."
+    },
+    "outcomes": {
+      "silence": "Der Finger schläft jetzt mit den anderen. Morgens ist er manchmal gekrümmt, als hätte ihm jemand die Feder weggenommen.",
+      "bind": "Trude trägt den Finger in einem roten Faden. Er zuckt noch, wenn eine Lampe brennt. Sie sagt ihm dann die Regeln auf, bis er aufhört.",
+      "ward": "An der Torlampe bleibt der Ruß glatt. Weiter draußen, wo keine Lampe mehr steht, schreibt es weiter. Man sieht es am Morgen im Tau.",
+      "reveal": "Der halbe Name wird ganz. Er gehört keinem von hier. Trude liest ihn laut, zweimal, und aus dem Nebel sagt jemand: Hier."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:trude-moos"
+      ]
+    }
+  }
+]

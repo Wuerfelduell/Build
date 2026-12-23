@@ -23,7 +23,14 @@ You run the only crafting workshop in a small settlement surrounded by fog. Magi
 - **Art:** pixel art, but all new assets. Nothing copied from Nebelakten's art.
 - **Time:** real-time days with a clock (pause allowed).
 - **Losing:** yes, you can lose the settlement (see Fog expansion).
-- **After a loss (tentative):** leaning towards a new seed plus permanent keeper upgrades. Not final yet.
+- **After a loss:** new seed. The only thing that carries over is **General Knowledge** (see Progression).
+- **Art for now:** code-generated placeholders only (`src/world/platzhalter.ts`), easy to swap. Later, icons may come from Nebelakten, but areas, tiles and environments are new and must look different.
+- **Sound:** none for now.
+- **Balancing:** Seb does it himself. All numbers live in data files: `src/game/balance.ts`, `src/combat/werte.ts`, `src/magic/grammar/invariants.ts` (TUNING).
+- **UI:** Codex builds the real UI from a detailed prompt (`docs/codex/UI.md`). The in-repo UI stays minimal until then.
+- **Magic:** the full system is `docs/MAGIC.md`. The fog is *das Vergessene*: a magic fog that plain light or fire can't remove, only lamps and wards that follow the world's laws.
+- **Villagers:** the format is `docs/DORF.md` (settlement Letzthof; everyone says *du* to the keeper).
+- **Later:** local same-screen co-op. One player gardens or questions villagers, the other works the lab. Input and player handling are already built for two players (`?koop`).
 
 ## Core loop
 
@@ -93,6 +100,20 @@ Forge proves a crime case can be solved from its clues. The same idea here, at w
 
 Bonus: the bot doubles as a playtest tool and as a hint system ("the next most informative experiment is…").
 
+### Everything is solvable (Seb's top priority)
+
+Every world is checked before you can reach it, ring by ring (`npm run loesbar` prints the full report):
+
+- **Laws:** the bot scientist tells every law of the ring apart from every look-alike, with the experiments a player can run there. Rings are generated one at a time; a ring that fails is rerolled alone, earlier rings never change. Ring 0 is checked before the run starts, rings 1–3 in the background (about a minute), and a ring only opens after it passed.
+- **Lamps:** each ring's fog front is only chosen if a brewable fuel holds it on every night it can face (every weather and moon the ring's laws react to). The vessel it needs is always affordable: when a ring opens, the settlement gives enough coins for one new vessel.
+- **Materials:** every material of an open ring is renewable: a source at the fog edge, or seeds for the garden. A plant with no seed left sprouts again by the fence.
+- **Effects and requests:** every effect of a ring is reachable; a request is only offered if a potion that meets all its conditions can be brewed now.
+- **Paths and fights:** every fog path leads from the gate to the destination without touching fog, and every place in Letzthof is reachable (tests over hundreds of maps). A creature only appears if a fair player (good timing, half the blows parried, at most six potions) can beat it with potions brewable in that ring, and the second escape always works. Fights still need potions: the stick alone is too weak.
+
+## Stations: work happens at places in the world
+
+Seb (2026-12-19): crafting is not a menu inside the notebook. The keeper walks to real places: the bench, the fire, the shelf, the measuring table inside the workshop, the garden beds, the well, the shopkeeper's stall, the lamp posts, the lectern in the chapel. Each station opens its own small screen next to it, and walking away closes it. Only books are carried (notebook, requests, stock, log). Data in `src/game/stationen.ts`, plan and stages in `docs/STATIONEN.md`. Next engine step: the workshop gets its own interior map with each station as a separate place.
+
 ## Villager requests
 
 Villagers are the reason to experiment. Each request is a **symptom** that maps to one or more effects, plus constraints.
@@ -119,7 +140,10 @@ The settlement sits in a ring of clear ground. Beyond it: fog.
   - Some requests have deadlines. Ignore them and something bad happens that night.
   - Wrong or careless brews can backfire: a fire, a curse, a villager who turns strange.
   - Things come out of the fog at night, and only the right crafted items keep them away.
-- **After a loss** (tentative): start a **new seed** with a few **permanent keeper upgrades** (e.g. a better starting instrument, a sturdier ward, one extra notebook tool). That's the current lean, not final. The alternative, kept in reserve: retry the same seed with a partly burned notebook, like Outer Wilds.
+- **Fog lamps (tentative, the main progression):** you start with a garden. Lamps are filled with a ward brew that must oppose the ring's fog front on every axis. Each ring's front is stronger, so lamps further out are harder to build. Three working lamps open the next ring.
+- **Leaving the settlement:** only along a narrow path to a destination, and only after a villager gives you an assignment (a request with a `journey`). Stepping off the path into the fog starts a fight.
+- **Fights:** Nebelakten's timed turn-based combat as the base (timing bar for attacks, parry and dodge windows, concentration), made deeper by physics: every pole of every awake axis is a damage type, creatures are vectors, and a hit is resolved like a tiny brew (MAGIC.md 18). Feeding a creature what it is made of heals it.
+- **After a loss:** start a **new seed**. General Knowledge stays.
 - **The fog is a law too.** Late game, you find the fog follows its own generated laws, and the last big puzzle is understanding what it is.
 
 ## Progression
@@ -133,6 +157,9 @@ What grows, so you always have a small win in reach:
 | **Settlement** | new houses, settlers, trades, lanterns | the village map grows, more lights at night |
 | **Map** | fog rings, biomes, ruins | fog lifts, new area |
 | **Reputation** | trust per villager and per trade | better requests, rarer rewards |
+| **General Knowledge** (permanent) | small insights that hold in every world, earned as little achievements after quests, lamps, fights, journeys | a page in the Lehrbuch, the same every run |
+
+General Knowledge is deliberately small: it never gives answers about a world, only rules that are true in all of them ("the same experiment under the same conditions always gives the same result", "clay holds 5"). Some pages unlock a small convenience (e.g. vessel capacities shown at the bench).
 
 Rough arc: **Ring 0** (short intro, 1–2 schools, already dangerous) → **Ring 1–3** (new biomes, harder laws, conflicting requests) → **Ring 4+** (the fog's own laws, the late-game layer below).
 
@@ -156,6 +183,8 @@ Once you understand matter, you start working with minds. A Factorio-like board,
 - **Outputs:** a library grows when ideas get written down; a cult grows when fear is concentrated; a ward of belief can hold the fog without any lanterns.
 
 This stays optional and comes last. It only works if the core loop is already fun.
+
+Built as the village talk ("Gerede"), see `docs/GEREDE.md`. Library and cult are not built.
 
 ## Reuse from existing repos
 
@@ -197,8 +226,9 @@ Goal of the prototype: **prove that discovering generated laws is fun on its own
 
 After M6: first fog ring, instruments, save/load, then show it to a friend with a seed.
 
+**Status (2026-12-19, branch `claude/project-thread-hf0vqz`):** M0–M5 are built and playable in the browser with placeholder art: generator v2 with the bot check, bench, notebook with theories, requests from the villager format, garden, lamps, Lehrbuch, saves, the walkable Letzthof map with day/night lighting and a moving fog edge, expeditions on the fog path, and fights. M6 (voices) is wired through `src/dorf/voice.ts`; Codex fills the text bank.
+
 ## Open questions
 
-- **Permanent upgrades: keep or not?** Current lean is yes (new seed + upgrades). Decide which upgrades, and whether they make the game too easy over time.
 - **How long is a run?** A few evenings or weeks of play before the fog wins or you crack the world?
-- **What is the fog?** Needs a creepy answer that fits the generated-laws idea, decided before Ring 4 content.
+- **Garden and lamps as the main progression** are tentative. Playtest before building more on them.

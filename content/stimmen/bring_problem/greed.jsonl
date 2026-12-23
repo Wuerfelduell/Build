@@ -1,0 +1,26 @@
+{"id":"bring_problem.greed.hiding.00007","occasion":"bring_problem","feeling":"greed","stance":"hiding","text":"Hör zu, das ist ein Geschäft für uns beide. {Symptom} Wenn du's richtest, sag ich keinem, wie billig.","tags":["money"]}
+{"id":"bring_problem.greed.any.00409","occasion":"bring_problem","feeling":"greed","stance":"*","text":"Was verlangst du für so was? {Symptom}"}
+{"id":"bring_problem.greed.any.00410","occasion":"bring_problem","feeling":"greed","stance":"*","text":"{Symptom} Geht das auch zum halben Lohn?","tags":["money"]}
+{"id":"bring_problem.greed.any.00411","occasion":"bring_problem","feeling":"greed","stance":"*","text":"Ich hätt was für dich, wenn der Preis stimmt. {Symptom}","tags":["money"]}
+{"id":"bring_problem.greed.any.00412","occasion":"bring_problem","feeling":"greed","stance":"*","text":"{Symptom} Behalt im Kopf, dass ich kein reicher Mensch bin."}
+{"id":"bring_problem.greed.any.00413","occasion":"bring_problem","feeling":"greed","stance":"*","text":"Wenn ich selber mithelf, wird's billiger? {Symptom}"}
+{"id":"bring_problem.greed.any.00414","occasion":"bring_problem","feeling":"greed","stance":"*","text":"{Symptom} Mach nicht zu viel Mühe draus, die zahl ich am Ende."}
+{"id":"bring_problem.greed.any.00415","occasion":"bring_problem","feeling":"greed","stance":"*","text":"Lässt sich da was rausschlagen für uns beide? {Symptom}"}
+{"id":"bring_problem.greed.any.00416","occasion":"bring_problem","feeling":"greed","stance":"*","text":"{Symptom} Vom Guten brauch ich wenig, vom Teuren gar nichts."}
+{"id":"bring_problem.greed.any.00417","occasion":"bring_problem","feeling":"greed","stance":"*","text":"Wir handeln besser, bevor du anfängst. {Symptom}"}
+{"id":"bring_problem.greed.any.00418","occasion":"bring_problem","feeling":"greed","stance":"*","text":"{Symptom} Was bleibt mir denn, wenn du davon auch noch leben willst?"}
+{"id":"bring_problem.greed.any.00419","occasion":"bring_problem","feeling":"greed","stance":"*","text":"Ich bring Arbeit. Dafür krieg ich doch was nachgelassen. {Symptom}"}
+{"id":"bring_problem.greed.any.00420","occasion":"bring_problem","feeling":"greed","stance":"*","text":"{Symptom} Willst du dich in Gefallen bezahlen lassen?","tags":["money"]}
+{"id":"bring_problem.greed.any.00421","occasion":"bring_problem","feeling":"greed","stance":"*","text":"Sag mir erst, was du für den Versuch nimmst. {Symptom}"}
+{"id":"bring_problem.greed.any.00422","occasion":"bring_problem","feeling":"greed","stance":"*","text":"{Symptom} An mir brauchst du nicht reich zu werden."}
+{"id":"bring_problem.greed.any.00423","occasion":"bring_problem","feeling":"greed","stance":"*","text":"Nimm mich dran, bevor die Preise steigen. {Symptom}","tags":["money"]}
+{"id":"bring_problem.greed.any.00424","occasion":"bring_problem","feeling":"greed","stance":"*","text":"{Symptom} Vielleicht tu ich dir einen Dienst damit, wer weiß?"}
+{"id":"bring_problem.greed.any.00425","occasion":"bring_problem","feeling":"greed","stance":"*","text":"Um jeden Pfennig feilsch ich heut. {Symptom}","tags":["money"]}
+{"id":"bring_problem.greed.any.00426","occasion":"bring_problem","feeling":"greed","stance":"*","text":"{Symptom} Ich möcht einen Teil vom Verdienst, wenn du was dabei lernst."}
+{"id":"bring_problem.greed.any.00427","occasion":"bring_problem","feeling":"greed","stance":"*","text":"Kein feines Stück, eins für alle Tage genügt. {Symptom}"}
+{"id":"bring_problem.greed.any.00428","occasion":"bring_problem","feeling":"greed","stance":"*","text":"{Symptom} Wie viel ist ein Meisterwort wert, wenn ich's selber mach?"}
+{"id":"bring_problem.greed.any.00497","occasion":"bring_problem","feeling":"greed","stance":"*","text":"Sei gut zu mir, ich hab dir was Einträgliches mitgebracht. {Symptom}"}
+{"id":"bring_problem.greed.any.00498","occasion":"bring_problem","feeling":"greed","stance":"*","text":"{Symptom} Welcher Nachbar würd mir für den Gang zu dir wohl was schulden?"}
+{"id":"bring_problem.greed.any.00499","occasion":"bring_problem","feeling":"greed","stance":"*","text":"Bevor du fragst, wie viel ich hergeben will, frag erst, was mir fehlt. {Symptom}"}
+{"id":"bring_problem.greed.any.00500","occasion":"bring_problem","feeling":"greed","stance":"*","text":"{Symptom} Am liebsten wär mir, du nähmst die Mühe als Übung für dich."}
+{"id":"bring_problem.greed.any.00501","occasion":"bring_problem","feeling":"greed","stance":"*","text":"Eins für dich, eins für mich, wenn wir die Sache klug anpacken. {Symptom}"}

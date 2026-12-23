@@ -1,0 +1,17 @@
+# reiter_normal 32x16
+................................
+................................
+...mmmmmmmmmmmmmmmmmmmmmmmmmm...
+..mddddddddddddddddddddddddddm..
+.mddddddddddddddddddddddddddddm.
+mddddddddddddddddddddddddddddddm
+mddddddddddddddddddddddddddddddm
+mddddddddddddddddddddddddddddddm
+mddddddddddddddddddddddddddddddm
+mddddddddddddddddddddddddddddddm
+mddddddddddddddddddddddddddddddm
+mddddddddddddddddddddddddddddddm
+mddddddddddddddddddddddddddddddm
+mddddddddddddddddddddddddddddddm
+mddddddddddddddddddddddddddddddm
+mllllllllllllllllllllllllllllllm

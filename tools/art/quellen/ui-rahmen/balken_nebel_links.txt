@@ -1,0 +1,9 @@
+# balken_nebel_links 4x8
+..fl
+.fff
+fnnn
+fnnn
+fnnn
+fnnn
+.fdd
+..fl

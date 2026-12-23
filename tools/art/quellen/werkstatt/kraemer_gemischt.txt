@@ -1,0 +1,17 @@
+# kraemer_gemischt 32x16
+...................k............
+...........k......kMk...........
+......k...kMk..k.kMMk...........
+.....kFk..kMMkkmkMMMkkkkkkkkk...
+.....kFk..kMMMMmMMMkFFFFFFFFFk..
+....kFffk..kkMMMMkk.kfffffffk...
+....kFffk....kkMk..kofffffffok..
+..kkkFffkkkkkkkmkkkkkfffffffkk..
+.kooofffooooooomooooofffffffoBk.
+.kBBBBBBBBBBBBBBBBBBBBfffffBBBk.
+.kBBBBBBBBBBBBBBBBBBBBBBBBBBBBk.
+.kBBBBBBBBBBBBBBBBBBBBBBBBBBBBk.
+.kBBBBBBBBBBBBBBBBBBBBBBBBBBBBk.
+.kBBBBBBBBBBBBBBBBBBBBBBBBBBBBk.
+..kkkkkkkkkkkkkkkkkkkkkkkkkkkk..
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn

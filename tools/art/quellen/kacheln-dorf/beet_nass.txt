@@ -1,0 +1,17 @@
+# beet_nass 16x16
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+bbbbffffffbbbbbb
+bbbbbbbbbbbbbbbb
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+bbbbbffffffbbbbb
+bbbbbbbbbbbbbbbb
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+bbffffffbbbbbbbb
+bbbbbbbbbbbbbbbb
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee

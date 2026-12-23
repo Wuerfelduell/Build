@@ -1,0 +1,15 @@
+{
+  "stuecke": {
+    "stimmen": { "name": "Drei Stimmen", "text": "Auf der Rückwand des Regals steht in der Schrift des Meisters: Drei, die nicht gleich klingen. Lass sie warten, bis sie still sind.", "fertig": "Du stellst das dritte Fläschchen ab, und für einen Moment summt das ganze Regal. Dann rückt es ein Stück von der Wand ab, als hätte es dahinter Platz gemacht." },
+    "paar": { "name": "Das Zwillingsglas", "text": "Zwei Gläser, ein Boden. Der Meister hat sie nie gefüllt bekommen. Im Staub steht noch, was hineingehört.", "fertig": "Die beiden Gläser laufen an, erst das eine, dann das andere. Was du ab jetzt in das linke tropfst, liegt am nächsten Morgen wieder daneben." },
+    "zweiklang": { "name": "Die Handschuhe des Meisters", "text": "Steif wie Holz und an den Fingern verbrannt. Nur etwas, das zweierlei zugleich ist, macht sie wieder weich.", "fertig": "Das Leder trinkt alles aus. Die Handschuhe passen dir, obwohl der Meister viel größere Hände hatte." },
+    "edel": { "name": "Die stille Glocke", "text": "Eine Glocke ohne Klöppel. Wer sie anschlägt, hört nichts, aber der Nebel zuckt. Sie will etwas sehr Altes.", "fertig": "Du schlägst sie an. Man hört nichts. Draußen am Zaun ist es plötzlich, als hätte jemand die Luft angehalten." },
+    "doppel": { "name": "Der lange Docht", "text": "Ein Docht, so lang wie der Weg zum Moor, aufgerollt in einer Dose. Er brennt nicht. Noch nicht.", "fertig": "Er nimmt beides auf und wird schwer. Du schneidest ein Stück ab. Die Dose ist danach genauso voll wie vorher." },
+    "letztes": { "name": "Das letzte Glas", "text": "Das einzige Gefäß, auf dem dein Name steht. Du hast ihn nicht daraufgeschrieben.", "fertig": "Das Glas ist voll. Der Name darauf ist jetzt trocken. Draußen geht der Nebel ein paar Schritte zurück, wie jemand, der sich in der Tür geirrt hat." }
+  },
+  "nacht": {
+    "reift": ["Im Reiferegal hat es leise geklirrt."],
+    "stufe": ["{Flasche} ist {Stufe}.", "Über Nacht hat sich {Flasche} gesetzt: {Stufe}."],
+    "leidet": ["{Flasche} ist trüb geworden. Neben diesem Nachbarn hält sie es nicht aus."]
+  }
+}

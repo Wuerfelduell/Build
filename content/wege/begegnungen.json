@@ -1,0 +1,241 @@
+[
+  { "id": "kind-am-rand", "wo": "weg", "ringe": [0, 3], "bild": "fig:leute_maedchen", "titel": "Ein Kind am Wegrand",
+    "text": "Ein Mädchen steht mit den Zehen auf der letzten Steinkante und zählt. „Siebenundneunzig. Achtundneunzig.“ In Letzthof gibt es kein Mädchen in diesem Kleid.",
+    "wahl": [
+      { "text": "Mitzählen", "folgen": [ { "text": "„Neunundneunzig“, sagst du. Sie lächelt und zeigt auf einen Stein. Darunter liegt etwas. Als du aufsiehst, sind da nur zwei nasse Fußabdrücke.", "zutat": 2 }, { "text": "Bei hundert öffnet sie die Augen. Es sind keine.", "kampf": true, "zutat": 2 } ] },
+      { "text": "Ihr eine Münze geben", "braucht": { "muenzen": 1 }, "folgen": [ { "text": "Sie beißt darauf, nickt und legt dir etwas dafür in die Hand. „Das hat mir der vor dir gegeben.“", "fundstueck": true } ] },
+      { "text": "Weitergehen", "folgen": [ { "text": "Hinter dir fängt sie wieder bei eins an." } ] }
+    ] },
+  { "id": "doppelgaenger", "wo": "weg", "ringe": [1, 4], "bild": "fig:hueter2_unten_stand", "titel": "Jemand kommt dir entgegen",
+    "text": "Der Mantel, der Stock, der Gang. Du kommst dir selbst entgegen, nur nasser. „Kehr um“, sagst du. „Ich war schon dort.“",
+    "wahl": [
+      { "text": "Fragen, was dort wartet", "folgen": [ { "text": "Du hörst dir selbst zu. Es klingt, als würde jemand deine Stimme zum ersten Mal benutzen.", "kunde": true } ] },
+      { "text": "Den Mantel anfassen", "folgen": [ { "text": "Der Mantel ist leer. In der Tasche steckt, was du morgen gesucht hättest.", "selten": 2 }, { "text": "Der Mantel ist voll.", "kampf": true, "selten": 2 } ] },
+      { "text": "Den Blick senken und vorbeigehen", "folgen": [ { "text": "Eure Ärmel streifen sich. Deiner ist jetzt auch nass." } ] }
+    ] },
+  { "id": "haendler-ohne-karren", "wo": "weg", "ringe": [0, 4], "bild": "fig:besucher_haendler", "titel": "Ein Händler ohne Karren",
+    "text": "Er sitzt auf einem Meilenstein und hat seine Waren auf einem Tuch ausgebreitet. „Für dich wie letztes Mal“, sagt er. Du hast ihn nie gesehen.",
+    "wahl": [
+      { "text": "Eine Handvoll Zutaten kaufen", "braucht": { "muenzen": 3 }, "folgen": [ { "text": "Er wiegt nicht ab. „Stimmt so. Es hat immer gestimmt.“", "selten": 2 } ] },
+      { "text": "Das eingewickelte Ding kaufen", "braucht": { "muenzen": 7 }, "folgen": [ { "text": "„Das wolltest du beim letzten Mal schon“, sagt er. „Da hattest du aber noch beide Hände frei.“", "fundstueck": true } ] },
+      { "text": "Ihm ein Fläschchen verkaufen", "braucht": { "trank": true }, "folgen": [ { "text": "Er hält es gegen ein Licht, das nicht da ist, und zahlt gut. Zu gut.", "muenzen": 6 } ] },
+      { "text": "Dankend weitergehen", "folgen": [ { "text": "„Bis letztes Mal“, ruft er dir nach." } ] }
+    ] },
+  { "id": "wanderer-kniet", "wo": "weg", "ringe": [1, 3], "bild": "fig:besucher_wanderarzt", "titel": "Ein Wanderarzt",
+    "text": "Er kniet auf den Steinen und näht. Es dauert, bis du siehst, dass er den Nebel näht. „Halt still“, sagt er, „oder hilf.“",
+    "wahl": [
+      { "text": "Ihm die Hand hinhalten", "folgen": [ { "text": "Drei Stiche, kein Blut. Danach tut nichts mehr weh, auch das nicht, was wehtun sollte.", "leben": 10 } ] },
+      { "text": "Den Faden halten", "folgen": [ { "text": "Der Faden zieht, als hinge am anderen Ende jemand. Zum Dank gibt er dir das Reststück und was darin eingewickelt war.", "selten": 1, "zutat": 1 } ] },
+      { "text": "Über den Faden steigen", "folgen": [ { "text": "„Vorsichtig“, sagt er. „Das ist dein Heimweg.“" } ] }
+    ] },
+  { "id": "stimme-von-daheim", "wo": "weg", "ringe": [0, 4], "bild": "nebel:nebelland-deko_schatten", "titel": "Eine Stimme, die du kennst",
+    "text": "„Bist du das?“, ruft {Name} aus dem Nebel. „Ich bin gestürzt. Es ist nur drei Schritte vom Weg.“ Die Stimme stimmt. Nur atmet sie nicht zwischen den Sätzen.",
+    "wahl": [
+      { "text": "Etwas fragen, das nur {Name} weiß", "folgen": [ { "text": "Stille. Dann, mit deiner Stimme: „Etwas fragen, das nur {Name} weiß.“ Danach nichts mehr. Wo es stand, liegt etwas im Matsch.", "zutat": 2 } ] },
+      { "text": "Hingehen", "folgen": [ { "text": "Drei Schritte. Beim dritten hört {Name} auf, {Name} zu sein.", "kampf": true, "selten": 2 } ] },
+      { "text": "Nicht antworten", "folgen": [ { "text": "Sie ruft noch eine Weile. Zuletzt klingt sie nicht mehr gestürzt, nur noch hungrig." } ] }
+    ] },
+  { "id": "tuer-im-nebel", "wo": "weg", "ringe": [1, 4], "bild": "nebel:nebelland-deko_tuer", "titel": "Eine Tür ohne Haus",
+    "text": "Sie steht aufrecht am Weg, mit Rahmen, mit Schwelle, mit einem Licht darunter. Als du davor stehst, geht drinnen jemand zum Riegel.",
+    "wahl": [
+      { "text": "Anklopfen", "folgen": [ { "text": "Es klopft zurück, von deiner Seite. Vor der Schwelle steht ein Teller, noch warm.", "leben": 6 }, { "text": "Der Riegel geht. „Endlich“, sagt etwas.", "kampf": true, "selten": 3 } ] },
+      { "text": "Durchs Schlüsselloch sehen", "folgen": [ { "text": "Du siehst einen Weg, Steine, Nebel und an seinem Ende, was dort steht.", "kunde": true }, { "text": "Du siehst ein Auge. Es ist überrascht. Etwas fällt drüben zu Boden und rollt unter der Tür durch.", "zutat": 1 } ] },
+      { "text": "Auf Zehenspitzen vorbei", "folgen": [ { "text": "Das Licht unter der Tür folgt dir ein Stück." } ] }
+    ] },
+  { "id": "brunnenrand", "wo": "weg", "ringe": [0, 3], "bild": "nebel:nebelland-deko_brunnenrand", "titel": "Ein Brunnen, der zurückgibt",
+    "text": "In den Rand ist gekratzt: WAS DU GIBST, HAST DU GEHABT. Unten ist kein Wasser. Unten ist ein Himmel.",
+    "wahl": [
+      { "text": "Eine Münze hineinwerfen", "braucht": { "muenzen": 2 }, "folgen": [ { "text": "Du hörst sie nicht aufkommen. Dafür fällt etwas nach oben.", "selten": 2 }, { "text": "Sie kommt zurück, mit anderen, die nicht deine sind.", "muenzen": 7 } ] },
+      { "text": "Ein Fläschchen hineinwerfen", "braucht": { "trank": true }, "folgen": [ { "text": "Von unten sagt jemand deutlich „Danke“. Auf dem Rand liegt etwas, das vorher nicht da lag.", "fundstueck": true } ] },
+      { "text": "Nichts geben", "folgen": [ { "text": "Du beugst dich vor. Der da unten beugt sich nicht vor. Du gehst." } ] }
+    ] },
+  { "id": "stuhl", "wo": "weg", "ringe": [0, 4], "bild": "nebel:nebelland-deko_stuhl", "titel": "Ein Stuhl am Weg",
+    "text": "Ein Küchenstuhl, die Lehne zum Weg. Der Sitz ist eingedrückt und hebt sich langsam, als wäre gerade jemand aufgestanden.",
+    "wahl": [
+      { "text": "Dich setzen und ausruhen", "folgen": [ { "text": "Es ist der bequemste Stuhl deines Lebens. Als du aufstehst, sagt etwas dicht am Ohr: „Lass dir Zeit.“", "leben": 8 }, { "text": "Du sitzt nicht auf dem Sitz. Du sitzt auf Knien.", "kampf": true, "selten": 2 } ] },
+      { "text": "Unter den Sitz greifen", "folgen": [ { "text": "Jemand hat dort etwas mit Harz festgeklebt.", "zutat": 2 } ] },
+      { "text": "Weitergehen", "folgen": [ { "text": "Nach zehn Schritten steht der Stuhl wieder am Weg. Du siehst nicht hin, und beim dritten Mal gibt er auf." } ] }
+    ] },
+  { "id": "prozession", "wo": "weg", "ringe": [2, 4], "bild": "fig:besucher_pilger", "titel": "Eine Prozession",
+    "text": "Zwölf Gestalten mit Kerzen kreuzen den Weg. Die Kerzen brennen nach unten. Die dreizehnte trägt nichts und sieht dich fragend an.",
+    "wahl": [
+      { "text": "Eine Kerze nehmen und mitgehen", "folgen": [ { "text": "Sieben Schritte lang bist du nicht allein. Dann stehst du wieder auf dem Weg, ruhiger als zuvor, und das Wachs an deiner Hand hat die Form einer Hand.", "sammlung": 2, "leben": 4 } ] },
+      { "text": "Fragen, wen sie begraben", "folgen": [ { "text": "Der Dreizehnte zeigt auf den Sarg, dann nach vorn, den Weg hinauf, wo du hinwillst.", "kunde": true } ] },
+      { "text": "Den Hut ziehen und warten", "folgen": [ { "text": "Sie brauchen lange. Der letzte trägt deine Schuhe." } ] }
+    ] },
+  { "id": "hund", "wo": "weg", "ringe": [0, 2], "bild": "nebel:pfad-deko_knochenzeichen", "titel": "Etwas hechelt",
+    "text": "Ein Hund, denkst du, irgendwo hinter dem Knochenzeichen. Er hechelt freundlich. Es dauert, bis dir auffällt, dass das Hecheln von oben kommt.",
+    "wahl": [
+      { "text": "Ihm eine Zutat hinwerfen", "braucht": { "zutat": 1 }, "folgen": [ { "text": "Etwas frisst. Dann schiebt eine Schnauze, viel zu hoch, ein Geschenk auf die Steine.", "selten": 2 } ] },
+      { "text": "Pfeifen", "folgen": [ { "text": "Es pfeift zurück. Es kommt.", "kampf": true, "zutat": 3 }, { "text": "Das Hecheln entfernt sich. Vor dir liegt ein Stock, ordentlich abgelegt, und daneben etwas Brauchbares.", "zutat": 1 } ] },
+      { "text": "Langsam weitergehen", "folgen": [ { "text": "Es begleitet dich bis zur nächsten Biegung. Dann ruft es jemand heim, mit einem Namen, den man keinem Hund gibt." } ] }
+    ] },
+  { "id": "grenzpfahl-namen", "wo": "weg", "ringe": [0, 4], "bild": "nebel:pfad-deko_pflock", "titel": "Ein Pfahl voller Namen",
+    "text": "In den Pfahl sind Namen geschnitzt, einer unter dem anderen. Alle durchgestrichen, bis auf den untersten. Der unterste ist {Name}.",
+    "wahl": [
+      { "text": "Den Namen mit Lehm zustreichen", "folgen": [ { "text": "Der Lehm trocknet sofort. Darunter kratzt es noch eine Weile, dann gibt der Pfahl nach und etwas fällt aus dem Riss.", "zutat": 2 } ] },
+      { "text": "Den eigenen Namen dazuschnitzen", "folgen": [ { "text": "Das Messer weiß den Namen, bevor du ihn weißt. Dir ist leicht. Als fehlte etwas, das schwer war.", "sammlung": 2, "leben": -3 } ] },
+      { "text": "Nichts anfassen", "folgen": [ { "text": "Als du dich umdrehst, ist unten noch Platz für einen." } ] }
+    ] },
+  { "id": "wollgras-atmet", "wo": "weg", "ringe": [1, 2], "bild": "nebel:moor-deko_wollgras", "titel": "Das Wollgras atmet",
+    "text": "Es weht kein Wind. Die weißen Köpfe heben und senken sich trotzdem, alle gemeinsam, wie auf einer Brust.",
+    "wahl": [
+      { "text": "Leise pflücken, im Takt", "folgen": [ { "text": "Du atmest mit und pflückst beim Ausatmen. Nichts wacht auf.", "zutat": 3 }, { "text": "Einmal atmest du falsch.", "kampf": true, "zutat": 4 } ] },
+      { "text": "Etwas Besänftigendes darüber träufeln", "braucht": { "wirkung": ["calm", "silence"] }, "folgen": [ { "text": "Das Atmen wird tief und langsam. Du nimmst dir, was du tragen kannst, und auch das, worauf es gelegen hat.", "selten": 2, "fundstueck": true } ] },
+      { "text": "Den Atem anhalten und vorbei", "folgen": [ { "text": "Es atmet weiter. Kurz auch für dich." } ] }
+    ] },
+  { "id": "irrlicht", "wo": "weg", "ringe": [1, 4], "bild": "nebel:moor-deko_irrlicht", "titel": "Ein Irrlicht",
+    "text": "Es hängt in Kopfhöhe und flackert, wenn du sprichst. Ein kleines Licht, das zuhört.",
+    "wahl": [
+      { "text": "Ihm dein Ziel nennen", "folgen": [ { "text": "Es fliegt voraus, kommt zurück und zittert. In seinem Schein siehst du für einen Augenblick, was es gesehen hat.", "kunde": true } ] },
+      { "text": "Es in einem Fläschchen fangen", "braucht": { "trank": true }, "folgen": [ { "text": "Es lässt sich fangen. Es lässt sich nur nicht mitnehmen: Im Glas liegt am Ende etwas Kleines, Ausgebranntes, sehr Schönes.", "fundstueck": true } ] },
+      { "text": "Es auspusten", "folgen": [ { "text": "Dunkel. Dann, reihum, gehen im Nebel hundert andere an. Du gehst schneller." } ] }
+    ] },
+  { "id": "umgekipptes-boot", "wo": "weg", "ringe": [1, 3], "bild": "nebel:ufer-deko_wrackteil", "titel": "Ein Boot ohne Wasser",
+    "text": "Es liegt kieloben neben dem Weg, meilenweit von jedem Fluss. Darunter spricht jemand ruhig mit sich selbst.",
+    "wahl": [
+      { "text": "Das Boot anheben", "folgen": [ { "text": "Niemand. Nur ein Fährgeld, eine Decke und trockener Boden in der Form eines Schlafenden.", "muenzen": 5 }, { "text": "Das Gespräch hört auf. „Er hat aufgemacht“, sagt eine zweite Stimme.", "kampf": true, "selten": 2, "muenzen": 3 } ] },
+      { "text": "Dagegenklopfen und lauschen", "folgen": [ { "text": "„Nicht heute“, sagt es von drinnen. Unter dem Rand schiebt jemand etwas heraus, damit du gehst.", "zutat": 1 } ] },
+      { "text": "Leise vorbeigehen", "folgen": [ { "text": "Das Selbstgespräch dreht sich jetzt um dich." } ] }
+    ] },
+  { "id": "spiegel", "wo": "weg", "ringe": [2, 4], "bild": "nebel:nebelland-deko_spiegel", "titel": "Ein Spiegel",
+    "text": "Er lehnt an nichts. Dein Spiegelbild trägt denselben Mantel, aber es ist gealtert, und hinter ihm steht jemand mit der Hand auf seiner Schulter.",
+    "wahl": [
+      { "text": "Dich umdrehen", "folgen": [ { "text": "Niemand. Im Spiegel ist jetzt auch niemand mehr, du eingeschlossen. Auf deiner Schulter liegt, was die Hand gehalten hat.", "fundstueck": true }, { "text": "Doch.", "kampf": true, "selten": 3 } ] },
+      { "text": "Ihn mit dem Mantel zuhängen", "folgen": [ { "text": "Unter dem Stoff drückt sich eine Hand ab, dann eine Stirn. Dann ist es nur noch ein Mantel, und du ziehst ihn wieder an.", "sammlung": 1 } ] },
+      { "text": "Nicht hineinsehen", "folgen": [ { "text": "Du hörst, wie im Spiegel jemand weitergeht, einen halben Schritt nach dir." } ] }
+    ] },
+  { "id": "treppe-hinab", "wo": "weg", "ringe": [2, 4], "bild": "nebel:nebelland-deko_treppe", "titel": "Eine Treppe nach unten",
+    "text": "Neben dem Weg führen Stufen in den Boden. Aus der Tiefe riecht es nach Brot. Jemand hat unten den Tisch gedeckt, du hörst es am Besteck.",
+    "wahl": [
+      { "text": "Drei Stufen hinabgehen", "folgen": [ { "text": "Auf der dritten steht ein Teller für dich. Du isst im Stehen und zählst beim Hinaufgehen vier Stufen.", "leben": 8 }, { "text": "Auf der dritten merkst du, dass das Besteck kein Besteck ist.", "kampf": true, "selten": 3 } ] },
+      { "text": "Etwas hinunterrufen", "folgen": [ { "text": "„Wir haben schon ohne dich angefangen“, ruft es zurück. Dann fliegt etwas herauf, abgenagt, aber brauchbar.", "zutat": 2 } ] },
+      { "text": "Weitergehen", "folgen": [ { "text": "Der Brotgeruch wird kalt. Unten rückt jemand einen Stuhl zurück an den Tisch." } ] }
+    ] },
+  { "id": "glocke-ohne-klang", "wo": "weg", "ringe": [2, 3], "bild": "nebel:nebelland-deko_glocke", "titel": "Eine stumme Glocke",
+    "text": "Sie hängt an einem Ast, der sie nicht tragen dürfte. Das Seil ist blank gegriffen. Viele haben hier geläutet.",
+    "wahl": [
+      { "text": "Läuten", "folgen": [ { "text": "Kein Ton. Aber der Nebel ringsum zuckt, und eine Weile gehört die Stille dir.", "sammlung": 2 }, { "text": "Kein Ton. Nur kommt jetzt, was man damit ruft.", "kampf": true, "selten": 3 } ] },
+      { "text": "Hineinsehen", "folgen": [ { "text": "Innen hat jemand Dinge aufgehängt, wo der Klöppel sein sollte.", "zutat": 2 } ] },
+      { "text": "Das Seil festbinden", "folgen": [ { "text": "Als du gehst, löst jemand hinter dir geduldig den Knoten." } ] }
+    ] },
+  { "id": "kreidekreis", "wo": "weg", "ringe": [0, 3], "bild": "nebel:pfad-kreide_kreis", "titel": "Ein Kreidekreis",
+    "text": "Ein sauberer Kreis auf den Steinen, die Schrift am Rand ist die des alten Meisters. Innen ist kein Nebel. Innen ist auch kein Geräusch.",
+    "wahl": [
+      { "text": "Dich hineinstellen und verschnaufen", "folgen": [ { "text": "Zum ersten Mal seit dem Tor hörst du nur dich. Du bleibst, bis die Kreide feucht wird.", "leben": 6, "sammlung": 1 } ] },
+      { "text": "Die Schrift lesen", "folgen": [ { "text": "Er hat notiert, was ihm am Ende dieses Wegs begegnet ist. Die letzte Zeile bricht ab.", "kunde": true } ] },
+      { "text": "Weitergehen", "folgen": [ { "text": "Hinter dir wischt etwas die Kreide weg, Strich für Strich." } ] }
+    ] },
+  { "id": "vogelscheuche", "wo": "weg", "ringe": [0, 2], "bild": "dorf:vogelscheuche", "titel": "Eine Vogelscheuche",
+    "text": "Kein Feld weit und breit. Jemand hat ihr einen Hut aus Letzthof aufgesetzt. Von vorn sieht sie nach links. Von der Seite auch.",
+    "wahl": [
+      { "text": "Die Taschen durchsuchen", "folgen": [ { "text": "Stroh, Knöpfe, ein paar Münzen. In der Innentasche schlägt etwas, langsam.", "muenzen": 4 }, { "text": "Eine Hand liegt schon darin.", "kampf": true, "muenzen": 6, "zutat": 2 } ] },
+      { "text": "Ihr den Hut richten", "folgen": [ { "text": "„Danke“, sagt niemand. Später findest du in deinem eigenen Hut etwas eingesteckt.", "zutat": 2 } ] },
+      { "text": "Ihr nicht den Rücken zudrehen", "folgen": [ { "text": "Du gehst rückwärts, bis sie im Nebel verschwindet. Sie hebt die Hand zuerst." } ] }
+    ] },
+  { "id": "bote", "wo": "weg", "ringe": [1, 4], "bild": "fig:besucher_bote", "titel": "Ein Bote",
+    "text": "Er hält dir einen Brief hin, an dich adressiert, in deiner Schrift. „Nachgebühr“, sagt er. „Er war lange unterwegs.“",
+    "wahl": [
+      { "text": "Die Nachgebühr zahlen", "braucht": { "muenzen": 2 }, "folgen": [ { "text": "Im Umschlag ist kein Brief, nur etwas Kleines, und der Satz: „Du wirst es brauchen. Ich habe es gebraucht.“", "fundstueck": true }, { "text": "„Vertrau dem, was am Ziel steht, nicht“, schreibst du dir, und dann beschreibst du es.", "kunde": true, "selten": 1 } ] },
+      { "text": "Die Annahme verweigern", "folgen": [ { "text": "Er nickt, frankiert ihn neu und geht in die Richtung, aus der du kommst. „Dann früher.“" } ] }
+    ] },
+  { "id": "schlafender", "wo": "weg", "ringe": [1, 3], "bild": "fig:besucher_fremder", "titel": "Ein Schlafender",
+    "text": "Er schläft im Stehen, mitten auf den Steinen, und lächelt. Der Nebel ist ihm bis in die Ärmel gekrochen.",
+    "wahl": [
+      { "text": "Ihn wecken", "folgen": [ { "text": "„Schon?“, sagt er und ist erleichtert. Er drückt dir seine Tasche in die Hand. „Dann bist jetzt du dran mit Wachbleiben.“ Er geht heim. In die falsche Richtung, aber er geht.", "selten": 2, "zutat": 1 }, { "text": "Der Schlafende wacht nicht auf. Nur der Nebel in seinen Ärmeln.", "kampf": true, "selten": 2 } ] },
+      { "text": "Ihm etwas Belebendes einflößen", "braucht": { "wirkung": ["quicken", "mend", "purify"] }, "folgen": [ { "text": "Er hustet Nebel, lange, und dann lacht er wie ein Mensch. „Zwölf Jahre“, sagt er. „Nimm, was ich habe.“", "fundstueck": true, "muenzen": 6 } ] },
+      { "text": "Dich an ihm vorbeischieben", "folgen": [ { "text": "Im Schlaf macht er dir Platz. Höflich. Als hätte er Übung." } ] }
+    ] },
+  { "id": "nebelhaende", "wo": "weg", "ringe": [3, 4], "bild": "nebel:anomalie_riss_02", "titel": "Ein Riss",
+    "text": "In der Luft über dem Weg klafft ein Riss, so lang wie ein Arm. Dahinter ist es Tag. Jemand streckt von drüben die Hand heraus, die Innenfläche nach oben.",
+    "wahl": [
+      { "text": "Die Hand nehmen", "folgen": [ { "text": "Sie drückt deine, warm und kurz, wie zum Abschied. Dann ist der Riss zu, und in deiner Hand liegt etwas von drüben.", "fundstueck": true, "leben": 4 }, { "text": "Sie lässt nicht mehr los.", "kampf": true, "selten": 4 } ] },
+      { "text": "Etwas hineinlegen", "braucht": { "zutat": 2 }, "folgen": [ { "text": "Sie schließt sich, verschwindet und kommt mit etwas anderem wieder. Ein ehrlicher Handel.", "selten": 3 } ] },
+      { "text": "Darunter hindurchducken", "folgen": [ { "text": "Die Finger streichen dir durchs Haar, wie man einem Kind über den Kopf streicht." } ] }
+    ] },
+
+  { "id": "lager", "wo": "nische", "ringe": [0, 4], "bild": "nebel:ziel_camp", "titel": "Ein verlassenes Lager",
+    "text": "Die Glut ist noch rot. Drei Schlafplätze, vier Becher. Im vierten dampft es.",
+    "wahl": [
+      { "text": "Am Feuer ausruhen", "folgen": [ { "text": "Du wärmst dir die Hände. Irgendwann rückt neben dir jemand ein Stück, um dir Platz zu machen. Du bedankst dich nicht laut.", "leben": 12 } ] },
+      { "text": "Das Gepäck durchsuchen", "folgen": [ { "text": "Sie haben ordentlich gepackt. Als wären sie nicht geflohen, sondern abgeholt worden.", "zutat": 3, "muenzen": 2 }, { "text": "Ganz unten im Sack liegt etwas, in drei Tücher gewickelt.", "fundstueck": true } ] },
+      { "text": "Umkehren", "folgen": [ { "text": "Hinter dir trinkt jemand aus dem vierten Becher." } ] }
+    ] },
+  { "id": "truhe", "wo": "nische", "ringe": [0, 4], "bild": "werk:moebel_truhe", "titel": "Eine Truhe",
+    "text": "Sie steht genau in der Mitte der Lichtung. Der Matsch ringsum ist glatt. Niemand hat sie hierher getragen.",
+    "wahl": [
+      { "text": "Öffnen", "folgen": [ { "text": "Innen ist sie mit Schulheften ausgeschlagen. Darauf liegt, was sie hüten sollten.", "fundstueck": true }, { "text": "Voll bis zum Rand. Und tiefer, als sie hoch ist.", "selten": 3, "muenzen": 3 }, { "text": "Sie holt Luft.", "kampf": true, "fundstueck": true } ] },
+      { "text": "Mit etwas Offenbarendem prüfen", "braucht": { "wirkung": ["reveal", "open"] }, "folgen": [ { "text": "Unter dem Lack wird für einen Atemzug ein Gebiss sichtbar. Du wartest, bis es schläft, und räumst es aus.", "fundstueck": true, "selten": 2 } ] },
+      { "text": "Stehen lassen", "folgen": [ { "text": "Als du gehst, klappt der Deckel leise zu. Er war zu." } ] }
+    ] },
+  { "id": "gehaengtes", "wo": "nische", "ringe": [1, 4], "bild": "nebel:wald-deko_hochsitz", "titel": "Ein Hochsitz",
+    "text": "Die Leiter ist heil. Von oben müsste man über den Nebel sehen. Von oben sieht auch jemand.",
+    "wahl": [
+      { "text": "Hinaufsteigen", "folgen": [ { "text": "Oben sitzt ein Mantel mit einem Fernrohr. Du siehst hindurch, bevor du fragst, wer es für dich eingestellt hat.", "kunde": true, "zutat": 2 }, { "text": "Oben ist es enger als gedacht.", "kampf": true, "selten": 3 } ] },
+      { "text": "Unter der Leiter graben", "folgen": [ { "text": "Jemand hat hier Vorräte vergraben und nie geholt.", "zutat": 3 } ] },
+      { "text": "Umkehren", "folgen": [ { "text": "Oben knarrt es, von einer Seite zur anderen. Es sieht dir nach." } ] }
+    ] },
+  { "id": "pilzring", "wo": "nische", "ringe": [0, 3], "bild": "nebel:wald-deko_pilzring", "titel": "Ein Pilzring",
+    "text": "Dreizehn weiße Hüte im Kreis. In der Mitte ist das Gras plattgetanzt. Du merkst, dass dein Fuß schon wippt.",
+    "wahl": [
+      { "text": "Tanzen", "folgen": [ { "text": "Es war nur ein Lied. Deine Schuhe sagen, es waren mehr. Aber selten hast du dich so wach gefühlt.", "sammlung": 3, "leben": -3 } ] },
+      { "text": "Die Pilze ernten", "folgen": [ { "text": "Sie bluten ein wenig und tun, als wäre nichts.", "selten": 2, "zutat": 1 }, { "text": "Beim dreizehnten Schnitt hört die Musik auf.", "kampf": true, "selten": 4 } ] },
+      { "text": "Den Fuß festhalten und gehen", "folgen": [ { "text": "Bis zum Weg summst du etwas, das du nicht kennst." } ] }
+    ] },
+  { "id": "grab-frisch", "wo": "nische", "ringe": [1, 4], "bild": "dorf:grab_frisch", "titel": "Ein frisches Grab",
+    "text": "Die Erde ist locker. Der Spaten lehnt daneben, der Griff zu dir. Auf dem Holz steht: BITTE.",
+    "wahl": [
+      { "text": "Graben", "folgen": [ { "text": "Kein Sarg. Nur eine Schachtel und darin etwas, das jemand nicht verlieren und nicht behalten konnte.", "fundstueck": true }, { "text": "Von unten hilft jemand mit.", "kampf": true, "fundstueck": true } ] },
+      { "text": "Eine Münze auf die Erde legen", "braucht": { "muenzen": 1 }, "folgen": [ { "text": "Die Erde nimmt sie. Etwas wird leichter, unter dir und in dir.", "leben": 8, "sammlung": 1 } ] },
+      { "text": "Den Spaten umdrehen und gehen", "folgen": [ { "text": "Bis zur Biegung hörst du ihn. Er dreht sich wieder zurück." } ] }
+    ] },
+  { "id": "karren", "wo": "nische", "ringe": [0, 3], "bild": "nebel:moor-deko_karren", "titel": "Ein stecken gebliebener Karren",
+    "text": "Beladen, die Plane festgezurrt, die Deichsel leer. Im Joch hängen noch die Kummete. Sie bewegen sich, als zöge jemand.",
+    "wahl": [
+      { "text": "Die Plane aufschneiden", "folgen": [ { "text": "Waren für einen Markt, den es nicht mehr gibt. Du nimmst mit, was sich nicht wehrt.", "zutat": 3, "muenzen": 3 }, { "text": "Die Plane war nicht gegen den Regen.", "kampf": true, "selten": 3, "muenzen": 4 } ] },
+      { "text": "Mit anschieben", "folgen": [ { "text": "Ein Ruck, und er rollt, ganz leicht, in den Nebel hinein. Etwas fällt hinten herunter. Du glaubst, mit Absicht.", "selten": 2 } ] },
+      { "text": "Umkehren", "folgen": [ { "text": "„Hüh“, sagt jemand müde." } ] }
+    ] },
+  { "id": "schrein-klein", "wo": "nische", "ringe": [0, 4], "bild": "nebel:pfad-deko_zweigkreuz", "titel": "Ein kleiner Schrein",
+    "text": "Zweige, Garn, ein Schälchen. Im Schälchen liegen Zähne, Knöpfe und eine Haarlocke in der Farbe deiner Haare.",
+    "wahl": [
+      { "text": "Eine Zutat opfern", "braucht": { "zutat": 1 }, "folgen": [ { "text": "Im Schälchen wird es hell. Du gehst aufrechter weg, als du gekommen bist.", "leben": 6, "sammlung": 2 } ] },
+      { "text": "Etwas aus dem Schälchen nehmen", "folgen": [ { "text": "Du nimmst es, und das Garn zieht sich zusammen, als hätte es gezählt.", "fundstueck": true, "leben": -4 } ] },
+      { "text": "Die Locke zurücklassen und gehen", "folgen": [ { "text": "Es ist nur Haar. Trotzdem kämmst du dich in den nächsten Tagen vorsichtiger." } ] }
+    ] },
+  { "id": "alte-werkstatt", "wo": "nische", "ringe": [2, 4], "bild": "nebel:alte-werkstatt_verlassen", "titel": "Eine Werkstatt im Nebel",
+    "text": "Dieselbe Tür, dieselben Kratzer am Rahmen, nur um Jahre älter. Drinnen köchelt etwas. An der Wand hängt eine Liste mit Namen von Meistern. Deiner steht nicht am Ende.",
+    "wahl": [
+      { "text": "Die Regale durchsehen", "folgen": [ { "text": "Alles ist, wo du es hinstellen würdest. Du findest das Beste sofort.", "selten": 4 }, { "text": "In deiner Schublade, der mit dem doppelten Boden, liegt etwas. Du hattest noch keine Zeit für einen doppelten Boden.", "fundstueck": true, "selten": 1 } ] },
+      { "text": "In den Kessel sehen", "folgen": [ { "text": "Es ist fertig. Es schmeckt, als hättest du geübt.", "leben": 10, "sammlung": 2 }, { "text": "Es sieht zurück.", "kampf": true, "selten": 4 } ] },
+      { "text": "Die Tür leise schließen", "folgen": [ { "text": "Drinnen schiebt jemand den Riegel vor. Du kennst das Geräusch. Es ist dein Riegel." } ] }
+    ] },
+  { "id": "saeule", "wo": "nische", "ringe": [2, 4], "bild": "nebel:ruinen-deko_relief", "titel": "Ein Relief",
+    "text": "Auf dem Stein ist ein Weg eingemeißelt, Biegung für Biegung derselbe, den du gehst. Du bist auch darauf. Hinter dir, dicht, noch jemand.",
+    "wahl": [
+      { "text": "Den Weg zu Ende lesen", "folgen": [ { "text": "Am Ende hat der Steinmetz sich Mühe gegeben. Du siehst genau, was dort steht.", "kunde": true, "zutat": 1 } ] },
+      { "text": "Den hinter dir wegkratzen", "folgen": [ { "text": "Der Stein ist weich wie Brot. Hinter dir hört ein Schritt auf, den du bis dahin nicht gehört hattest.", "sammlung": 3 }, { "text": "Hinter dir beschwert sich jemand.", "kampf": true, "selten": 4 } ] },
+      { "text": "Den Stein umdrehen", "folgen": [ { "text": "Auf der Rückseite derselbe Weg. Ohne dich." } ] }
+    ] },
+  { "id": "bienenbaum", "wo": "nische", "ringe": [0, 2], "bild": "nebel:nebelland-deko_baum", "titel": "Ein summender Baum",
+    "text": "Aus dem Astloch kommt ein warmes Summen. Keine Biene fliegt. Es ist mehr ein Lied, und du kannst die zweite Stimme.",
+    "wahl": [
+      { "text": "Hineingreifen", "folgen": [ { "text": "Warm, klebrig, freundlich. Du ziehst die Hand heraus, und sie hält etwas fest, das du nicht gegriffen hast.", "zutat": 3 }, { "text": "Etwas greift zurück.", "kampf": true, "selten": 3 } ] },
+      { "text": "Mitsingen", "folgen": [ { "text": "Ihr singt es zu Ende. Aus dem Loch rollt ein Geschenk, wie für ein braves Kind.", "saat": 2, "zutat": 1 } ] },
+      { "text": "Umkehren", "folgen": [ { "text": "Es summt ohne dich weiter. Die zweite Stimme fehlt." } ] }
+    ] },
+
+  { "id": "schatz", "wo": "licht", "ringe": [0, 4], "bild": "nebel:pfad-deko_laternenrest", "titel": "Ein ehrliches Licht",
+    "text": "Das Licht gehört zu einer Laterne, die jemand hier abgestellt hat, damit sie gefunden wird. Um sie herum liegt alles, was ein Mensch zurücklässt, der leicht reisen muss.",
+    "wahl": [
+      { "text": "Das Kleine, Eingewickelte nehmen", "folgen": [ { "text": "Es war für den gedacht, der den Lichtern richtig getraut hat.", "fundstueck": true } ] },
+      { "text": "Die Vorräte nehmen", "folgen": [ { "text": "Gut verpackt, gut beschriftet. Eine Handschrift, die sich um dich gesorgt hat.", "selten": 3, "zutat": 2 } ] },
+      { "text": "Alles lassen, wie es ist", "folgen": [ { "text": "Du richtest den Docht. Vielleicht kommt noch jemand." } ] }
+    ] },
+  { "id": "hinterhalt", "wo": "luege", "ringe": [0, 4], "bild": "nebel:anomalie_auge_02", "titel": "Das Licht geht aus",
+    "text": "Aus der Nähe ist es kein Licht. Es ist ein Auge, und es hat gewartet, dass du nah genug kommst. Am Boden liegt, was die anderen dabeihatten.",
+    "wahl": [
+      { "text": "Zuschlagen, bevor es blinzelt", "folgen": [ { "text": "Du schlägst zu.", "kampf": true, "selten": 3, "fundstueck": true } ] },
+      { "text": "Rückwärts gehen, ohne wegzusehen", "folgen": [ { "text": "Schritt für Schritt. Es blinzelt erst, als du wieder auf dem Weg stehst." } ] }
+    ] }
+]

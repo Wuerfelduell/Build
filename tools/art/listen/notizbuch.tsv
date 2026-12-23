@@ -1,0 +1,31 @@
+Datei	Größe	Beschreibung
+sinn_COLOUR_neg.png	16x16	Farbe – kaltblauer Klecks mit Tropfnasen
+sinn_COLOUR_pos.png	16x16	Farbe – rostroter, breit gespritzter Klecks
+sinn_GLOW_neg.png	16x16	Licht – kalter Stern mit langen, weißblauen Strahlen
+sinn_GLOW_pos.png	16x16	Licht – warmer Stern mit acht Strahlen
+sinn_SOUND_neg.png	16x16	Klang – tiefer Ton mit zwei breiten Bögen
+sinn_SOUND_pos.png	16x16	Klang – hoher Ton mit drei schmalen Bögen
+sinn_SMELL_neg.png	16x16	Geruch – beißend, aufsteigende gezackte Rauchspur
+sinn_SMELL_pos.png	16x16	Geruch – süßlich, geschwungene Duftspur mit Kringel
+sinn_HEAT_neg.png	16x16	Wärme – kalt, verzweigte Schneeflocke
+sinn_HEAT_pos.png	16x16	Wärme – warm, kleine Flamme
+sinn_TEXTURE_neg.png	16x16	Beschaffenheit – körnig, ein Häufchen grober Körner
+sinn_TEXTURE_pos.png	16x16	Beschaffenheit – seidig, glatter Tropfen mit Glanzlinie
+sinn_MOTION_neg.png	16x16	Bewegung – sinkender Tropfen mit Pfeil nach unten
+sinn_MOTION_pos.png	16x16	Bewegung – aufsteigende Bläschen
+sinn_SHADOW_neg.png	16x16	Schatten – Pfahl mit kurzem Schatten
+sinn_SHADOW_pos.png	16x16	Schatten – Pfahl mit langem, schrägem Schatten
+buch_seite.png	48x48	Dunkle Arbeitsbuchseite mit Fadenheftung links, Schnitt 16 Pixel und kachelbarer Mitte
+buch_trenner_01.png	64x8	Tintenlinie mit einem Knoten in der Mitte
+buch_trenner_02.png	64x8	Reihe kleiner ockerfarbener Kreuzstiche
+buch_trenner_03.png	64x8	Tintenlinie mit Mondsichel und einem goldenen Punkt
+buch_ecke_ol.png	16x16	Tintenranke oben links mit Blattspitze
+buch_ecke_ur.png	16x16	Gedrehte Tintenranke unten rechts mit Tintenklecks
+stempel_bewiesen.png	24x24	Bewiesenes Gesetz – runder Goldstempel mit Haken
+stempel_widerlegt.png	24x24	Widerlegte Theorie – runder roter Stempel mit Kreuz
+stempel_offen.png	24x24	Offene Theorie – nebelgrauer Rundstempel mit Fragezeichen
+stempel_vermutet.png	24x24	Vermutung – moosgrüner Rundstempel mit ausgeglichener Waage
+buch_lesezeichen.png	16x32	Rotes Stoffband mit breitem Ansatz und Schwalbenschwanz
+buch_tintenfass.png	16x16	Dunkles Tintenfass mit weißer Schreibfeder
+buch_klecks_01.png	16x16	Unregelmäßig verlaufener Tintenklecks
+buch_klecks_02.png	16x16	Dunkler Fingerabdruck in Tinte

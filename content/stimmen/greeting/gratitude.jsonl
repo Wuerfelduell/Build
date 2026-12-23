@@ -1,0 +1,41 @@
+{"id": "greeting.gratitude.any.00100", "occasion": "greeting", "feeling": "gratitude", "stance": "*", "text": "Da bist du ja. Ich hab schon nach dir Ausschau gehalten."}
+{"id": "greeting.gratitude.any.00101", "occasion": "greeting", "feeling": "gratitude", "stance": "*", "text": "Komm rein, komm rein. Für dich ist die Tür nie zu."}
+{"id": "greeting.gratitude.any.00102", "occasion": "greeting", "feeling": "gratitude", "stance": "*", "text": "Du. Gut. Mit dir red ich gern."}
+{"id": "greeting.gratitude.any.00103", "occasion": "greeting", "feeling": "gratitude", "stance": "*", "text": "Ich hab dir was aufgehoben. Nicht viel. Aber es ist für dich."}
+{"id": "greeting.gratitude.any.00104", "occasion": "greeting", "feeling": "gratitude", "stance": "*", "text": "Wenn alle so wären wie du, {Anrede}, wär der Nebel längst weg."}
+{"id": "greeting.gratitude.any.00105", "occasion": "greeting", "feeling": "gratitude", "stance": "*", "text": "Setz dich. Du stehst zu viel."}
+{"id": "greeting.gratitude.any.00106", "occasion": "greeting", "feeling": "gratitude", "stance": "*", "text": "Ich hab heut Nacht von dir geträumt. Du hast eine Lampe getragen, und sie ist nicht ausgegangen."}
+{"id": "greeting.gratitude.any.00107", "occasion": "greeting", "feeling": "gratitude", "stance": "*", "text": "Da ist ja unser Meister. Das ganze Dorf redet gut von dir. Fast das ganze."}
+{"id": "greeting.gratitude.any.00108", "occasion": "greeting", "feeling": "gratitude", "stance": "*", "text": "Gut, dass du kommst. Bei dir weiß ich, dass ich nichts verstecken muss."}
+{"id": "greeting.gratitude.any.00109", "occasion": "greeting", "feeling": "gratitude", "stance": "*", "text": "Du hast Ruß im Gesicht. Halt still. So. Jetzt."}
+{"id": "greeting.gratitude.any.00110", "occasion": "greeting", "feeling": "gratitude", "stance": "*", "text": "Hast du gegessen? Lüg nicht.", "tags": ["food"]}
+{"id": "greeting.gratitude.any.00111", "occasion": "greeting", "feeling": "gratitude", "stance": "*", "text": "Ich hab deinen Schritt erkannt, bevor du geklopft hast."}
+{"id":"greeting.gratitude.any.00227","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Leg ab, was dich drückt. Auch den Sack."}
+{"id":"greeting.gratitude.any.00228","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Für dich unterbrech ich sogar einen guten Streit."}
+{"id":"greeting.gratitude.any.00229","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Den Anschnitt mag ich selber gern. Hier hast ihn.","tags":["food"]}
+{"id":"greeting.gratitude.any.00230","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Grüß dich. Deinem Wort trau ich noch im Fieber."}
+{"id":"greeting.gratitude.any.00231","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Wenn du heimgehst, geh ich mit. Den dunklen Teil wenigstens."}
+{"id":"greeting.gratitude.any.00232","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Halt den Ärmel hin. Die Naht ist gleich wieder zu."}
+{"id":"greeting.gratitude.any.00233","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Mein lieber Mensch, was schleppst du denn allein so schwer?"}
+{"id":"greeting.gratitude.any.00234","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Endlich kann ich den Gürtel lockern. Vor dir schäm ich mich nicht."}
+{"id":"greeting.gratitude.any.00235","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Nimm meinen Platz. Von da siehst du, wer kommt.","tags":["sitting"]}
+{"id":"greeting.gratitude.any.00236","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Bei dir frag ich erst nachher, was es kostet."}
+{"id":"greeting.gratitude.any.00237","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Komm unter meinen Mantel, wenn's wieder anfängt."}
+{"id":"greeting.gratitude.any.00238","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Hat dich auch mal wer gefragt, wie's dir geht?"}
+{"id":"greeting.gratitude.any.00239","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Den Schlüssel würd ich dir geben, ohne nachzuzählen."}
+{"id":"greeting.gratitude.any.00240","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Einen Gruß von mir, und den zweiten für den Heimweg."}
+{"id":"greeting.gratitude.any.00241","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Geh nicht gleich weiter. Ich hör dich so gern reden."}
+{"id":"greeting.gratitude.any.00242","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Schau an, das liebste Gesicht in {Siedlung}."}
+{"id":"greeting.gratitude.any.00243","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Du darfst mich beim kurzen Namen rufen."}
+{"id":"greeting.gratitude.any.00244","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Lass die Hände sehen. Wer macht dir denn die Schwielen weich?"}
+{"id":"greeting.gratitude.any.00245","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Hab den Topf noch nicht ausgeschabt. Gut getroffen.","tags":["food"]}
+{"id":"greeting.gratitude.any.00246","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Willst du zuerst dein Herz ausschütten oder soll ich?"}
+{"id":"greeting.gratitude.any.00247","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Sag an, wem ich heute für dich auf die Zehen treten soll."}
+{"id":"greeting.gratitude.any.00248","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Her mit den kalten Fingern. Ich wärm ihn dir."}
+{"id":"greeting.gratitude.any.00249","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Dich hab ich heut im Gebet gleich nach mir genannt. Vor mir wär gelogen.","tags":["religious"]}
+{"id":"greeting.gratitude.any.00250","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Man könnt meinen, ich hätt dich hergewünscht."}
+{"id":"greeting.gratitude.any.00251","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Was für ein Glück. Jetzt brauch ich mich nicht mehr zu verstellen."}
+{"id":"greeting.gratitude.any.00252","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Komm, ich halt dir den Rücken frei."}
+{"id":"greeting.gratitude.any.00253","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Auf den Gruß hast du länger warten müssen als auf meinen Dank."}
+{"id":"greeting.gratitude.any.00254","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Die Tür kennt deine Hand. Drück nur."}
+{"id":"greeting.gratitude.any.00401","occasion":"greeting","feeling":"gratitude","stance":"*","text":"Hörst du, wie die Tür aufgeht? So hastig bin ich sonst nur beim Fortlaufen."}

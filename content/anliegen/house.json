@@ -1,0 +1,968 @@
+[
+  {
+    "id": "klopfen-hinter-der-kammertuer",
+    "domain": "house",
+    "ring": 0,
+    "symptoms": [
+      "Es klopft nachts von innen an meine Kammertür. Ich schlaf in der Kammer. Die Tür geht nach außen.",
+      "Jede Nacht um dieselbe Zeit klopft es dreimal an der Schmiedetür, und zwar von der falschen Seite.",
+      "In meiner Schmiede liegen morgens Nägel auf dem Boden, die ich nicht geschlagen hab. Krumm, wie von Fingern gebogen."
+    ],
+    "details": [
+      "Es fing an in der Nacht, in der ich einen Nagel vergessen hab. Frag nicht, welchen Nagel.",
+      "Wenn ich laut rufe, hört es auf. Ich höre schlecht, also weiß ich nicht, ob es antwortet.",
+      "Der Junge von den Imhofs sagt, er hat letzte Woche jemanden in der Esse sitzen sehen. Die Esse war heiß."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "ward",
+        "silence"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Am Tag ist da nichts. Wenn du was machst, dann nachts, wenn es klopft. Ich bleib wach und hol dich."
+        ]
+      },
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "echo",
+        "clues": [
+          "Und mach nichts, was nachhallt. Wenn das Klopfen hängen bleibt in der Schmiede, werd ich verrückt."
+        ]
+      }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "In der dritten Nacht macht Leonhard die Kammertür auf, um nachzusehen. Am Morgen sitzt er auf der Schwelle und schlägt Nägel hinein, mit der bloßen Hand. Er hört jetzt gar nichts mehr.",
+      "hurt": ["bewohner:leonhard-eisele"]
+    },
+    "outcomes": {
+      "seal": "Die Tür bleibt zu, und das Klopfen auch, bis auf einmal, ganz am Morgen, leise wie ein Abschied. Leonhard schlägt trotzdem jede Nacht weiter seinen Nagel.",
+      "ward": "Das Klopfen wandert. Es ist nicht mehr an der Schmiedetür. Am Nachmittag fragt Ottilie, warum es neuerdings an ihrem Laden klopft.",
+      "silence": "Es klopft weiter. Man hört es nur nicht mehr. Leonhard sieht nachts die Tür im Rahmen zittern und schläft trotzdem, weil es still ist."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    }
+  },
+  {
+    "id": "die-zugenagelte-tuer",
+    "domain": "house",
+    "ring": 1,
+    "symptoms": [
+      "Draußen am ersten Ring steht ein Hof mit einer Tür, die ich zugenagelt hab. Seit gestern höre ich sie bis hierher klopfen.",
+      "Ich hab vor dem Winter eine Tür zugenagelt, damit der Nebel draußen bleibt. Jetzt fehlen in meiner Schwelle drei Nägel, und ich weiß, wo sie sind.",
+      "Jede Nacht klopft es aus der Richtung vom Hasenhof. Nur ich hör's. Ich hör sonst nichts."
+    ],
+    "details": [
+      "Als ich die Tür zugenagelt hab, hab ich drinnen was gehört. Ich hab gedacht, es ist eine Katze.",
+      "Auf dem Hof haben die Hasenbauers gewohnt. Ottilie hat ihre Namen im Buch, ich hab sie nicht mehr im Kopf.",
+      "Die Nägel, die mir fehlen, waren aus der Nacht, in der ich die Tür zugemacht hab. Ich hab sie gezählt."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "seal",
+        "forget"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "echo",
+        "clues": [
+          "Und nichts, was nachklingt. Ich will das Klopfen nicht noch lauter in meinem Kopf haben, als es schon ist."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "farm",
+      "name": "der zugenagelte Hasenhof",
+      "nameTo": "zum zugenagelten Hasenhof",
+      "nameAt": "am zugenagelten Hasenhof",
+      "ring": 1,
+      "task": "place_item",
+      "goal": "Das Gefertigte an die zugenagelte Tür des Hasenhofs bringen und dort anbringen. Die Tür nicht von Hand aufmachen.",
+      "directions": [
+        "Raus am Westweg, an der Schmiede vorbei, dann immer den Zaunpfählen nach, auch wenn kein Zaun mehr dran ist.",
+        "Wo die Pfähle aufhören, riechst du verbranntes Haar. Da links. Der Hof hat ein Dach ohne Schindeln, du kannst ihn nicht verfehlen."
+      ],
+      "atDestination": "Die Tür ist mit Nägeln übersät, so dicht, dass kein Holz mehr zu sehen ist. Von innen klopft es, dreimal, und dann sagt eine Stimme deinen Namen, falsch betont, wie jemand, der ihn nur geschrieben gesehen hat."
+    },
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "In der vierten Nacht geht die Tür des Hasenhofs auf. Leonhard hört es. Am Morgen steht der Nebel bis an die Schmiede, und in der Schwelle steckt kein einziger Nagel mehr."
+    },
+    "outcomes": {
+      "open": "Die Tür springt auf und aus dem Haus kommt nichts. Nur Luft, abgestanden wie aus einem Sarg. Drinnen am Tisch sitzen zwei Gestalten aus Staub, die zerfallen, als Licht hereinfällt. Leonhard schlägt in dieser Nacht keinen Nagel.",
+      "seal": "Das Klopfen hört auf. Die Tür wird hart und kalt wie Stein. Leonhard schläft zum ersten Mal ohne Hammer neben dem Bett. Er fragt nie, ob jemand drin war.",
+      "forget": "Leonhard weiß nicht mehr, dass er die Tür zugenagelt hat. Er hört das Klopfen noch, aber er weiß nicht mehr, woher. Er schlägt jetzt zwei Nägel pro Nacht."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    },
+    "after": [
+      "klopfen-hinter-der-kammertuer"
+    ],
+    "reveals": [
+      {
+        "villager": "bewohner:leonhard-eisele",
+        "secret": "die-schwelle"
+      }
+    ],
+    "outcomeOther": "Das Klopfen am Hasenhof hört auf. Leonhard zählt am Morgen die Nägel in seiner Schwelle und es sind wieder alle da. Er schlägt trotzdem einen neuen dazu, wie jede Nacht, und sagt dir, warum."
+  },
+  {
+    "id": "die-offene-tuer",
+    "domain": "house",
+    "ring": 2,
+    "after": [
+      "die-zugenagelte-tuer"
+    ],
+    "symptoms": [
+      "Bei den versunkenen Höfen steht eine Tür offen, die ich zugenagelt hab. Die Nägel liegen davor, ordentlich in einer Reihe.",
+      "Ich hab eine Tür zugenagelt, und es war noch jemand drin. Ich weiß es seit dem Winter. Jetzt ist die Tür offen.",
+      "Jemand hat meine Nägel zurückgebracht. Sie lagen heute früh auf meiner Schwelle, krumm, wie von Fingern gezogen."
+    ],
+    "details": [
+      "Es war ein Mädchen. Ich hab sie rufen hören, als ich den letzten Nagel schlug. Ich hab gedacht, es ist der Nebel, der so ruft.",
+      "Die Hasenbauers hatten eine Magd, Vroni. Ottilie hat den Namen im Buch. Ich hab ihn mir geben lassen, damit ich ihn nicht vergesse.",
+      "Wenn sie noch da ist, will ich, dass sie lebt. Wenn nicht, will ich, dass sie aufhört zu warten."
+    ],
+    "needs": {
+      "anyOf": [
+        "quicken",
+        "mend",
+        "calm"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Eisen mehr an diese Tür. Davon hat sie genug abbekommen. Von mir."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "farm",
+      "name": "der Hof mit der offenen Tür",
+      "nameTo": "zum Hof mit der offenen Tür",
+      "nameAt": "am Hof mit der offenen Tür",
+      "ring": 2,
+      "task": "find_person",
+      "goal": "Am Hof mit der offenen Tür nach der Magd Vroni suchen, die Leonhard eingenagelt hat, und zurückbringen, was von ihr da ist.",
+      "directions": [
+        "Am Hasenhof vorbei, weiter, wo die Dächer nur noch bis zum Boden reichen. Die Höfe sind versunken, nur dieser steht.",
+        "Die offene Tür siehst du von weitem: Sie ist das Einzige, was dort hell ist."
+      ],
+      "atDestination": "Im Flur sitzt ein Mädchen mit dem Rücken zur Wand, die Knie angezogen, sehr still. Sie hat Rost unter den Fingernägeln. Als du näher kommst, sagt sie: Hat er's endlich gemerkt? Dann steht sie auf und folgt dir, einen halben Schritt zu spät."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Leonhard geht am fünften Tag selbst hinaus, ohne Pfad. Man findet ihn am Abend am Tor, mit Rost unter den Fingernägeln, und er spricht seitdem nur noch flüsternd.",
+      "hurt": ["bewohner:leonhard-eisele"]
+    },
+    "outcomes": {
+      "quicken": "Vroni wird warm, ihre Wangen bekommen Farbe, und sie isst bei Kunigunde ein ganzes Brot. Sie wohnt jetzt in der Schmiede. Leonhard schläft im Stall und schlägt keinen einzigen Nagel mehr.",
+      "mend": "Ihre Finger heilen, die Rostspuren gehen weg. Sie redet nicht über den Winter. Sie sitzt neben Leonhard am Amboss und reicht ihm die Nägel, und manchmal behält sie einen.",
+      "calm": "Vroni setzt sich in der Schmiede an die Wand, Knie angezogen, sehr still, und lächelt Leonhard an. Am Morgen ist sie Staub. Leonhard kehrt ihn zusammen und begräbt ihn mit Ambros auf dem Friedhof."
+    },
+    "reward": {
+      "kind": "settler",
+      "amount": 1
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:leonhard-eisele",
+        "secret": "die-tueren"
+      }
+    ],
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    },
+    "outcomeOther": "Im Flur des Hofs ist niemand mehr, nur Rostspuren an der Wand, in Kniehöhe. Leonhard hört sich an, was du gesehen hast, und sagt dann, laut, was er im Winter getan hat. Es ist das erste Mal, dass er nicht brüllt."
+  },
+  {
+    "id": "die-falsche-stufe",
+    "domain": "house",
+    "ring": 0,
+    "symptoms": [
+      "Meine Kammer hat zwei Stufen. Hinunter muss ich drei gehen, und die dritte fehlt mir unter dem Fuß.",
+      "Ich bin gestern in meinem Laden eine Stufe tief gefallen. Auf ebenem Boden.",
+      "Von der Kammer zum Laden zähl ich neuerdings drei Schritte abwärts. Von unten seh ich bloß zwei."
+    ],
+    "details": [
+      "Den untersten Tritt hab ich aus einem abgetragenen Haus. Bezahlt hab ich ihn. So gut es ging.",
+      "Streu ich Mehl hin, bleibt's eine Handbreit überm Boden liegen.",
+      "Ein voller Korb kommt durch. Ein leerer kippt mir um."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "reveal",
+        "anchor"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Ottilie vertritt sich den Fuß. Vom Schemel aus reicht sie nur bis zum zweiten Regal. Die Preise darüber setzt sie aus dem Kopf an.",
+      "hurt": ["bewohner:ottilie-brandauer"]
+    },
+    "outcomes": {
+      "mend": "Ein Brett wächst aus der Wand in die Lücke. Ottilie probiert es mit dem kranken Knie zuerst. Das Brett knackt genau wie das Knie.",
+      "reveal": "Eine gläserne Stufe kommt zum Vorschein. Ottilie malt den Preis drauf, damit man sie sieht. Noch am Abend bietet jemand mehr.",
+      "anchor": "Der Boden liegt fest unter beiden Sohlen. Dafür steht die Ladentheke eine Stufe höher. Kaspar kriegt einen Schemel."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
+  },
+  {
+    "id": "der-satte-herd",
+    "domain": "house",
+    "ring": 0,
+    "symptoms": [
+      "Mein Herd brennt mir Löcher in die Vorräte. Das Holz bleibt ganz.",
+      "Ich schieb Scheite nach, und unten im Keller wird der Speck kürzer.",
+      "Für einen Topf heißes Wasser hat mich der Herd heut einen ganzen Käse gekostet. Holz hab ich noch vom Montag."
+    ],
+    "details": [
+      "Der Rauch schmeckt nach dem, was fehlt.",
+      "Seit der neue Zug durch die Speisekammer geht, brauch ich kein Kleinholz mehr.",
+      "Mach ich die Klappe zu, riecht's nach meinen Schuhen. Die hab ich noch an."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Das letzte Stück Speck ist fort. Grauer Rauch drückt aus allen Fugen. Am Morgen zieht er vom Herd aus in dicken Schwaden durchs Dorf."
+    },
+    "outcomes": {
+      "seal": "Der Zug zur Kammer geht zu. Der Herd nimmt wieder Holz. Aus dem ersten Scheit läuft genug Fett für ein Pfännchen Eier.",
+      "ward": "Am Regal endet der Fraß. Gerlinde legt die Schuldscheine zum Anheizen hin. Die feuchten nimmt er zuerst.",
+      "reveal": "Im Ofenrohr hängt ein gebogener Fleischhaken. Gerlinde zieht ihn heraus, samt dem halben Speck. Den anderen halben sieht sie im Rauch davonziehen."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "die-wachsende-bank",
+    "domain": "house",
+    "ring": 0,
+    "symptoms": [
+      "Ich hab die Bank geflickt. Jetzt wächst sie. Durch die Wand von der … Schänke.",
+      "Meine Bank ist heut eine Elle länger. Ich hab sie gestern gekürzt.",
+      "Wenn ich mich auf die Bank beim Ofen setz, schiebt sie mich samt Napf zum Fenster raus."
+    ],
+    "details": [
+      "Das Brett war mal ein Dachbalken. Ich hab die Mütze abgenommen, ehe ich … gesägt hab.",
+      "Sie wächst bloß am hellen Ende. Dort ist noch Rinde.",
+      "Die Frau mit dem Lappen will mehr Gäste draufsetzen. Die Wand ist ihr gleich."
+    ],
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "reveal",
+        "bind"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Gerlinde nimmt ein Fenster heraus. Wer draußen auf dem langen Ende sitzt, zahlt für die Aussicht."
+    },
+    "outcomes": {
+      "preserve": "Die Bank behält ihre Länge. Im Frühjahr treibt sie ein Blatt. Jost setzt seinen Napf so hin, dass es Schatten hat.",
+      "reveal": "Unter der Rinde steckt eine winzige Latte mit Kerben. Jost zieht sie heraus. Die Bank rückt bis zur ältesten Kerbe zurück, genau bis zu seinem Platz.",
+      "bind": "Die Bank hält sich an den Tischbeinen fest. Jetzt kann Gerlinde nur noch die ganze Stube auf einmal umstellen."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:jost-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-schiefen-funken",
+    "domain": "house",
+    "ring": 0,
+    "symptoms": [
+      "Ich tret die Funken aus. Kaum heb ich den Stiefel, schießen sie zum Dach hinauf. Der First glüht schon!",
+      "Ich hab Brandlöcher im Dach. Genau überm Amboss. Kein einziges in der Schürze.",
+      "Meine Funken sammeln sich unterm Dach wie die Schwalben. Heut hat das erste Nest gebrannt."
+    ],
+    "details": [
+      "Der neue Sparren ist verkohlt. War er schon vorm Einbau.",
+      "Ein nasser Lappen am Balken hält sie eine Weile auf.",
+      "Hörst du's schmatzen da oben? Ich hör's durch den Hammerstiel."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "lure",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Wenn's dämmert, siehst du die Glut im Holz. Später seh ich die Leiter nimmer."
+        ]
+      }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Der First bricht brennend in die Esse. Leonhard trägt den Amboss auf die Gasse. Für die Zange geht er noch einmal hinein, dann fällt die Wand.",
+      "house": ["bewohner:leonhard-eisele"]
+    },
+    "outcomes": {
+      "ward": "Die Funken prallen am Sparren ab und landen ordentlich im Löscheimer. Das Wasser kocht. Leonhard wäscht zum ersten Mal die Schürze.",
+      "lure": "Die Funken ziehen in den kalten Aschenkasten. Nach Feierabend glühen sie noch. Leonhard röstet eine Zwiebel darüber und sitzt lange da.",
+      "reveal": "Ein altes Hufeisen steckt schwarz im Sparren. Leonhard nimmt es heraus. Die Funken landen seither im Eisen, auch wenn er es in der Hand hält."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    }
+  },
+  {
+    "id": "die-krumme-scheibe",
+    "domain": "house",
+    "ring": 0,
+    "symptoms": [
+      "Durch mein Backstubenfenster seh ich den Platz, wie er gestern war.",
+      "Ich wink dem Mesner durchs Fenster. Draußen ist er längst um die Ecke. In der Scheibe steht er noch beim Morgenruf von gestern.",
+      "Ich hab die Laibe von heut früh alle noch mal verkauft. Im Fenster standen die Leute von gestern an."
+    ],
+    "details": [
+      "Im Sprung unten kriecht ein winziger heller Punkt entlang. Er ist bald einmal herum.",
+      "Bei offener Scheibe ist der Platz leer.",
+      "Gestern hat einer die ganze Zeit zu mir reingeschaut. Ich hab ihn beim Verkaufen übersehen."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "open",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Ein Kunde von gestern kommt herein. Er trägt einen Laib mit Kunigundes Abdruck und möchte die Münze zurück, die sie erst morgen bekommt."
+    },
+    "outcomes": {
+      "mend": "Der Sprung läuft zu. Die Schlange vor dem Fenster löst sich auf. Ein einziger Handabdruck bleibt zwischen den beiden Seiten des Glases.",
+      "open": "Das Fenster schlägt auf und ein ganzer Tag Backstubenduft zieht hinaus. Draußen riecht es noch bis zum Sonntag nach der verbrannten Kruste vom Montag.",
+      "reveal": "Im Kitt steckt ein flaches Stück Spiegel. Kunigunde hebt es heraus. Im Fenster ist heute. Im Spiegel sieht sie noch, wer gestern nicht bedient wurde."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "die-treppe-auf-kredit",
+    "domain": "house",
+    "ring": 1,
+    "after": [
+      "die-falsche-stufe"
+    ],
+    "symptoms": [
+      "Wegen der Extrastufe hat mir einer die ganze Treppe vom Randhof nachgeschickt. Sie wächst von unten in den Laden.",
+      "Ich wollt einen Tritt ersetzen. Jetzt hab ich eine Treppe, die mir jeden Morgen ein Brett aus dem Boden nimmt.",
+      "Unter meiner Kammer ist jetzt ein ganzer Stiegenaufgang vom leeren Hof. Ich seh schon dessen Küchentisch von oben."
+    ],
+    "details": [
+      "Jede Stufe trägt unten eine Kerbe für eine Rate.",
+      "Die erste war ein Geschenk. Das hat er mir vor Zeugen gesagt.",
+      "Lege ich eine Münze hin, bleibt die Treppe eine Nacht stehen. Früh ist die Münze eine Stufe tiefer."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Die letzte Diele rutscht ab. Der Laden steht jetzt unten am Randhof. Ottilie stellt sich mit ihrer Kasse auf den leeren Platz und wartet auf Kundschaft.",
+      "house": ["bewohner:ottilie-brandauer"]
+    },
+    "outcomes": {
+      "seal": "Am unteren Absatz wächst eine Falltür zu. Ottilie zählt die Bretter. Eines zu viel. Sie legt eine Münze drauf, vorsichtshalber.",
+      "sever": "Die fremde Treppe klappt in den Boden zurück. Die erste Stufe bleibt. Ottilie hängt ein Schild dran. „Geschenkt. Abholung selbst.“",
+      "ward": "Die Treppe macht vor dem Laden halt und führt jetzt draußen aufs Dach. Ottilie eröffnet einen zweiten Eingang für säumige Zahler."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
+  },
+  {
+    "id": "der-stall-im-schrank",
+    "domain": "house",
+    "ring": 1,
+    "symptoms": [
+      "Ich hab einen Schrank aus Stallholz gemacht. Jetzt schneit's drin Heu.",
+      "Aus dem Schrank in unserer Kammer bläst es mich an. Wie ein Pferd. Warm.",
+      "Ich hab mein Hemd aus dem … Schrank geholt. Am Kragen war's abgekaut. Der Gaul vom Rainhof macht das."
+    ],
+    "details": [
+      "Die Krippe hab ich als unterstes Fach eingebaut.",
+      "Nach links geht's zur Tränke, hinter der Rückwand. Ich kann dir den Weg sagen.",
+      "Die Frau hängt schon die guten Sachen zum Fenster raus. Soll keiner sehen, sagt sie."
+    ],
+    "needs": {
+      "anyOf": [
+        "lure",
+        "mend",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Die Rückwand fällt um. Durch den leeren Stall vom Rainhof treibt Nebel ins Schlafzimmer. Jost legt das Zaumzeug an die Bettkante."
+    },
+    "outcomes": {
+      "lure": "Ein Apfel rollt aus dem Schrank bis vor den Hof. Zwei Reihen Hufspuren folgen. Jost hängt das letzte Hemd wieder hinein.",
+      "mend": "Die Rückwand schließt sich um einen Büschel Rosshaar. Aus dem macht Jost eine Bürste. Damit kriegt er das Heu aus den Hemden.",
+      "ward": "Am Krippenbrett endet der Stall. Die Sachen bleiben sauber. Jost stellt jeden Abend einen Eimer zum untersten Fach und streicht über das Holz."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:jost-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-arme-schornstein",
+    "domain": "house",
+    "ring": 1,
+    "symptoms": [
+      "Mein Rauchfang hustet. Beim Hof am Westweg fällt der Ruß aus der Mauer.",
+      "Ich heiz hier ein. Dort draußen fliegen die Ziegel vom Kamin.",
+      "Wenn ich den Blasebalg tret, spuckt der Schlot am Randhof Glut. Meiner zieht keine Spur."
+    ],
+    "details": [
+      "Der Aufsatz ist von dort. Ich hab ihn beim Abräumen mitgenommen.",
+      "Der Wind fährt von beiden Seiten rein. Halt ich die Hand dazwischen, wird sie schwarz.",
+      "Heut hat der Bub drüben was Weißes aus dem Rauch hängen sehen. Ein Hemd."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "sever",
+        "purge"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Leonhard steigt aufs Dach. Als er den Hut vom Schlot hebt, schlägt ihm heiße Asche ins Gesicht. Er findet die Leiter nur mit den Händen.",
+      "hurt": ["bewohner:leonhard-eisele"]
+    },
+    "outcomes": {
+      "open": "Der eigene Schlot zieht in einem Zug allen alten Ruß heraus. Die Hemden auf der Leine haben jetzt die Farbe von Leonhards Schürze.",
+      "sever": "Am Westweg kippt ein Aufsatz in den Hof. Leonhard nimmt hier oben den gleichen ab. Auf der Bruchkante sitzen seine alten Meißelschläge.",
+      "purge": "Ein Ballen aus Federn und Schürzenstoff landet in der Esse. Der Rauch steigt gerade auf. Leonhard nimmt das weiße Band vom Ballen ans Handgelenk."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    }
+  },
+  {
+    "id": "neun-schluesselloecher",
+    "domain": "house",
+    "ring": 1,
+    "symptoms": [
+      "Seit ich das Schloss vom Ödhof eingebaut hab, kriegt meine Tür jede Nacht ein Schlüsselloch dazu.",
+      "Ich hab neun Schlüssellöcher und einen Schlüssel. Sobald ich zusperr, geht nebenan eins auf.",
+      "Durch meine Ladentür kann man jetzt aus neun Höhen gucken. In acht Löchern sitzt schon ein Auge."
+    ],
+    "details": [
+      "Am Ödhof haben neun Geschwister gewohnt. Eins hat den Schlüssel gekriegt.",
+      "Wenn ich innen abschließe, seh ich draußen meinen eigenen Laden.",
+      "Vom untersten Loch aus reicht einer an den Riegel. Die Finger haben schon den Lack ab."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Eine Frau kommt mit acht Schlüsseln und verlangt ihren Anteil. Sie hat achtmal denselben Rock an, in verschiedenen Größen."
+    },
+    "outcomes": {
+      "seal": "Acht Löcher schließen sich. Das letzte sitzt eine Spanne überm Boden. Ottilie muss vor ihrem Laden jeden Morgen auf die Knie.",
+      "reveal": "Die Löcher gehören zu einem einzigen drehbaren Beschlag. Ottilie stellt ihn auf die Neun. Draußen seufzen acht Leute auf einmal.",
+      "ward": "Von außen sieht man nur noch Holz. Von innen kann Ottilie durch neun Löcher ins Freie schauen. Sie nimmt das Schild mit den Öffnungszeiten ab."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
+  },
+  {
+    "id": "das-dach-auf-reisen",
+    "domain": "house",
+    "ring": 2,
+    "symptoms": [
+      "Über der Mühle steht unser Dach. Hier tropft's in die Betten. Die Frau sagt, ich soll hinauf und es holen.",
+      "Ich seh vom Tor bis zu unserem First. Der ist jetzt zwei Höfe weiter, über der alten Dachdeckerin.",
+      "Unser Dach ist dem Lied von der Frau im Moor nachgegangen. Ich hab die Sparren noch … gehen sehen."
+    ],
+    "details": [
+      "Die Dachdeckerin vom Schindelhof hat schon gesungen, als sie uns den First gedeckt hat. Ich war noch … klein.",
+      "Der Alten am Mühlendamm regnet's aufs Kopfkissen. Ich hab ihr mal ein Dach versprochen.",
+      "Eine Schindel liegt noch hier. Solang ich die festhalt, fliegt der Rest nicht weiter."
+    ],
+    "needs": {
+      "anyOf": [
+        "lure",
+        "bind",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "farm",
+      "name": "der offene Schindelhof",
+      "nameTo": "zum offenen Schindelhof",
+      "nameAt": "auf dem offenen Schindelhof",
+      "ring": 2,
+      "task": "find_person",
+      "goal": "Die Dachdeckerin unter dem wandernden First finden und mit ihr zum Tor zurückkehren.",
+      "directions": [
+        "Bleib auf dem linken Mühlendamm, bis zur Fichte mit den drei abgehauenen Wipfeln.",
+        "Von da geradeaus über die breite Steinplatte. Hinter dem Kalkhaufen steht das Gerüst."
+      ],
+      "atDestination": "Die Alte sitzt auf dem obersten Brett und flicht einen Zopf aus Regen. Hoch über ihr rückt ein ganzes Dach im Wind. Sie deutet auf eine Lücke, gerade groß für eine letzte Schindel."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Die letzte Schindel rutscht Jost aus der Hand. In der Nacht weicht der Lehm auf. Morgens stehen die Betten zwischen vier flachen Hügeln.",
+      "house": ["bewohner:jost-imhof"]
+    },
+    "outcomes": {
+      "lure": "Jost singt den Schluss der Strophe. Dach und Dachdeckerin folgen bis zum Hof. Die Alte nimmt den trockenen Platz am Ofen, den er ihr damals versprochen hat.",
+      "bind": "Die letzte Schindel zieht die anderen zurück. Die Alte hängt sich ans Gerüst und fährt mit. Jost muss ihr eine Leiter bauen, damit sie absteigen kann.",
+      "ward": "Der Regen bleibt über den Sparren hängen. Die Alte bringt das Dach heim und zieht bei den Imhofs ein. Bei gutem Wetter schläft sie immer noch oben."
+    },
+    "reward": {
+      "kind": "settler",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:jost-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-grundlose-keller",
+    "domain": "house",
+    "ring": 2,
+    "symptoms": [
+      "Gestern hab ich ein Fass die Kellertreppe runtergelassen. Das rollt heut noch. Grad hat einer im Mühlendorf „Aus der Gass!“ gerufen.",
+      "Meine Kellertreppe geht seit dem letzten Bier vom Moor immer nur bergab. Wo der Boden war, kommt eine Straße.",
+      "Mir läuft der Wein davon. Fass für Fass. Die ganze Straße im versunkenen Dorf soll schon voll sein."
+    ],
+    "details": [
+      "Die Rinnen für die Fässer hab ich vom Küfer aus dem Mühlendorf. Bergab, hat er gesagt, kostet's keine Kraft.",
+      "Wenn ich die Laterne tiefer halt, seh ich unten meinen eigenen Rücken.",
+      "Ich hab schon die Schürze am Geländer festgemacht. Für den Fall, dass ich selber nachschau."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "seal",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Der Schürzenknoten hält. Die Schürze ist leer. Aus dem Keller ruft Gerlinde eine letzte Bestellung herauf, dann rumpelt ein Fass darüber hinweg.",
+      "gone": ["bewohner:gerlinde-haas"]
+    },
+    "outcomes": {
+      "anchor": "Das erste Fass bleibt am letzten Tritt stehen. Die anderen laufen auf. Gerlinde muss sich den Weg in den Keller mit einem Zapfhahn bahnen.",
+      "seal": "Unter den Fassrinnen schließt sich der Boden. Ein Stück Straße bleibt, samt einem Meilenstein, auf dem die Entfernung zur Schänke jeden Tag kürzer wird.",
+      "reveal": "Im Fackelschein sieht Gerlinde, wo die Rinne kippt. Sie tritt aufs kurze Ende. Sämtliche Fässer rollen zurück. Aus jedem fehlt ein Maß."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 6
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "der-weiche-amboss",
+    "domain": "house",
+    "ring": 2,
+    "symptoms": [
+      "Der Boden unter meinem Amboss ist weich wie der Schlamm beim Mühlwehr. Jeder Schlag treibt ihn tiefer.",
+      "Ich steh beim Schmieden bis zu den Knien im Fußboden. Zieh ich den Fuß raus, hast du eine Pfütze im Stein.",
+      "Ich hab Pflaster vom Mühlplatz gelegt. Jetzt schaukelt mir die ganze Schmiede wie ein Floß."
+    ],
+    "details": [
+      "Bei jedem Schlag kommt eine Luftblase neben dem Block hoch.",
+      "Unter dem Pflaster lag ein alter Lederschlauch. Ein Stück hängt noch dran.",
+      "Tret ich mit beiden Füßen auf den Schlauch, trägt der Stein. Dann komm ich aber nicht an den Hammer."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "mend",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Der Amboss rollt vom Block. Leonhard kriegt den Fuß gerade noch weg, aber das Eisen reißt eine breite Furche ins Schienbein.",
+      "hurt": ["bewohner:leonhard-eisele"]
+    },
+    "outcomes": {
+      "purge": "Aus dem Schlauch schießt ein Strahl Moorwasser bis an die Decke. Der Boden trägt. Im Eimer zappeln zwei kleine Aale.",
+      "mend": "Die Fugen ziehen sich um den Schlauch zusammen. Beim Treten bläst jetzt die Esse auf. Leonhard holt einen Schemel und probiert es im Sitzen.",
+      "ward": "Der Boden bleibt hart bis zur letzten Platte. Die schwankt weiter. Leonhard zeichnet mit Kreide einen Kreis darum und stellt das Löschfass drauf."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    }
+  },
+  {
+    "id": "die-pfaendung",
+    "domain": "house",
+    "ring": 3,
+    "symptoms": [
+      "Sie holen unser Haus über die Brücke. Stück für Stück. Heut fehlt schon die Ecke beim Bett.",
+      "Wenn draußen beim Gericht ein Balken über den Steg geht, fällt mir hier der Lehm von der Wand.",
+      "Ich hab unsern First auf der Brücke erkannt. Am Zapfen. Dabei steht er noch … hier. Fast."
+    ],
+    "details": [
+      "Ich hab die Hölzer vom Gericht damals nummeriert. Die Nummern sind jetzt bei uns.",
+      "Mit jeder Zahl geht einer über die Brücke. Ohne Gesicht, aber tragen kann er.",
+      "Die Frau hat den Balken beim Bett umgedreht. Seither suchen sie die Nummer."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "ward",
+        "sever"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "bridge",
+      "name": "die Pfändersbrücke",
+      "nameTo": "zur Pfändersbrücke",
+      "nameAt": "auf der Pfändersbrücke",
+      "ring": 3,
+      "task": "place_item",
+      "goal": "Das Gefertigte am leeren Zapfenloch des ersten Brückenbalkens anbringen.",
+      "directions": [
+        "Am letzten Haus des stillen Dorfs links zur Steinrinne, dann genau zwölf Schritte bis zur Linde.",
+        "Unter der Linde steht ein Schragen mit zwei Sägen. Dort beginnt der Steg mit den weißen Zahlen."
+      ],
+      "atDestination": "Der Steg besteht aus lauter Zimmerdecken. Unter der ersten isst eine Familie zu Abend. Durchs Zapfenloch siehst du Jost, der mit beiden Händen die Decke stützt und zu dir heraufsieht."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Der letzte Träger geht mit dem First über die Brücke. Jost steht auf dem nackten Lehm und hält beide Hände hoch, bis Walburga ihn heruntersetzt.",
+      "house": ["bewohner:jost-imhof"]
+    },
+    "outcomes": {
+      "anchor": "Die Balken sitzen fest in den Wänden. Jost stemmt sich noch einmal dagegen. Dann stellt er sich in die Ecke beim Bett und lässt endlich die Arme hängen.",
+      "ward": "Die Träger gehen ohne Holz über die Brücke. An der letzten Nummer bleibt einer stehen. Jost gibt ihm einen Span. Das genügt.",
+      "sever": "Die Zahlen lösen sich vom Holz und marschieren allein zum Gericht. Jost darf die Kerben behalten. Die vom Großwerden streicht er mit dem Daumen nach."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:jost-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-unbewohnte-stube",
+    "domain": "house",
+    "ring": 3,
+    "symptoms": [
+      "Das Gericht hat meine Schänke für unbewohnt erklärt. Jetzt klappt mir jeder Stuhl zusammen, sobald einer sitzt.",
+      "Ich hab zwölf Gäste in der Stube und laut Bescheid keinen. Die Dielen lassen ihnen schon die Füße durch.",
+      "Seit dem Anschlag vom Gericht geht man bei mir durch den Tisch, wenn man nicht aufpasst. Die Zeche bleibt aufrecht."
+    ],
+    "details": [
+      "Die Münzen liegen ordentlich oben. Legt einer die Hand dazu, ist sie unterm Brett.",
+      "Einen Gast haben sie im Bescheid übersehen. Der sitzt seit gestern ganz bequem und rückt nicht, der Schuft.",
+      "Ich hab die Stube selber leer gemeldet. Wegen der Abgabe. Leer war sie ja, kurz vorm Aufsperren."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "bind",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Gerlinde räumt die Bänke auf die Gasse. Auf der Tür steht jetzt dein Name als einziger Gast. Am Morgen bringt der Schreiber die Rechnung."
+    },
+    "outcomes": {
+      "reveal": "Unter dem Anschlag wird die Uhrzeit lesbar. Gerlinde lässt den Schreiber die Öffnungszeit dazusetzen. Seither fliegen die Gäste beim letzten Ruf von ganz allein hinaus.",
+      "bind": "Mit der ersten Münze haftet jeder Gast wieder fest am Sitz. Gerlinde muss zum Feierabend das Wechselgeld bis auf den letzten Heller herausgeben.",
+      "ward": "Der Bescheid hält nur noch draußen an der Tür. Drinnen trägt das Holz. Vor der Tür kann jetzt jeder durch die leeren Fässer laufen."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 6
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "der-schlaefer-im-laken",
+    "domain": "house",
+    "ring": 1,
+    "symptoms": [
+      "Das große Laken, das häng ich abends glatt auf. In der Früh ist eine Kuhle drin, wie wenn einer im Stehen darin geschlafen hätte.",
+      "In meiner Wäsche, da liegt nachts einer. Der Kopf drückt sich oben durch und unten sind die Fersen.",
+      "Mein Laken an der Leine, das hat jeden Morgen die Falten von einem, der sich umgedreht hat. Gestern lag er noch mit dem Rücken zu mir."
+    ],
+    "details": [
+      "Die Kuhle, die ist warm. Die Leine hängt an der Stelle durch bis ins Gras.",
+      "Ich hab das Laken weiter ins Dorf gehängt. Er liegt jetzt halt weiter im Dorf.",
+      "Einmal, da hab ich in den Stoff gekniffen. Der Stoff hat die Luft angehalten."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "repel",
+        "reveal",
+        "calm"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Zum Abend, wenn ich die Klammern setz, da muss es dran. Später liegt er schon."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Eines Morgens ist das Laken fort. An der Leine hängen nur noch die Klammern, und zwischen ihnen steht der Nebel, glatt gezogen."
+    },
+    "outcomes": {
+      "ward": "Das Laken hängt am Morgen glatt. Die Kuhle ist im Gras daneben, und das Gras ist um eine Schulterbreite näher am Nebel plattgedrückt.",
+      "repel": "In der Nacht reißt es an der Leine, zweimal. Dann fehlt eine Klammer. Elsbeth findet sie am Rand, zugeschnappt, mit einem Haar darin.",
+      "reveal": "Im Morgenlicht stehen im Stoff die Falten eines Gesichts, das Elsbeth kennt. Sie bügelt es heraus, langsam, von der Stirn abwärts.",
+      "calm": "Er schläft jetzt fest und dreht sich nicht mehr. Elsbeth lässt ihm das alte Laken hängen und wäscht drumherum."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:elsbeth-reiter"
+      ]
+    }
+  },
+  {
+    "id": "die-gasse-im-tuch",
+    "domain": "house",
+    "ring": 1,
+    "symptoms": [
+      "Du kennst doch meinen Webstuhl, weißt noch? Der webt nachts allein weiter. Heut früh war unsere ganze Gasse im Tuch, und ein Haus zu wenig.",
+      "Ich hab doch gestern bei der zweiten Elle aufgehört, das hast du selber gesehen, gelt? Heut sind es fünf, und auf der fünften steht Letzthof ohne die Schmiede.",
+      "Mein Tuch macht ohne mich weiter. Lauter kleine Häuser, wie wir sie doch beide mögen. Nur das am Rand, das trennt es jede Nacht wieder auf."
+    ],
+    "details": [
+      "Das Garn dafür nimmt es sich von den Leuten. Der Schmied sucht seit gestern den linken Ärmel.",
+      "In den Fenstern sind Fäden gespannt, ganz feine. Bei mir im Fenster steht eine, die webt.",
+      "Wo das Haus fehlt, ist kein Loch. Da ist der Stoff nur sehr ordentlich."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "reveal",
+        "ward",
+        "preserve"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Bloß nichts mit Eisen, das haben wir doch schon einmal gehabt. Da schießt mir das Schiffchen durch die Stube."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Das Haus fehlt jetzt auch in den Köpfen. Leonhard steht vor seiner eigenen Tür und klopft an, höflich, wie bei Fremden.",
+      "hurt": ["bewohner:leonhard-eisele"]
+    },
+    "outcomes": {
+      "seal": "Der Faden verknotet sich von selbst, und der Stuhl steht. Das Tuch hört mitten in der Gasse auf. Hedwig hängt es so auf, dass man das Ende nicht sieht.",
+      "reveal": "Gegen das Licht gehalten sieht man, wo der Faden hinläuft: unter der Tür durch, über den Platz, in den Nebel. Hedwig schneidet ihn ab. Draußen seufzt es, enttäuscht.",
+      "ward": "Die Häuser im Tuch stehen am Morgen alle wieder da, auch die Schmiede. Um die Gasse läuft jetzt ein Rand, den Hedwig nicht eingerichtet hat, fest wie ein Zaun.",
+      "preserve": "Das Tuch bleibt, wie es an diesem Abend war. Der Schmied findet seinen Ärmel, er ist nur für immer ein wenig gemustert."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:hedwig-saumer"
+      ]
+    }
+  }
+]

@@ -1,0 +1,1086 @@
+[
+  {
+    "id": "klopfen-an-der-scheune",
+    "domain": "visitor",
+    "ring": 0,
+    "symptoms": [
+      "Seit drei Nächten klopft was an die Scheune. Immer dreimal. Immer an der Seite zum Nebel.",
+      "Irgendwas klopft nachts an mein Scheunentor, und die Kühe stehen danach alle mit dem Kopf zur Wand.",
+      "Heut Nacht hat's an die Scheune geklopft, und dann hat es meinen Namen gesagt. Falsch betont."
+    ],
+    "details": [
+      "Ich hab einmal aufgemacht. Da war niemand. Aber im Schnee waren Abdrücke wie von Händen, nicht von Füßen.",
+      "Es kommt immer kurz vor Mitternacht. Wenn ich die Lampe auslass, klopft es leiser.",
+      "Meine Frau sagt, ich soll's reinlassen. Meine Frau ist seit zwei Wintern tot."
+    ],
+    "needs": {
+      "anyOf": [
+        "repel",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Tagsüber ist da nichts. Da kannst du lang rumstreuen."
+        ]
+      }
+    ],
+    "deadlineDays": 2,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "In der zweiten Nacht klopft es nicht mehr. Die Scheunentür steht am Morgen offen, und eine Kuh fehlt. Die anderen stehen mit dem Kopf zum Nebel."
+    },
+    "outcomes": {
+      "repel": "Das Klopfen hört auf. Zwei Nächte später klopft es an der Scheune nebenan.",
+      "reveal": "In der Nacht sieht der Bauer, was klopft. Er sagt nicht, was es ist. Er hat seitdem eine zweite Schale auf dem Tisch stehen.",
+      "ward": "Das Klopfen bleibt draußen. Es klopft jetzt jede Nacht, geduldig, und der Bauer schläft nicht mehr, aber er lebt."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "trades": [
+        "Bauer",
+        "Ziegenhirte"
+      ],
+      "minAge": 16
+    }
+  },
+  {
+    "id": "es-kratzt-im-ofen",
+    "domain": "visitor",
+    "ring": 0,
+    "symptoms": [
+      "Das kleine Brot, das ich über Nacht in den Ofen leg, ist nicht mehr weg. Dafür kratzt es jetzt von innen an der Ofentür.",
+      "In meinem kalten Ofen kratzt nachts was, und die Ofentür ist morgens warm.",
+      "Jemand hat mein Brot nicht gegessen. Das hat er noch nie gemacht. Jetzt ist er hungrig, und ich hör ihn."
+    ],
+    "details": [
+      "Das Kratzen ist klein, wie von einem Kind. Aber es ist sehr ausdauernd.",
+      "Es fing an an dem Tag, an dem Walburgas Brot am Rand zum ersten Mal liegen blieb.",
+      "Ich hab ein Brot mit Salz hineingelegt, aus Versehen. Seitdem kratzt es. Ich glaub, ich hab ihn beleidigt."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "repel",
+        "lure"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Am Tag ist der Ofen nur ein Ofen. Wenn du was tun willst, dann nachts, wenn es kratzt."
+        ]
+      },
+      {
+        "kind": "forbidTag",
+        "tag": "salt",
+        "clues": [
+          "Kein Salz. Mit Salz hab ich's ja erst angefangen."
+        ]
+      }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "In der dritten Nacht macht Kunigunde den Ofen auf. Am Morgen hat sie Brandblasen an beiden Händen, und der Ofen ist kalt. Sie riecht seitdem nichts mehr.",
+      "hurt": ["bewohner:kunigunde-pfister"]
+    },
+    "outcomes": {
+      "ward": "Das Kratzen hört auf, der Ofen bleibt kalt und leer. Kunigunde legt weiter jede Nacht ein kleines Brot hinein. Es bleibt liegen. Sie weint jedes Mal ein bisschen, wenn sie es morgens wegwirft.",
+      "repel": "Etwas Kleines rennt in der Nacht über den Brunnenplatz zum Rand hin, man hört es weinen. Der Ofen ist frei. Agnes sagt am nächsten Tag kein Wort zu Kunigunde.",
+      "lure": "Es kommt heraus, in der Nacht, zu dem Ding, und Kunigunde sieht es. Sie sagt nicht, was es war. Sie backt ab jetzt jede Nacht zwei kleine Brote, und beide sind morgens weg."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:kunigunde-pfister",
+        "secret": "das-kleine-brot"
+      }
+    ],
+    "outcomeOther": "Das Kratzen hört auf. Am Morgen liegt im kalten Ofen das kleine Brot, angebissen, mit Abdrücken von sehr kleinen Zähnen. Kunigunde lächelt und backt weiter, ohne Salz."
+  },
+  {
+    "id": "das-siegel-des-gerichts",
+    "domain": "visitor",
+    "ring": 3,
+    "symptoms": [
+      "Im Gerichtssaal im dritten Ring liegt ein Siegel auf dem Richtertisch. Solange es da liegt, gilt das Urteil.",
+      "Mein Aktenbündel wird nachts schwerer. Morgens liegen Blätter drin, die ich nicht geschrieben hab, in meiner Schrift.",
+      "Jemand klopft nachts an mein Fenster und fragt nach dem Protokoll. Er hat keine Hände, er klopft mit dem Kopf."
+    ],
+    "details": [
+      "Das Urteil war Vergessen. Für eine ganze Gegend. Der Nebel ist kein Wetter, er ist die Vollstreckung.",
+      "In meiner zweiten Abschrift steht Letzthof. Ich hab gedacht, das ist ein Schreibfehler. Ich mach keine Schreibfehler.",
+      "Das Siegel darf nicht nass werden und darf nichts berühren, was schon im Nebel war. Sonst bricht es, und dann ist das Urteil vollstreckt.",
+      "Wer nachts klopft, ist der Gerichtsdiener. Er sucht mich, weil ich die Abschrift habe. Er hat Zeit."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "fogtouched",
+        "clues": [
+          "Nimm nichts, was schon draußen war. Kein Nebel an das Siegel. Das ist eine Vorschrift, keine Bitte."
+        ]
+      },
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Und nichts Nasses. Siegellack und Wasser, das gibt Flecken, und auf einem Urteil ist ein Fleck ein Freispruch für die Falschen."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "ruin",
+      "name": "der Gerichtssaal",
+      "nameTo": "zum Gerichtssaal",
+      "nameAt": "im Gerichtssaal",
+      "ring": 3,
+      "task": "retrieve_object",
+      "goal": "Im Gerichtssaal das Siegel vom Richtertisch holen und zu Hieronymus bringen. Nicht in die Zellen sehen.",
+      "directions": [
+        "Folge den Pfählen mit den Anschlagzetteln. Jeder Zettel ist ein Urteil, und auf jedem steht ein Dorf, das es nicht mehr gibt.",
+        "Das Gericht hat eine Treppe mit dreizehn Stufen. Auf der siebten sitzt jemand. Steig über ihn, nicht um ihn herum."
+      ],
+      "atDestination": "Der Saal ist voll. Auf jeder Bank sitzen Leute aus Nebel, die Hände im Schoß, und alle drehen den Kopf, als du eintrittst. Auf dem Richtertisch liegt das Siegel, rot und ungebrochen, und daneben ein aufgeschlagenes Protokoll, in dem gerade dein Name geschrieben wird."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Am sechsten Morgen ist Hieronymus fort. Sein Hinterzimmer ist leer bis auf eine einzige Seite, gesiegelt: das Urteil über Letzthof. Das Siegel ist gebrochen.",
+      "gone": ["bewohner:hieronymus-strobl"]
+    },
+    "outcomes": {
+      "seal": "Das Siegel liegt jetzt in der Werkstatt, unter einer Kruste, die nichts aufbricht. Der Nebel weicht vom Werkstattzaun einen Schritt zurück und kommt nie wieder näher als bis dahin. Hieronymus schreibt einen Vermerk und weint dabei.",
+      "ward": "Der Gerichtsdiener kommt nicht mehr ans Fenster. Er steht jetzt am Rand, jede Nacht, und wartet. Hieronymus sagt, das sei ein Aufschub, kein Freispruch.",
+      "reveal": "Auf der zweiten Abschrift erscheint unter Letzthof ein Nachsatz, mit anderer Tinte: der Name dessen, der die Gegend angezeigt hat. Hieronymus liest ihn und zeigt ihn dir nicht. Er zeigt ihn Ottilie."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:hieronymus-strobl"
+      ]
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:hieronymus-strobl",
+        "secret": "das-urteil"
+      }
+    ],
+    "outcomeOther": "Hieronymus nimmt das Siegel, ohne es anzusehen, und legt es oben auf seine Akten. Er vermerkt: Beweismittel gesichert. Dann liest er dir das Urteil vor, Wort für Wort, und am Ende steht da: Vergessen."
+  },
+  {
+    "id": "der-mann-mit-dem-sieb",
+    "domain": "visitor",
+    "ring": 0,
+    "symptoms": [
+      "Bei mir hockt ein Fremder mit einem Sieb vor dem Stall. Er siebt den Wind und hebt auf, was von unseren Stimmen drin bleibt.",
+      "Ich hab den Kerl vorm Stall fortgejagt. Im Sieb hat er meinen ganzen Ruf nach Kaspar mitgenommen.",
+      "Der Mann vom Tor schüttelt sein Sieb aus. Da hör ich mich nach dem Buben rufen, obwohl ich den Mund halt."
+    ],
+    "details": [
+      "Im Draht hängen kleine Späne, hell vom Lachen, dunkel vom Schimpfen.",
+      "Wenn ich den Stall verriegel, dreht er das Sieb zur Küche. Er kennt beide Fenster.",
+      "Gerlinde hält abends die Schänke still für mich. Gestern hat er ihr mit meiner Stimme gedankt.",
+      "Einmal hab ich ihn gebeten, mir den Buben vom letzten Sommer vorzuspielen. Da war die Stimme noch höher."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Metall auf meinen Hof. An dem Draht bleibt schon jedes Wort hängen."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Vor dem Stall ruft es zum Abendessen. Alle kommen, auch der Fremde. Er setzt sich auf Walburgas Platz und hält das Sieb unter den Tisch."
+    },
+    "outcomes": {
+      "silence": "Die Späne rieseln lautlos durch die Maschen. Der Mann schüttelt das Sieb am Ohr. Walburga ruft einmal, und der Bub antwortet mit vollem Mund.",
+      "ward": "Vor dem Hof dreht der Wind. Dem Mann fliegt sein eigener Ruf ins Sieb. Er hört eine Weile zu und rennt dann zum Tor zurück.",
+      "reveal": "An jedem Span hängt ein Gesicht. Walburga sucht das eigene heraus und schiebt es sich unter die Zunge. Beim Abendessen lacht sie plötzlich wie Gerlinde."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-schuster-ohne-fuesse",
+    "domain": "visitor",
+    "ring": 0,
+    "symptoms": [
+      "Ein fremder Schuster sitzt vor meiner Esse. Der hat keine Füße und will meine zum Anprobieren.",
+      "Ich krieg die Stiefel nicht vom Boden, seit der Kerl vom Tor mir die Sohlen abgemessen hat.",
+      "Mir sitzt einer in der Schmiede und nagelt Schuhe an meine Fußspuren. Jetzt komm ich keinen Schritt weiter!"
+    ],
+    "details": [
+      "Die Stiefel stecken auf dem Abdruck vom Morgen. Ich halt mich seit Mittag an der Zange fest.",
+      "Trifft er mit dem Hammer daneben, kann ich einen Zeh rühren.",
+      "Ich hab über seine leeren Hosenbeine gelacht. Musst du ihm nicht auch noch sagen.",
+      "Den Preis für ein Paar hab ich gefragt, ja. Für genau ein Paar. Zähl mal die Spuren!"
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "repel",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Leonhard schneidet die neuen Sohlen von den Stiefeln. Er stellt die Fetzen vor die Werkstatt und lässt dich für die nächsten Nägel warten."
+    },
+    "outcomes": {
+      "open": "Die Stiefel klaffen an den Seiten auf. Leonhard steigt heraus. Der Schuster zieht die leeren Hosenbeine hinein und geht mit schweren Schritten heim.",
+      "repel": "Der Schuster rutscht samt Schemel bis auf die Straße. Leonhard kann wieder auftreten. Vor der Tür wartet ein Paar winzige Pantoffeln auf den nächsten Kunden.",
+      "ward": "Die Nägel biegen sich vor der Sohle um. Leonhard geht zur Probe einmal um den Amboss. Der Schuster sieht ihm auf die Füße und weint vor Neid."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    }
+  },
+  {
+    "id": "die-frau-im-regen",
+    "domain": "visitor",
+    "ring": 0,
+    "symptoms": [
+      "Mir steht eine Frau unterm Vordach. Kaum geht sie ins Trockene, regnet's aus ihrer Haube.",
+      "Ich hab die Fremde vom Tor zum Aufwärmen hereingeholt. Jetzt regnet's bei uns überm Tisch.",
+      "Wo ich die Frau hinsetz, wird der Boden nass. Sie selber sitzt staubtrocken drunter."
+    ],
+    "details": [
+      "Die Haube ist ihr viel zu groß. Innen hat einer ein kleines Dach eingenäht.",
+      "Draußen im Regen kann ich neben ihr stehen, ohne einen Tropfen abzubekommen.",
+      "Sie hat mit zwei Fingern die Lücke im Schindeldach gemessen. Dann hat sie die Finger an die Haube gehalten. Passt genau."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "purge",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Eisen auf den Hof. Und schon gar keine Nadel in die Haube, da läuft's bei jedem Stich."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Walburga setzt die Frau mit einem Schemel ins Rübenbeet. Bei Regen holt sie beide wieder herein."
+    },
+    "outcomes": {
+      "reveal": "Im Futter steckt ein winziger undichter Dachstuhl. Die Fremde rückt einen Ziegel zurecht. Überm Tisch hört der Regen auf. Ganz hinten im Hof tropft eine neue kleine Traufe.",
+      "purge": "Ein letzter Schwall füllt den Waschtrog. Die Frau wringt die Haube aus und findet einen Fisch darin. Den setzt sie sich vorsichtig aufs Haar.",
+      "ward": "Die Tropfen weichen an der Tür aus. Unter dem Vordach ist es trocken, und vor dem Eingang steht eine Wand aus Regen, die jeden Gast gründlich wäscht."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-blinde-schleifer",
+    "domain": "visitor",
+    "ring": 0,
+    "symptoms": [
+      "Ich hab dem blinden Schleifer am Tor den Hammer gezeigt. Der hat die flache Seite scharf gemacht!",
+      "Seit der Fremde sein Rad vor meiner Schmiede dreht, schneid ich mich am Stiel. Am Stiel, hörst du!",
+      "Ich kann seit dem Besuch vom Schleifer nichts Rundes mehr anfassen. Selbst der Knauf an der Tür hat eine Schneide."
+    ],
+    "details": [
+      "Er fährt mit dem Daumen immer erst über die stumpfe Seite. Ich hab ihm dabei das Rad getreten.",
+      "Wickle ich Leder um den Griff, spaltet er's. Durch einen nassen Lappen hält er still.",
+      "Der Kerl hört erst auf zu treten, wenn einer schreit. Hab schon eine heisere Kehle."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "ward",
+        "calm"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "blood",
+        "clues": [
+          "Nichts, was Blut zieht. Bei einem Tropfen tritt er gleich schneller."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Leonhard nimmt den Krug mit beiden Händen. Zwei feine Schnitte laufen quer über die Handballen. Gerlinde hält ihm den Krug an den Mund.",
+      "hurt": ["bewohner:leonhard-eisele"]
+    },
+    "outcomes": {
+      "mend": "Die Griffe werden rund und glatt. Der Schleifer fährt prüfend über die Schneide seines Messers. Die hat jetzt die Breite eines Hammerstiels.",
+      "ward": "Am Rand der Schmiede bricht der Funkenregen ab. Leonhard kann arbeiten. Zum Feierabend muss er sich den Weg über das scharfe Pflaster mit Brettern auslegen.",
+      "calm": "Das Rad läuft langsam aus. Der Schleifer schläft ein. Leonhard schiebt ihm ein Kissen unter den Kopf und prüft vorher mit dem Handschuh jede Feder."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    }
+  },
+  {
+    "id": "der-mann-mit-dem-schlueckchen",
+    "domain": "visitor",
+    "ring": 0,
+    "symptoms": [
+      "Am Tor bittet mich einer um einen Schluck. Ich halt ihm den Becher hin, da trink ich selber. Ich will gar nicht.",
+      "Seit ich dem Fremden Milch gebracht hab, muss ich für ihn schlucken. Er bleibt durstig.",
+      "Ich kann am Tor nichts mehr ausschenken. Der fremde Mann setzt an, und mir läuft's kalt die Kehle runter."
+    ],
+    "details": [
+      "Er hat mir aus Versehen meinen Becher hingehalten. An der Kerbe kenn ich ihn.",
+      "Aus der hohlen Hand hat er einen Tropfen selber erwischt. Er hat gleich nach mehr geschrien.",
+      "Unter der Zunge hat er ein Stückchen Ton. Dieselbe Farbe wie mein Becher."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Walburga stellt die Milch ab und geht. Wer am Tor trinkt, hört sie noch lange aus der Küche schimpfen."
+    },
+    "outcomes": {
+      "sever": "Das Tonstück fällt heraus. Der Mann trinkt den Becher leer und dankt mit einem gewaltigen Rülpser. Den kriegt noch Walburga ab.",
+      "reveal": "Die Kerbe führt wie eine Rinne über den Rand. Walburga dreht sie zu ihm. Er trinkt und nennt dabei den Namen, der einst unter dem Becher stand.",
+      "ward": "Walburga behält den Mund trocken. Der Mann bekommt seinen Schluck. Für den nächsten muss er erst versprechen, den Becher auch wieder abzuwaschen."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "das-loch-im-wind",
+    "domain": "visitor",
+    "ring": 1,
+    "after": [
+      "der-mann-mit-dem-sieb"
+    ],
+    "symptoms": [
+      "Der mit dem Sieb hat seinen Draht vom Rain an meinem Gatter ausgespannt. Jetzt zieht mir der Wind aus dem Stall die Worte bis zum verlassenen Hof.",
+      "Seit der Fremde unsere Stimmen gesiebt hat, redet unser Zaun mit den Leuten auf dem verlassenen Hof. Uns fehlt schon die Luft zum Antworten.",
+      "Ich hör das Sieb jetzt am Gatter rasseln. Am Rain hören sie jedes Wort aus unserer Küche."
+    ],
+    "details": [
+      "Der Wind geht gegen die Richtung, in der sich das Gras legt. Ich hab einen Halm losgelassen und zugeschaut.",
+      "Oben am Gatter ist ein Loch im Draht. Halt ich die Hand davor, leckt mir von drüben einer über die Finger.",
+      "An unserem Gatter hat sich der Kerl für jedes Wort bedankt. Für „herein“ zweimal. Das hat er sich aufgehoben."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "ward",
+        "silence"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Metall. Mit dem Draht hab ich schon Ärger genug."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Aus dem Draht kommt ein lautes „herein“. Der Wind dreht sich und bläst den Nebel bis in die Futterraufe."
+    },
+    "outcomes": {
+      "seal": "Die Maschen ziehen sich über dem Loch zusammen. Eine Zunge schlüpft gerade noch durch und verschwindet im Gras. Walburga lässt die Gäste jetzt selber aufmachen.",
+      "ward": "Der Wind zieht wieder mit dem Gras. Am nächsten Morgen hängt die ganze Unterhaltung der Familie im Zaun. Walburga nimmt sie ab, ehe Gerlinde vorbeikommt.",
+      "silence": "Das Gatter verstummt. Im Stall hört man wieder jedes Wort. Walburga erwischt die Ziegen dabei, wie sie den Buben nachmachen."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "das-gesicht-im-span",
+    "domain": "visitor",
+    "ring": 1,
+    "symptoms": [
+      "Bei mir sitzt ein Fremder vom Köhlerplatz. Der weiß bloß, wie er aussieht, wenn ich Funken schlag.",
+      "Ich hab einen Kerl mit einem glatten Kopf in der Schmiede. In jedem Funken kriegt er ein anderes Gesicht.",
+      "Der Mann vom Meiler sucht sein Gesicht bei mir in der Esse. Die halbe Kohle hat er schon durch!"
+    ],
+    "details": [
+      "Vom Gesicht kennt er noch die schiefe Nase. Die zeigt er mir mit zwei Fingern.",
+      "In der Asche vom Meiler hat er eine Braue gefunden. Über meiner Esse versengt sie gleich wieder.",
+      "Bei kaltem Eisen sieht er aus wie die glatte Seite vom Hammer. Dann kann er nicht mal essen."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "bind",
+        "ward",
+        "lure"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "camp",
+      "name": "der kalte Köhlerplatz",
+      "nameTo": "zum kalten Köhlerplatz",
+      "nameAt": "am kalten Köhlerplatz",
+      "ring": 1,
+      "task": "fetch_material",
+      "materialTag": "ash",
+      "goal": "Eine Handvoll feine Asche unter dem umgestülpten Kohlkorb holen.",
+      "directions": [
+        "Den Hohlweg hoch bis zum Stumpf mit der eingewachsenen Kette.",
+        "Am Ende der Kette steht die runde Hütte. Der schwarze Korb liegt hinter dem ausgetretenen Feuer."
+      ],
+      "atDestination": "In der Asche ist der Abdruck eines Gesichts. Als du die Hand hineinlegst, schließt es ein Auge, damit du ihm nichts hineinstreust."
+    },
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Vor der Schmiede stehen fünf Männer mit schiefen Nasen. Jeder behauptet, er habe hier etwas liegen lassen."
+    },
+    "outcomes": {
+      "reveal": "In der Asche erkennt der Mann sich am schiefen Nasenrücken. Er drückt das Gesicht hinein und kommt lachend hoch. Eine Braue sitzt verkehrt.",
+      "bind": "Das erste Gesicht mit schiefer Nase bleibt hängen. Der Mann kaut vorsichtig ein Stück Brot und fragt, ob Leonhard den früheren Besitzer gekannt hat.",
+      "ward": "Die fremden Gesichter prallen am Ruß ab. Ein schmales, müdes bleibt übrig. Leonhard gibt dem Mann ein Tuch. Der wäscht sich nur bis zum Kinn.",
+      "lure": "Eine schiefe Nase schnuppert am warmen Ruß. Der Rest des Gesichts folgt ihr aus der Glut. Der Mann niest sich die Braue wieder ab, aber diesmal weiß er, wohin sie gehört."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    }
+  },
+  {
+    "id": "die-falsche-richtung",
+    "domain": "visitor",
+    "ring": 1,
+    "symptoms": [
+      "Ich hab eine Botin vom verlassenen Hof ins Dorf gewinkt. Sie kommt mir entgegen und wird dabei immer kleiner.",
+      "Die Frau mit der Tasche läuft geradewegs auf mich zu. Mit jedem Schritt ist sie weiter weg vom Tor.",
+      "Ich steh mit der Botin fast Nasenspitze an Nasenspitze. Zum Händereichen fehlt uns jetzt schon ein halber Acker."
+    ],
+    "details": [
+      "Auf der Tasche zeigen zwei Pfeile in verschiedene Richtungen. Einen hat sie mit der Schnalle verdeckt.",
+      "Als ich ihr den Rücken zugedreht hab, bin ich ihr auf den Fuß gestiegen.",
+      "Der Brief ist für mich. Ich erkenn die krumme Schrift meiner Schwester auch von weitem."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "open",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Walburga und die Botin lesen einander den Brief und die Antwort quer über den Acker vor. Auf dem Hof wissen jetzt alle, wie viel Walburga noch schuldet."
+    },
+    "outcomes": {
+      "anchor": "Die Frau bleibt an Ort und Stelle. Walburga geht die letzten Schritte selbst. Der Rückweg zur Küche dauert bis zum Abend.",
+      "open": "Die Tasche klappt auf. Der Brief segelt über den Acker, die Botin kommt dicht dahinter. Walburga steckt die Antwort ein und hält die Tasche gut zu.",
+      "reveal": "Unter der Schnalle zeigt ein dritter Pfeil zum Boden. Die Botin setzt sich. Walburga nimmt ihr den Brief aus der Hand und setzt sich zum Lesen daneben."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-nachtwaechter",
+    "domain": "visitor",
+    "ring": 1,
+    "symptoms": [
+      "Ein Nachtwächter vom Meierhof hat mich zum Ablösen geholt. Wenn er die Augen zumacht, fallen meine gleich mit zu.",
+      "Ich schlaf am Amboss ein, seit der Wächter mit dem langen Spieß in der Ecke schnarcht.",
+      "Der Fremde vom Tor schläft für zwei. Ich muss mitschlafen. Auch mit dem Hammer überm Kopf!"
+    ],
+    "details": [
+      "Sein Riemen liegt über meiner Schulter. Den Spieß hat er für die Übergabe dran gelassen.",
+      "Wenn der alte Kerl gähnt, krieg ich den Mund nicht mehr zu. Gestern hab ich zuerst gegähnt. Da hat er mitgemacht.",
+      "Der Spieß trägt am Schaft zwei Kerben für zwei Wachen. Beide hat er auf einmal angestrichen."
+    ],
+    "needs": {
+      "anyOf": [
+        "quicken",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Nachts hat der Kerl Dienst. Da leg ich den Hammer weg und du kommst."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Mitten im Schlag nickt Leonhard ein. Das heiße Eisen landet auf dem Schurz und brennt ihm einen schmalen Strich ins Bein.",
+      "hurt": ["bewohner:leonhard-eisele"]
+    },
+    "outcomes": {
+      "quicken": "Der Wächter ist hellwach und läuft seine Runde. Leonhard schlägt mühelos bis zum Morgen durch. Beim Frühstück schlafen beide über derselben Schüssel ein.",
+      "sever": "Der Riemen platzt. Der Wächter schläft allein weiter. Zum ersten Mal seit Wochen kann Leonhard in Ruhe arbeiten. Bald vermisst er das Schnarchen.",
+      "ward": "Leonhard bleibt wach. Der Schlaf trifft den Nächsten, der den Riemen aufhebt. Der Schmied legt ihm seine Schürze als Decke über die Beine."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    }
+  },
+  {
+    "id": "die-schneckenfrau",
+    "domain": "visitor",
+    "ring": 2,
+    "symptoms": [
+      "Mir ist eine aus dem Moor entgegengekrochen. Die trägt ihre ganze Stube auf dem Rücken und kommt damit nicht durchs Tor.",
+      "Ich hab der Fremden unterm Dach einen Teller hingestellt. Zum Essen muss sie sich hinlegen, so schwer ist das Haus auf ihr.",
+      "Die Frau aus dem versunkenen Dorf steckt mit den Schultern unterm First fest. Sie sinkt mir vorm Tor in den Boden."
+    ],
+    "details": [
+      "Unten am Rock ist ein Streifen Tapete angenäht. Den hält sie fest, wenn ich ihr an die Last will.",
+      "Aus der Stube ruft ihre Schwester, sie soll schneller gehen. Die Schwester ist am alten Dorfplatz zurückgeblieben, sagt sie.",
+      "Bei jedem Schritt zieht drinnen einer einen Stuhl zurück. Da kommt sie ein Stück höher.",
+      "Ich hab die Frau gefragt, was drin so schwer ist. Sie sagt, den Tisch hätt sie stehen lassen können. Sonst nichts."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "sever",
+        "mend"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "ruin",
+      "name": "die Stiege am Dorfplatz",
+      "nameTo": "zur Stiege am Dorfplatz",
+      "nameAt": "auf der Stiege am Dorfplatz",
+      "ring": 2,
+      "task": "find_person",
+      "goal": "Die Schwester der Trägerin am oberen Absatz suchen und ihr die Last zeigen.",
+      "directions": [
+        "An der versunkenen Schule steht noch ein Stück vom Pult aus dem Schlamm. Dahinter geht's über die Waschsteine.",
+        "Die Treppe aus roten Ziegeln steht frei mitten auf dem Platz. Geh bis zum Vorleger mit den grünen Fransen."
+      ],
+      "atDestination": "Eine Frau sitzt auf dem obersten Absatz und stemmt die Füße gegen die Luft. Zwischen ihren Schulterblättern steckt eine Türklinke. Als sie sich daran kratzt, geht weit hinten am Tor ein Fenster auf."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Der Giebel sinkt bis auf den Weg herab. Walburga gräbt die halbe Nacht und findet eine verbarrikadierte Kellertür, die unter ihren Händen zu Erde wird."
+    },
+    "outcomes": {
+      "open": "Die Tür geht auf. Die Schwester steigt vom Rücken der Frau direkt ins Gras. Beide ziehen ein. Zum ersten Mal seit dem Aufbruch schlafen sie in getrennten Zimmern.",
+      "sever": "Die Tapete reißt. Das Haus bleibt vor dem Tor stehen, die Frau geht allein hinein. Walburga stellt den zweiten Teller jeden Abend auf die unterste Stufe.",
+      "mend": "Die Schultergurte wachsen zu einer breiten Schürze zusammen. Die Schwestern tragen den Hausrat in zwei Gängen herein. Als Letztes kommt ein ganz gewöhnlicher Schneckenpanzer."
+    },
+    "reward": {
+      "kind": "settler",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-glaser-im-schilf",
+    "domain": "visitor",
+    "ring": 2,
+    "symptoms": [
+      "Ich halt dem Glaser aus dem Moor den Hammer an die Brust. Bei jedem Atemzug klirrt mir Glas durch den Stiel bis in den Kiefer!",
+      "Ich hab einen Fremden am Feuer, der bläst bei jedem Husten eine Glaskugel aus. Die letzte ist ihm stecken geblieben.",
+      "Der Kerl vom Schilfufer läuft blau an. Durchs Glas im Hals seh ich das Feuer von der Esse."
+    ],
+    "details": [
+      "Er hat im Dorf am Moor das letzte Fenster geblasen. Beim Absetzen hat einer hinten an der Pfeife gesaugt.",
+      "Die Kugeln haben alle ein kleines Loch. Bei der im Hals steckt ein Splitter drin.",
+      "Sein Lehrling hat am Ufer die Trümmer zusammengefegt. Da fehlt genau eine Ecke."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "purge",
+        "mend"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "heat",
+        "clues": [
+          "Keine Hitze mehr. An der Esse wird das Ding größer. Ich hab den Mann schon bis zur Tür geschoben."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "wreck",
+      "name": "das Glasboot im Schilf",
+      "nameTo": "zum Glasboot im Schilf",
+      "nameAt": "am Glasboot im Schilf",
+      "ring": 2,
+      "task": "fetch_material",
+      "materialTag": "glass",
+      "goal": "Aus dem Kehricht im Bug eine Scherbe mit rund geschmolzener Kante nehmen.",
+      "directions": [
+        "Hinter der versunkenen Schule stehen drei Weiden mit gläsernen Äpfeln.",
+        "Am dicksten Stamm hängt ein Riemen. Der führt durchs Schilf an den Bug. Schau hin, wo du hinlangst."
+      ],
+      "atDestination": "Im Boot liegt ein Häufchen Glas. In jeder Scherbe holt der Glaser Luft, und die Bordwand wölbt sich mit. Ein letzter kleiner Splitter flattert wie eine lose Lippe."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Der Glaser hustet die Kugel in Leonhards Schürze. Agnes braucht bis zum Morgen, um ihm die feinen Splitter aus den Lippen zu ziehen."
+    },
+    "outcomes": {
+      "open": "Durch das Loch fährt ein langer Pfiff. Der Glaser kann wieder atmen. Zum Sprechen hält er zwei Finger an den Hals, sonst pfeift es dazwischen.",
+      "purge": "Ein Strom winziger Perlen prasselt in die Kohlenschaufel. Leonhard hebt die letzte auf. Beim Schütteln hört er endlich, was der Mann ihm sagen wollte.",
+      "mend": "Die Scherbe schließt sich an die Kugel. Mit einem einzigen Atemstoß bläst der Mann sie frei. Drinnen brennt die Esse in der Größe eines Daumennagels."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    }
+  },
+  {
+    "id": "der-zaungast",
+    "domain": "visitor",
+    "ring": 2,
+    "symptoms": [
+      "Ein Gast vom Mühlbach hat sich an meinen Zaun gelehnt. Jetzt sitzen die Latten quer durch seinen Rock, und der Kerl steckt fest.",
+      "Ich krieg den Fremden am Zaun nicht los. Jedes Brett, das ich abnehm, wächst ihm unter dem Ärmel wieder raus.",
+      "Bei mir steht ein Mann mit ausgebreiteten Armen. Mein Zaun wächst ihm von einer Hand zur andern."
+    ],
+    "details": [
+      "Am Mühlbach hat er für Geld die Grenze gehütet. Die Mühle ist weg. Den Lohn nimmt er noch.",
+      "Beim letzten Pfosten geht die Rinde bis an den Kragen. An einer Stelle sitzt ein Keil zwischen Stoff und Holz.",
+      "Ruht einer den Arm auf ihm aus, stöhnt er. Ich hab die Wäsche gleich wieder abgenommen."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Eisen auf den Hof. Holznägel hat der Zaun, die müssen reichen."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Ein zweiter Wächter meldet sich zur Ablösung. Sie reichen sich die Hand. Jetzt fehlt nur noch das Gatter dazwischen."
+    },
+    "outcomes": {
+      "sever": "Der Keil springt heraus und gibt den Ärmel frei. Der Mann schlägt die Hände zusammen. Auf beiden Handflächen steht der gleiche Grenzpfahl.",
+      "ward": "Das Holz weicht in weitem Bogen aus. Der Mann geht zum Tor. Die Lücke wandert ihm bis dorthin nach, und Walburga sammelt ihre Hühner ein.",
+      "reveal": "Am Kragen kommt der alte Grenzstrich heraus. Walburga malt ihn einen Fuß weiter auf die Latte. Der Wächter tritt beiseite und bittet um seinen Lohn."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "das-freie-geleit",
+    "domain": "visitor",
+    "ring": 3,
+    "symptoms": [
+      "Ich hab einer Fremden freies Geleit zugesagt. Nun folgt ihr ein ganzer Zug durch den Nebel, und jeder beruft sich auf mich.",
+      "Eine einzelne Frau hab ich vor dem Gericht abgeholt. Am Tor hat sie mir vierzig Begleiter vorgestellt. Alle unter meinem Schutz.",
+      "Ich soll für die Reisende und ihren Anhang bürgen. Der letzte Mann steht noch am Gericht und die erste Frau schon in der Schänke."
+    ],
+    "details": [
+      "Der Geleitbrief gilt für die Überbringerin samt dem, was sie am Leib trägt. Eine Schleppe hat sie, die reicht über den ganzen Platz.",
+      "Jeder im Zug steht mit einem Fuß auf dem Saum. Selbst die Pferde.",
+      "Die Frau hat gefragt, ob der Saum auch abgeschnitten noch zu ihrem Rock gehört. Ich hab die Auskunft verweigert."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "day",
+        "clues": [
+          "Am hellen Tag muss der Brief vorgezeigt werden. Sobald es dämmert, erklärt sich der Posten für unzuständig."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "bridge",
+      "name": "der Zollsteg am stillen Dorf",
+      "nameTo": "zum Zollsteg am stillen Dorf",
+      "nameAt": "am Zollsteg am stillen Dorf",
+      "ring": 3,
+      "task": "witness",
+      "goal": "Am weißen Zollstrich beobachten, wie der letzte Begleiter auf die Schleppe gelangt.",
+      "directions": [
+        "Vom Gericht aus geht es zwischen den beiden steinernen Gänsen hindurch zur Schranke.",
+        "Am Pfahl mit dem abgebrochenen Löffel beginnt der Steg. Der Zollstrich ist unter dem Sand."
+      ],
+      "atDestination": "Die letzten beiden Männer heben abwechselnd den Fuß. Unter jeder Sohle steht ein weiterer Reisender, zusammengedrückt wie eine Blume im Buch. Sobald der Fuß sich hebt, holt der nächste Luft."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Der Zug setzt sich in Marsch. Unter der Schleppe rollt eine breite Welle Nebel bis zum Schanktisch. Hieronymus hält die Bürgschaft über den Kopf."
+    },
+    "outcomes": {
+      "sever": "Die Schleppe fällt. Die Frau geht allein weiter. Hinter ihr diskutieren vierzig Männer mit einem leeren Rocksaum, wer jetzt für wen bürgt.",
+      "ward": "Der Zug bleibt am Zollstrich stehen. Die Fremde setzt sich erleichtert zum Essen. Bei jedem Gang lässt sie einen Teller für die Wartenden hinausbringen.",
+      "reveal": "Gegen das Licht liest sich der Brief andersherum. Die Trägerin hat für alle zu bürgen. Sie schickt die Gesellschaft heim und bittet Hieronymus, künftig kleiner zu schreiben."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:hieronymus-strobl"
+      ]
+    }
+  },
+  {
+    "id": "die-frau-aus-den-falten",
+    "domain": "visitor",
+    "ring": 3,
+    "symptoms": [
+      "Ich hab einen Bogen Gerichtspapier glattgestrichen. Aus dem Falz ist eine fremde Frau gefallen. Bei jeder Verbeugung faltet sie sich wieder zusammen.",
+      "In meinem Hinterzimmer liegt eine Besucherin, viermal gefaltet. Sie bittet um Aufnahme und kann den Kopf nicht heben.",
+      "Ich hab eine Frau vor mir, so dünn wie das Blatt, in dem sie kam. Ein Luftzug und die Knie liegen an den Ohren."
+    ],
+    "details": [
+      "Der Bogen ist die leere Rückseite einer alten Ladung. Vorn ist bloß ein Fettfleck, über den wir uns nicht zu unterhalten brauchen.",
+      "Die Falze stimmen mit den Gelenken überein. Einer geht quer über den Mund. Sie bittet schriftlich.",
+      "Zum Glätten hat man in der Schreibstube einen flachen Stein benutzt. Im Abdruck ist noch das Zeichen des Schreibers.",
+      "Mit der Unterschrift unter dem Fleck hab ich nichts zu tun. Hin und wieder ersucht mich jemand, einen Namen vorzuschreiben."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "anchor",
+        "mend",
+        "quicken"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Keine Flüssigkeit. Ein Tropfen von der Suppe hat ihr schon den ganzen linken Ärmel aufgeweicht."
+        ]
+      },
+      {
+        "kind": "useAt",
+        "time": "day",
+        "clues": [
+          "Bei Tageslicht. Im Schein der Kerze hält sie sich für ein Schreiben, das man verbrennen will, und schlüpft unters Pult."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "shrine",
+      "name": "der Bildstock der Schreiber",
+      "nameTo": "zum Bildstock der Schreiber",
+      "nameAt": "am Bildstock der Schreiber",
+      "ring": 3,
+      "task": "place_item",
+      "goal": "Das Gefertigte auf den glatten Stein unter der Schreibhand legen.",
+      "directions": [
+        "Hinter der Gerichtsmauer hängen Gänsefedern an einer Schnur. Folge ihr bis zum verknoteten Ende.",
+        "Dort geht ein Pfad durch die Eiben zur steinernen Hand. Den Daumen hat der Frost abgesprengt."
+      ],
+      "atDestination": "Unter der Schreibhand liegt ein glatt geschliffener Stein. In der Mitte siehst du die Mulde, die der Kopf der Frau darin hinterlassen hat. Als du deine Gabe hineinlegst, drückt dir von unten jemand die Hand."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Hieronymus schiebt die Besucherin zwischen zwei Buchdeckel. Auf der ersten freien Seite steht am nächsten Morgen eine Beschwerde in gestochen schöner Schrift."
+    },
+    "outcomes": {
+      "open": "Die Frau entfaltet sich bis zur vollen Größe. Sie reicht Hieronymus die Hand und zieht aus dem Ärmel eine ganze Treppe für den Heimweg.",
+      "anchor": "Die Füße stehen auf den Dielen. Der erste Windstoß bauscht nur den Rock. Hieronymus legt die Briefbeschwerer zurück auf den Tisch und bietet der Frau seinen Stuhl an.",
+      "mend": "Die Knicke verheilen. Beim Dank verbeugt sich die Frau bis zum Boden und richtet sich ohne Hilfe wieder auf. Hieronymus vermerkt, dass er währenddessen den Atem angehalten habe.",
+      "quicken": "Die Finger regen sich zuerst. Die Besucherin zieht sich selbst an den Ohren hoch und geht, noch ein wenig eckig, zur Tür. Vor dem Briefschlitz bleibt sie ratlos stehen."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 7
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:hieronymus-strobl"
+      ]
+    }
+  },
+  {
+    "id": "die-leine-am-erlenhof",
+    "domain": "visitor",
+    "ring": 1,
+    "symptoms": [
+      "Am Tor, da steht ein Bündel Wäsche. Meine eigene, die vom Erlenhof. Frisch gewaschen, und ich war das nicht.",
+      "Jeden dritten Tag bringt mir einer meine alten Hemden ans Tor. Gestärkt. Die, die hab ich damals nass an der Leine gelassen.",
+      "Wer mir da die Wäsche macht, der macht sie besser als ich. Vom Erlenhof kommt sie, und am Erlenhof ist keiner mehr."
+    ],
+    "details": [
+      "In jedem Hemd, da steckt ein Zettel zwischen den Knöpfen. Leer ist er. Aber er ist mit dem Daumen glattgestrichen.",
+      "Der Stich am Saum, der ist von meiner Mutter. Der war gestern noch nicht da.",
+      "Beim letzten Bündel war eine Schürze dabei, die ich erst nächsten Winter nähen wollt."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "sever",
+        "reveal",
+        "calm"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "farm",
+      "name": "der Erlenhof",
+      "nameTo": "zum Erlenhof",
+      "nameAt": "am Erlenhof",
+      "ring": 1,
+      "task": "witness",
+      "goal": "Nachsehen, wer am Erlenhof die Wäsche aufhängt.",
+      "directions": [
+        "Hinterm Tor den Erlen nach, immer dort, wo das Gras nach Seife riecht.",
+        "Kommst du an einen Steg mit einem zerrissenen Laken am Geländer, geh drüber und schau nicht hinunter."
+      ],
+      "atDestination": "Der Hof steht offen. Auf der Leine hängen elf Hemden und tropfen, obwohl es seit Tagen nicht geregnet hat. Hinter dem letzten sieht man zwei Hände, die eine Klammer setzen. Als du herumgehst, steht dort nur der Korb."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Heute war im Bündel kein Hemd. Es war eins um einen herum. Er steht am Tor, frisch gewaschen, und wartet, dass ihn jemand auspackt."
+    },
+    "outcomes": {
+      "ward": "Das nächste Bündel bleibt drei Schritte vor dem Tor liegen. Elsbeth holt es nicht. Am Abend ist es wieder fort, gefaltet, das hört man.",
+      "sever": "Die Leine am Erlenhof reißt. Elsbeth hört es bis hierher und hält sich die Schere an die Brust. Es kommt nichts mehr, und das macht sie auch nicht froh.",
+      "reveal": "Auf dem Zettel steht jetzt etwas: eine Rechnung über elf Hemden. Elsbeth zahlt und legt das Geld ans Tor. Am Morgen liegt das Wechselgeld da.",
+      "calm": "Das letzte Bündel ist nicht mehr gestärkt. Es riecht nach Feierabend. Zuoberst liegt der Waschschlägel, den sie nicht mehr braucht."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:elsbeth-reiter"
+      ]
+    }
+  },
+  {
+    "id": "der-brief-ohne-gesicht",
+    "domain": "visitor",
+    "ring": 3,
+    "symptoms": [
+      "Am Tor steht einer und will seinen Brief. Seinen ist gut. Auf dem Umschlag steht kein Name, und er hat kein Gesicht, mit dem ich ihn vergleichen könnte.",
+      "Ich habe eine Sendung, die sich nicht zustellen lässt. Der Empfänger steht daneben. Er klopft, ich mache auf, er war nicht daheim. In sich nicht daheim.",
+      "Er kommt jede Nacht zur selben Zeit und hält mir die Hand hin. Eine Hand. Ein Handschuh ist es, wenn ich genau bin."
+    ],
+    "details": [
+      "Der Brief wird schwerer, je länger ich ihn habe. Inzwischen brauche ich beide Arme. Und Strobl.",
+      "Ich hab gefragt, wie er heißt. Er hat auf den Umschlag gezeigt. Ich habe auf den Umschlag gezeigt. So ging das bis zum Morgen.",
+      "Abgeschickt wurde das vom Botenlager vor dem Gericht. Dort nahm man alles an. Auch Annahmen."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "ward",
+        "sever",
+        "calm"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "camp",
+      "name": "das Botenlager vor dem Gericht",
+      "nameTo": "zum Botenlager vor dem Gericht",
+      "nameAt": "im Botenlager vor dem Gericht",
+      "ring": 3,
+      "task": "find_person",
+      "goal": "Im Lager den finden, der den Brief aufgegeben hat.",
+      "directions": [
+        "Den Meilensteinen nach, auf denen die Zahl kleiner wird und das Gericht trotzdem nicht näher kommt.",
+        "Wo Stiefel in einer Reihe stehen, ohne dass einer drinsteckt, bist du am Lager. Stell deine nicht dazu."
+      ],
+      "atDestination": "Zwölf Zelte, zwölf Pritschen, zwölf Taschen voll Post. Alle Boten sind fort bis auf einen. Er sitzt am Feuer und klebt Umschläge zu. Als er aufsieht, ist da, wo das Gesicht hingehört, ein weißes Feld mit einer Linie zum Unterschreiben."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Er hat aufgehört zu klopfen. Er wohnt jetzt im Torhaus, unter Anselms Pult, und wenn jemand fragt, sagen beide: Niemand daheim."
+    },
+    "outcomes": {
+      "reveal": "Auf dem Umschlag kommt eine Schrift hoch wie ein blauer Fleck. Der am Tor liest seinen Namen und bekommt davon ein Gesicht. Es ist ein müdes. Er bedankt sich mit dem Mund, den er seit eben hat.",
+      "ward": "Er bleibt vor dem Tor. Anselm schiebt den Brief mit einer Stange hinaus. Er wird geöffnet, gelesen, wieder zugeklebt und zurückgeschoben. Annahme verweigert.",
+      "sever": "Der Brief ist wieder leicht. Er gehört niemandem. Der am Tor schaut seinen Handschuh an und geht, erst in die eine Richtung, dann in die andere, gleichzeitig.",
+      "calm": "Er setzt sich neben das Tor und wartet. Er wartet sehr höflich. Anselm bringt ihm abends eine Suppe hinaus, und morgens ist der Teller gespült."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 8
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:anselm-feder"
+      ]
+    }
+  }
+]

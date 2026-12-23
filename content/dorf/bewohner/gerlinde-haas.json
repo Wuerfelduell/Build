@@ -1,0 +1,223 @@
+{
+  "tier": "anchor",
+  "ring": 0,
+  "name": "Gerlinde Haas",
+  "sex": "f",
+  "age": 41,
+  "trade": "Wirtin der Schänke „Zum letzten Licht“",
+  "home": "Kammer über dem Schankraum, Fenster zum Brunnen",
+  "temperament": "sly",
+  "fog": "denies",
+  "secrets": [
+    {
+      "id": "das-wasser",
+      "text": "Hat vor dem Winter etwas in den Brunnen gekippt, damit die Leute Bier statt Wasser trinken. Seitdem schmeckt das Wasser nach Eisen. Was sie gekippt hat, hatte sie von einem Händler aus dem Nebel, der seither nicht wiederkam.",
+      "severity": 4,
+      "knownBy": []
+    },
+    {
+      "id": "das-schankbuch",
+      "text": "Führt ein Schankbuch, in dem nicht steht, wer was getrunken hat, sondern wer was im Suff erzählt hat. Mit Datum.",
+      "severity": 3,
+      "knownBy": [
+        "bewohner:wendelin-faehr"
+      ]
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Brunnen? Das ist der Frost in den Steinen. Jeden Winter dasselbe.",
+    "protects": "das-wasser"
+  },
+  "quirks": [
+    {
+      "text": "Zählt jeden Abend die Lichter im Dorf vom Schankfenster aus und schreibt die Zahl an die Tür. Wenn eine fehlt, schenkt sie keinem mehr ein, bis sie weiß, warum.",
+      "behaviour": "Ihre Zahl an der Tür verrät, ob in der Nacht jemand verschwunden ist, noch bevor es jemand sagt."
+    },
+    {
+      "text": "Nennt den Nebel nie beim Namen. Sagt „das Wetter“.",
+      "behaviour": "Wer in ihrer Schänke „Nebel“ sagt, zahlt doppelt."
+    },
+    {
+      "text": "Dreht den Krug eines Gastes am Henkel langsam zum Fenster, während der redet. Hat sie genug gehört, zeigt er zur Tür.",
+      "behaviour": "Solange der Henkel zum Fenster zeigt, nimmt sie noch Klatsch als Zeche. Zeigt er zur Tür, will sie Münzen sehen."
+    }
+  ],
+  "voice": {
+    "syntax": "Redet schnell, wechselt mitten im Satz zum Geschäft. Stellt Fragen, auf die sie keine Antwort will.",
+    "favouriteWord": "Schätzchen",
+    "tic": "Wischt mit dem Schankfetzen über alles, was in Reichweite ist, auch über Leute.",
+    "sampleLines": [
+      "Schätzchen, wer zahlt, hat recht. Wer nicht zahlt, hat Durst.",
+      "Das Wetter ist heut dick. Trink was, dann sieht man's nicht.",
+      "Ich schreib nichts auf. Ich merk mir nur gut.",
+      "Wie's mir geht? Bis zum Ellenbogen im Spülzuber, Schätzchen. Den andern Arm kannst du fürs Zahlen nehmen.",
+      "Rück ein Stück, du sitzt auf meinem Fetzen. Na, jetzt ist die Bank auch gewischt.",
+      "Wer hat dir denn den Krug mit dem Sprung gegeben? Ach, ich. Trink von der andern Seite.",
+      "Bei Regen kommen alle durch die Vordertür. Hinten hört man bloß die Stiefel abtreten.",
+      "Der alte Meister hat für zwei bestellt und allein gegessen. Brav beide Teller blank.",
+      "Hunger? Heut gibt's das Dicke aus der Suppe. Das Dünne ist mir durch den Boden gelaufen.",
+      "Lass den Hocker am Fenster frei, Schätzchen. Von da seh ich bis zum letzten Dach.",
+      "Was der Ambros wieder brüllt! Eine Runde geht sich noch aus.",
+      "Hab ich dir schon erzählt, wer gestern hier war? Gut, dann erzähl du's mir. Ich komm nicht drauf.",
+      "Die Tür klemmt nur bei dickem Wetter. Drück mit der Schulter. Von draußen drückt's ja auch.",
+      "Einen Kuss auf die Wange hat mir einer fürs Nachtmahl geboten. Schau her, so dünn sind meine Wangen schon.",
+      "Weißt du, was mir fehlt? Einer, der am Abend sagt, jetzt geh heim, Gerlinde. Und fegt."
+    ]
+  },
+  "voiceRules": {
+    "address": "Schätzchen",
+    "nameStyle": "firstname",
+    "prefixes": [
+      "Na."
+    ],
+    "suffixes": [
+      "Geht aufs Haus. Diesmal."
+    ],
+    "affixChance": 0.12,
+    "forbiddenTags": [
+      "religious"
+    ],
+    "replace": [
+      {
+        "from": "Nebel",
+        "to": "Wetter"
+      }
+    ]
+  },
+  "price": {
+    "takes": [
+      "coin",
+      "gossip"
+    ],
+    "insultedBy": [
+      "labour"
+    ],
+    "favourite": "eine Flasche, die von draußen kommt, mit einem Etikett, das keiner lesen kann",
+    "favourAsk": "Find raus, was der Händler mit dem grünen Wagen hier wollte. Er war im Herbst da. Er war bei mir."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:wendelin-faehr",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Er schuldet ihr Lampenöl und ihr Schweigen über seine Krüge."
+    },
+    {
+      "to": "bewohner:agnes-ruoff",
+      "kind": "feud",
+      "strength": 4,
+      "note": "Die Hebamme hat am ersten Abend aus dem Brunnen getrunken und gesagt: „Das hat jemand gemacht.“"
+    },
+    {
+      "to": "bewohner:ottilie-brandauer",
+      "kind": "complicity",
+      "strength": 2,
+      "note": "Kauft bei der Krämerin Hopfen und Flaschen und hat ihr nie erzählt, wem der grüne Wagen gehörte. Sie hält das für ihr Geheimnis."
+    },
+    {
+      "to": "bewohner:hieronymus-strobl",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Der Schreiber bestellt das Frühstück auf einem Zettel, den er unter der Kammertür durchschiebt. Seit Gerlinde ihm einmal die Rechnung auf die Rückseite gesetzt hat, schneidet er ihn haargenau um jedes Wort aus."
+    },
+    {
+      "to": "bewohner:ambros-zehnder",
+      "kind": "feud",
+      "strength": 2,
+      "note": "Ambros ruft die letzte Stunde immer früher aus. Seit Gerlinde mit dem Löffel dagegenhält, schaffen die Gäste wenigstens noch den Rest im Krug."
+    },
+    {
+      "to": "bewohner:jost-imhof",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Jost hat die Bank am Ofen geflickt. Zum Lohn will er jeden Tag genau auf dem Brett essen, auf dem die Kerbe von seinem Löffel ist. Das spart ihr einen Teller."
+    },
+    {
+      "to": "bewohner:kunigunde-pfister",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Kunigunde bringt die schiefen Laibe durch die Küche und geht vorn mit einem vollen Napf hinaus. An der Schanktür schimpft sie jedes Mal laut über den Preis. Gut macht sie das."
+    },
+    {
+      "to": "bewohner:leonhard-eisele",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Leonhard trinkt aus dem einzigen Krug ohne Henkel. Seit er weiß, wie oft Gerlinde ihn schon wegwerfen wollte, behauptet er, die Hand passe in keinen anderen."
+    },
+    {
+      "to": "bewohner:walburga-imhof",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Walburga stellt sich abends vor die eigene Tür und ruft dreimal nach dem Buben. Beim dritten Ruf bringt Gerlinde die ganze Schänke zum Schweigen, bis die Antwort kommt."
+    },
+    {
+      "to": "bewohner:mechthild-raitz",
+      "kind": "loyalty",
+      "strength": 2,
+      "note": "Mechthild winkt hoch oben am Kapellenfenster mit dem Ärmel, wenn unten an der Schanktür ein Strich fehlt. Das Mädel hat bessere Augen als die ganze Zechstube zusammen."
+    },
+    {
+      "to": "bewohner:elsbeth-reiter",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Elsbeth nimmt mir die Schankflecken aus der Schürze. Den Fettfleck lass ich drin, unterm Flicken steckt der Schuldschein."
+    },
+    {
+      "to": "bewohner:ulrich-karg",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Ulrich schmiert die Naben so gut, dass mir mein Karren bald selber in die Schänke fährt. Dann kassier ich für den Stellplatz."
+    },
+    {
+      "to": "bewohner:hedwig-saumer",
+      "kind": "complicity",
+      "strength": 2,
+      "note": "An der Saumer ihrer Elle fehlt ein Stück. Seit ich damit die Würste abmess, krieg ich aus jeder einen Gast mehr satt."
+    },
+    {
+      "to": "bewohner:anselm-feder",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Wenn der Feder bei der Zeche langsamer wird, halt ich ihm die Lampe näher hin. Für kleinere Beträge reicht ihm das Fensterlicht."
+    }
+  ],
+  "trust": 15,
+  "patience": 4,
+  "domains": [
+    "water",
+    "trade",
+    "house"
+  ],
+  "problemHonesty": "often",
+  "lore": {
+    "topics": [
+      "time",
+      "tag:liquid"
+    ],
+    "distortions": [
+      "true",
+      "shifted"
+    ],
+    "source": "Braut seit zwanzig Jahren. Weiß, dass manches nur nachts gärt und manches nur im Holzfass."
+  },
+  "routine": {
+    "dawn": {
+      "at": "brunnen",
+      "does": "Schöpft als Erste Wasser, riecht daran und kippt den ersten Eimer in die Gosse.",
+      "reveals": "das-wasser"
+    },
+    "day": {
+      "at": "schaenke",
+      "does": "Schenkt aus und hört zu."
+    },
+    "dusk": {
+      "at": "schaenke",
+      "does": "Zählt vom Fenster aus die Lichter und schreibt die Zahl mit Kreide an die Tür."
+    },
+    "night": {
+      "at": "schaenke",
+      "does": "Schreibt im Schankbuch, bis die letzte Kerze unten ist.",
+      "reveals": "das-schankbuch"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+/* Animated sign strips from the Codex sets (brewing signs, event signs). The frames of the old UI-2 skin are gone:
+   the new skin lives in werkstatt-ui.css. */
+/* Brewing signs at the bench: three frames, one after the other */
+.brau-anim {position:relative;display:inline-block;width:48px;height:48px}
+.brau-anim img {position:absolute;inset:0;width:48px;height:48px;image-rendering:pixelated;opacity:0;animation:brau-bild .9s steps(1) infinite}
+.brau-anim img:nth-child(2) {animation-delay:.3s}
+.brau-anim img:nth-child(3) {animation-delay:.6s}
+@keyframes brau-bild {0% {opacity:1} 33.4% {opacity:0} 100% {opacity:0}}
+.brew-mark:has(.brau-anim) {width:auto;height:auto;display:flex;gap:2px;padding:4px 8px;border-radius:8px}
+
+/* Event signs in the notes at the bottom: four frames */
+#toast>div {display:flex;align-items:center;gap:8px}
+.ereignis-anim {position:relative;flex:0 0 32px;width:32px;height:32px}
+.ereignis-anim img {position:absolute;inset:0;width:32px;height:32px;image-rendering:pixelated;opacity:0;animation:ereignis-bild 1.2s steps(1) infinite}
+.ereignis-anim img:nth-child(2) {animation-delay:.3s}
+.ereignis-anim img:nth-child(3) {animation-delay:.6s}
+.ereignis-anim img:nth-child(4) {animation-delay:.9s}
+@keyframes ereignis-bild {0% {opacity:1} 25.1% {opacity:0} 100% {opacity:0}}
+.brau-anim.still img {animation:none;opacity:1}
+.brau-anim.feuer-bild {display:block;width:96px;height:96px;margin:8px auto}
+.brau-anim.feuer-bild img {width:96px;height:96px}

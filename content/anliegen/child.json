@@ -1,0 +1,861 @@
+[
+  {
+    "id": "schatten-bleibt-stehen",
+    "domain": "child",
+    "ring": 0,
+    "symptoms": [
+      "Der Schatten von meinem Jungen bleibt stehen, wenn er weggeht. Nicht immer. Aber gestern ist er ohne ihn zum Stall.",
+      "Mein Sohn wirft abends keinen Schatten mehr. Er steht vor der Lampe und hinter ihm ist nichts.",
+      "Der Schatten von Kaspar war heut früh schon am Nebelrand, als Kaspar noch geschlafen hat."
+    ],
+    "details": [
+      "Es passiert nur in der Dämmerung. Mittags ist alles, wie es sein soll.",
+      "Er selbst merkt nichts. Er sagt, es kitzelt am Fuß, mehr nicht.",
+      "Gestern hat der Schatten gewinkt. Kaspar hat nicht gewinkt."
+    ],
+    "needs": {
+      "anyOf": [
+        "bind",
+        "anchor"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Mittags ist er ja dran. Du musst es machen, wenn's dunkel wird."
+        ]
+      },
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Eisen an mein Kind. Sein Vater hatte Eisen, und jetzt hat er nichts mehr."
+        ]
+      }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Am dritten Abend geht der Schatten in den Nebel. Am Morgen ist das Strohlager leer, und am Nebelrand stehen zwei Paar Fußspuren, die gleich groß sind.",
+      "gone": ["bewohner:kaspar-imhof"]
+    },
+    "outcomes": {
+      "bind": "Der Schatten folgt wieder. Aber er ist jetzt einen halben Schritt zu spät, immer, und manchmal dreht er den Kopf, wenn Kaspar es nicht tut.",
+      "anchor": "Der Schatten bleibt, wo er hingehört. Kaspar auch: Er kann nicht mehr weiter als bis zum Brunnen gehen, ohne dass ihm schlecht wird."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "trades": [
+        "Ziegenhirte",
+        "Bäuerin"
+      ]
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:kaspar-imhof",
+        "secret": "der-schatten"
+      }
+    ],
+    "outcomeOther": "Der Schatten kommt zurück, aber anders: Er fällt jetzt immer zum Nebel hin, egal wo die Sonne steht. Kaspar findet das praktisch. Er sagt, so verläuft er sich nie."
+  },
+  {
+    "id": "der-zwoelfte-knoten",
+    "domain": "child",
+    "ring": 2,
+    "after": [
+      "das-kaestchen-unter-der-schwelle"
+    ],
+    "symptoms": [
+      "Bei den versunkenen Höfen weint ein Kind. Ich höre es bis hier. Ich höre jedes, das ich nicht behalten hab.",
+      "Der zwölfte Knoten an meiner Schnur zieht sich jede Nacht fester. Heute früh hat er geblutet.",
+      "Ein Kind steht nachts an meinem Fenster und zählt meine Knoten. Es kommt bis elf. Dann sieht es mich an."
+    ],
+    "details": [
+      "Das zwölfte ist keins von meinen. Es ist das, das ich in meinem Dorf geholt hab, in der Nacht, als der Nebel ging. Ich hab's dort gelassen.",
+      "Es liegt in einem Grab ohne Namen. Ich hab keinen Namen gewusst. Die Mutter war schon weg.",
+      "Es braucht einen Namen, dann hört es auf. Ich hab mir einen ausgedacht. Ich sag ihn dir, wenn du hingehst, nicht vorher."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "forget",
+        "quicken"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Eisen an ein Kindergrab. Das weiß jede Hebamme, und das ist ausnahmsweise kein Aberglaube."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "grave",
+      "name": "das Kindergrab ohne Namen",
+      "nameTo": "zum Kindergrab ohne Namen",
+      "nameAt": "am Kindergrab ohne Namen",
+      "ring": 2,
+      "task": "place_item",
+      "goal": "Am Kindergrab ohne Namen bei den versunkenen Höfen das Gefertigte niederlegen und den Namen sagen, den Agnes dir gegeben hat.",
+      "directions": [
+        "Bei den versunkenen Höfen, hinter der dritten Scheune, wo nur noch das Dach aus der Erde schaut.",
+        "Das Grab hat einen Stein ohne Schrift, und auf dem Stein liegen elf Kiesel. Leg keinen dazu."
+      ],
+      "atDestination": "Auf dem kleinen Grab sitzt ein Kind im Nachthemd und zählt Kiesel, elf, immer wieder elf. Als du den Namen sagst, hört es auf zu zählen und sieht dich an, als wüsste es nicht, ob der Name stimmt."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Agnes reißt in der fünften Nacht den zwölften Knoten ab. Ihre Hand ist am Morgen schwarz bis zum Gelenk, und sie richtet seitdem keine Knochen mehr.",
+      "hurt": ["bewohner:agnes-ruoff"]
+    },
+    "outcomes": {
+      "calm": "Das Kind legt sich hin und schläft, mit dem Namen. Agnes macht keinen zwölften Knoten. Sie trägt die Schnur jetzt außen über dem Kleid, damit man sieht, dass es elf sind.",
+      "forget": "Das Kind vergisst, dass es warten sollte, und geht. Agnes vergisst, dass es das zwölfte gab. Nur Kunigunde backt seitdem jede Nacht ein kleines Brot mehr, ohne zu wissen, für wen.",
+      "quicken": "Das Kind steht auf. Es kommt mit dir zurück, an der Hand, mit nassen Füßen, und Agnes nimmt es auf den Arm, ohne ein Wort. Es heißt jetzt so, wie sie es genannt hat. Niemand im Dorf fragt, woher es kam."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 3
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:agnes-ruoff",
+        "secret": "die-kinder"
+      }
+    ],
+    "askers": {
+      "villagers": [
+        "bewohner:agnes-ruoff"
+      ]
+    },
+    "outcomeOther": "Das Kind auf dem Grab hört auf zu zählen. Agnes' zwölfter Knoten löst sich von allein. Sie zeigt dir die Schnur und erzählt dir jeden einzelnen Knoten, einen nach dem anderen."
+  },
+  {
+    "id": "der-kreisel",
+    "domain": "child",
+    "ring": 0,
+    "symptoms": [
+      "Kaspars Kreisel dreht sich seit gestern. Mein Bub hat die Schnur längst in der Tasche.",
+      "Ich hab dem Buben den Kreisel weggenommen. In meiner Faust dreht er sich weiter.",
+      "Mein Junge schaut seit dem Essen auf den Kreisel. Er wartet, bis der umfällt. Es wird schon wieder hell."
+    ],
+    "details": [
+      "Auf der Unterseite ist eine Tür eingeritzt. Im Drehen steht sie offen.",
+      "Der Alte hat ihm das Ding aus einem Korken geschnitzt. Er sagt nicht, was er damit zugestöpselt hatte.",
+      "Wenn ich einen Fuß aufstampf, wackelt er kurz. Drinnen fällt was um."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "seal",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Am Spielzeug dulde ich keine eiserne Spitze. Auch sonst kein Metall."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Ein Mann, kaum länger als ein Korken, steigt aus dem Kreisel und beschwert sich über die Stampferei. Er hat ein Bündel dabei."
+    },
+    "outcomes": {
+      "calm": "Der Kreisel taumelt ins Stroh. Drinnen schiebt jemand einen Stuhl zurecht. Kaspar legt sich daneben und schläft zuerst ein.",
+      "seal": "Die kleine Tür wächst zu. Der Kreisel liegt still. Unter Kaspars Strohsack findet Walburga einen sehr kleinen Schlüssel.",
+      "reveal": "Ein Fingerchen schiebt den Kreisel bei jeder Runde an. Kaspar hält seinen eigenen hin. Sie geben sich die Hand, dann ist Schluss."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-stumme-pfiff",
+    "domain": "child",
+    "ring": 0,
+    "symptoms": [
+      "Mein Bub pfeift, ich seh's an den Backen. Der Ton kommt aus meiner Tasche.",
+      "Ich hab Kaspars Pfiff in der Schürze. Er selber bringt keinen mehr heraus.",
+      "Seit ich Kaspar das Pfeifen bei Tisch verboten hab, pfeift's mir bei jedem Schritt aus dem Rock."
+    ],
+    "details": [
+      "Er hat mir einen Grashalm zugesteckt. Den hab ich mitgewaschen.",
+      "Beim Auftrennen vom Saum ist ein halber Ton entschlüpft.",
+      "Am Tor wartet Jost auf die drei Töne. Ohne die lässt er den Buben nicht an sich heran."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "bind",
+        "reveal",
+        "lure"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Ich näh mit einer Gräte. An seine Sachen lass ich nichts aus Metall."
+        ]
+      }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Walburga schneidet die Tasche heraus. Beim Abendessen reicht sie sie dem Buben wortlos über den Tisch. Deinen Platz räumt sie ab."
+    },
+    "outcomes": {
+      "open": "Ein grüner Halm rollt sich aus der Naht. Kaspar probiert ihn, pfeift und reicht ihn dem Vater. Der weiß noch, wie es weitergeht.",
+      "bind": "Der Ton sitzt wieder zwischen Kaspars Zähnen. Sobald Walburga die Hände in die Taschen steckt, muss er pfeifen.",
+      "reveal": "Drei kleine Falten sitzen im Stoff wie Lippen. Walburga bügelt sie aus. Aus dem Stall kommt ein Pfiff, erst zaghaft, dann unverschämt laut.",
+      "lure": "Jost pfeift die ersten zwei Töne am Tor. Der dritte schießt Walburga aus der Tasche. Kaspar fängt ihn mit gespitzten Lippen und gibt gleich noch einen dazu."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-leere-aermel",
+    "domain": "child",
+    "ring": 0,
+    "symptoms": [
+      "Ich nähe meinem Buben jede Nacht einen dritten Ärmel ab. Früh hängt er wieder dran.",
+      "Kaspars Hemd hat einen Ärmel zu viel. Heut hat er mir damit gewinkt.",
+      "Ich hab Kaspar zwei Hände voll Äpfel gegeben. Sein leerer Ärmel hat sich auch einen genommen."
+    ],
+    "details": [
+      "Das Leinen war ein Tragetuch. Damit hat mir meine Mutter den Rücken freigehalten.",
+      "Wenn ich schwer heb, langt der Ärmel zu. Sonst baumelt er bloß.",
+      "Kaspar hat den Ärmel gestern mit dem Vornamen meiner Mutter gerufen. Ich hab den Namen vor ihm nie gesagt."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Walburga näht eine Tasche ans dritte Bündchen. Vom Einkauf trägt jetzt jeder seinen Teil."
+    },
+    "outcomes": {
+      "sever": "Die Naht löst sich. Der Ärmel faltet sich selber zusammen und bleibt im Nähkorb. Zum Einfädeln holt Walburga ihn manchmal heraus.",
+      "ward": "Das Hemd bleibt, wie Walburga es gemacht hat. An ihrem eigenen Kittel ist jetzt eine Schlaufe, an der jemand mitträgt.",
+      "reveal": "Im Futter steckt der Fingerhut ihrer Mutter. Walburga nimmt ihn an sich. Das Hemd passt, doch beim Nähen muss sie oft von vorn anfangen."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "murmeln-aus-brot",
+    "domain": "child",
+    "ring": 0,
+    "symptoms": [
+      "Wenn mein Bub Brot in die Tasche steckt, holt er abends lauter Murmeln raus.",
+      "Ich hab Kaspar beim Essen zugeguckt. Die Krume wird ihm zwischen den Fingern zu buntem Glas.",
+      "Mein Junge hat seinen ganzen Laib auf der Gasse verspielt. Kugel um Kugel."
+    ],
+    "details": [
+      "Nur das Stück mit dem kleinen Fingerabdruck wird hart.",
+      "Die erste Murmel hat er auf dem Grenzstein gewonnen. Seinen Mitspieler hab ich nicht gesehen.",
+      "Warm aus der Backstube kann er's essen. Sobald es auskühlt, klirrt's."
+    ],
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "glass",
+        "clues": [
+          "Keine Scherben, kein Glas, nicht einmal fein gestoßen. Das kommt mir nicht ins Brot."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Glaskugeln rollen in einer langen Spur vom Grenzstein zum Hof. Zwischen ihnen quillt Nebel hoch. Walburga kehrt, bis der Besen kahl ist."
+    },
+    "outcomes": {
+      "preserve": "Das Brot bleibt bis zum Abend weich und warm. Kaspar teilt es mit dem Verlierer vom Vortag. Der beißt vorsichtig.",
+      "reveal": "Unter der Kruste steckt die erste Murmel. Kaspar drückt sie in ein Astloch im Brotschieber. Seitdem kullert beim Einschießen immer ein Laib zurück.",
+      "ward": "In Kaspars Tasche bleibt das Brot essbar. Vor dem Tor klimpert es beleidigt. Der Mitspieler hat umsonst geübt."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "das-falsche-ende",
+    "domain": "child",
+    "ring": 0,
+    "symptoms": [
+      "Mein Bub fängt jeden Satz mit dem letzten Wort an. Dann fehlt's ihm hinten.",
+      "Kaspar hat mir „heim“ gesagt und danach erst „ich komm heut nicht“. Ich kenn mich nimmer aus.",
+      "Wenn mein Sohn redet, hör ich das Ende zuerst. Beim Beten ist er schon beim Amen, bevor er kniet."
+    ],
+    "details": [
+      "Beim Singen geht's der Reihe nach. Nur reden kann er so nimmer.",
+      "Ambros hat ihm eine Strophe von hinten beigebracht, damit sie schneller fertig sind.",
+      "Gestern fing er mit „fort“ an. Den Rest hab ich ihn nicht sagen lassen."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Walburga lässt Kaspar alles zweimal sagen. Beim zweiten Mal sagt er bloß noch „nichts“. Dir tut er's gleich."
+    },
+    "outcomes": {
+      "mend": "Die Wörter sitzen wieder in der Reihe. Den abgebrochenen Satz beendet Kaspar beim Essen. „Die Ziege läuft mir immer fort.“ Walburga setzt sich erst jetzt.",
+      "reveal": "Ein verkehrt gefaltetes Liedblatt liegt in seiner Tasche. Als er es glatt streicht, rutscht das Amen an seinen Platz. Eine Strophe bleibt verkehrt.",
+      "ward": "Kein Wort drängelt mehr vor. Kaspar lässt sich Zeit mit dem letzten. Walburga muss sitzen bleiben, bis er fertig ist."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-kutsche-im-kork",
+    "domain": "child",
+    "ring": 1,
+    "after": [
+      "der-kreisel"
+    ],
+    "symptoms": [
+      "Seit dem Kreisel hat Kaspar einen Fahrgast. Der sitzt ihm in der Tasche und verlangt, zum Wagen gebracht zu werden.",
+      "Der kleine Kerl aus Kaspars Kreisel zupft mir den Buben ständig am Ohr. Er will sein Rad wieder.",
+      "Mein Junge bastelt aus Kork lauter Räder. Dem Mann aus dem Kreisel passt keins davon."
+    ],
+    "details": [
+      "Vor dem Randhof liegt ein umgekippter Spielzeugwagen. Eine Speiche ist mit rotem Garn geflickt.",
+      "Der Kerl schnippt mit den Fingern, dann trabt der Bub los. Bis zur Stalltür hab ich ihn gelassen.",
+      "Jost hat ihm das erste Rad gemacht. Er hat gemeint, er kennt den Herrn."
+    ],
+    "needs": {
+      "anyOf": [
+        "bind",
+        "repel",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Räder aus Holz. Mit Metall kommst du meinem Buben nicht nahe."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "wreck",
+      "name": "der umgestürzte Puppenwagen",
+      "nameTo": "zum umgestürzten Puppenwagen",
+      "nameAt": "beim umgestürzten Puppenwagen",
+      "ring": 1,
+      "task": "retrieve_object",
+      "goal": "Das kleine Rad mit der rot geflickten Speiche aus dem Graben holen.",
+      "directions": [
+        "Links vom Tor geht's am ausgeweideten Strohsack vorbei bis zum Randhof.",
+        "Wo die Pflugspur eine Schleife macht, schau unter das große Hufblatt am Graben."
+      ],
+      "atDestination": "Unter dem Blatt liegt der Wagen auf der Seite. Das rote Rad dreht sich im Schlamm. Im Innern drückt ein winziger Kaspar die Nase an die Scheibe und zeigt auf den Kutschbock."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Vor dem Stall fährt eine winzige Kutsche vor. Der Kutscher verlangt nach seinem Pferd. Walburga stellt ihm eine Holzkuh hin und bleibt in der Tür."
+    },
+    "outcomes": {
+      "bind": "Das Rad rastet ein. Der kleine Herr fährt selbst. Kaspar kommt außer Atem heim und behauptet, er habe nur zugeschaut.",
+      "repel": "Der Fahrgast springt beim Anblick des Rads aus der Tasche. Er rollt es fluchend heim. Kaspar kennt jetzt drei neue Wörter.",
+      "ward": "Der Fingerschnipp wirkt nur noch auf Holz. Die Bank trabt mit dem Fahrgast davon. Jost schaut ihr nach, dann holt er Bretter."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-gepachtete-stimme",
+    "domain": "child",
+    "ring": 1,
+    "symptoms": [
+      "Wenn mein Bub lacht, lachen auf dem leeren Hof sechs Kinder. Ihm bleibt dabei der Mund offen stehen.",
+      "Kaspar kriegt sein Lachen erst abends vom Randhof zurück. Den ganzen Tag hört man's draußen.",
+      "Ich hab meinem Sohn eine lustige Geschichte erzählt. Gelacht hat der Hof hinterm Zaun."
+    ],
+    "details": [
+      "Er hat über den Zaun gerufen, sie können sein Lachen bis zum Essen haben.",
+      "Auf Weinen antworten sie nicht. Ich hab's ausprobiert.",
+      "Wenn ich die Schüsseln hinstell, hör ich draußen noch einen letzten Kicherer. Dann ist er wieder mein Bub."
+    ],
+    "needs": {
+      "anyOf": [
+        "lure",
+        "silence",
+        "bind"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Bei der Abendsuppe geben sie's her. Wart, bis ich die Schüsseln hinstell."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Der Nebel rutscht unter dem Zaun durch bis an den Küchentisch. Aus der leeren Schüssel lacht es mit vollem Mund."
+    },
+    "outcomes": {
+      "lure": "Kaspar kichert in die erste Schüssel. Aus den anderen kommt kein Laut. Walburga deckt sie zu und trägt sie an den Zaun.",
+      "silence": "Auf dem Hof wird es still. Kaspar prustet so heftig los, dass er die Suppe durchs ganze Zimmer verteilt. Walburga lacht mit, sehr kurz.",
+      "bind": "Sein Lachen bleibt bei ihm. Wenn die Kinder draußen einen Spaß machen, muss er noch immer mitlachen. Manchmal erklärt er ihr den Spaß."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-stiefelprobe",
+    "domain": "child",
+    "ring": 1,
+    "symptoms": [
+      "Kaspars neue Stiefel wachsen in der Nacht. Der Bub wächst ganz anständig, aber so schnell nun auch wieder nicht.",
+      "Ich stopf dem Buben Stroh in die Stiefel vom Randhof. Heut ging in jeden eine Garbe.",
+      "Mein Junge kommt aus seinen Stiefeln nur mehr raus, wenn er mir beide Hände gibt. Sie reichen ihm bis zur Brust."
+    ],
+    "details": [
+      "Die waren im Hof auf die Wand gemalt. Der Alte hat sie einfach heruntergenommen.",
+      "Oben am Schaft ist ein Strich für jedes Lebensjahr. Der letzte reicht schon bis zu meinem Alter.",
+      "Zieht er sie verkehrt herum an, bleiben sie klein. Gehen kann er so halt nicht."
+    ],
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "reveal",
+        "anchor"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Holzstifte gehen. Keinen Nagel und keine Schnalle aus Metall."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Walburga halbiert die Stiefel. Aus den Schäften kriegen alle drei eine Schürze. Der Rest passt dem Ochsen."
+    },
+    "outcomes": {
+      "preserve": "Die Stiefel bleiben auf Kaspars Maß. Im Frühjahr stellt Walburga sie mit einem Seufzer weg. Der Bub ist schneller gewesen.",
+      "reveal": "Unter der Sohle klebt noch gemalter Lehm. Walburga wischt ihn ab und legt den Lappen in die Sonne. Abends ist er groß wie eine Zeltbahn.",
+      "anchor": "Die Sohlen stehen fest und wachsen nur noch in die Erde. Kaspar muss sie vor dem Schlafengehen an die Leine hängen."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "schule-aus-kalk",
+    "domain": "child",
+    "ring": 2,
+    "symptoms": [
+      "Mein Bub kommt mit Kreidestaub an den Knien heim. Die Schule, sagt er, steht hinterm Moor.",
+      "Kaspar kriegt Aufgaben aus einem Dorf, wo keiner mehr wohnt. Heut soll er unser Haus auswendig zeichnen.",
+      "Ich wisch die Tafel ab. Schon steht die nächste Frage von dem Lehrer draußen drauf. Wie viele Kinder schlafen hier?"
+    ],
+    "details": [
+      "Die Schrift hört auf, wenn ich die Tafel umdreh.",
+      "Bei jedem Fehler ist ein Dach weniger auf der Zeichnung.",
+      "Der Bub hat unser Haus schon richtig gezeichnet. Ich hab's selber ausgewischt."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Auf der Tafel kratzt es schon, wenn ich den Schürhaken heb. Kein Metall dran."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "ruin",
+      "name": "die Schule ohne Dach",
+      "nameTo": "zur Schule ohne Dach",
+      "nameAt": "in der Schule ohne Dach",
+      "ring": 2,
+      "task": "witness",
+      "goal": "Vom Platz an der Wand aus zusehen, wie der Lehrer die Häuser auf der Tafel berichtigt.",
+      "directions": [
+        "Hinter der versunkenen Kapelle führt ein schmaler Gang durch die Brombeeren.",
+        "Halt dich an die Pfosten mit den eingeschnittenen Buchstaben. Beim letzten steht das Pult im Freien."
+      ],
+      "atDestination": "Ein Ärmel zieht mit Kreide einen Giebel. Hinter dir knarrt das Gebälk, obwohl über dir bloß Himmel ist. Dann streicht der Ärmel das Haus durch. Es regnet durch deinen Hut."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Kreide zieht einen weißen Strich ums Dorf. Im ersten Regen läuft er auseinander. Wo der Strich war, steht der Nebel eine Gasse weiter innen."
+    },
+    "outcomes": {
+      "silence": "Der Griffel bleibt still. Kaspar schreibt zum Spaß eine Frage auf die Tafel. Walburga setzt sich dazu und rechnet bis tief in die Nacht.",
+      "reveal": "Unter der Zeichnung erscheint der Plan vom alten Schulhaus. Walburga gibt dem Lehrer sein Dach zurück. Damit scheint ihm zum ersten Mal gedient.",
+      "ward": "Um den Imhof-Hof bleibt die Tafel glatt. Kaspar zeichnet seine Ziegen drumherum. Der Lehrer verbessert eine davon, mit einem roten Horn."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-kinder-im-regen",
+    "domain": "child",
+    "ring": 2,
+    "symptoms": [
+      "Mein Bub kommt patschnass heim, wenn's im versunkenen Dorf regnet. Bei uns ist der Boden staubig.",
+      "Ich häng Kaspars Hemd ans Feuer. Aus den Taschen regnet's weiter, wie draußen überm Moor.",
+      "Über meinem Jungen steht eine Wolke so breit wie sein Hut. Die zieht vom toten Dorf her und findet bloß ihn."
+    ],
+    "details": [
+      "Er hat den Kindern dort versprochen, ihnen den Regen abzunehmen. Sie wollten spielen.",
+      "Wenn er den Hut absetzt, schüttet's in den Hut.",
+      "Aus der Krempe hab ich ein kleines Boot aus Birkenrinde gefischt. Es war besetzt."
+    ],
+    "needs": {
+      "anyOf": [
+        "repel",
+        "bind",
+        "open"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Zwei Kinder in trockenen Hemden stehen am Tor. Sie bringen noch einen Hut und fragen, ob Kaspar im Winter auch Schnee nimmt."
+    },
+    "outcomes": {
+      "repel": "Die Wolke zieht übers Beet und regnet sich dort aus. Aus jeder leeren Tasche fällt ein kleiner trockener Frosch.",
+      "bind": "Der Schauer bleibt am Hut. Walburga hängt ihn übers Fass. Kaspar setzt dem kleinen Boot ein Segel und wartet, bis der Wind kommt.",
+      "open": "Die Wolke reißt auf. Ein Sonnenfleck wandert dem Buben nach, auch in den Stall. Zum Schlafen stülpt er den Hut drüber."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "das-alter-im-glas",
+    "domain": "child",
+    "ring": 2,
+    "symptoms": [
+      "Im Fensterglas von der Mühle seh ich Kaspar als alten Mann. Er sagt, so sieht er mich auch.",
+      "Mein Junge will nimmer ans Fenster. In der alten Mühlenscheibe trägt er einen Bart und stützt sich auf einen Stock.",
+      "Kaspar hat mir einen Greis gezeigt, der in der Scheibe seine Lausbubengesichter schneidet. Er hat dabei geweint."
+    ],
+    "details": [
+      "Ich hab das Stück Glas selber vom Mühlbach geholt, damit er Licht im Stall hat.",
+      "Von außen seh ich ihn so klein, wie er auf meinem Arm war.",
+      "Gestern hat der Alte die Hand ans Glas gelegt. Der Bub wusste genau, wo die Schwielen sitzen."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "forget",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "glass",
+        "clues": [
+          "In dem einen Stück stecken genug Jahre. Kein Glas dazu."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Walburga hängt eine Decke vor das Glas. Kaspar hebt sie jeden Abend ein Stück an. Wenn du vorbeikommst, lässt er sie fallen."
+    },
+    "outcomes": {
+      "anchor": "Das Gesicht in der Scheibe bleibt zwölf. Walburga setzt sich mit einem Schemel davor. Kaspar ist längst wieder bei den Ziegen.",
+      "forget": "Der Greis erkennt das Spiel nicht mehr und geht vom Fenster weg. Kaspar hinkt ihm zum Abschied einmal quer durch den Stall hinterher.",
+      "reveal": "Zwei Bilder liegen übereinander. Walburga hebt das obere mit dem Fingernagel ab. Sie wickelt es in ein Tuch und beschriftet es mit „später“."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "das-recht-auf-morgen",
+    "domain": "child",
+    "ring": 3,
+    "symptoms": [
+      "Laut Gericht hat mein Bub keinen morgigen Tag. Sein Frühstück steht früh noch da, und er weiß nichts vom Aufstehen.",
+      "Für Kaspar ist seit dem Spruch vom stillen Dorf immer noch gestern. Er fragt jeden Abend, ob er morgen Geburtstag hat.",
+      "Mein Junge packt den Beutel für morgen. Jeden Abend denselben Kanten hinein. Der wird alt, der Bub merkt's nicht."
+    ],
+    "details": [
+      "Am Kalender ist hinter seinem Geburtstag ein Stück ausgeschnitten.",
+      "Wenn ich ihm erzähl, was wir vorhaben, kann er den Satz nicht zu Ende hören.",
+      "Ich hab vor Gericht gesagt, er soll mir immer so bleiben. So sagt man halt."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "quicken",
+        "ward"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Beim ersten Hahnenschrei schaut er kurz auf. Da hört er mich noch."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Die Lücke im Kalender wird so breit wie das Fenster. Am Morgen steht dort der Nebel von gestern, obwohl die Laternen die Nacht gehalten haben."
+    },
+    "outcomes": {
+      "open": "Ein weiterer Tag klappt im Kalender auf. Kaspar verschläft den halben Geburtstag. Walburga lässt ihn und hält die Suppe warm.",
+      "quicken": "Der Bub erzählt beim Frühstück alle verpassten Tage auf einmal. Beim letzten Satz ist seine Stimme ein kleines Stück tiefer.",
+      "ward": "Der ausgeschnittene Tag bleibt draußen hinterm Fenster. Kaspar wacht auf und fragt, ob er heute länger wegbleiben darf. Walburga sagt ja, ehe er fertig ist."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-bruder-im-spruch",
+    "domain": "child",
+    "ring": 3,
+    "symptoms": [
+      "Seit die Herren im stillen Dorf uns gezählt haben, muss ich Kaspars Platz für zwei decken. Ohne den zweiten Teller kriegt er keinen Bissen herunter.",
+      "Mein Bub teilt sein Essen mit einem Bruder, den ich nur aus dem Urteil kenn.",
+      "Ich hab einen Sohn. Beim Aufruf vor Gericht haben zwei geantwortet. Jetzt muss Kaspar immer für den andern mitreden."
+    ],
+    "details": [
+      "Im Spruch steht zweimal derselbe Vorname. Die Tinte ist einmal frisch.",
+      "Wenn ich den zweiten Teller umdreh, sagt der Bub mit fremder Stimme, er sei gleich fertig.",
+      "Jost hat für beide einen Löffel geschnitzt. Das ging mir am nächsten."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "bind",
+        "calm"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Zwei Jungen stehen in der Tür, jeder mit einem halben Brot. Walburga lässt beide herein und setzt sich zwischen sie. Jetzt wartet draußen noch einer."
+    },
+    "outcomes": {
+      "reveal": "Unter der frischen Tinte steht „als Zeuge“. Kaspar ist zweimal aufgerufen worden. Den zweiten Löffel behält er für den Tag, an dem er sich selbst besuchen kommt.",
+      "bind": "Beide Antworten kommen endlich aus einem Mund. Kaspar isst den zweiten Teller auch noch leer. Walburga traut sich zum ersten Mal darüber zu lachen.",
+      "calm": "Die fremde Stimme sagt satt und müde „Danke“. Kaspar darf den Tisch verlassen. Den zweiten Platz räumt Jost erst ab, als alle schlafen."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-sechste-beim-verstecken",
+    "domain": "child",
+    "ring": 2,
+    "symptoms": [
+      "Wir spielen Verstecken und ich bin die, die sucht. Fünf waren wir. Gefunden hab ich sechs. Gilt das?",
+      "Beim Verstecken ist immer einer zu viel. Der versteckt sich am besten, und wenn ich ihn hab, sagt er, jetzt bist du dran, und dann ist es Abend.",
+      "Der Sechste kennt alle Regeln. Er sagt, wer ihn dreimal findet, muss für ihn weiterspielen. Ich hab ihn schon zweimal."
+    ],
+    "details": [
+      "Er hat Kaspars Mütze auf. Kaspar seine hat Kaspar aber selber auf.",
+      "Er zählt mit, wenn ich zähl. Bei zehn sagt er elf.",
+      "Wenn er hinterm Fass sitzt, ist das Fass hinterher nass. Bloß innen."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "ward",
+        "repel",
+        "bind"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Zum Heimgehen musst du's bringen. Da stellen wir uns auf und einer zählt durch, und er steht immer hinten."
+        ]
+      }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Trude hat ihn zum dritten Mal gefunden. Jetzt sitzt sie hinterm Fass und wartet, dass jemand sucht. Die Gänse haben sie heimgezogen, an beiden Zöpfen.",
+      "hurt": ["bewohner:trude-moos"]
+    },
+    "outcomes": {
+      "reveal": "Trude hält ihm die hohle Hand hin, und er muss sagen, wer er ist. Er sagt es ihr ins Ohr. Danach spielen sie zu fünft, und Trude lässt immer einen Platz frei.",
+      "ward": "Der Sechste findet die Spielwiese nicht mehr. Man hört ihn hinter dem Tor zählen, bis tausend, dann noch einmal von vorn. Trude sagt, er mogelt.",
+      "repel": "Er ist weg, mitten im Suchen. Hinterm Fass liegt eine Mütze, die passt keinem. Trude hebt sie auf, falls er einen Kopf dafür findet.",
+      "bind": "Er muss jetzt ewig der sein, der sucht. Er steht mit dem Gesicht zur Kapellenwand und zählt. Die Kinder gehen leise an ihm vorbei nach Hause."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:trude-moos"
+      ]
+    }
+  }
+]

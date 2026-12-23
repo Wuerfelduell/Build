@@ -1,0 +1,17 @@
+# knp_gefahr_hover 24x16
+..pppppppppppppppppppp..
+.pRRRRRRRRRRRRRRRRRRRRp.
+pRrrrrrrrrrrrrrrrrrrrrnp
+pRrrrrrrrrrrrrrrrrrrrrnp
+pRrrrrrrrrrrrrrrrrrrrrnp
+pRrrrrrrrrrrrrrrrrrrrrnp
+pRrrrrrrrrrrrrrrrrrrrrnp
+pRrrrrrrrrrrrrrrrrrrrrnp
+pRrrrrrrrrrrrrrrrrrrrrnp
+pRrrrrrrrrrrrrrrrrrrrrnp
+pRrrrrrrrrrrrrrrrrrrrrnp
+pRrrrrrrrrrrrrrrrrrrrrnp
+pRrrrrrrrrrrrrrrrrrrrrnp
+pRrrrrrrrrrrrrrrrrrrrrnp
+.pnnnnnnnnnnnnnnnnnnnnp.
+..pppppppppppppppppppp..

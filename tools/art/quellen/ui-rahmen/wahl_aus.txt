@@ -1,0 +1,13 @@
+# wahl_aus 12x12
+...FFFFFF...
+..FnnnnnnF..
+.FnnnnnnnnF.
+FnnnnnnnnnnF
+FnnnnnnnnnnF
+FnnnnnnnnnnF
+FnnnnnnnnnnF
+FnnnnnnnnnnF
+FnnnnnnnnnnF
+.FnnnnnnnnF.
+..FnnnnnnF..
+...FFFFFF...

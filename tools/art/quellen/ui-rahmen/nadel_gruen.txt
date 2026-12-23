@@ -1,0 +1,9 @@
+# nadel_gruen 8x8
+...kkkk.
+..kkggkk
+..kgggMk
+..kggMMk
+.kkfMMkk
+kkFkkkk.
+kFkk....
+kkk.....

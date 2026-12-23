@@ -1,0 +1,182 @@
+{
+  "tier": "settler",
+  "ring": 2,
+  "name": "Mechthild Raitz",
+  "sex": "f",
+  "age": 15,
+  "trade": "Laternenträgerin",
+  "home": "Kommt aus dem Nebel mit nichts als einer Laterne. Schläft in der Werkstatt unter der Werkbank, wenn man sie lässt, sonst im Glockenstuhl.",
+  "temperament": "cold",
+  "fog": "touched",
+  "secrets": [
+    {
+      "id": "der-docht",
+      "text": "In ihrer Laterne steckt kein Docht, sondern ein Fingerknochen. Sie hat ihn aus dem Laternenhaus ihres Dorfs mitgenommen, in der Nacht, als dort das Licht ausging. Sie glaubt: Solange er nicht brennt, findet der Nebel sie nicht.",
+      "severity": 4,
+      "knownBy": []
+    },
+    {
+      "id": "ihr-dorf",
+      "text": "In ihrem Dorf war sie diejenige, die die Lampen am Rand angezündet hat. In der letzten Nacht hat sie eine ausgelassen, weil sie müde war. Am Morgen war nur noch sie da.",
+      "severity": 5,
+      "knownBy": []
+    }
+  ],
+  "standingLie": {
+    "claim": "Die ist kaputt. Ich trag sie nur, weil sie von meiner Mutter ist.",
+    "protects": "der-docht"
+  },
+  "quirks": [
+    {
+      "text": "Weiß bei jeder Laterne im Dorf, wie lange sie noch brennt, auf die Stunde genau, ohne hinzusehen.",
+      "behaviour": "Sie sagt dir, welche Laterne heute Nacht ausgeht. Wer auf sie hört, verliert keine Nacht an eine leere Laterne."
+    },
+    {
+      "text": "Lässt niemanden ihre Laterne anfassen, und wer es versucht, dem zeigt sie die Zähne wie ein Hund.",
+      "behaviour": "Wenn die Laterne je angezündet wird, kommt in der Nacht darauf etwas aus dem zweiten Ring bis an die Werkstatt."
+    },
+    {
+      "text": "Steckt den kleinen Finger durch die Lücke zwischen zwei Zaunlatten und kneift ein Auge zu. Manchmal zieht sie den Finger sehr schnell wieder ein.",
+      "behaviour": "Folgt man ihrem Blick durch die Lücke, sieht man, an welchem Pfahl hinter dem Zaun sich etwas bewegt. Solange sie die Faust geschlossen hält, bleibt man besser diesseits."
+    }
+  ],
+  "voice": {
+    "syntax": "Spricht wenig, sachlich, wie jemand, der schon zu viel erklärt hat. Zählt Dinge auf. Nie ein Wort über sich.",
+    "favouriteWord": "aus",
+    "tic": "Hebt die Laterne kurz an und schaut hinein, bevor sie antwortet.",
+    "sampleLines": [
+      "Die am Nordweg geht heut Nacht aus. Kurz nach zwei.",
+      "Bei uns hatten wir vierzehn. Ihr habt zu wenig.",
+      "Fass sie nicht an.",
+      "Zwei Scheiben blind. Ein Bügel locker. Sonst geht's.",
+      "Kaspar kann mit dem Grashalm einen Knoten machen. Sogar mit einer Hand.",
+      "Lass die Tür einen Spalt auf. So breit. Mehr muss nicht.",
+      "Bei Wind wackeln die Schatten mit. Der da hat's eilig.",
+      "Guck von unten. Da hat der alte Meister für jede Stunde einen Strich gemacht.",
+      "Oben im Glockenstuhl schnarcht keiner. Unten einer für drei.",
+      "Dein Schemel ist zu kurz. Zum Draufstehen geht er.",
+      "Der Regen kommt heut quer. Am Westweg sind die Lichter zuerst aus.",
+      "Da liegt ein Käfer auf dem Rücken. Hilf ihm doch.",
+      "Vom Dach bis zum Boden neun Sprossen. Die dritte zählt nicht.",
+      "Wart noch. Hinterm Zaun ist grad ein Gesicht vorbeigegangen. Ganz unten.",
+      "Jetzt kannst du heim. Bis zur Werkstatt ist alles hell."
+    ]
+  },
+  "voiceRules": {
+    "address": "",
+    "nameStyle": "firstname",
+    "prefixes": [],
+    "suffixes": [],
+    "affixChance": 0,
+    "forbiddenTags": [
+      "drink",
+      "flirt",
+      "crude",
+      "violence",
+      "old",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "labour",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "eine Laterne, die nie gebrannt hat",
+    "favourAsk": "Mein Dorf liegt im zweiten Ring. Das Laternenhaus steht noch. Geh hin und zünd die vierzehnte Lampe an, die ich ausgelassen hab. Sieh nicht in die Häuser."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:agnes-ruoff",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Agnes nimmt auf der Schwelle genau eine Handbreit Abstand von der Laterne. Die anderen langen alle gleich hin. Für Agnes rückt das Mädchen zur Seite."
+    },
+    {
+      "to": "bewohner:ambros-zehnder",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Der Mesner lässt sie im Glockenstuhl schlafen und fragt nichts. Er hört nachts mit ihr zusammen nach dem Brunnen."
+    },
+    {
+      "to": "bewohner:kaspar-imhof",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Kaspar dreht den Käfer auf der Schwelle jedes Mal um. Beim dritten Mal bleibt er gleich sitzen und baut ihm aus zwei Halmen einen Zaun."
+    },
+    {
+      "to": "bewohner:leonhard-eisele",
+      "kind": "loyalty",
+      "strength": 2,
+      "note": "Leonhard klopft erst gegen den Pfahl und dann gegen sein Ohr. Zeigt Mechthild mit dem Finger auf die lockere Stelle, trifft er sie auf Anhieb."
+    },
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Gerlinde zählt die hellen Fenster. Das kleine neben der Backstube übersieht sie leicht. Ein Winken von oben, dann zählt sie noch mal."
+    },
+    {
+      "to": "bewohner:hedwig-saumer",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Hedwig hat mir den Schal im Sitzen umgewebt. Als ich aufgestanden bin, hing ich noch am Stuhl. Einen Abend Licht schuld ich ihr."
+    },
+    {
+      "to": "bewohner:trude-moos",
+      "kind": "loyalty",
+      "strength": 5,
+      "note": "Trude rennt die Reihe bis zum Ende. Wenn sie mich ablöst, tut sie, als müsst sie erst noch den Bügel höher stellen. So hab ich Zeit."
+    },
+    {
+      "to": "bewohner:dietrich-gassner",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Gassner hat mir das Blech geschnitten. Auf sein Dach komm ich schon. Es fehlt noch eine Sprosse."
+    }
+  ],
+  "trust": -20,
+  "patience": 3,
+  "domains": [
+    "fog",
+    "child",
+    "mind"
+  ],
+  "problemHonesty": "often",
+  "lore": {
+    "topics": [
+      "fog",
+      "time",
+      "vessel"
+    ],
+    "distortions": [
+      "true",
+      "partial"
+    ],
+    "source": "Hat in ihrem Dorf jeden Abend die Lampen gefüllt und weiß, was eine Nacht lang hält und was nicht."
+  },
+  "routine": {
+    "dawn": {
+      "at": "rand",
+      "does": "Geht die Laternen am Rand ab und berührt jede am Pfahl, ohne Licht zu machen."
+    },
+    "day": {
+      "at": "werkstatt",
+      "does": "Sitzt auf der Werkstattschwelle und schaut zu, die Laterne auf den Knien."
+    },
+    "dusk": {
+      "at": "kapelle",
+      "does": "Steigt in den Glockenstuhl. Die Laterne hält sie mit dem Körper vom Fenster weg.",
+      "reveals": "der-docht"
+    },
+    "night": {
+      "at": "kapelle",
+      "does": "Wach, oben. Zählt die Lichter im Dorf, laut, und stockt bei vierzehn.",
+      "reveals": "ihr-dorf"
+    }
+  }
+}

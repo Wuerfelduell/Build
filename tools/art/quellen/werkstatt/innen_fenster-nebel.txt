@@ -1,0 +1,17 @@
+# innen_fenster-nebel 16x16
+boooooooooooooeb
+bbbbbbbeebbbbbeb
+bbbFFFFeeFFFFbeb
+bbbFFFweeFFFwbeb
+bbbFFwFeeFFwFbeb
+bbbFwFFeeFwFFbeb
+bbbwFFFeewFFFbeb
+bbeeeeeeeeeeeeeb
+bbbFFFFeeFFFFbeb
+bbbFFwFeeFFwFbeb
+bbbFwFFeeFwFFbeb
+bbbwFFFeewFFFbeb
+bbbFFFFeeFFFFbeb
+oooooooooooooooe
+bbbbbbbbbbbbbbbe
+eeeeeeeeeeeeeeee

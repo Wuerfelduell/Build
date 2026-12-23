@@ -1,0 +1,233 @@
+{
+  "_info": "Gerede (src/game/gerede.ts, docs/GEREDE.md). Jedes Thema hat zwei Seiten, je drei Sätze: leise, laut, ungeheuer. {Name} = wer es erzählt.",
+  "themen": {
+    "brunnen": {
+      "name": "Der Brunnen",
+      "angst": [
+        "Der Eimer kommt schwerer rauf, als er dürfte.",
+        "Im Brunnen sagt einer deinen Namen, wenn du dich drüberbeugst.",
+        "Im Brunnen steht einer auf den Schultern vom andern. Der oberste kommt schon an den Rand."
+      ],
+      "mut": [
+        "Das Wasser hat heut nach gar nichts geschmeckt. Schön war das.",
+        "Wer früh schöpft, dem legt der Brunnen was dazu.",
+        "Der Brunnen gibt zurück. Bei mir lag der Ring drin, den die Großmutter mit ins Grab hat."
+      ],
+      "wirkt": {
+        "-2": "Keiner geht mehr allein zum Brunnen. Morgens liegt dort weniger bereit.",
+        "-1": "Am Brunnen bleibt keiner lang. Morgens liegt dort weniger bereit.",
+        "1": "Die Leute sammeln am Brunnen für dich mit: jeden Morgen 1 mehr von jeder Zutat.",
+        "2": "Alle sammeln am Brunnen für dich mit: jeden Morgen 2 mehr von jeder Zutat."
+      },
+      "brauch": { "name": "Der erste Eimer", "text": "Der erste Eimer am Morgen gehört der Werkstatt. Keiner weiß mehr, wer das eingeführt hat." },
+      "beweis": ["purify", "reveal", "seal"],
+      "gezeigt": "Du lässt drei Tropfen in den Eimer fallen. {Name} trinkt. Wartet. Trinkt noch einmal."
+    },
+    "laternen": {
+      "name": "Die Laternen",
+      "angst": [
+        "Wo Licht ist, weiß er, dass wer da ist.",
+        "Die Laternen halten ihn nicht ab. Die zeigen ihm die Haustüren.",
+        "Er zählt die Laternen. Für jede nimmt er einen. Rechne selber."
+      ],
+      "mut": [
+        "Unter der Laterne hat heut Nacht nichts geatmet.",
+        "Solang wer an die Laterne glaubt, kommt er nicht drunter durch.",
+        "Ich hab ihn stehen sehen, Nase an Nase mit dem Licht. Er hat zuerst weggeschaut."
+      ],
+      "wirkt": {
+        "-2": "Nachts deckt einer die Laternen mit Säcken ab. Jede Nacht 1 Nebel mehr, solange es niemandem das Haus kostet.",
+        "-1": "Manche decken die Laternen ab. Jede zweite Nacht 1 Nebel mehr, solange es niemandem das Haus kostet.",
+        "1": "Sie stehen abends am Zaun und starren ihn an. Jede zweite Nacht 1 Nebel weniger.",
+        "2": "Ganz Letzthof steht abends am Zaun und starrt ihn an. Jede Nacht 1 Nebel weniger."
+      },
+      "brauch": { "name": "Das Anstarren", "text": "Bei Einbruch der Nacht stellen sie sich an den Zaun und sehen in den Nebel, bis er wegschaut. Jede dritte Nacht 1 Nebel weniger, auch wenn keiner mehr davon redet." },
+      "beweis": ["ward", "repel", "anchor"],
+      "gezeigt": "Du hältst das Fläschchen an den Zaun. Der Nebel zieht die Finger ein. {Name} auch."
+    },
+    "flaschen": {
+      "name": "Deine Fläschchen",
+      "angst": [
+        "In der Flasche hat sich was bewegt, als er weggeschaut hat.",
+        "Wer von ihm trinkt, redet nachts mit einer Stimme, die im Haus keiner kennt.",
+        "Er füllt keine Tränke ab. Er füllt Leute ab. Horch mal am Korken."
+      ],
+      "mut": [
+        "Es hat gewirkt. Ich sag's nur. Es hat gewirkt.",
+        "Einen Schluck, und das Knie hat vergessen, dass es alt ist.",
+        "Mein Schwager war tot. Zwei Tropfen. Jetzt will er sein Werkzeug zurück."
+      ],
+      "wirkt": {
+        "-2": "Für deine Hilfe zahlen sie fast ein Drittel weniger.",
+        "-1": "Für deine Hilfe zahlen sie etwas weniger.",
+        "1": "Für deine Hilfe zahlen sie etwas mehr.",
+        "2": "Für deine Hilfe zahlen sie fast ein Drittel mehr."
+      },
+      "brauch": { "name": "Der Flaschenpfennig", "text": "Wer ein Fläschchen bekommt, legt einen Pfennig drauf. Fürs Glas, sagen sie. Das Glas gibt keiner zurück." },
+      "beweis": ["mend", "calm", "quicken"],
+      "gezeigt": "Du trinkst die Hälfte selbst. {Name} zählt laut bis zwanzig und nimmt dann den Rest."
+    },
+    "kraemer": {
+      "name": "Die Ware vom Krämer",
+      "angst": [
+        "Auf dem Löffel vom Krämer war noch ein Name drauf.",
+        "Was beim Krämer liegt, das hat einem gehört, an den sich keiner erinnert.",
+        "Kauf nichts vom Krämer. Nachts klopft's, und dann will einer seine Schuhe zurück."
+      ],
+      "mut": [
+        "Der Krämer hat richtig gewogen. Ich hab zweimal nachgeschaut.",
+        "Was aus der Werkstatt beim Krämer steht, ist bis Mittag weg.",
+        "Um das letzte Fläschchen beim Krämer haben zwei gerauft. Der dritte hat's gekauft."
+      ],
+      "wirkt": {
+        "-2": "Der Krämer wird nichts los. Er zahlt dir für jedes Fläschchen 1 Münze weniger, mindestens 1.",
+        "-1": "Der Krämer wird wenig los. Er zahlt dir für jedes Fläschchen 1 Münze weniger, mindestens 1.",
+        "1": "Der Krämer zahlt dir für jedes Fläschchen 1 Münze mehr.",
+        "2": "Der Krämer zahlt dir für jedes Fläschchen 2 Münzen mehr."
+      },
+      "brauch": { "name": "Das Brett am Fenster", "text": "Beim Krämer steht jetzt ein eigenes Brett für deine Flaschen. Davor stellen sich die Leute an, auch wenn es leer ist." },
+      "beweis": ["reveal", "purify", "sever"],
+      "gezeigt": "Du reibst einen Tropfen auf den Löffel. Es kommt kein Name zum Vorschein. {Name} wirkt fast enttäuscht."
+    },
+    "beete": {
+      "name": "Die Beete",
+      "angst": [
+        "In deinem Beet hat sich die Erde umgedreht. Wie einer, der schlecht schläft.",
+        "Zwischen den Reihen wachsen Finger. Noch ohne Nägel.",
+        "Was da wächst, hat Knie. Wart, bis es rauskriegt, wofür."
+      ],
+      "mut": [
+        "Deine Erde riecht gut. Nach nichts Totem.",
+        "Wer dem Beet die Hand auflegt, dem tut sie am Abend nicht weh.",
+        "Ich hab meine Zähne bei dir eingegraben. Wart's ab."
+      ],
+      "wirkt": {
+        "-2": "Nachts trampelt einer in den Reihen herum. Jede Ernte bringt 1 weniger, mindestens 1.",
+        "-1": "Jemand trampelt in den Reihen herum. Jede Ernte bringt 1 weniger, mindestens 1.",
+        "1": "Jeden Morgen hat jemand ein durstiges Beet für dich gegossen.",
+        "2": "Jeden Morgen haben sie alle durstigen Beete für dich gegossen."
+      },
+      "brauch": { "name": "Die Handvoll Wasser", "text": "Wer am Garten vorbeigeht, gießt eine Handvoll Wasser hin und entschuldigt sich beim Beet. Wofür, sagt keiner." },
+      "beweis": ["quicken", "purify", "preserve"],
+      "gezeigt": "Du gießt das Fläschchen zwischen die Reihen. {Name} kniet sich hin und zählt die Finger. Es sind nur die eigenen."
+    },
+    "glocke": {
+      "name": "Die Glocke",
+      "angst": [
+        "Hast du's heut Nacht auch läuten hören? Wir haben keine Glocke.",
+        "Wer die Glocke hört, der steht auf und geht. Die Schuhe lässt er da.",
+        "Sie läutet unsere Namen durch. Gestern war sie bei meinem Nachbarn."
+      ],
+      "mut": [
+        "Heut Nacht war's still. So still, dass ich aufgewacht bin.",
+        "Wer sich eine Schnur um den Zeh bindet, den kriegt sie nicht.",
+        "Mich hat sie gerufen, und ich hab gesagt: Komm du doch her. Seitdem Ruhe."
+      ],
+      "wirkt": {
+        "-2": "Sie liegen wach und horchen. Der Nebel ruft doppelt so oft jemanden an den Rand.",
+        "-1": "Sie schlafen schlecht. Der Nebel ruft öfter jemanden an den Rand.",
+        "1": "Sie binden sich nachts eine Schnur um den Zeh. Der Nebel ruft nur noch halb so oft jemanden an den Rand.",
+        "2": "Das ganze Dorf schläft an einer Schnur. Der Nebel ruft niemanden mehr an den Rand."
+      },
+      "brauch": { "name": "Die Schnur um den Zeh", "text": "Abends binden sie sich mit einer Schnur aneinander fest, von Bett zu Bett. Wer aufsteht, weckt alle." },
+      "beweis": ["silence", "calm", "bind"],
+      "gezeigt": "Du machst das Fläschchen auf und lässt {Name} horchen. Lange. Dann geht dort zum ersten Mal seit Tagen eine Schulter nach unten."
+    },
+    "zuviel": {
+      "name": "Einer zu viel",
+      "angst": [
+        "Zähl mal durch, wenn alle am Brunnen stehen. Zähl zweimal.",
+        "Einer von uns blinzelt nicht mehr. Ich sag nicht, wer. Er hört zu.",
+        "Einer von uns ist schon lang tot und weiß es nicht. Seid nett zu ihm. Seid ja nett."
+      ],
+      "mut": [
+        "Ich hab durchgezählt. Es stimmt.",
+        "Wer hier am Tisch sitzt, gehört dazu. Auch wenn er nicht isst.",
+        "Und wenn einer zu viel ist, dann ist es unserer. Den geben wir nicht mehr her."
+      ],
+      "wirkt": {
+        "-2": "Keiner traut keinem. Dein tägliches Gespräch bringt weniger Vertrauen.",
+        "-1": "Sie sehen dir beim Reden auf die Lider. Dein tägliches Gespräch bringt weniger Vertrauen.",
+        "1": "Sie rücken zusammen. Dein tägliches Gespräch bringt 1 Vertrauen mehr.",
+        "2": "Sie rücken eng zusammen. Dein tägliches Gespräch bringt 2 Vertrauen mehr."
+      },
+      "brauch": { "name": "Der leere Stuhl", "text": "In der Schänke steht immer ein Stuhl mehr, als Leute da sind. Manchmal ist er warm." },
+      "beweis": ["reveal", "calm", "anchor"],
+      "gezeigt": "Du hältst das Fläschchen gegen das Licht und zählst mit {Name} die Schatten. Es geht auf. Ihr zählt trotzdem noch einmal."
+    },
+    "pfade": {
+      "name": "Die Pfade",
+      "angst": [
+        "Der Weg war gestern kürzer. Ich hab die Steine gezählt.",
+        "Wer rausgeht, kommt wieder. Aber frag ihn mal, wie seine Mutter hieß.",
+        "Da draußen läuft einer rum, der hat dein Gesicht. Deins, Meister. Es passt ihm besser."
+      ],
+      "mut": [
+        "Heut hab ich draußen einen Vogel gehört. Einen richtigen.",
+        "Wer beim Rausgehen drei Hände drückt, den lässt der Weg zurück.",
+        "Der Meister geht da rein, und die da drinnen gehen aus dem Weg. Ich hab's gesehen. Die haben gegrüßt."
+      ],
+      "wirkt": {
+        "-2": "Sie verabschieden sich von dir wie von einem Toten. Auf den Pfaden hast du 3 Leben weniger.",
+        "-1": "Sie sehen dir zu lange nach. Auf den Pfaden hast du 2 Leben weniger.",
+        "1": "Am Tor drückt dir jemand die Hand. Auf den Pfaden hast du 2 Leben mehr.",
+        "2": "Am Tor drücken sie dir alle die Hand. Auf den Pfaden hast du 4 Leben mehr."
+      },
+      "brauch": { "name": "Drei Hände", "text": "Bevor du durchs Tor gehst, drücken dir drei Leute die Hand. Eine ist immer kälter als die anderen." },
+      "beweis": ["repel", "open", "anchor"],
+      "gezeigt": "Du sprengst das Fläschchen über die Steine am Tor. {Name} geht sieben Schritte hinaus und sieben zurück und heißt danach noch genauso."
+    },
+    "meister": {
+      "name": "Der alte Meister",
+      "angst": [
+        "Bei dir brennt nachts Licht, wenn du gar nicht da bist.",
+        "Der alte Meister ist nicht fort. Der steht hinterm Ofen und wartet, dass du's falsch machst.",
+        "Er ist nicht gegangen. Er ist verbraucht worden. Schau nach, was in den alten Flaschen schwimmt."
+      ],
+      "mut": [
+        "Der alte Meister hat auch klein angefangen. Mit einem Loch im Dach.",
+        "Was er mir beigebracht hat, weiß ich noch Wort für Wort.",
+        "Er hat gesagt, dass einer nach ihm kommt. Die Schuhgröße hat gestimmt."
+      ],
+      "wirkt": {
+        "-2": "Über den alten Meister redet keiner mehr mit dir.",
+        "-1": "Wer über den alten Meister redet, sagt nur noch Aberglauben.",
+        "1": "Wer über den alten Meister redet, verdreht nichts mehr. Höchstens fehlt die Hälfte.",
+        "2": "Wer über den alten Meister redet, sagt die Wahrheit."
+      },
+      "brauch": { "name": "Seine Tasse", "text": "Jemand stellt dem alten Meister jeden Abend eine Tasse auf deine Schwelle. Morgens ist sie leer, und alle erinnern sich besser." },
+      "beweis": ["reveal", "open", "preserve"],
+      "gezeigt": "Du öffnest das Fläschchen hinterm Ofen. Da ist nur Ruß. {Name} grüßt den Ruß, zur Sicherheit."
+    }
+  },
+  "anlass": {
+    "knall": "Bei dir hat's geknallt. Und danach hat's in der Flasche weitergeredet.",
+    "nichts-geholfen": "Dein Zeug hat bei mir nichts geholfen. Es hat nur geschaut.",
+    "geholfen": "Du hast mir geholfen. Das werd ich ja wohl noch erzählen dürfen.",
+    "gerufen": "Dein Gebräu hat gestern was gerufen. Ich hab gehört, wie es geantwortet hat.",
+    "geflackert": "Ich hab zugesehen, wie die Laterne geflackert hat. Als hätt sie wem zugezwinkert.",
+    "gehalten": "Ich bin die ganze Nacht unter der Laterne gestanden. Mir fehlt nichts. Ich hab nachgezählt.",
+    "zunge": "Der Nebel ist über den Zaun gekommen, bis an den Brunnen. Ich hab's am Eimer gerochen.",
+    "fort": "Gestern war noch einer mehr da. Oder einer weniger. Frag mich nicht, wer.",
+    "neu": "Da ist jemand aus dem Nebel gekommen und wohnt jetzt hier. Und keiner fragt was.",
+    "ring": "Der Nebel ist weg, und ich hab gesehen, wie der Weg weitergeht. Der war immer schon da.",
+    "sieg": "Du bist da raus und wieder zurückgekommen. Mit beiden Armen.",
+    "flucht": "Ich hab am Tor gestanden, als du heimgekommen bist. Du bist gerannt.",
+    "ernte": "Ich hab gesehen, was du aus der Erde ziehst. Das hat nicht mal geschrien.",
+    "verkauft": "Beim Krämer hab ich eine von deinen Flaschen in der Hand gehabt. Die war warm.",
+    "geweckt": "Du hast jemanden vom Rand zurückgeholt. Das hat sich rumgesprochen, eh ihr daheim wart.",
+    "traum": "Hab ich geträumt. Es hat mir jemand ins Ohr gesagt, und das Ohr war am Morgen nass.",
+    "du": "Das hast du mir erzählt."
+  },
+  "hoert": {
+    "mut": ["{Name} nickt langsam. „Das erzähl ich weiter.“", "„Hm. So herum hab ich's noch nicht gehört.“ {Name} steht schon ein bisschen gerader.", "{Name} sagt es leise nach, damit es drinbleibt."],
+    "angst": ["{Name} wird blass und sieht sich um. „Wem hast du das noch gesagt?“", "„Ich hab's gewusst.“ {Name} hat es nicht gewusst. Bis eben.", "{Name} macht drei Schritte rückwärts und behält es ganz bestimmt nicht für sich."],
+    "ruhe": ["„Dann weiß ich jetzt gar nicht mehr, was ich glauben soll.“ {Name} wirkt erleichtert.", "{Name} winkt ab. „Ach was. Dann red ich eben übers Wetter.“"]
+  },
+  "arten": {
+    "treu": { "name": "sagt es, wie es war", "text": "{Name} erzählt alles so weiter, wie es war." },
+    "laut": { "name": "macht alles größer", "text": "{Name} macht beim Erzählen alles größer." },
+    "leise": { "name": "lässt die Hälfte weg", "text": "{Name} lässt beim Erzählen die Hälfte weg. Leises Gerede endet hier." },
+    "dreht": { "name": "dreht alles um", "text": "{Name} dreht beim Erzählen alles um: Aus Angst wird Mut, aus Mut wird Angst." }
+  }
+}

@@ -1,0 +1,961 @@
+[
+  {
+    "id": "ziege-mit-trockenem-fell",
+    "domain": "livestock",
+    "ring": 0,
+    "symptoms": [
+      "Die Graue kommt jeden Abend mit trockenem Fell heim. Es hat den ganzen Tag geregnet.",
+      "Eine von meinen Ziegen gibt schwarze Milch. Nur morgens. Abends ist sie weiß.",
+      "Die anderen Ziegen schlafen nicht mehr neben der Grauen. Sie stehen die ganze Nacht in der anderen Ecke und gucken."
+    ],
+    "details": [
+      "Wenn man sie streichelt, ist sie kalt wie ein Brunnenstein, und sie hat aufgehört zu blöken.",
+      "Sie hat zwei Schatten, wenn die Sonne tief steht. Einer davon hat Hörner, die sie nicht hat.",
+      "Seit sie so ist, frisst sie kein Gras mehr. Nur noch Asche aus dem Herd.",
+      "Die Graue hat einen Namen. Ich hab ihn ihr gegeben. Ich sag ihn nicht, sonst kommt sie, und ich weiß nicht mehr, ob ich das will."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Morgens am Rand ist sie am schlimmsten. Da musst du's ihr geben, wenn sie vom Nebel zurückkommt, nicht später."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Am vierten Morgen ist die Graue im Stall und Kaspar nicht. Man findet ihn am Rand, schlafend, das Gesicht im Gras. Er weiß nicht, wie er hingekommen ist, und er riecht nach nassem Fell.",
+      "hurt": ["bewohner:kaspar-imhof"]
+    },
+    "outcomes": {
+      "reveal": "Im Licht der ersten Stunde sieht man es: Die Graue ist zwei. Die echte steht mager und nass hinter der anderen, die sich in ihr Fell gelegt hat. Kaspar schreit. Dann nimmt er die nasse mit heim.",
+      "sever": "Die Graue bricht zusammen, schüttelt sich und blökt zum ersten Mal seit Wochen. Etwas Trockenes, Graues bleibt im Gras liegen wie eine leere Haut. Am Abend ist es weg.",
+      "ward": "Die Graue bleibt am Rand stehen und kommt nicht mehr ins Dorf. Sie ruft nach Kaspar, jeden Abend, mit ihrer Stimme. Er geht nicht hin. Es kostet ihn viel."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:kaspar-imhof",
+        "secret": "der-pfiff"
+      }
+    ],
+    "outcomeOther": "Die Graue kommt am Abend nass heim, zum ersten Mal seit Wochen, und blökt. Kaspar weint und sagt, er habe ihr einen Namen gegeben, den er jetzt nicht mehr braucht."
+  },
+  {
+    "id": "die-suesse-weide",
+    "domain": "livestock",
+    "ring": 1,
+    "after": [
+      "ziege-mit-trockenem-fell"
+    ],
+    "symptoms": [
+      "Die nasse Graue ist zurück, aber die trockene ist noch draußen, auf der süßen Weide am Moorrand, und ruft mich mit meinem Namen.",
+      "Also. Die andere Graue hat meinen Pfiff gelernt. Wenn ich pfeife, kommen jetzt zwei.",
+      "Am Moorrand steht eine Ziege, die aussieht wie die Graue, und frisst Asche aus einem Herd, der da nicht hingehört."
+    ],
+    "details": [
+      "Die süße Weide ist da, wo das Gras am besten ist. Das ist sie, weil der Nebel dort am dünnsten ist. Hab ich gedacht.",
+      "Die trockene Graue hat keinen Schatten. Meiner bleibt stehen, wenn ich sie anseh. Er will zu ihr.",
+      "Ich hab ihr den Namen gegeben, nicht der echten. Das war der Fehler, glaub ich. Namen gibt man nicht, was aus dem Nebel kommt."
+    ],
+    "needs": {
+      "anyOf": [
+        "lure",
+        "calm",
+        "bind"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Kein Eisen, sagt meine Mutter. Und diesmal hat sie recht, glaub ich, das Ding mag kein Eisen nicht."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "grove",
+      "name": "die süße Weide",
+      "nameTo": "zur süßen Weide",
+      "nameAt": "auf der süßen Weide",
+      "ring": 1,
+      "task": "find_person",
+      "goal": "Auf der süßen Weide am Moorrand die trockene Graue finden und dafür sorgen, dass sie aufhört, Kaspar zu rufen.",
+      "directions": [
+        "Am Rand entlang, wo ich die Ziegen morgens hintreib, und dann weiter, wo das Gras plötzlich süß riecht.",
+        "Pfeif nicht. Wenn du pfeifst, kommt sie, und du willst sie nicht von vorn sehen."
+      ],
+      "atDestination": "Auf der Weide steht die trockene Graue neben einem Herd aus Feldsteinen, in dem kalte Asche liegt. Sie frisst die Asche. Als du kommst, hebt sie den Kopf und blökt mit Kaspars Stimme seinen Namen, und dann deinen."
+    },
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Kaspar pfeift in der vierten Nacht. Zwei Ziegen kommen. Am Morgen hat er keinen Schatten mehr, und er lacht darüber, und das ist das Schlimmste daran.",
+      "hurt": ["bewohner:kaspar-imhof"]
+    },
+    "outcomes": {
+      "lure": "Die trockene Graue folgt dir bis ans Tor und bleibt dort stehen. Kaspar geht hin und sagt ihr den Namen zurück. Sie dreht um und geht in den Nebel, langsam, und sein Schatten bleibt bei ihm.",
+      "calm": "Die trockene Graue legt sich neben den Herd und rührt sich nicht mehr. Kaspar treibt seine Ziegen jetzt woandershin. Manchmal steht er am Rand und schaut in Richtung Weide. Er pfeift nie wieder.",
+      "bind": "Die trockene Graue und die nasse sind wieder eine, und sie ist sehr müde. Kaspar schläft drei Nächte im Stall neben ihr. Sie hat jetzt einen neuen Namen, und den sagt er jedem."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
+  },
+  {
+    "id": "das-ei-mit-dem-henkel",
+    "domain": "livestock",
+    "ring": 0,
+    "symptoms": [
+      "Mir legt die Gescheckte Eier mit Henkeln. Jetzt hängt sie alle an die Stange.",
+      "Ich krieg die Eier nimmer ins Nest. Die Henne hängt sie auf wie die Krüge bei Gerlinde.",
+      "Bei uns biegt sich die Hühnerstange. An jedem Ei wächst so ein weißer Bügel, der geht drumherum."
+    ],
+    "details": [
+      "An der Stange war früher ein Haken für den Schlachtkorb.",
+      "Wenn ich die Eier unten halte, wachsen die Henkel ganz lang.",
+      "Eigentlich hab ich eins zum Spielen genommen. Drin schwappt's, auch wenn's gekocht ist."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Die Stange bricht. Kaspar hängt die Eier an den Zaun. Der Fuchs trägt zwei auf einmal heim."
+    },
+    "outcomes": {
+      "sever": "Die Bügel springen ab, die Eier fallen ins Stroh. Kaspar fädelt die weißen Ringe auf. Die Henne will die Kette ausbrüten.",
+      "reveal": "Im Holz sitzt noch die Spitze vom Haken. Kaspar zieht sie mit der Zange heraus. Das letzte Ei hängt er dem Schmied an die Klinke.",
+      "ward": "Die Henne rührt die Stange nicht mehr an. Sie legt in Walburgas Schürzentasche. Walburga gewöhnt sich das schnelle Hinsetzen ab."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-luftochse",
+    "domain": "livestock",
+    "ring": 0,
+    "symptoms": [
+      "Ich muss den Ochsen am Boden festmachen. Sonst hängt er mir unter den Sparren.",
+      "Beim Füttern steigt mir der Ochs in die Höhe. Der Trog gleich mit.",
+      "Ich hab den Ochsen heut von der Leiter aus gefüttert. Seine Hufe hingen mir auf Augenhöhe."
+    ],
+    "details": [
+      "Seit wir das Heu vom Dachboden verfüttern, steigt er.",
+      "Die Hufe suchen den Boden. Er hat mehr Angst als ich.",
+      "An der letzten Garbe hing ein Drache aus Papier. Den hat er mitgefressen."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "purge",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Nur Strick und Holz. Mit Eisen am Halfter schlägt er aus."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Walburga stemmt sich ins Seil, bis ihr die Schulter aus dem Gelenk springt. Oben kaut der Ochs an einem Sparren.",
+      "hurt": ["bewohner:walburga-imhof"]
+    },
+    "outcomes": {
+      "anchor": "Der Ochs steht satt auf allen vieren. An der Stelle sinken die Hufe jeden Tag tiefer ein. Walburga legt Bretter nach.",
+      "purge": "Der Ochs rülpst. Ein roter Papierfetzen fliegt aus seinem Maul und bleibt am Himmel hängen. Zum ersten Mal legt er sich wieder hin.",
+      "reveal": "Zwischen den Hörnern läuft eine Schnur zum First hinauf. Walburga wickelt sie auf und holt den Ochsen herunter. Am Ende hängt noch ein kleiner Holzgriff.",
+      "ward": "Das Heu hebt sich noch aus der Raufe, aber der Ochs bleibt unten. Walburga setzt ihm den Korb verkehrt herum auf. So kann er in Ruhe fressen."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "ziegen-im-takt",
+    "domain": "livestock",
+    "ring": 0,
+    "symptoms": [
+      "Wenn eine von meinen Ziegen kaut, kauen alle. Auch die, die grad trinken.",
+      "Ich hab eine niesen hören und dann haben alle zusammen geniest. Seitdem trau ich mich nimmer, eine zu kitzeln.",
+      "Meine Ziegen machen der Roten alles nach. Die Kleine fällt dauernd um, weil sie nicht so weit springen kann."
+    ],
+    "details": [
+      "Ich hab ihnen aus Spaß die Glöckchen an dieselbe Schnur getan. Bloß kurz.",
+      "Die Rote sieht vor jedem Sprung hinter sich. Die weiß das.",
+      "Halt ich einen Klöppel fest, kann die Kleine allein laufen."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "requireTag",
+        "tag": "bone",
+        "clues": [
+          "Die Klöppel sind aus Knochen. Da muss auch was vom Knochen rein. Wenn ich mit einem auf den Trog klopf, spitzt jede ein anderes Ohr."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Kaspar verbringt den Tag damit, die Rote vom Springen abzuhalten. Als du ihn rufst, tut er, als wäre er schwerhörig wie der Schmied."
+    },
+    "outcomes": {
+      "silence": "Die Glöckchen verstummen und jede Ziege geht ihrer Wege. Kaspar verbringt den halben Abend auf einem Baum. Eine hat das Klettern für sich entdeckt.",
+      "sever": "Die Schnur fällt in lauter kleine Schlingen auseinander. Die Tiere grasen kreuz und quer. Nur beim Niesen macht Kaspar noch mit.",
+      "ward": "Die Kleine springt aus der Reihe und schläft bis zum Abend. Die anderen versuchen es ihr nachzumachen. Zum ersten Mal hat Kaspar frei."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-schweinetrog",
+    "domain": "livestock",
+    "ring": 0,
+    "symptoms": [
+      "Meine Sau schiebt den Trog jede Nacht eine Elle weiter zum Tor.",
+      "Ich hab die Sau eingesperrt. Heut früh stand der Trog draußen, die Sau noch drin.",
+      "Der Futtertrog pflügt mir eine Furche durch den Hof. Die Sau rutscht davor auf allen vieren zum Tor."
+    ],
+    "details": [
+      "Heut hab ich's genau gesehen. Die Sau stemmt sich gegen die Fahrt. Hab ihr unrecht getan.",
+      "Unten im Holz steckt noch die Achse von einem Schubkarren.",
+      "Am Tor geht die Furche auf der andern Seite weiter. Von dort ist der Karren gekommen."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "reveal",
+        "repel"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Der Trog rutscht unters Tor. Durch die frische Furche läuft Nebel in den Stall und legt sich der Sau an den Bauch."
+    },
+    "outcomes": {
+      "anchor": "Der Trog sitzt fest. Walburga stellt sich zum Spaß mit hinein. Erst am Abend kann sie die Schuhe wieder aus dem Holz ziehen.",
+      "reveal": "Unter dem Dreck kommen zwei Räder aus festgepresstem Futter zum Vorschein. Die Sau frisst sie auf. Zum ersten Mal lässt sie das Abendessen stehen.",
+      "repel": "Der Trog saust rückwärts in den Stall. Die Sau wartet draußen, bis Walburga ihm mit dem Fuß einen ordentlichen Tritt gegeben hat."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "bienen-im-fell",
+    "domain": "livestock",
+    "ring": 0,
+    "symptoms": [
+      "Ich hab beim Striegeln eine Wabe aus der Braunen gekämmt. Die Bienen sitzen noch drin.",
+      "Meine Ziege summt am Bauch. Wenn sie sich schüttelt, fliegen lauter Bienen raus.",
+      "Mir tropft Honig aus dem Ziegenfell. Zum Melken lassen mich die Bienen nimmer hin."
+    ],
+    "details": [
+      "Am Zaun lag ein Stück von einem Bienenkorb. Die Braune hat sich dran gescheuert.",
+      "Der Schwarm folgt einem weißen Fleck im Fell, sogar beim Rennen.",
+      "Mama verkauft den Honig schon. Sag ihr bloß nicht, dass ich da war."
+    ],
+    "needs": {
+      "anyOf": [
+        "lure",
+        "ward",
+        "calm"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "day",
+        "clues": [
+          "Bei Tag fliegen die Bienen aus. Mach's dann, sonst hast du den ganzen Schwarm in den Haaren."
+        ]
+      }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Ein Mann mit einem geflochtenen Korb überm Kopf verlangt seinen Schwarm zurück. Walburga feilscht mit ihm um die Ziege."
+    },
+    "outcomes": {
+      "lure": "Die Bienen ziehen in den leeren Milcheimer um. Kaspar trägt sie zum Zaun. Die Ziege läuft ihm nach und stellt den Bauch daneben.",
+      "ward": "Die Bienen finden den Weg ins Fell nicht mehr. Auf Kaspars umgedrehter Mütze wächst nun eine kleine gelbe Stadt.",
+      "calm": "Der Schwarm sitzt beim Melken still. Dafür muss Kaspar jeden Morgen die erste Schale Milch neben die Wabe stellen. Leer kriegt er sie zurück."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-neue-koenigin",
+    "domain": "livestock",
+    "ring": 1,
+    "after": [
+      "bienen-im-fell"
+    ],
+    "symptoms": [
+      "Die Bienen von der Braunen haben sich einen Menschen zur Königin ausgesucht. Ich seh ihn am Korbhof stehen.",
+      "Meine Ziege rennt zu dem Mann im Schwarm. Der traut sich nicht vom Fleck.",
+      "Wenn ich die Braune melken will, muss ich erst den Imker am Rand fragen. Die Bienen schauen auf seine Hand. Der kann sie nimmer senken."
+    ],
+    "details": [
+      "Der Mann hat die Arme oben, seit ich ihn seh. Zurückwinken kann er nimmer.",
+      "Unter dem linken Ärmel glänzt's gelb. Da sitzen die meisten.",
+      "Eigentlich wollte ich ihm bloß die erste Wabe zeigen. Jetzt krieg ich ihn da nicht raus."
+    ],
+    "needs": {
+      "anyOf": [
+        "lure",
+        "calm",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "farm",
+      "name": "der Korbhof",
+      "nameTo": "zum Korbhof",
+      "nameAt": "auf dem Korbhof",
+      "ring": 1,
+      "task": "find_person",
+      "goal": "Den Imker bei den geflochtenen Stöcken finden und aus dem Schwarm führen.",
+      "directions": [
+        "Wo der Zaun einen Bauch macht, gehst du durchs Gatter mit dem gelben Handschuh.",
+        "Hinter dem Apfelbaum mit dem Loch im Stamm stehen die Körbe auf einer Bank."
+      ],
+      "atDestination": "Der Imker hält die Hände so hoch, wie er kann. Aus seinem Ärmel schiebt sich eine Wabe. In jeder Zelle sitzt ein kleiner Mann mit erhobenen Händen."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Ein ganzer Schwarm in Menschengestalt steht am Tor. Kaspar stellt einen Schemel hin. Die Gestalt zerfliegt und setzt sich neben ihn."
+    },
+    "outcomes": {
+      "lure": "Die Königin krabbelt aus dem Ärmel und der Schwarm folgt ihr in einen Korb. Der Imker kommt mit. Er isst sein erstes Brot ohne Honig.",
+      "calm": "Der Schwarm schläft. Kaspar holt den Mann am Tor ab und trägt ihm den schweren Ärmel. Zum Schlafen hängen sie ihn über einen Stuhl.",
+      "ward": "Die Bienen lassen den Imker bis ins Dorf. Er bezieht den Schober. Vor seinem Fenster halten sie in drei Schichten Wache."
+    },
+    "reward": {
+      "kind": "settler",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-hund-am-holz",
+    "domain": "livestock",
+    "ring": 1,
+    "symptoms": [
+      "Mein Hund bringt seit gestern immer denselben Stock aus dem Wäldchen. Mit jedem Mal wird er kleiner. Der Hund.",
+      "Ich kann meinen Hütehund jetzt in die Mütze setzen. Er will immer noch Holz holen.",
+      "Gestern war mein Hund größer als der Bock. Seit dem Stöckchenspiel am Rand passt er unter dem Bock durch, ohne sich zu ducken."
+    ],
+    "details": [
+      "Am Stock sind lauter Kerben. Mit jedem Lauf ist eine weniger dran.",
+      "Sein altes Halsband hängt noch im Geäst. Es ist zu groß geworden.",
+      "Wenn ich zum leeren Halsband zeig, hört der Hund für einen Augenblick auf zu laufen."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "bind",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "grove",
+      "name": "das Haselwäldchen",
+      "nameTo": "zum Haselwäldchen",
+      "nameAt": "im Haselwäldchen",
+      "ring": 1,
+      "task": "retrieve_object",
+      "goal": "Das lederne Halsband aus dem gespaltenen Haselstrauch holen.",
+      "directions": [
+        "Hinter der Kalkgrube steht ein Zaun aus lauter Besenstielen. Geh am kurzen Ende vorbei.",
+        "Dann kommt ein Strauch mit einer roten Schleife. Gleich dahinter ist der gespaltene."
+      ],
+      "atDestination": "Vom untersten Ast hängt das Halsband. Im weichen Boden darunter werden die Pfotenabdrücke mit jeder Runde kleiner. Die letzten sechs laufen über deinen Stiefel."
+    },
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Kaspar trägt den Hund in einer Nussschale heim. Er lässt dich nicht hineinsehen. Aus der Schale knurrt es."
+    },
+    "outcomes": {
+      "mend": "Das Halsband schließt sich wieder um einen kräftigen Hals. Nur die Stimme ist klein geblieben. Beim ersten Bellen sieht der Bock unters Stroh.",
+      "bind": "Am Riemen wächst der Hund bis zur alten Größe. Kaspar nimmt ihn nicht mehr ab. Er schläft mit der Hand in der Schlaufe.",
+      "reveal": "Im Leder findet Kaspar die fehlenden Kerben. Er schnitzt sie zurück ins Holz. Bei der letzten reicht ihm die Hundeschnauze wieder ans Kinn."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
+  },
+  {
+    "id": "melken-auf-vorrat",
+    "domain": "livestock",
+    "ring": 1,
+    "symptoms": [
+      "Die Kuh vom leeren Hof gibt mir am Montag die Milch für die ganze Woche. Am Dienstag ist die vom Sonntag schon sauer.",
+      "Ich hab heut sieben Eimer gemolken. Auf jedem schwimmt ein anderer Wochentag im Rahm.",
+      "Meine neue Kuh ist ihrer Zeit voraus. Die Milch von morgen gerinnt mir schon beim Melken."
+    ],
+    "details": [
+      "Die Milchbank vom Hof hat sieben Mulden. Eine für jeden Tag.",
+      "Stell ich den Eimer neben die Bank, gibt sie bloß einen Schluck.",
+      "Die Sonntagsmilch hab ich trotzdem verkauft. Gerlinde hat sie noch."
+    ],
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "anchor",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "rot",
+        "clues": [
+          "Lass mir die Milch nicht noch schneller verderben. Ich hab nur den einen kühlen Keller."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Gerlinde bringt sieben Töpfe saure Milch zurück. Walburga lässt sie vor deiner Tür stehen. Die Rechnung liegt im letzten."
+    },
+    "outcomes": {
+      "preserve": "Alle sieben Eimer bleiben frisch. Zum Buttern braucht Walburga jetzt eine Woche, und die Butter ist immer sonntags fertig.",
+      "anchor": "Der erste Eimer bleibt im heutigen Tag. Die anderen sind leer. Walburga ist erleichtert, bis sie merkt, dass heute Sonntag ist.",
+      "ward": "Die Bank hat über die Kuh nichts mehr zu sagen. Walburga setzt sich drauf und steht mit dem Muskelkater von morgen wieder auf."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "das-hohle-schaf",
+    "domain": "livestock",
+    "ring": 1,
+    "symptoms": [
+      "Mir ist ein Schaf vom Zaunhof zugelaufen. Es blökt, wie wenn du in einen Krug bläst.",
+      "Durch mein neues Schaf zieht's. Vorn saugt's Gras ein, hinten fliegen trockene Halme raus.",
+      "Ich hab mich zum Schaf gelegt. Drin pfeift der Wind, obwohl draußen alles still ist."
+    ],
+    "details": [
+      "Eine Stelle im Vlies ist mit grobem Garn zugenäht.",
+      "Wenn es sich drauflegt, hört der Wind auf.",
+      "Ich hab einen Halm durchgesteckt. Der ist am Zaunhof wieder rausgekommen. Da hab ich ihn winken sehen."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "mend",
+        "repel"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Der Wind dreht sich. Aus der Wolle kriecht Nebel, bis vom ganzen Stall nur noch Kaspars Mütze über der weißen Schicht zu sehen ist."
+    },
+    "outcomes": {
+      "seal": "Die Naht verschwindet unter einem dichten Lockenbüschel. Das Schaf rülpst einen letzten Windstoß aus. Am Zaunhof geht ein Fenster zu.",
+      "mend": "Unter Kaspars Hand füllt sich die Flanke. Er hört das Herz schlagen. Es schlägt etwas schneller, als er die Schere holt.",
+      "repel": "Der Zug fährt aus dem Schaf und weht das Stalltor auf. Das Tier blökt ordentlich laut und rennt als Erstes hinterher."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-augenlose-falter",
+    "domain": "livestock",
+    "ring": 2,
+    "symptoms": [
+      "Die Motten vom Schäferlager fressen nur die schwarzen Flecken aus meiner Herde.",
+      "Ich hab heut die Gescheckte nicht erkannt. Wo sie schwarz war, sind jetzt Löcher in der Wolle.",
+      "Bei uns fliegen lauter kleine Ziegenflecken im Stall herum. Die haben Flügel gekriegt."
+    ],
+    "details": [
+      "Die Falter schlafen im alten Wolltuch vom Lager. Da war mal ein Muster drauf.",
+      "Wenn ich die Braune mit Ruß anmal, fressen sie den zuerst.",
+      "Ich kenn die Tiere noch am Kauen. Mama hat heut zum ersten Mal die falsche gemolken."
+    ],
+    "needs": {
+      "anyOf": [
+        "lure",
+        "repel",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "camp",
+      "name": "das verlassene Schäferlager",
+      "nameTo": "zum verlassenen Schäferlager",
+      "nameAt": "im verlassenen Schäferlager",
+      "ring": 2,
+      "task": "fetch_material",
+      "materialTag": "organic",
+      "goal": "Eine Handvoll ungeschorene Wolle aus dem Flechtzaun neben dem Zelt holen.",
+      "directions": [
+        "Beim Dorf mit dem schiefen Brunnen musst du an der hohen Feldmauer entlang.",
+        "Da hängt ein roter Kessel an drei Stangen. Gleich drüber siehst du die Zeltspitze."
+      ],
+      "atDestination": "Im Zaun hängt Wolle in allen Farben. Die Flecken darauf rücken zusammen, bis ein Schäfergesicht zu erkennen ist. Nur an den Augen sind Löcher. In jedem Loch sitzt ein Falter."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Kaspar bindet jeder Ziege einen anderen Lappen um. Den von deiner Werkstatttür zerreißt er in besonders kleine Stücke."
+    },
+    "outcomes": {
+      "lure": "Die Motten ziehen in den Wollbausch. Kaspar legt ihn über Nacht ins Nest. Am Morgen hat die Henne braune Flecken.",
+      "repel": "Die Flügel klappen zu und fallen ins Stroh. Kaspar streicht den Ziegen die Flecken wieder an. Zwei hat er übrig.",
+      "ward": "Am Fell finden die Motten keinen Halt. Der Stall bleibt bunt. Draußen hängen am Zaun sechs blütenweiße Schürzen, die gestern noch gemustert waren."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-umgekehrte-hahn",
+    "domain": "livestock",
+    "ring": 2,
+    "symptoms": [
+      "Der Hahn aus dem versunkenen Dorf kräht mir jeden Abend die Leute von der Arbeit zurück. Rückwärts.",
+      "Ich hab heut beim Hahnenschrei die Kartoffeln wieder in die Erde gedrückt und bin rückwärts bis ins Dorf.",
+      "Wenn der fremde Hahn zum dritten Mal kräht, muss ich den ganzen Weg zurück. Heut früh war ich draußen am Moor. Den ersten Ruf hab ich schon gehört."
+    ],
+    "details": [
+      "Beim ersten Ruf muss man den letzten Schritt zurück. Beim dritten den ganzen Tag.",
+      "Er steht auf der Wetterfahne von der versunkenen Scheune. Die hab ich als Sitzstange mitgenommen.",
+      "Dem Buben hab ich die Ohren zugehalten. Der konnte weiteressen."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "forget",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dusk",
+        "clues": [
+          "Mit der Abendröte holt er Luft. Da erwischst du ihn."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Walburga geht rückwärts übers Moor. An der ersten fehlenden Bohle ist sie fort. Am Morgen wächst auf dem Weg jede Rübe, die sie gestern herausgezogen hat.",
+      "gone": ["bewohner:walburga-imhof"]
+    },
+    "outcomes": {
+      "silence": "Der Hahn reißt den Schnabel auf. Walburga geht probeweise einen Schritt vorwärts und dann, ganz aus freien Stücken, wieder einen zurück.",
+      "forget": "Der Hahn hat den Abendruf vergessen. Jeden Morgen übt er an der Wetterfahne, bis die Hennen ihn herunterholen.",
+      "ward": "Der Ruf reicht bloß noch bis an die Stange. Der Hahn steigt selbst rückwärts herunter und landet verdutzt in seinem Ei von früher."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "das-begrabene-gespann",
+    "domain": "livestock",
+    "ring": 3,
+    "symptoms": [
+      "Meine Ochsen ziehen die ganze Nacht an einem Pflug, der unter dem Friedhof vom stillen Dorf liegt.",
+      "Ich schirr die Ochsen ab. Am Morgen ist der ganze Stall eine Furche. Am Ende steht ein Grabstein.",
+      "Ich hab dem Gericht zwei Ochsen geliehen. Die stehen wieder hier, aber das Joch zieht sie noch immer zum Grab des Henkers."
+    ],
+    "details": [
+      "Der Henker wollte, dass sie ihm sein Grab pflügen. Für Geld machen die Leut viel.",
+      "Der Pflug ist mit ihm unter die Erde gekommen. Die Leinen hat man oben vergessen.",
+      "Wenn ich mich auf die Deichsel setz, bleiben die Ochsen stehen. Dann zieht's an mir."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "anchor",
+        "ward"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Einmal hat der Pflug nach meinem Ring geschnappt. Nimm nichts aus Metall mit ans Grab."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "grave",
+      "name": "das Pfluggrab",
+      "nameTo": "zum Pfluggrab",
+      "nameAt": "am Pfluggrab",
+      "ring": 3,
+      "task": "place_item",
+      "goal": "Das Gefertigte zwischen die beiden Leinen am Fuß des Grabes legen.",
+      "directions": [
+        "Vom Gerichtsplatz gehst du an der niedrigen Mauer mit den ausgesparten Köpfen entlang.",
+        "Hinter der geknickten Eibe liegt ein Grab quer zu allen andern. Zwei Lederriemen führen hinein."
+      ],
+      "atDestination": "Die Leinen stehen straff. Unter der Grasnarbe schiebt ein Mann die Pflugschar mit beiden Händen zurück in die Erde. Bei jedem Zug kommt er eine Handbreit näher ans Tageslicht."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Walburga greift nach den Leinen. Die Ochsen kommen ohne sie zurück. Im Stall endet eine saubere Furche genau an der Stelle, wo sie immer stand.",
+      "gone": ["bewohner:walburga-imhof"]
+    },
+    "outcomes": {
+      "sever": "Die Leinen schnellen unter die Erde. Im Stall stehen die Ochsen schief vor Müdigkeit. Am Morgen hat Walburga ihnen das Joch zu Brennholz gemacht.",
+      "anchor": "Der Pflug bleibt im Grab stecken. Walburga findet beim Ausmisten einen winzigen Acker im Stroh. Die Ochsen steigen vorsichtig darüber.",
+      "ward": "Vor dem Stall endet die Furche. Draußen geht ein Mann mit dem Joch auf den Schultern allein im Kreis. Walburga hält das Gatter zu."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-ziege-als-zeugin",
+    "domain": "livestock",
+    "ring": 3,
+    "symptoms": [
+      "Meine Schecke soll vor Gericht aussagen. Seit dem Aufruf meckert sie bloß noch „schuldig“.",
+      "Ich hab die Ziege gefragt, ob sie Heu will. Da hat sie den Eid aufgesagt, mit erhobenem Fuß.",
+      "Wenn ich die Schecke streichle, sagt sie alles, was ich hinterm Stall angestellt hab. Einer schreibt draußen mit."
+    ],
+    "details": [
+      "Die Vorladung hat sie aufgefressen. Den Zipfel mit dem Siegel hab ich noch.",
+      "An der Stelle, wo mein Name stand, hat sie am längsten gekaut.",
+      "Wenn sie wiederkäut, fängt sie von vorne an. Diesmal war der Schmied auch dabei."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "silence",
+        "forget"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Ein Schreiber steht vor dem Stall und liest der Ziege das Protokoll vor. Kaspar bietet ihm einen ganzen Bund Vorladungen zum Verfüttern an."
+    },
+    "outcomes": {
+      "purge": "Ein zerknittertes Blatt fällt in den Trog. Die Schecke blökt. Kaspar liest den Namen, nimmt das Blatt und kaut selber eine Weile daran.",
+      "silence": "Die Ziege macht den Mund auf und zu. Der Schreiber hebt ratlos die Feder. Kaspar übersetzt sehr frei zu seinen Gunsten.",
+      "forget": "Die Schecke vergisst den Eid. Als der Schreiber zum zweiten Mal ansetzt, frisst sie ihm die ganze Mappe weg."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
+  },
+  {
+    "id": "der-fremde-pfiff",
+    "domain": "livestock",
+    "ring": 1,
+    "symptoms": [
+      "Bleib, Bleß. Er legt sich hin, Meister, bevor ich pfeif. Im Nebel pfeift einer ein bisserl früher als ich.",
+      "Sachte, Alter. Der Hund hört auf einen anderen. Der Pfiff ist meiner, bloß kommt er von draußen.",
+      "Hast du's gehört, Bleß? Ich auch nicht. Aber gelaufen bist du. Er hat jetzt zwei Herren, Meister, und der andere ist schneller."
+    ],
+    "details": [
+      "Der draußen pfeift das lange Zeichen. Das heißt: treib alles her, was du findest. Gestern hat er mir den Kaspar bis an den Rand gebracht.",
+      "Ich hab einmal gar nicht gepfiffen und bloß dran gedacht. Da war der Hund schon weg.",
+      "Er schämt sich, das siehst du an den Ohren. Er weiß, dass ich's nicht bin. Der andere hat halt recht."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "anchor",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Nachts bring's, wenn er am Zaun steht und die Ohren dreht. Bei Tag tut er, als wär nichts."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Heute Nacht hat es das lange Zeichen gepfiffen. Bleß hat einen Schuh zurückgebracht, sehr stolz, und liegt seitdem daneben. Es war noch warm drin.",
+      "gone": ["bewohner:veit-reiter"]
+    },
+    "outcomes": {
+      "silence": "Der Pfiff draußen bricht mitten im Ton ab. Man hört, wie einer noch zweimal Luft holt. Bleß schläft den ganzen Tag und hat dabei die Pfoten auf Veits Stiefel.",
+      "anchor": "Bleß bleibt, wo Veit steht. Er bleibt es so gründlich, dass Veit ihn abends vom Weg heben muss.",
+      "ward": "Der Pfiff kommt noch, aber der Hund bellt ihn jetzt an. Einmal bellt es zurück. Veit lobt Bleß trotzdem und lobt ihn sehr laut."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:veit-reiter"
+      ]
+    }
+  },
+  {
+    "id": "die-gans-auf-der-muetze",
+    "domain": "livestock",
+    "ring": 2,
+    "symptoms": [
+      "Meine Gans brütet auf einer Mütze. Du bist der Vater, ich bin die Mutter, und in der Mütze atmet was. Gilt das als Ei?",
+      "Die Weiße sitzt seit neun Tagen auf einer Mütze und lässt keinen hin. Wenn man das Ohr drauflegt, sagt drinnen einer brr.",
+      "Wir haben der Gans die falsche Sache untergelegt. Jetzt wächst sie. Gestern war's noch eine Kindermütze."
+    ],
+    "details": [
+      "Die Mütze hat der Fährmann verloren, sagt er. Dann sagt er, er hat sie gar nicht verloren, sie ist ausgestiegen.",
+      "Die Gans singt ihr was vor. Gänse können gar nicht singen, das hab ich ihr aber nicht gesagt.",
+      "Oben am Bommel ist es warm. Unten am Rand schauen Haare heraus."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "open",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "salt",
+        "clues": [
+          "Kein Salz, das ist gegen die Regel. Mit Salz fängt man Gänse, und dann ist sie beleidigt und beißt den König."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Es ist geschlüpft. Es trägt die Mütze und läuft hinter der Gans her, aufrecht. Trude hat ihm schon ein Haus auf die Tafel gemalt."
+    },
+    "outcomes": {
+      "calm": "Die Gans steht auf, streckt sich und geht fressen. In der Mütze schläft es weiter. Trude trägt sie herum und lässt jeden, der leise ist, einmal horchen.",
+      "open": "Die Mütze geht auf wie ein Ei. Heraus kommt ein Kopf voll Haare, sonst nichts, und der Wind nimmt es mit. Die Gans schaut Trude vorwurfsvoll an.",
+      "reveal": "Es ist nur ein Gedanke, den der Fährmann einmal hatte und nicht haben wollte. Trude bringt ihn zurück. Wendelin wird rot und setzt die Mütze auf.",
+      "ward": "Die Mütze bleibt klein und wird kalt. Die Gans sucht drei Tage lang, dann nimmt sie einen Stein. Der Stein ist ein guter Stein."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:trude-moos"
+      ]
+    }
+  },
+  {
+    "id": "der-schwarm-im-mantel",
+    "domain": "livestock",
+    "ring": 3,
+    "symptoms": [
+      "Zur Lindenblüte hat sich mein Schwarm an die Wand gehängt, in der Form von einem Mann. Heuer kann er schon den Arm heben.",
+      "Die Bienen üben mich, Junge. Beim Klee war's nur der Hut. Jetzt haben sie den Mantel an und gehen vor der Hütte auf und ab.",
+      "Wie die Himbeeren kommen, werden sie meine Stimme haben. Bis zum Summen sind sie gestern schon gekommen. Es war mein Summen."
+    ],
+    "details": [
+      "Im Mantel ist es warm, und wo das Herz ist, da ist die Königin. Die hat's gern dunkel, das war schon immer so.",
+      "Dir haben sie auch schon zugewinkt. Du hast zurückgewinkt. Das wirst du morgen noch bereuen.",
+      "Die Stöcke sind leer. Kein Honig mehr. Alles, was sie hatten, haben sie in die Knie gesteckt."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "lure",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "day",
+        "clues": [
+          "Zu Mittag bring's, wenn alle daheim sind. In der Früh sind die Beine noch auf der Wiese."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Heute kam Dietrich zweimal zum Brunnen. Der eine hat gegrüßt, der andere hat gesummt. Getrunken hat nur der eine, und keiner weiß mehr, welcher."
+    },
+    "outcomes": {
+      "calm": "Der Mann an der Wand setzt sich, dann fließt er auseinander. Die Bienen gehen heim, jede für sich, als hätten sie sich gestritten. Der Mantel hängt am Nagel und tropft Honig.",
+      "lure": "Sie kommen in den Stock zurück, alle auf einmal, und der Stock steht auf und geht zwei Schritte. Dann erinnert er sich, dass er ein Stock ist.",
+      "reveal": "In der Brusttasche, zwischen Waben, steckt ein Jahresnagel. Dietrich sieht ihn an und dann den Schwarm. Er nickt ihm zu wie einem, der die Schicht übernimmt.",
+      "ward": "Der Schwarm bleibt vor der Hütte. Er steht am Zaun, die Hand am Hut, die ganze Blüte lang. Die Kinder grüßen ihn. Er grüßt früher zurück, als sie grüßen."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 6
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:dietrich-gassner"
+      ]
+    }
+  }
+]
