@@ -21,6 +21,7 @@ import { station, usable } from "../game/stationen.ts";
 import { whereAt } from "../dorf/routine.ts";
 import { gabeWartet, gerufen, verdaechtig } from "../game/gespraech.ts";
 import { Plausch } from "./plausch.ts";
+import { Motten } from "./motten.ts";
 import { Dorfszenen } from "./dorfszenen.ts";
 import type { Place } from "../dorf/vocab.ts";
 import { PfadLeben } from "./pfad-leben.ts";
@@ -112,6 +113,8 @@ export class WeltSzene extends Phaser.Scene {
   /** The villager the keeper stands next to (not only their door), see nearSpot. */
   nearNpc: Npc | null = null;
   private plausch = new Plausch(this);
+  /** What the village believes, as moths round the heads and from ear to ear (motten.ts). */
+  private motten = new Motten(this, (satz) => this.g.toast(satz, "win"));
   /** Villagers talking to each other near the keeper (dorfszenen.ts). */
   private szenen = new Dorfszenen<Npc>(this, (satz) => { this.g.toast(satz, "voice"); partner()?.g.toast(satz, "voice"); this.g.save(); });
   /** Tile of the villager the keeper stands next to (the talk screen closes when the keeper walks away from there). */
@@ -231,6 +234,7 @@ export class WeltSzene extends Phaser.Scene {
   private build(k: Karte, bühne?: Bühne, boden?: { ring?: number; seed: string; unter?: boolean }) {
     this.karte = k;
     this.szenen.weg();
+    this.motten.weg();
     this.pfad?.weg();
     this.pfad = null;
     this.stattBild?.weg();
@@ -862,6 +866,7 @@ export class WeltSzene extends Phaser.Scene {
         const steht = this.hooks.blocking() || this.g.paused || !!s.lost || (!!HAELFTE && this.g.halte > 0);
         this.szenen.update(dt, s, this.g.c, this.dorfwege, [still ? null : hier, da].filter((x) => !!x), steht, still);
       }
+      this.motten.update(time, dt, s, this.g.c, this.npcs, hier, still);
       this.plausch.update(time, s, this.g.c, this.npcs, hier, this.hooks.blocking() || this.szenen.laeuft);
     }
     else this.plausch.weg();

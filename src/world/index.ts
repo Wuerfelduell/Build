@@ -13,6 +13,7 @@ import { ansicht, beruehre, biegeAb, dingName, stattJetzt, type Antwort, type St
 import { gabelungsSeite, stattSeite, waageSeite } from "../ui/staette.ts";
 import { KAMPF } from "../combat/werte.ts";
 import { conditions, speak, toCombatPotion, villagerOf, type KampfAnlass } from "../game/run.ts";
+import { geredeSehen } from "../game/gerede.ts";
 import { begegnung, gruss, nichtDaheim } from "../game/gespraech.ts";
 import { station, usable } from "../game/stationen.ts";
 import type { App, Game } from "../ui/app.ts";
@@ -133,6 +134,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
         if (!nah && scene!.draussen(v.id)) { g.toast(nichtDaheim(s, def), "info"); break; }
         const line = gruss(s, g.c, v.id);
         const auftakt = begegnung(s, g.c, v.id, nah);
+        for (const text of geredeSehen(s, g.c, v.id)) g.toast(text, "win");
         app.talkTo(v.id, (nah && scene!.npcTile()) || sp, [...(line ? [{ zeilen: [`„${line}“`], kind: "voice" as const }] : []), ...auftakt]);
         g.save();
         break;
