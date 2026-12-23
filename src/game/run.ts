@@ -24,6 +24,8 @@ import { ernte, gartenMorgen, gesaet } from "./garten.ts";
 import { kann, type HandgriffId } from "./handgriffe.ts";
 import { lerneAusFehlschlag, meisterRezept, meistersErbe, ringZettel, zettelErgaenzen, type NachtBericht, type Zettel } from "./einstieg.ts";
 import { folgen, folgenNacht, lohnVon, ruht } from "./folgen.ts";
+import { geredeAbend, geredeMorgen } from "./gerede.ts";
+import { mitGerede, redeNebel } from "./gerede-werte.ts";
 import { heimkehr, kehrtZurueck, verschwinden } from "./fort.ts";
 import { blockiert, brewableNow, grenzeNacht, grenzeRuft, naechteNoetig, nebelOf, lampHoldsTonight, lampStaerke, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
 
@@ -188,6 +190,8 @@ export type RunState = {
   nacht?: NachtBericht;
   /** The old master's pages, dreams and the chosen ending (geschichte.ts). Optional for older saves. */
   geschichte?: import("./geschichte.ts").GeschichteStand;
+  /** What the village believes and passes on (gerede.ts). Optional for older saves. */
+  gerede?: import("./gerede.ts").GeredeStand;
   /** Per true effect of a sign: effects a failed delivery ruled out (einstieg.ts lerneAusFehlschlag). */
   zeichenNicht?: Partial<Record<EffectId, EffectId[]>>;
 };
@@ -801,8 +805,10 @@ export function buyInstrument(s: RunState, ch: Channel): boolean {
   return true;
 }
 
+const grundPreis = (p: Potion, s?: RunState): number => (p.effect ? BALANCE.sellSigned : BALANCE.sellPlain) + (s ? sellExtra(s) + plus(s, "verkauf") : 0);
+
 /** What the Krämer pays for a bottle. */
-export const sellPrice = (p: Potion, s?: RunState): number => (p.effect ? BALANCE.sellSigned : BALANCE.sellPlain) + (s ? sellExtra(s) + plus(s, "verkauf") : 0);
+export const sellPrice = (p: Potion, s?: RunState): number => (s ? mitGerede(s, grundPreis(p, s), "kraemer", "verkauf") : grundPreis(p));
 
 /** The plants the Krämer has seeds of: every garden plant of the rings open so far. */
 export function seedsForSale(s: RunState) {
@@ -920,6 +926,7 @@ export function advance(s: RunState, seconds: number, c: GameContent | null): vo
 
 function onPhase(s: RunState, ph: Phase, newDay: boolean, c: GameContent | null) {
   if (ph === "dusk") log(s, "Die Dämmerung kommt. Die Leute holen die Wäsche rein und verriegeln die Läden.", "fog");
+  if (ph === "dusk") geredeAbend(s, c);
   if (ph === "night") log(s, "Nacht. Der Nebel kriecht über den Zaun.", "fog");
   if (ph === "dawn" && newDay) resolveNight(s, c);
 }
@@ -984,7 +991,11 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   const mehr = nebelMehr(s), wirksam = wirksameLaternen(s, front, working - front);
   const creep = tongues + BALANCE.fogBase + mehr + overdue.length * BALANCE.fogPerOverdue + s.fogCalls * BALANCE.fogPerCall + s.backfires * BALANCE.fogPerBackfire + wirksam * BALANCE.fogPerLamp;
   // After the win the fog stays quiet (Seb: epilogue, then play on if you like)
-  const delta = nebelRuhig(s) ? Math.min(0, creep) : creep;
+  // Fear of the lamps never costs a house and never ends the run; courage helps like half a lamp
+  let rede = redeNebel(s, d);
+  const haeuserBei = (fog: number) => Math.floor(Math.min(BALANCE.fogLossLevel, fog) / BALANCE.fogLevelsPerHouse) - 1;
+  if (rede > 0 && (s.fog + creep + rede >= BALANCE.fogLossLevel || haeuserBei(s.fog + creep + rede) > Math.max(s.housesLost, haeuserBei(s.fog + creep)))) rede = 0;
+  const delta = nebelRuhig(s) ? Math.min(0, creep + rede) : creep + rede;
   s.fog = Math.max(0, Math.min(BALANCE.fogLossLevel, s.fog + delta));
   s.fogCalls = 0;
   s.backfires = 0;
@@ -1011,6 +1022,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   if (backfiresBefore) teile.push({ text: "Fehlschläge an der Werkbank", n: backfiresBefore * BALANCE.fogPerBackfire });
   if (tongues) teile.push({ text: "Nebelzungen", n: tongues });
   if (wirksam) teile.push({ text: `${working === 1 ? "Eine Laterne hielt" : `${working} Laternen hielten`}${wirksam < working ? ", hinter der Front nur halb" : ""}`, n: wirksam * BALANCE.fogPerLamp });
+  if (rede) teile.push({ text: rede > 0 ? "Aus Angst deckt jemand die Laternen ab" : "Das Dorf steht am Zaun und starrt zurück", n: rede });
   // After the win nothing pushes the fog any more: the report says so instead of listing a creep that does not happen
   if (nebelRuhig(s)) teile.splice(0, teile.length);
   const bericht = (): NachtBericht => ({
@@ -1090,7 +1102,8 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   // Decisions about the village come back (ereignisse.ts); what they do to the fog is part of the report's sum
   const vorEreignis = s.fog, ereignisse = c ? ereignisMorgen(s, c) : [];
   if (s.fog !== vorEreignis) teile.push({ text: "Was du im Dorf entschieden hast", n: s.fog - vorEreignis });
-  s.nacht = { ...bericht(), ereignisse };
+  const gerede = c ? geredeMorgen(s, c, { knall: backfiresBefore, gerufen: callsBefore, hielten: working, flackerten: s.lampNights.filter((n) => n.day === d - 1 && !n.held).length, fort: lostNames.length, neu: neue.length, ring: ringOpened !== null }) : [];
+  s.nacht = { ...bericht(), ereignisse, gerede };
   log(s, `Tag ${d}. ${({ clear: "Klarer Himmel.", rain: "Es regnet.", mist: "Dunst liegt über den Feldern.", frost: "Frost auf den Fenstern.", storm: "Sturm." } as const)[s.weather]}`, "info");
 }
 

@@ -272,6 +272,8 @@ export type NachtBericht = {
   readonly grenze?: readonly string[];
   /** What came of an earlier decision in the village (ereignisse.ts). */
   readonly ereignisse?: readonly string[];
+  /** What the village has begun to talk about, or stopped (gerede.ts). */
+  readonly gerede?: readonly string[];
   /** The note for the next front (and its seed packet), when a ring opened. */
   readonly zettel?: readonly string[];
   /** The current front last night: lamps that held it, lamps needed, nights in a row so far. */

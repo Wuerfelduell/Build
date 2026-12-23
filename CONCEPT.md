@@ -184,6 +184,8 @@ Once you understand matter, you start working with minds. A Factorio-like board,
 
 This stays optional and comes last. It only works if the core loop is already fun.
 
+Built as the village talk ("Gerede"), see `docs/GEREDE.md`. Library and cult are not built.
+
 ## Reuse from existing repos
 
 **Copy, don't share packages.** Same approach Forge already used for Nebelakten's lighting.

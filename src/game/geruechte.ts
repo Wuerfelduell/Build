@@ -10,6 +10,7 @@ import {
 } from "../magic/index.ts";
 import { imGefaess } from "../magic/grammar/vessels.ts";
 import type { Villager } from "./content.ts";
+import { stufe } from "./gerede-werte.ts";
 import type { RunState } from "./run.ts";
 
 export type Hinweis = { readonly law: string | null; readonly d: string; readonly text: string };
@@ -104,7 +105,10 @@ export function geruecht(s: RunState, v: Villager, told: readonly Hinweis[], key
   const rng = stream(s.seed, `geruecht-${v.id}-${key}`);
   const rnd = () => rng.next();
   const dist = v.lore.distortions;
-  const d = dist[Math.floor(rnd() * dist.length)] ?? "true";
+  const gewuerfelt = dist[Math.floor(rnd() * dist.length)] ?? "true";
+  // What the village thinks of the old master bends it too (gerede.ts): fear leaves superstition, courage the truth
+  const rede = stufe(s, "meister");
+  const d = rede < 0 ? "superstition" : rede === 2 ? "true" : rede === 1 && gewuerfelt !== "true" ? "partial" : gewuerfelt;
   const frame = FRAMES[Math.floor(rnd() * FRAMES.length)]!;
   if (d === "superstition") {
     const left = SUPERSTITIONS.filter((x) => !told.some((h) => h.text.includes(x)));

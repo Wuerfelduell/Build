@@ -73,6 +73,26 @@ for (const [width, height] of [[1366, 768], [390, 844], [844, 390], [1920, 1080]
       await bewegen(page);
     });
 
+    test("Gerede", async ({page}) => {
+      await laden(page, "ring3");
+      await page.keyboard.press("Shift+Space");
+      const id = await page.evaluate(() => {
+        const s = window.spiel.s, tag = Math.floor(s.time / 600) + 1, [a, b, c] = s.villagers.filter(v => !v.lost).map(v => v.id) as [string, string, string];
+        s.gerede = { ab: tag, brauch: ["pfade"], reif: {}, bekannt: ["laternen", "pfade"], arten: [a], wort: { tag: 0, n: 0 }, vorher: {}, runden: { laternen: {
+          seit: tag, anlass: "gehalten", quelle: a, satt: {}, gewusst: [a, b, c], glaube: { [a]: { w: 2, bis: tag + 5 }, [b]: { w: 3, bis: tag + 5, von: a }, [c]: { w: -2, bis: tag + 5, von: b } },
+          worte: [{ tag, von: a, an: b, rein: 2, raus: 3, gesehen: true }, { tag, von: b, an: c, rein: 3, raus: -2, gesehen: true }],
+        } } };
+        return c;
+      });
+      await buch(page, "Leute");
+      await ausloesen(panel(page).getByRole("button", { name: /^Gerede/ }));
+      await expect(panel(page)).toContainText("Die Laternen");
+      await ausloesen(panel(page).locator(`.gerede-netz [data-control="netz-${id}"]`));
+      await abbild(page, "Gerede", panel(page));
+      await schliessen(page);
+      await bewegen(page);
+    });
+
     for (const [name, aktion] of [["Sieg","In dieser Welt bleiben"], ["Verlust","Neue Welt"]] as const) {
       test(name, async ({page}) => {
         await laden(page, name.toLowerCase());

@@ -346,7 +346,7 @@ Der Stand bezieht sich auf die Sache selbst: „Fest“ heißt, sie ist schon im
 | Bleibt der Name „Letzthof“? Er ist als Arbeitstitel markiert. | fest | `content/dorf/siedlung.json` |
 | Wie lang soll ein Lauf sein? | angedeutet | `CONCEPT.md` („Open questions“) |
 | Bleiben Garten und Laternen der Hauptfortschritt? | fest | `CONCEPT.md` („Open questions“) |
-| Kommt das Spätspiel mit Gerüchten, Ängsten und Glauben? | angedeutet | `CONCEPT.md` („automation of ideas“) |
+| Kommt das Spätspiel mit Gerüchten, Ängsten und Glauben? Ja: das Gerede im Dorf und die Bräuche, die daraus werden. Eine Bibliothek und einen Kult gibt es nicht. | fest | `docs/GEREDE.md`, `content/dorf/gerede.json` |
 | Sollen Nebelzungen auch Häuser treffen? | angedeutet | `docs/NEBEL.md` („Offen“) |
 | Bekommt der Nebel eigene Gesetze im Generator? | angedeutet | `docs/NEBEL.md` („Offen“) |
 | Kann der Meister sterben? Die Enden dafür warten. | angedeutet | `content/geschichte/enden.json` |

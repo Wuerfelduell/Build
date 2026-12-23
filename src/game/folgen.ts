@@ -3,6 +3,7 @@
 // Nothing here touches the fog, the lamps or the stock, so no run can get stuck on it. Switch and numbers: BALANCE.folgen.
 // Texts: content/dorf/gespraeche.json "_folgen".
 import { plus } from "./umstand.ts";
+import { redet } from "./gerede-werte.ts";
 import TEXTE from "../../content/dorf/gespraeche.json" with { type: "json" };
 import type { Request, Villager } from "../dorf/schema.ts";
 import { stream } from "../magic/index.ts";
@@ -23,7 +24,7 @@ export const ruht = (s: RunState, id: string): boolean => !!s.villagers.find((x)
 
 /** Coins a request pays now: less while the person has no roof. Other rewards stay as they are. */
 export const lohnVon = (vs: VillagerState | undefined, r: Request, s?: RunState): number => {
-  const mal = (vs?.bau ? F.ohneDachLohn : 1) * (1 + (s ? plus(s, "lohn") : 0));
+  const mal = (vs?.bau ? F.ohneDachLohn : 1) * (1 + (s ? plus(s, "lohn") + redet(s, "flaschen", "lohn") : 0));
   return mal !== 1 && r.reward.kind === "coin" ? Math.max(1, Math.ceil(r.reward.amount * mal)) : r.reward.amount;
 };
 /** The request as it would be paid now, for the card in the book. */
