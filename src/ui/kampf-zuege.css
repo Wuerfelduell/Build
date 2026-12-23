@@ -14,6 +14,7 @@
 .kerbe {position:absolute;top:0;bottom:0;width:var(--u);background:#120a08;opacity:.75}
 .eigenart {margin:0;padding:calc(var(--u) * 1.5) calc(var(--u) * 3);background:rgba(18,10,8,.78);color:#e8d9b8;box-shadow:0 0 0 var(--u) rgba(0,0,0,.5);line-height:1.35}
 .eigenart strong {color:#e0b05f}
+.klog .regel {display:none}
 .creature-sign {position:relative}
 .echos {position:absolute;left:0;bottom:calc(var(--u) * 3);display:flex;gap:0;z-index:0;pointer-events:none}
 .echos .kampf-bild {width:calc(var(--u) * 32)!important;height:calc(var(--u) * 32)!important;opacity:.5;filter:grayscale(.7) brightness(1.3) hue-rotate(150deg);margin-right:calc(var(--u) * -10)}
@@ -90,6 +91,10 @@
 /* Phones sideways: four moves in one row, the ring small, the buttons always in view */
 @media (max-height:500px) {
   .eigenart,.combatant.foe .status-list {display:none}
+  /* No room beside the creature: its rule opens the log instead */
+  .klog .regel {display:list-item}
+  .fight-stage:has(.qte) .small.dim {display:none}
+  .fight-stage .qte {margin:10px 0 8px}
   .combatant.foe .creature-sign .kampf-bild,.combatant.foe.boss .creature-sign .kampf-bild {width:calc(var(--u) * 48);height:calc(var(--u) * 48)}
   .zuege {grid-template-columns:repeat(4,minmax(0,1fr))}
   .zuege>button .small,.zuege kbd,.defense-button kbd,.potion-action .potion-taste {display:none!important}

@@ -2,6 +2,7 @@
 // Co-op (docs/KOOP.md): the page ?koop is only a frame around two same-origin iframes (?haelfte=1 and 2). Each half is
 // the normal game page with its own windows and camera; both work on the one RunState that half 1 owns.
 import type { App, Game } from "../ui/app.ts";
+import type { Runde } from "../combat/zuzweit.ts";
 import type { WeltSzene } from "../world/szene.ts";
 import { TASTENNAMEN, type Spieler, type Tat } from "./tasten.ts";
 
@@ -23,6 +24,8 @@ export type Seite = {
   kaempft(): boolean;
   /** Fighting the boss at a destination. */
   amBoss(): boolean;
+  /** The boss fight this player leads, to step into (combat/zuzweit.ts). */
+  bossRunde(): Runde | null;
   /** When this player last did something (performance.timeOrigin based), to show gains over the right head. */
   letzteTat: number;
   /** The other player changed the run: draw again. */

@@ -45,20 +45,24 @@ export function werte(s: RunState): Record<Zahl, number> {
 }
 
 /** The life's work: finished runs added up, and the running one as last seen. */
-export type Lebenswerk = { summe: Partial<Record<Zahl, number>>; lauf: { seed: string; werte: Record<Zahl, number> } | null; kann: HandgriffId[] };
+export type Lebenswerk = { summe: Partial<Record<Zahl, number>>; lauf: { seed: string; nr?: number; werte: Record<Zahl, number> } | null; kann: HandgriffId[] };
 export const leeresWerk = (): Lebenswerk => ({ summe: {}, lauf: null, kann: [] });
 export const gesamt = (w: Lebenswerk, z: Zahl): number => (w.summe[z] ?? 0) + (w.lauf?.werte[z] ?? 0);
 
 /**
- * Brings the life's work up to date with the run. A run is recognised by its seed; if a number went down it is a new run
- * in the same world. Old and new runs add up, a reload never counts twice. Returns the Handgriffe learnt just now.
+ * Brings the life's work up to date with the run. A run carries a number (s.werkNr): a save that is a little older than
+ * the life's work (crash, killed tab) is still the same run and never counts twice. Saves without a number are recognised
+ * by their seed; if one of their numbers went down it is a new run in the same world. Old and new runs add up. Returns the Handgriffe learnt just now.
  */
 export function nachtragen(w: Lebenswerk, s: RunState): Handgriff[] {
   const jetzt = werte(s), alt = w.lauf;
-  if (alt && (alt.seed !== s.seed || (Object.keys(jetzt) as Zahl[]).some((k) => jetzt[k] < (alt.werte[k] ?? 0)))) {
+  const gleich = !!alt && alt.seed === s.seed && (s.werkNr !== undefined && alt.nr !== undefined ? s.werkNr === alt.nr
+    : !(Object.keys(jetzt) as Zahl[]).some((k) => jetzt[k] < (alt.werte[k] ?? 0)));
+  if (alt && !gleich) {
     for (const k of Object.keys(alt.werte) as Zahl[]) w.summe[k] = (w.summe[k] ?? 0) + alt.werte[k];
   }
-  w.lauf = { seed: s.seed, werte: jetzt };
+  s.werkNr ??= gleich && alt?.nr !== undefined ? alt.nr : (alt?.nr ?? 0) + 1;
+  w.lauf = { seed: s.seed, nr: s.werkNr, werte: jetzt };
   const neu = HANDGRIFFE.filter((h) => !w.kann.includes(h.id) && gesamt(w, h.zahl) >= zielVon(h.id));
   w.kann.push(...neu.map((h) => h.id));
   // Those that help at once join the run; the others change how a world begins

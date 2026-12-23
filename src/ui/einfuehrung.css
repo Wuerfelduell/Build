@@ -30,6 +30,10 @@ body:has(#panel:not([hidden])) #toast {left:auto;right:calc(var(--u) * 70);top:c
   #toast>div {width:auto;font-size:calc(var(--t) * 5.5);padding:calc(var(--u) * 2) calc(var(--u) * 4);line-height:1.25}
   #toast>div:nth-last-child(n+3) {display:none}
 }
+/* sideways there is room between the walking pad and the books: news must not lie across both and the guide */
+@media (max-height:500px) {
+  body:has(#panel[hidden]) #toast {left:calc(var(--u) * 82);right:calc(var(--u) * 38);bottom:calc(var(--u) * 27)}
+}
 
 /* Several steps done at once: one per line */
 #toast>div {white-space:pre-line}

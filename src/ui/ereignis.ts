@@ -5,7 +5,7 @@ import "./ereignis.css";
 import { angebote, antworten, danebenGegriffen, entscheide, offenesEreignis, type Wahl } from "../game/ereignisse.ts";
 import { EFFECTS, type EffectId } from "../magic/index.ts";
 import { day, villagerOf } from "../game/run.ts";
-import { HAELFTE, schale } from "../koop/partner.ts";
+import { HAELFTE, TASTE, partner, schale } from "../koop/partner.ts";
 import type { Game } from "./app.ts";
 import { button, card, h } from "./dom.ts";
 import { bildnis, grundAusdruck, type Ausdruck } from "./gesicht.ts";
@@ -65,9 +65,9 @@ export function ereignisSeite(g: Game, danach?: () => void) {
       return b;
     });
     taste = (n) => { if (n === 0) spaeter(); else if (liste[n - 1]?.offen) nimm(liste[n - 1]!.wahl); };
-    zeige(...kopf, leute((id) => grundAusdruck(s, id)), h("p", "er-text", e.text), daneben ? h("p", "er-gewaehlt", daneben) : "", h("div", "bg-wahl", ...knoepfe), button("Später entscheiden (Esc)", spaeter, { cls: "er-spaeter", key: "spaeter" }));
+    zeige(...kopf, leute((id) => grundAusdruck(s, id)), h("p", "er-text", e.text), daneben ? h("p", "er-gewaehlt", daneben) : "", h("div", "bg-wahl", ...knoepfe), button(`Später entscheiden (${TASTE.zurueck})`, spaeter, { cls: "er-spaeter", key: "spaeter" }));
   };
-  const spaeter = () => { merk.vertagt = { id: e.id, tag: day(s) }; zu(); g.toast("Sie warten auf deine Antwort. Sie steht bei den Anliegen (Q).", "info"); };
+  const spaeter = () => { merk.vertagt = { id: e.id, tag: day(s) }; zu(); g.toast(`Sie warten auf deine Antwort. Sie steht bei den Anliegen${HAELFTE === 2 ? "" : " (Q)"}.`, "info"); };
 
   /** An answer that takes a flask: which one is the keeper's choice. */
   const nimm = (w: Wahl) => {
@@ -82,7 +82,7 @@ export function ereignisSeite(g: Game, danach?: () => void) {
     taste = (n) => { if (n === 0) fragen(); else if (passend[n - 1]) gib(passend[n - 1]!.id); };
     zeige(...kopf, h("p", "", `Welches Fläschchen gibst du her? Gebraucht wird: ${EFFECTS[w.braucht!.wirkung as EffectId].name}.`), passend.some((p) => !s.knownEffects.includes(p.effect!)) ? h("p", "small dim", "Bei unbekannten Zeichen kannst du danebengreifen. Dann ist das Fläschchen weg, aber du weißt etwas mehr.") : "",
       h("div", "bg-wahl", ...passend.map((p, i) => button(`${i + 1}. ${potionLabel(s, p)}`, () => gib(p.id), { key: `trank-${p.id}` }))),
-      button("Zurück (Esc)", () => fragen(), { cls: "er-spaeter" }));
+      button(`Zurück (${TASTE.zurueck})`, () => fragen(), { cls: "er-spaeter" }));
   };
 
   const entschieden = (w: Wahl, trank?: number) => {
@@ -91,6 +91,7 @@ export function ereignisSeite(g: Game, danach?: () => void) {
     if (!r.ok) { fragen(r.text); return; }
     merk.vertagt = null;
     g.save();
+    partner()?.g.toast(`${HAELFTE === 1 ? "Grün" : "Rot"} hat im Dorf entschieden: ${w.text}`, "voice");
     // Their faces answer: who thinks better of the keeper now, and who does not
     const danachGesicht = (id: string): Ausdruck => { const d = (s.villagers.find((v) => v.id === id)?.trust ?? 0) - (vorher.get(id) ?? 0); return d > 0 ? "freundlich" : d < 0 ? "zorn" : grundAusdruck(s, id); };
     taste = (n) => { if (n <= 1) zu(); };

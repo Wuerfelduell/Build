@@ -2,9 +2,10 @@
 // dodges mostly work, parries often, and the bag holds a few useful bottles, not the perfect ones.
 //   node --experimental-transform-types --no-warnings tools/kampf-spieler.ts [seeds=2] [bottles=4] [fights per kind=12] [first seed=0]
 import { generateCheckedWorld, solveRing } from "../src/magic/solver/identify.ts";
-import { canAct, endRound, enemyPlan, enemyResolve, reachableWeapons, resolveHit, rollBoss, rollCreature, playerAct, startFight, isMirroring, type Action, type Creature } from "../src/combat/fight.ts";
+import { endRound, enemyPlan, enemyResolve, reachableWeapons, resolveHit, rollBoss, rollCreature, playerAct, startFight, type Creature } from "../src/combat/fight.ts";
 import { kindsForRing } from "../src/combat/wesen.ts";
-import { KAMPF, type Grade } from "../src/combat/werte.ts";
+import { KAMPF } from "../src/combat/werte.ts";
+import { abwehr, zug } from "./kampf-mensch.ts";
 import { makeRng, stream, type Conditions, type World } from "../src/magic/index.ts";
 
 const [seeds, flaschen, proArt, ab] = [Number(process.argv[2] ?? 2), Number(process.argv[3] ?? 4), Number(process.argv[4] ?? 12), Number(process.argv[5] ?? 0)];
@@ -21,22 +22,14 @@ function spiele(w: World, ring: number, c: Creature, key: string) {
   let tasche = Array.from({ length: flaschen }, (_, i) => ({ id: i, w: rng.pick(oben) }));
   let sek = 0;
   while (!f.outcome && f.round < 40) {
-    const grade: Grade = rng.next() < 0.07 ? "meister" : rng.next() < 0.3 ? "perfect" : rng.next() < 0.8 ? "good" : "miss";
-    const wurf = tasche.map((t) => ({ t, v: wert(t.w.D) })).filter((x) => x.v > 3).sort((a, b) => b.v - a.v)[0];
-    let a: Action = { kind: "strike", grade };
-    const wirf: Action | null = wurf ? { kind: "throw", grade, potion: { id: wurf.t.id, name: "Trank", form: wurf.t.w.form, exp: wurf.t.w.exp } } : null;
-    if (wirf && !canAct(f, wirf) && !isMirroring(f.creature) && f.creature.intent !== "schwinden") { a = wirf; tasche = tasche.filter((t) => t !== wurf!.t); }
-    else if (!wurf && !canAct(f, { kind: "schwung", grade })) a = { kind: "schwung", grade };
-    else if (f.creature.intent === "schwinden" || (f.keeper.hp <= 8 && f.lage.last !== "wappnen")) a = { kind: "wappnen" };
+    const a = zug(f, tasche, rng);
+    if (a.kind === "throw") tasche = tasche.filter((t) => t.id !== a.potion.id);
     playerAct(f, a);
     sek += 2.2;
     if (f.outcome) break;
-    const plan = enemyPlan(f), fenster = f.lage.gewappnet ? 0.12 : 0;
+    const plan = enemyPlan(f);
     if (plan.length) sek += (KAMPF.telegraph[f.round > 2 ? 1 : 0] + plan.reduce((s, b) => s + b.lead + b.gap + 80, 0) + 650) / 1000;
-    for (const b of plan) {
-      const parieren = !b.unparryable && rng.next() < 0.45;
-      enemyResolve(f, b, parieren ? (rng.next() < 0.6 + fenster ? "parry" : "miss") : rng.next() < 0.78 + fenster ? "dodge" : "miss");
-    }
+    for (const b of plan) enemyResolve(f, b, abwehr(f, b, rng));
     endRound(f);
   }
   return { f, sek };

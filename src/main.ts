@@ -181,10 +181,12 @@ async function boot() {
   const werk = ladeWerk();
   let werkStand = "";
   const handgriffe = () => {
-    const neu = nachtragen(werk, g.s), stand = JSON.stringify(werk);
+    const nr = g.s.werkNr, neu = nachtragen(werk, g.s), stand = JSON.stringify(werk);
     if (stand !== werkStand) { werkStand = stand; speichereWerk(werk); }
+    if (nr !== g.s.werkNr) g.save(); // its number must be in the save before the numbers grow
     // Side goals and finished runs go into the Chronik; the end of a run says the rest on its own page
-    const c = chronikNachtragen(g.s);
+    const gezaehlt = g.s.gezaehlt, c = chronikNachtragen(g.s);
+    if (gezaehlt !== g.s.gezaehlt) g.save();
     if (!g.s.lost && !nebelOf(g.s).erinnert) {
       for (const k of c.siegel) melde(`Siegel: ${siegelName(k)}`, "win");
       for (const x of c.offen) melde(`Neu offen: ${x}. Im Lehrbuch steht mehr.`, "win");
@@ -241,16 +243,7 @@ async function boot() {
     if (saveTimer > 10) { saveTimer = 0; g.save(); }
     ereignisse.ende();
   };
-  // One failing frame must not stop the clock for good: the next frame is asked for first, each error is logged once
-  const gemeldet = new Set<string>();
-  const tick = (now: number) => {
-    requestAnimationFrame(tick);
-    try { schritt(now); } catch (e) {
-      const text = String(e);
-      if (!gemeldet.has(text)) { gemeldet.add(text); console.error("Fehler im Spieltakt", e); }
-    }
-  };
-  requestAnimationFrame(tick);
+  takt(schritt);
   window.addEventListener("beforeunload", () => g.save());
   // Phones close a page in the background without asking: save as soon as it is out of sight
   window.addEventListener("pagehide", () => g.save());
@@ -274,6 +267,19 @@ function frisch(g: Game, app: App, view: WorldView, ereignisse: Ereignisse) {
 
 /** The right half of a game for two: the same run as the left half, with its own keeper, windows and notes. Time,
  * nights, saving and achievements stay with the left half (boot above). */
+/** Runs a step every frame. One failing frame must not stop the clock for good: the next is asked for first, each error is logged once. */
+function takt(schritt: (now: number) => void) {
+  const gemeldet = new Set<string>();
+  const tick = (now: number) => {
+    requestAnimationFrame(tick);
+    try { schritt(now); } catch (e) {
+      const text = String(e);
+      if (!gemeldet.has(text)) { gemeldet.add(text); console.error("Fehler im Spieltakt", e); }
+    }
+  };
+  requestAnimationFrame(tick);
+}
+
 async function zweiteHaelfte() {
   const host = partner()!;
   loader.hidden = true;
@@ -294,15 +300,14 @@ async function zweiteHaelfte() {
   schale()!.bereit(haelfteStarten(g, app, view, () => frisch(g, app, view!, ereignisse)));
   let seit = 0;
   let last = performance.now();
-  const tick = (now: number) => {
-    ereignisse.wahl(app);
-    if (!ereignisse.morgen()) ereignisse.dorf(Math.min(1, (now - last) / 1000), app);
+  takt((now) => {
+    const dt = Math.min(1, (now - last) / 1000);
     last = now;
+    ereignisse.wahl(app);
+    if (!ereignisse.morgen()) ereignisse.dorf(dt, app);
     ereignisse.ende();
     if (now - seit > 500) { seit = now; app.renderHud(); leitfaden.render(); }
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
+  });
   (window as unknown as { spiel: Game }).spiel = g; // Playwright checks, as in boot
   (window as unknown as { app: App }).app = app;
 }

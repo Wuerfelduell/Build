@@ -123,6 +123,16 @@ export const KAMPF = {
   ],
 };
 
+/** Two keepers against one boss (zuzweit.ts). Measured with tools/koop-kampf-cli.ts. */
+export const ZU_ZWEIT = {
+  /** The boss's life when the second keeper steps in. */
+  leben: 1.9,
+  /** So many rounds in a row it looks at the same keeper at most. */
+  blickMax: 2,
+  /** Life a keeper gets up with, less by `jeWeniger` each further time, never under `min`. */
+  aufhelfen: { leben: 10, jeWeniger: 2, min: 4 },
+};
+
 /** The numbers of the creatures' own rules (wesen.ts EIGEN, one per kind). */
 export const EIGENART = {
   /** nass: after a hit, your timing bar runs this much faster (share of its time). */

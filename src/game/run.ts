@@ -126,6 +126,8 @@ export type RunState = {
   nachschub?: { readonly tag: number; readonly n: number };
   /** Colour of the keeper's lamps (chronik.ts FARBEN). Looks only. */
   lichtfarbe?: string;
+  /** Which run of the life's work this is (handgriffe.ts nachtragen), so an older save of it is known again. */
+  werkNr?: number;
   knownEffects: EffectId[];
   instruments: Channel[];
   vessels: string[];
@@ -285,8 +287,9 @@ function mitHandgriffen(s: RunState, known: readonly HandgriffId[]) {
 
 // ---------- Brewing ----------
 
-export function conditions(s: RunState) {
-  return { phase: phase(s), weather: s.weather, moon: moonOf(day(s)), fog: s.fog >= 7 ? "crushing" : s.fog >= 4 ? "dense" : "thin" } as const;
+/** What magic works under right now. At dawn the clock already shows the new day: the night just ended had the moon of the day before. */
+export function conditions(s: RunState, tag = day(s)) {
+  return { phase: phase(s), weather: s.weather, moon: moonOf(tag), fog: s.fog >= 7 ? "crushing" : s.fog >= 4 ? "dense" : "thin" } as const;
 }
 
 export type BrewResult = { ok: true; fact: Fact; potion: Potion | null; outcome: Outcome } | { ok: false; error: string };
@@ -966,7 +969,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   let working = 0, front = 0;
   const target = lampenRing(s);
   for (const l of s.lamps) {
-    l.lastNight = lampTest(s, l.fuel, l.frame, { ...conditions(s), phase: "night" }, l.ring);
+    l.lastNight = lampTest(s, l.fuel, l.frame, { ...conditions(s, d - 1), phase: "night" }, l.ring);
     if (l.lastNight) { working++; if (l.ring === target) front++; }
     if (!l.lastNight && !l.geschont && hatAusbau(s, "staender")) l.geschont = true;
     else l.nightsLeft--;
@@ -1073,7 +1076,9 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     if ((s.stock[m.id] ?? 0) === 0 && !s.beds.some((b) => b.material === m.id)) { s.stock[m.id] = 1; log(s, `Am Zaun wächst ein Schössling: ${m.name}.`, "info"); }
   }
   s.weather = wetterAm(s, d);
+  const vorGarten = s.fog;
   garten.push(...gartenMorgen(s));
+  if (s.fog !== vorGarten) teile.push({ text: "Nebelblüten am Trockengestell", n: s.fog - vorGarten });
   if (c) mitschreiben(ankunft, () => { heimkehr(s, c); folgenNacht(s, c); });
   if (c && ringOpened === null) neue.push(...mitschreiben(ankunft, () => settle(s, c, unterwegs(s, c).length >= BALANCE.settlersTwoFrom ? 2 : 1)));
   if (c) mitschreiben(bitten, () => {
