@@ -175,6 +175,7 @@ export function haelfteStarten(g: Game, app: App, view: WorldView, neueWelt: () 
     },
     kaempft: () => view.blocking(),
     amBoss: () => view.amBoss(),
+    bossRunde: () => view.bossRunde(),
     taste: (e) => taste(e.key, e.code),
     waehltZahl: () => !!fenster()?.matches(".kampf,.begegnung"),
     zahl(z) { seite.letzteTat = Date.now(); taste(z, `Digit${z}`); },
