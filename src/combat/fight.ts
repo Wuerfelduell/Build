@@ -62,7 +62,7 @@ export type Creature = {
 };
 
 /** Options for spawning at the Nebelgrenze. */
-export type SpawnOpts = { readonly kompass?: boolean; /** The very first fight of a first run: a plain creature with little life. */ readonly erster?: boolean };
+export type SpawnOpts = { readonly kompass?: boolean; /** Factor on its life (Prüfungen, umstand.ts); still weakened until the bot wins. */ readonly leben?: number; /** The very first fight of a first run: a plain creature with little life. */ readonly erster?: boolean };
 
 /** The fog axis can be hit (and read) in this fight: ring 4 creature, keeper holds the compass. */
 const fogHittable = (w: World, c: Creature) => (c.ring >= 4 && !c.veiled ? w.fog.axis : -1);
@@ -272,7 +272,7 @@ function makeCreature(w: World, ring: number, kind: KindDef, rng: Rng, cond: Con
   const C = applyEnvironment(w, ring, C0, cond);
   if (!C.some((v) => v !== 0)) C[ax[0]!] = C0[ax[0]!]!;
   if (ring >= 4) C[w.fog.axis] = rng.pick([1, -1]) * rng.int(KAMPF.fogAxisMin, KAMPF.fogAxisMax);
-  const hp = Math.max(4, Math.round(stats.hp * kind.hp));
+  const hp = Math.max(4, Math.round(stats.hp * kind.hp * (opts.leben ?? 1)));
   return {
     id: kind.id, name: kind.name, ring, boss: !!kind.boss, C, hp, hpMax: hp,
     capacity: Math.round(stats.capacity * (kind.boss ? 1.5 : 1)),

@@ -20,6 +20,7 @@ import { NEBEL } from "./nebel-werte.ts";
 import type { Fact } from "./knowledge.ts";
 import { BALANCE } from "./balance.ts";
 import { zaehle } from "./statistik.ts";
+import { GRENZEN, plus } from "./umstand.ts";
 import { SECONDS_PER_MINUTE } from "./clock.ts";
 import { advance, log, type Potion, type RunState } from "./run.ts";
 
@@ -153,7 +154,8 @@ export function nebelNacht(s: RunState, d: number): number {
     const rng = stream(s.seed, `zunge-${d}`);
     const chance = !ruhig ? NEBEL.zungenChance + (s.fog - NEBEL.zungenAbStufe) * NEBEL.zungenChanceProStufe
       : n.grenze === "kompass" ? NEBEL.zungenChanceGrenze : NEBEL.zungenChanceRuhig[Math.min(s.ring, NEBEL.zungenChanceRuhig.length - 1)] ?? 0;
-    if (rng.chance(Math.min(1, chance))) {
+    const mehr = ruhig ? plus(s, "zungen") : 0;
+    if (rng.chance(mehr ? Math.min(GRENZEN.zungenChance, chance + mehr) : Math.min(1, chance))) {
       const frei = orte(s).filter((o) => !zungeAn(s, o) && !(ruhig && (o === "laterne" || o === "brunnen")) && !(ladenOffen && o === "kraemer"));
       // Never block every bed and the well at once: some material must always stay reachable
       const beds = s.beds.length, bedsBlocked = n.zungen.filter((z) => kind(z.ort) === "beet").length;
@@ -208,7 +210,8 @@ export function vertreiben(s: RunState, zungeId: number, potionId: number): { ok
   s.potions = s.potions.filter((x) => x !== p);
   if (p.potency < z.potency) return { ok: false, text: fill(T.zungen.zuSchwach, { Ort }) };
   n.zungen = n.zungen.filter((x) => x !== z);
-  s.fog = Math.max(0, s.fog - NEBEL.zungeVertriebenRelief);
+  s.fog = Math.max(0, s.fog - NEBEL.zungeVertriebenRelief - plus(s, "zungeNebel"));
+  s.coins += plus(s, "zungeMuenzen");
   if (!s.knownEffects.includes(z.effect)) s.knownEffects.push(z.effect);
   s.achievements.push("zunge");
   zaehle(s, "tonguesDriven");
@@ -291,7 +294,7 @@ export const naechteNoetig = (ring: number) => NEBEL.naechteFuerRing[Math.min(ri
 export const ringNaechte = (s: RunState): number => nebelOf(s).ringNaechte ?? 0;
 
 /** Lamps needed to push on from a ring (4 = to win at the border, counted over grenzeNaechte nights). */
-export const lampenNoetig = (ring: number) => NEBEL.lampenFuerRing[Math.min(ring, NEBEL.lampenFuerRing.length - 1)] ?? 3;
+export const lampenNoetig = (ring: number, s?: RunState) => (NEBEL.lampenFuerRing[Math.min(ring, NEBEL.lampenFuerRing.length - 1)] ?? 3) + (s ? plus(s, "laternenMehr") : 0);
 
 /**
  * The fog's own front, made holdable (MAGIC.md 16.4). Candidates from hardest to easiest: the generator's late front,
@@ -376,7 +379,7 @@ export function nebelwand(s: RunState): string {
 export function grenzeNacht(s: RunState, working: number): void {
   const n = nebelOf(s);
   if (n.grenze !== "kompass" || n.erinnert) return;
-  if (working >= lampenNoetig(4)) {
+  if (working >= lampenNoetig(4, s)) {
     n.grenzeNaechte++;
     if (n.grenzeNaechte >= NEBEL.grenzeNaechte) {
       n.erinnert = true;
@@ -387,7 +390,7 @@ export function grenzeNacht(s: RunState, working: number): void {
       log(s, T.grenze.sieg, "win");
     } else log(s, `${T.grenze.haelt} Nacht ${n.grenzeNaechte} von ${NEBEL.grenzeNaechte} in Folge.`, "win");
   } else {
-    if (n.grenzeNaechte > 0) log(s, `An der Grenze hielten nur ${working} von ${lampenNoetig(4)} Laternen. Die Reihe beginnt von vorn.`, "danger");
+    if (n.grenzeNaechte > 0) log(s, `An der Grenze hielten nur ${working} von ${lampenNoetig(4, s)} Laternen. Die Reihe beginnt von vorn.`, "danger");
     n.grenzeNaechte = 0;
   }
 }

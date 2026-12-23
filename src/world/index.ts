@@ -1,5 +1,6 @@
 // Starts the Phaser world and connects it to the game: spots open panel tabs, the gate leads to expeditions, fog off the
 // path starts a fight.
+import { wesenLeben } from "../game/umstand.ts";
 import Phaser from "phaser";
 import { ersterKampfOffen, nebensachen } from "../game/einfuehrung.ts";
 import { rollBoss, spawnBoss, spawnCreature, startFight, tells, type Creature, type Fight } from "../combat/fight.ts";
@@ -142,7 +143,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
       case "ziel": {
         // The ring's boss guards the first destination of that ring (docs/KAMPF.md)
         const bossRing = s.journey && !s.requests.find((r) => r.id === s.journey!.requestId)?.journeyDone ? bossAt(s) : null;
-        const wesen = bossRing !== null && !fighting ? spawnBoss(s.world, bossRing, conditions(s), { kompass: nebelOf(s).grenze === "kompass" }) : null;
+        const wesen = bossRing !== null && !fighting ? spawnBoss(s.world, bossRing, conditions(s), { leben: wesenLeben(s), kompass: nebelOf(s).grenze === "kompass" }) : null;
         if (wesen) {
 if (partner()?.amBoss()) {
             // The other keeper is fighting it: step in beside them
@@ -199,7 +200,7 @@ if (partner()?.amBoss()) {
   /** What guards the destination, read from afar (an encounter tells), or null when nothing does. */
   const kunde = () => {
     const s = g.s, ring = s.requests.find((r) => r.id === s.journey?.requestId)?.journeyDone ? null : bossAt(s);
-    const wer = ring === null ? null : rollBoss(s.world, ring, conditions(s), { kompass: nebelOf(s).grenze === "kompass" });
+    const wer = ring === null ? null : rollBoss(s.world, ring, conditions(s), { leben: wesenLeben(s), kompass: nebelOf(s).grenze === "kompass" });
     return wer && WEGE_TEXT.kundeBoss.replace("{Wer}", wer.name).replace("{Zeichen}", cap(tells(s.world, wer.ring, wer.C).join(", ")) + ".");
   };
 
@@ -208,7 +209,7 @@ if (partner()?.amBoss()) {
     const s = g.s, j = s.journey;
     if (!j) return;
     const ring = j.requestId === GRENZE_ID ? 4 : Math.min(j.ring, s.ring);
-    fight(spawnCreature(s.world, ring, `begegnung:${key}`, conditions(s), { kompass: nebelOf(s).grenze === "kompass", erster: ersterKampfOffen(s) }), { art: "begegnung", slot, key, folge, ort: ort() }, () => scene!.pfad?.erledigt(sp), () => beuteNehmen(s, folge, key));
+    fight(spawnCreature(s.world, ring, `begegnung:${key}`, conditions(s), { leben: wesenLeben(s), kompass: nebelOf(s).grenze === "kompass", erster: ersterKampfOffen(s) }), { art: "begegnung", slot, key, folge, ort: ort() }, () => scene!.pfad?.erledigt(sp), () => beuteNehmen(s, folge, key));
   };
 
   const resume = () => {
@@ -291,7 +292,7 @@ if (partner()?.amBoss()) {
     // Creatures are as strong as what you can brew: never above the ring you have opened. Tonight shapes them.
     // On the path to the Nebelgrenze they carry the fog axis, veiled until the Nebelkompass (docs/KAMPF.md).
     const ring = j.requestId === GRENZE_ID ? 4 : Math.min(j.ring, s.ring);
-    const c = spawnCreature(s.world, ring, `${j.requestId}:${tile.x},${tile.y}`, conditions(s), { kompass: nebelOf(s).grenze === "kompass", erster: ersterKampfOffen(s) });
+    const c = spawnCreature(s.world, ring, `${j.requestId}:${tile.x},${tile.y}`, conditions(s), { leben: wesenLeben(s), kompass: nebelOf(s).grenze === "kompass", erster: ersterKampfOffen(s) });
     fight(c, { art: "nebel", x: tile.x, y: tile.y, ort: ort() }, (done) => {
       if (done.outcome === "won") scene!.clearFog(tile);
       if (done.outcome !== "lost") { scene!.pushBack(n); scene!.pfad?.nachKampf(tile, done.outcome === "won"); }

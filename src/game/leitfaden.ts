@@ -11,6 +11,7 @@ import { GRENZE_ID } from "./journey.ts";
 import { NEBEL } from "./nebel-werte.ts";
 import { banntJetzt, meisterBrennt, passt, zettelAktiv, zettelFlasche, zettelText } from "./einstieg.ts";
 import { zaehlerOf } from "./statistik.ts";
+import { nebelMehr, plus, reifTage, wirksameLaternen } from "./umstand.ts";
 import { STATIONEN, usable, type StationId } from "./stationen.ts";
 import { have } from "./verarbeiten.ts";
 
@@ -25,15 +26,19 @@ export type Vorschau = { readonly delta: number; readonly teile: readonly string
 
 export function nachtVorschau(s: RunState): Vorschau {
   const d = day(s);
-  const teile: string[] = [`+${BALANCE.fogBase} jede Nacht`];
-  let delta: number = BALANCE.fogBase;
+  const grund = BALANCE.fogBase + nebelMehr(s);
+  const teile: string[] = [`+${grund} jede Nacht`];
+  let delta: number = grund;
   const overdue = s.requests.filter((r) => r.status === "open" && r.deadline !== null && r.deadline <= d).length;
   if (overdue) { delta += overdue * BALANCE.fogPerOverdue; teile.push(`+${overdue * BALANCE.fogPerOverdue} unerledigte Anliegen mit Frist heute`); }
   const calls = s.fogCalls * BALANCE.fogPerCall + s.backfires * BALANCE.fogPerBackfire;
   if (calls) { delta += calls; teile.push(`+${calls} Gebräu, die der Nebel gehört hat`); }
   const night = { ...conditions(s), phase: "night" as const };
-  const holding = s.lamps.filter((l) => l.nightsLeft > 0 && lampTest(s, l.fuel, l.frame, night, l.ring)).length;
-  if (holding) { delta += holding * BALANCE.fogPerLamp; teile.push(`${holding * BALANCE.fogPerLamp} Laternen, die heute halten`); }
+  const haelt = (l: RunState["lamps"][number]) => l.nightsLeft > 0 && lampTest(s, l.fuel, l.frame, night, l.ring);
+  const holding = s.lamps.filter(haelt).length;
+  const vorn = s.lamps.filter((l) => haelt(l) && l.ring === lampenRing(s)).length, wirksam = wirksameLaternen(s, vorn, holding - vorn);
+  if (wirksam) { delta += wirksam * BALANCE.fogPerLamp; teile.push(`${wirksam * BALANCE.fogPerLamp} Laternen, die heute halten`); }
+  if (wirksam < holding) teile.push(`${holding - vorn} davon hinter der Front: Sie zählen nur halb`);
   const unsure = s.lamps.length - holding;
   if (unsure > 0) teile.push(`${unsure} ${unsure === 1 ? "Laterne hält" : "Laternen halten"} bei diesem Wetter nicht`);
   if (nebelRuhig(s)) delta = Math.min(0, delta);
@@ -48,11 +53,11 @@ function ziel(s: RunState): string {
   const n = nebelOf(s);
   if (n.epilog) return "Letzthof ist frei. Spiel weiter, so lange du magst.";
   const target = lampenRing(s);
-  if (target >= 4) return `Halte die Nebelgrenze: ${lampenNoetig(4)} Grenzlaternen müssen halten.`;
+  if (target >= 4) return `Halte die Nebelgrenze: ${lampenNoetig(4, s)} Grenzlaternen müssen halten.`;
   const naechte = naechteNoetig(target), folge = naechte > 1 ? `, ${naechte} Nächte in Folge (${ringNaechte(s)}/${naechte})` : "";
-  const stand = `${front(s)} von ${lampenNoetig(target)} Laternen brennen${folge}`;
+  const stand = `${front(s)} von ${lampenNoetig(target, s)} Laternen brennen${folge}`;
   if (s.ring >= 3) return n.grenze === "zu" ? `Ring 3 halten: ${stand}.` : "Geh durchs Tor zur Nebelgrenze.";
-  if (naechte === 1 && front(s) >= lampenNoetig(target)) return `Heute Nacht weicht der Nebel, wenn alle halten: ${stand}.`;
+  if (naechte === 1 && front(s) >= lampenNoetig(target, s)) return `Heute Nacht weicht der Nebel, wenn alle halten: ${stand}.`;
   return `Ring ${s.ring + 1} öffnen: ${stand}.`;
 }
 
@@ -120,7 +125,7 @@ function schritt(s: RunState, c: GameContent | null, where: "werkstatt" | "dorf"
     return { id: "frist", ziel: z, tipp: `${who} braucht heute noch Hilfe (Q). Läuft die Frist ab, steigt der Nebel.`, ort: { person: urgent.villager } };
   }
   const night = phase(s) === "dusk" || phase(s) === "night";
-  const needed = lampenNoetig(lampenRing(s)), fehlen = needed - front(s);
+  const needed = lampenNoetig(lampenRing(s), s), fehlen = needed - front(s);
   const ownLit = (zaehlerOf(s).lampsLit ?? 0) > 0;
   const zettel = zettelAktiv(s);
   const ownFront = s.lamps.some((l) => l.ring === s.ring && l.fuel.name !== "Des Meisters Licht");
@@ -162,7 +167,7 @@ function schritt(s: RunState, c: GameContent | null, where: "werkstatt" | "dorf"
     const name = mat?.name ?? knapp;
     const growing = s.beds.some((b) => b.material === knapp);
     if (mat?.plant) return { id: "zettel-fehlt", kurz: growing ? "Im Garten wächst Nachschub" : `Säe ${name}`, ziel: z, ort: { platz: "beet" }, tipp: growing ? `${name} geht dir aus. Bis zur Ernte: Hilf den Leuten und probier andere Zutaten.`
-      : (s.stock[knapp] ?? 0) > 0 ? `${name} geht dir aus, und der Zettel braucht es. Säe den Rest im Garten südlich vom Platz: Nach ${BALANCE.growDays} Tagen erntest du ${BALANCE.harvest}.`
+      : (s.stock[knapp] ?? 0) > 0 ? `${name} geht dir aus, und der Zettel braucht es. Säe den Rest im Garten südlich vom Platz: Nach ${reifTage(s)} Tagen erntest du ${BALANCE.harvest + plus(s, "ernte")}.`
       : `${name} ist alle, und der Zettel braucht es. Morgen früh wächst am Zaun ein Schössling: Säe ihn im Garten südlich vom Platz.` };
     if ((s.sources[knapp] ?? 0) > 0) return { id: "zettel-fehlt", ziel: z, tipp: `${name} geht dir aus, und der Zettel braucht es. Am Brunnen liegt welches.`, ort: { platz: "brunnen" } };
     // Nothing more to fetch today: the rest of the day is free, and the night can be waited out

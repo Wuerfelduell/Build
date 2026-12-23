@@ -17,6 +17,8 @@ import { canProcess, have, processMaterial } from "../src/game/verarbeiten.ts";
 import { lampenNoetig, lampenRing, nebelOf, kompassFinden, frontFor, vertreiben } from "../src/game/nebel.ts";
 import { startJourney, arrive, endJourney } from "../src/game/journey.ts";
 import { BALANCE } from "../src/game/balance.ts";
+import { beginne } from "../src/game/lauf.ts";
+import { NACHSCHUB, besonders } from "../src/game/umstand.ts";
 
 const content = loadContent();
 /** GARTEN=1: also waters, composts, waits for fog blossoms, delivers orders and buys every upgrade. */
@@ -34,6 +36,8 @@ let cw = generateCheckedWorld(seed);
 let world = cw.world;
 for (let r = 1; r < 4; r++) world = solveRing(world, r).world; // what the background worker does
 const s = R.newRun(seed, content, { world });
+// LAUF=regenzeit,garten and STUFE=1..6: the run's circumstances and Prüfung (docs/LAEUFE.md)
+if (process.env.LAUF || process.env.STUFE) beginne(s, content, { umstaende: (process.env.LAUF ?? "").split(",").filter(Boolean), stufe: Number(process.env.STUFE ?? 0) });
 const out: string[] = [];
 const note = (t: string) => out.push(`D${R.day(s)} ${R.phase(s)} fog${s.fog} r${s.ring} $${s.coins}: ${t}`);
 const affordable = (e: any) => {
@@ -58,12 +62,61 @@ function lampFor(target: number) {
   // remember which garden plants the holding fuels need, so the morning sowing grows them (a keeper plans the beds)
   wanted.clear();
   for (const t of tests) if (VESSELS.some((v) => v.ring <= s.ring && t.ok(v.id))) for (const st of t.e.steps) { const m = s.world.materials.find((x) => x.id === st.material); if (m?.plant) wanted.set(m.id, (wanted.get(m.id) ?? 0) + st.dose); }
+  // A special run: the Krämer sells the scarce part of a fuel from under the counter
+  if (besonders(s) && !tests.some((t) => affordable(t.e) && s.vessels.some((v) => t.ok(v)))) kaufNach(tests.filter((t) => s.vessels.some((v) => t.ok(v))).map((t) => t.e));
   // owned vessel, affordable stock
   const safeNow = (e: any, v: string) => !brew(s.world, { ...e, vessel: v, heat: s.ring >= 1 ? e.heat : "none", cond: R.conditions(s) }, { ring: s.ring }).backfire;
   for (const t of tests) for (const v of s.vessels) if (affordable(t.e) && t.ok(v)) for (const bv of s.vessels) if (safeNow(t.e, bv)) return { e: { ...t.e, vessel: bv }, frame: v };
   return { e: null, buy: tests.filter((t) => affordable(t.e)).flatMap((t) => VESSELS.filter((v) => !s.vessels.includes(v.id) && t.ok(v.id)).map((v) => v.id)) };
 }
+/** Buys what the cheapest of these recipes still lacks, if coins and the day's supply reach. */
+function kaufNach(rezepte: any[]) {
+  let best: { ids: string[]; preis: number } | null = null;
+  for (const e of rezepte) {
+    if (e.steps.some((st: any) => st.process !== "none" && (st.process === "bury" || st.process === "moonlight" || !canProcess(s, st.process)))) continue;
+    const need: Record<string, number> = {};
+    for (const st of e.steps) need[st.material] = (need[st.material] ?? 0) + st.dose;
+    const ids = Object.entries(need).flatMap(([m, x]) => Array.from({ length: Math.max(0, x - (s.stock[m] ?? 0)) }, () => m));
+    const preis = ids.reduce((a, id) => a + (R.nachschub(s).some((m) => m.id === id) ? NACHSCHUB.preis[s.world.materials.find((m) => m.id === id)!.rarity] : R.seedPrice(s, id)), 0);
+    if (ids.length && preis <= s.coins && ids.filter((id) => R.nachschub(s).some((m) => m.id === id)).length <= R.nachschubRest(s) && (!best || preis < best.preis)) best = { ids, preis };
+  }
+  if (best) { for (const id of best.ids) R.nachschub(s).some((m) => m.id === id) ? R.buyNachschub(s, id) : R.buySeed(s, id); note(`kauft Zutaten für ${best.preis}`); }
+}
+/** Needed for tomorrow's lamps: in a special run a keeper does not brew it away for a request while there is little of it. */
+const gespart = (e: any) => besonders(s) && e.steps.some((st: any) => wanted.has(st.material) && (s.stock[st.material] ?? 0) - st.dose < 6);
+/** Lights lamps until enough hold tonight. Returns whether some are still missing. */
+function laternen(): boolean {
+  const target = lampenRing(s);
+  const need = lampenNoetig(target, s);
+  let guard = 0;
+  while (guard++ < 8) {
+    const night = { ...R.conditions(s), phase: "night" as const };
+    const holding = s.lamps.filter((l) => l.ring === target && l.nightsLeft > 0 && R.lampTest(s, l.fuel, l.frame, night, l.ring)).length;
+    if (holding >= need) return false;
+    let f = lampFor(target);
+    // Some fuels burst at dawn (the note says so): wait for the day and look again
+    if (!f.e && R.phase(s) === "dawn") { while (R.phase(s) === "dawn") R.advance(s, 10, content); f = lampFor(target); }
+    if (!f.e) {
+      const buy = [...new Set(f.buy)].map((id) => vesselById(id)).sort((a, b) => a.price - b.price)[0];
+      if (buy && R.vesselKauf(s, buy.id) && R.buyVessel(s, buy.id)) { stats.vesselsBought.push(buy.id); note(`kauft ${buy.id}`); continue; }
+      stats.noFuel++; note(`kein Brennstoff (Ring ${target}, halten ${holding}/${need}${buy ? `, Gefäß ${buy.id} kostet ${buy.price}` : ""})`); break;
+    }
+    prepare(f.e);
+    { // processing takes time: the hour may have turned, so pick a vessel that is still safe now
+      const bv = [f.e.vessel, ...s.vessels].find((v) => s.vessels.includes(v) && !brew(s.world, { ...f.e, vessel: v, heat: s.ring >= 1 ? f.e.heat : "none", cond: R.conditions(s) }, { ring: s.ring }).backfire);
+      if (!bv) { note("nach dem Verarbeiten kein sicheres Gefäß"); break; }
+      f.e = { ...f.e, vessel: bv };
+    }
+    const r = R.doBrew(s, { steps: [...f.e.steps], vessel: f.e.vessel, heat: s.ring >= 1 ? f.e.heat : "none" }); stats.brews++;
+    if (!r.ok || !r.potion) { note("Brauen schlug fehl " + (r.ok ? "Rückschlag" : r.error) + (process.env.WARUM ? ` ${JSON.stringify(f.e.steps)} ${f.e.vessel} ${f.e.heat} ${JSON.stringify(R.conditions(s))} ${R.phase(s)}` : "")); break; }
+    const l = R.lightLamp(s, r.potion.id, f.frame); stats.lamps++;
+    if (!l.ok) note("Laterne hält nicht?!");
+  }
+  return true;
+}
 let lastRing = 0;
+/** Fog level each evening. */
+const nebelTage: number[] = [];
 while (R.day(s) <= maxDays && !s.lost && !nebelOf(s).erinnert) {
   if (process.env.DUMPGRENZE && nebelOf(s).grenze !== "zu") { (await import("node:fs")).writeFileSync("/tmp/lauf-state.json", JSON.stringify(s)); console.log("dumped border day", R.day(s)); break; }
   if (process.env.DUMP && (R.day(s) >= Number(process.env.DUMP) || (process.env.DUMPRING && s.ring >= Number(process.env.DUMPRING)))) { (await import("node:fs")).writeFileSync("/tmp/lauf-state.json", JSON.stringify(s)); console.log("dumped day", R.day(s), "ring", s.ring); break; }
@@ -86,33 +139,7 @@ while (R.day(s) <= maxDays && !s.lost && !nebelOf(s).erinnert) {
   });
   if (nebelOf(s).grenze === "offen") { note("Grenze: Kompass"); kompassFinden(s); }
   else if (nebelOf(s).grenze === "kompass") kompassFinden(s); // daily visit to the fog wall
-  // lamps
-  const target = lampenRing(s);
-  const need = lampenNoetig(target);
-  let guard = 0;
-  while (guard++ < 8) {
-    const night = { ...R.conditions(s), phase: "night" as const };
-    const holding = s.lamps.filter((l) => l.ring === target && l.nightsLeft > 0 && R.lampTest(s, l.fuel, l.frame, night, l.ring)).length;
-    if (holding >= need) break;
-    let f = lampFor(target);
-    // Some fuels burst at dawn (the note says so): wait for the day and look again
-    if (!f.e && R.phase(s) === "dawn") { while (R.phase(s) === "dawn") R.advance(s, 10, content); f = lampFor(target); }
-    if (!f.e) {
-      const buy = [...new Set(f.buy)].map((id) => vesselById(id)).sort((a, b) => a.price - b.price)[0];
-      if (buy && R.vesselKauf(s, buy.id) && R.buyVessel(s, buy.id)) { stats.vesselsBought.push(buy.id); note(`kauft ${buy.id}`); continue; }
-      stats.noFuel++; note(`kein Brennstoff (Ring ${target}, halten ${holding}/${need}${buy ? `, Gefäß ${buy.id} kostet ${buy.price}` : ""})`); break;
-    }
-    prepare(f.e);
-    { // processing takes time: the hour may have turned, so pick a vessel that is still safe now
-      const bv = [f.e.vessel, ...s.vessels].find((v) => s.vessels.includes(v) && !brew(s.world, { ...f.e, vessel: v, heat: s.ring >= 1 ? f.e.heat : "none", cond: R.conditions(s) }, { ring: s.ring }).backfire);
-      if (!bv) { note("nach dem Verarbeiten kein sicheres Gefäß"); break; }
-      f.e = { ...f.e, vessel: bv };
-    }
-    const r = R.doBrew(s, { steps: [...f.e.steps], vessel: f.e.vessel, heat: s.ring >= 1 ? f.e.heat : "none" }); stats.brews++;
-    if (!r.ok || !r.potion) { note("Brauen schlug fehl " + (r.ok ? "Rückschlag" : r.error) + (process.env.WARUM ? ` ${JSON.stringify(f.e.steps)} ${f.e.vessel} ${f.e.heat} ${JSON.stringify(R.conditions(s))} ${R.phase(s)}` : "")); break; }
-    const l = R.lightLamp(s, r.potion.id, f.frame); stats.lamps++;
-    if (!l.ok) note("Laterne hält nicht?!");
-  }
+  const fehlt = laternen();
   // tongues: brew what drives them off, like a keeper who read the hint
   for (const z of [...nebelOf(s).zungen]) {
     const passt = (p: R.Potion) => p.effect === z.effect && p.potency >= z.potency;
@@ -136,7 +163,7 @@ while (R.day(s) <= maxDays && !s.lost && !nebelOf(s).erinnert) {
     const useAt = rq.constraints.find((c: any) => c.kind === "useAt") as any;
     let done = false;
     for (const e of space) {
-      if (!affordable(e) || !s.vessels.includes(e.vessel)) continue;
+      if (!affordable(e) || !s.vessels.includes(e.vessel) || gespart(e)) continue;
       if (brew(s.world, { ...e, heat: s.ring >= 1 ? e.heat : "none", cond: R.conditions(s) }, { ring: s.ring }).backfire) continue;
       const o = brew({ ...s.world, laws: s.world.laws.filter((l) => l.ring <= s.ring) }, { ...e, cond: R.conditions(s) }, { ring: s.ring });
       if (!R.checkNeeds(s, rq, R.potionLike(s, o, e), "any").ok) continue;
@@ -149,6 +176,10 @@ while (R.day(s) <= maxDays && !s.lost && !nebelOf(s).erinnert) {
     }
     if (!done) stats.failedFind++;
   }
+  if (besonders(s) && s.potions.length > 4) R.sellPotions(s, s.potions.slice(0, -4).map((p) => p.id));
+  // Some fuels burst by day whatever the vessel and are safe only at night: a keeper who saw that brews them then
+  if (fehlt) { const d = R.day(s); while (R.phase(s) !== "night" && R.day(s) === d) R.advance(s, 10, content); if (R.phase(s) === "night") laternen(); }
+  nebelTage.push(s.fog);
   // to next dawn
   const d0 = R.day(s); let g = 0;
   while (R.day(s) === d0 && g++ < 1000) { R.advance(s, 10, content); if (GARTEN && g % 6 === 0) s.beds.forEach((b, i) => { const m = b.material; if (m && K.knospe(s, m) === "offen" && R.harvest(s, i)) { note(`Nebelblüte ${m}`); R.plant(s, i, m); } }); }
@@ -157,4 +188,4 @@ while (R.day(s) <= maxDays && !s.lost && !nebelOf(s).erinnert) {
 note(nebelOf(s).erinnert ? "GEWONNEN" : s.lost ? "VERLOREN" : "Zeit um");
 console.log(out.filter((l) => !l.includes("kein Brennstoff") || true).slice(-40).join("\n"));
 if (GARTEN) console.log(JSON.stringify({ ...werte(s), rang: rang(s), ausbau: s.ausbau?.length, boden: s.beds.map((b) => b.boden ?? 0), erde: K.gartenOf(s).erde }));
-console.log(JSON.stringify({ seed, ...stats, expired: s.requests.filter((r) => r.status === "expired").length, failed: s.requests.filter((r) => r.status === "failed").length, housesLost: s.housesLost, coins: s.coins, vessels: s.vessels, grenze: nebelOf(s).grenze }));
+console.log(JSON.stringify({ seed, ergebnis: nebelOf(s).erinnert ? "Sieg" : s.lost ? "Verlust" : "Zeit", tag: R.day(s), nebel: nebelTage, ...stats, expired: s.requests.filter((r) => r.status === "expired").length, failed: s.requests.filter((r) => r.status === "failed").length, housesLost: s.housesLost, coins: s.coins, vessels: s.vessels, grenze: nebelOf(s).grenze }));

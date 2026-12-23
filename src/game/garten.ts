@@ -13,6 +13,7 @@ import { kann } from "./handgriffe.ts";
 import { blockiert } from "./nebel.ts";
 import { advance, day, log, matName, phase, plant, type Bed, type RunState } from "./run.ts";
 import { zaehle, zaehlerOf } from "./statistik.ts";
+import { plus, reifTage } from "./umstand.ts";
 
 export const GARTEN_TEXT = GARTEN_JSON;
 const G = BALANCE.garten;
@@ -35,13 +36,13 @@ const mat = (s: RunState, id: string) => s.world.materials.find((m) => m.id === 
 // ---------- Growing ----------
 
 /** Days until the plant in this bed is ripe (0 = ripe), null for an empty bed. */
-export const tageBisReif = (s: RunState, b: Bed): number | null => (b.material ? Math.max(0, BALANCE.growDays - (day(s) - b.planted)) : null);
+export const tageBisReif = (s: RunState, b: Bed): number | null => (b.material ? Math.max(0, reifTage(s) - (day(s) - b.planted)) : null);
 export const reif = (s: RunState, b: Bed): boolean => tageBisReif(s, b) === 0;
 /** How far along the plant is, as its drawing: 1..4 while it grows (by the hour), 5 when ripe. */
 export function wuchsStufe(s: RunState, b: Bed): number {
   if (reif(s, b)) return 5;
   const alter = s.time / BALANCE.daySeconds + 1 - b.planted;
-  return Math.max(1, Math.min(4, 1 + Math.floor((alter / BALANCE.growDays) * 4)));
+  return Math.max(1, Math.min(4, 1 + Math.floor((alter / reifTage(s)) * 4)));
 }
 
 // ---------- Soil and water ----------
@@ -71,6 +72,7 @@ export type Ertrag = { readonly n: number; readonly teile: readonly { readonly t
 /** What this bed will give, and why. */
 export function ertragVon(s: RunState, b: Bed): Ertrag {
   const teile = [{ text: "Ernte", n: BALANCE.harvest as number }];
+  if (plus(s, "ernte")) teile.push({ text: "gutes Jahr", n: plus(s, "ernte") });
   if ((b.guss ?? 0) >= G.guesse) teile.push({ text: "gut gegossen", n: G.gussPlus });
   const st = bodenStufe(b);
   if (st > 0) teile.push({ text: BODEN_NAME[st]!, n: G.bodenPlus[st - 1]! });

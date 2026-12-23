@@ -17,6 +17,7 @@ import type { Recipe } from "./rezepte.ts";
 import { gesetzText } from "./gesetzformen.ts";
 import { evaluateTheory, type Fact, type Theory, type TheoryResult } from "./knowledge.ts";
 import { zaehle } from "./statistik.ts";
+import { NACHSCHUB, besonders, maxOffenOf, mitGrenze, nebelMehr, plus, wetterListe, wirksameLaternen, type LaufWahl } from "./umstand.ts";
 import { STATIONEN } from "./stationen.ts";
 import { brewMinutesOf, deadlineExtra, gatherMinutesOf, hatAusbau, lampNightsExtra, probeMinutesOf, sellExtra, sourceMaxOf, sourceRefillOf, stelleAuf } from "./ausbau.ts";
 import { ernte, gartenMorgen, gesaet } from "./garten.ts";
@@ -117,6 +118,14 @@ export type RunState = {
   garten?: import("./garten.ts").GartenStand;
   /** Handgriffe the keeper knows in this run (handgriffe.ts). */
   handgriffe?: HandgriffId[];
+  /** The circumstances and the Prüfung of this run (umstand.ts); missing in a first run and in older saves. */
+  lauf?: LaufWahl;
+  /** Side goals reached, seals earned and things opened in this run, and whether the Chronik has counted it (chronik.ts). */
+  ziele?: string[]; erworben?: string[]; eroeffnet?: string[]; gezaehlt?: boolean;
+  /** Ingredients bought from under the counter today (nachschub). */
+  nachschub?: { readonly tag: number; readonly n: number };
+  /** Colour of the keeper's lamps (chronik.ts FARBEN). Looks only. */
+  lichtfarbe?: string;
   /** Which run of the life's work this is (handgriffe.ts nachtragen), so an older save of it is known again. */
   werkNr?: number;
   knownEffects: EffectId[];
@@ -365,7 +374,7 @@ export function writeCodex(s: RunState, t: Theory): { ok: boolean; text: string 
   if (r.status !== "bewiesen" || !r.lawId) return { ok: false, text: r.status === "bewiesen" ? (r.note ?? "Wahr, aber kein Grundgesetz.") : "Noch nicht bewiesen." };
   if (s.codex.includes(r.lawId)) return { ok: false, text: "Steht schon im Kodex." };
   s.codex.push(r.lawId);
-  s.fog = Math.max(0, s.fog - BALANCE.codexRelief);
+  s.fog = Math.max(0, s.fog - BALANCE.codexRelief - plus(s, "gesetzNebel"));
   const law = s.world.laws.find((l) => l.id === r.lawId)!;
   log(s, `Kodex: „${gesetzText(law, s.world)}“ Die Tinte wird golden.`, "win");
   s.achievements.push("codex");
@@ -458,7 +467,7 @@ function hilftBei(s: RunState, exp: Experiment): (r: Request) => boolean {
 
 /** A new request comes to the workshop: a content request that fits this world and ring, brought by a fitting villager. */
 export function offerRequest(s: RunState, c: GameContent, zuerst?: (r: Request) => boolean): ActiveRequest | null {
-  if (s.requests.filter((r) => r.status === "open").length >= BALANCE.maxOpenRequests) return null;
+  if (s.requests.filter((r) => r.status === "open").length >= maxOffenOf(s)) return null;
   const rng = stream(s.seed, `request-${s.nextId}`);
   const taken = new Set(s.requests.map((r) => r.request));
   const da = c.villagers.filter((v) => s.villagers.some((x) => x.id === v.id && !x.lost && x.patience > 0));
@@ -497,6 +506,7 @@ export function offerRequest(s: RunState, c: GameContent, zuerst?: (r: Request) 
   if (day(s) >= BALANCE.einstieg.reiseAbTag && !s.requests.some((x) => c.requests.find((r) => r.id === x.request)?.journey)) {
     candidates = [...candidates.filter((x) => x.r.journey), ...candidates.filter((x) => !x.r.journey)];
   }
+  if (plus(s, "pfadZuerst") > 0) candidates = [...candidates.filter((x) => x.r.journey), ...candidates.filter((x) => !x.r.journey)];
   if (zuerst) candidates = [...candidates.filter((x) => zuerst(x.r)), ...candidates.filter((x) => !zuerst(x.r))];
   // Plain requests come back once every fresh one is taken, so a slow keeper never runs out of work (no story, no paths)
   const chained = new Set(c.requests.flatMap((r) => r.after ?? []));
@@ -661,7 +671,7 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
   const r = requestOf(c, ar)!;
   const v = villagerOf(c, ar.villager)!;
   const vs = s.villagers.find((x) => x.id === v.id)!;
-  const lohn = lohnVon(vs, r);
+  const lohn = lohnVon(vs, r, s);
   if (vs.fort) return { ok: false, text: `${v.name} ist fort. Das Fläschchen behältst du.` };
   if (r.journey && !ar.journeyDone && (r.journey.task === "place_item" || r.journey.task === "find_person" || r.journey.task === "retrieve_object" || r.journey.task === "witness")) {
     return { ok: false, text: `Erst ${r.journey.nameTo}: ${r.journey.goal}` };
@@ -727,7 +737,7 @@ export function rewardText(r: Request): string {
 
 /** The weather of day d (set at its dawn). Its own stream, so the keeper can be told tomorrow's weather today. */
 export function wetterAm(s: RunState, d: number): Weather {
-  return stream(s.seed, `wetter-${d}`).pick(["clear", "clear", "rain", "mist", "frost", "storm"] as const);
+  return stream(s.seed, `wetter-${d}`).pick(wetterListe(s) ?? (["clear", "clear", "rain", "mist", "frost", "storm"] as const));
 }
 /** Tomorrow's weather: what the lamps lit today will face in their second night. */
 export const wetterMorgen = (s: RunState): Weather => wetterAm(s, day(s) + 1);
@@ -792,7 +802,7 @@ export function buyInstrument(s: RunState, ch: Channel): boolean {
 }
 
 /** What the Krämer pays for a bottle. */
-export const sellPrice = (p: Potion, s?: RunState): number => (p.effect ? BALANCE.sellSigned : BALANCE.sellPlain) + (s ? sellExtra(s) : 0);
+export const sellPrice = (p: Potion, s?: RunState): number => (p.effect ? BALANCE.sellSigned : BALANCE.sellPlain) + (s ? sellExtra(s) + plus(s, "verkauf") : 0);
 
 /** The plants the Krämer has seeds of: every garden plant of the rings open so far. */
 export function seedsForSale(s: RunState) {
@@ -800,7 +810,7 @@ export function seedsForSale(s: RunState) {
 }
 export function seedPrice(s: RunState, id: string): number {
   const m = s.world.materials.find((x) => x.id === id);
-  return m ? BALANCE.seedPrice[m.rarity] : Infinity;
+  return m ? mitGrenze(s, BALANCE.seedPrice[m.rarity], "saatPreis") : Infinity;
 }
 /** Buy one seed (one unit of the plant, to sow). */
 export function buySeed(s: RunState, id: string): boolean {
@@ -813,6 +823,18 @@ export function buySeed(s: RunState, id: string): boolean {
   return true;
 }
 
+/** What the Krämer has under the counter in a run with an Umstand or a Prüfung (umstand.ts NACHSCHUB): everything of the open rings that is no plant. */
+export const nachschub = (s: RunState) => (besonders(s) ? s.world.materials.filter((m) => !m.plant && m.ring <= s.ring) : []);
+export const nachschubRest = (s: RunState): number => Math.max(0, NACHSCHUB.proTag - (s.nachschub?.tag === day(s) ? s.nachschub.n : 0));
+export function buyNachschub(s: RunState, id: string): boolean {
+  const m = nachschub(s).find((x) => x.id === id), preis = m ? NACHSCHUB.preis[m.rarity] : Infinity;
+  if (blockiert(s, "kraemer") || nachschubRest(s) < 1 || s.coins < preis) return false;
+  s.coins -= preis;
+  s.stock[id] = (s.stock[id] ?? 0) + 1;
+  s.nachschub = { tag: day(s), n: NACHSCHUB.proTag - nachschubRest(s) + 1 };
+  return true;
+}
+
 /** Sell bottles to the Krämer (clears out the shelf of failed tries; a few coins). Returns the coins earned. */
 export function sellPotions(s: RunState, ids: readonly number[]): number {
   if (blockiert(s, "kraemer")) return 0;
@@ -822,6 +844,7 @@ export function sellPotions(s: RunState, ids: readonly number[]): number {
     if (i < 0) continue;
     coins += sellPrice(s.potions[i]!, s);
     s.potions.splice(i, 1);
+    zaehle(s, "verkauft");
   }
   s.coins += coins;
   return coins;
@@ -866,7 +889,7 @@ export function lightLamp(s: RunState, potionId: number, frame: string): { ok: b
   // A lamp burns by its strength at night. By the bottle's own (brewed at noon it may show no sign at all) a fuel that
   // holds could burn a night too short, and the front would stay one lamp short for good.
   const staerke = Math.max(p.potency, lampStaerke(s, p, frame, conditions(s)));
-  const lamp: Lamp = { id: s.nextId++, ring: lampenRing(s), frame, fuel: p, nightsLeft: BALANCE.lampNightsBase + staerke * BALANCE.lampNightsPerPotency + lampNightsExtra(s), lastNight: null };
+  const lamp: Lamp = { id: s.nextId++, ring: lampenRing(s), frame, fuel: p, nightsLeft: mitGrenze(s, BALANCE.lampNightsBase + staerke * BALANCE.lampNightsPerPotency + lampNightsExtra(s), "laternenNaechte"), lastNight: null };
   s.lamps.push(lamp);
   const ok = lampTest(s, p, frame);
   log(s, ok ? "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht." : "Die Laterne flackert. Ob sie die Nacht übersteht?", ok ? "win" : "fog");
@@ -958,7 +981,8 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   s.lamps = s.lamps.filter((l) => l.nightsLeft > 0);
   const burnedOut = out.length;
   const tongues = mitschreiben(zungen, () => nebelNacht(s, d));
-  const creep = tongues + BALANCE.fogBase + overdue.length * BALANCE.fogPerOverdue + s.fogCalls * BALANCE.fogPerCall + s.backfires * BALANCE.fogPerBackfire + working * BALANCE.fogPerLamp;
+  const mehr = nebelMehr(s), wirksam = wirksameLaternen(s, front, working - front);
+  const creep = tongues + BALANCE.fogBase + mehr + overdue.length * BALANCE.fogPerOverdue + s.fogCalls * BALANCE.fogPerCall + s.backfires * BALANCE.fogPerBackfire + wirksam * BALANCE.fogPerLamp;
   // After the win the fog stays quiet (Seb: epilogue, then play on if you like)
   const delta = nebelRuhig(s) ? Math.min(0, creep) : creep;
   s.fog = Math.max(0, Math.min(BALANCE.fogLossLevel, s.fog + delta));
@@ -981,17 +1005,18 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     s.housesLost++;
   }
   const teile: { text: string; n: number }[] = [{ text: "Der Nebel kriecht jede Nacht", n: BALANCE.fogBase }];
+  if (mehr) teile.push({ text: "Er ist hungrig, je Ring mehr", n: mehr });
   if (overdue.length) teile.push({ text: `${overdue.length === 1 ? "Ein Anliegen ist" : `${overdue.length} Anliegen sind`} abgelaufen`, n: overdue.length * BALANCE.fogPerOverdue });
   if (callsBefore) teile.push({ text: "Gebräu, das der Nebel gehört hat", n: callsBefore * BALANCE.fogPerCall });
   if (backfiresBefore) teile.push({ text: "Fehlschläge an der Werkbank", n: backfiresBefore * BALANCE.fogPerBackfire });
   if (tongues) teile.push({ text: "Nebelzungen", n: tongues });
-  if (working) teile.push({ text: `${working === 1 ? "Eine Laterne hielt" : `${working} Laternen hielten`}`, n: working * BALANCE.fogPerLamp });
+  if (wirksam) teile.push({ text: `${working === 1 ? "Eine Laterne hielt" : `${working} Laternen hielten`}${wirksam < working ? ", hinter der Front nur halb" : ""}`, n: wirksam * BALANCE.fogPerLamp });
   // After the win nothing pushes the fog any more: the report says so instead of listing a creep that does not happen
   if (nebelRuhig(s)) teile.splice(0, teile.length);
   const bericht = (): NachtBericht => ({
     day: d, fogBefore, fogAfter: s.fog, teile, lampsHeld: working, lampsFlickered: s.lampNights.filter((n) => n.day === d - 1 && !n.held).length,
     burnedOut, lost: lostNames, ringOpened, expired: overdue.length, neue, ankunft, bitten, garten, zungen, verpasst, grenze, zettel,
-    front: { ring: target, held: front, need: lampenNoetig(target), nights: nebel.ringNaechte ?? 0 },
+    front: { ring: target, held: front, need: lampenNoetig(target, s), nights: nebel.ringNaechte ?? 0 },
   });
   s.nacht = bericht();
   if (s.fog >= BALANCE.fogLossLevel) {
@@ -1002,7 +1027,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   // Ring opens when enough lamps hold its front (17.2)
   // The next ring opens only once the world has been checked that far (rings 1-3 are checked in the background)
   // and has held for that many nights in a row (from ring 1 on more than one, NEBEL.naechteFuerRing)
-  const held = front >= lampenNoetig(target);
+  const held = front >= lampenNoetig(target, s);
   if (target <= 3) nebel.ringNaechte = held ? (nebel.ringNaechte ?? 0) + 1 : 0;
   const enough = held && (target > 3 || nebel.ringNaechte! >= naechteNoetig(target));
   if (held && !enough) log(s, `Die Front hält: ${nebel.ringNaechte} von ${naechteNoetig(target)} Nächten in Folge. Noch ${naechteNoetig(target) - nebel.ringNaechte! === 1 ? "eine Nacht" : `${naechteNoetig(target) - nebel.ringNaechte!} Nächte`}, dann gibt der Nebel nach.`, "win");
@@ -1057,7 +1082,9 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   if (c) mitschreiben(ankunft, () => { heimkehr(s, c); folgenNacht(s, c); });
   if (c && ringOpened === null) neue.push(...mitschreiben(ankunft, () => settle(s, c, unterwegs(s, c).length >= BALANCE.settlersTwoFrom ? 2 : 1)));
   if (c) mitschreiben(bitten, () => {
-    for (let i = 0; i < BALANCE.requestsPerDawn; i++) offerRequest(s, c);
+    // "Niemand klopft": only every other morning
+    if (d % (1 + plus(s, "anliegenPause"))) return;
+    for (let i = 0; i < BALANCE.requestsPerDawn + plus(s, "anliegenProTag"); i++) offerRequest(s, c);
     if (s.ring >= 1 && s.requests.filter((r) => r.status === "open").length <= BALANCE.secondRequestUpTo) offerRequest(s, c);
   });
   // Decisions about the village come back (ereignisse.ts); what they do to the fog is part of the report's sum

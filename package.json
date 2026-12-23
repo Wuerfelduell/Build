@@ -18,6 +18,7 @@
     "kampf": "node --experimental-transform-types --no-warnings tools/kampf-cli.ts",
     "loesbar": "node --experimental-transform-types --no-warnings tools/loesbar-cli.ts",
     "gesetze": "node --experimental-transform-types --no-warnings tools/gesetze-cli.ts",
+    "laeufe": "node --experimental-transform-types --no-warnings tools/laeufe-cli.ts",
     "lauf": "node --experimental-transform-types --no-warnings tools/lauf-cli.ts",
     "pruefstand": "node --experimental-transform-types --no-warnings tools/pruefstand-cli.ts",
     "labor": "node --experimental-transform-types --no-warnings tools/labor-cli.ts",
