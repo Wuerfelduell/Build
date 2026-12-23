@@ -22,6 +22,7 @@
     "lauf": "node --experimental-transform-types --no-warnings tools/lauf-cli.ts",
     "pruefstand": "node --experimental-transform-types --no-warnings tools/pruefstand-cli.ts",
     "labor": "node --experimental-transform-types --no-warnings tools/labor-cli.ts",
+    "gerede": "node --experimental-transform-types --no-warnings tools/gerede-cli.ts",
     "anliegen": "node --experimental-transform-types --no-warnings tools/anliegen-cli.ts",
     "einstieg": "node --experimental-transform-types --no-warnings tools/einstieg-cli.ts",
     "check:dorf": "node src/dorf/check-cli.ts",

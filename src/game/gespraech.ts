@@ -12,6 +12,9 @@ import { describeLaw, stream, type Phase } from "../magic/index.ts";
 import type { TimeOfDay } from "../dorf/vocab.ts";
 import { whereAt } from "../dorf/routine.ts";
 import { geruecht, stimmte, type Hinweis } from "./geruechte.ts";
+import { geredeZuruf } from "./gerede.ts";
+import { mitGerede, redet, stufe } from "./gerede-werte.ts";
+import { zaehle } from "./statistik.ts";
 import { talkTrustExtra } from "./ausbau.ts";
 import { BALANCE } from "./balance.ts";
 import { blattGeben, blattVon, lesbar, seiteText } from "./geschichte.ts";
@@ -154,8 +157,9 @@ export function themen(s: RunState, c: GameContent, villagerId: string): Thema[]
   t.push({ id: "befinden", label: "Wie geht's dir?", offen: !used("befinden"), ...(used("befinden") ? { warum: "Heute schon gefragt." } : {}) });
   t.push({ id: "tratsch", label: "Was erzählt man sich?", offen: !used("tratsch"), ...(used("tratsch") ? { warum: "Für heute ist alles erzählt." } : {}) });
   {
-    const ok = vs.trust >= G.meisterAb;
-    t.push({ id: "meister", label: "Nach dem alten Meister fragen", offen: ok && !used("meister"), ...(!ok ? { warum: `Erzählt ${braucht(G.meisterAb)}.` } : used("meister") ? { warum: "Heute nicht mehr." } : {}) });
+    // Full fear: nobody speaks of the old master (gerede.ts)
+    const ok = vs.trust >= G.meisterAb, angst = stufe(s, "meister") === -2;
+    t.push({ id: "meister", label: "Nach dem alten Meister fragen", offen: ok && !angst && !used("meister"), ...(angst ? { warum: "Über den redet hier gerade keiner. Man hat Angst." } : !ok ? { warum: `Erzählt ${braucht(G.meisterAb)}.` } : used("meister") ? { warum: "Heute nicht mehr." } : {}) });
   }
   // A page of the old master this person kept (content/geschichte/seiten.json, fund bewohner:<slug>)
   if (blattVon(s, v.id)) {
@@ -251,7 +255,7 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
     // Something you notice about them, once: their quirk
     const q = v.quirks[(st.saetze ?? 0) % Math.max(1, v.quirks.length)];
     if (q && !(st.gehoert ?? []).includes(`quirk:${q.text}`)) { (st.gehoert ??= []).push(`quirk:${q.text}`); z.push(`(Dir fällt auf: ${q.text})`); }
-    addTrust(vs, G.redenPlus + talkTrustExtra(s), G.redenBis);
+    addTrust(vs, mitGerede(s, G.redenPlus + talkTrustExtra(s), "zuviel", "vertrauen"), G.redenBis);
     return { zeilen: z, kind: "voice" };
   }
 
@@ -627,6 +631,8 @@ export function zuruf(s: RunState, c: GameContent, villagerId: string, rnd: () =
   if (r && rnd() < 0.5) { const l = speak(s, c, v, "urge", { Frist: r.deadline! <= day(s) ? "bis heute Nacht" : "bis morgen früh" }); if (l) return l; }
   // Who distrusts the keeper grumbles about the workshop (voice bank `complain`)
   if (vs.trust < 0 && rnd() < 0.4) { const l = speak(s, c, v, "complain", {}); if (l) return l; }
+  // What goes round in the village, as this person believes it
+  if (rnd() < 0.55) { const l = geredeZuruf(s, villagerId, rnd); if (l) return l; }
   if ((s.faeden ?? []).includes("urteil") && rnd() < 0.25) return pick(NACH_URTEIL);
   if (s.villagers.some((x) => x.lost) && rnd() < 0.2) return pick(ZURUFE.vergessen);
   if (rnd() < 0.3) return pick(v.voice.sampleLines);
@@ -823,7 +829,7 @@ export function nachtRuf(s: RunState, c: GameContent): string | null {
   const nah = s.fog >= G.rufNebel;
   if (!nah && s.ring < 1) return null;
   const rng = stream(s.seed, `ruf-${day(s)}`);
-  if (!rng.chance(nah ? G.rufChance : G.rufChanceRuhig)) return null;
+  if (!rng.chance((nah ? G.rufChance : G.rufChanceRuhig) * redet(s, "glocke", "ruf"))) return null;
   const here = s.villagers.filter((x) => !x.lost && c.villagers.some((v) => v.id === x.id));
   if (!here.length) return null;
   const vs = rng.pick(here);
@@ -839,6 +845,7 @@ function wecken(s: RunState, v: Villager, vs: VillagerState): Antwort {
   delete s.ruf;
   addTrust(vs, G.rufPlus);
   s.achievements.push("geweckt");
+  zaehle(s, "geweckt");
   const text = mitName(stream(s.seed, `ruf-wecken-${day(s)}`).pick(rufVon(v.id, "wecken")), first(v.name));
   log(s, `Du hast ${first(v.name)} vom Nebelrand zurückgeholt. (Vertrauen +${G.rufPlus})`, "win");
   return { zeilen: [text], kind: "win" };

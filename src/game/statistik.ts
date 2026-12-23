@@ -21,6 +21,8 @@ export type Zaehler = {
   gereift: number; zweiklaenge: number; meisterstuecke: number;
   /** Bottles sold to the Krämer. */
   verkauft: number;
+  /** Sleepers brought back from the fog edge (gespraech.ts wecken). */
+  geweckt: number;
 };
 export type ZaehlerKey = keyof Zaehler;
 

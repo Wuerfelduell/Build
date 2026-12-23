@@ -151,6 +151,7 @@ export function morgenBericht(g: Game, b: NachtBericht) {
   // What an earlier decision about the village brings (ereignisse.ts)
   for (const x of b.ereignisse ?? []) lines.push(h("p", "ereignis-spaeter", x));
   for (const z of b.zungen ?? []) lines.push(h("p", "zunge", z));
+  for (const z of b.gerede ?? []) lines.push(h("p", z.startsWith("(") ? "dim small" : "gerede-neu", z));
   if (b.ringOpened !== null) {
     const r = b.ringOpened, s = g.s;
     lines.push(h("p", "success", `Ring ${r} ist offen. Der Nebel weicht zurück.`));
@@ -227,6 +228,7 @@ export function hilfe(g: Game) {
     "Bücher: N Notizbuch · Q Anliegen · L Leute · M Blätter des Meisters · I Inventar · P Protokoll · Esc schließt.",
     "Leute: E bei jemandem öffnet ein Gespräch. Rede jeden Tag, hilf ihnen, und sieh hin, was sie zu welcher Stunde tun (? über dem Kopf). Wer dir vertraut, erzählt mehr und bringt dir etwas (+).",
     "Steht der Nebel hoch, ruft er nachts manchmal einen Schläfer an den Rand (blasses !). Weck ihn mit E vor der Dämmerung, sonst vergisst er ein Stück von dir.",
+    "Gerede: Um manche Köpfe kreist eine Motte, grau für Angst, hell für Mut. In der Dämmerung fliegen die Worte weiter. Glauben es genug Leute, verändert es das Dorf. Im Gespräch kannst du mitreden, im Buch Leute (L) steht, wer es von wem hat.",
     "Zeit: Umschalt+Leertaste Pause · T Zeit schneller (1×, 2×, 4×) · Z ab der Dämmerung bis zum Morgen warten. Ein Tag dauert 10 Minuten.",
     "Brauen: an der Werkbank Zutaten anklicken (Reihenfolge zählt), Gefäß wählen, Brauen. Nur ein Fläschchen mit Zeichen wirkt. Was einmal gelang, legst du im Notizbuch (Befund markieren) wieder auf die Werkbank.",
     "Notizbuch: Unter Übersicht stehen alle Zeichen und Zutaten. Markierst du zwei Befunde, die sich nur in Tageszeit oder Gefäß unterscheiden, schlägt der Vergleich Theorien vor.",

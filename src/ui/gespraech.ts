@@ -9,6 +9,8 @@ import { button, card, details, empty, h, heading, meter } from "./dom.ts";
 import { icon } from "./icons.ts";
 import { istNeu } from "../game/einfuehrung.ts";
 import { ausdruckNach, beimGruss, bildnis, type Ausdruck } from "./gesicht.ts";
+import { artBekannt, artName } from "../game/gerede.ts";
+import { geredeOffen, geredeReiter, geredeSeite, geredeTeil } from "./gerede.ts";
 import type { View } from "./views.ts";
 import { SZENEN, szenenStand } from "../game/szenen.ts";
 
@@ -65,6 +67,13 @@ export class Gespraech {
         box?.lastElementChild?.scrollIntoView({ block: "nearest" });
       }, { disabled: !t.offen, key: "thema-" + t.id }),
       !t.offen && t.warum ? h("span", "small dim", t.warum) : null)));
+    const gerede = geredeTeil(v, def.id, (frage, a) => {
+      this.verlauf.push({ zeilen: [`Du: ${frage}`], kind: "info" }, a);
+      if (this.verlauf.length > 24) this.verlauf.splice(0, this.verlauf.length - 24);
+      this.gesicht = a.kind === "danger" ? "angst" : a.kind === "win" ? "freundlich" : this.gesicht;
+      v.changed();
+      document.querySelector(".gespraech-verlauf")?.lastElementChild?.scrollIntoView({ block: "nearest" });
+    });
     const bitte = anliegen(v, def.id, (zeilen, ok) => {
       this.verlauf = [{ zeilen: ["Du gibst dein Fläschchen her."], kind: "info" }, { zeilen, kind: ok ? "win" : "danger" }];
       this.gesicht = ok ? "freundlich" : "zorn";
@@ -76,7 +85,7 @@ export class Gespraech {
     // With the right bottle in hand the plea comes before the small talk
     const passend = s.requests.some((r) => r.status === "open" && r.villager === def.id && s.potions.some((p) => hilftSicher(s, c, r, p)));
     const root = h("section", "gespraech" + (passend ? " bitte-zuerst" : ""), heading("Gespräch"), kopf, verlauf);
-    root.append(...(passend ? [bitte, knöpfe] : [knöpfe, bitte]));
+    root.append(...(passend ? [bitte, knöpfe] : [knöpfe, bitte]), ...(gerede ? [gerede] : []));
     return root;
   }
 }
@@ -87,7 +96,9 @@ export function chronikBuch(v: View): HTMLElement {
   const stand = geheimnisStand(s, c);
   const leute = chronik(s, c);
   const L = BALANCE.leute;
-  return h("section", "chronik", heading("Leute", istNeu(s) && !stand.known ? "Wer dir vertraut, erzählt mehr. Hilf den Leuten und rede jeden Tag mit ihnen." : `Geheimnisse: ${stand.known} von ${stand.total}. Hilf den Leuten, rede jeden Tag mit ihnen, und sieh hin, was sie zu welcher Stunde tun.`),
+  const reiter = geredeReiter(v);
+  if (geredeOffen(s)) return h("section", "chronik", heading("Leute", "Was im Dorf geredet wird, wer es glaubt und von wem es kommt."), reiter, geredeSeite(v));
+  return h("section", "chronik", heading("Leute", istNeu(s) && !stand.known ? "Wer dir vertraut, erzählt mehr. Hilf den Leuten und rede jeden Tag mit ihnen." : `Geheimnisse: ${stand.known} von ${stand.total}. Hilf den Leuten, rede jeden Tag mit ihnen, und sieh hin, was sie zu welcher Stunde tun.`), reiter,
     (() => {
       const fs = faeden(s, c);
       if (!stand.known && !fs.some((f) => f.known)) return null; // threads mean nothing before the first secret
@@ -108,6 +119,8 @@ export function chronikBuch(v: View): HTMLElement {
       for (const x of e.not) node.append(h("p", "small danger", x));
       if (e.ganz) node.append(h("p", "small hilft", "Ganz erzählt."));
       if (e.gabe) node.append(h("p", "small hilft", `Hat etwas für dich. Rede mit ${e.name.split(" ")[0]}.`));
+      const art = artBekannt(s, c, e.id);
+      if (art) node.append(h("p", "small art-erzaehlt", `Beim Weitererzählen: ${artName(art)}.`));
       const known = e.geheimnisse.filter((x) => x.known);
       const offen = e.geheimnisse.length - known.length;
       if (stand.known) node.append(h("h4", "", `Geheimnisse ${known.length}/${e.geheimnisse.length}`));
