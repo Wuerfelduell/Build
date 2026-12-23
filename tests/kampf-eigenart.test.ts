@@ -179,6 +179,7 @@ describe("Namen im Satz", () => {
     expect(wem("die Stimmlose")).toBe("der Stimmlosen");
     expect(wem("das flinke Wollkind")).toBe("dem flinken Wollkind");
     expect(wem("eine Vergessene")).toBe("einer Vergessenen");
+    expect(setzeNamen("Eine graue Kruste legt sich über {name}.", "der verblassende Grabspaten")).toBe("Eine graue Kruste legt sich über den verblassenden Grabspaten.");
     expect(setzeNamen("Die Scherben von {name} drehen sich. {Name} lacht.", "der Spiegelmann")).toBe("Die Scherben von dem Spiegelmann drehen sich. Der Spiegelmann lacht.");
   });
 });

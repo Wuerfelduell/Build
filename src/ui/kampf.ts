@@ -111,8 +111,8 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
         ...(eigen&&!f.outcome?[h("p","eigenart small",h("strong","",eigen.name+": "),eigen.text)]:[]),
         h("div","status-list",...(f.outcome?[]:st.creature).map(t=>h("span","chip",t))),...(f.outcome?[]:[h("ul","tells",...fightTells(f).map(t=>h("li","",cap(t))))]))),
       h("section","combatant you"+(k.hp>0&&k.hp<=k.hpMax*0.3?" schwach":""),h("h2","","Du"),h("div","keeper-sign",keeperImg),meter(k.hp,k.hpMax,"you","Dein Leben"),h("p","small dim",`${k.hp}/${k.hpMax} Leben`),h("span","small dim","Sammlung"),concentration,h("div","status-list",...status.map(t=>h("span","chip",t))))));
-    logs.replaceChildren(...f.log.slice(-7).map(l=>h("li",l.kind,l.text)));
-    logs.scrollTop=logs.scrollHeight;
+    logs.replaceChildren(...(eigen&&!f.outcome&&f.round===1?[h("li","regel",h("strong","",eigen.name+": "),eigen.text)]:[]),...f.log.slice(-7).map(l=>h("li",l.kind,l.text)));
+    logs.scrollTop=f.round===1&&innerHeight<=500?0:logs.scrollHeight; // sideways phones read the rule there first
   };
   /** The keeper acts out a move (Codex art: hueter_schlagen_01..03 and friends), then stands again. */
   let poseTimer:number|undefined;

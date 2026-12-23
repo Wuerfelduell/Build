@@ -89,10 +89,10 @@ function paare(x: Szene): string[] {
   return x.wer.flatMap((a, i) => x.wer.slice(i + 1).map(b => a < b ? a + "/" + b : b + "/" + a));
 }
 
-/** Rein lesend. Die Welt liefert die wirklich Anwesenden als Slugs oder Bewohner-IDs. */
-export function naechsteSzene(s: RunState, c: GameContent, ort: Place, anwesend: readonly string[]): Szene | null {
+/** Rein lesend. Die Welt liefert die wirklich Anwesenden als Slugs oder Bewohner-IDs. `ohne`: gerade gescheiterte Szenen, damit sie die anderen am Ort nicht aufhalten. */
+export function naechsteSzene(s: RunState, c: GameContent, ort: Place, anwesend: readonly string[], ohne: { has(id: string): boolean } = new Set()): Szene | null {
   const nah = new Set(anwesend.map(id => id.replace(/^bewohner:/, "")));
-  let wahl = moeglicheSzenen(s, c, ort).filter(x => x.wer.every(slug => nah.has(slug)));
+  let wahl = moeglicheSzenen(s, c, ort).filter(x => !ohne.has(x.id) && x.wer.every(slug => nah.has(slug)));
   if (!wahl.length) return null;
   if (wahl.some(x => x.nach.length)) wahl = wahl.filter(x => x.nach.length);
   if (wahl.some(x => x.wenn)) wahl = wahl.filter(x => x.wenn);

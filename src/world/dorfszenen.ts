@@ -105,8 +105,8 @@ export class Dorfszenen<N extends Spieler> {
       const anker = hier[0]!;
       // Who could come: awake and not too far (someone at home steps out of the door, but nobody leaves their bed)
       const kommt = da.filter((n) => (n.sprite.visible || ph !== "night") && Math.hypot(n.sprite.x - anker.sprite.x, n.sprite.y - anker.sprite.y) <= WEIT * TILE);
-      const z = naechsteSzene(s, c, ort, kommt.map((n) => n.id));
-      if (!z || this.pause.has(z.id)) continue;
+      const z = naechsteSzene(s, c, ort, kommt.map((n) => n.id), this.pause);
+      if (!z) continue;
       const mit = z.wer.map((w) => kommt.find((n) => n.id === bewohner(w))).filter((n): n is N => !!n);
       const erster = hier.find((n) => mit.includes(n));
       if (!erster || mit.length !== z.wer.length) continue;
