@@ -11,6 +11,11 @@ describe("Meldungen am Rand", () => {
   it("lässt Eiliges sofort vor", () => {
     expect(naechste([win, lehre, fog], [win, win, win], 3)).toBe(2);
   });
+  it("lässt Eiliges warten, solange überall Eiliges steht", () => {
+    expect(naechste([win, fog], [fog, fog, fog], 3)).toBe(-1);
+    expect(naechste([win, fog], [fog, win, fog], 3)).toBe(1);
+    expect(naechste([fog], [fog, fog], 3)).toBe(0);
+  });
   it("zeigt Seiten des Lehrbuchs einzeln und nach allem anderen", () => {
     expect(naechste([lehre, win], [], 3)).toBe(1);
     expect(naechste([lehre], [lehre], 3)).toBe(-1);

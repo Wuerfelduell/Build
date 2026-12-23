@@ -250,6 +250,23 @@ describe("Handgriffe", () => {
     expect(kann(zwei, "erdhand")).toBe(false); // helps from the next world on
   });
 
+  it("an older save of the same run (crash) is still that run", () => {
+    const w = leeresWerk(), s = lauf() as RunState & { stats?: object };
+    s.stats = { ernten: 5 };
+    nachtragen(w, s);
+    const stand = structuredClone(s);
+    s.stats = { ernten: 9 };
+    nachtragen(w, s);
+    nachtragen(w, stand);
+    expect(gesamt(w, "ernten")).toBe(5);
+    // The same world begun again is another run, even once it has gone further than the first
+    const neu = lauf() as RunState & { stats?: object };
+    nachtragen(w, neu);
+    neu.stats = { ernten: 20 };
+    nachtragen(w, neu);
+    expect(gesamt(w, "ernten")).toBe(25);
+  });
+
   it("only ever help, and never change the world", () => {
     const ohne = lauf(), mit = lauf(HANDGRIFFE.map((x) => x.id));
     expect(mit.world).toEqual(ohne.world);

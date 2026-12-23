@@ -100,6 +100,14 @@ describe("Eigenarten", () => {
     enemyResolve(f, enemyPlan(f)[0]!, "parry");
     expect(f.lage.pfand).toEqual([]);
   });
+  it("Pfändet: only when the last blow lands, not one before it", () => {
+    for (const d of ["dodge", "parry"] as const) {
+      const f = kampf("buettel"); f.lage.tasche = [7];
+      const a = enemyPlan(f)[0]!;
+      enemyResolve(f, a, "miss"); enemyResolve(f, a, d); endRound(f);
+      expect(f.lage.pfand).toEqual([]);
+    }
+  });
   it("Dreht sich: every third round its strongest side turns, unless it is anchored", () => {
     const f = kampf("muehlrad"), a = awake[0]!;
     for (let i = 0; i < EIGENART.rad; i++) { f.creature.intent = "schlag"; runde(f, "dodge"); }
