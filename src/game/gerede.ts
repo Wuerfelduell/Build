@@ -312,9 +312,13 @@ export function sagen(s: RunState, c: GameContent, id: string, t: ThemaId, seite
   return { zeilen, kind: nun < 0 ? "danger" : "win" };
 }
 
-/** Bottles that would prove the brave side: only those whose sign the keeper can read. */
+/** The sign of this bottle that would prove the brave side; a Zweiklang (kunst.ts) can do it with either. Null if none can, or the keeper cannot read it. */
+export const beweisZeichen = (s: RunState, t: ThemaId, p: Potion) =>
+  [p.effect, p.zweit?.effect].find((e) => e && s.knownEffects.includes(e) && (T[t].beweis as readonly string[]).includes(e)) ?? null;
+
+/** Bottles that would prove the brave side, the cheapest first: plain ones before a Zweiklang, weak ones before strong. */
 export const beweise = (s: RunState, t: ThemaId): Potion[] =>
-  s.potions.filter((p) => p.effect && s.knownEffects.includes(p.effect) && (T[t].beweis as readonly string[]).includes(p.effect)).sort((a, b) => a.potency - b.potency);
+  s.potions.filter((p) => beweisZeichen(s, t, p)).sort((a, b) => Number(!!a.zweit) - Number(!!b.zweit) || a.potency - b.potency);
 
 // ---------- The book ----------
 

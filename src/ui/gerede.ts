@@ -4,7 +4,7 @@ import "./gerede.css";
 import { istNeu } from "../game/einfuehrung.ts";
 import { GEREDE_WERTE as W, istBrauch, type ThemaId } from "../game/gerede-werte.ts";
 import {
-  abend, artBekannt, artName, bandBekannt, beweise, geredeKarten, gespraechsstoff, gewicht, glaubt, laufend, sagen, satz, themaText, weiter, woher, worteUebrig,
+  abend, artBekannt, artName, bandBekannt, beweise, beweisZeichen, geredeKarten, gespraechsstoff, gewicht, glaubt, laufend, sagen, satz, themaText, weiter, woher, worteUebrig,
   type GeredeKarte,
 } from "../game/gerede.ts";
 import type { Antwort } from "../game/gespraech.ts";
@@ -140,7 +140,7 @@ export function geredeTeil(v: View, id: string, sagte: (frage: string, a: Antwor
   return h("section", "gerede-reden", h("h3", "", "Gerede"), ...glaube,
     card(field("Worüber willst du reden?", select("Worüber willst du reden?", "gerede-stoff", themen.map((x) => [x, themaText(x).name] as const), t, (x) => { stoff = x as ThemaId; v.refresh(); })),
       n ? h("ul", "small gerede-dann", h("li", "", motte(1), ` Mut: ${dann(n)}${klang(n)}`), h("li", "", motte(-1), ` Angst: ${dann(-n)}${klang(-n)}`)) : h("p", "small danger", `${name} hört dir nicht zu. Dafür fehlt das Vertrauen.`),
-      row(wort(1), wort(-1), p ? button(`Beweisen: ${p.name} (${EFFECTS[p.effect!].name})`, () => sagte(`Beweisen, mit ${p.name}`, sagen(s, c, id, t, 1, p)), { disabled: !rest || alt >= 3, key: "gerede-beweis", title: dann(3) }) : null),
+      row(wort(1), wort(-1), p ? button(`Beweisen: ${p.name} (${EFFECTS[beweisZeichen(s, t, p)!].name})`, () => sagte(`Beweisen, mit ${p.name}`, sagen(s, c, id, t, 1, p)), { disabled: !rest || alt >= 3, key: "gerede-beweis", title: dann(3) }) : null),
       p && rest && alt < 3 ? h("p", "small dim", `Der Beweis wiegt so viel wie nur möglich. ${p.name} ist danach weg.`) : null,
       rest && n && Math.abs(alt) >= 3 ? h("p", "small dim", `${name} glaubt das schon so fest, wie man etwas glauben kann.`) : null,
       h("p", "small dim", rest ? `Noch ${rest} ${rest === 1 ? "Wort" : "Worte"} heute. Je mehr dir jemand vertraut, desto mehr wiegt es.${istBrauch(s, t) ? " Darum gibt es schon einen Brauch." : ""}` : "Für heute hast du genug geredet. Morgen wieder.")));

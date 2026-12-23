@@ -17,7 +17,7 @@ Fünf Plätze nebeneinander. Über Nacht: +1 für jeden Nachbarn, den der Ton ma
 
 ## Mischkelch (Meisterstücke ab Ring 1, Vereinen ab Ring 2)
 
-Das zweite Fläschchen kommt in das erste. Mag der Ton des ersten den des zweiten, entsteht ein **Zweiklang** mit beiden Wirkungen. Ist er ihm egal, passiert nichts. Meidet er ihn, verdirbt das zweite und das erste ist wieder jung. Ein Zweiklang hilft bei Anliegen, Nebelzungen, Bannzeichen, Begegnungen und Entscheidungen im Dorf mit beiden Wirkungen. Im Kampf und in der Laterne zählt nur die erste.
+Das zweite Fläschchen kommt in das erste. Mag der Ton des ersten den des zweiten, entsteht ein **Zweiklang** mit beiden Wirkungen. Ist er ihm egal, passiert nichts. Meidet er ihn, verdirbt das zweite und das erste ist wieder jung. Ein Zweiklang hilft bei Anliegen, Nebelzungen, Bannzeichen, Begegnungen, Entscheidungen und Gerüchten im Dorf mit beiden Wirkungen. Im Kampf und in der Laterne zählt nur die erste.
 
 ## Meisterstücke
 
