@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test";
 import { GK_POOL } from "../src/game/knowledge-general.ts";
 import { zaehlerOf } from "../src/game/statistik.ts";
 import { nebelOf } from "../src/game/nebel.ts";
-import { test, expect, bewegen, benutzen, kampffenster, laden, neuLaden, panel, pruefen, schliessen, station, zurueck, zustand, bossSuchen, duell, heimweg, kampf, kampfFortsetzen, lehrbuch, nebelAktionen, neueWelt } from "./hilfe/spiel.ts";
+import { test, expect, bewegen, benutzen, kampffenster, laden, neuLaden, stand, starten, panel, pruefen, schliessen, station, zurueck, zustand, bossSuchen, duell, heimweg, kampf, kampfFortsetzen, lehrbuch, nebelAktionen, neueWelt } from "./hilfe/spiel.ts";
 
 async function bilanz(p: Page) {
   await p.waitForFunction(() => window.spiel.s.achievements.length === 0);
@@ -176,4 +176,24 @@ test("D · Neuladen auf dem Kampfergebnis vor der Bestätigung", async ({page}) 
   pruefen("D/Kampfergebnis", funde);
   if (danach.geschichte?.seiten.length) await page.keyboard.press("Escape");
   await bewegen(page);
+});
+
+test("D · Ort hinter dem Wegweiser: neu laden, zurück auf den Weg und noch einmal hin", async ({page}) => {
+  const daten = stand("pfad"), key = "letzte-werkstatt:spielstand", s = JSON.parse(daten[key]!);
+  const weg = String(s.journey.requestId);
+  s.staetten = { wachhaus: { wege: [weg] } };
+  s.wege = { ...s.wege, [weg]: { lage: "still", weg: [], nischen: [], lichter: [], luege: "gelb", erledigt: [], funde: [], ...s.wege?.[weg], statt: "wachhaus" } };
+  s.unterwegs = { leben: 15, mut: 0, statt: "wachhaus" };
+  await starten(page, { ...daten, [key]: JSON.stringify(s), "lw-willkommen": "1", "lw-erster-kampf": "1" });
+  const raus = page.getByText("E: Zurück auf den Weg", { exact: true }), schild = page.getByText("E: Wegweiser", { exact: true });
+  await expect(raus).toBeVisible();
+  await behalten(page);
+  await expect(raus).toBeVisible();
+  await benutzen(page);
+  await expect(schild).toBeVisible();
+  expect((await zustand(page)).unterwegs).toEqual({ leben: 15, mut: 0 });
+  await benutzen(page);
+  await expect(raus).toBeVisible();
+  expect((await zustand(page)).unterwegs?.statt).toBe("wachhaus");
+  await behalten(page);
 });

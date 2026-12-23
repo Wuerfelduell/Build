@@ -84,6 +84,21 @@ Es gibt 64 Anliegen mit einem Weg (`journey` in `content/anliegen/*.json`). Alle
 
 Weitere feste Ziele sind unter anderem der Bildstock am Rain, die Schule ohne Dach, der Schwurstein, die Pfändersbrücke, der Zollsteg am stillen Dorf und die ausgebrannte Gerichtsküche.
 
+### Orte hinter dem Wegweiser
+
+Acht begehbare Orte abseits der Auftragswege, `content/wege/staetten.json`, Regeln in `docs/WEGE.md`.
+
+| Ort | Was existiert | Stand | Fundstelle |
+|---|---|---|---|
+| Wachhaus | Verlassenes Haus der Wache, vier Lampenpfähle, geputzte Stiefel vor der Tür. | fest | `staetten.json` → `wachhaus` |
+| Bleiche | Eine Wäscherin hängt die Hemden von Verschwundenen auf. | fest | `staetten.json` → `bleiche` |
+| Glashaus | Drei Töpfe, Handabdrücke von innen auf Kniehöhe. | fest | `staetten.json` → `glashaus` |
+| Beinhaus im Nebel | Kerzenkreis um einen Altar, die Toten sagen wahre Gesetze. Ob es das Beinhaus am Friedhof ist, sagt niemand. | fest | `staetten.json` → `beinhaus` |
+| Die Näherin | Näht den Nebel an den Boden. | fest | `staetten.json` → `naeherin` |
+| Zollhaus | Ein Zöllner mit Waage und neun Münzen für die Augen der Toten. | fest | `staetten.json` → `zollhaus` |
+| Läuthaus | Vier Glocken. Drüben im Nebel antwortet jemand an vier anderen. | fest | `staetten.json` → `laeuthaus` |
+| Deine Werkstatt | Die eigene Werkstatt, nur steht sie hier schon lange. Wer im Fenster rührt, bleibt offen. | angedeutet | `staetten.json` → `kammer` |
+
 ### Nur gestreifte Orte
 
 | Ort | Was existiert | Stand | Fundstelle |
