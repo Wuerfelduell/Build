@@ -176,9 +176,9 @@
       "text": "Kunigunde backt nicht mehr. Das Dorf hat drei Tage kein Brot, dann backt sie wieder, schweigend, mit dem Mehl der Krämerin, und isst selbst keins davon."
     },
     "outcomes": {
-      "purify": "Das Mehl aus der Mühle ist jetzt nur noch Mehl, ohne Ringe, ohne Zähne. Kunigunde backt weiter damit. Sie sagt: Was der Nebel nimmt, gibt er so wenigstens als Brot zurück. Sie meint es nicht als Trost.",
+      "purify": "Das Mehl aus der Mühle ist jetzt nur noch Mehl, ohne Ringe, ohne Zähne. Kunigunde backt weiter damit. Sie sagt: „Was der Nebel nimmt, gibt er so wenigstens als Brot zurück.“ Sie meint es nicht als Trost.",
       "reveal": "Kunigunde erfährt, woher ihr Mehl kommt, und geht zu Ottilie. Was sie sich sagen, hört keiner. Am nächsten Tag ist Kunigundes Rückstand bei der Krämerin gestrichen.",
-      "purge": "Die Mühle hört auf zu mahlen. Das Dorf hat kein Mehl mehr außer dem, was im Laden steht. Ottilie verkauft das letzte zum Einkaufspreis, und Walburga bringt Kunigunde ihre Rüben."
+      "purge": "Die Mühle hört auf zu mahlen. Ottilie verkauft die letzten Säcke zum Einkaufspreis. Seither streckt Kunigunde den Teig mit Walburgas Rüben. Man schmeckt es, und keiner beschwert sich."
     },
     "reward": {
       "kind": "goods",

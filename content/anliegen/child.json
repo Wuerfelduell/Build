@@ -51,9 +51,8 @@
       "amount": 1
     },
     "askers": {
-      "trades": [
-        "Ziegenhirte",
-        "Bäuerin"
+      "villagers": [
+        "bewohner:walburga-imhof"
       ]
     },
     "reveals": [

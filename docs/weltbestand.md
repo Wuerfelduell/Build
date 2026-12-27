@@ -133,7 +133,7 @@ Alle zwanzig sind **fest**. Fundstelle ist jeweils `content/dorf/bewohner/<Datei
 | Figur | Wer | Geheimnisse | Stand | Datei |
 |---|---|---|---|---|
 | Gerlinde Haas, 41 | Wirtin | Kippte etwas in den Brunnen, um Bier zu verkaufen. Schreibt auf, was Leute im Suff erzählen. | fest | `gerlinde-haas.json` |
-| Ambros Zehnder, 66 | Mesner | Versenkte die Glocke, weil nach jedem Läuten ein Haus fehlte. Schnitt die letzten Seiten aus dem Lehrbuch. Kann nicht lesen. | fest | `ambros-zehnder.json` |
+| Ambros Zehnder, 66 | Mesner | Versenkte die Glocke, weil nach jedem Läuten ein Haus fehlte. Schnitt die letzten Seiten aus dem Lehrbuch. Kann nicht lesen. Einen Pfarrer gibt es nicht mehr, seither betet Ambros vor und sitzt im Beichtstuhl. Lossprechen darf er keinen. | fest | `ambros-zehnder.json` |
 | Ottilie Brandauer, 58 | Krämerin | Holt ihre Ware aus Häusern, die der Nebel genommen hat, und führt Buch über die Besitzer. Der Händler mit dem grünen Wagen war ihr Mann Lorenz. | fest | `ottilie-brandauer.json` |
 | Wendelin Fähr, 74 | Fährmann ohne Fluss | Ein Fahrgast, der nie bezahlt hat, sitzt nachts in seinem Kahn. Sammelt die Augenmünzen der Toten. | fest | `wendelin-faehr.json` |
 | Jost Imhof, 45 | Holzfäller | Zeichnet schlafend Wege durch den Nebel. Weiß, dass er nicht ganz derselbe ist, der in den Wald ging. | fest | `jost-imhof.json` |
@@ -191,7 +191,7 @@ Kennt der Spieler alle Teile eines Fadens, schreibt der Meister seine Erkenntnis
 | Vogt, Einnehmer, Boten | Leute des stillen Dorfs und des Gerichts, ohne Namen. | fest | `anliegen/trade.json` → `die-marktstunde`, `anliegen/field.json` → `der-zehnte-schatten`, `anliegen/visitor.json` → `der-brief-ohne-gesicht` |
 | Wendelins Fahrgast | Sitzt nachts auf der hinteren Bank. Wer er ist, bleibt offen. | fest | `content/dorf/bewohner/wendelin-faehr.json` |
 | Mutter der Geschwister Reiter | Blieb im Nebel zurück. Ihre Stimme rief zweimal zugleich. | angedeutet | `content/dorf/bewohner/elsbeth-reiter.json` |
-| Bleß | Veits Hund. Veit redet ständig mit ihm. In manchen Texten sieht der Spieler ihn nicht, in anderen handelt er sichtbar. | fest | `content/dorf/bewohner/veit-reiter.json`, `content/dorf/szenen.json`, `content/dorf/ereignisse.json` (`die-tasche-der-gasse`) |
+| Bleß | Veits Hund. Ein wirklicher Hund, den alle sehen. Veit redet ständig mit ihm. | fest | `content/dorf/bewohner/veit-reiter.json`, `content/dorf/szenen.json` (`zwei-kurze`) |
 | Fremde am Tor | Blinder Kohlenmaler, Bader, Spielpfeiferin vom Moor, Frau mit der Wiege, Fremder mit dem Sündenrock, Frau mit den zwei Schalen. Sie kommen in je einem Ereignis vor, ihre Herkunft bleibt offen. | angedeutet | `content/dorf/ereignisse.json` |
 | Begegnungen am Weg | Händler ohne Karren, Wanderarzt, Kind am Wegrand, Bote, Doppelgänger, Prozession. Man trifft sie, ihre Herkunft bleibt offen. | angedeutet | `content/wege/begegnungen.json` |
 
@@ -216,7 +216,7 @@ Alle Wesen sind als Gegner **fest**, und jedes hat eine eigene Kampfregel (`docs
 | Gruppe | Was existiert | Stand | Fundstelle |
 |---|---|---|---|
 | Das Gericht im dritten Ring | Verurteilte eine ganze Gegend zum Vergessen. Hat Schreiber, Boten, Gerichtsdiener, Siegel, Zellen und Archiv. | fest | `content/dorf/gespraeche.json` (`_faeden.urteil`), `content/dorf/bewohner/hieronymus-strobl.json` |
-| Sein Zustand | Laut Strobls Beruf gibt es das Gericht nicht mehr. In Anliegen aus Ring 3 handelt es trotzdem weiter: Es pfändet, versteigert und stellt zu. | fest | `content/dorf/bewohner/hieronymus-strobl.json`, `anliegen/house.json` → `die-pfaendung`, `anliegen/trade.json` → `das-hoechste-gebot` |
+| Sein Zustand | Es dürfte das Gericht nicht mehr geben, so steht es bei Strobls Beruf. Im dritten Ring tagt es nachts trotzdem weiter: Es pfändet, versteigert und stellt zu. | fest | `content/dorf/bewohner/hieronymus-strobl.json`, `anliegen/house.json` → `die-pfaendung`, `anliegen/trade.json` → `das-hoechste-gebot` |
 | Frühere Prozesse | Gegen Hexen, Brunnenvergifter und Meister, mit Folter. Nur eine Zeile. | angedeutet | `content/dorf/bewohner/hieronymus-strobl.json` (`lore.source`) |
 | Abgabenverwaltung | Zehnthaus, Einnehmer, Vogt und Zollsteg am stillen Dorf. Wie sie zum Gericht stehen, wird nicht erklärt. | angedeutet | `anliegen/field.json` → `der-zehnte-schatten`, `anliegen/trade.json` → `die-marktstunde`, `anliegen/visitor.json` → `das-freie-geleit` |
 | Imkerzunft | Dietrich erkennt ihre Jahresnägel in einem Pfosten. Die einzige erwähnte Zunft. | angedeutet | `content/dorf/bewohner/dietrich-gassner.json` (`das-jahr`) |
@@ -373,13 +373,7 @@ Das fiel beim Lesen auf. Hier ist jeder Punkt am Text oder Code belegt, die Lös
 | Punkt | Stand | Fundstelle |
 |---|---|---|
 | `docs/MAGIC.md` wird als Grundlage genannt, fehlt aber auf diesem Branch. Es liegt nur auf `claude/project-thread-3ylimx`. | fest | `CONCEPT.md`, `docs/GESCHICHTE.md` |
-| `docs/GESCHICHTE.md` beschreibt zwölf Bewohner und sechs Fäden. Im Spiel sind es zwanzig und sieben. | fest | `docs/GESCHICHTE.md`, `content/dorf/bewohner/`, `content/dorf/gespraeche.json` |
 | Die Ringtabelle in `docs/KAMPF.md` nennt zehn gewöhnliche Wesen. Im Code und in der Tabelle der Eigenarten sind es zwanzig. | fest | `docs/KAMPF.md`, `src/combat/wesen.ts` |
 | `CONCEPT.md` nennt drei Laternen je Ring. Im Code braucht Ring 0 vier. | fest | `CONCEPT.md`, `src/game/nebel-werte.ts` |
-| `docs/EREIGNISSE.md` nennt das Fenster für Dorfereignisse noch offen. Es ist inzwischen eingebaut. | fest | `docs/EREIGNISSE.md`, `src/ui/ereignis.ts` |
-| Bleß ist einmal unsichtbar und einmal ein Hund, den alle sehen. | fest | `content/dorf/ereignisse.json` (`die-tasche-der-gasse`), `content/dorf/szenen.json` (`zwei-kurze`) |
-| Das Gericht gibt es laut Strobl nicht mehr, es handelt aber weiter. | fest | `content/dorf/bewohner/hieronymus-strobl.json`, `anliegen/house.json` → `die-pfaendung` |
 | Die zweite Abschrift nennt Letzthof, das Datum der Vollstreckung ist aber noch leer. Trotzdem nimmt der Nebel dort schon Häuser. | fest | `anliegen/mind.json` → `die-zweite-abschrift`, `src/game/run.ts` |
-| Ambros ist nur Mesner und kann nicht lesen, steht in Anliegen aber auf der Kanzel und gibt den Segen. | fest | `content/dorf/bewohner/ambros-zehnder.json`, `anliegen/mind.json` |
-| Der Nebeltext spricht vom „Krämer“, im Laden steht aber die Krämerin Ottilie. | fest | `content/nebel/nebel.json`, `content/dorf/bewohner/ottilie-brandauer.json` |
 | Schänke, Schmiede, Backstube und Friedhof haben noch kein Gebäude auf der Karte. | fest | `src/world/szene.ts` |

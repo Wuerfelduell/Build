@@ -5,7 +5,7 @@
 {"id":"fig.veit-reiter.005","occasion":"describe_symptom","feeling":"*","stance":"hiding","villager":"bewohner:veit-reiter","text":"Bei Fuß, ich red ja schon weiter. {Detail}"}
 {"id":"fig.veit-reiter.006","occasion":"try_item","feeling":"*","stance":"*","villager":"bewohner:veit-reiter","text":"Aus, das ist für mich. Lass mich's erst in den Ärmel schieben."}
 {"id":"fig.veit-reiter.007","occasion":"side_effect","feeling":"*","stance":"*","villager":"bewohner:veit-reiter","text":"{Nebenwirkung} Und jetzt erklär du dem Hund, dass er da ruhig bleiben soll."}
-{"id":"fig.veit-reiter.008","occasion":"pay","feeling":"*","stance":"*","villager":"bewohner:veit-reiter","text":"Fürs Hüten hab ich {Preis} gekriegt, die gehen an dich.","tags":["money"]}
+{"id":"fig.veit-reiter.008","occasion":"pay","feeling":"*","stance":"*","villager":"bewohner:veit-reiter","text":"Fürs Hüten hab ich {Preis} gekriegt. Das geht an dich.","tags":["money"]}
 {"id":"fig.veit-reiter.009","occasion":"gossip","feeling":"*","stance":"*","villager":"bewohner:veit-reiter","text":"Was weißt denn du von {Person}, Bleß? {Geruecht}","tags":["gossip"]}
 {"id":"fig.veit-reiter.010","occasion":"hint","feeling":"*","stance":"unsure","villager":"bewohner:veit-reiter","text":"Wenn ich's übers Bellen weg recht verstanden hab, ging's so. {Hinweis}"}
 {"id":"fig.veit-reiter.011","occasion":"fog_fear","feeling":"*","stance":"*","villager":"bewohner:veit-reiter","text":"Ganz sachte rückst jetzt zu mir, Meister. Er zieht schon die Lefzen hoch.","tags":["fog"]}

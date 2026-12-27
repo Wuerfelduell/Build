@@ -744,7 +744,8 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
       lines.push(speak(s, c, v, "side_effect", { Nebenwirkung: `${cap(side)}.` }) ?? `Es hat gewirkt, aber ${side}.`);
     } else lines.push(speak(s, c, v, "thanks", {}) ?? "Es hat gewirkt.");
     const pay = r.reward.kind === "coin" ? `${lohn} ${lohn === 1 ? "Münze" : "Münzen"}` : r.reward.kind === "goods" ? "einen Korb mit Zutaten" : r.reward.kind === "clarity" ? "ein Versprechen" : "einen Gefallen";
-    applyReward(s, { ...r, reward: { ...r.reward, amount: lohn } });
+    const mehr = applyReward(s, { ...r, reward: { ...r.reward, amount: lohn } });
+    if (mehr) zeichen.unshift(`(${mehr})`);
     lines.push(speak(s, c, v, "pay", { Preis: pay }) ?? `Du bekommst ${pay}.`, ...zeichen);
     s.achievements.push(`quest:${r.domain}`);
     revealSecrets(s, c, r);
@@ -780,15 +781,26 @@ export function wetterAm(s: RunState, d: number): Weather {
 /** Tomorrow's weather: what the lamps lit today will face in their second night. */
 export const wetterMorgen = (s: RunState): Weather => wetterAm(s, day(s) + 1);
 
-function applyReward(s: RunState, r: Request) {
+/** Pays out; returns in plain words what a basket, a promise or a favour turned out to be. */
+function applyReward(s: RunState, r: Request): string | null {
   const amt = r.reward.amount;
   if (r.reward.kind === "coin") s.coins += amt;
   else if (r.reward.kind === "goods") {
     const mats = s.world.materials.filter((m) => m.ring <= s.ring);
     const rng = stream(s.seed, `goods-${s.nextId++}`);
-    for (let i = 0; i < Math.max(2, amt); i++) { const m = rng.pick(mats); s.stock[m.id] = (s.stock[m.id] ?? 0) + 1; }
-  } else if (r.reward.kind === "clarity") s.fog = Math.max(0, s.fog - Math.max(1, Math.round(amt / 2)));
-  else s.coins += Math.max(1, Math.round(amt / 2));
+    const korb: Record<string, number> = {};
+    for (let i = 0; i < Math.max(2, amt); i++) { const m = rng.pick(mats); s.stock[m.id] = (s.stock[m.id] ?? 0) + 1; korb[m.id] = (korb[m.id] ?? 0) + 1; }
+    return `Im Korb: ${Object.entries(korb).map(([id, n]) => `${n}× ${matName(s, id)}`).join(", ")}.`;
+  } else if (r.reward.kind === "clarity") {
+    const vorher = s.fog;
+    s.fog = Math.max(0, s.fog - Math.max(1, Math.round(amt / 2)));
+    return vorher > s.fog ? `Das Versprechen gilt schon: Der Nebel weicht (−${vorher - s.fog}).` : "Der Nebel ist schon so weit fort, wie er geht.";
+  } else {
+    const n = Math.max(1, Math.round(amt / 2));
+    s.coins += n;
+    return `Der Gefallen bringt dir ${n} ${n === 1 ? "Münze" : "Münzen"} ein.`;
+  }
+  return null;
 }
 
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
@@ -1089,7 +1101,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     if (s.fog > 0) teile.push({ text: `Ring ${s.ring} öffnet sich`, n: -Math.min(s.fog, BALANCE.ringOpenRelief) });
     s.fog = Math.max(0, s.fog - BALANCE.ringOpenRelief);
     const woke = s.world.axes.filter((a) => !a.hidden && a.wakesAtRing === s.ring);
-    log(s, `Die Laternen halten. Der Nebel weicht bis zum nächsten Ring zurück. ${ringOeffnet(s.ring)}${woke.length ? " In der Werkstatt riecht etwas anders als gestern: Die Dinge haben eine Eigenschaft mehr." : ""}`, "win");
+    log(s, `Die Laternen halten. ${ringOeffnet(s.ring)}${woke.length ? " In der Werkstatt riecht etwas anders als gestern: Die Dinge haben eine Eigenschaft mehr." : ""}`, "win");
     // Every material of the new ring is renewable: non-plants get a source at the fog edge, plants come as seeds for the garden
     for (const m of s.world.materials.filter((x) => x.ring === s.ring)) {
       if (m.plant) s.stock[m.id] = (s.stock[m.id] ?? 0) + BALANCE.ringPlantSeeds;

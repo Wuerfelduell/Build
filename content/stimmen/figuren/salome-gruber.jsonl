@@ -5,7 +5,7 @@
 {"id":"fig.salome-gruber.005","occasion":"describe_symptom","feeling":"*","stance":"honest","villager":"bewohner:salome-gruber","text":"Zum Nachruf fehlt dir noch ein Satz. {Detail}"}
 {"id":"fig.salome-gruber.006","occasion":"try_item","feeling":"*","stance":"*","villager":"bewohner:salome-gruber","text":"Leicht war's in der Hand. Mal sehen, wie schwer's mich ankommt."}
 {"id":"fig.salome-gruber.007","occasion":"side_effect","feeling":"*","stance":"*","villager":"bewohner:salome-gruber","text":"{Nebenwirkung} Friedlich hätt der Tag zu Ende gehen können."}
-{"id":"fig.salome-gruber.008","occasion":"pay","feeling":"*","stance":"*","villager":"bewohner:salome-gruber","text":"Um {Preis} war mir früher ein ganzes Begräbnis zu haben. Da, nimm.","tags":["money"]}
+{"id":"fig.salome-gruber.008","occasion":"pay","feeling":"*","stance":"*","villager":"bewohner:salome-gruber","text":"Um {Preis} war bei mir früher ein ganzes Begräbnis zu haben. Da, nimm.","tags":["money"]}
 {"id":"fig.salome-gruber.009","occasion":"gossip","feeling":"*","stance":"*","villager":"bewohner:salome-gruber","text":"Über {Person} hätt ich schon die ersten Worte beisammen. {Geruecht}","tags":["gossip"]}
 {"id":"fig.salome-gruber.010","occasion":"hint","feeling":"*","stance":"unsure","villager":"bewohner:salome-gruber","text":"Ein Mann von gutem Ruf hat mir das am offenen Grab gesagt. {Hinweis}"}
 {"id":"fig.salome-gruber.011","occasion":"fog_fear","feeling":"*","stance":"*","villager":"bewohner:salome-gruber","text":"Eine ruhige Nacht war uns beschieden, bis der da draußen angefangen hat, die Erde glatt zu treten.","tags":["fog"]}

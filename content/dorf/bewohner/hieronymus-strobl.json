@@ -4,7 +4,7 @@
   "name": "Hieronymus Strobl",
   "sex": "m",
   "age": 63,
-  "trade": "Gerichtsschreiber eines Gerichts, das es nicht mehr gibt",
+  "trade": "Gerichtsschreiber eines Gerichts, das es nicht mehr geben dürfte",
   "home": "Kommt aus dem dritten Ring mit einem Aktenbündel auf dem Rücken. Wohnt in der Schänke, im Hinterzimmer, zwischen Papierstapeln, die jede Nacht höher werden.",
   "temperament": "mad",
   "fog": "knows",
@@ -79,7 +79,7 @@
     "replace": [
       {
         "from": "Nebel",
-        "to": "Vollstreckung"
+        "to": "Vollzug"
       }
     ]
   },

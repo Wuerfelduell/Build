@@ -63,17 +63,18 @@
       "text": "In der fünften Nacht kommt die alte Hebamme nach Hause. Sie bleibt am Nebelrand stehen und wartet, und der Nebel wartet mit ihr, einen ganzen Hof näher als vorher."
     },
     "outcomes": {
-      "preserve": "Die Erde schließt sich. Die Tochter träumt weiter von ihrer Mutter, aber im Traum friert sie nicht mehr. Sie sitzt nur da und zählt.",
+      "preserve": "Die Erde schließt sich. Kunigunde träumt weiter von ihrer Mutter, aber im Traum friert sie nicht mehr. Sie sitzt nur da und zählt.",
       "calm": "Das Grab bleibt offen, aber still. Wer vorbeigeht, hört ein Wiegenlied, und keiner geht mehr gern vorbei.",
-      "seal": "Das Grab ist zu, fest wie Stein. In der Nacht weint die Tochter, weil sie im Traum vor einer Tür steht, die nicht mehr aufgeht."
+      "seal": "Das Grab ist zu, fest wie Stein. In der Nacht weint Kunigunde, weil sie im Traum vor einer Tür steht, die nicht mehr aufgeht."
     },
     "reward": {
       "kind": "clarity",
       "amount": 2
     },
     "askers": {
-      "minAge": 25,
-      "maxAge": 60
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
     }
   },
   {
@@ -174,7 +175,7 @@
     },
     "outcomes": {
       "silence": "Die Glocke schweigt. Ambros ruft die Stunden jetzt richtig, zum ersten Mal seit Jahren, und ist darüber so erschrocken, dass er einen Tag lang gar nichts mehr ruft.",
-      "seal": "Der Brunnen ist zu. Eine Kruste über dem Wasser, hart wie Stein, und das Dorf hat kein Wasser mehr, nur noch den Bach und Gerlindes Bier. Ambros sagt, das sei es wert.",
+      "seal": "Über der Glocke liegt eine Kruste, hart wie Stein. Der Brunnen ist jetzt nur noch halb so tief, und jeder Eimer setzt mit einem Klopfen auf. Ambros zuckt bei jedem zusammen und sagt, das sei es wert.",
       "sever": "Das Seil reißt, unten, tief. Man hört es durch den Boden zurückschnellen. Die Glocke liegt still. Am nächsten Morgen ist am Rand ein Licht mehr, eins, das niemand angezündet hat.",
       "ward": "Die Glocke läutet weiter, aber was am Seil zieht, kommt nicht mehr herauf. Jeden Morgen liegt am Brunnenrand ein Stück nasses Seil, kürzer als am Vortag. Ambros sammelt die Stücke und zählt sie."
     },
@@ -196,7 +197,7 @@
         "secret": "die-glocke"
       }
     ],
-    "outcomeOther": "Die Glocke schlägt ein letztes Mal, dumpf, und dann nie wieder. Ambros sitzt am Morgen zum ersten Mal am Brunnenrand. Er sagt: Ich hab sie selbst hinuntergelassen. Er sagt es zu dir, und zu niemandem sonst."
+    "outcomeOther": "Die Glocke schlägt ein letztes Mal, dumpf, und dann nie wieder. Ambros sitzt am Morgen zum ersten Mal am Brunnenrand. Er sagt: „Ich hab sie selbst hinuntergelassen.“ Er sagt es zu dir, und zu niemandem sonst."
   },
   {
     "id": "das-kaestchen-unter-der-schwelle",
@@ -257,7 +258,7 @@
       "hurt": ["bewohner:agnes-ruoff"]
     },
     "outcomes": {
-      "seal": "Das Kästchen ist zu, für immer, und hört auf zu zählen. Agnes legt es unter ihre neue Schwelle in Letzthof. Sie sagt: Jetzt gehöre ich hierher. Ob sie das gut findet, sagt sie nicht.",
+      "seal": "Das Kästchen ist zu, für immer, und hört auf zu zählen. Agnes legt es unter ihre neue Schwelle in Letzthof. Sie sagt: „Jetzt gehöre ich hierher.“ Ob sie das gut findet, sagt sie nicht.",
       "preserve": "Das Kästchen zählt weiter, aber langsamer, eine Zahl pro Woche. Agnes hört jeden Sonntag zu. Sie sagt, wenn es bei zwölf ankommt, geht sie heim. Sie sagt nicht, wohin.",
       "silence": "Das Kästchen schweigt. Agnes macht den frischen Knoten an ihrer Schnur auf. Ihre Hände zittern dabei, das hat noch niemand gesehen."
     },
@@ -276,7 +277,7 @@
         "bewohner:agnes-ruoff"
       ]
     },
-    "outcomeOther": "Das Kästchen hört auf zu zählen. Agnes legt die Hand darauf und sagt, ohne den Puls zu fühlen, ohne Befund: Ich war die Letzte. Ich bin nicht gegangen, als er kam. Ich bin gegangen, als er ging."
+    "outcomeOther": "Das Kästchen hört auf zu zählen. Agnes legt die Hand darauf und sagt, ohne den Puls zu fühlen, ohne Befund: „Ich war die Letzte. Ich bin nicht gegangen, als er kam. Ich bin gegangen, als er ging.“"
   },
   {
     "id": "die-hintere-bank",
@@ -335,7 +336,7 @@
     },
     "outcomes": {
       "sever": "Der Fahrgast steht auf, geht über die Brücke und ist weg. In dieser Nacht schläft Wendelin hinten im Kahn, auf der hinteren Bank, zum ersten Mal seit vierzig Jahren. Morgens klopft er nur noch einmal auf Holz.",
-      "open": "Auf der anderen Seite der Brücke ist für einen Augenblick ein Ufer, mit Gras und einem Steg. Der Fahrgast steigt hinüber und winkt. Wendelin sagt, als du es ihm erzählst: Siehst du. Den Fluss gibt's noch.",
+      "open": "Auf der anderen Seite der Brücke ist für einen Augenblick ein Ufer, mit Gras und einem Steg. Der Fahrgast steigt hinüber und winkt. Wendelin sagt, als du es ihm erzählst: „Siehst du. Den Fluss gibt's noch.“",
       "calm": "Der Fahrgast bleibt sitzen, aber ruhig, mit den Händen im Schoß. Er geht nicht. Wendelin sagt, das ist in Ordnung, man kann auch zu zweit auf einen Fluss warten.",
       "forget": "Der Fahrgast vergisst, dass er übersetzen wollte, und Wendelin vergisst, dass er ihn je übergesetzt hat. Er schläft jetzt hinten im Kahn. Vorne sitzt jemand, und das stört ihn nicht."
     },
@@ -686,9 +687,9 @@
     ],
     "journey": {
       "destination": "shrine",
-      "name": "der Bildstock am Rain",
-      "nameTo": "zum Bildstock am Rain",
-      "nameAt": "am Bildstock am Rain",
+      "name": "das Hirtenbild am Viehgatter",
+      "nameTo": "zum Hirtenbild am Viehgatter",
+      "nameAt": "am Hirtenbild am Viehgatter",
       "ring": 1,
       "task": "place_item",
       "goal": "Das Gefertigte in die Tropfmulde vor dem Hirtenbild legen.",

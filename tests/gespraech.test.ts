@@ -154,7 +154,11 @@ describe("Gespräche", () => {
     const bond = content.villagers.find((v) => v.id === AMBROS)!.bonds.find((b) => s.villagers.some((x) => x.id === b.to))!;
     s.villagers.find((x) => x.id === bond.to)!.lost = true;
     const a = reden(s, content, AMBROS, "befinden");
-    expect(a.zeilen[0]).toContain("Wer soll das sein?");
+    const vergessen = content.villagers.find((v) => v.id === bond.to)!.name;
+    expect(a.zeilen[0]).toContain(vergessen);
+    // Two people have to be asked, then the village has it behind it; whoever came later never knew them
+    const gefragt = s.villagers.filter((x) => !x.lost && x.id !== AMBROS).filter((x) => reden(s, content, x.id, "befinden").zeilen[0]!.includes(vergessen));
+    expect(gefragt.length).toBeLessThanOrEqual(1 + content.villagers.filter((v) => v.bonds.some((b) => b.to === bond.to && (b.kind === "family" || b.kind === "love"))).length);
     expect(chronik(s, content).find((e) => e.id === bond.to)!.name).toContain("▒");
   });
   it("evening visits: at most one per day, only from people who like you", () => {

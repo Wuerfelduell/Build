@@ -79,6 +79,26 @@
     ],
     "replace": [
       {
+        "from": "in den Nebel",
+        "to": "ins Wetter"
+      },
+      {
+        "from": "der Nebel",
+        "to": "das Wetter"
+      },
+      {
+        "from": "Der Nebel",
+        "to": "Das Wetter"
+      },
+      {
+        "from": "den Nebel",
+        "to": "das Wetter"
+      },
+      {
+        "from": "Den Nebel",
+        "to": "Das Wetter"
+      },
+      {
         "from": "Nebel",
         "to": "Wetter"
       }

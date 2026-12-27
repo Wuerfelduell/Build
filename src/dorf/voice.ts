@@ -82,7 +82,8 @@ export function render(b: Block, v: Villager, facts: Facts, rng: () => number): 
   let t = b.text;
   if (r.address === "") t = t.replace(/,?\s*\{Anrede\}\s*,?/g, " ");
   t = t.replace(/\{([A-Za-z]+)\}/g, (_, p: string) => (p === "Anrede" ? r.address : (facts[p as Placeholder] ?? "")));
-  for (const x of r.replace) t = t.split(x.from).join(x.to);
+  // Whole words only: whoever says "Wetter" for the fog still lives at the "Nebelrand"
+  for (const x of r.replace) t = t.replace(new RegExp(`(?<!\\p{L})${x.from}(?=s?(?!\\p{L}))`, "gu"), x.to);
   if (b.villager === undefined && !/\?\s*$/.test(t) && rng() < r.affixChance) {
     const pre = r.prefixes.length > 0 && (r.suffixes.length === 0 || rng() < 0.5);
     const list = pre ? r.prefixes : r.suffixes;
@@ -91,7 +92,8 @@ export function render(b: Block, v: Villager, facts: Facts, rng: () => number): 
       t = pre ? `${a} ${t}` : `${t} ${a}`;
     }
   }
-  return tidy(t);
+  // Shown in quotes, so a quote inside gets the inner ones
+  return tidy(t.replaceAll("„", "‚").replaceAll("“", "‘"));
 }
 
 export function tidy(t: string): string {
