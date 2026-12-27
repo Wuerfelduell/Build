@@ -542,8 +542,8 @@ export function dorf(p: Page) {
       await feld.blur();
     },
     async kessel(name: string, anzahl: number) {
-      await expect(fenster.getByRole("textbox", { name: "Name des Rezepts" })).toHaveValue(name);
-      await auswahl("Portionen", String(anzahl));
+      await expect(fenster.getByRole("heading", { name })).toBeVisible();
+      await fenster.getByRole("radiogroup", { name: "Portionen" }).getByRole("radio", { name: String(anzahl), exact: true }).click();
     },
     ansetzen: () => taste("Ansetzen").click(),
     async theorien() {

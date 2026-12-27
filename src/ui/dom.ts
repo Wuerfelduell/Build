@@ -30,6 +30,20 @@ export function select(label: string, key: string, options: readonly Option[], v
   if (change) s.addEventListener("change", () => change(s.value));
   return s;
 }
+/** A few options side by side, chosen with one tap (a radio group). `inhalt` draws an option, e.g. a picture instead of its word. */
+export function knopfwahl(label: string, key: string, options: readonly Option[], value: string, change: (v: string) => void, inhalt?: (v: string) => Node) {
+  const el = h("div", "knopfwahl");
+  el.setAttribute("role", "radiogroup");
+  el.setAttribute("aria-label", label);
+  for (const [v, text] of options) {
+    const b = button(inhalt ? "" : text, () => { if (v !== value) change(v); }, { title: inhalt ? text : undefined, key: `${key}-${v}`, cls: v === value ? "an" : "" });
+    if (inhalt) { b.append(inhalt(v)); b.setAttribute("aria-label", text); }
+    b.setAttribute("role", "radio");
+    b.setAttribute("aria-checked", String(v === value));
+    el.append(b);
+  }
+  return el;
+}
 export function field(label: string, el: HTMLElement) { return h("label", "field", h("span", "dim small", label), el); }
 export const heading = (title: string, note?: string) => h("header", "section-head", h("h2", "", title), note ? h("p", "dim", note) : null);
 export const empty = (text: string) => h("p", "empty", text);
