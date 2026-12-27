@@ -8,11 +8,12 @@ import { GESETZFORMEN, ausgefuellt, gesetzText, gesetzZitat, gesetzform, type Lu
 import { abweichungsListe, insKodex, sinnBild, theorieText, versuchText } from "./entdeckung.ts";
 import { addTheory, matName, theoryStatus, type RunState, type TheoryInput, removeTheory } from "../game/run.ts";
 import { istNeu, notizSeiten, type NotizSeite } from "../game/einfuehrung.ts";
+import { merkeStelle } from "./zweiseitig.ts";
 import { button, card, empty, field, h, heading, row, select, type Option } from "./dom.ts";
 import { channelOptions, vesselOptions, type View } from "./views.ts";
 
 const phases: Option[] = Object.entries(PHASE_LABEL);
-const stepText = (s: RunState, f: Fact) => f.exp.steps.map(st => `${st.dose}× ${matName(s,st.material)} (${PROCESS_LABEL[st.process]})`).join(" → ");
+const stepText = (s: RunState, f: Fact) => f.exp.steps.map(st => `${st.dose}× ${matName(s,st.material)}${st.process === "none" ? "" : ` (${PROCESS_LABEL[st.process]})`}`).join(" → ");
 const readingText = (r?: Reading) => !r ? "nicht erfasst" : r.masked ? "überdeckt" : r.exact !== undefined ? String(r.exact) : r.bin === 0 ? "still" : `${r.bin === 1 ? "schwach" : "stark"} ${r.sign > 0 ? CHANNEL_WORDS[r.channel].posWord : CHANNEL_WORDS[r.channel].negWord}`;
 const sinne = (rs: readonly Reading[]) => { const laut = rs.filter(r => !r.masked && r.sign !== 0 && r.bin !== 0); return laut.length ? h("span", "sinne", ...laut.map(sinnBild)) : null; };
 const effectText = (s: RunState, f: Fact) => {
@@ -36,6 +37,8 @@ export class Notebook {
   /** Tests asked for, per theory (null: nothing in reach can tell). */
   private proben = new Map<number, { facts: number; p: Pruefversuch | null }>();
   private page = "befunde";
+  /** The filters are folded away until asked for. */
+  private filtern = false;
   private filters = { material: "", vessel: "", phase: "", effect: "" };
   private draft: Record<string,string> = {kind: "prop", sign: "1", sign2: "1", mode: "stronger", phase: "dawn"};
   render(v: View) {
@@ -48,15 +51,17 @@ export class Notebook {
       ["theorien","Theorien",this.theories(v)],
       ["kodex","Kodex",this.codex(s)]
     ] as const).filter(([id]) => da.has(id));
+    // A wide book shows the findings on the left at all times and one other page on the right; a phone shows one page.
+    const rechts = this.page !== "befunde" ? this.page : "uebersicht", comparison = this.compare(s,v);
     const tabs = h("nav","subtabs");
     tabs.setAttribute("aria-label","Notizbuchseiten");
     for (const [id,label] of sections) {
-      const b = button(label, () => {this.page=id; v.refresh();}, {cls:id===this.page?"on":"",key:"page-"+id});
+      const b = button(label, () => {this.page=id; this.selected=[]; v.refresh();}, {cls:`seite-${id}${id===this.page?" on":""}${id===rechts&&!comparison?" rechts":""}`,key:"page-"+id});
       b.setAttribute("aria-pressed", String(id===this.page)); tabs.append(b);
     }
-    const pages = h("div","notebook-pages", ...sections.map(([id,,node])=>h("section","notebook-page "+(id===this.page?"current":""),node)));
-    const comparison=this.compare(s,v);
-    return h("section","notebook",heading("Notizbuch"),tabs,comparison?h("section","notebook-comparison "+(this.page==="befunde"?"current":""),comparison):null,pages);
+    const pages = h("div","notebook-pages", ...sections.map(([id,,node])=>merkeStelle(h("section",`notebook-page seite-${id}${id===this.page?" current":""}${id===rechts&&!comparison?" rechts":""}`,node),"notiz-"+id)));
+    if (comparison) pages.append(h("section",`notebook-comparison rechts${this.page==="befunde"?" current":""}`,comparison));
+    return h("section","notebook",heading("Notizbuch"),tabs,pages);
   }
   /** What the keeper has seen so far, gathered: every sign and what it means, every ingredient and how it behaved alone.
    * Only bookkeeping of the facts (nothing the keeper has not observed), so the deduction stays theirs. */
@@ -111,19 +116,23 @@ export class Notebook {
       const selected = this.selected.includes(f.id);
       const b = button("",()=>{this.selected=selected?this.selected.filter(id=>id!==f.id):[...this.selected,f.id].slice(-2);v.refresh();},{cls:"fact "+(selected?"sel":""),key:"fact-"+f.id});
       b.setAttribute("aria-pressed",String(selected));
-      b.append(h("span","fact-top",h("strong","","Versuch "+(s.facts.indexOf(f)+1)),h("span","small dim", selected ? "✓ Markiert" : "Vergleichen")),h("span","small dim",`Tag ${f.day} · ${PHASE_LABEL[f.exp.cond.phase]} · ${vesselById(f.exp.vessel).name}${f.exp.probe?" · Probe":""} · ${HEAT_LABEL[f.exp.heat]}`),h("span","recipe",stepText(s,f)),h("span","observation",describeObservation(f.obs)));
-      const sn = sinne(f.obs.readings); if (sn) b.append(sn);
+      // What went in, what came out; when and in what stands small below
+      b.append(h("span","fact-top",h("strong","recipe",stepText(s,f)),h("span","small dim",`${selected?"✓ ":""}Versuch ${s.facts.indexOf(f)+1}`)),h("span","observation",describeObservation(f.obs)));
       const abw = abweichungen(s,f); if (abw.length) b.append(abweichungsListe(abw));
       const an = anomalie(s,f), kw = kompassWert(s,f.exp);
       if (an) b.append(h("span",an.wert===null?"small danger":"small success",an.text));
       else if (kw !== null) b.append(h("span","small dim",kompassText(kw)));
+      b.append(h("span","fact-fuss",h("span","small dim",`Tag ${f.day}, ${PHASE_LABEL[f.exp.cond.phase]} · ${vesselById(f.exp.vessel).name}${f.exp.heat==="none"?"":` · ${HEAT_LABEL[f.exp.heat]}`}${f.exp.probe?" · Probe":""}`),sinne(f.obs.readings)));
       list.append(b);
     }
-    const marked = s.facts.find(f=>f.id===this.selected.at(-1));
-    const rebrew = marked && this.onRebrew ? row(button(`Versuch ${s.facts.indexOf(marked)+1} auf die Werkbank legen`,()=>this.onRebrew!(marked),{cls:"quiet small",key:"rebrew",title:"Gleiche Zutaten, Mengen, Reihenfolge, Gefäß und Flamme. Brauen musst du an der Werkbank."})) : null;
-    return h("div","page-inner", h("h3","","Befunde ("+s.facts.length+")"), s.facts.length >= FILTER_AB ? filters : null, s.facts.length > 1 ? h("p","small dim",`Zwei Befunde markieren · ${this.selected.length}/2`) : null,
-      this.nur ? row(h("span","small",`Nur: ${this.nur.titel}`),button("Alle zeigen",()=>{this.nur=null;v.refresh();},{cls:"quiet small",key:"nur-weg"})) : null, rebrew,
-      filtered.length ? list : empty(s.facts.length ? "Kein Befund passt zu diesen Filtern." : "Noch keine Befunde. Brau etwas."));
+    const marked = s.facts.find(f=>f.id===this.selected.at(-1)), an = Object.values(this.filters).filter(Boolean).length;
+    const rebrew = marked && this.onRebrew ? button(`Versuch ${s.facts.indexOf(marked)+1} auf die Werkbank legen`,()=>this.onRebrew!(marked),{cls:"quiet small",key:"rebrew",title:"Gleiche Zutaten, Mengen, Reihenfolge, Gefäß und Flamme. Brauen musst du an der Werkbank."}) : null;
+    const leiste = s.facts.length > 1 ? h("div","fact-leiste",
+      rebrew ?? h("span","small dim","Zwei antippen, um sie zu vergleichen."),
+      s.facts.length >= FILTER_AB ? button(an?`Filter (${an})`:"Filter",()=>{this.filtern=!this.filtern;v.refresh();},{cls:"quiet small"+(this.filtern||an?" on":""),key:"filtern"}) : null) : rebrew;
+    return h("div","page-inner", h("h3","","Befunde ("+s.facts.length+")"), leiste, this.filtern && s.facts.length >= FILTER_AB ? filters : null,
+      this.nur || an ? row(h("span","small",this.nur ? `Nur: ${this.nur.titel}` : `${filtered.length} von ${s.facts.length}`),button("Alle zeigen",()=>{this.nur=null;this.filters={material:"",vessel:"",phase:"",effect:""};v.refresh();},{cls:"quiet small",key:"nur-weg"})) : null,
+      filtered.length ? list : empty(s.facts.length ? "Kein Befund passt dazu." : "Noch keine Befunde. Brau etwas."));
   }
   compare(s: RunState, v?: View) {
     const [a,b] = this.selected.map(id => s.facts.find(f=>f.id===id));
@@ -136,9 +145,10 @@ export class Notebook {
     ];
     const chs = new Set([...a.obs.readings,...b.obs.readings].map(r=>r.channel));
     for (const ch of chs) entries.push([CHANNEL_LABEL[ch], readingText(a.obs.readings.find(r=>r.channel===ch)),readingText(b.obs.readings.find(r=>r.channel===ch))]);
+    const leer = ([,l,r]: [string,string,string]) => l === "–" && r === "–";
     entries.push(["Weitere Zeichen",a.obs.signs.join(" · ")||"–",b.obs.signs.join(" · ")||"–"],["Warnung",a.obs.warning??"–",b.obs.warning??"–"],["Rückschlag",a.obs.backfire??"–",b.obs.backfire??"–"]);
-    const table=h("table","comparison",h("caption","","Vergleich"),h("thead","",h("tr","",h("th","","Merkmal"),h("th","","Versuch "+(s.facts.indexOf(a)+1)),h("th","","Versuch "+(s.facts.indexOf(b)+1)))));
-    table.append(h("tbody","",...entries.map(([label,left,right])=>{
+    const table=h("table","comparison",h("thead","",h("tr","",h("th","","Merkmal"),h("th","","Versuch "+(s.facts.indexOf(a)+1)),h("th","","Versuch "+(s.facts.indexOf(b)+1)))));
+    table.append(h("tbody","",...entries.filter(e=>!leer(e)).sort((x,y)=>Number(y[1]!==y[2])-Number(x[1]!==x[2])).map(([label,left,right])=>{
       const ch=[...chs].find(c=>CHANNEL_LABEL[c]===label), ra=ch&&a.obs.readings.find(r=>r.channel===ch), rb=ch&&b.obs.readings.find(r=>r.channel===ch);
       const cell=(text:string,r?:Reading|"")=>h("td","",r&&!r.masked&&r.sign!==0&&r.bin!==0?sinnBild(r):null,text);
       return h("tr",left!==right?"different":"",h("th","",label),cell(left,ra),cell(right,rb));
@@ -147,7 +157,7 @@ export class Notebook {
       (id) => (s.world.materials.find((m) => m.id === id)?.tags ?? []).filter((t) => LAW_TAGS.includes(t) && !HIDDEN_TAGS.includes(t))) : [];
     const ideaBox = ideas.length ? h("div","compare-ideas",h("p","small","Nur eins ist anders. Daraus ließe sich vermuten:"),
       ...ideas.map(t=>button(theorieText(s,t),()=>{addTheory(s,t);this.page="theorien";v!.changed("Als Theorie angepinnt. Unter Theorien siehst du, ob die Befunde sie stützen.","info");},{cls:"quiet small",key:"idea-"+JSON.stringify(t)}))) : null;
-    return h("div","compare-wrap",table,h("p","small dim","Gold hinterlegt: unterschiedlich."),ideaBox);
+    return h("div","compare-wrap",h("div","compare-kopf",h("h3","","Vergleich"),button("Schließen",()=>{this.selected=[];v?.refresh();},{cls:"quiet small",key:"vergleich-zu"})),ideaBox,table);
   }
 
   private theories(v: View) {
@@ -246,7 +256,7 @@ export class Notebook {
       if(t.kind!=="note"&&angepinnt(s.theories,t as TheoryIdea)){v.notify("Diese Theorie steht schon da.","info");return;}
       addTheory(s,t); d.text="";v.changed();
     };
-    return h("div","theory-builder",h("h4","","Neue Theorie"),field("Satzbau",pick("kind","Satzbau",kinds)),sentence,button("Anpinnen",pin,{cls:"primary",key:"pin"}));
+    return h("div","theory-builder",field("Neue Theorie",pick("kind","Satzbau",kinds)),sentence,button("Anpinnen",pin,{cls:"primary",key:"pin"}));
   }
   private codex(s: RunState) {
     const ringe = [0,1,2,3].filter(r => r <= s.ring && gesetzeImRing(s,r).length);
@@ -258,7 +268,7 @@ export class Notebook {
         const da = gesetzeImRing(s,r), hab = gesetze.filter(l=>l.ring===r);
         const marken = h("span","gesetz-marken",...da.map((_,i)=>h("i",i<hab.length?"voll":"")));
         return h("section","kodex-ring"+(hab.length===da.length?" ganz":""),h("h4","",`Ring ${r}: ${hab.length} von ${da.length} Gesetzen`),marken,
-          ...hab.map(l=>h("article","law",h("span","stamp status-bewiesen","Bewiesen"),h("p","",gesetzText(l,s.world)))));
+          ...hab.map(l=>h("article","law",h("p","",gesetzText(l,s.world)))));
       }),
       achsen.size ? h("h4","","Die Namen dahinter") : null,
       achsen.size ? h("ul","overview-list",...[...achsen].map(i=>s.world.axes[i]!).filter(a=>a.channel).map(a=>h("li","",h("strong","",a.poles[1]),` ist ${CHANNEL_WORDS[a.channel!].posWord}, `,h("strong","",a.poles[0]),` ist ${CHANNEL_WORDS[a.channel!].negWord} `,h("span","small dim",`(${CHANNEL_LABEL[a.channel!]})`)))) : null,

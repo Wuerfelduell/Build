@@ -14,24 +14,12 @@ import { button, card, empty, field, h, row, select } from "./dom.ts";
 import { bildnis } from "./gesicht.ts";
 import type { View } from "./views.ts";
 
-/** Which page of the book is open, which subject and which person on it. Looks only, so it is not saved. */
-let offen = false, thema: ThemaId | null = null, person: string | null = null, stoff: ThemaId | null = null;
+/** Which subject is open and which person on it. Looks only, so it is not saved. */
+let thema: ThemaId | null = null, person: string | null = null, stoff: ThemaId | null = null;
 
-const hatGerede = (s: RunState) => gespraechsstoff(s).length > 0 && !istNeu(s);
-export const geredeOffen = (s: RunState): boolean => offen && hatGerede(s);
+export const hatGerede = (s: RunState) => gespraechsstoff(s).length > 0 && !istNeu(s);
 const motte = (w: number, cls = "") => { const m = h("span", `motte ${w < 0 ? "angst" : "mut"} ${cls}`); m.setAttribute("aria-hidden", "true"); return m; };
 const seiteName = (w: number) => (w < 0 ? "Angst" : "Mut");
-
-export function geredeReiter(v: View): HTMLElement | null {
-  if (!hatGerede(v.g.s)) return null;
-  const n = laufend(v.g.s).length;
-  return h("nav", "subtabs leute-reiter", ...([[false, "Personen"], [true, `Gerede${n ? ` (${n})` : ""}`]] as const).map(([x, name]) => {
-    const b = button(name, () => { offen = x; v.refresh(); }, { key: `leute-${x ? "gerede" : "leute"}` });
-    if (x === offen) b.classList.add("on");
-    b.setAttribute("aria-pressed", String(x === offen));
-    return b;
-  }));
-}
 
 /** From full fear on the left to full courage on the right, with the marks where it begins to work. */
 function waage(k: GeredeKarte): HTMLElement {

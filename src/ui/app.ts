@@ -20,7 +20,8 @@ import { handgriffeEnde, beetSeite, bluetenSeite, kompostSeite, lehrlingSeite } 
 import { reifeSeite, kelchSeite } from "./kunst.ts";
 import { WorldControls } from "./weltbedienung.ts";
 import type { View } from "./views.ts";
-import { Gespraech, chronikBuch } from "./gespraech.ts";
+import { Gespraech } from "./gespraech.ts";
+import { leuteBuch } from "./leute.ts";
 import { blaetterBuch } from "./geschichte.ts";
 import { holzschnitt } from "./holzschnitt.ts";
 import { abschied, type Antwort } from "../game/gespraech.ts";
@@ -307,7 +308,7 @@ export class App {
     };
     const screen=({werkbank:()=>this.bench.render(view),kessel:()=>kettleScreen(view),flamme:()=>this.bench.fire(view),notizbuch:()=>this.notebook.render(view),anliegen:()=>this.books.requests(view,this.focus),inventar:()=>this.books.inventory(view),
       beet:()=>beetSeite(view,this.station?.index??0),kompost:()=>kompostSeite(view),blueten:()=>bluetenSeite(view),reifen:()=>reifeSeite(view),mischen:()=>kelchSeite(view),lehrling:()=>lehrlingSeite(view),verarbeiten:()=>this.books.processing(view,this.station?.id??"moerser"),sammeln:()=>this.books.gather(view),laden:()=>this.books.shop(view),messen:()=>this.books.measure(view),
-      laternen:()=>this.books.lamps(view),lehrbuch:()=>this.books.textbook(view),gespraech:()=>this.gespraech.render(view,(vw,f,antwort)=>this.books.requests(vw,f,true,antwort)),leute:()=>chronikBuch(view),blaetter:()=>blaetterBuch(view),protokoll:()=>this.books.log(view)} as Record<Tab,()=>HTMLElement>)[this.tab]();
+      laternen:()=>this.books.lamps(view),lehrbuch:()=>this.books.textbook(view),gespraech:()=>this.gespraech.render(view,(vw,f,antwort)=>this.books.requests(vw,f,true,antwort)),leute:()=>leuteBuch(view),blaetter:()=>blaetterBuch(view),protokoll:()=>this.books.log(view)} as Record<Tab,()=>HTMLElement>)[this.tab]();
     // The screen's own heading moves into the window's head: one big title, nothing repeated below it.
     const kopf=screen.querySelector<HTMLElement>(":scope > .section-head h2, :scope > h2");
     this.titel.textContent=kopf?.textContent??"";

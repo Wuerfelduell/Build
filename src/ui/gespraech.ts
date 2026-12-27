@@ -1,18 +1,14 @@
-// Gespräch screen (at a villager, E) and the Chronik book (L): the HTML side of src/game/gespraech.ts.
+// Gespräch screen (at a villager, E): the HTML side of src/game/gespraech.ts.
 import "./gespraech.css";
-import { BALANCE } from "../game/balance.ts";
-import { braucht, chronik, faeden, gerufen, geheimnisStand, reden, themen, vertrauenWort, type Antwort } from "../game/gespraech.ts";
+import { gerufen, reden, themen, vertrauenWort, type Antwort } from "../game/gespraech.ts";
 import { whereAt } from "../dorf/routine.ts";
 import { hilftSicher } from "../game/leitfaden.ts";
 import { phase, villagerOf } from "../game/run.ts";
-import { button, card, details, empty, h, heading, meter } from "./dom.ts";
-import { icon } from "./icons.ts";
+import { button, card, empty, h, heading, meter } from "./dom.ts";
 import { istNeu } from "../game/einfuehrung.ts";
 import { ausdruckNach, beimGruss, bildnis, type Ausdruck } from "./gesicht.ts";
-import { artBekannt, artName } from "../game/gerede.ts";
-import { geredeOffen, geredeReiter, geredeSeite, geredeTeil } from "./gerede.ts";
+import { geredeTeil } from "./gerede.ts";
 import type { View } from "./views.ts";
-import { SZENEN, szenenStand } from "../game/szenen.ts";
 
 const TIME = { dawn: "dawn", day: "day", dusk: "dusk", night: "night" } as const;
 
@@ -88,58 +84,4 @@ export class Gespraech {
     root.append(...(passend ? [bitte, knöpfe] : [knöpfe, bitte]), ...(gerede ? [gerede] : []));
     return root;
   }
-}
-
-/** The Chronik: what you know about everyone in Letzthof. A book: open anywhere (L). */
-export function chronikBuch(v: View): HTMLElement {
-  const { g } = v, s = g.s, c = g.c;
-  const stand = geheimnisStand(s, c);
-  const leute = chronik(s, c);
-  const L = BALANCE.leute;
-  const reiter = geredeReiter(v);
-  if (geredeOffen(s)) return h("section", "chronik", heading("Leute", "Was im Dorf geredet wird, wer es glaubt und von wem es kommt."), reiter, geredeSeite(v));
-  return h("section", "chronik", heading("Leute", istNeu(s) && !stand.known ? "Wer dir vertraut, erzählt mehr. Hilf den Leuten und rede jeden Tag mit ihnen." : `Geheimnisse: ${stand.known} von ${stand.total}. Hilf den Leuten, rede jeden Tag mit ihnen, und sieh hin, was sie zu welcher Stunde tun.`), reiter,
-    (() => {
-      const fs = faeden(s, c);
-      if (!stand.known && !fs.some((f) => f.known)) return null; // threads mean nothing before the first secret
-      const ganz = fs.filter((f) => f.ganz).length;
-      return card(h("h3", "", `Fäden ${ganz}/${fs.length}`), h("p", "small dim", "Manche Geheimnisse gehören zusammen. Kennst du alle Teile, fügt sich ein Faden."),
-        ...(() => { const n = fs.filter((f) => !f.ganz && !f.known && !f.gross).length; return n > 1 ? [h("p", "small dim", `${n} Fäden, von denen du noch keinen Teil kennst.`)] : []; })(),
-        ...fs.filter((f) => f.ganz || f.known || f.gross || fs.filter((g) => !g.ganz && !g.known && !g.gross).length <= 1).map((f) => f.ganz
-          ? h("div", "faden ganz", h("strong", "", (f.gross ? "★ " : "") + f.name), h("p", "small geheimnis", f.erkenntnis ?? ""))
-          : h("p", "small " + (f.known ? "spur" : "dim"), (f.gross ? "★ " : "") + (f.known ? `${f.name}: ${f.known} von ${f.total} Teilen (${f.wer.join(", ")} …)${f.naechst ? ` Vielleicht weiß ${f.naechst} mehr.` : ""}` : f.gross ? `Etwas Großes, ${f.total} Teile. Es hat mit dem Nebel selbst zu tun.` : `Ein Faden, ${f.total} Teile. Noch kennst du keinen.`))));
-    })(),
-    ...leute.map((e) => {
-      const node = card(
-        h("div", "person-head", e.lost ? icon("lock") : bildnis(e.id, c.villagers.find((x) => x.id === e.id) as { sex?: string; age?: number } | undefined), h("div", "", h("h3", "", e.name), h("span", "dim", e.lost ? "vergessen" : e.trade)),
-          e.lost ? null : h("span", "small vertrauen", e.wort)),
-        e.lost ? h("p", "small dim", e.fort ? "Fort im Nebel, weil niemand geholfen hat. Vielleicht findet jemand von dort zurück." : "Der Nebel hat dieses Haus genommen. Du weißt nicht mehr genau, wer hier gewohnt hat.") : meter(e.trust + 100, 200, "trust-meter", "Vertrauen"),
-      );
-      if (e.lost) { node.classList.add("vergessen"); return node; }
-      for (const x of e.not) node.append(h("p", "small danger", x));
-      if (e.ganz) node.append(h("p", "small hilft", "Ganz erzählt."));
-      if (e.gabe) node.append(h("p", "small hilft", `Hat etwas für dich. Rede mit ${e.name.split(" ")[0]}.`));
-      const art = artBekannt(s, c, e.id);
-      if (art) node.append(h("p", "small art-erzaehlt", `Beim Weitererzählen: ${artName(art)}.`));
-      const known = e.geheimnisse.filter((x) => x.known);
-      const offen = e.geheimnisse.length - known.length;
-      if (stand.known) node.append(h("h4", "", `Geheimnisse ${known.length}/${e.geheimnisse.length}`));
-      for (const k of known) node.append(h("p", "small geheimnis", k.text));
-      for (const f of e.folgen) node.append(h("p", "small hilft", `Da steckt noch etwas drin. Im Gespräch: „${f}“ (${braucht(L.folgeAb)}).`));
-      for (const sp of e.spuren) node.append(h("p", "small spur", `Gesehen: ${sp} Was hat das zu bedeuten? (Fragen ${braucht(L.gesehenAb)})`));
-      // Overheard in the village (szenen.ts): what gave something away, until the secret is known
-      const lauschen = szenenStand(s);
-      for (const x of lauschen?.spuren ?? []) if (`bewohner:${x.spur.split("#")[0]}` === e.id && !(s.secretsKnown ?? []).includes(`bewohner:${x.spur}`)) node.append(h("p", "small spur", `Belauscht: ${x.text}`));
-      for (const a of e.ahnungen) node.append(h("p", "small spur", a));
-      if (e.behauptung) node.append(h("p", "small " + (e.behauptung.gestanden ? "dim" : e.behauptung.gelogen ? "danger" : ""),
-        `Behauptet: „${e.behauptung.text}“ ` + (e.behauptung.gestanden ? "(Hat es zugegeben.)" : e.behauptung.gelogen ? `(Gelogen. Halt es vor, ${braucht(L.beichteAb)}.)` : "")));
-      if (stand.known && offen && !e.spuren.length) node.append(h("p", "small dim", offen === 1 ? "Da ist noch etwas." : `Da ist noch mehr. ${offen} Dinge.`));
-      if (e.hinweise.length) node.append(details(`Über die Magie (${e.hinweise.length})`, e.hinweise.map((x) => h("p", "small " + (x.urteil === "falsch" ? "danger" : x.urteil === "wahr" ? "hilft" : ""), x.text + (x.urteil === "wahr" ? " ✓ stimmt" : x.urteil === "halb" ? " ✓ stimmt, aber nur halb" : x.urteil === "falsch" ? " ✗ stimmt so nicht" : "")))));
-      if (e.gehoert.length) node.append(details(`Gehört (${e.gehoert.length})`, e.gehoert.map((x) => h("p", "small", x))));
-      const reden = SZENEN.filter((x) => lauschen?.gehoert.includes(x.id) && x.wer.some((w) => `bewohner:${w}` === e.id));
-      if (reden.length) node.append(details(`Belauscht (${reden.length})`, reden.map((x) => h("div", "small belauscht", ...x.zeilen.map((z) => "regie" in z
-        ? h("p", "dim", `(${z.regie})`) : h("p", "", h("strong", "", `${c.villagers.find((q) => q.id === `bewohner:${z.wer}`)?.name.split(" ")[0] ?? ""}: `), z.text))))));
-      return node;
-    }),
-    leute.length ? null : empty("Niemand. Nur Nebel."));
 }

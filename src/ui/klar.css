@@ -5,7 +5,7 @@
 
 /* the wax seal wears a drawn cross; a letter x this small ran together with its shadow */
 .close-button::before {content:"";width:calc(var(--u) * 7);height:calc(var(--u) * 7);background:#f6dcc4;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v1h-2zM5 0h2v1h-2zM0 1h3v1h-3zM4 1h3v1h-3zM1 2h5v1h-5zM2 3h3v1h-3zM1 4h5v1h-5zM0 5h3v1h-3zM4 5h3v1h-3zM0 6h2v1h-2zM5 6h2v1h-2z'/%3E%3C/svg%3E") center / 100% 100% no-repeat}
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v1h-2zM5 0h2v1h-2zM1 1h2v1h-2zM4 1h2v1h-2zM2 2h3v1h-3zM3 3h1v1h-1zM2 4h3v1h-3zM1 5h2v1h-2zM4 5h2v1h-2zM0 6h2v1h-2zM5 6h2v1h-2z'/%3E%3C/svg%3E") center / 100% 100% no-repeat}
 .close-button {display:grid;place-items:center}
 
 /* the open book on a big screen: its tabs stand along the top edge with their names, so the page needs no second title */
@@ -24,3 +24,109 @@
 
 /* names in the talk's web of rumours: wide enough for a finger, however short the name */
 @media (pointer:coarse) {#panel .gerede-netz button.kopf {min-width:44px}}
+
+/* ---------- a list on the left page, one opened entry on the right (zweiseitig.ts): Leute, Blätter ---------- */
+#panel .zweiseitig {min-width:0}
+#panel .zs-liste {display:flex;flex-direction:column;min-width:0}
+#panel .zs-liste h3 {margin:calc(var(--u) * 4) 0 var(--u)} #panel .zs-liste h3:first-child {margin-top:0}
+#panel button.zs-eintrag {display:flex;align-items:center;gap:calc(var(--u) * 3);width:100%;min-height:calc(var(--u) * 16);padding:var(--u) calc(var(--u) * 2);text-align:left;
+  border:0;border-image:none;border-bottom:var(--u) dotted rgba(60,40,15,.25);background:none;flex:none}
+#panel button.zs-eintrag:active {transform:none}
+@media (hover:hover) {#panel button.zs-eintrag:hover:not(:disabled) {background:rgba(142,42,32,.08)}}
+#panel .zs-eintrag .bildnis-rahmen {flex:none;margin:0} #panel .zs-eintrag>.icon {flex:none;width:calc(var(--g) * 40)}
+#panel .zs-eintrag.vergessen {opacity:.6}
+.zs-text {display:flex;flex-direction:column;min-width:0;flex:1;gap:var(--g)} .zs-text strong {font-weight:600;font-size:calc(var(--t) * 6.5);overflow-wrap:break-word}
+.zs-marken {display:flex;gap:calc(var(--u) * 3);align-items:center;flex:none} #panel .zs-marken .hilft {margin:0;color:var(--tinte-gruen)}
+@container (min-width:720px) {
+  #panel .zweiseitig {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:calc(var(--u) * 10)}
+  #panel .zs-eintrag.on {background:rgba(142,42,32,.13);color:var(--tinte-rot);box-shadow:inset calc(var(--u) * 2) 0 0 var(--tinte-rot);padding-left:calc(var(--u) * 5)}
+  #panel .zs-zurueck {display:none}
+  #panel .zs-seite {padding-left:calc(var(--u) * 10);border-left:var(--u) dashed rgba(60,40,15,.35)}
+}
+@container (max-width:719px) {
+  #panel .zweiseitig.offen>.zs-liste,#panel .zweiseitig:not(.offen)>.zs-seite {display:none}
+  #panel .zs-zurueck {margin-bottom:calc(var(--u) * 3)}
+}
+/* both sides scroll by themselves; the window stands still */
+@media (min-width:800px) and (min-height:501px) {
+  #panel .body:has(.zweiseitig,.notebook) {overflow:hidden;display:flex;flex-direction:column;padding-bottom:0}
+  #panel .body>:is(.chronik,.blaetter,.notebook):has(.zweiseitig,.notebook-pages) {flex:1;min-height:0;display:flex;flex-direction:column}
+  #panel .zweiseitig,#panel .notebook-pages {flex:1;min-height:0}
+  #panel :is(.zs-liste,.zs-seite,.notebook-page,.notebook-comparison) {overflow-y:auto;min-height:0;padding-bottom:calc(var(--u) * 8);scrollbar-width:thin;scrollbar-color:var(--tinte-blass) transparent}
+}
+
+/* Leute */
+#panel .leute-reiter {align-items:center} .leute-stand {margin-left:auto}
+#panel .person-kopf {display:flex;gap:calc(var(--u) * 6);align-items:flex-start;margin-bottom:calc(var(--u) * 4)}
+#panel .person-kopf>div {flex:1;min-width:0} #panel .person-kopf p {margin:var(--u) 0 calc(var(--u) * 2)}
+#panel .person-kopf .bildnis-rahmen {flex:none;margin:0;width:calc(var(--u) * 44);height:calc(var(--u) * 50);background:rgba(60,40,15,.08);box-shadow:inset 0 0 0 var(--u) var(--tinte);display:grid;place-items:end center}
+#panel .person-kopf img.bildnis {width:calc(var(--u) * 40);height:calc(var(--u) * 48)}
+#panel h3.person-name {font-size:calc(var(--t) * 10);letter-spacing:0;text-transform:none;color:var(--tinte);margin:0} #panel h3.person-name::after {display:none}
+#panel .person h4 {margin:calc(var(--u) * 5) 0 var(--u);color:var(--tinte-rot)}
+#panel .person>p {margin:calc(var(--u) * 2) 0}
+#panel .person p.geheimnis {font-size:calc(var(--t) * 6.5);line-height:1.45}
+#panel .person .archive {border:0;border-image:none;padding:0;margin:calc(var(--u) * 4) 0 0}
+@container (max-width:560px) {#panel .leute-reiter {display:flex} #panel .leute-reiter button {min-width:0;flex:1 1 auto;padding:0 calc(var(--u) * 2)} .leute-stand {display:none}}
+#panel .zs-marken strong {font-size:calc(var(--t) * 8);line-height:1}
+/* threads: the parts as knots, full once known */
+#panel .faeden {max-width:calc(var(--u) * 340)}
+#panel .faden {padding:calc(var(--u) * 3) 0;margin:0;border:0;border-bottom:var(--u) dotted rgba(60,40,15,.3);background:none}
+.faden header {display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u) * 4)}
+.faden-teile {display:flex;gap:var(--u)} .faden-teile i {width:calc(var(--u) * 6);height:calc(var(--u) * 6);box-shadow:inset 0 0 0 var(--u) var(--tinte)} .faden-teile i.voll {background:var(--messing)}
+#panel .faden p {margin:var(--u) 0 0} #panel .faden.ganz strong {color:var(--proven)}
+
+/* Blätter: the opened page lies on the book, big enough for its woodcut */
+#panel .zs-seite .blatt {margin:0;padding:calc(var(--u) * 6) calc(var(--u) * 8) calc(var(--u) * 8)} #panel .zs-seite .blatt-text {font-size:calc(var(--t) * 7.5)}
+#panel .zs-seite .blatt-kopf strong {font-size:calc(var(--t) * 9)}
+
+/* ---------- notebook: findings always on the left, one page on the right; no ruled lines through the words ---------- */
+#panel .notebook-page {background:none;padding:0 var(--u)}
+#panel .notebook-page+.notebook-page,#panel .notebook-comparison {border-left:0}
+#panel .page-inner>h3,#panel .overview>h3 {background:none;padding-bottom:0} #panel .notebook :is(.page-inner,.overview)>h3:first-child {margin-top:0}
+#panel .notebook .empty::before {display:none}
+.notebook .subtabs button.on::after {display:none}
+@container (min-width:720px) {
+  #panel .notebook-pages {grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:calc(var(--u) * 10)}
+  #panel .notebook-page,#panel .notebook-comparison {display:none;grid-row:1;grid-column:2}
+  #panel .notebook-page.seite-befunde,#panel :is(.notebook-page,.notebook-comparison).rechts {display:block}
+  #panel .notebook-page.seite-befunde {grid-column:1}
+  #panel :is(.notebook-page,.notebook-comparison).rechts {padding-left:calc(var(--u) * 10);border-left:var(--u) dashed rgba(60,40,15,.35)}
+  #panel .notebook {position:relative}
+  #panel .notebook>.subtabs {display:flex;position:absolute;top:0;left:calc(50% + var(--u) * 15);margin:0}
+  #panel :is(.notebook-page,.notebook-comparison).rechts {margin-top:calc(var(--u) * 20)}
+  #panel .notebook>.subtabs button {flex:0 1 auto} #panel .notebook>.subtabs .seite-befunde {display:none}
+  #panel .notebook>.subtabs button.rechts {border-image-source:url(/ui/grimoire/knopf-hover.png);color:var(--tinte-rot)}
+}
+@container (max-width:719px) {#panel .notebook-comparison.current {order:-1;margin-bottom:calc(var(--u) * 4)}}
+.fact-leiste {display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u) * 4);margin:0 0 calc(var(--u) * 2)}
+#panel .fact-list {gap:0}
+#panel .fact {border:0;border-image:none;border-bottom:var(--u) dotted rgba(60,40,15,.3);padding:calc(var(--u) * 3) calc(var(--u) * 2);gap:var(--u);min-height:0}
+#panel .fact:active {transform:none}
+#panel .fact.sel {background:rgba(142,42,32,.1);border-image:none;box-shadow:inset calc(var(--u) * 2) 0 0 var(--tinte-rot);padding-left:calc(var(--u) * 5)}
+#panel .fact .recipe {font-size:calc(var(--t) * 6.5);font-weight:600;color:inherit} #panel .fact .observation {border:0;margin:0;padding:0;font-size:calc(var(--t) * 6.5)}
+#panel .fact-top {gap:calc(var(--u) * 4);align-items:baseline} .fact-top .small {flex:none}
+.fact-fuss {display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u) * 4)} .fact-fuss .sinne {margin:0;flex:none}
+#panel .compare-kopf {display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u) * 6)} #panel .compare-kopf h3 {flex:1;margin:0}
+#panel .kodex-ring .law {padding:calc(var(--u) * 2) 0;margin:0;border:0;border-bottom:var(--u) dotted rgba(60,40,15,.25);background:none;border-image:none} #panel .kodex-ring .law p {margin:0}
+#panel .overview-list li {background:none}
+#panel .theory-builder {padding:0 0 calc(var(--u) * 4);margin:0 0 calc(var(--u) * 4);border:0;border-bottom:var(--u) dashed rgba(60,40,15,.35)}
+#panel .theory-builder .sentence {margin:calc(var(--u) * 2) 0}
+#panel .notebook-page.seite-theorien .card {border:0;border-image:none;border-bottom:var(--u) dotted rgba(60,40,15,.3);padding:calc(var(--u) * 3) 0;margin:0} #panel .notebook-page.seite-theorien .card .theory-text {margin:var(--u) 0}
+
+/* ---------- requests: two beside each other where there is room ---------- */
+#panel .requests>.card {padding:calc(var(--u) * 2) calc(var(--u) * 4)}
+@container (min-width:900px) {
+  #panel[data-tab=anliegen] .requests {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 calc(var(--u) * 4);align-items:start}
+  #panel[data-tab=anliegen] .requests>:not(.card) {grid-column:1/-1}
+  #panel[data-tab=anliegen] .requests>.archive[open] {display:grid;grid-template-columns:subgrid;align-items:start} #panel[data-tab=anliegen] .archive>summary {grid-column:1/-1}
+}
+#panel .requests .geben {display:flex;gap:calc(var(--u) * 3);align-items:center;margin-top:calc(var(--u) * 2)} .geben select {flex:1;min-width:0}
+#panel[data-tab=anliegen] .archive {border:0;border-image:none;padding:0;margin:calc(var(--u) * 2) 0}
+
+/* ---------- inventory: the count sits on the picture, so every name keeps one line ---------- */
+#panel .stock-list .chip {padding:var(--u);gap:0;align-content:start;min-height:0;border:0}
+.ding-bild {position:relative;display:block} .ding-bild .anzahl {position:absolute;right:calc(var(--u) * -8);bottom:0;font-size:calc(var(--t) * 6);font-weight:600;color:var(--tinte);text-shadow:1px 1px 0 var(--papier),-1px 1px 0 var(--papier),1px -1px 0 var(--papier),-1px -1px 0 var(--papier)}
+#panel .stock-list.flaschen {grid-template-columns:repeat(auto-fill,minmax(calc(var(--t) * 74),1fr))} #panel .flaschen .chip .small {text-align:center;overflow-wrap:break-word}
+
+/* ---------- log ---------- */
+#panel .log-day {border:0;padding:0;margin:0 0 calc(var(--u) * 3)} #panel .log-day>summary {font-size:calc(var(--t) * 7);font-weight:600;padding:calc(var(--u) * 2) 0}
