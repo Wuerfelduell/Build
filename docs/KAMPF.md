@@ -10,6 +10,10 @@ Grundlage ist MAGIC.md Abschnitt 18 (Schaden ist Physik: jeder Pol jeder wachen 
 
 Der Bot spielt fair, nicht perfekt: gutes Timing (nie genau), pariert jeden zweiten Schlag, weicht dem angekündigten schweren Schlag aus (parieren geht da nicht), verschwendet keine Tränke auf eine Kruste oder ein geschwundenes Wesen, wirft Besänftigen/Abwehren, wenn ein schwerer Schlag kommt. Höchstens `BOT.maxPotions` Tränke (Bosse `+ BOT.bossExtra`).
 
+## Kampfplatz
+
+`npm run dev`, dann `localhost:5173/arena.html`: jedes Wesen in jedem Ring direkt im echten Kampffenster, ohne Spielstand. Mit `?art=buettel&ring=3&gestalt=1&absicht=wueten&flaschen=4&leben=24&welt=LOESBAR-0` springt die Seite gleich an eine Stelle (`tools/arena.ts`). Im gebauten Spiel ist sie nicht dabei.
+
 ## Der Zug (wie in Nebelakten)
 
 Der Ablauf folgt Nebelakten (`src/core/Combat.js`, `CombatGegner.js`, `kampfWerte.js` dort):
@@ -18,6 +22,7 @@ Der Ablauf folgt Nebelakten (`src/core/Combat.js`, `CombatGegner.js`, `kampfWert
 - **Ansage:** Über dem Wesen steht, was es als Nächstes tut, wie in Nebelakten mit Namen der Attacke, Zahl der Schläge, Schadensart und Schaden je Schlag („Als Nächstes: Nasser Griff (2 Schläge) · Glut 3 · Frost 2“) und Warnungen („⚠ nicht parierbar, ausweichen!“, „in Rage: setzt nach!“, „Treffer heilen es“). Die Anzeige ist immer der aktuelle Stand: Wirfst du Besänftigen, steht dort, dass es sich nicht rührt. Hast du etwas getrunken, steht bei jedem Schlag, ob dein Trank ihn **fängt** (gleiches Vorzeichen) oder **schlimmer macht** (Gegenpol). Das macht Trinken zu einer echten Entscheidung.
 - **Gegnerzug am Stück:** Ansage, kurze Pause (`telegraph`), dann ein Ring je Schlag (`telegraph`: ab Runde 3 kürzer). Ein Ring erscheint erst, wenn der vorige eingeschlagen hat (`ringGap`). Jeder Ring schließt sich mit eigener Kurve (`RING_CURVES`: linear, schnell-langsam, stocken, Finte …). Gewöhnliche Wesen nutzen die sanften fünf (`RING_CURVES_SANFT`), Bosse alle und wechselnde Takte (`RHYTHMS`: anziehen, bremsen, zögern, Salve). Vorlauf: erster Ring `ringLeadFirst`, Folgeringe `ringLeadFollow`, Locken verlängert ihn.
 - **Abwehr wie in Nebelakten:** **Leertaste weicht aus** (± `WINDOW.dodge`), **F pariert** (± `WINDOW.parry`, gibt Sammlung und einen kleinen Konter). Zu frühe Drücke (mehr als `earlyLimit` vor dem Einschlag) zählen noch nicht.
+- **Was schiefging, steht da** (2026-12-27): Der Taktbalken bleibt kurz stehen und zeigt, wo die Marke war („Gut getroffen, etwas zu früh“). Bei der Abwehr steht „Zu früh“, „Knapp zu spät“ und so weiter. Ein zu früher Druck verbraucht die Abwehr für diesen Schlag, der Ring läuft aber zu Ende und der Schlag trifft erst dann (wie in Nebelakten). Ein Druck kurz nach einem verpassten Schlag (`nachDruck`) gilt diesem und verdirbt nicht den nächsten; doppelte Drücke (`prellen`) und der Druck, der den Balken geöffnet hat (`QTE.erst`), zählen nicht.
 - **Der schwere Schlag** (nach „holt aus“) kommt als langer, gerader, goldener Ring (`heavyLead`) und ist **nicht parierbar**: nur Ausweichen, Besänftigen/Abwehren/Vergessen vorher, oder einstecken.
 - **Gegenschlag:** Alle Schläge einer Runde pariert (auch vom Bann abgehalten) → am Rundenende ein voller Schlag (`riposteMult`), mit Salbe, wenn der Stock gesalbt ist.
 - **Bosse in ihrer letzten Gestalt** hängen manchmal einen Schlag an (`followupChance`, Ansage „in Rage: setzt nach!“).
