@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { loadContent } from "../src/dorf/load.ts";
-import { abweichungen, erwarte, raetsel, schreibeGesetz } from "../src/game/entdeckung.ts";
-import { theorieFuer, type Fact } from "../src/game/knowledge.ts";
-import { ideasFrom } from "../src/game/vermuten.ts";
+import { abweichungen, erwarte, gegenprobe, grundText, raetsel, schreibeGesetz, vergleichspaar, vermutungen } from "../src/game/entdeckung.ts";
+import { theorieFuer, theoryKey, type Fact } from "../src/game/knowledge.ts";
+import { ideasFrom, unterschied } from "../src/game/vermuten.ts";
 import { addTheory, conditions, newRun, theoryStatus } from "../src/game/run.ts";
 import { generateCheckedWorld, generateSolvableWorld } from "../src/magic/solver/identify.ts";
 import { braueFrei, pruefeGesetze } from "../tools/gesetze.ts";
@@ -78,4 +78,37 @@ describe("discovery", () => {
     }
     expect(treffer).toBeGreaterThan(0);
   }, 30_000);
+
+  it("a puzzle leads to two findings that suggest the law behind it, or to the brew that is missing for that", () => {
+    let paare = 0, genannt = 0, luecken = 0;
+    for (const seed of ["TEST-1", "BOT-2", "BOT-3"]) {
+      const { world } = generateCheckedWorld(seed);
+      const s = newRun(seed, content, { world });
+      const ids = world.materials.filter((m) => m.ring === 0).map((m) => m.id);
+      for (const id of ids) braueFrei(s, { ...plain, steps: roh(id), phase: "day" });
+      for (const phase of ["dawn", "day", "night"] as const) ids.forEach((a, i) => braueFrei(s, { ...plain, steps: roh(a, ids[(i + 1) % ids.length]!), phase }));
+      const wahr = world.laws.filter((l) => l.ring === 0).map((l) => theoryKey(theorieFuer(world, l)!));
+      for (const r of raetsel(s)) {
+        const p = vergleichspaar(s, r);
+        if (p) {
+          expect(unterschied(...p)).not.toBeNull();
+          paare++;
+          if (vermutungen(s, ...p).some((t) => wahr.includes(theoryKey(t)))) genannt++;
+        } else if (gegenprobe(s, r)) luecken++;
+      }
+    }
+    expect(paare + luecken).toBeGreaterThan(5);
+    expect(genannt / paare).toBeGreaterThan(0.5);
+  }, 30_000);
+
+  it("a refuted theory says what does not fit", () => {
+    const { world } = generateSolvableWorld("GESETZ-1");
+    const s = newRun(world.seed, content, { world });
+    const m = world.materials.find((x) => x.ring === 0 && x.pure)!, a = world.axes[m.vec.findIndex((v, i) => v !== 0 && !world.axes[i]!.hidden)]!;
+    for (const phase of ["day", "night"] as const) braueFrei(s, { ...plain, steps: [{ material: m.id, dose: 3, process: "none" }], phase });
+    const t = addTheory(s, { kind: "prop", material: m.id, channel: a.channel!, sign: Math.sign(m.vec[a.index]!) === 1 ? -1 : 1 });
+    const r = theoryStatus(s, t);
+    if (r.status === "widerlegt") expect(grundText(r.grund!)).toMatch(/^Dann /);
+    else expect(r.status).toBe("ungeprüft"); // the sense sleeps at both hours
+  });
 });

@@ -376,21 +376,23 @@ const STUNDENGESETZE = ["opposition", "threshold", "resonance"];
 /** Codex laws a time of day could switch on and off. */
 export const stundengesetze = (s: RunState): Law[] => s.world.laws.filter((l) => s.codex.includes(l.id) && STUNDENGESETZE.includes(l.template));
 
+/** What an ingredient showed raw and alone, from the brew most like this one (same hour, vessel, flame). */
+export function einzeln(s: RunState, id: string, wie: Fact): Fact | undefined {
+  let best: Fact | undefined, nah = -1;
+  for (const f of s.facts) {
+    if (!allein(f) || f.exp.steps[0]!.material !== id || f.exp.steps[0]!.process !== "none") continue;
+    const n = Number(f.exp.cond.phase === wie.exp.cond.phase) + Number(f.exp.vessel === wie.exp.vessel) + Number(f.exp.heat === wie.exp.heat);
+    if (n >= nah) { best = f; nah = n; }
+  }
+  return best;
+}
+
 /** Guesses two findings suggest that differ in one thing. Refuted ones are left out. */
 export function vermutungen(s: RunState, a: Fact, b: Fact): TheoryIdea[] {
   const kanal = (x: unknown) => s.world.axes[x as number]?.channel;
   const wissen: Kenntnis = {
     merkmale: (id) => (s.world.materials.find((m) => m.id === id)?.tags ?? []).filter((t) => LAW_TAGS.includes(t) && !HIDDEN_TAGS.includes(t)),
-    // The lone finding made most like the two that are compared
-    allein: (id) => {
-      let best: Fact | undefined, nah = -1;
-      for (const f of s.facts) {
-        if (!allein(f) || f.exp.steps[0]!.material !== id || f.exp.steps[0]!.process !== "none") continue;
-        const n = Number(f.exp.cond.phase === a.exp.cond.phase) + Number(f.exp.vessel === a.exp.vessel) + Number(f.exp.heat === a.exp.heat);
-        if (n >= nah) { best = f; nah = n; }
-      }
-      return best?.obs.readings;
-    },
+    allein: (id) => einzeln(s, id, a)?.obs.readings,
     stundengesetze: stundengesetze(s).map((l) => ({ id: l.id, sinne: [l.params.axis, l.params.a, l.params.b, l.params.target].map(kanal).filter((c): c is Channel => !!c) })),
   };
   return ideasFrom(a, b, s.theories, (t) => theoryStatus(s, { ...t, id: -1 } as Theory).status !== "widerlegt", wissen);

@@ -3,9 +3,10 @@ import { anomalie, kompassText, kompassWert } from "../game/nebel.ts";
 import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, HEAT_LABEL, MOON_LABEL, PHASE_LABEL, PHASE_WANN, PROCESSES_BY_RING, PROCESS_LABEL, TAG_LABEL, TAG_MIT, TAG_WORT, WEATHER_LABEL, describeObservation, vesselById, type Channel, type Phase, type Reading } from "../magic/index.ts";
 import { LAW_TAGS } from "../magic/grammar/tags.ts";
 import { angepinnt, type Fact, type Theory, type TheoryIdea } from "../game/knowledge.ts";
-import { abweichungen, gegenprobe, gesetzeImRing, grundText, pruefversuch, raetsel, stundengesetze as stundenGesetze, vergleichspaar, vermutungen, type Pruefversuch, type Raetsel } from "../game/entdeckung.ts";
+import { abweichungen, einzeln, gegenprobe, gesetzeImRing, grundText, pruefversuch, raetsel, stundengesetze as stundenGesetze, vergleichspaar, vermutungen, type Pruefversuch, type Raetsel } from "../game/entdeckung.ts";
 import { GESETZFORMEN, ausgefuellt, gesetzText, gesetzZitat, gesetzform, seitenText, werteText, type Luecke } from "../game/gesetzformen.ts";
 import { abweichungsListe, insKodex, sinnBild, theorieText, versuchText } from "./entdeckung.ts";
+import { unterschied } from "../game/vermuten.ts";
 import { addTheory, matName, theoryStatus, type RunState, type TheoryInput, removeTheory } from "../game/run.ts";
 import { istNeu, notizSeiten, type NotizSeite } from "../game/einfuehrung.ts";
 import { button, card, empty, field, h, heading, row, select, type Option } from "./dom.ts";
@@ -67,7 +68,7 @@ export class Notebook {
         : r.teil ? h("p", "small", `Nicht alle haben dasselbe gemeinsam, vielleicht steckt mehr als eine Ursache dahinter. Aber bei Versuch ${r.teil.facts.map(nr).join(", ")}: ${r.teil.was}.`)
         : h("p", "small dim", viele ? "Nichts Auffälliges verbindet sie. Vielleicht steckt mehr als eine Ursache dahinter." : "Ein einzelner Befund. Wiederhol ihn und ändere dabei nur eine Sache."),
       probe ? h("p", "small", `Zum Vergleich fehlt noch: ${versuchText(s, probe)}`) : null,
-      row(paar ? button(`Versuch ${nr(paar[0].id)} und ${nr(paar[1].id)} vergleichen`, () => { this.selected = [paar[0].id, paar[1].id]; this.page = "befunde"; v.refresh(); }, { cls: "small", key: "paar-" + r.key, title: "Diese beiden unterscheiden sich in nur einer Sache." })
+      row(paar ? button(`Versuch ${nr(paar[0].id)} und ${nr(paar[1].id)} vergleichen`, () => { this.selected = [paar[0].id, paar[1].id]; this.page = "befunde"; v.refresh(); document.querySelector("#panel .notebook-comparison")?.scrollIntoView({ block: "start" }); }, { cls: "small", key: "paar-" + r.key, title: "Diese beiden unterscheiden sich in nur einer Sache." })
           : probe && this.onPlan ? button("Auf die Werkbank legen", () => this.onPlan!(probe), { cls: "small", key: "gegenprobe-" + r.key }) : null,
         button("Befunde zeigen", () => { this.nur = { titel: r.titel, ids: r.facts }; this.page = "befunde"; v.refresh(); }, { cls: "quiet small", key: "raetsel-" + r.key })));
   }
@@ -148,16 +149,27 @@ export class Notebook {
     const chs = new Set([...a.obs.readings,...b.obs.readings].map(r=>r.channel));
     for (const ch of chs) entries.push([CHANNEL_LABEL[ch], readingText(a.obs.readings.find(r=>r.channel===ch)),readingText(b.obs.readings.find(r=>r.channel===ch))]);
     entries.push(["Weitere Zeichen",a.obs.signs.join(" · ")||"–",b.obs.signs.join(" · ")||"–"],["Warnung",a.obs.warning??"–",b.obs.warning??"–"],["Rückschlag",a.obs.backfire??"–",b.obs.backfire??"–"]);
-    const table=h("table","comparison",h("caption","","Vergleich"),h("thead","",h("tr","",h("th","","Merkmal"),h("th","","Versuch "+(s.facts.indexOf(a)+1)),h("th","","Versuch "+(s.facts.indexOf(b)+1)))));
-    table.append(h("tbody","",...entries.map(([label,left,right])=>{
+    const nr = (f: Fact) => s.facts.indexOf(f) + 1;
+    const zeile = ([label,left,right]: [string,string,string]) => {
       const ch=[...chs].find(c=>CHANNEL_LABEL[c]===label), ra=ch&&a.obs.readings.find(r=>r.channel===ch), rb=ch&&b.obs.readings.find(r=>r.channel===ch);
       const cell=(text:string,r?:Reading|"")=>h("td","",r&&!r.masked&&r.sign!==0&&r.bin!==0?sinnBild(r):null,text);
       return h("tr",left!==right?"different":"",h("th","",label),cell(left,ra),cell(right,rb));
-    })));
+    };
+    // What differs first, then what it could mean. The rest is alike and only a tap away
+    const anders = entries.filter(([label,l,r]) => l !== r || label === "Zutaten"), gleich = entries.filter((e) => !anders.includes(e));
+    const table=h("table","comparison",h("caption","","Vergleich"),h("thead","",h("tr","",h("th","","Merkmal"),h("th","","Versuch "+nr(a)),h("th","","Versuch "+nr(b)))),h("tbody","",...anders.map(zeile)));
+    const rest=h("details","compare-gleich",h("summary","small",`Sonst alles gleich (${gleich.length})`),h("table","comparison",h("tbody","",...gleich.map(zeile))));
+    const nurEins = unterschied(a, b);
+    // The third piece of such a comparison: what the added ingredient does by itself
+    const mehr = nurEins === "extra" ? [...a.exp.steps, ...b.exp.steps].find((st) => a.exp.steps.some((x) => x.material === st.material) !== b.exp.steps.some((x) => x.material === st.material)) : undefined;
+    const lone = mehr && einzeln(s, mehr.material, a);
     const ideas = v ? vermutungen(s, a, b) : [];
     const ideaBox = ideas.length ? h("div","compare-ideas",h("p","small","Nur eins ist anders. Daraus ließe sich vermuten:"),
-      ...ideas.map(t=>button(theorieText(s,t),()=>{addTheory(s,t);this.page="theorien";v!.changed("Als Theorie angepinnt. Unter Theorien siehst du, ob die Befunde sie stützen.","info");},{cls:"quiet small",key:"idea-"+JSON.stringify(t)}))) : null;
-    return h("div","compare-wrap",table,h("p","small dim","Gold hinterlegt: unterschiedlich."),ideaBox);
+      ...ideas.map(t=>button(theorieText(s,t),()=>{addTheory(s,t);this.page="theorien";v!.changed("Als Theorie angepinnt. Unter Theorien siehst du, ob die Befunde sie stützen.","info");},{cls:"quiet small",key:"idea-"+JSON.stringify(t)})))
+      : h("p","small dim", nurEins ? "Nur eins ist anders, und nichts daran überrascht." : "Mehr als eins ist anders. Woran der Unterschied liegt, lässt sich so nicht sagen.");
+    return h("div","compare-wrap",table,
+      mehr ? h("p","small",lone ? `${matName(s,mehr.material)} allein: ${describeObservation(lone.obs)}` : `${matName(s,mehr.material)} hast du noch nie allein gebraut. Erst dann weißt du, was davon kommt.`) : null,
+      ideaBox, rest);
   }
 
   private theories(v: View) {
