@@ -3,7 +3,7 @@ import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync } from "node:fs";
 import { resolve } from "node:path";
 import { cache, git } from "./messen.ts";
 
-const eingaben = ["src", "content", "tools/pruefstand/welten.ts", "tools/lauf-cli.ts", "package.json"];
+const eingaben = ["src", "content", "tools/pruefstand/welten.ts", "tools/lauf-cli.ts", "tools/spaet-bot.ts", "package.json"];
 export const commitVon = (ref: string) => git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}");
 
 // Auch ein Checkout während einer langen Messung darf die Ergebnisse nicht
@@ -14,7 +14,7 @@ export function festhalten(ref: string) {
   const root = mkdtempSync(resolve(cache, "stand-"));
   const entfernen = () => rmSync(root, { force: true, recursive: true });
   try {
-    const archiv = execFileSync("git", ["archive", commit, "--", ...eingaben], { maxBuffer: 128 * 1024 ** 2 });
+    const archiv = execFileSync("git", ["archive", commit, "--", ...eingaben.filter(x => git("ls-tree", commit, "--", x))], { maxBuffer: 128 * 1024 ** 2 });
     execFileSync("tar", ["-xf", "-", "-C", root], { input: archiv });
     cpSync("tools/labor", resolve(root, "tools/labor"), { recursive: true });
     mkdirSync(resolve(root, "tools/.cache"), { recursive: true });
