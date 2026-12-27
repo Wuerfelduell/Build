@@ -1,0 +1,17 @@
+# innen_treppe 16x16
+bbbbboooooebbbbb
+bbbbbBBBBBebbbbb
+bbbbbeeeeeebbbbb
+bbbboooooooebbbb
+bbbbBBBBBBBebbbb
+bbbbeeeeeeeebbbb
+bbboooooooooebbb
+bbbBBBBBBBBBebbb
+bbbeeeeeeeeeebbb
+bboooooooooooebb
+bbBBBBBBBBBBBebb
+bbeeeeeeeeeeeebb
+boooooooooooooeb
+bBBBBBBBBBBBBBeb
+beeeeeeeeeeeeeeb
+bbbbbbbbbbbbbbbb

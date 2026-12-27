@@ -1,0 +1,17 @@
+# knp_neben_normal 24x16
+..llllllllllllllllllll..
+.llllllllllllllllllllll.
+llddddddddddddddddddddnl
+llddddddddddddddddddddnl
+llddddddddddddddddddddnl
+llddddddddddddddddddddnl
+llddddddddddddddddddddnl
+llddddddddddddddddddddnl
+llddddddddddddddddddddnl
+llddddddddddddddddddddnl
+llddddddddddddddddddddnl
+llddddddddddddddddddddnl
+llddddddddddddddddddddnl
+llddddddddddddddddddddnl
+.lnnnnnnnnnnnnnnnnnnnnl.
+..llllllllllllllllllll..

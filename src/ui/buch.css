@@ -1,0 +1,88 @@
+/* Books: less chrome above the content, so the notebook opens on what you found and not on a wall of buttons.
+   Loaded after schlicht.css and juice.css; layout, spacing and type only, the frames stay as they are. */
+
+/* The five book tabs fit in one row: icon and name side by side, the key small in the corner */
+.book-tabs {flex-wrap:nowrap; gap:3px; padding:2px 9px 8px}
+.book-tabs button {position:relative; display:flex; align-items:center; justify-content:center; gap:3px; flex:1 1 0; padding:4px 0; min-height:36px; --size:20px; border-width:8px; border-image-width:8px}
+.book-tabs .tab-name {font-size:.7rem; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.book-tabs kbd {display:none} /* the key is in each tab's title and in the guide's key list */
+.book-tabs .icon.pix {width:18px; height:18px}
+@container (max-width:380px) {
+  .book-tabs button {flex-basis:auto; min-height:36px}
+  .book-tabs .tab-name {display:none}
+  .book-tabs button {--size:22px}
+}
+
+/* Notebook filters: four small fields in one row (two on narrow panels) */
+.filters {grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px}
+.filters .field {margin:2px 0; gap:2px}
+.filters .field > :first-child {font-size:.72rem; color:var(--dim); letter-spacing:.02em}
+.filters select {min-height:30px; padding:0 4px; font-size:.82rem; border-width:8px; border-image-width:8px}
+@container (max-width:380px) {.filters {grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Findings read like entries in a notebook: the recipe in front, what you saw set off below */
+.fact {gap:4px; padding:10px 12px}
+.fact .recipe {font-size:.92rem; color:var(--ink)}
+.fact .observation {border-top:1px dashed var(--line); padding-top:5px; margin-top:2px; font-style:italic}
+.fact:not(.sel):hover {border-left-color:var(--accent)}
+
+/* Theory sentence: the blanks sit in the line like words, so it reads as one sentence ("Rost macht Farbe rot.") */
+.sentence select {min-height:28px; padding:0 4px; font-size:.86rem; border-width:6px; border-image-width:8px; min-width:0; width:auto}
+.sentence {line-height:2.1}
+
+/* Textbook: a written page spans the whole row and glows; locked pages are small tiles, so the shelf of 36 does not bury what you know */
+.lehr-pages {grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); grid-auto-flow:dense}
+.lehr-page.written {grid-column:1/-1; min-height:0; box-shadow:inset 0 0 18px rgba(217,197,106,.08)}
+.lehr-page.locked {min-height:0; padding:7px 6px; text-align:center; opacity:.8}
+.lehr-page.locked .locked-message {--size:20px; gap:2px}
+.lehr-page.locked .locked-message > span:not(.small) {display:none}
+.lehr-page.locked .locked-message .small {font-size:.68rem}
+.lehr-page.locked > .small {font-size:.7rem}
+
+/* Inventory: the Codex pictures are big enough to recognise a thing before reading its name */
+.stock-list {gap:6px}
+.stock-list .chip {padding:4px 10px 4px 5px; gap:4px}
+.stock-list .chip .icon.pix {width:28px; height:28px; margin-right:.15rem}
+
+/* ---- Codex order 12: notebook art (public/art/notizbuch) ---- */
+/* The page: a bound notebook frame around the ruled paper; the binding stays in the fixed corners */
+.notebook-page {border:16px solid transparent; border-image:url(/art/notizbuch/buch_seite.png) 16 / 16px / 0 stretch; border-radius:0; background-clip:padding-box; padding:6px 8px 10px 14px; image-rendering:pixelated}
+.notebook-comparison {position:relative}
+/* Section headings get a hand-drawn rule under them; the three rules take turns */
+.page-inner>h3, .overview>h3 {padding-bottom:12px; background:url(/art/notizbuch/buch_trenner_01.png) left bottom / auto 10px no-repeat; image-rendering:pixelated}
+.page-inner>h3:nth-of-type(2), .overview>h3:nth-of-type(2) {background-image:url(/art/notizbuch/buch_trenner_03.png)}
+.overview>h3:nth-of-type(3) {background-image:url(/art/notizbuch/buch_trenner_02.png)}
+/* Empty pages: an inkwell waiting */
+.notebook .empty {display:flex; align-items:center; gap:8px}
+.notebook .empty::before {content:""; flex:none; width:32px; height:32px; background:url(/art/notizbuch/buch_tintenfass.png) center / contain no-repeat; image-rendering:pixelated; opacity:.85}
+/* The open notebook page's tab wears the red bookmark */
+.notebook .subtabs button {position:relative}
+.notebook .subtabs button.on::after {content:""; position:absolute; top:-6px; right:6px; width:8px; height:18px; background:url(/art/notizbuch/buch_lesezeichen.png) center / contain no-repeat; image-rendering:pixelated; pointer-events:none}
+
+/* Sense marks under a finding and in the comparison */
+.sinne {display:flex; flex-wrap:wrap; gap:3px; margin-top:2px}
+img.sinn {width:24px; height:24px; image-rendering:pixelated; flex:none; opacity:.8}
+img.sinn.stark {opacity:1; filter:drop-shadow(0 0 3px rgba(240,220,150,.35))}
+.comparison td img.sinn {width:20px; height:20px; vertical-align:middle; margin-right:4px}
+
+/* Theory stamps: the ink stamp in front of the word */
+.stamp {display:inline-flex; align-items:center; gap:6px; border:0; padding:0 4px 0 0}
+.stamp::before {content:""; flex:none; width:32px; height:32px; background:center / contain no-repeat; image-rendering:pixelated; transform:rotate(-8deg)}
+.stamp.status-bewiesen::before {background-image:url(/art/notizbuch/stempel_bewiesen.png)}
+.stamp.status-widerlegt::before {background-image:url(/art/notizbuch/stempel_widerlegt.png)}
+.stamp.status-gestützt::before {background-image:url(/art/notizbuch/stempel_vermutet.png)}
+.stamp.status-ungeprüft::before {background-image:url(/art/notizbuch/stempel_offen.png)}
+.law .stamp::before {transform:rotate(6deg)}
+
+/* Help page: wider, each topic as a margin word and its line, so you find "Krämer" without reading the whole wall */
+.hilfe .seite-page {max-width:760px}
+.seite-page p.stichwort {display:grid; grid-template-columns:9.5em 1fr; gap:12px; margin:0; padding:6px 0; border-top:1px dashed var(--line); line-height:1.45}
+.seite-page p.stichwort strong {color:var(--accent); font-weight:normal; letter-spacing:.02em; text-align:right}
+@media (max-width:560px) {.seite-page p.stichwort {grid-template-columns:1fr; gap:2px} .seite-page p.stichwort strong {text-align:left}}
+.hilfe .seite-page > p:not(.stichwort) {margin:0; padding:6px 0 6px calc(9.5em + 12px); border-top:1px dashed var(--line); line-height:1.45}
+@media (max-width:560px) {.hilfe .seite-page > p:not(.stichwort) {padding-left:0}}
+
+/* Beet screen: the bed itself, soil tiled 4x with the plant at its stage */
+.beet-bild {display:flex; align-items:flex-end; justify-content:space-evenly; height:96px; margin:4px 0 8px; background-size:64px 64px; background-repeat:repeat; image-rendering:pixelated; border:1px solid var(--line); box-shadow:inset 0 0 22px rgba(0,0,0,.55)}
+.beet-bild .pflanze {width:64px; height:64px; image-rendering:pixelated; margin-bottom:10px; filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.beet-bild .pflanze.reif {filter:drop-shadow(0 0 6px rgba(240,220,150,.45))}

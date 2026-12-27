@@ -1,0 +1,17 @@
+# taste_tab 16x16
+................
+kkkkkkkkkkkkkkkk
+kFwwwwwwwwwwwwFk
+kFddddddddddddFk
+kFddddddddddddFk
+kFdddddwdddwddFk
+kFddddddwddwddFk
+kFdwwwwwwwdwddFk
+kFddddddwddwddFk
+kFdddddwdddwddFk
+kFddddddddddddFk
+kFddddddddddddFk
+kFFFFFFFFFFFFFFk
+kffffffffffffffk
+kkkkkkkkkkkkkkkk
+................

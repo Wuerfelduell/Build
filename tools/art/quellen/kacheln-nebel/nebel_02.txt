@@ -1,0 +1,17 @@
+# nebel_02 16x16
+nnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn
+nnnnnnfnfnfnfnfn
+nnnnnfnfnfnfnfnn
+nnfnfnfnfnfnfnfn
+nfnfnfnfnfnfnfnn
+nnfnfnnnnnnnnnnn
+nfnfnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn
+nnnnnnnfnfnfnfnn
+nnnnnnnnfnfnfnfn
+nnnnnnnfnfnfnfnn
+nnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn

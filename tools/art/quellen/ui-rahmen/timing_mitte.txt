@@ -1,0 +1,5 @@
+# timing_mitte 8x4
+FFFFFFFF
+.FFFFFF.
+..FFFF..
+...FF...

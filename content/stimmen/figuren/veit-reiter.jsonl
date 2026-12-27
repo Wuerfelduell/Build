@@ -1,0 +1,15 @@
+{"id":"fig.veit-reiter.001","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:veit-reiter","text":"Hierher, Bleß, hier ist Gras. Wie weit reicht deine Weide, Meister? Mir tät fürs Erste ein Fleck zum Hinlegen langen."}
+{"id":"fig.veit-reiter.002","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:veit-reiter","text":"Such die Elsbeth, Bursch. Und du, wenn eine unten am Steg nach ihren beiden ruft, das wären wir."}
+{"id":"fig.veit-reiter.003","occasion":"greeting","feeling":"*","stance":"*","villager":"bewohner:veit-reiter","text":"Lass ihn durch, Bleß. An dem da ist heut früh schon genug gezerrt worden."}
+{"id":"fig.veit-reiter.004","occasion":"bring_problem","feeling":"*","stance":"hiding","villager":"bewohner:veit-reiter","text":"Hör's dir von hier aus an, sonst scheuchst du mir den Hund auf. {Symptom}"}
+{"id":"fig.veit-reiter.005","occasion":"describe_symptom","feeling":"*","stance":"hiding","villager":"bewohner:veit-reiter","text":"Bei Fuß, ich red ja schon weiter. {Detail}"}
+{"id":"fig.veit-reiter.006","occasion":"try_item","feeling":"*","stance":"*","villager":"bewohner:veit-reiter","text":"Aus, das ist für mich. Lass mich's erst in den Ärmel schieben."}
+{"id":"fig.veit-reiter.007","occasion":"side_effect","feeling":"*","stance":"*","villager":"bewohner:veit-reiter","text":"{Nebenwirkung} Und jetzt erklär du dem Hund, dass er da ruhig bleiben soll."}
+{"id":"fig.veit-reiter.008","occasion":"pay","feeling":"*","stance":"*","villager":"bewohner:veit-reiter","text":"Fürs Hüten hab ich {Preis} gekriegt, die gehen an dich.","tags":["money"]}
+{"id":"fig.veit-reiter.009","occasion":"gossip","feeling":"*","stance":"*","villager":"bewohner:veit-reiter","text":"Was weißt denn du von {Person}, Bleß? {Geruecht}","tags":["gossip"]}
+{"id":"fig.veit-reiter.010","occasion":"hint","feeling":"*","stance":"unsure","villager":"bewohner:veit-reiter","text":"Wenn ich's übers Bellen weg recht verstanden hab, ging's so. {Hinweis}"}
+{"id":"fig.veit-reiter.011","occasion":"fog_fear","feeling":"*","stance":"*","villager":"bewohner:veit-reiter","text":"Ganz sachte rückst jetzt zu mir, Meister. Er zieht schon die Lefzen hoch.","tags":["fog"]}
+{"id":"fig.veit-reiter.012","occasion":"farewell","feeling":"*","stance":"*","villager":"bewohner:veit-reiter","text":"Voraus, Bleß. Zeig ihm noch die Stelle, wo er den Fuß heben muss."}
+{"id":"fig.veit-reiter.013","occasion":"directions","feeling":"*","stance":"*","villager":"bewohner:veit-reiter","text":"Du gehst {ZumZiel}, und wenn's hinter dir schnalzt, lass den Hund vorbei."}
+{"id":"fig.veit-reiter.014","occasion":"journey_back","feeling":"*","stance":"*","villager":"bewohner:veit-reiter","text":"War {AmZiel} noch Gras für ein paar Mäuler übrig? Der Bleß würd gern wieder arbeiten."}
+{"id":"fig.veit-reiter.015","occasion":"failed","feeling":"*","stance":"*","villager":"bewohner:veit-reiter","text":"Das Ohr ist wieder blank, Bleß, ich seh's von hier aus.","secret":"das-ohr"}

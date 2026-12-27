@@ -1,0 +1,13 @@
+# haken_aus 12x12
+.FFFFFFFFFF.
+FnnnnnnnnnnF
+FnnnnnnnnnnF
+FnnnnnnnnnnF
+FnnnnnnnnnnF
+FnnnnnnnnnnF
+FnnnnnnnnnnF
+FnnnnnnnnnnF
+FnnnnnnnnnnF
+FnnnnnnnnnnF
+FnnnnnnnnnnF
+.FFFFFFFFFF.

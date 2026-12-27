@@ -1,0 +1,17 @@
+# ui_anliegen 16x16
+................
+..kkkkkkkkkk....
+..kwwwwppwFkk...
+..kwwwpRRpFFkk..
+..kwwwRRRRFFFk..
+..kwwwwRRwwwFk..
+..kwwwwFwwwwFk..
+..kwwwwFwwwwFk..
+..kwwwwwwwwwFk..
+..kwwFFFFFwwFk..
+..kwwwwwwwwwFk..
+..kwwFFFFwwwFk..
+..kwwwwwwwwwFk..
+..kFFFFFFFFFFk..
+..kkkkkkkkkkkk..
+................

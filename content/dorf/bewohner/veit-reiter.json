@@ -1,0 +1,184 @@
+{
+  "tier": "settler",
+  "ring": 1,
+  "name": "Veit Reiter",
+  "sex": "m",
+  "age": 32,
+  "trade": "Schafhirt ohne Herde",
+  "home": "Im leeren Pferch am Rand. Die Hürden schließen einen Fleck Gras ein, gerade groß genug für einen liegenden Mann.",
+  "temperament": "soft",
+  "fog": "drawn",
+  "secrets": [
+    {
+      "id": "der-lohn",
+      "text": "Hat sich für den Winter als Hüter verdingt und lässt Kaspar die Arbeit machen. Von seinem Lohn gibt er ihm die Hälfte, heimlich in einer hohlen Rübe.",
+      "severity": 2,
+      "knownBy": [
+        "bewohner:kaspar-imhof"
+      ]
+    },
+    {
+      "id": "das-ohr",
+      "text": "Sah Kaspars trockene Ziege am Erlenhof aus dem Nebel treten. Im Ohr trug sie den dreieckigen Schnitt seiner ältesten Aue. Veit hat das Ohr mit Ruß geschwärzt, damit der Bub es nicht merkt.",
+      "severity": 3,
+      "knownBy": []
+    },
+    {
+      "id": "die-huerde",
+      "text": "Hat die Hürde am Steg selbst geöffnet, um die Schafe zwischen die Familie und die Rufe im Nebel zu treiben. Die Mutter rief auch dann noch nach ihm, als er den Hund schon auf das letzte Tier hetzte.",
+      "severity": 5,
+      "knownBy": []
+    }
+  ],
+  "standingLie": {
+    "claim": "Davongelaufen sind sie mir, alle miteinander, da kann ich pfeifen, solang ich Luft hab.",
+    "protects": "die-huerde"
+  },
+  "quirks": [
+    {
+      "text": "Trägt eine ausgehöhlte Rübe wie einen Geldbeutel am Gurt.",
+      "behaviour": "Klopft er im Gehen dagegen und es rasselt, trifft man ihn gleich mit dem Hirtenbuben am Beet."
+    },
+    {
+      "text": "Faltet sich bei Regen ein Ohr nach vorn und hält das andere mit dem Daumen zu.",
+      "behaviour": "Sobald er die Seite wechselt, kommt die trockene Ziege zurück. Von der offenen Seite her sieht man ihr Ohr."
+    },
+    {
+      "text": "Gibt einem leeren Fleck neben sich mit der Zunge Befehle.",
+      "behaviour": "Beim langen Schnalzen duckt er sich. Dann sieht man über seiner Schulter, wohin er die Herde noch immer treibt."
+    }
+  ],
+  "voice": {
+    "syntax": "Spricht über deine Schulter hinweg mit dem Hund. Zwischen zwei Lockrufen erklärt er dir geduldig, warum das Tier recht hat.",
+    "favouriteWord": "sachte",
+    "tic": "Schiebt die Zunge zwischen die Schneidezähne, bis ein leiser Pfiff durchkommt.",
+    "sampleLines": [
+      "Platz, Bleß. Der Meister will bloß wissen, ob ich noch stehen kann.",
+      "Sachte um ihn herum, der kennt dich ja noch gar nicht.",
+      "Wenn mir einer die Flöhe abnimmt, schlaf ich auch im Regen. Du hast schon genug, Bleß.",
+      "Auf, alter Kerl, wir müssen den Mann hier aus der Sonne lassen.",
+      "Der Pfiff taugt wieder. Hörst? Durch die Lücke, wo der Zahn war.",
+      "Such, Bleß. Mein Frühstück war in ein Tuch gewickelt und das Tuch hätt ich gern zurück.",
+      "Heut beim Aufstehn ist mir das Knie nach innen weg. So legst ein Schaf um, wenn's zum Scheren muss.",
+      "Lass ihn schnuppern, Meister. Er merkt sich dich besser als ich.",
+      "Da her, da her. Am Zaun geht's sich trocken bis zur Kapelle aus.",
+      "Beim alten Meister hat er sich auf die Füße gelegt. Der hat sich dann eben im Stehen die Sohlen geflickt.",
+      "Kopf tief, Bleß. Der Gänserich hat dich noch vom vorigen Mal im Sinn.",
+      "Ein Sonntag wär mir recht, so einer, wo der Regen erst nach der Predigt anfängt.",
+      "Weit außen, Bursch. Wo du das Gras liegen siehst, da liegt auch was drauf.",
+      "Das Hinken? Beim Gehen tut's weh und im Sitzen juckt's. Wir bleiben stehen, gelt?",
+      "Bleß, gib Ruh. Der geht jetzt heim und wir dürfen ein Stück mit."
+    ]
+  },
+  "voiceRules": {
+    "address": "Meister",
+    "nameStyle": "firstname",
+    "prefixes": [
+      "Sachte."
+    ],
+    "suffixes": [],
+    "affixChance": 0.11,
+    "forbiddenTags": [
+      "threat",
+      "flirt",
+      "crude"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "labour",
+      "goods"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "eine kleine irdene Pfeife, die auch mit zitternden Lippen anspricht",
+    "favourAsk": "Hinterm Erlenhof steht die Hürde am Steg offen. Geh bis zum Riegel und schau nach, auf welcher Seite die Wolle hängt."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:kaspar-imhof",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Der Kaspar hat so einen scharfen Pfiff, da liegt mein Bleß schon, bevor der Bub Luft geholt hat."
+    },
+    {
+      "to": "bewohner:walburga-imhof",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Die Bäuerin hat mir eine Pferchlatte vor die Brust gehalten. So hat sie mich auf die Füße gebracht und so bin ich bis zum Stall gekommen."
+    },
+    {
+      "to": "bewohner:jost-imhof",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Der Jost setzt die Hürden so, dass der Hund unten durchpasst. Auch da, wo wir gar keinen Hund brauchen."
+    },
+    {
+      "to": "bewohner:agnes-ruoff",
+      "kind": "feud",
+      "strength": 2,
+      "note": "Die Ruoff will mir die Zahnlücke zumachen. Bleß hat sich schon unter den Karren verkrochen, wie sie mit dem Faden kam."
+    },
+    {
+      "to": "bewohner:wendelin-faehr",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Der Alte macht beim Rudern Platz, wenn der Bleß an ihm vorbei ins Wasser will. Von dem hab ich noch nie gehört, da wär kein Wasser."
+    },
+    {
+      "to": "bewohner:elsbeth-reiter",
+      "kind": "family",
+      "strength": 5,
+      "note": "Wenn's weiß wird, hängt meine Schwester mir das Hemd vors Tor. An den geflickten Ellbogen erkenn ich's sogar von hinten."
+    },
+    {
+      "to": "bewohner:trude-moos",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Die Trude ruft den Bleß beim Namen, den er als Welpe hatte. Da kannst du schauen, wie schnell ein alter Hund noch wird."
+    }
+  ],
+  "trust": 6,
+  "patience": 6,
+  "domains": [
+    "livestock",
+    "field",
+    "fog"
+  ],
+  "problemHonesty": "sometimes",
+  "lore": {
+    "topics": [
+      "weather",
+      "tag:living",
+      "time"
+    ],
+    "distortions": [
+      "superstition",
+      "partial"
+    ],
+    "source": "Hat beim Hüten über den Zaun gesehen, wie der alte Meister seine Schalen vor einem Wettersturz nach draußen trug."
+  },
+  "routine": {
+    "dawn": {
+      "at": "rand",
+      "does": "Streicht einer Ziege mit einem verrußten Finger über eine dreieckige Lücke im Ohr.",
+      "reveals": "das-ohr"
+    },
+    "day": {
+      "at": "beet",
+      "does": "Gräbt mit dem Löffel ein Loch in eine Rübe und schiebt dem Hirtenbuben darin ein paar Heller zu.",
+      "reveals": "der-lohn"
+    },
+    "dusk": {
+      "at": "tor",
+      "does": "Stellt zwei Hürden gegeneinander und jagt mit wilden Armbewegungen etwas durch den schmalen Spalt hinaus.",
+      "reveals": "die-huerde"
+    },
+    "night": {
+      "at": "haus",
+      "does": "Rollt sich im Pferch an den Rücken eines Hundes, den du im Gras nicht findest."
+    }
+  }
+}

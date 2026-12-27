@@ -1,0 +1,17 @@
+# steg_ende 16x16
+................
+................
+ooo.ooo.oooOOOo.
+oooeoooeooOOooOe
+oBBeoBBeoBBOOOee
+oBBeoBBeoBBBBeee
+oBBeoBBeoBBBBeee
+oBBeoBBeoBBBBeee
+oBBeoBBeoBBBBeee
+oBBeoBBeoBBBBeee
+BBBeoBBeoBBBBeee
+BBBeBBBeoBBBBeee
+BBBeBBBeBBeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+................

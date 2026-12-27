@@ -1,0 +1,17 @@
+# nebelwand-seite_02 16x16
+FFFFFFFfFffnfnfn
+FFFFFFfFffffnfnn
+FFFFFFFfFffnfnfn
+FFFFFFfFffnfnfnn
+FFFFFfFffnfnfnnn
+FFfFffffnfnnnnnn
+FFFfFffnfnfnnnnn
+FFfFffffnfnnnnnn
+FFFfFffffnfnnnnn
+FFFFfFffnfnfnnnn
+FFFFFfFffnfnfnnn
+FFFFfFffffnfnnnn
+FFFFFfFffnfnfnnn
+FFFFfFffffnfnnnn
+FFFFFfFffffnfnnn
+FFFFFFFfFffnfnfn

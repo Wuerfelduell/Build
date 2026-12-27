@@ -1,0 +1,25 @@
+# rah_fenster 24x24
+..mmmmmmmmmmmmmmmmmmmm..
+.mllllllllllllllllllllm.
+mlnnnnnnnnnnnnnnnnnnnnlm
+mlnonnnnnnnnnnnnnnnnonll
+mlnnnnnnnnnnnnnnnnnnnnll
+mlnnnnnnnnnnnnnnnnnnnnll
+mlnnnnnnnnnnnnnnnnnnnnll
+mlnnnnnnnnnnnnnnnnnnnnll
+mlnnnnnnnnnnnnnnnnnnnnll
+mlnnnnnnnnnnnnnnnnnnnnll
+mlnnnnnnnnnnnnnnnnnnnnll
+mlnnnnnnnnnnnnnnnnnnnnll
+mlnnnnnnnnnnnnnnnnnnnnll
+mlnnnnnnnnnnnnnnnnnnnnll
+mlnnnnnnnnnnnnnnnnnnnnll
+mlnnnnnnnnnnnnnnnnnnnnll
+mlnnnnnnnnnnnnnnnnnnnnll
+mlnnnnnnnnnnnnnnnnnnnnll
+mlnnnnnnnnnnnnnnnnnnnnll
+mlnnnnnnnnnnnnnnnnnnnnll
+mlnonnnnnnnnnnnnnnnnonll
+mlnnnnnnnnnnnnnnnnnnnnlm
+.mllllllllllllllllllllm.
+..mllllllllllllllllllm..

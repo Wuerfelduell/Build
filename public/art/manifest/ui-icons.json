@@ -1,0 +1,1430 @@
+[
+  {
+    "datei": "kampf_angriff.png",
+    "schluessel": "kampf:angriff",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kampf_ausweichen.png",
+    "schluessel": "kampf:ausweichen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kampf_bann.png",
+    "schluessel": "kampf:bann",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kampf_betaeubt.png",
+    "schluessel": "kampf:betaeubt",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kampf_flucht.png",
+    "schluessel": "kampf:flucht",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kampf_geheilt.png",
+    "schluessel": "kampf:geheilt",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kampf_gesalbt.png",
+    "schluessel": "kampf:gesalbt",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kampf_konz-leer.png",
+    "schluessel": "kampf:konz-leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kampf_konz-voll.png",
+    "schluessel": "kampf:konz-voll",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kampf_leben-halb.png",
+    "schluessel": "kampf:leben-halb",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kampf_leben-leer.png",
+    "schluessel": "kampf:leben-leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kampf_leben-voll.png",
+    "schluessel": "kampf:leben-voll",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kampf_parade.png",
+    "schluessel": "kampf:parade",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kampf_rauch.png",
+    "schluessel": "kampf:rauch",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kampf_trank.png",
+    "schluessel": "kampf:trank",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kampf_trinken.png",
+    "schluessel": "kampf:trinken",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kampf_verwundbar.png",
+    "schluessel": "kampf:verwundbar",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kampf_werfen.png",
+    "schluessel": "kampf:werfen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kampf_zerfall.png",
+    "schluessel": "kampf:zerfall",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_COLOUR.png",
+    "schluessel": "kan:COLOUR",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_COLOUR_neg1.png",
+    "schluessel": "kan:COLOUR_neg1",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_COLOUR_neg2.png",
+    "schluessel": "kan:COLOUR_neg2",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_COLOUR_pos1.png",
+    "schluessel": "kan:COLOUR_pos1",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_COLOUR_pos2.png",
+    "schluessel": "kan:COLOUR_pos2",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_GLOW.png",
+    "schluessel": "kan:GLOW",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_GLOW_neg1.png",
+    "schluessel": "kan:GLOW_neg1",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_GLOW_neg2.png",
+    "schluessel": "kan:GLOW_neg2",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_GLOW_pos1.png",
+    "schluessel": "kan:GLOW_pos1",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_GLOW_pos2.png",
+    "schluessel": "kan:GLOW_pos2",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_HEAT.png",
+    "schluessel": "kan:HEAT",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_HEAT_neg1.png",
+    "schluessel": "kan:HEAT_neg1",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_HEAT_neg2.png",
+    "schluessel": "kan:HEAT_neg2",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_HEAT_pos1.png",
+    "schluessel": "kan:HEAT_pos1",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_HEAT_pos2.png",
+    "schluessel": "kan:HEAT_pos2",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_MOTION.png",
+    "schluessel": "kan:MOTION",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_MOTION_neg1.png",
+    "schluessel": "kan:MOTION_neg1",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_MOTION_neg2.png",
+    "schluessel": "kan:MOTION_neg2",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_MOTION_pos1.png",
+    "schluessel": "kan:MOTION_pos1",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_MOTION_pos2.png",
+    "schluessel": "kan:MOTION_pos2",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_SHADOW.png",
+    "schluessel": "kan:SHADOW",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_SHADOW_neg1.png",
+    "schluessel": "kan:SHADOW_neg1",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_SHADOW_neg2.png",
+    "schluessel": "kan:SHADOW_neg2",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_SHADOW_pos1.png",
+    "schluessel": "kan:SHADOW_pos1",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_SHADOW_pos2.png",
+    "schluessel": "kan:SHADOW_pos2",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_SMELL.png",
+    "schluessel": "kan:SMELL",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_SMELL_neg1.png",
+    "schluessel": "kan:SMELL_neg1",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_SMELL_neg2.png",
+    "schluessel": "kan:SMELL_neg2",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_SMELL_pos1.png",
+    "schluessel": "kan:SMELL_pos1",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_SMELL_pos2.png",
+    "schluessel": "kan:SMELL_pos2",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_SOUND.png",
+    "schluessel": "kan:SOUND",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_SOUND_neg1.png",
+    "schluessel": "kan:SOUND_neg1",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_SOUND_neg2.png",
+    "schluessel": "kan:SOUND_neg2",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_SOUND_pos1.png",
+    "schluessel": "kan:SOUND_pos1",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_SOUND_pos2.png",
+    "schluessel": "kan:SOUND_pos2",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_TEXTURE.png",
+    "schluessel": "kan:TEXTURE",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_TEXTURE_neg1.png",
+    "schluessel": "kan:TEXTURE_neg1",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_TEXTURE_neg2.png",
+    "schluessel": "kan:TEXTURE_neg2",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_TEXTURE_pos1.png",
+    "schluessel": "kan:TEXTURE_pos1",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "kan_TEXTURE_pos2.png",
+    "schluessel": "kan:TEXTURE_pos2",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_abbrechen.png",
+    "schluessel": "knopf:abbrechen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_brauen.png",
+    "schluessel": "knopf:brauen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_einstellungen.png",
+    "schluessel": "knopf:einstellungen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_entsperrt.png",
+    "schluessel": "knopf:entsperrt",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_favorit.png",
+    "schluessel": "knopf:favorit",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_filter.png",
+    "schluessel": "knopf:filter",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_gesperrt.png",
+    "schluessel": "knopf:gesperrt",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_hilfe.png",
+    "schluessel": "knopf:hilfe",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_hoch.png",
+    "schluessel": "knopf:hoch",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_info.png",
+    "schluessel": "knopf:info",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_kopieren.png",
+    "schluessel": "knopf:kopieren",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_laden.png",
+    "schluessel": "knopf:laden",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_loeschen.png",
+    "schluessel": "knopf:loeschen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_merken.png",
+    "schluessel": "knopf:merken",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_minus.png",
+    "schluessel": "knopf:minus",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_nehmen.png",
+    "schluessel": "knopf:nehmen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_neu.png",
+    "schluessel": "knopf:neu",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_ok.png",
+    "schluessel": "knopf:ok",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_pause.png",
+    "schluessel": "knopf:pause",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_plus.png",
+    "schluessel": "knopf:plus",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_runter.png",
+    "schluessel": "knopf:runter",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_schliessen.png",
+    "schluessel": "knopf:schliessen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_schnell.png",
+    "schluessel": "knopf:schnell",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_sortieren.png",
+    "schluessel": "knopf:sortieren",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_speichern.png",
+    "schluessel": "knopf:speichern",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_stumm.png",
+    "schluessel": "knopf:stumm",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_suchen.png",
+    "schluessel": "knopf:suchen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_tauschen.png",
+    "schluessel": "knopf:tauschen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_ton.png",
+    "schluessel": "knopf:ton",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_vergroessern.png",
+    "schluessel": "knopf:vergroessern",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_verkleinern.png",
+    "schluessel": "knopf:verkleinern",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_verlassen.png",
+    "schluessel": "knopf:verlassen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_vollbild.png",
+    "schluessel": "knopf:vollbild",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_warnung.png",
+    "schluessel": "knopf:warnung",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_weiter.png",
+    "schluessel": "knopf:weiter",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "knopf_zurueck.png",
+    "schluessel": "knopf:zurueck",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mond_full.png",
+    "schluessel": "mond:full",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mond_new.png",
+    "schluessel": "mond:new",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mond_waning.png",
+    "schluessel": "mond:waning",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "mond_waxing.png",
+    "schluessel": "mond:waxing",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "nebel_crushing.png",
+    "schluessel": "nebel:crushing",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "nebel_dense.png",
+    "schluessel": "nebel:dense",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "nebel_stufe-0.png",
+    "schluessel": "nebel:stufe-0",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "nebel_stufe-1.png",
+    "schluessel": "nebel:stufe-1",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "nebel_stufe-2.png",
+    "schluessel": "nebel:stufe-2",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "nebel_stufe-3.png",
+    "schluessel": "nebel:stufe-3",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "nebel_stufe-4.png",
+    "schluessel": "nebel:stufe-4",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "nebel_stufe-5.png",
+    "schluessel": "nebel:stufe-5",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "nebel_thin.png",
+    "schluessel": "nebel:thin",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "req_dringend.png",
+    "schluessel": "req:dringend",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "req_erledigt.png",
+    "schluessel": "req:erledigt",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "req_frist.png",
+    "schluessel": "req:frist",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "req_gescheitert.png",
+    "schluessel": "req:gescheitert",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "req_ignoriert.png",
+    "schluessel": "req:ignoriert",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "req_offen.png",
+    "schluessel": "req:offen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "req_reise.png",
+    "schluessel": "req:reise",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "stimmung_anger.png",
+    "schluessel": "stimmung:anger",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "stimmung_distrust.png",
+    "schluessel": "stimmung:distrust",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "stimmung_fear.png",
+    "schluessel": "stimmung:fear",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "stimmung_gratitude.png",
+    "schluessel": "stimmung:gratitude",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "stimmung_greed.png",
+    "schluessel": "stimmung:greed",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "stimmung_grief.png",
+    "schluessel": "stimmung:grief",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "stimmung_hope.png",
+    "schluessel": "stimmung:hope",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "stimmung_indifference.png",
+    "schluessel": "stimmung:indifference",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "stimmung_madness.png",
+    "schluessel": "stimmung:madness",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_0.png",
+    "schluessel": "taste:0",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_1.png",
+    "schluessel": "taste:1",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_2.png",
+    "schluessel": "taste:2",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_3.png",
+    "schluessel": "taste:3",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_4.png",
+    "schluessel": "taste:4",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_5.png",
+    "schluessel": "taste:5",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_6.png",
+    "schluessel": "taste:6",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_7.png",
+    "schluessel": "taste:7",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_8.png",
+    "schluessel": "taste:8",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_9.png",
+    "schluessel": "taste:9",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_a.png",
+    "schluessel": "taste:a",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_b.png",
+    "schluessel": "taste:b",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_c.png",
+    "schluessel": "taste:c",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_d.png",
+    "schluessel": "taste:d",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_e.png",
+    "schluessel": "taste:e",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_enter.png",
+    "schluessel": "taste:enter",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_esc.png",
+    "schluessel": "taste:esc",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_f.png",
+    "schluessel": "taste:f",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_g.png",
+    "schluessel": "taste:g",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_h.png",
+    "schluessel": "taste:h",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_hoch.png",
+    "schluessel": "taste:hoch",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_i.png",
+    "schluessel": "taste:i",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_j.png",
+    "schluessel": "taste:j",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_k.png",
+    "schluessel": "taste:k",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_l.png",
+    "schluessel": "taste:l",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_leer.png",
+    "schluessel": "taste:leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_links.png",
+    "schluessel": "taste:links",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_m.png",
+    "schluessel": "taste:m",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_n.png",
+    "schluessel": "taste:n",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_p.png",
+    "schluessel": "taste:p",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_q.png",
+    "schluessel": "taste:q",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_r.png",
+    "schluessel": "taste:r",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_rechts.png",
+    "schluessel": "taste:rechts",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_runter.png",
+    "schluessel": "taste:runter",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_s.png",
+    "schluessel": "taste:s",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_shift.png",
+    "schluessel": "taste:shift",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_t.png",
+    "schluessel": "taste:t",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_tab.png",
+    "schluessel": "taste:tab",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_v.png",
+    "schluessel": "taste:v",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "taste_w.png",
+    "schluessel": "taste:w",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "ui_allgemeinwissen.png",
+    "schluessel": "ui:allgemeinwissen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "ui_anliegen.png",
+    "schluessel": "ui:anliegen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "ui_dorf.png",
+    "schluessel": "ui:dorf",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "ui_garten.png",
+    "schluessel": "ui:garten",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "ui_inventar.png",
+    "schluessel": "ui:inventar",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "ui_karte.png",
+    "schluessel": "ui:karte",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "ui_kodex.png",
+    "schluessel": "ui:kodex",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "ui_laternen.png",
+    "schluessel": "ui:laternen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "ui_lehrbuch.png",
+    "schluessel": "ui:lehrbuch",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "ui_notizbuch.png",
+    "schluessel": "ui:notizbuch",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "ui_protokoll.png",
+    "schluessel": "ui:protokoll",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "ui_theorie.png",
+    "schluessel": "ui:theorie",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "ui_verlauf.png",
+    "schluessel": "ui:verlauf",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "ui_versuch.png",
+    "schluessel": "ui:versuch",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "ui_vorrat.png",
+    "schluessel": "ui:vorrat",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "ui_werkbank.png",
+    "schluessel": "ui:werkbank",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wetter_clear.png",
+    "schluessel": "wetter:clear",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wetter_frost.png",
+    "schluessel": "wetter:frost",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wetter_mist.png",
+    "schluessel": "wetter:mist",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wetter_rain.png",
+    "schluessel": "wetter:rain",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wetter_storm.png",
+    "schluessel": "wetter:storm",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wis_bewiesen.png",
+    "schluessel": "wis:bewiesen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wis_gestuetzt.png",
+    "schluessel": "wis:gestuetzt",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wis_offen.png",
+    "schluessel": "wis:offen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wis_vermutet.png",
+    "schluessel": "wis:vermutet",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wis_widerlegt.png",
+    "schluessel": "wis:widerlegt",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "wis_widerspruch.png",
+    "schluessel": "wis:widerspruch",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "zeiger_hand.png",
+    "schluessel": "zeiger:hand",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "zeiger_normal.png",
+    "schluessel": "zeiger:normal",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "zeiger_reden.png",
+    "schluessel": "zeiger:reden",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "zeiger_sammeln.png",
+    "schluessel": "zeiger:sammeln",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "zeiger_untersuchen.png",
+    "schluessel": "zeiger:untersuchen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "zeiger_verboten.png",
+    "schluessel": "zeiger:verboten",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "zeiger_warten.png",
+    "schluessel": "zeiger:warten",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "zeiger_ziehen.png",
+    "schluessel": "zeiger:ziehen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "zeiger_ziel.png",
+    "schluessel": "zeiger:ziel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "zeit_dawn.png",
+    "schluessel": "zeit:dawn",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "zeit_day.png",
+    "schluessel": "zeit:day",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "zeit_dusk.png",
+    "schluessel": "zeit:dusk",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  },
+  {
+    "datei": "zeit_night.png",
+    "schluessel": "zeit:night",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/icons/letzthof"
+  }
+]

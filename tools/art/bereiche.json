@@ -1,0 +1,302 @@
+{
+  "kacheln-dorf": {
+    "ziel": "public/art/kacheln/dorf",
+    "umriss": false,
+    "rand": false,
+    "alpha": false,
+    "praefixe": {
+      "baum_": {
+        "umriss": true
+      },
+      "busch_": {
+        "umriss": true
+      },
+      "stumpf_": {
+        "umriss": true
+      },
+      "fels_": {
+        "umriss": true
+      },
+      "vogelscheuche": {
+        "umriss": true
+      },
+      "kompost": {
+        "umriss": true
+      },
+      "regentonne": {
+        "umriss": true
+      },
+      "stand_": {
+        "umriss": true
+      },
+      "pfahl_": {
+        "umriss": true
+      },
+      "schild_": {
+        "umriss": true
+      },
+      "fass": {
+        "umriss": true
+      },
+      "kiste": {
+        "umriss": true
+      },
+      "sack": {
+        "umriss": true
+      },
+      "heu": {
+        "umriss": true
+      },
+      "holzstapel": {
+        "umriss": true
+      },
+      "karren": {
+        "umriss": true
+      },
+      "trog": {
+        "umriss": true
+      },
+      "bank": {
+        "umriss": true
+      },
+      "eimer": {
+        "umriss": true
+      },
+      "hackklotz": {
+        "umriss": true
+      },
+      "grab_": {
+        "umriss": true
+      }
+    }
+  },
+  "figuren": {
+    "ziel": "public/art/figuren",
+    "umriss": true,
+    "rand": false,
+    "alpha": false,
+    "praefixe": {
+      "portraet_": {
+        "umriss": false
+      }
+    }
+  },
+  "kacheln-nebel": {
+    "ziel": "public/art/kacheln/nebel",
+    "umriss": false,
+    "rand": false,
+    "alpha": false,
+    "regeln": {
+      "*-deko_": {
+        "umriss": true
+      },
+      "ziel_": {
+        "umriss": true
+      },
+      "grenzstein_": {
+        "umriss": true
+      },
+      "alte-werkstatt": {
+        "umriss": true
+      }
+    }
+  },
+  "werkstatt": {
+    "ziel": "public/art/stationen",
+    "ziele": {
+      "dielen": "public/art/kacheln/werkstatt",
+      "steinboden": "public/art/kacheln/werkstatt",
+      "teppich_": "public/art/kacheln/werkstatt",
+      "innenwand": "public/art/kacheln/werkstatt",
+      "innen_": "public/art/kacheln/werkstatt"
+    },
+    "umriss": true,
+    "rand": false,
+    "alpha": false,
+    "praefixe": {
+      "dielen": {
+        "umriss": false
+      },
+      "steinboden": {
+        "umriss": false
+      },
+      "teppich_": {
+        "umriss": false
+      },
+      "innenwand": {
+        "umriss": false
+      },
+      "innen_": {
+        "umriss": false
+      },
+      "schaden_": {
+        "umriss": false
+      }
+    }
+  },
+  "kampf": {
+    "ziel": "public/art/kampf",
+    "umriss": true,
+    "rand": false,
+    "alpha": false,
+    "praefixe": {
+      "kre_*_getroffen": {
+        "kontur": "w"
+      },
+      "treffer_": {
+        "umriss": false
+      },
+      "heilung_": {
+        "umriss": false
+      },
+      "rauch_": {
+        "umriss": false
+      },
+      "bann_": {
+        "umriss": false
+      },
+      "parade_": {
+        "umriss": false
+      },
+      "ausweichen_": {
+        "umriss": false
+      },
+      "spritzer_": {
+        "umriss": false
+      },
+      "schatten_": {
+        "umriss": false
+      },
+      "buehne_": {
+        "umriss": false,
+        "farben": 12,
+        "deckend": true
+      }
+    }
+  },
+  "dinge": {
+    "ziel": "public/icons/letzthof",
+    "umriss": true,
+    "rand": true,
+    "alpha": false
+  },
+  "ui-icons": {
+    "ziel": "public/icons/letzthof",
+    "umriss": true,
+    "rand": true,
+    "alpha": false,
+    "praefixe": {
+      "taste_": {
+        "rand": false
+      }
+    }
+  },
+  "ui-rahmen": {
+    "ziel": "public/ui/schlicht",
+    "umriss": false,
+    "rand": false,
+    "alpha": false,
+    "zahl_": {
+      "umriss": true
+    },
+    "nadel_": {
+      "umriss": true
+    },
+    "siegel_": {
+      "umriss": true
+    },
+    "stempel_": {
+      "umriss": true
+    }
+  },
+  "effekte": {
+    "ziel": "public/art/effekte",
+    "ziele": {
+      "titel_": "public/art/titel",
+      "wissen_": "public/icons/letzthof"
+    },
+    "umriss": false,
+    "rand": false,
+    "alpha": false,
+    "praefixe": {
+      "licht_": {
+        "alpha": true,
+        "quelle": "licht.py"
+      },
+      "marke_": {
+        "umriss": true,
+        "rand": true
+      },
+      "wissen_": {
+        "umriss": true,
+        "rand": true
+      },
+      "titel_": {
+        "farben": 12,
+        "deckend": true
+      },
+      "titel_logo": {
+        "umriss": true,
+        "deckend": false,
+        "farben": 8
+      },
+      "nebel-a": {
+        "deckend": false
+      },
+      "nebel-b": {
+        "deckend": false
+      },
+      "wetter_reif": {
+        "deckend": false
+      }
+    }
+  },
+  "zutaten": {
+    "ziel": "public/icons/letzthof",
+    "ziele": {
+      "pfl_": "public/art/garten"
+    },
+    "umriss": true,
+    "rand": true,
+    "alpha": false,
+    "praefixe": {
+      "pfl_": {
+        "rand": false
+      }
+    }
+  },
+  "notizbuch": {
+    "ziel": "public/art/notizbuch",
+    "umriss": true,
+    "rand": true,
+    "alpha": false,
+    "praefixe": {
+      "sinn_": {
+        "umriss": true,
+        "rand": true
+      },
+      "stempel_": {
+        "umriss": true,
+        "rand": true
+      },
+      "buch_": {
+        "umriss": false,
+        "rand": false
+      }
+    }
+  },
+  "gesichter": {
+    "ziel": "public/art/gesichter",
+    "umriss": true,
+    "rand": false,
+    "alpha": false,
+    "farben": 12
+  },
+  "holzschnitte": {
+    "ziel": "public/art/holzschnitte",
+    "umriss": false,
+    "rand": false,
+    "alpha": false,
+    "farben": 4
+  }
+}

@@ -1,0 +1,17 @@
+# kan_SOUND_pos2 16x16
+................
+.....kkkkkkkkkk.
+.....kAAAAAAAAk.
+.....kAAaaaaAAk.
+.....kAAkkkkAAk.
+.....kAAk..kAAk.
+.....kAAk..kAAk.
+.....kAAkkkkAAk.
+..kkkkAAkAAAAAk.
+.kkAAAAAkAAAAAk.
+.kAAAAAAkaAAAak.
+.kAAAAAakkaaakk.
+.kaAAAakkkkkkk..
+.kkaaakk........
+..kkkkk.........
+................

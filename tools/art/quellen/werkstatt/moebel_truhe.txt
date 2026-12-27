@@ -1,0 +1,17 @@
+# moebel_truhe 16x16
+................
+................
+................
+.....kkkkkk.....
+...kkBBBBBBkk...
+..kBBBBBBBBBBk..
+.kBBBBBBBBBBBBk.
+.koooooooooooek.
+.keeeeeooeeeeek.
+.kBBBBBooBBBBek.
+.kBBBBBooBBBBek.
+.kBBBBBBBBBBBek.
+.kBBBBBBBBBBBek.
+.keeeeeeeeeeeek.
+..kkkkkkkkkkkk..
+nnnnnnnnnnnnnnnn

@@ -1,0 +1,17 @@
+# req_gescheitert 16x16
+................
+..kkkkkkkkkk....
+..kwwwwwwwFkk...
+..kwwwwwwwFFkk..
+..kwwwwwwwFFFk..
+..kwwwwwwwwwFk..
+..kwwwwkkwwwFk..
+..kkwwkkkkkwFk..
+..kkkkkkwwkkkk..
+..kwwwkwwwwwkk..
+..kwwwwwwwwwFk..
+..kwwwwwwwwwFk..
+..kwwwwwwwwwFk..
+..kFFFFFFFFFFk..
+..kkkkkkkkkkkk..
+................

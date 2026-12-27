@@ -1,0 +1,185 @@
+{
+  "tier": "settler",
+  "ring": 1,
+  "name": "Elsbeth Reiter",
+  "sex": "f",
+  "age": 37,
+  "trade": "Wäscherin vom Erlenhof",
+  "home": "Unter dem Vordach am Tor, hinter einem Bettuch, das sie jeden Morgen eine Handbreit weiter nach draußen hängt.",
+  "temperament": "hard",
+  "fog": "afraid",
+  "secrets": [
+    {
+      "id": "die-taschen",
+      "text": "Behält aus jeder Wäsche die Taschenbeutel, näht kleinere ein und stopft mit den alten den Spalt unter ihrem Lager aus. Aus einem kommen immer noch Erbsen.",
+      "severity": 1,
+      "knownBy": [
+        "bewohner:gerlinde-haas"
+      ]
+    },
+    {
+      "id": "der-aermel",
+      "text": "Hat die Ärmel von Josts altem Hemd auf Walburgas Bitte enger gemacht. Der heimgekehrte Mann schlüpft mit geschlossener Faust durch beide Bündchen, wo früher nicht einmal sein Daumen durchging.",
+      "severity": 3,
+      "knownBy": [
+        "bewohner:walburga-imhof"
+      ]
+    },
+    {
+      "id": "der-schnitt",
+      "text": "Ging mit Veit und ihrer Mutter vom Erlenhof fort, alle drei an ein langes Laken gebunden. Als von hinten Mutters Stimme zweimal zugleich um Hilfe rief, schnitt Elsbeth das letzte Stück ab. Veit glaubt, es sei gerissen.",
+      "severity": 5,
+      "knownBy": []
+    }
+  ],
+  "standingLie": {
+    "claim": "Was mürb ist, das reißt dir schon beim Auswinden, und so ist uns das Laken am Steg gerissen.",
+    "protects": "der-schnitt"
+  },
+  "quirks": [
+    {
+      "text": "Holt sich vorm Reden mit zwei Fingern etwas Unsichtbares aus dem Mund und steckt es ein.",
+      "behaviour": "Greift sie nach der eigenen Tasche, hat sie etwas aus deiner Wäsche behalten. Beim ersten Licht kann man ihr beim Ausleeren zusehen."
+    },
+    {
+      "text": "Zieht jedem, der ihr die Hand gibt, das Bündchen bis über die Knöchel.",
+      "behaviour": "Nur einem lässt sie den Ärmel in Ruhe. Wer ihr bei der Arbeit zusieht, erkennt sein Hemd am engen Saum."
+    },
+    {
+      "text": "Legt abends eine Schere ins Gras und stellt sich mit bloßen Fersen auf die Spitzen.",
+      "behaviour": "Solange die Griffe zum Steg zeigen, bleibt sie am Rand. Dreht sie die Schere um, geht sie schlafen."
+    }
+  ],
+  "voice": {
+    "syntax": "Stellt die Arbeit voran, holt sie mit der, die, das wieder ein. Teilt jeden Handgriff zwischen dir und sich auf.",
+    "favouriteWord": "mürb",
+    "tic": "Zieht beim Sprechen eine Falte aus deinem Ärmel, auch wenn du keinen trägst.",
+    "sampleLines": [
+      "Die Hände, die sind mir heut so offen, dass mir der Löffel drin brennt.",
+      "Das blaue Hemd, das holst du besser gleich, sonst zieht's der Nächste an.",
+      "Du nimmst das Kopfende, ich nehm das, wo man mit den Schuhen schläft.",
+      "Den Fleck am Knie, den lass ich dir. Hast lang genug dafür gebetet.",
+      "Beim ersten Frost, da steht mir die Wäsche von selber. Schön zum Flicken.",
+      "Eine Nacht durchschlafen, das tät ich gern wieder auf beiden Ohren.",
+      "Die vom alten Meister, die Schürze, die hat hinten so viele Taschen gehabt wie vorne.",
+      "Mir hast du das Loch im Ellbogen gebracht. Wo hast denn das Hemd dazu?",
+      "Den Gänsen, denen geh ich aus dem Weg, seit ich einmal die Betten aufgemacht hab.",
+      "Da, wo der Saum mürb wird, da steckst du den Finger besser nicht durch.",
+      "Dein Gesicht, das seh ich heut zum zweiten Mal. Vorhin unten im Zuber.",
+      "Halt du mir den Kessel schief, ich fang die Knöpfe.",
+      "Für die Kranken, da koch ich die Laken zweimal. Für die Gesunden jetzt auch.",
+      "Der Wind hat mir die Haube fortgenommen. Die Haare, die hätt er gleich mithaben können.",
+      "Heut lass ich die Leine hängen, wo sie ist. Da find ich im Dunkeln zu dir."
+    ]
+  },
+  "voiceRules": {
+    "address": "Meister",
+    "nameStyle": "firstname",
+    "prefixes": [],
+    "suffixes": [
+      "Den Rest mach ich."
+    ],
+    "affixChance": 0.1,
+    "forbiddenTags": [
+      "flirt",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "labour",
+      "goods"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine Schere, die sich mit nassen Händen öffnen lässt",
+    "favourAsk": "Geh zum Steg vorm Erlenhof und hol den weißen Zipfel unter der Bohle hervor. Zieh nur, wenn er lose ist."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:walburga-imhof",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Walburga kommt zum Anprobieren allein. Die Hand, die sie mir zum Maßnehmen hinhält, die macht sie zur Faust."
+    },
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Die Gerlinde, die hat mir die erste Lauge bezahlt. Jetzt steckt in jeder Schürze gleich die nächste Rechnung."
+    },
+    {
+      "to": "bewohner:agnes-ruoff",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "An Agnes ihren Tüchern, da suchst du vergebens nach einem Namen. Die holt alle selber ab."
+    },
+    {
+      "to": "bewohner:leonhard-eisele",
+      "kind": "feud",
+      "strength": 2,
+      "note": "Der Schmied, der hängt mir seine Zange zum Abkühlen in die Weißwäsche. Wo ich ihm die Flecken hinbügle, da sitzt er drauf."
+    },
+    {
+      "to": "bewohner:jost-imhof",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Jost hat mir einen Waschschlägel geschnitzt. Das Holz, das war mal die Lehne von einem Stuhl, man sieht noch die Blumen."
+    },
+    {
+      "to": "bewohner:veit-reiter",
+      "kind": "family",
+      "strength": 5,
+      "note": "Meinem Bruder sein Hemd, das häng ich ganz außen auf. Wenn er zum Abend heim will, sieht er von weitem, wo wir jetzt wohnen."
+    },
+    {
+      "to": "bewohner:ulrich-karg",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Beim Ulrich hab ich die Säcke geflickt. Den Lohn, den krieg ich, sobald ein einziger leer zurückkommt."
+    }
+  ],
+  "trust": -8,
+  "patience": 5,
+  "domains": [
+    "water",
+    "house",
+    "visitor"
+  ],
+  "problemHonesty": "sometimes",
+  "lore": {
+    "topics": [
+      "vessel",
+      "process",
+      "tag:liquid"
+    ],
+    "distortions": [
+      "partial",
+      "shifted"
+    ],
+    "source": "Hat dem alten Meister die Siebtücher ausgekocht und jedes in den Topf zurückgelegt, aus dem er es nahm."
+  },
+  "routine": {
+    "dawn": {
+      "at": "brunnen",
+      "does": "Schüttelt im ersten Grau eine Reihe abgetrennter Taschenbeutel über dem Eimer aus.",
+      "reveals": "die-taschen"
+    },
+    "day": {
+      "at": "haus",
+      "does": "Schiebt eine geballte Hand aus Stroh durch das Bündchen eines Hemds mit dem Imhofzeichen.",
+      "reveals": "der-aermel"
+    },
+    "dusk": {
+      "at": "rand",
+      "does": "Prüft mit der Scherenspitze den glatten Rand eines langen Lakens mit zwei Schlaufen.",
+      "reveals": "der-schnitt"
+    },
+    "night": {
+      "at": "tor",
+      "does": "Schläft auf dem Rücken mit einem Ohr am Torflügel."
+    }
+  }
+}

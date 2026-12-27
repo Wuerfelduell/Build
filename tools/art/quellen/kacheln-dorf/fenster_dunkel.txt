@@ -1,0 +1,17 @@
+# fenster_dunkel 16x16
+................
+................
+................
+.eeeeeeeeeeeeee.
+.eeeeeeeeeeeeee.
+.eeCCCceeCCCcee.
+.eeCCCceeCCCcee.
+.eeCCCceeCCCcee.
+.BBBBBBBBBBBBBB.
+.eecccceeccccee.
+.eecccceeccccee.
+.eeeeeeeeeeeeee.
+oooooooooooooooo
+oooooooooooooooo
+................
+................

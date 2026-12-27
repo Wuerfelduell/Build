@@ -1,0 +1,43 @@
+/* The page before a new world, and the Chronik (neue-welt.ts): circumstances, Prüfungen, seals, light of the lamps */
+.neue-welt .seite-page {max-width:min(calc(var(--u) * 380),calc(100vw - var(--u) * 8));max-height:calc(100vh - var(--u) * 8);overflow:auto;box-sizing:border-box}
+.neue-welt h3 {margin:calc(var(--u) * 4) 0 calc(var(--u) * 2);color:var(--tinte-rot);font-size:calc(var(--t) * 8)}
+.neue-welt .seite-page p {margin:calc(var(--u) * 2) 0}
+.umstand-wahl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u) * 4);margin:calc(var(--u) * 3) 0}
+.neue-welt button.umstand {display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:calc(var(--u) * 2);margin:0;text-align:left;white-space:normal;height:auto;font-size:calc(var(--t) * 6);line-height:1.35;
+  background:rgba(255,250,235,.25);color:var(--tinte);border:calc(var(--u) * 4) solid transparent;border-image:url(/ui/grimoire/tinte.png) 4 / calc(var(--u) * 4) stretch;padding:calc(var(--u) * 2) calc(var(--u) * 3)}
+.neue-welt button.umstand:hover {background:rgba(255,250,235,.5)}
+.neue-welt button.umstand.on {background:rgba(255,250,235,.75);border-image-source:url(/ui/grimoire/tinte-rot.png)}
+.umstand-kopf {display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u) * 2)}
+.umstand-kopf strong {flex:1 1 60%;min-width:0;font-size:calc(var(--t) * 7);overflow-wrap:break-word;hyphens:auto}
+.umstand-kopf .icon {width:calc(var(--u) * 16);height:calc(var(--u) * 16);--size:calc(var(--u) * 16)}
+.umstand-text {font-family:var(--hand);font-style:italic}
+.umstand-gut {color:var(--tinte-gruen)} .umstand-schwer {color:var(--tinte-rot)} .umstand-ziel {margin-top:auto;color:var(--tinte-blau)}
+.siegel-reihe {display:inline-flex;gap:var(--u);margin-left:auto}
+.siegel-reihe i,.siegel {display:inline-block;width:calc(var(--u) * 7);height:calc(var(--u) * 7);box-sizing:border-box;border:var(--u) solid var(--tinte-blass);border-radius:50%;opacity:.55;flex:none}
+.siegel-reihe i.da,.siegel.da {opacity:1;border-color:#5e1610;background:radial-gradient(circle at 38% 34%,#e0624a 0 18%,#a82a1c 20% 60%,#7c1c12 62%)}
+.pruefung-wahl,.licht-wahl {display:flex;flex-wrap:wrap;gap:calc(var(--u) * 2)}
+.neue-welt .pruefung-wahl button {margin:0;min-width:calc(var(--u) * 24)}
+.neue-welt .pruefung-wahl button.on,#panel .licht-wahl button.on {color:var(--tinte-rot);background:#fffbe8;outline:var(--u) solid var(--tinte-rot);outline-offset:calc(var(--u) * -3)}
+.pruefung-wahl button.neu::after {content:" •";color:var(--tinte-rot)}
+.pruefung-regeln {margin:calc(var(--u) * 2) 0;padding-left:calc(var(--u) * 8)}
+.neue-welt .seite-page>button.primary {display:block;width:100%;margin-top:calc(var(--u) * 3);white-space:normal;height:auto}
+.chronik-ende {width:100%;text-align:left} .chronik-ende h3,.chronik-ende p {margin:0 0 calc(var(--u) * 2)}
+.siegel-neu {list-style:none;margin:0 0 calc(var(--u) * 2);padding:0} .siegel-neu li {display:flex;align-items:center;gap:calc(var(--u) * 2)}
+.lost .siegel-neu .siegel.da {animation:siegel-druck .5s 1s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes siegel-druck {from {transform:scale(3);opacity:0}}
+.siegel-offen {color:var(--tinte-gruen)}
+.licht-probe {display:inline-block;width:calc(var(--u) * 9);height:calc(var(--u) * 9);margin-right:calc(var(--u) * 2);vertical-align:middle;border:var(--u) solid var(--tinte);background:var(--licht)}
+#panel .licht-wahl button:disabled .licht-probe {filter:grayscale(1);opacity:.4}
+.chronik-pruefungen,.chronik-welten {list-style:none;margin:0;padding:0} .chronik-pruefungen li {display:flex;align-items:baseline;gap:calc(var(--u) * 2);margin:var(--u) 0}
+.lf-lauf {margin-top:calc(var(--u) * 2)!important;font-size:calc(var(--t) * 5.5);color:var(--tinte-blau)}
+@media (max-width:799px) and (min-height:501px) {
+  .umstand-wahl {grid-template-columns:1fr;gap:calc(var(--u) * 2)}
+  .neue-welt .seite-page>button.primary {position:sticky;bottom:calc(var(--u) * -4);z-index:1}
+}
+@media (max-height:500px) {
+  .umstand-wahl {gap:calc(var(--u) * 2)}
+  .neue-welt button.umstand {font-size:calc(var(--t) * 5.5);line-height:1.25;gap:var(--u);padding:var(--u)}
+  .umstand-kopf .icon {display:none}
+  .neue-welt .seite-page>button.primary {position:sticky;bottom:calc(var(--u) * -4);z-index:1}
+}
+@media (prefers-reduced-motion:reduce) {.lost .siegel-neu .siegel.da {animation:none}}

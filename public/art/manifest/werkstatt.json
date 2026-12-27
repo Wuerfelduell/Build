@@ -1,0 +1,1381 @@
+[
+  {
+    "datei": "brauen_ansatz_01.png",
+    "schluessel": "brauen:ansatz_01",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "brauen_ansatz_02.png",
+    "schluessel": "brauen:ansatz_02",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "brauen_ansatz_03.png",
+    "schluessel": "brauen:ansatz_03",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "brauen_dampf_01.png",
+    "schluessel": "brauen:dampf_01",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "brauen_dampf_02.png",
+    "schluessel": "brauen:dampf_02",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "brauen_dampf_03.png",
+    "schluessel": "brauen:dampf_03",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "brauen_fertig_01.png",
+    "schluessel": "brauen:fertig_01",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "brauen_fertig_02.png",
+    "schluessel": "brauen:fertig_02",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "brauen_fertig_03.png",
+    "schluessel": "brauen:fertig_03",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "brauen_kocht_01.png",
+    "schluessel": "brauen:kocht_01",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "brauen_kocht_02.png",
+    "schluessel": "brauen:kocht_02",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "brauen_kocht_03.png",
+    "schluessel": "brauen:kocht_03",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "destille_arbeitet_01.png",
+    "schluessel": "destille:arbeitet_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "destille_arbeitet_02.png",
+    "schluessel": "destille:arbeitet_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "destille_fertig.png",
+    "schluessel": "destille:fertig",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "destille_leer.png",
+    "schluessel": "destille:leer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "dielen-alt_01.png",
+    "schluessel": "dielen-alt:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "dielen-alt_02.png",
+    "schluessel": "dielen-alt:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "dielen_01.png",
+    "schluessel": "dielen:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "dielen_02.png",
+    "schluessel": "dielen:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "dielen_03.png",
+    "schluessel": "dielen:03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "dielen_04.png",
+    "schluessel": "dielen:04",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "einweichbottich_arbeitet_01.png",
+    "schluessel": "einweichbottich:arbeitet_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "einweichbottich_arbeitet_02.png",
+    "schluessel": "einweichbottich:arbeitet_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "einweichbottich_fertig.png",
+    "schluessel": "einweichbottich:fertig",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "einweichbottich_leer.png",
+    "schluessel": "einweichbottich:leer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "eiskiste_arbeitet_01.png",
+    "schluessel": "eiskiste:arbeitet_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "eiskiste_arbeitet_02.png",
+    "schluessel": "eiskiste:arbeitet_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "eiskiste_fertig.png",
+    "schluessel": "eiskiste:fertig",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "eiskiste_leer.png",
+    "schluessel": "eiskiste:leer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "feuerschale_arbeitet_01.png",
+    "schluessel": "feuerschale:arbeitet_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "feuerschale_arbeitet_02.png",
+    "schluessel": "feuerschale:arbeitet_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "feuerschale_fertig.png",
+    "schluessel": "feuerschale:fertig",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "feuerschale_leer.png",
+    "schluessel": "feuerschale:leer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "feuerstelle_aus.png",
+    "schluessel": "feuerstelle:aus",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "feuerstelle_glimmt.png",
+    "schluessel": "feuerstelle:glimmt",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "feuerstelle_gross_01.png",
+    "schluessel": "feuerstelle:gross_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "feuerstelle_gross_02.png",
+    "schluessel": "feuerstelle:gross_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "feuerstelle_gross_03.png",
+    "schluessel": "feuerstelle:gross_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "feuerstelle_klein_01.png",
+    "schluessel": "feuerstelle:klein_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "feuerstelle_klein_02.png",
+    "schluessel": "feuerstelle:klein_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "feuerstelle_klein_03.png",
+    "schluessel": "feuerstelle:klein_03",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "grabkiste_arbeitet_01.png",
+    "schluessel": "grabkiste:arbeitet_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "grabkiste_arbeitet_02.png",
+    "schluessel": "grabkiste:arbeitet_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "grabkiste_fertig.png",
+    "schluessel": "grabkiste:fertig",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "grabkiste_leer.png",
+    "schluessel": "grabkiste:leer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "innen_balken-kraeuter.png",
+    "schluessel": "innen:balken-kraeuter",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innen_balken.png",
+    "schluessel": "innen:balken",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innen_fenster-nacht.png",
+    "schluessel": "innen:fenster-nacht",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innen_fenster-nebel.png",
+    "schluessel": "innen:fenster-nebel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innen_fenster-tag.png",
+    "schluessel": "innen:fenster-tag",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innen_fenster-zerbrochen.png",
+    "schluessel": "innen:fenster-zerbrochen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innen_luke.png",
+    "schluessel": "innen:luke",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innen_treppe.png",
+    "schluessel": "innen:treppe",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innen_tuer-offen.png",
+    "schluessel": "innen:tuer-offen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innen_tuer-zu.png",
+    "schluessel": "innen:tuer-zu",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innenwand-holz_l.png",
+    "schluessel": "innenwand-holz:l",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innenwand-holz_m.png",
+    "schluessel": "innenwand-holz:m",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innenwand-holz_o.png",
+    "schluessel": "innenwand-holz:o",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innenwand-holz_ol.png",
+    "schluessel": "innenwand-holz:ol",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innenwand-holz_or.png",
+    "schluessel": "innenwand-holz:or",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innenwand-holz_r.png",
+    "schluessel": "innenwand-holz:r",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innenwand-holz_u.png",
+    "schluessel": "innenwand-holz:u",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innenwand-holz_ul.png",
+    "schluessel": "innenwand-holz:ul",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innenwand-holz_ur.png",
+    "schluessel": "innenwand-holz:ur",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innenwand-stein_l.png",
+    "schluessel": "innenwand-stein:l",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innenwand-stein_m.png",
+    "schluessel": "innenwand-stein:m",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innenwand-stein_o.png",
+    "schluessel": "innenwand-stein:o",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innenwand-stein_ol.png",
+    "schluessel": "innenwand-stein:ol",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innenwand-stein_or.png",
+    "schluessel": "innenwand-stein:or",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innenwand-stein_r.png",
+    "schluessel": "innenwand-stein:r",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innenwand-stein_u.png",
+    "schluessel": "innenwand-stein:u",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innenwand-stein_ul.png",
+    "schluessel": "innenwand-stein:ul",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "innenwand-stein_ur.png",
+    "schluessel": "innenwand-stein:ur",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "kapelle_altar.png",
+    "schluessel": "kapelle:altar",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kapelle_bank.png",
+    "schluessel": "kapelle:bank",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kapelle_fenster.png",
+    "schluessel": "kapelle:fenster",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kapelle_grabplatte.png",
+    "schluessel": "kapelle:grabplatte",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kapelle_kelch.png",
+    "schluessel": "kapelle:kelch",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kapelle_kreuz.png",
+    "schluessel": "kapelle:kreuz",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kapelle_leuchter.png",
+    "schluessel": "kapelle:leuchter",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kapelle_opferschale.png",
+    "schluessel": "kapelle:opferschale",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kapelle_pult-leuchtend.png",
+    "schluessel": "kapelle:pult-leuchtend",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kapelle_pult.png",
+    "schluessel": "kapelle:pult",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kessel_arbeitet_01.png",
+    "schluessel": "kessel:arbeitet_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kessel_arbeitet_02.png",
+    "schluessel": "kessel:arbeitet_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kessel_fertig.png",
+    "schluessel": "kessel:fertig",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kessel_leer.png",
+    "schluessel": "kessel:leer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kodex-schrein_stufe-0.png",
+    "schluessel": "kodex-schrein:stufe-0",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kodex-schrein_stufe-1.png",
+    "schluessel": "kodex-schrein:stufe-1",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kodex-schrein_stufe-2.png",
+    "schluessel": "kodex-schrein:stufe-2",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kodex-schrein_stufe-3.png",
+    "schluessel": "kodex-schrein:stufe-3",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kodex-schrein_stufe-4.png",
+    "schluessel": "kodex-schrein:stufe-4",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kodex-schrein_stufe-5.png",
+    "schluessel": "kodex-schrein:stufe-5",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kraemer_buecher.png",
+    "schluessel": "kraemer:buecher",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kraemer_flaschen.png",
+    "schluessel": "kraemer:flaschen",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kraemer_gefaesse.png",
+    "schluessel": "kraemer:gefaesse",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kraemer_gemischt.png",
+    "schluessel": "kraemer:gemischt",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kraemer_kraeuter.png",
+    "schluessel": "kraemer:kraeuter",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kraemer_leer.png",
+    "schluessel": "kraemer:leer",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kraemer_obst.png",
+    "schluessel": "kraemer:obst",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "kraemer_stoff.png",
+    "schluessel": "kraemer:stoff",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "laternenstaender_stufe-0.png",
+    "schluessel": "laternenstaender:stufe-0",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "laternenstaender_stufe-1.png",
+    "schluessel": "laternenstaender:stufe-1",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "laternenstaender_stufe-2.png",
+    "schluessel": "laternenstaender:stufe-2",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "laternenstaender_stufe-3.png",
+    "schluessel": "laternenstaender:stufe-3",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "laternenstaender_stufe-4.png",
+    "schluessel": "laternenstaender:stufe-4",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "laternenstaender_stufe-5.png",
+    "schluessel": "laternenstaender:stufe-5",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "lehrlingspult_arbeitet_01.png",
+    "schluessel": "lehrlingspult:arbeitet_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "lehrlingspult_arbeitet_02.png",
+    "schluessel": "lehrlingspult:arbeitet_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "lehrlingspult_fertig.png",
+    "schluessel": "lehrlingspult:fertig",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "lehrlingspult_leer.png",
+    "schluessel": "lehrlingspult:leer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "messtisch_1.png",
+    "schluessel": "messtisch:1",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "messtisch_2.png",
+    "schluessel": "messtisch:2",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "messtisch_3.png",
+    "schluessel": "messtisch:3",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "messtisch_leer.png",
+    "schluessel": "messtisch:leer",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_becher.png",
+    "schluessel": "moebel:becher",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_besen.png",
+    "schluessel": "moebel:besen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_bett-offen.png",
+    "schluessel": "moebel:bett-offen",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_bett.png",
+    "schluessel": "moebel:bett",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_buch-offen.png",
+    "schluessel": "moebel:buch-offen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_buch.png",
+    "schluessel": "moebel:buch",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_eimer.png",
+    "schluessel": "moebel:eimer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_fass.png",
+    "schluessel": "moebel:fass",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_feder.png",
+    "schluessel": "moebel:feder",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_hocker.png",
+    "schluessel": "moebel:hocker",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_kerze-aus.png",
+    "schluessel": "moebel:kerze-aus",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_kerze.png",
+    "schluessel": "moebel:kerze",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_kiste.png",
+    "schluessel": "moebel:kiste",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_korb.png",
+    "schluessel": "moebel:korb",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_kraeuter.png",
+    "schluessel": "moebel:kraeuter",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_laterne.png",
+    "schluessel": "moebel:laterne",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_pilze.png",
+    "schluessel": "moebel:pilze",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_sack.png",
+    "schluessel": "moebel:sack",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_sanduhr.png",
+    "schluessel": "moebel:sanduhr",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_scheite.png",
+    "schluessel": "moebel:scheite",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_schluessel.png",
+    "schluessel": "moebel:schluessel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_spiegel.png",
+    "schluessel": "moebel:spiegel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_stuhl.png",
+    "schluessel": "moebel:stuhl",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_teekrug.png",
+    "schluessel": "moebel:teekrug",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_teller.png",
+    "schluessel": "moebel:teller",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_tisch.png",
+    "schluessel": "moebel:tisch",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_truhe-offen.png",
+    "schluessel": "moebel:truhe-offen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moebel_truhe.png",
+    "schluessel": "moebel:truhe",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moerser_arbeitet_01.png",
+    "schluessel": "moerser:arbeitet_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moerser_arbeitet_02.png",
+    "schluessel": "moerser:arbeitet_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moerser_fertig.png",
+    "schluessel": "moerser:fertig",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "moerser_leer.png",
+    "schluessel": "moerser:leer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "mondfenster_arbeitet_01.png",
+    "schluessel": "mondfenster:arbeitet_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "mondfenster_arbeitet_02.png",
+    "schluessel": "mondfenster:arbeitet_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "mondfenster_fertig.png",
+    "schluessel": "mondfenster:fertig",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "mondfenster_leer.png",
+    "schluessel": "mondfenster:leer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "pinnwand_leer.png",
+    "schluessel": "pinnwand:leer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "pinnwand_voll.png",
+    "schluessel": "pinnwand:voll",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "regal_halb.png",
+    "schluessel": "regal:halb",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "regal_leer.png",
+    "schluessel": "regal:leer",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "regal_unordnung.png",
+    "schluessel": "regal:unordnung",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "regal_voll.png",
+    "schluessel": "regal:voll",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "schaden_faeulnis_01.png",
+    "schluessel": "schaden:faeulnis_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "schaden_faeulnis_02.png",
+    "schluessel": "schaden:faeulnis_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "schaden_faeulnis_03.png",
+    "schluessel": "schaden:faeulnis_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "schaden_faeulnis_04.png",
+    "schluessel": "schaden:faeulnis_04",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "schaden_feuer_01.png",
+    "schluessel": "schaden:feuer_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "schaden_feuer_02.png",
+    "schluessel": "schaden:feuer_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "schaden_feuer_03.png",
+    "schluessel": "schaden:feuer_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "schaden_feuer_04.png",
+    "schluessel": "schaden:feuer_04",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "schaden_frost_01.png",
+    "schluessel": "schaden:frost_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "schaden_frost_02.png",
+    "schluessel": "schaden:frost_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "schaden_frost_03.png",
+    "schluessel": "schaden:frost_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "schaden_frost_04.png",
+    "schluessel": "schaden:frost_04",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "schaden_nebel_01.png",
+    "schluessel": "schaden:nebel_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "schaden_nebel_02.png",
+    "schluessel": "schaden:nebel_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "schaden_nebel_03.png",
+    "schluessel": "schaden:nebel_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "schaden_nebel_04.png",
+    "schluessel": "schaden:nebel_04",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "steinboden_01.png",
+    "schluessel": "steinboden:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "steinboden_02.png",
+    "schluessel": "steinboden:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "steinboden_03.png",
+    "schluessel": "steinboden:03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "teppich_l.png",
+    "schluessel": "teppich:l",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "teppich_m.png",
+    "schluessel": "teppich:m",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "teppich_o.png",
+    "schluessel": "teppich:o",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "teppich_ol.png",
+    "schluessel": "teppich:ol",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "teppich_or.png",
+    "schluessel": "teppich:or",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "teppich_r.png",
+    "schluessel": "teppich:r",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "teppich_u.png",
+    "schluessel": "teppich:u",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "teppich_ul.png",
+    "schluessel": "teppich:ul",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "teppich_ur.png",
+    "schluessel": "teppich:ur",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/werkstatt"
+  },
+  {
+    "datei": "trockengestell_arbeitet_01.png",
+    "schluessel": "trockengestell:arbeitet_01",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "trockengestell_arbeitet_02.png",
+    "schluessel": "trockengestell:arbeitet_02",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "trockengestell_fertig.png",
+    "schluessel": "trockengestell:fertig",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "trockengestell_leer.png",
+    "schluessel": "trockengestell:leer",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "werkbank_aktiv.png",
+    "schluessel": "werkbank:aktiv",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "werkbank_stufe-1.png",
+    "schluessel": "werkbank:stufe-1",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "werkbank_stufe-2.png",
+    "schluessel": "werkbank:stufe-2",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "werkbank_stufe-3.png",
+    "schluessel": "werkbank:stufe-3",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "werkstatt_stufe-1.png",
+    "schluessel": "werkstatt:stufe-1",
+    "b": 48,
+    "h": 48,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "werkstatt_stufe-2.png",
+    "schluessel": "werkstatt:stufe-2",
+    "b": 48,
+    "h": 48,
+    "ordner": "public/art/stationen"
+  },
+  {
+    "datei": "werkstatt_stufe-3.png",
+    "schluessel": "werkstatt:stufe-3",
+    "b": 48,
+    "h": 48,
+    "ordner": "public/art/stationen"
+  }
+]

@@ -1,0 +1,17 @@
+# kampf_zerfall 16x16
+................
+.kkkk.kkk..kkkk.
+.kwwkkkFk.kkwwk.
+.kkwwkkFk.kwwkk.
+..kkwkkkkkkwkk..
+...kkkggggkkk...
+.kkkkggkkggkkkk.
+.kFFkgkkkkgkFFk.
+.kkkkgkkkkgkkkk.
+....kggkkggk....
+...kkkggggkkk...
+..kkwkkkkkkwkk..
+.kkwwkkFk.kwwkk.
+.kwwkkkFk.kkwwk.
+.kkkk.kkk..kkkk.
+................

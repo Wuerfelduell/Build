@@ -1,0 +1,17 @@
+# taste_enter 16x16
+................
+kkkkkkkkkkkkkkkk
+kFwwwwwwwwwwwwFk
+kFddddddddddddFk
+kFddddddddddddFk
+kFddddddddwwddFk
+kFdddwddddwwddFk
+kFddwdddddwwddFk
+kFdwwwwwwwwwddFk
+kFddwdddddddddFk
+kFdddwddddddddFk
+kFddddddddddddFk
+kFFFFFFFFFFFFFFk
+kffffffffffffffk
+kkkkkkkkkkkkkkkk
+................

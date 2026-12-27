@@ -1,0 +1,9 @@
+# balken_leben_links 4x8
+..Ml
+.MMM
+Mnnn
+Mnnn
+Mnnn
+Mnnn
+.Mdd
+..Ml

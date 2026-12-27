@@ -1,0 +1,17 @@
+# wasser_03 16x16
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+ccccccccFFcccccc
+ccccCCCCCCcccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccCCCCCcccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc

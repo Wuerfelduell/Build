@@ -1,0 +1,185 @@
+{
+  "tier": "settler",
+  "ring": 1,
+  "name": "Hedwig Saumer",
+  "sex": "f",
+  "age": 46,
+  "trade": "Weberin vom unteren Rain",
+  "home": "Am Rand zwischen zwei Pfosten. Ihre Stube hat vier Wände aus grobem Tuch und an der Stelle der Tür einen alten Messinggriff.",
+  "temperament": "sly",
+  "fog": "denies",
+  "secrets": [
+    {
+      "id": "die-elle",
+      "text": "Hat die Elle der Wirtin um eine Daumenbreite gekürzt. Aus dem, was von jedem Tischtuch übrig bleibt, webt sie einen Vorhang vor ihr Bett.",
+      "severity": 2,
+      "knownBy": [
+        "bewohner:gerlinde-haas"
+      ]
+    },
+    {
+      "id": "die-schublade",
+      "text": "Hat in Ottilies Laden die Schublade ihrer verschwundenen Webstube gefunden. Die Krämerin wusste noch den Namen der Besitzerin, erkannte aber die Frau vor sich nicht. Hedwig kauft den Inhalt Stück für Stück zurück.",
+      "severity": 3,
+      "knownBy": [
+        "bewohner:ottilie-brandauer"
+      ]
+    },
+    {
+      "id": "der-zettel",
+      "text": "War im Nebel, bis vom Haus am Rain bloß der Türgriff blieb. An der Innenseite klebte ein Zettel mit gezacktem Rand. Darauf stand „Niemand daheim“. Hedwig hatte dem Boten selbst aufgemacht.",
+      "severity": 5,
+      "knownBy": []
+    }
+  ],
+  "standingLie": {
+    "claim": "Weg gewesen? Wo wir uns doch gestern erst hier am Rain gesehen haben, du mit der Schürze und ich mit dem Korb.",
+    "protects": "der-zettel"
+  },
+  "quirks": [
+    {
+      "text": "Legt zwei Finger an die Lippen des Gegenübers, als wolle sie ihm ein Wort abnehmen.",
+      "behaviour": "Nimmt sie die Finger gleich wieder fort, erwartet sie Widerspruch. Bei der Frage nach ihrer Ankunft kann man sie so beim Lügen erwischen."
+    },
+    {
+      "text": "Trägt einen Schubladenknopf im Ohrläppchen und dreht ihn vor jedem Einkauf.",
+      "behaviour": "Passt die Maserung zu einem Brett im Laden, bleibt sie davor stehen. Über ihre Schulter sieht man, was sie zurückkauft."
+    },
+    {
+      "text": "Lässt Besucher an einem frei hängenden Griff läuten, bevor sie mit ihnen spricht.",
+      "behaviour": "Wer außen wartet, hört die Geschichte für den Besuch. Von der Bettseite aus sieht man, was unter der Rosette steckt."
+    }
+  ],
+  "voice": {
+    "syntax": "Nimmt dich als alten Bekannten in Beschlag. Fängt beim gemeinsamen Gestern an und lockt dir mit angehängten Fragen die Bestätigung ab.",
+    "favouriteWord": "weißt noch",
+    "tic": "Hebt schon beim Fragen die Brauen und nickt dir die Antwort vor.",
+    "sampleLines": [
+      "Wie du mir neulich den Rücken eingerieben hast, da ging's mir besser, weißt noch?",
+      "Da haben wir doch beide drüber gelacht, wie der Wind dem Mesner die Hosen vom Zaun geholt hat.",
+      "Du bist mir früher bis an den Webstuhl nachgelaufen, oder war das dein Bruder?",
+      "Das Tischzeug von deiner Hochzeit hält noch gut. Was schaust du, hast gar nicht geheiratet?",
+      "Wir haben doch ausgemacht, du trittst dir die Füße am Himmelblauen ab.",
+      "An die Spule da erinnerst dich? Die hat uns der alte Meister mitten durch die Scheibe geworfen.",
+      "Mittwochs kommt der Hunger immer früher, das hast selber gesagt.",
+      "Du kennst ja meinen Schlaf. Da kann einer neben mir weben, wenn er nur im Takt bleibt.",
+      "Wie war das noch mit deinem Ohr, dem abstehenden? Jetzt seh ich's wieder.",
+      "Hinten am Rain hat's früher Birnen gegeben, gelt? Ich hör sie immer noch aufs Dach fallen.",
+      "Hast du mir den Kamm geliehen oder ich dir? Behalt ihn einstweilen.",
+      "Sonst haben wir uns doch am Brunnen getroffen, wenn uns beiden das Haus zu eng war.",
+      "Weißt noch, wie klein die Tür war? Jetzt gehst du aufrecht durch die Wand.",
+      "Deine Mutter hat dir auch immer die losen Fäden abgebissen, hab ich recht?",
+      "Wenn wir uns morgen treffen, weißt du dann noch, dass du heut da warst?"
+    ]
+  },
+  "voiceRules": {
+    "address": "Nachbar",
+    "nameStyle": "firstname",
+    "prefixes": [
+      "Weißt noch?"
+    ],
+    "suffixes": [],
+    "affixChance": 0.09,
+    "forbiddenTags": [
+      "crude",
+      "threat"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "goods",
+      "coin"
+    ],
+    "insultedBy": [
+      "favour"
+    ],
+    "favourite": "eine Spule mit einem Stück angefangener Borte vom unteren Rain",
+    "favourAsk": "Geh im Nebel zum unteren Rain. Schau durch das Loch, wo der Griff saß, und sag mir, ob ich am Webstuhl sitz."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:ottilie-brandauer",
+      "kind": "feud",
+      "strength": 4,
+      "note": "Du hast doch gesehen, wie die Brandauer mir noch den Staub aus dem Fach in Rechnung stellt, gelt? In dem Staub hab ich als Mädchen gezeichnet."
+    },
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "complicity",
+      "strength": 2,
+      "note": "Die Wirtin hat doch schon immer die Tischdecken so knapp bestellt, weißt noch? Seit neuestem rückt sie die Bänke näher ran."
+    },
+    {
+      "to": "bewohner:ambros-zehnder",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Den Zehnder hast du doch auch am Rain predigen hören? Neuerdings will er von der ganzen Gasse nichts mehr wissen."
+    },
+    {
+      "to": "bewohner:kunigunde-pfister",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Weißt noch, wie wir die Brottücher gesäumt haben? Die Pfister lässt immer eine Ecke offen, damit ich auch morgen Arbeit hab."
+    },
+    {
+      "to": "bewohner:mechthild-raitz",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Abends hat das Mädchen doch meinen Schal um die Schultern, den langen. Den zweiten Zipfel seh ich noch vom Bett aus."
+    },
+    {
+      "to": "bewohner:anselm-feder",
+      "kind": "feud",
+      "strength": 5,
+      "note": "Der Feder behauptet, er wisse von damals nur noch, dass es geregnet hat. Wir zwei sind doch neben ihm im Staub gestanden, oder?"
+    },
+    {
+      "to": "bewohner:dietrich-gassner",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Mit dem Dietrich kann ich den ganzen Abend von früher reden. Gestern ist ihm dabei sogar eingefallen, wo der Birnbaum stand."
+    }
+  ],
+  "trust": 12,
+  "patience": 4,
+  "domains": [
+    "house",
+    "trade",
+    "mind"
+  ],
+  "problemHonesty": "often",
+  "lore": {
+    "topics": [
+      "order",
+      "tag:twin",
+      "vessel"
+    ],
+    "distortions": [
+      "shifted",
+      "superstition"
+    ],
+    "source": "Erinnert sich an die bunten Fäden, mit denen der alte Meister die Henkel seiner Töpfe umwand, und vertauscht beim Erzählen gern die Farben."
+  },
+  "routine": {
+    "dawn": {
+      "at": "schaenke",
+      "does": "Misst früh den Tisch mit einer Elle, legt den Daumen ans Ende und schiebt den Stoff unter die Schürze.",
+      "reveals": "die-elle"
+    },
+    "day": {
+      "at": "kraemer",
+      "does": "Schraubt den Knopf aus ihrem Ohr in eine einzelne Schublade im Regal und zieht sie auf.",
+      "reveals": "die-schublade"
+    },
+    "dusk": {
+      "at": "rand",
+      "does": "Klopft Staub aus vier Tuchwänden und grüßt durch jede einen anderen Nachbarn."
+    },
+    "night": {
+      "at": "haus",
+      "does": "Dreht den Messinggriff aus dem Tuch und fährt mit der Zunge an einem gezackten Papierrand entlang.",
+      "reveals": "der-zettel"
+    }
+  }
+}

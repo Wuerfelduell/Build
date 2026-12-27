@@ -1,0 +1,17 @@
+{"id":"fig.agnes-ruoff.001","occasion":"try_item","feeling":"*","stance":"*","text":"{Ding}. Riecht sauber. Trocken genug. Ich nehm's.","villager":"bewohner:agnes-ruoff"}
+{"id":"fig.agnes-ruoff.002","occasion":"fog_fear","feeling":"*","stance":"*","text":"Er kommt nicht wegen euch. Er kommt wegen der Lichter. Er will wissen, wer noch da ist.","villager":"bewohner:agnes-ruoff"}
+{"id":"fig.agnes-ruoff.003","occasion":"greeting","feeling":"anger","stance":"*","villager":"bewohner:agnes-ruoff","text":"Spar dir die Hand. Deinen Puls fühl ich heut nicht einmal gegen Lohn."}
+{"id":"fig.agnes-ruoff.004","occasion":"greeting","feeling":"distrust","stance":"*","villager":"bewohner:agnes-ruoff","text":"Das linke Handgelenk. Rechts machst du die Faust zu, sobald ich hinfass."}
+{"id":"fig.agnes-ruoff.005","occasion":"greeting","feeling":"indifference","stance":"*","villager":"bewohner:agnes-ruoff","text":"Puls kräftig. Zunge beweglich. Red."}
+{"id":"fig.agnes-ruoff.006","occasion":"greeting","feeling":"hope","stance":"*","villager":"bewohner:agnes-ruoff","text":"Die Finger sind sauber bis unters Nagelbett. Du lernst."}
+{"id":"fig.agnes-ruoff.007","occasion":"greeting","feeling":"gratitude","stance":"*","villager":"bewohner:agnes-ruoff","text":"Gib mir zwei Finger an die Speiche. Heut zählst du bei mir."}
+{"id":"fig.agnes-ruoff.008","occasion":"greeting","feeling":"fear","stance":"*","villager":"bewohner:agnes-ruoff","text":"Du atmest. Die Scheibe bleibt klar. Tritt ins Licht."}
+{"id":"fig.agnes-ruoff.009","occasion":"fog_fear","feeling":"fear","stance":"*","villager":"bewohner:agnes-ruoff","text":"Der Nebel steht vor der Tür. Genau einen Fußbreit Abstand. Ich hab den Fuß noch draußen.","tags":["fog"]}
+{"id":"fig.agnes-ruoff.010","occasion":"fog_fear","feeling":"fear","stance":"*","villager":"bewohner:agnes-ruoff","text":"Zwei Finger auf die Halsschlagader. Jetzt hör ich, welcher von den beiden Schlägen mir gehört.","tags":["fog"]}
+{"id":"fig.agnes-ruoff.011","occasion":"fog_fear","feeling":"fear","stance":"*","villager":"bewohner:agnes-ruoff","text":"Jede Frau, die ich entbunden hab, kenn ich am Atem. Draußen atmet eine davon.","tags":["fog"]}
+{"id":"fig.agnes-ruoff.012","occasion":"fog_fear","feeling":"fear","stance":"*","villager":"bewohner:agnes-ruoff","text":"Der Laden hebt und senkt sich. Zwölfmal in der Minute. Sauber.","tags":["fog"]}
+{"id":"fig.agnes-ruoff.013","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:agnes-ruoff","text":"Den Arm her. Kräftiger Schlag, keine Aussetzer. Du bist der erste lebendige Mensch seit drei Tagen."}
+{"id":"fig.agnes-ruoff.014","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:agnes-ruoff","text":"Aus dem Süden. Zwei offene Fersen, sonst nichts. Morgen kann ich wieder Knochen richten."}
+{"id":"fig.agnes-ruoff.015","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:agnes-ruoff","text":"Ich bin Hebamme. Zum Schlafen genügt mir ein Schober. Wer mich nachts braucht, kommt bis ans Lager und fasst mich an der Schulter."}
+{"id":"fig.agnes-ruoff.016","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:agnes-ruoff","text":"Den Zuber kannst du forttragen. Ich wasch die Hände trocken. Zeig mir nachher, wohin du den Herd auskehrst."}
+{"id":"fig.agnes-ruoff.017","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:agnes-ruoff","text":"Du schonst beim Zurücktreten das rechte Knie. Ich bleib hier. Wenn du so weitermachst, brauchst du mich noch vor Abend."}

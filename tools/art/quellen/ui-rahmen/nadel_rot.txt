@@ -1,0 +1,9 @@
+# nadel_rot 8x8
+...kkkk.
+..kkppkk
+..kpppRk
+..kppRRk
+.kkfRRkk
+kkFkkkk.
+kFkk....
+kkk.....

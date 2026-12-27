@@ -1,0 +1,17 @@
+# messtisch_3 32x16
+............k......k.....k......
+....kkk....kCk..k.kCk.k.kCk.k...
+...kFFFkkk.kCk.kFkkCkkFkkCkkFk..
+...kFFkkFFkCffkkFkCffkFkCffkFk..
+...kFkkfFFfCffkkFkCffkFkCffkFk..
+...kFkkffffCffkfffCfffffCfffffk.
+..kkFkkkffkfffkkFkfffkFkfffkFk..
+.koooooooooooooooooooooooooooek.
+.kBFFFFFFFFFFFFFFFFFFFFFFFFFBek.
+.kBBBBBBBBBBBBBBBBBBBBBBBBBBBek.
+.keeeeeeeeeeeeeeeeeeeeeeeeeeeek.
+..kkBBBekkkkkkkkkkkkkkkkBBBekk..
+...kBBBek..............kBBBek...
+...keeeek..............keeeek...
+....kkkk................kkkk....
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn

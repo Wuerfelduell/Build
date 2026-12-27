@@ -1,0 +1,9 @@
+# nadel_gold 8x8
+...kkkk.
+..kkYYkk
+..kYYYyk
+..kYYyyk
+.kkfyykk
+kkFkkkk.
+kFkk....
+kkk.....

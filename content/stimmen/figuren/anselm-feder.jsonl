@@ -1,0 +1,15 @@
+{"id":"fig.anselm-feder.001","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:anselm-feder","text":"Ich bring dir Schriftstücke. Reste von Schriftstücken, genauer. Hättest du einen Platz, an dem mir das Wasser von den Ärmeln laufen kann?"}
+{"id":"fig.anselm-feder.002","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:anselm-feder","text":"Aus dem Gericht entlassen. Entkommen trifft's besser. Wo kann ich mich hinsetzen, ohne die Tür im Rücken zu haben?","tags":["sitting"]}
+{"id":"fig.anselm-feder.003","occasion":"greeting","feeling":"*","stance":"*","villager":"bewohner:anselm-feder","text":"Stör ich dich? Falsche Frage. Wie lang stör ich dich?"}
+{"id":"fig.anselm-feder.004","occasion":"bring_problem","feeling":"*","stance":"lying","villager":"bewohner:anselm-feder","text":"Von meiner Seite ist alles gesagt. Alles getan, mein ich. {Symptom}"}
+{"id":"fig.anselm-feder.005","occasion":"describe_symptom","feeling":"*","stance":"lying","villager":"bewohner:anselm-feder","text":"Einen Umstand hab ich ausgelassen. Überlesen. {Detail}"}
+{"id":"fig.anselm-feder.006","occasion":"directions","feeling":"*","stance":"*","villager":"bewohner:anselm-feder","text":"Du gehst {ZumZiel}. Gehst, wohlgemerkt, vom Laufen hat der Bote abgeraten."}
+{"id":"fig.anselm-feder.007","occasion":"journey_back","feeling":"*","stance":"*","villager":"bewohner:anselm-feder","text":"Wurdest du {AmZiel} erwartet? Erkannt wollt ich fragen."}
+{"id":"fig.anselm-feder.008","occasion":"try_item","feeling":"*","stance":"*","villager":"bewohner:anselm-feder","text":"Zum Empfang fehlt mir noch deine Hand. Dein Handzeichen genügt."}
+{"id":"fig.anselm-feder.009","occasion":"side_effect","feeling":"*","stance":"*","villager":"bewohner:anselm-feder","text":"{Nebenwirkung} Das Wort unbedenklich hätt ich gern zurück."}
+{"id":"fig.anselm-feder.010","occasion":"pay","feeling":"*","stance":"*","villager":"bewohner:anselm-feder","text":"Du erhältst {Preis}. Erhältst sie jetzt, damit wir über die Zeitform einig sind.","tags":["money"]}
+{"id":"fig.anselm-feder.011","occasion":"gossip","feeling":"*","stance":"*","villager":"bewohner:anselm-feder","text":"Zu {Person} hab ich einen Satz aufgeschnappt. Aufgehoben trifft's besser. {Geruecht}","tags":["gossip"]}
+{"id":"fig.anselm-feder.012","occasion":"hint","feeling":"*","stance":"unsure","villager":"bewohner:anselm-feder","text":"Der Wortlaut ist mir geblieben. Beim Sinn hab ich Zweifel. {Hinweis}"}
+{"id":"fig.anselm-feder.013","occasion":"fog_fear","feeling":"*","stance":"*","villager":"bewohner:anselm-feder","text":"Das Weiße lässt mir eine Zeile frei. Eine Gasse, mein ich. Gerade breit genug für mich.","tags":["fog"]}
+{"id":"fig.anselm-feder.014","occasion":"farewell","feeling":"*","stance":"*","villager":"bewohner:anselm-feder","text":"Wir sprechen uns morgen. Ich bitte darum, das als Wunsch zu verstehen."}
+{"id":"fig.anselm-feder.015","occasion":"refuse_pay","feeling":"*","stance":"*","villager":"bewohner:anselm-feder","text":"Lies die Summe noch einmal. Lies sie durch, bis an die Stelle, wo das Papier rau wird.","tags":["money"],"secret":"der-sand"}

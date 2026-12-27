@@ -1,0 +1,5 @@
+# rolle_griff-oben 8x4
+..FFFF..
+.Fmmmmf.
+.Fmmmlf.
+.Fmmmlf.

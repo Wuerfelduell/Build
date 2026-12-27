@@ -1,0 +1,200 @@
+{
+  "tier": "core",
+  "ring": 0,
+  "name": "Jost Imhof",
+  "sex": "m",
+  "age": 45,
+  "trade": "Holzfäller ohne Wald",
+  "home": "Im Imhof-Hof, im Bett neben Walburga. Schläft auf dem Rücken, mit offenen Augen.",
+  "temperament": "cold",
+  "fog": "touched",
+  "secrets": [
+    {
+      "id": "die-karten",
+      "text": "Zeichnet nachts im Schlaf mit dem Finger Wege in den Lehmboden der Küche, Wege durch den Nebel, genau. Morgens wischt er sie weg, ohne es zu wissen. Walburga hat einmal eine abgezeichnet und versteckt.",
+      "severity": 3,
+      "knownBy": [
+        "bewohner:walburga-imhof"
+      ]
+    },
+    {
+      "id": "der-andere",
+      "text": "Weiß, dass er nicht ganz derselbe ist, der in den Wald ging. Er weiß nicht, wer der andere war. Er weiß nur, dass der andere noch draußen ist und wartet, dass er Platz macht.",
+      "severity": 5,
+      "knownBy": []
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich war im Holz. Drei Tage. Hab mich verlaufen, sonst nichts.",
+    "protects": "der-andere"
+  },
+  "quirks": [
+    {
+      "text": "Kennt jeden Weg im Nebel, aber keinen Namen im Dorf. Muss jeden Morgen neu vorgestellt werden.",
+      "behaviour": "Seine Wegbeschreibungen in den Nebel sind die genauesten im Dorf. Aber er weiß nicht, wer ihn um was gebeten hat, und bringt Aufträge durcheinander."
+    },
+    {
+      "text": "Bleibt stocksteif stehen, wenn jemand hinter ihm seinen Namen sagt, als horche er auf eine zweite Antwort.",
+      "behaviour": "Wer ihn mit Namen ruft, während er draußen ist, hält ihn auf. Wer es nicht tut, verliert ihn vielleicht."
+    },
+    {
+      "text": "Dreht jedes Brett vor dem Spalten um und fährt mit der Nase über die Schmalseite. Bei manchen nimmt er die Mütze ab.",
+      "behaviour": "Bretter, an denen er so lange riecht, lässt er ganz. Wer nach dem Haus fragt, solange er die Mütze in der Hand hält, bekommt den Weg dorthin beschrieben."
+    }
+  ],
+  "voice": {
+    "syntax": "Langsam, mit Pausen an falschen Stellen. Wiederholt das letzte Wort des anderen, bevor er antwortet. Über Wege redet er plötzlich flüssig und genau.",
+    "favouriteWord": "links",
+    "tic": "Fährt mit dem Daumen über eine Narbe am Handgelenk, als prüfe er, ob sie noch da ist.",
+    "sampleLines": [
+      "Meister. Meister. Ja. Wir kennen uns, sagt sie.",
+      "Bis zum dritten Stein, dann links, wo es nach Kupfer riecht. Nicht stehen bleiben.",
+      "Ich schlaf gut. Ich träum vom Holz. Im Holz ist es ruhig.",
+      "Geht. Geht wieder. Der Daumen bleibt manchmal an der Narbe stehen.",
+      "Die Frau hat mir ein Hemd hingelegt. Es passt auch … hier. Am Hals.",
+      "Vom Tor aus links am Zaun entlang, beim schiefen Pfosten durch die Lücke. Dann bist du vor unserer Küche.",
+      "Regen. Ja. Im Wald kam er zweimal. Einmal vom Himmel und später von den Ästen.",
+      "An manchen Brettern ist noch die Klinke. Da klopf ich erst.",
+      "Der Junge pfeift beim … Warten. Das kann ich auch. Nur das Lied weiß ich nimmer.",
+      "Du heißt wie … Gestern wusst ich's bis zum Abend.",
+      "Wo der Weg sich teilt, nimm die linke Spur bis zur hohlen Weide. Rechts kommst du an dieselbe Gabelung von hinten.",
+      "Dem alten Meister hab ich mal einen Stiel gemacht. Für … er hat gezeigt, wie lang.",
+      "Heut ist mir beim Spalten ein Löffel vor die Füße gefallen. Aus einem Tischbein.",
+      "Müd. Müd bin ich hier. Die Beine würden noch.",
+      "Bleib da, bis ich die Axt … Bis ich mich umgedreht hab."
+    ]
+  },
+  "voiceRules": {
+    "address": "",
+    "nameStyle": "full",
+    "prefixes": [],
+    "suffixes": [
+      "Links."
+    ],
+    "affixChance": 0.06,
+    "forbiddenTags": [
+      "laugh",
+      "flirt",
+      "religious"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "labour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Stück Holz von einem Baum, der noch im Dorf steht, damit er weiß, wo er hingehört",
+    "favourAsk": "Am Holzschlag steht einer, der aussieht wie ich. Sieh nach, ob er noch steht. Sag ihm nichts."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:walburga-imhof",
+      "kind": "family",
+      "strength": 3,
+      "note": "Seine Frau, sagt sie jeden Morgen. Er glaubt ihr. Er merkt, dass sie nachts wach ist."
+    },
+    {
+      "to": "bewohner:kaspar-imhof",
+      "kind": "family",
+      "strength": 2,
+      "note": "Der Junge sieht ihn an wie einen Fremden, der gute Wege kennt. Das ist ehrlicher als alles andere hier."
+    },
+    {
+      "to": "bewohner:agnes-ruoff",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Die Hebamme war auch draußen und ist auch wiedergekommen. Sie reden nicht darüber. Sie nicken sich zu."
+    },
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "owed",
+      "strength": 1,
+      "note": "Die Wirtin stellt ihm den Napf immer auf dieselbe Kerbe in der Bank. Steht er dort, weiß Jost auch ohne die Frau, wo er hingehört."
+    },
+    {
+      "to": "bewohner:kunigunde-pfister",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Die Bäckerin zieht aus seinem Bündel jedes Brett mit Strichen am Türpfostenende. Sie stellt sie im Hof nebeneinander, die kleinsten Striche nach unten. Da sieht er wieder, wie hoch der Junge war."
+    },
+    {
+      "to": "bewohner:leonhard-eisele",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Der Schmied legt die Zange links auf den Hauklotz. Seit Jost ihm die krummen Nägel in den Griff hängt, findet er die Zange auch im Dunkeln."
+    },
+    {
+      "to": "bewohner:ottilie-brandauer",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Die Frau mit der Waage zeichnet ihm eine kleine Axt neben die Schuld. Das Zeichen kennt er am andern Morgen noch. Von seinem Namen kann er das nicht sagen."
+    },
+    {
+      "to": "bewohner:wendelin-faehr",
+      "kind": "loyalty",
+      "strength": 5,
+      "note": "Der Alte am Brunnen lässt sich den Heimweg beschreiben. Dann sagt er ihn verkehrt herum auf, bis zum Tor zurück. Jost hört erst auf zu zittern, wenn der Alte wieder am Tor ist."
+    },
+    {
+      "to": "bewohner:elsbeth-reiter",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Die Frau am Tor weiß, wie man mir den Schlägel aus der Hand nimmt. Sie stellt einen Eimer hin. Den greif ich von selber."
+    },
+    {
+      "to": "bewohner:veit-reiter",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Der da pfeift, wenn ich ein Brett umdrehen soll. Einmal hat er gepfiffen, da war noch der Baum drum."
+    },
+    {
+      "to": "bewohner:dietrich-gassner",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Der mit dem Hut sagt, ich hätt ihm den Baum gefällt. Ich hab nur das Brett hier gefunden. Da sind noch Bienen drin."
+    }
+  ],
+  "trust": 10,
+  "patience": 6,
+  "domains": [
+    "fog",
+    "trade",
+    "house"
+  ],
+  "problemHonesty": "often",
+  "lore": {
+    "topics": [
+      "fog",
+      "weather",
+      "tag:fogtouched"
+    ],
+    "distortions": [
+      "true",
+      "inverted"
+    ],
+    "source": "Was er weiß, weiß er von drinnen. Manchmal sagt er es von der anderen Seite her, und dann ist es verkehrt herum."
+  },
+  "routine": {
+    "dawn": {
+      "at": "haus",
+      "does": "Wischt mit dem Ärmel über den Küchenboden, gründlich, ohne hinzusehen.",
+      "reveals": "die-karten"
+    },
+    "day": {
+      "at": "tor",
+      "does": "Spaltet Holz am Tor, das es nicht mehr gibt: Bretter aus verlassenen Häusern. Schaut zwischen den Schlägen in den Nebel."
+    },
+    "dusk": {
+      "at": "tor",
+      "does": "Steht am Tor und sieht in den Nebel, als warte er auf jemanden, der so groß ist wie er.",
+      "reveals": "der-andere"
+    },
+    "night": {
+      "at": "haus",
+      "does": "Schläft auf dem Rücken. Augen offen."
+    }
+  }
+}

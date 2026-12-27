@@ -1,0 +1,9 @@
+# pip_leer 8x8
+........
+..mmmm..
+.mddddm.
+.mddddm.
+.mddddm.
+.mddddm.
+..mmmm..
+........

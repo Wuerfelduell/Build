@@ -1,0 +1,17 @@
+# werkbank_aktiv 32x16
+................................
+................................
+................................
+..........kkkkkkkkk.............
+.........kFFFFFFFFFkkkkkkkkkk...
+..........kfffffffkkoooooooook..
+..kkkkkkkkkfffffffkkkfffffffkk..
+.koooooooooofffffoooofffffffoek.
+.kBBBBBBBBBBBBBBBBBBBBfffffBBek.
+.kBBBBBBBBBBBBBBBBBBBBBBBBBBBek.
+.keeBBBBBeeeeeeeeeeeeeeBBBBBeek.
+..kkBBBBBkkkkkkkkkkkkkkBBBBBkk..
+..kBBBBeBBk..........kBBBBBBBk..
+.kBBBeeeBBBk........kBBBeeeBBBk.
+..kBkkkkkBk..........kBkkkkkBk..
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn

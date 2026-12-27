@@ -1,0 +1,48 @@
+/* Combat rhythm (Nebelakten-style enemy turn): announcement, blow pips, heavy ring, red master core, result screen. */
+.kampf .intent {display:flex;flex-direction:column;gap:2px}
+.kampf .intent-schlaege {color:var(--ink);font-weight:normal}
+.kampf .intent-tags {color:#e0b05f;font-weight:normal}
+.kampf .ansage {margin:0 0 2px;color:var(--danger)}
+.kampf .ansage-tags {margin:0 0 6px;color:#e0b05f;font-weight:bold}
+.schlag-pips {display:flex;gap:6px;justify-content:center;margin:4px 0}
+.schlag-pips span {width:12px;height:12px;border:2px solid var(--danger);background:transparent;transform:rotate(45deg)}
+.schlag-pips span.schwer {border-color:#e0b05f;width:16px;height:16px}
+.schlag-pips span.echo {border-style:dashed;opacity:.8}
+.schlag-pips span.abgewehrt {background:var(--accent);border-color:var(--accent)}
+.schlag-pips span.getroffen {background:var(--danger)}
+.ring-wrap.schwer .ring {border-color:#e0b05f;border-width:4px;box-shadow:0 0 12px #e0b05f88}
+.ring-wrap.schwer .ring-label {color:#e0b05f}
+.ring {transition:opacity .08s}
+.qte .meister {position:absolute;top:0;bottom:0;background:#d8483a;box-shadow:0 0 6px #d8483a}
+.timing-result.meister {color:#ff6a55}
+.fight-result .sauber {color:#2f6b3a;font-weight:bold}
+.fight-result .beute {list-style:none;padding:0;margin:4px 0 12px}
+.fight-result .beute li::before {content:"◆ ";color:var(--accent)}
+.potion-action.gefahr {border-color:#e0705f;box-shadow:inset 0 0 0 1px #e0705f55}
+
+/* What went wrong stays in sight: the stopped bar keeps its mark, a blow pressed too early its dashed ring, and the button that can't help steps back. */
+.kampf .timing-result {animation-duration:.15s;margin:8px 0 12px;padding:0;font-size:1.3rem;line-height:1.2}
+.kampf .timing-result.miss {color:#8a2318}
+.qte.steht .mark {width:calc(var(--u) * 2);background:#fff;box-shadow:0 0 0 var(--u) #000}
+.qte.steht.miss .mark {background:#ff9a86}
+.qte.steht.perfect .perfect,.qte.steht.meister .meister {animation:sitzt .26s ease-out}
+@keyframes sitzt {0% {filter:brightness(2.2)} 100% {filter:none}}
+.timing-button.gedrueckt {opacity:.55}
+.ring-wrap.attempted .ring:not(.ring-ziel) {opacity:.55!important}
+.defense-button.geht-nicht {opacity:.4;text-decoration:line-through}
+
+/* The announcement: one mark per blow, the number first. Moves say what stands for or against them. */
+.kampf .intent-schlaege {display:flex;flex-wrap:wrap;gap:1px 12px}
+.hieb {display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.hieb i {width:8px;height:8px;border:2px solid var(--tinte-rot);transform:rotate(45deg);margin-right:3px;box-sizing:border-box;background:var(--tinte-rot)}
+.hieb.schwer i {width:12px;height:12px}
+.hieb.echo i {background:none}
+.hieb.gefangen i {border-color:var(--tinte-gruen);background:none}
+.kampf .combatant .intent .hieb b {font-size:1.15em;color:var(--tinte-rot)}
+.kampf .combatant .intent .hieb.gefangen b {color:var(--tinte-gruen)}
+.kampf .intent .intent-tags {line-height:1.25}
+.kampf .hinweis.schlecht {color:var(--tinte-rot)} .kampf .hinweis.gut {color:var(--tinte-gruen)}
+.kampf button.primary .hinweis,.kampf button.primary .small {color:#f6dcc4}
+.kampf button.primary .hinweis {color:#ffe08a}
+.potion-action .hinweis {grid-column:2}
+.kampf .fight-result .regel-rat {max-width:46ch;margin:0}

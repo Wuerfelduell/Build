@@ -1,0 +1,17 @@
+# holzwand_ol 16x16
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+bbbbbbbbbbbbbbbb
+eeeeeeeeeeeeeeee
+ebbeebeBBBeBBBBe
+ebbeeebeBBeoBBBe
+ebbeeeebeBeoBBBe
+ebbeeoeebeeoBBBe
+ebbeeBBeebeoBBBe
+ebbeeBBBeebeBBBe
+ebbeeBBBBeebeBBe
+ebbeeBBBBBeebeBe
+ebbeeBBBBBeeebee
+ebbeeBBBBBeBeebe
+ebbeeBBBBBeBBeeb

@@ -1,0 +1,25 @@
+# rah_karte 24x24
+.llllllllllllllllllllll.
+llddddddddddddddddddddll
+lddddddddddddddddddddddl
+lddddddddddddddddddddddl
+lddddddddddddddddddddddl
+lddddddddddddddddddddddl
+lddddddddddddddddddddddl
+lddddddddddddddddddddddl
+lddddddddddddddddddddddl
+lddddddddddddddddddddddl
+lddddddddddddddddddddddl
+lddddddddddddddddddddddl
+lddddddddddddddddddddddl
+lddddddddddddddddddddddl
+lddddddddddddddddddddddl
+lddddddddddddddddddddddl
+lddddddddddddddddddddddl
+lddddddddddddddddddddddl
+lddddddddddddddddddddddl
+lddddddddddddddddddddddl
+lddddddddddddddddddddddl
+lddddddddddddddddddddddl
+llddddddddddddddddddddll
+.llllllllllllllllllllll.

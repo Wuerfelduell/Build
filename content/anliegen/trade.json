@@ -1,0 +1,1064 @@
+[
+  {
+    "id": "die-waage-wiegt-leer",
+    "domain": "trade",
+    "ring": 0,
+    "symptoms": [
+      "Meine Waage schlägt aus, wenn nichts drauf liegt. Jeden Morgen ein Lot mehr.",
+      "Die leere Waagschale hängt unten, als läge jemand drin. Nachts knarrt der Balken.",
+      "Ich kann nichts mehr verkaufen, weil meine Waage lügt, und eine Waage, die lügt, ist schlimmer als ein Dieb."
+    ],
+    "details": [
+      "Das Gewicht kommt immer an den Morgen, nachdem jemand verschwunden ist. Ich schreib's mit.",
+      "Wenn ich die Hand über die leere Schale halte, ist es kalt, wie über einem offenen Grab.",
+      "Der alte Meister hat mir die Waage verkauft. Er hat gesagt, sie wiegt alles, was da ist. Ich hab nicht gefragt, was er mit da meinte.",
+      "Ich hab die Gewichtsstücke getauscht, die Schalen geputzt, den Balken neu geölt. Es liegt nicht an der Waage."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "ward",
+        "anchor"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "weight",
+        "clues": [
+          "Nur nichts, was schwerer macht. Wenn sich auf meiner Waage noch was setzt, schmeiß ich sie in den Nebel."
+        ]
+      }
+    ],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Ottilie schließt den Laden. Auf der Tafel steht nur noch ein Gewicht, jeden Tag höher, und daneben ein Name, den keiner kennt."
+    },
+    "outcomes": {
+      "reveal": "Auf der leeren Schale liegen Fingerabdrücke aus Asche, kleine und große, übereinander. Ottilie zählt sie und nickt. Es sind so viele, wie Namen in ihrem Buch stehen.",
+      "ward": "Die Schale hebt sich. Für einen Tag. Dann hängt sie wieder unten, und Ottilie sagt: Gut. Sie sind also noch da. Ich hatte schon Angst.",
+      "anchor": "Die Waage steht still. Sie wiegt jetzt gar nichts mehr, auch kein Mehl. Ottilie verkauft nach Augenmaß, und die Preise sind plötzlich ehrlich."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
+  },
+  {
+    "id": "das-oberste-regal",
+    "domain": "trade",
+    "ring": 1,
+    "symptoms": [
+      "Die Sachen auf meinem obersten Regal stehen morgens anders. Jedes Ding steht so, wie es bei seinen Leuten stand.",
+      "Aus meinem Laden kommen nachts Stimmen. Sie sagen Namen, und ich kenn jeden davon, und sonst keiner mehr.",
+      "Ein Teller auf meinem obersten Regal ist warm, jeden Morgen, als hätte jemand gerade davon gegessen."
+    ],
+    "details": [
+      "Das oberste Regal verkaufe ich nicht. Das gehört nicht mir. Es gehört den Leuten, die keiner mehr kennt.",
+      "Die Stimmen sind leiser an Tagen, an denen ich die Namen im Buch laut vorlese.",
+      "Hieronymus sagt, das sei aktenkundig. Ich hab ihn nicht gefragt.",
+      "Wenn ich eine Sache vom obersten Regal herunternehme, ist sie leicht wie Asche und riecht nach Herdfeuer."
+    ],
+    "needs": {
+      "anyOf": [
+        "forget",
+        "silence",
+        "seal",
+        "calm"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "requireTag",
+        "tag": "sacred",
+        "clues": [
+          "Es muss was Geweihtes drin sein, wenigstens ein bisschen. Für die Toten nimmt man Geweihtes. Das weiß sogar ich, und ich bin nicht fromm."
+        ]
+      }
+    ],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Ottilie räumt das oberste Regal leer und stellt alles an den Nebelrand. Am Morgen ist es weg, und sie weiß die Namen nicht mehr. Sie weint den ganzen Tag, ohne zu wissen, um wen."
+    },
+    "outcomes": {
+      "forget": "Die Dinge stehen still, die Stimmen schweigen. Ottilie liest im Hauptbuch Namen, die sie nicht mehr kennt, und streicht sie, einen nach dem anderen. Ihr Laden ist um die Hälfte leichter.",
+      "silence": "Die Stimmen hören auf. Die Dinge rücken trotzdem nachts weiter. Ottilie schläft jetzt im Laden, auf einem Stuhl unter dem Regal, damit sie nicht allein sind.",
+      "seal": "Das oberste Regal ist mit einer Kruste überzogen und nichts darauf rührt sich mehr. Ottilie kann nichts mehr herunternehmen, auch nicht, wenn jemand nach einem Erbstück fragt.",
+      "calm": "Die Stimmen werden leise und freundlich, wie Gäste nach dem Essen. Ottilie lässt sie reden. Abends stellt sie einen Stuhl unter das Regal und liest ihnen aus dem Hauptbuch vor."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    },
+    "after": [
+      "die-waage-wiegt-leer"
+    ],
+    "reveals": [
+      {
+        "villager": "bewohner:ottilie-brandauer",
+        "secret": "die-ware"
+      }
+    ],
+    "outcomeOther": "Die Dinge auf dem obersten Regal stehen still. Ottilie nimmt eines herunter, wiegt es, schreibt einen Namen dazu und stellt es zurück. Sie sagt: Die kommen alle von draußen. Ich hol sie, morgens. Jetzt weißt du's."
+  },
+  {
+    "id": "die-liste-am-moorweg",
+    "domain": "trade",
+    "ring": 1,
+    "after": [
+      "das-oberste-regal"
+    ],
+    "symptoms": [
+      "Ich vergesse einen Namen. Er steht in meinem Buch, und ich lese ihn und weiß nicht mehr, wer das war. Das ist mir noch nie passiert.",
+      "In meinem Hauptbuch verblasst eine Seite. Die Tinte geht nicht weg, sie wird nur leer, als hätte nie jemand geschrieben.",
+      "Das Haus am Moorweg ist letzten Winter weg. In seiner Küche hängt eine Liste, und solange sie hängt, weiß ich noch, wer sie geschrieben hat."
+    ],
+    "details": [
+      "Die Liste ist in der Schrift vom alten Meister. Ich kenne seine Schrift. Er hat bei mir dreißig Jahre angeschrieben.",
+      "Er war oft im Haus am Moorweg, bevor es weg war. Was er da wollte, hat er nie gesagt. Ambros weiß es vielleicht. Ambros weiß einiges.",
+      "Wenn die Liste ganz verblasst, vergesse ich den Meister. Dann vergisst ihn das ganze Dorf, weil ich die Letzte bin, die ihn aufgeschrieben hat."
+    ],
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "reveal",
+        "bind"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "memory",
+        "clues": [
+          "Nichts, was am Gedächtnis zieht. Davon hab ich gerade genug, Meister."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "ruin",
+      "name": "das verschluckte Haus am Moorweg",
+      "nameTo": "zum verschluckten Haus am Moorweg",
+      "nameAt": "im verschluckten Haus am Moorweg",
+      "ring": 1,
+      "task": "retrieve_object",
+      "goal": "Die Liste von der Küchentür im verschluckten Haus am Moorweg holen, bevor sie verblasst.",
+      "directions": [
+        "Den Moorweg raus, wo die Bohlen anfangen. Auf den Bohlen bleiben, auch wenn eine fehlt. Spring.",
+        "Das Haus hat noch alle Fenster und keine Tür. Die Küche ist hinten. Es riecht nach dem Essen von letztem Winter."
+      ],
+      "atDestination": "Der Tisch ist gedeckt für vier, die Suppe in den Tellern ist grau und kalt. An der Küchentür hängt die Liste, in der Schrift des alten Meisters: Zutaten, Gefäße, Stunden. Unten steht, durchgestrichen: „Die letzten Seiten nicht dem Nächsten geben. Ambros weiß, warum.“"
+    },
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Die Seite in Ottilies Buch ist leer. Sie fragt dich, wer vor dir die Werkstatt hatte, und du weißt es auch nicht mehr."
+    },
+    "outcomes": {
+      "preserve": "Die Liste bleibt, wie sie ist, Wort für Wort, und Ottilie liest sie dir vor, langsam, zweimal. Sie gibt sie dir nicht. Sie sagt, du sollst Ambros nach den Seiten fragen.",
+      "reveal": "Unter der Liste erscheint mehr Schrift, blasser, älter: eine Zeichnung des Altarsteins in der Kapelle und ein Pfeil darunter. Ottilie sagt: Na also. Ich hab's mir gedacht.",
+      "bind": "Die Liste hält, solange Ottilies Buch hält. Seitdem trägt sie das Buch überall mit sich, sogar zum Brunnen, und schreibt jeden Abend den Namen des alten Meisters neu hinein."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:ambros-zehnder",
+        "secret": "die-seiten"
+      }
+    ],
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    },
+    "outcomeOther": "Die Liste verblasst nicht mehr. Ottilie liest sie, liest die letzte Zeile zweimal und geht ohne ein Wort zur Kapelle. Am Abend liegt auf dem Pult neben dem Lehrbuch ein Stapel Seiten, mit Wachs zusammengeklebt."
+  },
+  {
+    "id": "das-falsche-wechselgeld",
+    "domain": "trade",
+    "ring": 0,
+    "symptoms": [
+      "Ich geb einen Heller heraus, und der liegt im Handumdrehen wieder in meiner Lade. Erklär das einmal dem Gast.",
+      "Mir zahlt heut keiner mehr mit einem großen Stück. Das Wechselgeld läuft zu mir zurück, kaum dass einer die Hand zumacht.",
+      "Meine Gäste leeren ihre Taschen vor mir aus. Was ich ihnen herausgegeben hab, klimpert bei mir unterm Schanktisch."
+    ],
+    "details": [
+      "Angefangen hat's mit dem Heller mit dem Loch. Den hab ich unter einer Bank gefunden. Gesucht hat ihn noch einer.",
+      "Auf dem Tisch bleibt er brav liegen. Erst wenn die Finger zugehen, hüpft er.",
+      "Der Schmied hat die Faust nicht mehr aufgekriegt, bis ich die Lade aufgezogen hab.",
+      "Die ersten zwei Male hab ich den Mund gehalten. Ein Heller macht aus einer armen Frau auch keine reiche."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "ward",
+        "bind"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Die Gäste zahlen nur noch mit abgezählten Bohnen. Gerlinde kocht sie am Abend und muss sich vorwerfen lassen, sie hätte die Zeche zweimal kassiert."
+    },
+    "outcomes": {
+      "reveal": "Ein Haar vom Loch im Heller bis zur Lade glänzt auf. Gerlinde wickelt es auf. Am Ende hängt noch ein halber Zopf, und der Gast will auch den zurück.",
+      "ward": "Die Lade nimmt kein Wechselgeld mehr an. Jeder behält, was ihm gehört. Gerlinde muss zum ersten Mal selber unter die Bank, wenn ihr etwas hinunterfällt.",
+      "bind": "Der Heller bleibt an der ersten Hand kleben. Der Schmied zahlt damit, indem er die Hand eine Weile auf den Tisch legt. Gerlinde lässt es einmal gelten."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "das-einlaufende-band",
+    "domain": "trade",
+    "ring": 0,
+    "symptoms": [
+      "Ich schneid zwei Ellen Band ab. Bis zur Ladentür hat die Kundin nur noch eine.",
+      "Mein rotes Band läuft beim Verkaufen ein. Ich kann zuschauen, wie die Schleife kleiner wird, sobald das Geld da ist.",
+      "Eine Braut hat bei mir ein Band für den Zopf gekauft. Vor der Tür hat's gerade noch für den kleinen Finger gelangt."
+    ],
+    "details": [
+      "Bei einem Tausch bleibt das Maß gleich. Drei Eier für die Elle, hab ich probiert.",
+      "Die Enden sind schräg geschnitten. Jeden Morgen ist der ganze Ballen um das fehlende Stück länger.",
+      "Die Elle hab ich mir vom Schneider ausgeborgt. Zurückgegeben hab ich eine andere."
+    ],
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "reveal",
+        "anchor",
+        "purify"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Nichts aus Metall dazu. Mir reicht schon, was ein einziger Kupferpfennig mit dem Zeug anstellt."
+        ]
+      }
+    ],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Ottilie verkauft das Band von jetzt an als Schnürsenkel. Wer beide Schuhe zubekommt, hat gut gehandelt."
+    },
+    "outcomes": {
+      "preserve": "Das Band behält sein Maß. Die Braut kommt nach einer Woche wieder. Sie hat einen Knoten drin, den kriegt auch der Schneider nicht auf.",
+      "reveal": "Eine zweite Schnittkante schimmert eine Handbreit vor der Schere. Ottilie schneidet daran entlang. Zum ersten Mal bekommt die Kundin mehr als bestellt.",
+      "anchor": "Jeder Schnitt sitzt fest. Den ganzen Nachmittag steht Ottilie hinterm Ladentisch und zieht das rote Ende aus der Kerbe in ihrer Elle.",
+      "purify": "Ein roter Faden läuft aus dem Gewebe wie ein Wurm. Das Band hält die Länge. Nur die Farbe ist weg, und der Wurm ist schon am blauen Ballen."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
+  },
+  {
+    "id": "die-schuld-im-holz",
+    "domain": "trade",
+    "ring": 0,
+    "symptoms": [
+      "Mein Bündel Holz wird kleiner, wenn die Frau mit der Waage es von meiner Schuld abzieht. Viel kleiner, als sie abzieht.",
+      "Ich hab für ein Brot zwölf Scheite getragen. Beim Bezahlen waren es zwei. Der Strick war noch fest.",
+      "Jedes Mal beim Abrechnen rutscht mir das Holz aus der Hand. Im Laden kommt bloß die Rinde an."
+    ],
+    "details": [
+      "Für die Küche daheim bleibt es ganz. Ich hab ein Scheit extra wieder mitgenommen.",
+      "In den Ritzen vom Ladentisch steckt … Sägemehl. Frisch. Bei der Kerbe für mich.",
+      "Ein Brett hat schon einmal einem gehört, der dort Schulden hatte. Das erkenn ich am Griffloch."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "ward",
+        "preserve"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Jost trägt die ganze Last wieder heim. Auf die Frage nach dem Brot zeigt er der Familie zwei Hände voll Rinde."
+    },
+    "outcomes": {
+      "reveal": "Unter der Rinde steht ein altes Schuldzeichen. Die Krämerin zieht es ab. Jost bezahlt mit dem Holz und bekommt noch ein Tischbein heraus.",
+      "ward": "Der Strick hält bis nach der Bezahlung. Als Ottilie das Bündel öffnet, fliegt ihr ein ganzer Wintervorrat um die Ohren.",
+      "preserve": "Zwölf Scheite gehen über den Tisch, zwölf kommen an. Im Herd der Krämerin halten sie den ganzen Abend. Schwarz werden sie erst, als Jost sein Brot gegessen hat."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:jost-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-saure-stunde",
+    "domain": "trade",
+    "ring": 0,
+    "symptoms": [
+      "Ich hab eine Stunde Schankdienst gegen ein Stück Butter getauscht. Jetzt schmeckt alles, was ich in der Stunde ausschenk, ranzig.",
+      "Meine Gäste spucken das Mittagbier wieder aus. Eine Stunde lang schwimmt auf jedem Krug ein Fingerbreit altes Fett.",
+      "Ich kann die Butter vom Mittagsdienst aus dem Bier abschöpfen. Macht eine Schüssel am Tag und kostet mich die halbe Zeche."
+    ],
+    "details": [
+      "Die Magd, für die ich eingesprungen bin, hat beim Handgeben eine fettige Schürze angehabt. Beide Hände hab ich mir gewaschen.",
+      "Der erste Krug nach dem Mittagsruf ist noch gut, wenn ich ihn verschenke.",
+      "Die Butter steht unterm Tisch. Jeden Mittag fehlt ein Löffel, auch wenn ich die Schüssel umdreh."
+    ],
+    "needs": {
+      "anyOf": [
+        "purify",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "day",
+        "clues": [
+          "Am hellen Tag musst du da sein. Abends kann ich dir bloß noch zeigen, wie brav sie trinken."
+        ]
+      }
+    ],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Gerlinde fängt an, um Mittag nur noch Erdäpfel zu verkaufen. Die Gäste bringen eigene Löffel mit."
+    },
+    "outcomes": {
+      "purify": "Das Bier ist klar, die Butter frisch. Gerlinde verkauft sie an dieselbe Magd zurück. Die verlangt diesmal eine Stunde Küchendienst dazu.",
+      "sever": "Die Stunde gehört wieder der Magd. Sie schenkt tadellos aus und behält die Zeche. Gerlinde hat zum ersten Mal Zeit für ein warmes Mittagessen.",
+      "ward": "Der Fettfilm bleibt draußen am Krug hängen. Gerlinde stellt ihn mit beiden Händen vor den Gast und warnt ihn vor dem Henkel."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "der-nagellohn",
+    "domain": "trade",
+    "ring": 0,
+    "symptoms": [
+      "Mir hat einer für hundert Nägel einen Handschlag gegeben. Der Kerl ist weg. Die Hand drückt weiter!",
+      "Ich krieg die Finger nicht auf, seit ich den Handel mit dem Kesselflicker gemacht hab. Der hat einen Griff wie ein Schraubstock.",
+      "Mein Hammer liegt rum. Ich schüttle seit gestern eine Hand, die keiner sieht. Hundert Nägel soll mir das wert sein!"
+    ],
+    "details": [
+      "Ich hab neunundneunzig geliefert. Einen behalt ich immer. Zum Vorzeigen.",
+      "Je näher ich an den letzten Nagel komm, desto lockerer wird der Griff.",
+      "Der Kerl trug einen Handschuh. Den hab ich noch in der Faust. Leer, mein ich."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "open",
+        "reveal",
+        "repel"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Die Fingerknöchel knacken der Reihe nach. Leonhard führt den Hammer links und trifft nur jeden zweiten Nagel.",
+      "hurt": ["bewohner:leonhard-eisele"]
+    },
+    "outcomes": {
+      "mend": "Die gequetschten Finger werden gerade. Mit der freien Hand schlägt Leonhard den hundertsten Nagel. Der Handschuh steckt ihn ein und kriecht vom Tisch.",
+      "open": "Zwei Fäuste gehen auf. In der einen liegt der Lohn, in der andern eine Quittung über neunundneunzig Stück. Leonhard vergräbt sie getrennt.",
+      "reveal": "Der fehlende Nagel steckt quer im Daumen des Handschuhs. Leonhard zieht ihn mit der Zange. Ein kräftiger Klaps auf die Schulter schließt das Geschäft ab.",
+      "repel": "Der Griff stößt Leonhard und den Handschuh auseinander. Als er die Faust öffnet, zählt er hundert kleine Schwielen. Bezahlt hat der Kerl also doch."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    }
+  },
+  {
+    "id": "der-lochpfennig",
+    "domain": "trade",
+    "ring": 1,
+    "after": [
+      "das-falsche-wechselgeld"
+    ],
+    "symptoms": [
+      "Wegen dem Wechselgeld war einer vom Hof am Rain da. Jetzt verlangt ein ganzer Tisch die Zeche zurück.",
+      "Der Heller mit dem Loch hat mir Kundschaft gebracht. Jeder behauptet, er hätte damals unter der Bank danach gesucht.",
+      "Ich soll ein und denselben gelochten Heller an sieben Knechte vom Rain auszahlen. Jeder hat die passende Druckstelle in der Hand."
+    ],
+    "details": [
+      "Sechs von den Kerlen bestellen mit links. Der siebte hat gar keine Linke.",
+      "Ein Krug geht herum. Wenn einer trinkt, schlucken alle.",
+      "Auf dem verlassenen Hof hat man früher mit Blechmarken gezahlt, jede mit einem andern Loch. Ich hab einmal einen Sack davon als Lohn genommen."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "bind",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Die sieben rutschen zusammen. Ein achter setzt sich dazu und entfaltet ein Tuch mit sieben abgetrennten linken Handschuhdaumen."
+    },
+    "outcomes": {
+      "reveal": "Im Loch sieht man das Zeichen für eine gemeinsame Mahlzeit. Gerlinde bringt einen Topf. Beim Abräumen zählt sie sieben Löffel und einen Zahn.",
+      "bind": "Die sieben Hände legen sich übereinander. Ein einziger Knecht nimmt das Geld entgegen. An der Tür muss er siebenmal Anlauf nehmen, bis alle nach links wollen.",
+      "ward": "Der Heller bleibt unterm Schanktisch. Wer noch einmal die Hand danach ausstreckt, zieht sie mit bezahlter Zeche zurück. Gerlinde findet das zu großzügig."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "die-elle-am-rain",
+    "domain": "trade",
+    "ring": 1,
+    "after": [
+      "das-einlaufende-band"
+    ],
+    "symptoms": [
+      "Seit der Geschichte mit dem roten Band fehlt mir bei jedem Ballen die Breite einer Hand. Der Schneider draußen hat seine Elle wiedererkannt.",
+      "Ich hab dem Schneider seine Elle zurückgeschickt. Jetzt schneidet mir einer nachts aus jedem Stück Tuch einen Streifen als Leihgebühr.",
+      "Vom Schneiderhof kommt jeden Tag ein Päckchen Stoffproben. Ich kann die Streifen genau in die Lücken meiner Ballen legen."
+    ],
+    "details": [
+      "Der Bote legt die Streifen immer auf die kurze Elle, die ich dem Schneider untergeschoben hab.",
+      "Auf jeder Probe sitzt ein Silberfaden aus der Borte am Maßstab. Davon hat nur er noch etwas.",
+      "Für die erste Woche hab ich die Leihe bezahlt. Die Ballen von damals lässt er in Ruh.",
+      "Vor dem Zuschneiden hab ich die Maßstäbe mal nebeneinandergelegt. Vom Unterschied könnte man sich eine Schürze machen."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "farm",
+      "name": "der Schneiderhof",
+      "nameTo": "zum Schneiderhof",
+      "nameAt": "am Schneiderhof",
+      "ring": 1,
+      "task": "fetch_material",
+      "materialTag": "metal",
+      "goal": "Vom Ende der alten Schneiderelle ein Stück Silberdraht abwickeln.",
+      "directions": [
+        "An der Abzweigung mit dem steinernen Huhn nimm den Weg bergauf.",
+        "Hinter dem Flachsfeld steht ein Taubenschlag auf einem Bein. Im Hof darunter ist die Zuschneidestube."
+      ],
+      "atDestination": "Am Tisch sitzt eine Puppe aus lauter schmalen Stoffstreifen. Die Elle steckt ihr als Rückgrat im Hemd. Mit jeder Windung Silber richtet die Puppe sich ein Stück weiter auf."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Ottilie sperrt den Stoffschrank zu. Die erste Frau, die nach einem Flickerl fragt, schickt sie zu dir."
+    },
+    "outcomes": {
+      "mend": "Die Streifen wachsen in den Stoff zurück. Durch jeden Ballen zieht sich jetzt eine dünne silberne Narbe. Ottilie verlangt für die Borte extra.",
+      "ward": "An der Ladentür prallt die Schere ab. Der Bote lässt sich den Empfang der leeren Päckchen einzeln bestätigen, dreißig Stück vor dem Frühstück.",
+      "reveal": "Der Draht zeigt die wirkliche Länge der Leihfrist. Sie ist längst abgelaufen. Ottilie schickt eine Rechnung über die Lagerung der Stoffproben und schläft zwei Nächte schlecht."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
+  },
+  {
+    "id": "der-preis-der-kohle",
+    "domain": "trade",
+    "ring": 1,
+    "symptoms": [
+      "Ich hab Kohlen vom Meiler am Rand gekauft. Jeder Korb brennt mir genau so viele Löcher in die Schürze, wie ich Münzen gespart hab.",
+      "Die billige Kohle vom leeren Hof brennt durch mein Leder. An der Esse ist sie kalt.",
+      "Mir glüht das ersparte Geld auf dem Bauch! Vier Funken unterm Gürtel für vier Pfennige Nachlass."
+    ],
+    "details": [
+      "Der Sack trägt den Brand vom alten Köhler. Den hab ich beim Feilschen umgedreht.",
+      "Zahl ich einen Pfennig nach, geht ein Funke aus. Dafür fehlt mir der Pfennig beim Abendessen.",
+      "Nur an der Schnalle glüht's. Häng ich den Gürtel weg, kriegt die Wand ein Loch."
+    ],
+    "needs": {
+      "anyOf": [
+        "purify",
+        "repel",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "heat",
+        "clues": [
+          "Keine zusätzliche Hitze! Noch so ein Loch und mir fällt die Schürze vom Leib."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Vier Löcher brennen durch die Bohlen. Dahinter steht der Nebel und zieht bei jedem Hub des Blasebalgs ein Stück in die Schmiede."
+    },
+    "outcomes": {
+      "purify": "Aus dem Sack rieselt schwarzer Staub wie von alten Münzen. Die Kohle glüht endlich in der Esse. Den Staub nimmt Ottilie anstandslos in Zahlung.",
+      "repel": "Die Funken springen zurück an den Meiler. Am nächsten Morgen liegt der volle Preis in Asche auf dem Weg, sauber bis zum letzten Pfennig.",
+      "ward": "Das Leder hält. Beim Ausziehen fallen vier glühende Pfennige aus der Falte. Leonhard lässt sie vor der Tür abkühlen, bis einer sie holt."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:leonhard-eisele"
+      ]
+    }
+  },
+  {
+    "id": "der-faule-tausch",
+    "domain": "trade",
+    "ring": 1,
+    "symptoms": [
+      "Meine Schuppentür war vom verlassenen Hof. Die hab ich gegen Brennholz getauscht. Jetzt holt der Käufer die Wand mit.",
+      "Ich hab bloß die Tür hergegeben. Heut früh sind die Pfosten hinterher, übern ganzen Weg.",
+      "Mein Tauschhandel reißt mir den Schuppen ein. Ein Balken nach dem andern rutscht dem Käufer auf den Karren."
+    ],
+    "details": [
+      "Der Mann hat gesagt, er nimmt alles, was zur Tür gehört. Ich hab … ja gesagt.",
+      "Wo der Riegel dagegenstößt, fängt der nächste Balken an zu rutschen.",
+      "Die Angel hat noch Spiel. Drück ich einen Span hinein, steht der Karren still."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Der Käufer fährt mit dem Schuppen davon. In Josts Hand liegt noch der Schlüssel. Als er ihn umdreht, bellt der alte Hofhund irgendwo zwischen den Brettern.",
+      "house": ["bewohner:jost-imhof"]
+    },
+    "outcomes": {
+      "anchor": "Die Pfosten stehen fest. Der Käufer zerrt so lange an den Zügeln, bis er mit dem leeren Karren dasteht. Die Tür geht jetzt nach beiden Seiten auf.",
+      "sever": "Der Riegel fällt ab. Das Holz bleibt da, die Tür fährt fort. Jost hängt einen alten Sack vor die Öffnung und klopft jedes Mal an.",
+      "ward": "Die letzten Balken rücken zusammen. Den Käufer lässt der Schuppen nicht mehr herein. Unterm Dach wartet sein Hut auf ihn."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:jost-imhof"
+      ]
+    }
+  },
+  {
+    "id": "die-fracht-der-nackten",
+    "domain": "trade",
+    "ring": 2,
+    "symptoms": [
+      "Aus dem Moor kam ein Ballen Hemden. Wer eins anprobiert, kriegt dafür sein altes nicht mehr von der Haut.",
+      "Ich hab ein Hemd von der Fuhre aus dem Moor anprobiert. Jetzt hab ich zwei an, und das untere wächst mir fest.",
+      "Die neuen Hemden kosten ein altes pro Stück. Ich hab den Preis nicht geglaubt, bis ich am Ärmel gezogen hab."
+    ],
+    "details": [
+      "An der Fuhre hängt noch das Musterhemd. Dem fehlt der linke Ärmel. Genau dort hängt meines fest.",
+      "Am Kragen stehen die Maße von Leuten aus dem versunkenen Dorf. Keiner so breit wie ich.",
+      "Leg ich das Geld in die Brusttasche, lässt der Stoff locker. Nur hab ich keine dritte Hand zum Ausziehen."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "wreck",
+      "name": "der Karren im Torfstich",
+      "nameTo": "zum Karren im Torfstich",
+      "nameAt": "am Karren im Torfstich",
+      "ring": 2,
+      "task": "retrieve_object",
+      "goal": "Das einärmelige Musterhemd von der Deichsel nehmen und die Brusttasche zunähen.",
+      "directions": [
+        "Vom toten Dorf aus siehst du zwei Räder überm Torf. Nimm das mit den weißen Speichen als Ziel.",
+        "Am Rand vom Stich liegt ein Pferdegeschirr. Die langen Riemen führen zur Deichsel."
+      ],
+      "atDestination": "Auf der Ladefläche kauern sechs Männer in Unterhosen. Als du das Hemd abnimmst, greifen alle sechs auf einmal nach demselben fehlenden Ärmel."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Ottilie zieht mit beiden Händen am Ärmel. Die Haut geht bis zum Ellenbogen mit. Zum Zuknöpfen holt sie Gerlinde.",
+      "hurt": ["bewohner:ottilie-brandauer"]
+    },
+    "outcomes": {
+      "open": "Die Naht springt auf, das alte Hemd fällt ab. In der Tasche des neuen liegt eine Rechnung über sechs Ellen Haut. Ottilie steckt sie dem Boten unters Hemd.",
+      "sever": "Mit einem leisen Ratsch trennen sich die Hemden. Beide haben jetzt einen linken Ärmel zu viel. Ottilie schlägt den Preis fürs Ändern drauf.",
+      "ward": "Das neue Hemd rutscht über den Kopf und läuft auf seinen Ärmeln zum Tor hinaus. Ottilie hat ihr altes wieder. Den Knopf an der Kehle macht sie nie mehr zu."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 6
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
+  },
+  {
+    "id": "die-miete-im-krug",
+    "domain": "trade",
+    "ring": 2,
+    "symptoms": [
+      "Ich hab aus dem Wirtshaus hinterm Moor einen Krug gekauft. Jetzt soll ich dem, der drin wohnt, das Zimmer richten.",
+      "Mein neuer Krug hat einen Untermieter. Schütt ich Bier rein, schwimmt sein Bettzeug obenauf.",
+      "Ich hab eine winzige Beschwerde auf dem Schanktisch liegen. Der Mann im Krug will für jeden nassen Strohsack einen Heller."
+    ],
+    "details": [
+      "Im alten Wirtshaus haben sie den Gästen die Nummer vom Zimmer auf den Krug gemalt. Der hier hat die Sechs.",
+      "Auf dem Kopf ist's eine Neun. Dann hör ich unten im Boden eine Frau fegen.",
+      "Gibst du dem Mann den Finger, zieht er den ganzen Ärmel rein und trocknet damit den Boden."
+    ],
+    "needs": {
+      "anyOf": [
+        "lure",
+        "reveal",
+        "seal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Der Mieter steigt über den Rand. Er wächst mit jedem Schritt auf der Treppe und braucht oben schon zwei Zimmer."
+    },
+    "outcomes": {
+      "lure": "Der Duft vom Abendessen lockt ihn in eine Schüssel. Gerlinde vermietet ihm ein Salzfass mit Deckel. Trocken, aber mit Aussicht nur am Sonntag.",
+      "reveal": "Unter der Sechs kommt ein Kellerschlüssel zum Vorschein. Der Mann nimmt ihn und zieht aus. Aus dem Keller schiebt sich wenig später die erste Beschwerde.",
+      "seal": "Ein sauberer Boden schließt die Kammer nach oben ab. Gerlinde schenkt wieder ein. Wenn der Gast den Krug abstellt, flucht es leise unter seinem Daumen."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "das-mehrfache-pfand",
+    "domain": "trade",
+    "ring": 2,
+    "symptoms": [
+      "Ich hab einen Mantel aus dem Dorf im Moor als Pfand. Jeden Morgen will eine andere Witwe ihn auslösen, und jeder passt er genau.",
+      "Ich nehm einmal Pfandgeld und soll denselben Mantel an vier Frauen herausgeben. Die Pfandscheine sind echt.",
+      "Ich hab viermal denselben geflickten Ellbogen vor mir, wenn ich den Mantel umwende. Draußen warten schon die Erbinnen."
+    ],
+    "details": [
+      "Der Tote war ein Schneider auf Wanderschaft. Bei jeder hat er einen Winter zugebracht.",
+      "In den Taschen steckt jeweils etwas anderes. Einmal sogar meine alte Haarnadel.",
+      "Wenn alle zusammen am Kragen ziehen, gibt das Futter nach. Ich hör schon die ersten Stiche platzen.",
+      "Einer von den Frauen hab ich den Mantel schon versprochen. Die andern drei haben mehr geboten."
+    ],
+    "needs": {
+      "anyOf": [
+        "open",
+        "reveal",
+        "bind"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Keine Metallteile. In dem Futter hängt schon genug, an dem die Finger hängen bleiben."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Ottilie schneidet den Mantel in Viertel. Die Frauen tragen die Stücke zum Markt und erzählen jedem, was ein ganzer Pfandschein hier wert ist."
+    },
+    "outcomes": {
+      "open": "Das Futter klappt auseinander. Vier dünne Mäntel hängen am Haken. Im Winter sitzen die Frauen wieder beisammen, weil einer allein so wenig wärmt.",
+      "reveal": "Hinter jedem Flicken steht das Datum eines Winters. Die Frauen einigen sich auf eine Reihenfolge. Ottilie hält den Kragen mit der Nadel bis zum Frühjahr zurück.",
+      "bind": "Die vier Pfandscheine ergeben zusammen einen Schuldschein gegen den Schneider. Die Witwen gründen eine Nähstube und hängen den Mantel als abschreckendes Beispiel ins Fenster."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
+  },
+  {
+    "id": "die-marktstunde",
+    "domain": "trade",
+    "ring": 3,
+    "symptoms": [
+      "Ich hab im stillen Dorf einen Stand für eine Stunde gemietet. Mir fehlt die Stunde jetzt jeden Tag beim Aufsperren.",
+      "Zwischen dem ersten und dem zweiten Kunden verkauft einer draußen eine Stunde lang meine Ware. Bei mir fehlen Stücke, und ich hab noch die Hand auf der Klinke.",
+      "Ich zähl morgens die Zeit an der Kerze ab. Ein ganzes Stück fehlt, und fürs fehlende Stück kassiert der Marktvogt Standgeld."
+    ],
+    "details": [
+      "Der Vogt hat die Stundengläser im Gewölbe stehen. Meins hat einen Sprung am Fuß.",
+      "Vorm ersten Verkauf leg ich einen Span quer auf die Lade. Wenn ich wieder hinschau, liegt er längs und ist warm.",
+      "Der Vertrag gilt, solang einer an meinem Stand steht. Ich hab den Hocker mit dem Mantel drauf vergessen.",
+      "Den leeren Stand hab ich selber einmal vom Gewölbe aus gesehen. Die Stimme unterm Mantel klang meinem Vater ähnlich, wenn er mir was abschwatzen wollte."
+    ],
+    "needs": {
+      "anyOf": [
+        "seal",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "glass",
+        "clues": [
+          "Kein Glas im Gemisch. Der Vogt zieht für jedes Scherbchen eine Viertelstunde ein."
+        ]
+      },
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Bei Tagesanbruch wird abgerechnet. Sobald der erste Kunde durch die Tür ist, ist die Stunde schon bezahlt."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "cave",
+      "name": "das Gewölbe unter dem Markt",
+      "nameTo": "zum Gewölbe unter dem Markt",
+      "nameAt": "im Gewölbe unter dem Markt",
+      "ring": 3,
+      "task": "witness",
+      "goal": "Beim gesprungenen Stundenglas bis zum letzten Korn warten und auf die Hände des Vogts achten.",
+      "directions": [
+        "Im stillen Dorf steht ein Marktbrunnen mit zugemauertem Becken. An der Rückseite führen Stufen hinab.",
+        "Unter dem Bogen mit den drei Brezeln gebückt gehen. Die ersten Gläser hängen gleich dahinter."
+      ],
+      "atDestination": "Der Vogt sitzt auf einem Mantel und hält den Finger unter das Loch im Glas. Sobald das letzte Korn fällt, dreht er die Hand. Auf der Innenfläche steht ein winziger Laden. Du siehst dich vor der Tür warten."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Die Marktstunde dehnt sich bis Mittag. Wo die verlorene Zeit endet, steht der Nebel mit einem Korb am Arm vor der Ladentür."
+    },
+    "outcomes": {
+      "seal": "Das Loch ist zu. Ottilie öffnet zur rechten Zeit. Auf dem Ladentisch liegt ein einzelnes Sandkorn, das sich nicht wegwischen lässt.",
+      "sever": "Die Stunde löst sich vom Morgen. Der Vogt schickt sie als Restgeld in einer Tüte zurück. Ottilie legt sie für einen langen Winterabend beiseite.",
+      "ward": "Der Vogt greift an der Stunde vorbei. Ottilie verkauft wieder selbst und merkt erst am Abend, wie viel geschickter er im Feilschen war."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ottilie-brandauer"
+      ]
+    }
+  },
+  {
+    "id": "das-hoechste-gebot",
+    "domain": "trade",
+    "ring": 3,
+    "symptoms": [
+      "Ich hab bei der Versteigerung drüben am Gericht geniest. Jetzt gehört mir ein Gasthaus, und meins wird dafür abgeholt.",
+      "Die Wirtsstube vom stillen Dorf zieht Tisch für Tisch bei mir ein. Ich hab doch bloß beim Bieten die Hand vor die Nase gehalten.",
+      "Mein Schankraum steht heut zur Hälfte draußen beim Gericht. Für einen Tausch, dem ich mit einem Nieser zugestimmt haben soll."
+    ],
+    "details": [
+      "Der Ausrufer hat mein Tuch als Zeichen genommen. Da war Pfeffer von der Blutwurst drin.",
+      "Jedes Mal, wenn ich „zum Letzten“ sag, verschwindet ein Stuhl. Du weißt, wie meine Schänke heißt.",
+      "Der Zuschlaghammer liegt hier. Leg ich den Fetzen drunter, tauschen sie wenigstens keine Gäste mehr aus."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "reveal",
+        "anchor",
+        "forget"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "house_lost",
+      "text": "Der letzte Tisch gleitet aus der Schänke. Die Wände folgen ihm wie vier eilige Kellner. Gerlinde steht mit einem Tablett voll Krüge im Gras.",
+      "house": ["bewohner:gerlinde-haas"]
+    },
+    "outcomes": {
+      "silence": "Beim dritten Aufruf bewegt der Ausrufer bloß den Mund. Die Möbel rücken zurück. Gerlinde führt die ganze Woche eine Schänke ohne Namen.",
+      "reveal": "Auf dem Tuch ist deutlich der Pfeffer zu sehen. Der Ausrufer muss selber niesen und ersteigert den gesamten Inhalt des Abtritts.",
+      "anchor": "Der Schanktisch sitzt fest und hält den Raum am alten Platz. Vom fremden Gasthaus bleibt eine Treppe, die mitten in Gerlindes Vorratskammer endet.",
+      "forget": "Der Ausrufer weiß den Namen der Höchstbietenden nicht mehr. Die Stühle kehren um. Gerlinde bestellt bei der Krämerin eine Schiefertafel für Gebote und schwört, nie wieder eine Hand zu heben."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  },
+  {
+    "id": "das-tuch-kommt-heim",
+    "domain": "trade",
+    "ring": 1,
+    "symptoms": [
+      "Was ich verkauf, liegt am nächsten Morgen wieder bei mir, weißt ja, wie das ist. Nur ist jetzt immer noch was drin eingewickelt.",
+      "Am Montag hab ich dir doch von dem Käse erzählt. Heut war im zurückgekommenen Tuch ein Großvater. Er schläft noch.",
+      "Meine Ware mag nicht fort. Wir haben doch beide immer gesagt, ich web zu fest. Jetzt bringt sie mir die Sachen der Leute mit nach Haus."
+    ],
+    "details": [
+      "Bezahlt ist alles. Das Geld bleibt auch da. Es ist bloß unangenehm, wenn einer beim Frühstück fragt, wo er ist.",
+      "Das Tuch kommt zu Fuß. An den Fransen klebt Lehm.",
+      "Beim Himmelblauen, das ich dir verkauft hab, hast du doch auch schon gemeint, es zieht nach der Tür hin."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "sever",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Nichts Nasses, das weißt du doch. Mir läuft die ganze Ware ein, mitsamt den Leuten."
+        ]
+      }
+    ],
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Der Großvater ist aufgewacht. Es war niemandes Großvater. Er hat Hedwigs Bett genommen und schickt sie um Holz."
+    },
+    "outcomes": {
+      "anchor": "Verkauft bleibt verkauft. Die Tücher liegen schwer bei den Leuten, so schwer, dass Walburga ihres vom Tisch nicht mehr herunterbringt.",
+      "sever": "Hedwig hört die Fäden reißen, einen nach dem andern, bis in den Morgen. Der Großvater ist jetzt der einzige, der noch zu Besuch kommt. Er kommt freiwillig.",
+      "reveal": "In der Webkante steht ein Name, immer derselbe, und es ist ihrer. Sie trennt ihn heraus. Ab jetzt verkauft sie Tuch ohne Unterschrift.",
+      "ward": "Die Tücher kommen bis vor Hedwigs Stube und legen sich dort ab. Wer seins vermisst, weiß jetzt, wo er fragen muss. Sie nimmt eine kleine Gebühr."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:hedwig-saumer"
+      ]
+    }
+  },
+  {
+    "id": "drei-ohren",
+    "domain": "trade",
+    "ring": 2,
+    "symptoms": [
+      "Ich hab mit einer Krähe gewettet, dass ich morgen noch beide Ohren hab. Gewonnen, Meister. Jetzt hab ich drei.",
+      "Rat, wie viele Ohren ich hab. Um einen Heller. Zwei ist falsch, das wär auch mir lieber.",
+      "Eine Krähe hat gegen mich gesetzt und verloren. Bezahlt hat sie. Der Gewinn sitzt mir im Nacken und hört mit."
+    ],
+    "details": [
+      "Mit dem dritten hör ich, was die Krähen reden. Sie reden über den Einsatz vom nächsten Mal.",
+      "Es ist kein Krähenohr. Es ist ein Ohr von einem, der viel gelauscht hat, es ist ganz platt.",
+      "Zurückgeben gilt nicht, sagt sie. Außer einer nimmt's mir ab, der nicht mitgewettet hat."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "seal",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "glass",
+        "clues": [
+          "Kein Glas, um alles in der Welt. Das Ohr hört Glas, bevor es bricht, und dann hör ich's auch."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Ulrich hat verdoppelt. Er trägt jetzt einen Hut, einen großen, und wer in der Schänke flüstert, sieht ihn darunter nicken."
+    },
+    "outcomes": {
+      "sever": "Das Ohr fällt in den Mehlstaub und will noch etwas hören. Eine Krähe holt es ab. Sie nickt dabei, das war ein ehrliches Geschäft.",
+      "seal": "Das Ohr wächst zu. Übrig bleibt eine kleine Falte im Nacken, die sich bei Lügen rötet. Ulrich trägt jetzt den Kragen hoch.",
+      "reveal": "Ulrich erkennt, wem es gehört hat. Er geht zu ihm hin und sagt ihm alles ins Gesicht, was das Ohr gehört hat. Am Abend ist es fort, und der andere hört wieder zu.",
+      "ward": "Die Krähen setzen nicht mehr gegen ihn. Das Ohr verkümmert vor Langeweile. Ulrich bietet jetzt den Hühnern Wetten an."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ulrich-karg"
+      ]
+    }
+  },
+  {
+    "id": "der-nachgetragene-posten",
+    "domain": "trade",
+    "ring": 3,
+    "symptoms": [
+      "In meinem Zustellbuch steht jeden Morgen eine Zeile zu viel. Zu viel ist falsch. Zu früh. Sie ist von morgen.",
+      "Jemand trägt mir Sendungen ein. In meiner Hand. Meiner Schrift, die Hand lag unter der Decke.",
+      "Ich habe heute einen Brief abgeliefert. Abgeliefert laut Buch. Geschrieben wird er erst am Donnerstag."
+    ],
+    "details": [
+      "Der Empfänger von gestern war noch nicht geboren. Noch nicht ist zu genau. Er hat unterschrieben, ein Strich nur.",
+      "Lasse ich eine Zeile offen, steht am Abend dahinter: verweigert. Dann tut mir die rechte Hand weh.",
+      "Für übermorgen steht die Werkstatt drin. Als Absender, nicht als Empfänger. Das beruhigt mich. Beruhigt ist gelogen."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "seal",
+        "forget",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Keine Flüssigkeit in die Nähe des Buchs. Der Tinte, meine ich. Sie nimmt alles an."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Im Buch steht für heute: Letzthof, vollzählig, zugestellt. Anselm hat die Zeile abgeschabt. Darunter steht dasselbe."
+    },
+    "outcomes": {
+      "reveal": "Unter der Zeile steht eine zweite, blasser, und darunter eine dritte. Anselm liest bis zum Ende der Seite. Dann bindet er das Buch zu und behält die Schnur in der Hand.",
+      "seal": "Das Buch geht nur noch bis heute. Die Seiten dahinter kleben. Anselm hält sie gegen das Licht und legt sie wieder hin.",
+      "forget": "Das Buch weiß nicht mehr, was kommt. Es trägt jetzt aus Verlegenheit alte Sachen nach. Darunter eine Zustellung, bei der sehr wohl jemand daheim war.",
+      "ward": "Es kommt keine Zeile mehr dazu. Am Rand sieht man den Abdruck einer Feder, die es versucht. Die Feder ist geduldig. Hartnäckig ist genauer."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 7
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:anselm-feder"
+      ]
+    }
+  }
+]

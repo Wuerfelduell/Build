@@ -1,0 +1,17 @@
+# knopf_laden 16x16
+................
+..kkkkkkkkkkkk..
+..kwFmmmmmmmmk..
+..kwFmmmwwmmmk..
+..kwFmmmwwmmmk..
+..kwFmmmwwmmmk..
+..kwFmmmwwmmmk..
+..kwFmwwwwwwmk..
+..kwFmmwwwwmmk..
+..kwFmmmwwmmmk..
+..kwFmmmmmmmmk..
+..kwFFFFFFFFFk..
+..kFwwwwwwwwwk..
+..kFFFFFFFFFFk..
+..kkkkkkkkkkkk..
+................

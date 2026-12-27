@@ -1,0 +1,5 @@
+# tooltip_pfeil 8x4
+FnnnnnnF
+.FnnnnF.
+..FnnF..
+...FF...

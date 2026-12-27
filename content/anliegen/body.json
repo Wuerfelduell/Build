@@ -1,0 +1,790 @@
+[
+  {
+    "id": "haende-gehen-auf",
+    "domain": "body",
+    "ring": 0,
+    "symptoms": [
+      "Meine Hände gehen auf wie Teig. Morgens sind sie doppelt so dick und warm wie frisches Brot.",
+      "Wenn ich knete, bleibt der Teig an meinen Händen und die Hände bleiben am Teig. Ich krieg sie kaum los.",
+      "Ich riech nichts mehr außer Hefe. Alles riecht nach Hefe, auch die Leute, auch der Meister."
+    ],
+    "details": [
+      "Es kommt, seit das kleine Brot nicht mehr abgeholt wird. Ich back es trotzdem, jede Nacht.",
+      "Wenn ich die Hände in kaltes Wasser halte, gehen sie zurück, aber nur bis zum Abend.",
+      "Agnes hat meinen Puls gefühlt und gesagt, ich hab zwei. Einen an jeder Hand, und sie schlagen nicht gleich."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "mend",
+        "purge"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "rot",
+        "clues": [
+          "Bloß nichts, was schimmeln lässt. Wenn mein Brot schimmelt, stirbt das Dorf. Das ist keine Redensart, das ist Rechnen."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Am vierten Morgen kommen Kunigundes Hände nicht mehr vom Teig los. Sie backt sie mit. Das Brot an dem Tag ist das beste, das je in Letzthof gebacken wurde, und keiner isst es.",
+      "hurt": ["bewohner:kunigunde-pfister"]
+    },
+    "outcomes": {
+      "calm": "Die Hände werden ruhig und schmal. Kunigunde knetet wieder, langsamer als früher. Manchmal hört sie mitten im Teig auf und lauscht auf den Ofen.",
+      "mend": "Die Hände heilen, aber die Haut ist jetzt glatt wie Kruste und riecht nach Brot. Kinder laufen ihr nach. Sie hat keine Kinder.",
+      "purge": "Aus ihren Fingerspitzen tritt in der Nacht ein Faden grauer Teig und kriecht zum Ofen. Am Morgen sind die Hände dünn wie früher. Das kleine Brot im Ofen ist weg, zum ersten Mal seit Wochen."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ],
+      "trades": [
+        "Bäckerin"
+      ]
+    }
+  },
+  {
+    "id": "der-fremde-geruch",
+    "domain": "body",
+    "ring": 0,
+    "symptoms": [
+      "Ich riech seit gestern immer nach dem Letzten, der bei mir Brot gekauft hat.",
+      "Der Schmied ist längst fort. Ich hab mich dreimal gewaschen und riech unterm Hemd noch nach seiner Esse.",
+      "Sobald ich jemandem am Kragen schnuppere, bin ich seinen Geruch den ganzen Tag nimmer los."
+    ],
+    "details": [
+      "Angefangen hat's mit einem Mantel am Haken. Drin war keiner und ich hab trotzdem dran gerochen.",
+      "Halt ich die Nase zu, bleibt der Geruch am anderen.",
+      "Gestern bin ich heim und hab vorm Spiegel zu mir gesagt, heut gibt's kein Brot. Ich hab nach draußen gerochen."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "purify",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Kunigunde bedient durchs Fenster. Deinem Laib liegt ein Zettel bei. „Riech selber dran.“"
+    },
+    "outcomes": {
+      "sever": "Ein dünnes Wölkchen zieht aus jeder Pore zu seinem Besitzer. Eins bleibt vor dem leeren Haken stehen. Kunigunde hängt ein Tuch drüber.",
+      "purify": "Nach einem heftigen Nieser riecht Kunigunde wieder nach Mehl. Sie hebt das Taschentuch auf. Darin hat sich der ganze Markt gehalten.",
+      "ward": "Fremde Gerüche bleiben eine Handbreit vor ihrer Nase stehen. Kunigunde lehnt sich zum Prüfen vor. Zum ersten Mal kann sie sich auch zurücklehnen."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "der-salzige-zopf",
+    "domain": "body",
+    "ring": 0,
+    "symptoms": [
+      "Ich kämm mir morgens grobes Salz aus dem Zopf.",
+      "Wenn ich den Kopf schüttel, knirscht es weiß auf dem Backbrett. Das kommt aus meinen Haaren.",
+      "Mein Haar ist von der Wurzel her versalzen. Am Abend bricht's wie eine Brezel."
+    ],
+    "details": [
+      "Im neuen Haarnetz hat die Krämerin früher Salzbrocken abgewogen.",
+      "Den ersten Löffel voll hab ich zum Backen genommen. Das hast du jetzt nicht gehört.",
+      "An der Stelle, wo das Netz gerissen ist, wächst das Haar weich nach."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "mend",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "salt",
+        "clues": [
+          "Kein Körnchen Salz dazu. Die Kopfhaut brennt mir schon vom Schweiß."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Beim Lösen des Zopfs geht ein Stück Haut mit. Kunigunde trägt die Haube jetzt auch auf dem Ofen, fest unter dem Kinn verschnürt.",
+      "hurt": ["bewohner:kunigunde-pfister"]
+    },
+    "outcomes": {
+      "purge": "Ein weißer Strang rutscht aus dem Zopf. Kunigunde hängt ihn in die Küche. Die Suppe salzt sie jetzt mit der Schere.",
+      "mend": "Unter den Krusten wächst frisches Haar. Eine einzige Strähne bleibt weiß und kringelt sich vor jedem Regen.",
+      "reveal": "In jeder Masche sitzt ein kleines Salzkorn mit Wurzeln. Kunigunde zieht das Netz ab und vergräbt es. Im Hof taut der Schnee an einer runden Stelle."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "das-kalte-knie",
+    "domain": "body",
+    "ring": 0,
+    "symptoms": [
+      "Mein linkes Knie friert mir nachts am Ofen fest.",
+      "Ich schlaf auf den heißen Kacheln und wach mit Reif auf der Kniescheibe auf.",
+      "Wenn ich mich hinknie, bleibt ein weißer Fleck am Boden. Das Eis kommt von mir."
+    ],
+    "details": [
+      "Die gesprungene Kachel hab ich mit Lehm vom Brunnen geflickt. Genau da liegt mein Bein.",
+      "Im Gehen taut das Knie. Bleib ich stehen, knirscht es drinnen.",
+      "Ich hab die Kachel umgedreht. Unten dran war ein Stück Strumpf, ganz alt."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Beim ersten Aufstehen sitzt es noch fest. Komm in der Früh, ehe ich mich losmach."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Kunigunde steht zu rasch auf. Die Haut bleibt an der Kachel. Den ganzen Schub holt sie auf einem Bein aus dem Ofen.",
+      "hurt": ["bewohner:kunigunde-pfister"]
+    },
+    "outcomes": {
+      "mend": "Die Kachel zieht sich glatt und das Knie wird warm. Im Lehm bleibt ein Abdruck, in dem Kunigundes Bein genau Platz hat.",
+      "ward": "Zwischen Haut und Ofen liegt morgens ein dünnes Eisplättchen. Kunigunde löst es ab und kühlt damit die Butter.",
+      "reveal": "Unter der Kachel steckt ein kleiner Strumpfhalter aus Bein. Kunigunde legt ihn neben den Ofen. Dort hängt am Morgen ein Paar fremder Strümpfe zum Trocknen."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "schluckauf-mit-mehl",
+    "domain": "body",
+    "ring": 0,
+    "symptoms": [
+      "Bei jedem Schluckauf staubt's mir weiß aus den Ohren.",
+      "Ich hör auf der linken Seite bloß noch ein Rieseln, bis es mich wieder hickst und das Mehl herauskommt.",
+      "Ich hab den ganzen Vormittag nichts gesiebt. Trotzdem liegen zwei Häufchen Mehl auf meinen Schultern."
+    ],
+    "details": [
+      "Ich hab zum Spaß das Ohr an den Sack gelegt, weil's drin geraschelt hat.",
+      "Beim Gähnen hör ich die Mäuslein deutlicher.",
+      "Mit einem Tuch um den Kopf bleibt's drinnen. Dann wird mir ganz schwindlig."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "purge",
+        "reveal",
+        "lure"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Kunigunde trägt zwei kleine Säckchen am Haubenband. Den Inhalt kippt sie morgens zu den Hühnern. Die schütteln sich."
+    },
+    "outcomes": {
+      "calm": "Der Schluckauf legt sich. Nach einem langen Schlaf findet Kunigunde zwei zierliche Gänge im Mehl auf dem Kissen.",
+      "purge": "Kunigunde niest bis zur Ladentür. Ein Mäuschen aus Mehl huscht über die Gasse und zerfällt am ersten Regentropfen.",
+      "reveal": "In der Ohrmuschel steckt ein Stückchen Ähre mit einem Loch wie bei einer Pfeife. Sie zieht es heraus. Der Sack in der Ecke pfeift zurück.",
+      "lure": "Ein Krümel vor dem Ohr lockt erst einen Schnurrbart heraus, dann eine Maus, weiß vor Mehl. Kunigunde hört endlich wieder, wie die zweite im Sack raschelt."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "ein-mundvoll-ja",
+    "domain": "body",
+    "ring": 0,
+    "symptoms": [
+      "Mein Kinn nickt, wenn einer was von mir will. Ich kann es mit beiden Händen nicht halten.",
+      "Ich sag nein, mein Kopf sagt ja. Jetzt hab ich drei Leuten denselben Laib versprochen.",
+      "Beim Verkaufen zieht's mir den Kopf herunter, sobald einer fragt, ob er's billiger kriegt."
+    ],
+    "details": [
+      "Der steife Kragen stammt aus der Truhe einer Magd. Sie hat gedient, bis sie grau war.",
+      "Wenn ich die Schnürung lockere, krieg ich wenigstens den Mund auf.",
+      "Gerlinde hat's als Erste gemerkt. Du solltest den Preis sehen, den ich für die Suppe zahl."
+    ],
+    "needs": {
+      "anyOf": [
+        "bind",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Kunigunde hängt ihre Preise ans Fenster und lässt niemanden mehr fragen. Auch dir schiebt sie nur die Tafel hin."
+    },
+    "outcomes": {
+      "bind": "Der Kopf hält still. Für jedes Ja muss Kunigunde jetzt den Knoten am Kragen antippen. Sie tut es selten und gern.",
+      "ward": "Die Bitte rutscht ihr ab wie Regen am Wachstuch. Gerlinde bietet ihr einen zweiten Teller an und ist ganz verdutzt, als Kunigunde erst überlegt.",
+      "reveal": "Ein blasser Daumen liegt hinten auf dem Genick. Kunigunde gibt ihm den Kragen mit. Der verbeugt sich noch einmal an der Tür."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "die-nase-im-lager",
+    "domain": "body",
+    "ring": 1,
+    "after": [
+      "der-fremde-geruch"
+    ],
+    "symptoms": [
+      "Seit mir die fremden Gerüche nachgelaufen sind, riech ich mich selber nur noch draußen bei den Köhlern.",
+      "Mein eigener Geruch geht spazieren. Gestern ist er mir vom Kohlenplatz her entgegengekommen.",
+      "Ich bin meiner Nase bis ans Tor nach. Draußen sitzt einer am Meiler und riecht nach mir, bis auf den Brandfleck am Ärmel."
+    ],
+    "details": [
+      "Der Köhler hat bei uns die Säcke geflickt. Er hat mich immer an der Krume im Haar erkannt.",
+      "Wenn der Köhler draußen hustet, schmeck ich hier in der Backstube den Ruß.",
+      "Ich hab ihm meinen alten Kittel gelassen. Damit er sich an was hält, hab ich gesagt. Eigentlich wollt ich, dass er bleibt."
+    ],
+    "needs": {
+      "anyOf": [
+        "bind",
+        "purify",
+        "lure"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "camp",
+      "name": "der kalte Kohlenplatz",
+      "nameTo": "zum kalten Kohlenplatz",
+      "nameAt": "am kalten Kohlenplatz",
+      "ring": 1,
+      "task": "find_person",
+      "goal": "Den Köhler im alten Backkittel zwischen den Meilern aufspüren und nach dem Geruch fragen.",
+      "directions": [
+        "Beim gespaltenen Backtrog hinter den letzten Höfen zweigt der Kohlweg ab.",
+        "Die schwarzen Fußstapfen führen bis zur Birke mit der angekohlten Rinde. Dahinter steht seine Hütte."
+      ],
+      "atDestination": "Im Kittel kauert ein alter Mann. Am Kragen schnuppert eine kleine Nase aus Ruß. Er hält sie zu und sagt ganz leise „Sie hat mich doch wiedergefunden.“"
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Kunigunde folgt der Spur über den Zaun. Der letzte warme Laib im Fenster riecht nach gelöschter Kohle.",
+      "gone": ["bewohner:kunigunde-pfister"]
+    },
+    "outcomes": {
+      "bind": "Die Nase zerfällt. Kunigunde riecht sich wieder und trägt dem Köhler von nun an Brot ans Tor. Den Weg findet er im Dunkeln.",
+      "purify": "Die Kohle fällt vom Kittel und riecht nur noch nach Holz. Kunigunde erkennt ihren eigenen Ärmel blind. Sie wäscht ihn trotzdem dreimal.",
+      "lure": "Mit jeder Krume auf dem Rückweg wird der vertraute Duft stärker. In der Backstube hängt er endlich wieder an Kunigunde. Hinter ihr steht der Köhler und bittet um das Endstück."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "der-falsche-puls",
+    "domain": "body",
+    "ring": 1,
+    "symptoms": [
+      "Ich fühl an jedem Kranken denselben Puls. Seit dem Besuch am Siechhof auch an der Tür.",
+      "Unter meinen Fingerspitzen schlägt es weiter, wenn ich längst losgelassen hab.",
+      "Ich hab den Puls einer Holzschale genommen. Zweiundsiebzig Schläge. Meiner geht schneller."
+    ],
+    "details": [
+      "Das erste Bett am Siechhof war noch warm. Ich hab in die Mulde gefasst.",
+      "Mit dem Ringfinger kann ich die Schläge unterscheiden. Der war geschient.",
+      "Den Mann im letzten Bett hab ich schon für tot erklärt. Dann ist er aufgestanden."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "calm",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Die Fingerspitzen bleiben trocken. Keine Flüssigkeit, auch kein Tropfen."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Agnes prüft den eigenen Puls, bis ihre Finger taub sind. Beim nächsten Verband braucht sie Kunigunde für den Knoten.",
+      "hurt": ["bewohner:agnes-ruoff"]
+    },
+    "outcomes": {
+      "sever": "Ein einziger Schlag fährt durch die Schale und spaltet sie. Agnes nimmt deinen Puls. Sie nennt die Zahl und sagt, du sollst dich setzen.",
+      "calm": "Der fremde Schlag wird langsam genug, dass Agnes dazwischen fühlen kann. Den Takt klopft sie beim Untersuchen mit dem Fuß mit.",
+      "ward": "Der Puls bleibt im Holz. Agnes trägt die Schale zum Siechhof zurück und stellt sie ans erste Bett, in Griffweite."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:agnes-ruoff"
+      ]
+    }
+  },
+  {
+    "id": "die-ellenlange-narbe",
+    "domain": "body",
+    "ring": 1,
+    "symptoms": [
+      "Meine Narbe ist seit dem Besuch am Flachshof eine Handbreit länger. Die alte am Ellenbogen.",
+      "Ich hab eine Naht am Arm, die bis zum Ärmelbund weiterläuft. Im Stoff. Mit demselben Garn.",
+      "Beim Ausziehen zieht mir der Rock am Ellenbogen. Haut und Leinen hängen an einem Faden."
+    ],
+    "details": [
+      "Am Flachshof hab ich einer Frau den Ärmel geflickt. Den Faden hab ich abgebissen.",
+      "Der Faden läuft nur weiter, wenn einer an der Spindel dreht.",
+      "Am Morgen war der zweite Ärmel an der Matratze fest. Ich musste ihn lassen."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "sever",
+        "reveal"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Das Garn quillt auf, sobald es nass wird. Gib mir was Trockenes."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Agnes schneidet sich aus dem Rock. Aus den Ärmeln näht sie zwei Beutel für Verbandszeug und schickt dich fort, als du den Knoten halten willst."
+    },
+    "outcomes": {
+      "mend": "Die Narbe schließt sich am alten Ende. Auf dem Ärmel bleibt ein feiner roter Strich. Agnes misst damit Verbände ab.",
+      "sever": "Der Rock fällt ab und steht von allein neben dem Bett. Agnes legt ihn hin, bevor sie sich selber schlafen legt.",
+      "reveal": "Im Faden läuft eine winzige Spindel mit. Agnes hebt sie mit der Pinzette heraus. Auf ihrer Handfläche spinnt sie noch eine Elle Haut."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:agnes-ruoff"
+      ]
+    }
+  },
+  {
+    "id": "der-singende-zahn",
+    "domain": "body",
+    "ring": 2,
+    "symptoms": [
+      "Mein Backenzahn gibt einen Ton, wenn in der Höhle am Moor ein Tropfen fällt.",
+      "Ich kann den Mund nicht mehr schließen. Dann summt mir der Zahn bis ins Auge.",
+      "Seit ich aus dem Kalkloch zurück bin, schwingt mein ganzer Kiefer. Immer im Takt der Tropfen."
+    ],
+    "details": [
+      "Vor Jahren hab ich im Kalkloch einen Zahn in die Wand gedrückt. Meinen eigenen.",
+      "Leg ich die Zunge auf die alte Lücke, wird der Ton dumpf.",
+      "Am Eingang liegt ein Kiefer im Stein. Dieselbe Lücke wie bei mir."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "sever",
+        "mend"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Trocken anwenden. Schon ein Schluck Wasser macht den Ton unerträglich."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "cave",
+      "name": "das Kalkloch am Moor",
+      "nameTo": "zum Kalkloch am Moor",
+      "nameAt": "im Kalkloch am Moor",
+      "ring": 2,
+      "task": "retrieve_object",
+      "goal": "Agnes’ alten Zahn aus der weichen Kalkwand hinter dem Eingang lösen.",
+      "directions": [
+        "Am bleichen Schilfgürtel steht ein Kalkofen, halb eingesunken.",
+        "An seiner Rückseite führt eine Rinne zum Loch. Steig über die weiße Schaufel."
+      ],
+      "atDestination": "In der Wand sitzen Zähne in langen Reihen. Beim Auftreffen eines Tropfens öffnen sich die Reihen wie Lippen. In einer Lücke klemmt ein einzelner Zahn verkehrt herum, die Wurzel nach vorn."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Der Backenzahn springt quer durch. Agnes legt die beiden Hälften auf die Fensterbank. Beim nächsten Tropfen springt das Glas.",
+      "hurt": ["bewohner:agnes-ruoff"]
+    },
+    "outcomes": {
+      "silence": "Die Höhle tropft geräuschlos. Agnes beißt in einen Apfel. Sie hat nicht gemerkt, wie laut sie seit Tagen gesprochen hat.",
+      "sever": "Die Wurzel löst sich vom Kalk. Der Zahn in Agnes’ Mund steht still. Der alte in deiner Tasche vibriert, bis du ihn ablegst.",
+      "mend": "Die Lücke schließt sich um den alten Zahn. Agnes zählt nach. Einer zu viel. Sie lässt ihn vorerst drin."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:agnes-ruoff"
+      ]
+    }
+  },
+  {
+    "id": "der-karren-im-kreuz",
+    "domain": "body",
+    "ring": 2,
+    "symptoms": [
+      "Über meinen Rücken fährt der Mehlkarren aus dem Moor. Ich spür jedes Schlagloch.",
+      "Kippt der Wagen bei den versunkenen Höfen in eine Spurrille, knickt mir hier vorm Ofen der Rücken ein.",
+      "Ich hab zwei Radspuren am Rücken. Man sieht sogar, wo der Fuhrmann drüben gewendet hat."
+    ],
+    "details": [
+      "Der Fuhrmann hat mich gewarnt. Ich hab ihm den Riemen trotzdem abgenommen und den Sack selber getragen.",
+      "Auf dem Pflaster tut's weniger weh als auf den Bohlen.",
+      "Rück ich den Mehlsack vom Brett auf den Boden, steht der Karren still."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "anchor",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "weight",
+        "clues": [
+          "Nichts, was mir noch mehr auflädt. Einen Sack schaff ich grad."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Die Achse bricht im Moor. Kunigunde liegt zwischen zwei Säcken. Beim Aufrichten knackt es in ihrem Kreuz, und weißer Staub fällt von der Decke.",
+      "hurt": ["bewohner:kunigunde-pfister"]
+    },
+    "outcomes": {
+      "mend": "Die Radspuren wachsen zu. Draußen rollt der Karren auf einer neuen Achse. Bei jedem Umlauf kitzelt es Kunigunde unter dem linken Schulterblatt.",
+      "anchor": "Mitten in der Spur sitzt der Karren fest. Kunigunde kann aufrecht gehen. Jetzt muss sie das Mehl Sack um Sack vom Tor holen.",
+      "ward": "Die Räder laufen seitlich an Kunigunde vorbei. Auf ihrem Backbrett sind jetzt zwei Rillen, in denen sich der Teig von selber länglich rollt."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "die-haut-vom-badhaus",
+    "domain": "body",
+    "ring": 2,
+    "symptoms": [
+      "Seit ich die Bank vom alten Badhaus angefasst hab, zieh ich mir abends eine fremde Haut vom Arm.",
+      "Unter meiner Manschette wächst eine Tätowierung. Ein Anker. Ich weiß, wer den getragen hat.",
+      "Meine rechte Hand schält sich. Die abgezogene Hand hat Schwielen vom Rudern, meine nicht."
+    ],
+    "details": [
+      "Der Bader hat für jeden Gast einen Haken eingeschlagen. Der vom Fährmann ist leer.",
+      "Die zweite Haut schwitzt, wenn ich am Kahn vorbeigeh.",
+      "Ich hab ein Stück aufgehoben. Es zeigt mit dem Finger zum Badhaus."
+    ],
+    "needs": {
+      "anyOf": [
+        "purge",
+        "bind",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Auf der Bank war noch Badewasser. Das hat genügt. Diesmal trocken."
+        ]
+      }
+    ],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Am Tor steht ein nackter Arm ohne Mann. Agnes gibt ihm den Ärmel. Er winkt und geht auf den Fingern zum Kahn."
+    },
+    "outcomes": {
+      "purge": "Ein ganzer Handschuh gleitet ab und greift ins Leere. Agnes stopft ihn mit Stroh aus. Wendelin gibt ihm im Vorbeigehen die Hand.",
+      "bind": "Die zweite Haut bleibt an einem Handtuch hängen. Agnes rollt es ein und schreibt den Namen des Fährmanns drauf. Abholen muss er es selbst.",
+      "reveal": "Unter der Haut steckt ein winziger Holzsplitter mit der Nummer eines Kleiderhakens. Agnes zieht ihn heraus. Aus dem Anker wird ein Punkt."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:agnes-ruoff"
+      ]
+    }
+  },
+  {
+    "id": "die-hand-am-schwur",
+    "domain": "body",
+    "ring": 3,
+    "symptoms": [
+      "Meine Rechte steht seit dem Eid vor Gericht in der Luft. Leg ich mich hin, zeigt sie zum stillen Dorf.",
+      "Ich krieg die Schwurfinger nicht auseinander. Die anderen drei arbeiten weiter, auch im Schlaf.",
+      "Ich hab vor dem Richter die Hand gehoben. Er hat die Sitzung vertagt. Mein Arm wartet seitdem."
+    ],
+    "details": [
+      "Neben dem Gericht steht ein steinerner Arm. Eine alte Binde von mir hängt dran.",
+      "Am Handgelenk zeichnet sich der Knoten ab, obwohl die Binde draußen ist.",
+      "Ich hab geschworen, dass alle liegen geblieben sind, die ich für tot erklärt hab. Einer von denen hat im Saal gehustet."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "mend",
+        "ward"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Die Binde muss trocken bleiben. Nichts Flüssiges auf die Hand."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "shrine",
+      "name": "der Schwurstein",
+      "nameTo": "zum Schwurstein",
+      "nameAt": "am Schwurstein",
+      "ring": 3,
+      "task": "fetch_material",
+      "materialTag": "ash",
+      "goal": "Aus der Mulde unter dem steinernen Arm etwas Asche der verbrannten Eidesformeln mitnehmen.",
+      "directions": [
+        "Hinter dem Gericht am Wasserbecken vorbei. Im Becken liegt eine leere Robe.",
+        "Der Weg endet an einem Sockel mit fünf Furchen. Der Arm ragt knapp über den Flieder."
+      ],
+      "atDestination": "Der Stein fühlt deinen Puls. In der Mulde kräuseln sich verkohlte Blätter. Ein Mundabdruck in der Asche bewegt sich und spricht den Eid mit einer Änderung. Er sagt deinen Namen."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Der Arm geht voraus. Agnes folgt ihm steif durch das Tor. Am nächsten Tag hat der steinerne Arm draußen eine zweite Hand, die ihm den Puls nimmt.",
+      "gone": ["bewohner:agnes-ruoff"]
+    },
+    "outcomes": {
+      "sever": "Die Binde springt auf, Agnes senkt die Hand. Der Eid läuft draußen zu Ende. Zum Schluss hustet wieder einer.",
+      "mend": "Die Finger werden einzeln beweglich. Agnes prüft jeden am eigenen Handgelenk. Am letzten fühlt sie unter der Haut einen harten Knoten.",
+      "ward": "Der Ruf des Gerichts erreicht nur noch die Binde. Agnes kann den Arm senken. Sie wickelt die Asche in ein Tuch und stellt es aufrecht ins Regal."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:agnes-ruoff"
+      ]
+    }
+  },
+  {
+    "id": "der-abzug",
+    "domain": "body",
+    "ring": 3,
+    "symptoms": [
+      "Mir haben sie vor Gericht einen Zoll abgezogen. Ich hab gedacht, vom Stoff. Jetzt komm ich nicht mehr ans oberste Brett.",
+      "Ich bin seit dem Spruch jeden Morgen einen Daumen kleiner. Mein Kleid schleift schon in der Asche.",
+      "Mein Kopf passt unter den Backschieber, ohne Bücken. Der Richter sagt, es fehlen noch zwei Zoll."
+    ],
+    "details": [
+      "Auf der Messlatte sitzt der Strich im Holz. Wenn ich ihn anseh, rutscht er ein Stück tiefer.",
+      "Der Schemel vorm Ofen wächst im selben Maß.",
+      "Ich hab beim Abwiegen den Daumen auf die Waage gelegt. Für die Alten. Damit's ein bissel mehr wird."
+    ],
+    "needs": {
+      "anyOf": [
+        "anchor",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Kunigunde muss auf den Schemel steigen. Als der wieder wächst, rutscht sie ab und verstaucht sich beide Handgelenke. Das Brot bleibt im Ofen.",
+      "hurt": ["bewohner:kunigunde-pfister"]
+    },
+    "outcomes": {
+      "anchor": "Der Strich hält. Kunigunde sägt den Schemel zurecht. Die abgesägten Stücke setzt sie jeden Morgen probeweise unter die Schuhe.",
+      "reveal": "Die Messlatte trägt auf der Rückseite ihr richtiges Maß. Kunigunde stellt sich daran und streckt sich. Dem Schreiber reicht sie jetzt bis über den Hut.",
+      "ward": "Der Abzug trifft nur noch die Schürze. Kunigunde holt sie unter dem Tisch hervor und bindet sie einer Puppe um."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 6
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  },
+  {
+    "id": "ein-spatenstich-kuerzer",
+    "domain": "body",
+    "ring": 2,
+    "symptoms": [
+      "Eine große Frau war ich. Mit jedem Grab werd ich um einen Spatenstich kürzer. Der Rock schleift schon.",
+      "Zeitlebens hat mir die Schaufel bis zur Brust gereicht. Heut reicht sie mir ans Kinn, und die Schaufel ist dieselbe.",
+      "Was ich aushebe, das fehlt mir hinterher. Miss nach, am Türstock ist ein Strich vom letzten Monat. Bis an den komm ich nimmer."
+    ],
+    "details": [
+      "Der Knochen wird nicht dünner. Er wird weniger. Die Ruoff hat's befühlt und dann die Hände gewaschen.",
+      "In dem Grab von gestern lag der Tote höher, als ich gegraben hab. Unter ihm war es aufgefüllt. Mit mir, wenn du mich fragst.",
+      "Wenn ich zuschaufle, wird's um ein Haar besser. Aber die Leute sterben halt schneller, als ich zuschaufeln kann."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "anchor",
+        "sever",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "bone",
+        "clues": [
+          "Nichts mit Knochen. Davon hatte ich mehr als genug, und wo die herkamen, will ich dann wissen."
+        ]
+      }
+    ],
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Salome reicht nicht mehr aus der Grube heraus. Sie gräbt jetzt im Sitzen und lässt sich abends herausheben. Leicht war sie zu tragen.",
+      "hurt": ["bewohner:salome-gruber"]
+    },
+    "outcomes": {
+      "mend": "Salome steht am Morgen wieder am Strich im Türstock, einen Finger darüber. Unten am Friedhof haben sich drei Hügel gesetzt.",
+      "anchor": "Sie wird nicht mehr kürzer. Sie wird nur beim Graben so schwer, dass der Boden ihr entgegenkommt. Das spart Arbeit.",
+      "sever": "Was in den Gräbern liegt, gehört jetzt den Gräbern. Salome näht den Rock um und vermisst die obersten Regalbretter.",
+      "ward": "Die Erde nimmt nur noch Erde. Beim ersten Stich zuckt sie zurück, dann hält sie still. Salome entschuldigt sich seither, bevor sie anfängt."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:salome-gruber"
+      ]
+    }
+  }
+]

@@ -1,0 +1,25 @@
+# rah_sprechblase 24x24
+...FFFFFFFFFFFFFFFFFF...
+..FddddddddddddddddddF..
+.FddddddddddddddddddddF.
+FddddddddddddddddddddddF
+FddddddddddddddddddddddF
+FddddddddddddddddddddddF
+FddddddddddddddddddddddF
+FddddddddddddddddddddddF
+FddddddddddddddddddddddF
+FddddddddddddddddddddddF
+FddddddddddddddddddddddF
+FddddddddddddddddddddddF
+FddddddddddddddddddddddF
+FddddddddddddddddddddddF
+FddddddddddddddddddddddF
+FddddddddddddddddddddddF
+FddddddddddddddddddddddF
+FddddddddddddddddddddddF
+FddddddddddddddddddddddF
+FddddddddddddddddddddddF
+FddddddddddddddddddddddF
+.FddddddddddddddddddddF.
+..FddddddddddddddddddF..
+...FFFFFFFFFFFFFFFFFF...

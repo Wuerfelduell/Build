@@ -1,0 +1,204 @@
+Datei	Größe	Beschreibung
+ves_clay.png	16x16	Tonschale leer
+ves_clay_voll.png	16x16	Tonschale gefüllt
+ves_iron.png	16x16	Eisentopf leer
+ves_iron_voll.png	16x16	Eisentopf gefüllt
+ves_glass.png	16x16	Glaskolben leer
+ves_glass_voll.png	16x16	Glaskolben gefüllt
+ves_bone.png	16x16	Knochenbecher leer
+ves_bone_voll.png	16x16	Knochenbecher gefüllt
+ves_copper.png	16x16	Kupferkessel leer
+ves_copper_voll.png	16x16	Kupferkessel gefüllt
+ves_silver.png	16x16	Silberschale leer
+ves_silver_voll.png	16x16	Silberschale gefüllt
+ves_pewter.png	16x16	Zinnkrug leer
+ves_pewter_voll.png	16x16	Zinnkrug gefüllt
+ves_horn.png	16x16	Trinkhorn leer
+ves_horn_voll.png	16x16	Trinkhorn gefüllt
+ves_stone.png	16x16	Steinmörserschale leer
+ves_stone_voll.png	16x16	Steinmörserschale gefüllt
+ves_amber.png	16x16	Bernsteinphiole leer
+ves_amber_voll.png	16x16	Bernsteinphiole gefüllt
+ves_blackglass.png	16x16	Schwarzglasflasche leer
+ves_blackglass_voll.png	16x16	Schwarzglasflasche gefüllt
+ves_wood.png	16x16	Holzschale leer
+ves_wood_voll.png	16x16	Holzschale gefüllt
+ins_COLOUR.png	16x16	Rauchglas
+ins_COLOUR_fein.png	16x16	Rauchglas mit Messing und Skala
+ins_GLOW.png	16x16	Lichtmesser
+ins_GLOW_fein.png	16x16	Lichtmesser mit Messing und Skala
+ins_SOUND.png	16x16	Stimmgabel
+ins_SOUND_fein.png	16x16	Stimmgabel mit Messing und Skala
+ins_SMELL.png	16x16	Riechsalzdose
+ins_SMELL_fein.png	16x16	Riechsalzdose mit Messing und Skala
+ins_HEAT.png	16x16	Quecksilberthermometer
+ins_HEAT_fein.png	16x16	Quecksilberthermometer mit Messing und Skala
+ins_TEXTURE.png	16x16	Feinwaage
+ins_TEXTURE_fein.png	16x16	Feinwaage mit Messing und Skala
+ins_MOTION.png	16x16	Senklot
+ins_MOTION_fein.png	16x16	Senklot mit Messing und Skala
+ins_SHADOW.png	16x16	Schattenuhr
+ins_SHADOW_fein.png	16x16	Schattenuhr mit Messing und Skala
+proc_none.png	16x16	Hand mit Blatt
+proc_grind.png	16x16	Mörser mit Stößel
+proc_burn.png	16x16	Zange über Flamme
+proc_steep.png	16x16	Schale mit Kraut im Wasser
+proc_distil.png	16x16	Destillierkolben mit Tropfen
+proc_freeze.png	16x16	Eiskristall auf Schale
+proc_bury.png	16x16	Spaten im Erdhügel
+proc_moonlight.png	16x16	Schale unter Mondsichel
+heat_none.png	16x16	Kalte Feuerstelle
+heat_low.png	16x16	Kleine Flamme
+heat_high.png	16x16	Hohe Flamme
+form_tincture_1.png	16x16	Tinktur, Stärke 1
+form_tincture_2.png	16x16	Tinktur, Stärke 2
+form_tincture_3.png	16x16	Tinktur, Stärke 3
+form_tincture_4.png	16x16	Tinktur, Stärke 4
+form_tincture_5.png	16x16	Tinktur, Stärke 5
+form_powder_1.png	16x16	Pulver, Stärke 1
+form_powder_2.png	16x16	Pulver, Stärke 2
+form_powder_3.png	16x16	Pulver, Stärke 3
+form_powder_4.png	16x16	Pulver, Stärke 4
+form_powder_5.png	16x16	Pulver, Stärke 5
+form_salve_1.png	16x16	Salbe, Stärke 1
+form_salve_2.png	16x16	Salbe, Stärke 2
+form_salve_3.png	16x16	Salbe, Stärke 3
+form_salve_4.png	16x16	Salbe, Stärke 4
+form_salve_5.png	16x16	Salbe, Stärke 5
+form_smoke_1.png	16x16	Rauchkugel, Stärke 1
+form_smoke_2.png	16x16	Rauchkugel, Stärke 2
+form_smoke_3.png	16x16	Rauchkugel, Stärke 3
+form_smoke_4.png	16x16	Rauchkugel, Stärke 4
+form_smoke_5.png	16x16	Rauchkugel, Stärke 5
+form_ward_object_1.png	16x16	Bannding, Stärke 1
+form_ward_object_2.png	16x16	Bannding, Stärke 2
+form_ward_object_3.png	16x16	Bannding, Stärke 3
+form_ward_object_4.png	16x16	Bannding, Stärke 4
+form_ward_object_5.png	16x16	Bannding, Stärke 5
+eff_purify.png	16x16	Läuternder Tropfen
+eff_bind.png	16x16	Geknoteter Faden
+eff_reveal.png	16x16	Offenes Auge
+eff_calm.png	16x16	Ruhiges Wasser
+eff_mend.png	16x16	Vernähter Riss
+eff_repel.png	16x16	Abwehrende Hand
+eff_preserve.png	16x16	Blatt im Kristall
+eff_lure.png	16x16	Köder am Haken
+eff_anchor.png	16x16	Anker
+eff_open.png	16x16	Offener Bügel
+eff_seal.png	16x16	Wachssiegel
+eff_purge.png	16x16	Ausstoßen
+eff_forget.png	16x16	Verblassendes Profil
+eff_quicken.png	16x16	Keim mit Pfeil
+eff_silence.png	16x16	Durchgestrichene Glocke
+eff_ward.png	16x16	Bannzeichen
+eff_sever.png	16x16	Getrennter Faden
+dmg_HEAT_neg.png	16x16	Reif
+dmg_HEAT_pos.png	16x16	Glut
+dmg_WEIGHT_neg.png	16x16	Leichte
+dmg_WEIGHT_pos.png	16x16	Last
+dmg_MEMORY_neg.png	16x16	Leere
+dmg_MEMORY_pos.png	16x16	Spur
+dmg_HUNGER_neg.png	16x16	Fülle
+dmg_HUNGER_pos.png	16x16	Sog
+dmg_ECHO_neg.png	16x16	Stille
+dmg_ECHO_pos.png	16x16	Nachhall
+dmg_LIGHT_neg.png	16x16	Schatten
+dmg_LIGHT_pos.png	16x16	Schein
+dmg_ROT_neg.png	16x16	Bestand
+dmg_ROT_pos.png	16x16	Verfall
+dmg_TIDE_neg.png	16x16	Dürre
+dmg_TIDE_pos.png	16x16	Flut
+dmg_BLOOD_neg.png	16x16	Ferne
+dmg_BLOOD_pos.png	16x16	Puls
+dmg_DREAM_neg.png	16x16	Wachheit
+dmg_DREAM_pos.png	16x16	Traum
+dmg_BONE_neg.png	16x16	Biegung
+dmg_BONE_pos.png	16x16	Härte
+dmg_THRESHOLD_neg.png	16x16	Riegel
+dmg_THRESHOLD_pos.png	16x16	Tor
+qst_kaestchen.png	16x16	Agnes’ verschlossenes Kästchen
+qst_liste.png	16x16	Liste von der Küchentür
+qst_gerichtssiegel.png	16x16	Stempel des Gerichts
+qst_kiste.png	16x16	Kiste vom grünen Wagen
+qst_ruder.png	16x16	Wendelins Ruder
+qst_glocke.png	16x16	Glocke aus dem Brunnen
+qst_sarg.png	16x16	Leerer Sarg
+qst_knoten.png	16x16	Zwölfter Knoten
+qst_handschuh.png	16x16	Aufgerissener Handschuh
+qst_knochen.png	16x16	Knochen aus der Laterne
+qst_lampe.png	16x16	Vierzehnte Öllampe
+qst_nagel.png	16x16	Krummer Türnagel
+qst_tuer.png	16x16	Riegel der Kammertür
+qst_bank.png	16x16	Hintere Bank
+qst_kreuz.png	16x16	Altes Grabkreuz
+qst_aehre.png	16x16	Nach innen keimendes Korn
+qst_ruebe.png	16x16	Rübe mit Zähnen
+qst_muehlrad.png	16x16	Mühlrad
+qst_beil.png	16x16	Beil vom Holzschlag
+qst_lehm.png	16x16	Lehm der alten Kate
+qst_ziegenfell.png	16x16	Trockenes Ziegenfell
+qst_halsband.png	16x16	Weideglocke am Band
+qst_abschrift.png	16x16	Zweite Abschrift
+qst_gewicht.png	16x16	Leeres Waaggewicht
+qst_regal.png	16x16	Oberstes Regalbrett
+qst_ofen.png	16x16	Kalte Ofenklappe
+qst_fass.png	16x16	Singendes Fass
+qst_eimer.png	16x16	Brunneneimer
+qst_wagenrad.png	16x16	Rad des grünen Wagens
+qst_eisen.png	16x16	Brunnenbeschlag
+qst_schuh.png	16x16	Verlorener Kinderschuh
+qst_tuch.png	16x16	Geflicktes Tuch
+qst_ring.png	16x16	Abgetragener Ehering
+qst_kamm.png	16x16	Kamm mit Zahnlücke
+qst_puppe.png	16x16	Alte Stoffpuppe
+qst_loeffel.png	16x16	Abgewetzter Löffel
+qst_flaschenpost.png	16x16	Verkorkte Flaschenpost
+qst_kerze.png	16x16	Heruntergebrannte Kerze
+qst_fingerhut.png	16x16	Verbeulter Fingerhut
+qst_nadel.png	16x16	Nadel mit Faden
+qst_garn.png	16x16	Dunkle Garnrolle
+qst_brief.png	16x16	Ungeöffneter Brief
+qst_feder.png	16x16	Abgeknickte Schreibfeder
+qst_brett.png	16x16	Lose Moorbohle
+qst_seil.png	16x16	Nasses Hanfseil
+qst_hufeisen.png	16x16	Altes Hufeisen
+qst_korb.png	16x16	Geflochtener Korb
+qst_netz.png	16x16	Zerrissenes Netz
+qst_hammer.png	16x16	Schusterhammer
+qst_schere.png	16x16	Schneiderschere
+qst_pfeife.png	16x16	Tonpfeife
+qst_medaillon.png	16x16	Medaillon der Vermissten
+qst_kelle.png	16x16	Abgegriffene Schöpfkelle
+qst_sandglas.png	16x16	Stehendes Stundenglas
+lan_aus.png	16x16	Erloschene Laterne
+lan_an.png	16x16	Brennende Laterne
+lan_kalt.png	16x16	Kalte Laterne
+lan_bann.png	16x16	Geschützte Laterne
+coin_kupfer.png	16x16	Kupfermünze
+coin_silber.png	16x16	Silbermünze
+coin_gold.png	16x16	Goldmünze
+coin_stapel.png	16x16	Münzstapel
+coin_beutel.png	16x16	Münzbeutel
+key_eisen.png	16x16	Eisenschlüssel
+key_messing.png	16x16	Messingschlüssel
+key_schrein.png	16x16	Schreinsschlüssel
+key_bund.png	16x16	Schlüsselbund
+book_notizbuch.png	16x16	Notizbuch
+book_anliegen.png	16x16	Anliegenbuch
+book_inventar.png	16x16	Vorratsbuch
+book_protokoll.png	16x16	Protokoll
+book_lehrbuch.png	16x16	Aufgeschlagenes Lehrbuch
+frag_01.png	16x16	Fragment am Hof
+frag_02.png	16x16	Fragment am Moor
+frag_03.png	16x16	Fragment im Nebel
+frag_04.png	16x16	Fragment an der Grenze
+item_docht.png	16x16	Gezwirnter Docht
+item_lampenoel.png	16x16	Lampenöl
+item_zunder.png	16x16	Zunderkästchen
+item_feuerstein.png	16x16	Feuerstein
+item_wachs.png	16x16	Siegelwachs
+item_tinte.png	16x16	Tintenfass
+item_karte.png	16x16	Gefaltete Karte
+item_kompass.png	16x16	Kompass
+item_schloss.png	16x16	Vorhängeschloss
+item_beutel.png	16x16	Leinenbeutel

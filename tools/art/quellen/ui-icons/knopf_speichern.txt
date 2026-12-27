@@ -1,0 +1,17 @@
+# knopf_speichern 16x16
+................
+..kkkkkkkkkkkk..
+..kwFmmggggmmk..
+..kwFmmggggmmk..
+..kwFmmggggmmk..
+..kwFmmggggmmk..
+..kwFmmggggmmk..
+..kwFmmgmmgmmk..
+..kwFmmmmmmmmk..
+..kwFmmmmmmmmk..
+..kwFmmmmmmmmk..
+..kwFFFFFFFFFk..
+..kFwwwwwwwwwk..
+..kFFFFFFFFFFk..
+..kkkkkkkkkkkk..
+................

@@ -1,0 +1,17 @@
+# ui_notizbuch 16x16
+................
+................
+...........kkkk.
+..kkkkkk..kkOOk.
+.kkwwwwkkkkOOOk.
+.kwwwwwFFkOOkkk.
+.kwwwwwFFOOkwwk.
+.kwwwwwFOOkwwwk.
+.kwwwwwFOkwwwwk.
+.kwwwwwFFwwwwwk.
+.kwwwwwFFwwwwwk.
+.kFFFFwFFwFFFFk.
+.kkkkkFFFFkkkkk.
+.....kkkkkk.....
+................
+................

@@ -1,0 +1,9 @@
+# balken_gift_links 4x8
+..vl
+.vvv
+vnnn
+vnnn
+vnnn
+vnnn
+.vdd
+..vl

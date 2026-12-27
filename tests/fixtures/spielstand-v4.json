@@ -1,0 +1,3538 @@
+{
+  "saveVersion": 4,
+  "seed": "ANLIEGEN-0",
+  "world": {
+    "seed": "ANLIEGEN-0",
+    "version": 9,
+    "axes": [
+      {
+        "index": 0,
+        "archetype": "LIGHT",
+        "poles": [
+          "Dämmer",
+          "Helle"
+        ],
+        "channel": "GLOW",
+        "wakesAtRing": 0
+      },
+      {
+        "index": 1,
+        "archetype": "ECHO",
+        "poles": [
+          "Taubheit",
+          "Klang"
+        ],
+        "channel": "HEAT",
+        "wakesAtRing": 0
+      },
+      {
+        "index": 2,
+        "archetype": "HUNGER",
+        "poles": [
+          "Leere",
+          "Schwere"
+        ],
+        "channel": "COLOUR",
+        "wakesAtRing": 0
+      },
+      {
+        "index": 3,
+        "archetype": "TIDE",
+        "poles": [
+          "Staub",
+          "Fluss"
+        ],
+        "channel": "SMELL",
+        "wakesAtRing": 1
+      },
+      {
+        "index": 4,
+        "archetype": "FOG",
+        "poles": [
+          "?",
+          "?"
+        ],
+        "channel": null,
+        "wakesAtRing": 4,
+        "hidden": true
+      }
+    ],
+    "materials": [
+      {
+        "id": "eisenspan",
+        "name": "Eisenspan",
+        "vec": [
+          0,
+          1,
+          -1,
+          0,
+          0
+        ],
+        "tags": [
+          "metal"
+        ],
+        "ring": 0,
+        "rarity": "common",
+        "source": "Schmiede"
+      },
+      {
+        "id": "knochenmehl",
+        "name": "Knochenmehl",
+        "vec": [
+          -2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tags": [
+          "bone"
+        ],
+        "ring": 0,
+        "rarity": "common",
+        "source": "Beinhaus",
+        "pure": true
+      },
+      {
+        "id": "lampenoel",
+        "name": "Lampenöl",
+        "vec": [
+          -2,
+          3,
+          -2,
+          0,
+          0
+        ],
+        "tags": [
+          "liquid",
+          "organic"
+        ],
+        "ring": 0,
+        "rarity": "common",
+        "source": "Krämer"
+      },
+      {
+        "id": "wiegenstroh",
+        "name": "Wiegenstroh",
+        "vec": [
+          -1,
+          2,
+          3,
+          0,
+          0
+        ],
+        "tags": [
+          "organic",
+          "hollow"
+        ],
+        "ring": 0,
+        "rarity": "common",
+        "source": "Hebammenkammer"
+      },
+      {
+        "id": "hopfen",
+        "name": "Hopfen",
+        "vec": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "tags": [
+          "organic",
+          "perishable"
+        ],
+        "ring": 0,
+        "rarity": "common",
+        "source": "Schänke",
+        "plant": true,
+        "pure": true
+      },
+      {
+        "id": "glockenbronze",
+        "name": "Glockenbronze",
+        "vec": [
+          3,
+          1,
+          2,
+          0,
+          0
+        ],
+        "tags": [
+          "metal",
+          "sacred"
+        ],
+        "ring": 0,
+        "rarity": "common",
+        "source": "Brunnengrund"
+      },
+      {
+        "id": "bilsenkraut",
+        "name": "Bilsenkraut",
+        "vec": [
+          -1,
+          3,
+          0,
+          0,
+          0
+        ],
+        "tags": [
+          "organic",
+          "perishable"
+        ],
+        "ring": 0,
+        "rarity": "common",
+        "source": "Wegrand",
+        "plant": true
+      },
+      {
+        "id": "kahnpech",
+        "name": "Kahnpech",
+        "vec": [
+          3,
+          -2,
+          0,
+          0,
+          0
+        ],
+        "tags": [
+          "liquid",
+          "ash"
+        ],
+        "ring": 0,
+        "rarity": "common",
+        "source": "Fährmannskahn"
+      },
+      {
+        "id": "grabkreide",
+        "name": "Grabkreide",
+        "vec": [
+          0,
+          -1,
+          0,
+          0,
+          0
+        ],
+        "tags": [
+          "bone"
+        ],
+        "ring": 0,
+        "rarity": "common",
+        "source": "Friedhof",
+        "pure": true
+      },
+      {
+        "id": "steinsalz",
+        "name": "Steinsalz",
+        "vec": [
+          3,
+          0,
+          -1,
+          0,
+          0
+        ],
+        "tags": [
+          "salt"
+        ],
+        "ring": 1,
+        "rarity": "uncommon",
+        "source": "Krämer"
+      },
+      {
+        "id": "bleicher-pilz",
+        "name": "Bleicher Pilz",
+        "vec": [
+          0,
+          2,
+          0,
+          0,
+          1
+        ],
+        "tags": [
+          "organic",
+          "fogtouched"
+        ],
+        "ring": 1,
+        "rarity": "uncommon",
+        "source": "Nebelrand",
+        "plant": true,
+        "pure": true
+      },
+      {
+        "id": "sauerteig",
+        "name": "Sauerteig",
+        "vec": [
+          0,
+          0,
+          0,
+          -1,
+          0
+        ],
+        "tags": [
+          "organic",
+          "living"
+        ],
+        "ring": 1,
+        "rarity": "uncommon",
+        "source": "Backstube",
+        "pure": true
+      },
+      {
+        "id": "nebelfaser",
+        "name": "Nebelfaser",
+        "vec": [
+          0,
+          0,
+          -2,
+          0,
+          -1
+        ],
+        "tags": [
+          "fogtouched",
+          "hollow"
+        ],
+        "ring": 1,
+        "rarity": "uncommon",
+        "source": "Nebel",
+        "pure": true
+      },
+      {
+        "id": "ziegenmilch",
+        "name": "Ziegenmilch",
+        "vec": [
+          -1,
+          1,
+          -2,
+          -2,
+          0
+        ],
+        "tags": [
+          "liquid",
+          "organic",
+          "perishable"
+        ],
+        "ring": 1,
+        "rarity": "uncommon",
+        "source": "Ziegenstall"
+      },
+      {
+        "id": "teer",
+        "name": "Teer",
+        "vec": [
+          -3,
+          0,
+          2,
+          0,
+          0
+        ],
+        "tags": [
+          "liquid",
+          "ash"
+        ],
+        "ring": 1,
+        "rarity": "uncommon",
+        "source": "Köhlerei"
+      },
+      {
+        "id": "augenmuenze",
+        "name": "Augenmünze",
+        "vec": [
+          0,
+          -2,
+          -3,
+          0,
+          1
+        ],
+        "tags": [
+          "metal",
+          "fogtouched"
+        ],
+        "ring": 1,
+        "rarity": "uncommon",
+        "source": "Nebel"
+      },
+      {
+        "id": "wermut",
+        "name": "Wermut",
+        "vec": [
+          -3,
+          0,
+          0,
+          2,
+          0
+        ],
+        "tags": [
+          "organic",
+          "perishable"
+        ],
+        "ring": 1,
+        "rarity": "uncommon",
+        "source": "Wegrand",
+        "plant": true
+      },
+      {
+        "id": "grabmoos",
+        "name": "Grabmoos",
+        "vec": [
+          2,
+          -1,
+          1,
+          0,
+          0
+        ],
+        "tags": [
+          "organic",
+          "living"
+        ],
+        "ring": 2,
+        "rarity": "uncommon",
+        "source": "Friedhof",
+        "plant": true
+      },
+      {
+        "id": "holunder",
+        "name": "Holunder",
+        "vec": [
+          0,
+          3,
+          -2,
+          0,
+          1
+        ],
+        "tags": [
+          "organic",
+          "sacred"
+        ],
+        "ring": 2,
+        "rarity": "uncommon",
+        "source": "Friedhof",
+        "plant": true
+      },
+      {
+        "id": "kupferdraht",
+        "name": "Kupferdraht",
+        "vec": [
+          1,
+          0,
+          -2,
+          0,
+          0
+        ],
+        "tags": [
+          "metal"
+        ],
+        "ring": 2,
+        "rarity": "uncommon",
+        "source": "Krämer"
+      },
+      {
+        "id": "vergessener-brief",
+        "name": "Vergessener Brief",
+        "vec": [
+          -2,
+          0,
+          1,
+          -3,
+          -2
+        ],
+        "tags": [
+          "organic",
+          "hollow",
+          "fogtouched"
+        ],
+        "ring": 2,
+        "rarity": "uncommon",
+        "source": "Verschluckte Häuser"
+      },
+      {
+        "id": "totenkerze",
+        "name": "Totenkerze",
+        "vec": [
+          -2,
+          0,
+          -3,
+          0,
+          2
+        ],
+        "tags": [
+          "organic",
+          "fogtouched",
+          "sacred"
+        ],
+        "ring": 2,
+        "rarity": "uncommon",
+        "source": "Ruine"
+      },
+      {
+        "id": "reifbeere",
+        "name": "Reifbeere",
+        "vec": [
+          0,
+          -3,
+          0,
+          0,
+          0
+        ],
+        "tags": [
+          "organic",
+          "perishable"
+        ],
+        "ring": 2,
+        "rarity": "uncommon",
+        "source": "Garten",
+        "plant": true,
+        "pure": true
+      },
+      {
+        "id": "sole",
+        "name": "Sole",
+        "vec": [
+          0,
+          1,
+          -1,
+          0,
+          0
+        ],
+        "tags": [
+          "salt",
+          "liquid"
+        ],
+        "ring": 2,
+        "rarity": "uncommon",
+        "source": "Brunnen"
+      },
+      {
+        "id": "mohnsaft",
+        "name": "Mohnsaft",
+        "vec": [
+          2,
+          0,
+          0,
+          -2,
+          0
+        ],
+        "tags": [
+          "liquid",
+          "organic"
+        ],
+        "ring": 2,
+        "rarity": "uncommon",
+        "source": "Garten",
+        "plant": true
+      },
+      {
+        "id": "fingernagel",
+        "name": "Fingernagel",
+        "vec": [
+          2,
+          0,
+          3,
+          2,
+          1
+        ],
+        "tags": [
+          "bone",
+          "fogtouched"
+        ],
+        "ring": 3,
+        "rarity": "rare",
+        "source": "Mehlsack"
+      },
+      {
+        "id": "eichengalle",
+        "name": "Eichengalle",
+        "vec": [
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tags": [
+          "organic",
+          "hollow"
+        ],
+        "ring": 3,
+        "rarity": "rare",
+        "source": "Wald",
+        "pure": true
+      },
+      {
+        "id": "rost",
+        "name": "Rost",
+        "vec": [
+          0,
+          1,
+          0,
+          0,
+          -1
+        ],
+        "tags": [
+          "metal"
+        ],
+        "ring": 3,
+        "rarity": "rare",
+        "source": "Schrott",
+        "pure": true
+      },
+      {
+        "id": "weihwasser",
+        "name": "Weihwasser",
+        "vec": [
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        "tags": [
+          "liquid",
+          "sacred"
+        ],
+        "ring": 3,
+        "rarity": "rare",
+        "source": "Kapelle"
+      },
+      {
+        "id": "moorwasser",
+        "name": "Moorwasser",
+        "vec": [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "tags": [
+          "liquid",
+          "organic"
+        ],
+        "ring": 3,
+        "rarity": "rare",
+        "source": "Moor",
+        "pure": true
+      },
+      {
+        "id": "gerichtstinte",
+        "name": "Gerichtstinte",
+        "vec": [
+          -3,
+          0,
+          -1,
+          -3,
+          0
+        ],
+        "tags": [
+          "liquid",
+          "ash",
+          "twin"
+        ],
+        "ring": 3,
+        "rarity": "rare",
+        "source": "Gerichtsschreiber"
+      }
+    ],
+    "vessels": [
+      "clay",
+      "iron",
+      "glass",
+      "bone",
+      "copper",
+      "pewter",
+      "stone",
+      "silver",
+      "amber"
+    ],
+    "laws": [
+      {
+        "id": "L1",
+        "template": "opposition",
+        "stage": "interact",
+        "priority": 0,
+        "params": {
+          "a": 1,
+          "b": 2
+        },
+        "ring": 0,
+        "school": "S0"
+      },
+      {
+        "id": "L2",
+        "template": "timeShift",
+        "stage": "environment",
+        "priority": 1,
+        "params": {
+          "phase": "dusk",
+          "axis": 1,
+          "delta": -1
+        },
+        "ring": 0,
+        "school": "S1"
+      },
+      {
+        "id": "L3",
+        "template": "timeGate",
+        "stage": "environment",
+        "priority": 2,
+        "params": {
+          "target": "law",
+          "law": "L1",
+          "axis": -1,
+          "phases": [
+            "day"
+          ]
+        },
+        "ring": 0,
+        "school": "S1"
+      },
+      {
+        "id": "L4",
+        "template": "timeShift",
+        "stage": "environment",
+        "priority": 3,
+        "params": {
+          "phase": "night",
+          "axis": 2,
+          "delta": -2
+        },
+        "ring": 0,
+        "school": "S1"
+      },
+      {
+        "id": "L5",
+        "template": "vesselAmplify",
+        "stage": "environment",
+        "priority": 4,
+        "params": {
+          "vessel": "pewter",
+          "axis": 2
+        },
+        "ring": 1,
+        "school": "S1"
+      },
+      {
+        "id": "L6",
+        "template": "fogCall",
+        "stage": "stability",
+        "priority": 5,
+        "params": {
+          "axis": 0,
+          "sign": -1,
+          "value": 3,
+          "phase": "night"
+        },
+        "ring": 1,
+        "school": "S3"
+      },
+      {
+        "id": "L7",
+        "template": "inhibitor",
+        "stage": "catalyse",
+        "priority": 6,
+        "params": {
+          "tag": "organic",
+          "axis": 2
+        },
+        "ring": 1,
+        "school": "S2"
+      },
+      {
+        "id": "L8",
+        "template": "doseCeiling",
+        "stage": "mix",
+        "priority": 7,
+        "params": {
+          "tag": "liquid",
+          "max": 1
+        },
+        "ring": 1,
+        "school": "S2"
+      },
+      {
+        "id": "L9",
+        "template": "dominance",
+        "stage": "interact",
+        "priority": 8,
+        "params": {},
+        "ring": 1,
+        "school": "S0"
+      },
+      {
+        "id": "L10",
+        "template": "crowding",
+        "stage": "mix",
+        "priority": 9,
+        "params": {
+          "n": 2
+        },
+        "ring": 2,
+        "school": "S2"
+      },
+      {
+        "id": "L11",
+        "template": "heatLaw",
+        "stage": "environment",
+        "priority": 10,
+        "params": {
+          "heat": "low",
+          "axis": 0,
+          "mode": "minus"
+        },
+        "ring": 2,
+        "school": "S1"
+      },
+      {
+        "id": "L12",
+        "template": "transmutation",
+        "stage": "interact",
+        "priority": 11,
+        "params": {
+          "a": 1,
+          "b": 3,
+          "tag": "salt"
+        },
+        "ring": 2,
+        "school": "S0"
+      },
+      {
+        "id": "L14",
+        "template": "fogCall",
+        "stage": "stability",
+        "priority": 13,
+        "params": {
+          "axis": 3,
+          "sign": -1,
+          "value": 3,
+          "phase": "night"
+        },
+        "ring": 2,
+        "school": "S3"
+      },
+      {
+        "id": "L16",
+        "template": "mirror",
+        "stage": "interact",
+        "priority": 15,
+        "params": {
+          "axis": 0
+        },
+        "ring": 3,
+        "school": "S0"
+      },
+      {
+        "id": "L17",
+        "template": "mirror",
+        "stage": "interact",
+        "priority": 16,
+        "params": {
+          "axis": 2
+        },
+        "ring": 3,
+        "school": "S0"
+      },
+      {
+        "id": "L18",
+        "template": "fogCall",
+        "stage": "stability",
+        "priority": 17,
+        "params": {
+          "axis": 1,
+          "sign": 1,
+          "value": 4,
+          "phase": "night"
+        },
+        "ring": 3,
+        "school": "S3"
+      }
+    ],
+    "effects": [
+      {
+        "effect": "ward",
+        "conds": [
+          {
+            "axis": 0,
+            "op": ">=",
+            "value": 2
+          }
+        ],
+        "precedence": 100,
+        "signText": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "ring": 0
+      },
+      {
+        "effect": "purify",
+        "conds": [
+          {
+            "axis": 1,
+            "op": ">=",
+            "value": 2
+          }
+        ],
+        "precedence": 1,
+        "signText": "die Flüssigkeit wird klar und kalt",
+        "ring": 0
+      },
+      {
+        "effect": "lure",
+        "conds": [
+          {
+            "axis": 2,
+            "op": ">=",
+            "value": 2
+          }
+        ],
+        "precedence": 2,
+        "signText": "du willst näher heran",
+        "ring": 0
+      },
+      {
+        "effect": "silence",
+        "conds": [
+          {
+            "axis": 1,
+            "op": "<=",
+            "value": -2
+          },
+          {
+            "axis": 2,
+            "op": "abs>=",
+            "value": 1
+          }
+        ],
+        "precedence": 4,
+        "signText": "die Werkstatt wird so still, dass es in den Ohren drückt",
+        "ring": 0
+      },
+      {
+        "effect": "repel",
+        "conds": [
+          {
+            "axis": 2,
+            "op": "<=",
+            "value": -2
+          }
+        ],
+        "precedence": 3,
+        "signText": "die Flamme der Kerze neigt sich weg",
+        "ring": 0
+      },
+      {
+        "effect": "calm",
+        "conds": [
+          {
+            "axis": 3,
+            "op": ">=",
+            "value": 2
+          },
+          {
+            "axis": 1,
+            "op": "<=",
+            "value": 0
+          }
+        ],
+        "precedence": 12,
+        "signText": "du atmest langsamer, ohne es zu wollen",
+        "ring": 1
+      },
+      {
+        "effect": "open",
+        "conds": [
+          {
+            "axis": 3,
+            "op": "<=",
+            "value": -2
+          },
+          {
+            "axis": 1,
+            "op": "abs>=",
+            "value": 1
+          }
+        ],
+        "precedence": 11,
+        "signText": "ein Luftzug, wo keiner sein kann",
+        "ring": 1
+      }
+    ],
+    "schools": [
+      {
+        "id": "S0",
+        "name": "Die Mondordnung"
+      },
+      {
+        "id": "S1",
+        "name": "Die Lehre vom Sog"
+      },
+      {
+        "id": "S2",
+        "name": "Die Gesetze der Asche"
+      },
+      {
+        "id": "S3",
+        "name": "Das Knochenbuch"
+      }
+    ],
+    "fog": {
+      "axis": 4,
+      "fronts": [
+        [
+          0,
+          -2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          -3,
+          2
+        ]
+      ]
+    },
+    "meta": {
+      "scores": {
+        "apprentice0": 42,
+        "scholar0": 54,
+        "apprentice": 42,
+        "scholar": 54,
+        "fool": -200,
+        "apprentice1": 129,
+        "scholar1": 84,
+        "apprentice2": 122,
+        "scholar2": 154,
+        "apprentice3": 116,
+        "scholar3": -200
+      },
+      "salts": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "checked": 3,
+      "removed": [
+        "L13",
+        "L15"
+      ],
+      "attempts": 1
+    }
+  },
+  "ring": 3,
+  "time": 2417.08333333333,
+  "coins": 14,
+  "stock": {
+    "eisenspan": 3,
+    "knochenmehl": 13,
+    "lampenoel": 15,
+    "wiegenstroh": 15,
+    "hopfen": 10,
+    "glockenbronze": 6,
+    "bilsenkraut": 8,
+    "kahnpech": 14,
+    "grabkreide": 15,
+    "bleicher-pilz": 2,
+    "wermut": 2,
+    "steinsalz": 9,
+    "sauerteig": 9,
+    "nebelfaser": 9,
+    "ziegenmilch": 9,
+    "teer": 9,
+    "augenmuenze": 9,
+    "grabmoos": 1,
+    "holunder": 1,
+    "reifbeere": 1,
+    "mohnsaft": 2,
+    "kupferdraht": 7,
+    "vergessener-brief": 7,
+    "totenkerze": 7,
+    "sole": 7,
+    "fingernagel": 5,
+    "eichengalle": 5,
+    "rost": 5,
+    "weihwasser": 5,
+    "moorwasser": 5,
+    "gerichtstinte": 2
+  },
+  "sources": {
+    "eisenspan": 3,
+    "knochenmehl": 3,
+    "lampenoel": 3,
+    "wiegenstroh": 3,
+    "glockenbronze": 3,
+    "kahnpech": 3,
+    "grabkreide": 3,
+    "steinsalz": 3,
+    "sauerteig": 3,
+    "nebelfaser": 3,
+    "ziegenmilch": 3,
+    "teer": 3,
+    "augenmuenze": 3,
+    "kupferdraht": 3,
+    "vergessener-brief": 3,
+    "totenkerze": 3,
+    "sole": 3,
+    "fingernagel": 3,
+    "eichengalle": 3,
+    "rost": 3,
+    "weihwasser": 3,
+    "moorwasser": 3,
+    "gerichtstinte": 3
+  },
+  "potions": [],
+  "facts": [
+    {
+      "id": 9,
+      "day": 1,
+      "exp": {
+        "steps": [
+          {
+            "material": "eisenspan",
+            "dose": 1,
+            "process": "none"
+          },
+          {
+            "material": "glockenbronze",
+            "dose": 1,
+            "process": "none"
+          }
+        ],
+        "vessel": "clay",
+        "heat": "none",
+        "probe": false,
+        "cond": {
+          "phase": "day",
+          "weather": "clear",
+          "moon": "new",
+          "fog": "thin"
+        }
+      },
+      "obs": {
+        "readings": [
+          {
+            "channel": "GLOW",
+            "bin": 2,
+            "sign": 1
+          },
+          {
+            "channel": "HEAT",
+            "bin": 1,
+            "sign": 1
+          },
+          {
+            "channel": "COLOUR",
+            "bin": 0,
+            "sign": 0,
+            "masked": true
+          }
+        ],
+        "effectSign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "effectName": null,
+        "potency": null,
+        "form": "Pulver",
+        "sideHints": [],
+        "warning": "die Tonschale knackt leise",
+        "backfire": null,
+        "signs": []
+      },
+      "key": "GLOW:2+,HEAT:1+,COLOUR:M|um das Gefäß bleibt ein klarer Kreis in der Luft||Pulver||W||",
+      "opts": {
+        "instruments": [],
+        "known": []
+      }
+    },
+    {
+      "id": 12,
+      "day": 1,
+      "exp": {
+        "steps": [
+          {
+            "material": "eisenspan",
+            "dose": 1,
+            "process": "none"
+          },
+          {
+            "material": "glockenbronze",
+            "dose": 1,
+            "process": "none"
+          }
+        ],
+        "vessel": "clay",
+        "heat": "none",
+        "probe": false,
+        "cond": {
+          "phase": "day",
+          "weather": "clear",
+          "moon": "new",
+          "fog": "thin"
+        }
+      },
+      "obs": {
+        "readings": [
+          {
+            "channel": "GLOW",
+            "bin": 2,
+            "sign": 1
+          },
+          {
+            "channel": "HEAT",
+            "bin": 1,
+            "sign": 1
+          },
+          {
+            "channel": "COLOUR",
+            "bin": 0,
+            "sign": 0,
+            "masked": true
+          }
+        ],
+        "effectSign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "effectName": null,
+        "potency": null,
+        "form": "Pulver",
+        "sideHints": [],
+        "warning": "die Tonschale knackt leise",
+        "backfire": null,
+        "signs": []
+      },
+      "key": "GLOW:2+,HEAT:1+,COLOUR:M|um das Gefäß bleibt ein klarer Kreis in der Luft||Pulver||W||",
+      "opts": {
+        "instruments": [],
+        "known": []
+      }
+    },
+    {
+      "id": 15,
+      "day": 1,
+      "exp": {
+        "steps": [
+          {
+            "material": "eisenspan",
+            "dose": 1,
+            "process": "none"
+          },
+          {
+            "material": "glockenbronze",
+            "dose": 1,
+            "process": "none"
+          }
+        ],
+        "vessel": "clay",
+        "heat": "none",
+        "probe": false,
+        "cond": {
+          "phase": "day",
+          "weather": "clear",
+          "moon": "new",
+          "fog": "thin"
+        }
+      },
+      "obs": {
+        "readings": [
+          {
+            "channel": "GLOW",
+            "bin": 2,
+            "sign": 1
+          },
+          {
+            "channel": "HEAT",
+            "bin": 1,
+            "sign": 1
+          },
+          {
+            "channel": "COLOUR",
+            "bin": 0,
+            "sign": 0,
+            "masked": true
+          }
+        ],
+        "effectSign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "effectName": null,
+        "potency": null,
+        "form": "Pulver",
+        "sideHints": [],
+        "warning": "die Tonschale knackt leise",
+        "backfire": null,
+        "signs": []
+      },
+      "key": "GLOW:2+,HEAT:1+,COLOUR:M|um das Gefäß bleibt ein klarer Kreis in der Luft||Pulver||W||",
+      "opts": {
+        "instruments": [],
+        "known": []
+      }
+    },
+    {
+      "id": 18,
+      "day": 1,
+      "exp": {
+        "steps": [
+          {
+            "material": "glockenbronze",
+            "dose": 1,
+            "process": "none"
+          }
+        ],
+        "vessel": "clay",
+        "heat": "none",
+        "probe": false,
+        "cond": {
+          "phase": "day",
+          "weather": "clear",
+          "moon": "new",
+          "fog": "thin"
+        }
+      },
+      "obs": {
+        "readings": [
+          {
+            "channel": "GLOW",
+            "bin": 2,
+            "sign": 1
+          },
+          {
+            "channel": "HEAT",
+            "bin": 0,
+            "sign": 0
+          },
+          {
+            "channel": "COLOUR",
+            "bin": 0,
+            "sign": 0,
+            "masked": true
+          }
+        ],
+        "effectSign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "effectName": null,
+        "potency": null,
+        "form": "Pulver",
+        "sideHints": [],
+        "warning": "die Tonschale knackt leise",
+        "backfire": null,
+        "signs": []
+      },
+      "key": "GLOW:2+,HEAT:0,COLOUR:M|um das Gefäß bleibt ein klarer Kreis in der Luft||Pulver||W||",
+      "opts": {
+        "instruments": [],
+        "known": []
+      }
+    },
+    {
+      "id": 23,
+      "day": 1,
+      "exp": {
+        "steps": [
+          {
+            "material": "eisenspan",
+            "dose": 3,
+            "process": "none"
+          }
+        ],
+        "vessel": "clay",
+        "heat": "none",
+        "probe": false,
+        "cond": {
+          "phase": "dusk",
+          "weather": "clear",
+          "moon": "new",
+          "fog": "thin"
+        }
+      },
+      "obs": {
+        "readings": [
+          {
+            "channel": "GLOW",
+            "bin": 0,
+            "sign": 0
+          },
+          {
+            "channel": "HEAT",
+            "bin": 1,
+            "sign": 1
+          },
+          {
+            "channel": "COLOUR",
+            "bin": 2,
+            "sign": -1
+          }
+        ],
+        "effectSign": "die Flamme der Kerze neigt sich weg",
+        "effectName": null,
+        "potency": null,
+        "form": "Pulver",
+        "sideHints": [],
+        "warning": "die Tonschale knackt leise",
+        "backfire": null,
+        "signs": []
+      },
+      "key": "GLOW:0,HEAT:1+,COLOUR:2-|die Flamme der Kerze neigt sich weg||Pulver||W||",
+      "opts": {
+        "instruments": [],
+        "known": [
+          "ward"
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "day": 1,
+      "exp": {
+        "steps": [
+          {
+            "material": "eisenspan",
+            "dose": 1,
+            "process": "none"
+          },
+          {
+            "material": "wiegenstroh",
+            "dose": 1,
+            "process": "none"
+          }
+        ],
+        "vessel": "clay",
+        "heat": "none",
+        "probe": false,
+        "cond": {
+          "phase": "night",
+          "weather": "clear",
+          "moon": "new",
+          "fog": "thin"
+        }
+      },
+      "obs": {
+        "readings": [
+          {
+            "channel": "GLOW",
+            "bin": 1,
+            "sign": -1
+          },
+          {
+            "channel": "HEAT",
+            "bin": 2,
+            "sign": 1
+          },
+          {
+            "channel": "COLOUR",
+            "bin": 0,
+            "sign": 0
+          }
+        ],
+        "effectSign": "die Flüssigkeit wird klar und kalt",
+        "effectName": null,
+        "potency": null,
+        "form": "Pulver",
+        "sideHints": [],
+        "warning": "die Tonschale knackt leise",
+        "backfire": null,
+        "signs": []
+      },
+      "key": "GLOW:1-,HEAT:2+,COLOUR:0|die Flüssigkeit wird klar und kalt||Pulver||W||",
+      "opts": {
+        "instruments": [],
+        "known": [
+          "ward",
+          "repel"
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "day": 2,
+      "exp": {
+        "steps": [
+          {
+            "material": "glockenbronze",
+            "dose": 1,
+            "process": "none"
+          },
+          {
+            "material": "eisenspan",
+            "dose": 1,
+            "process": "none"
+          }
+        ],
+        "vessel": "clay",
+        "heat": "none",
+        "probe": false,
+        "cond": {
+          "phase": "day",
+          "weather": "clear",
+          "moon": "new",
+          "fog": "thin"
+        }
+      },
+      "obs": {
+        "readings": [
+          {
+            "channel": "GLOW",
+            "bin": 2,
+            "sign": 1
+          },
+          {
+            "channel": "HEAT",
+            "bin": 0,
+            "sign": 0
+          },
+          {
+            "channel": "COLOUR",
+            "bin": 0,
+            "sign": 0,
+            "masked": true
+          },
+          {
+            "channel": "SMELL",
+            "bin": 0,
+            "sign": 0
+          }
+        ],
+        "effectSign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "effectName": "Bannen",
+        "potency": 2,
+        "form": "Pulver",
+        "sideHints": [],
+        "warning": null,
+        "backfire": null,
+        "signs": []
+      },
+      "key": "GLOW:2+,HEAT:0,COLOUR:M,SMELL:0|um das Gefäß bleibt ein klarer Kreis in der Luft|2|Pulver||||",
+      "opts": {
+        "instruments": [],
+        "known": [
+          "ward",
+          "repel",
+          "purify"
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "day": 2,
+      "exp": {
+        "steps": [
+          {
+            "material": "glockenbronze",
+            "dose": 1,
+            "process": "none"
+          },
+          {
+            "material": "eisenspan",
+            "dose": 1,
+            "process": "none"
+          }
+        ],
+        "vessel": "clay",
+        "heat": "none",
+        "probe": false,
+        "cond": {
+          "phase": "day",
+          "weather": "clear",
+          "moon": "new",
+          "fog": "thin"
+        }
+      },
+      "obs": {
+        "readings": [
+          {
+            "channel": "GLOW",
+            "bin": 2,
+            "sign": 1
+          },
+          {
+            "channel": "HEAT",
+            "bin": 0,
+            "sign": 0
+          },
+          {
+            "channel": "COLOUR",
+            "bin": 0,
+            "sign": 0,
+            "masked": true
+          },
+          {
+            "channel": "SMELL",
+            "bin": 0,
+            "sign": 0
+          }
+        ],
+        "effectSign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "effectName": "Bannen",
+        "potency": 2,
+        "form": "Pulver",
+        "sideHints": [],
+        "warning": null,
+        "backfire": null,
+        "signs": []
+      },
+      "key": "GLOW:2+,HEAT:0,COLOUR:M,SMELL:0|um das Gefäß bleibt ein klarer Kreis in der Luft|2|Pulver||||",
+      "opts": {
+        "instruments": [],
+        "known": [
+          "ward",
+          "repel",
+          "purify"
+        ]
+      }
+    },
+    {
+      "id": 43,
+      "day": 2,
+      "exp": {
+        "steps": [
+          {
+            "material": "glockenbronze",
+            "dose": 1,
+            "process": "none"
+          },
+          {
+            "material": "eisenspan",
+            "dose": 1,
+            "process": "none"
+          }
+        ],
+        "vessel": "clay",
+        "heat": "none",
+        "probe": false,
+        "cond": {
+          "phase": "day",
+          "weather": "clear",
+          "moon": "new",
+          "fog": "thin"
+        }
+      },
+      "obs": {
+        "readings": [
+          {
+            "channel": "GLOW",
+            "bin": 2,
+            "sign": 1
+          },
+          {
+            "channel": "HEAT",
+            "bin": 0,
+            "sign": 0
+          },
+          {
+            "channel": "COLOUR",
+            "bin": 0,
+            "sign": 0,
+            "masked": true
+          },
+          {
+            "channel": "SMELL",
+            "bin": 0,
+            "sign": 0
+          }
+        ],
+        "effectSign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "effectName": "Bannen",
+        "potency": 2,
+        "form": "Pulver",
+        "sideHints": [],
+        "warning": null,
+        "backfire": null,
+        "signs": []
+      },
+      "key": "GLOW:2+,HEAT:0,COLOUR:M,SMELL:0|um das Gefäß bleibt ein klarer Kreis in der Luft|2|Pulver||||",
+      "opts": {
+        "instruments": [],
+        "known": [
+          "ward",
+          "repel",
+          "purify"
+        ]
+      }
+    },
+    {
+      "id": 49,
+      "day": 3,
+      "exp": {
+        "steps": [
+          {
+            "material": "glockenbronze",
+            "dose": 1,
+            "process": "none"
+          },
+          {
+            "material": "steinsalz",
+            "dose": 1,
+            "process": "none"
+          }
+        ],
+        "vessel": "iron",
+        "heat": "none",
+        "probe": false,
+        "cond": {
+          "phase": "day",
+          "weather": "storm",
+          "moon": "waxing",
+          "fog": "thin"
+        }
+      },
+      "obs": {
+        "readings": [
+          {
+            "channel": "GLOW",
+            "bin": 2,
+            "sign": 1
+          },
+          {
+            "channel": "HEAT",
+            "bin": 0,
+            "sign": 0
+          },
+          {
+            "channel": "COLOUR",
+            "bin": 0,
+            "sign": 0,
+            "masked": true
+          },
+          {
+            "channel": "SMELL",
+            "bin": 0,
+            "sign": 0
+          }
+        ],
+        "effectSign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "effectName": "Bannen",
+        "potency": 5,
+        "form": "Tinktur",
+        "sideHints": [],
+        "warning": null,
+        "backfire": null,
+        "signs": []
+      },
+      "key": "GLOW:2+,HEAT:0,COLOUR:M,SMELL:0|um das Gefäß bleibt ein klarer Kreis in der Luft|5|Tinktur||||",
+      "opts": {
+        "instruments": [],
+        "known": [
+          "ward",
+          "repel",
+          "purify"
+        ]
+      }
+    },
+    {
+      "id": 52,
+      "day": 3,
+      "exp": {
+        "steps": [
+          {
+            "material": "glockenbronze",
+            "dose": 1,
+            "process": "none"
+          },
+          {
+            "material": "steinsalz",
+            "dose": 1,
+            "process": "none"
+          }
+        ],
+        "vessel": "iron",
+        "heat": "none",
+        "probe": false,
+        "cond": {
+          "phase": "day",
+          "weather": "storm",
+          "moon": "waxing",
+          "fog": "thin"
+        }
+      },
+      "obs": {
+        "readings": [
+          {
+            "channel": "GLOW",
+            "bin": 2,
+            "sign": 1
+          },
+          {
+            "channel": "HEAT",
+            "bin": 0,
+            "sign": 0
+          },
+          {
+            "channel": "COLOUR",
+            "bin": 0,
+            "sign": 0,
+            "masked": true
+          },
+          {
+            "channel": "SMELL",
+            "bin": 0,
+            "sign": 0
+          }
+        ],
+        "effectSign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "effectName": "Bannen",
+        "potency": 5,
+        "form": "Tinktur",
+        "sideHints": [],
+        "warning": null,
+        "backfire": null,
+        "signs": []
+      },
+      "key": "GLOW:2+,HEAT:0,COLOUR:M,SMELL:0|um das Gefäß bleibt ein klarer Kreis in der Luft|5|Tinktur||||",
+      "opts": {
+        "instruments": [],
+        "known": [
+          "ward",
+          "repel",
+          "purify"
+        ]
+      }
+    },
+    {
+      "id": 55,
+      "day": 3,
+      "exp": {
+        "steps": [
+          {
+            "material": "glockenbronze",
+            "dose": 1,
+            "process": "none"
+          },
+          {
+            "material": "steinsalz",
+            "dose": 1,
+            "process": "none"
+          }
+        ],
+        "vessel": "iron",
+        "heat": "none",
+        "probe": false,
+        "cond": {
+          "phase": "day",
+          "weather": "storm",
+          "moon": "waxing",
+          "fog": "thin"
+        }
+      },
+      "obs": {
+        "readings": [
+          {
+            "channel": "GLOW",
+            "bin": 2,
+            "sign": 1
+          },
+          {
+            "channel": "HEAT",
+            "bin": 0,
+            "sign": 0
+          },
+          {
+            "channel": "COLOUR",
+            "bin": 0,
+            "sign": 0,
+            "masked": true
+          },
+          {
+            "channel": "SMELL",
+            "bin": 0,
+            "sign": 0
+          }
+        ],
+        "effectSign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "effectName": "Bannen",
+        "potency": 5,
+        "form": "Tinktur",
+        "sideHints": [],
+        "warning": null,
+        "backfire": null,
+        "signs": []
+      },
+      "key": "GLOW:2+,HEAT:0,COLOUR:M,SMELL:0|um das Gefäß bleibt ein klarer Kreis in der Luft|5|Tinktur||||",
+      "opts": {
+        "instruments": [],
+        "known": [
+          "ward",
+          "repel",
+          "purify"
+        ]
+      }
+    },
+    {
+      "id": 58,
+      "day": 3,
+      "exp": {
+        "steps": [
+          {
+            "material": "kahnpech",
+            "dose": 1,
+            "process": "none"
+          }
+        ],
+        "vessel": "clay",
+        "heat": "none",
+        "probe": false,
+        "cond": {
+          "phase": "day",
+          "weather": "storm",
+          "moon": "waxing",
+          "fog": "thin"
+        }
+      },
+      "obs": {
+        "readings": [
+          {
+            "channel": "GLOW",
+            "bin": 2,
+            "sign": 1
+          },
+          {
+            "channel": "HEAT",
+            "bin": 0,
+            "sign": 0
+          },
+          {
+            "channel": "COLOUR",
+            "bin": 0,
+            "sign": 0,
+            "masked": true
+          },
+          {
+            "channel": "SMELL",
+            "bin": 0,
+            "sign": 0
+          }
+        ],
+        "effectSign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "effectName": "Bannen",
+        "potency": 2,
+        "form": "Pulver",
+        "sideHints": [],
+        "warning": null,
+        "backfire": null,
+        "signs": []
+      },
+      "key": "GLOW:2+,HEAT:0,COLOUR:M,SMELL:0|um das Gefäß bleibt ein klarer Kreis in der Luft|2|Pulver||||",
+      "opts": {
+        "instruments": [],
+        "known": [
+          "ward",
+          "repel",
+          "purify"
+        ]
+      }
+    },
+    {
+      "id": 66,
+      "day": 4,
+      "exp": {
+        "steps": [
+          {
+            "material": "gerichtstinte",
+            "dose": 1,
+            "process": "none"
+          },
+          {
+            "material": "knochenmehl",
+            "dose": 1,
+            "process": "none"
+          }
+        ],
+        "vessel": "iron",
+        "heat": "none",
+        "probe": false,
+        "cond": {
+          "phase": "day",
+          "weather": "mist",
+          "moon": "waxing",
+          "fog": "thin"
+        }
+      },
+      "obs": {
+        "readings": [
+          {
+            "channel": "GLOW",
+            "bin": 2,
+            "sign": 1
+          },
+          {
+            "channel": "HEAT",
+            "bin": 0,
+            "sign": 0
+          },
+          {
+            "channel": "COLOUR",
+            "bin": 0,
+            "sign": 0,
+            "masked": true
+          },
+          {
+            "channel": "SMELL",
+            "bin": 2,
+            "sign": -1
+          }
+        ],
+        "effectSign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "effectName": "Bannen",
+        "potency": 4,
+        "form": "Tinktur",
+        "sideHints": [
+          "alles in der Nähe trocknet aus"
+        ],
+        "warning": "der Topf summt bedrohlich",
+        "backfire": null,
+        "signs": []
+      },
+      "key": "GLOW:2+,HEAT:0,COLOUR:M,SMELL:2-|um das Gefäß bleibt ein klarer Kreis in der Luft|4|Tinktur|alles in der Nähe trocknet aus|W||",
+      "opts": {
+        "instruments": [],
+        "known": [
+          "ward",
+          "repel",
+          "purify"
+        ]
+      }
+    },
+    {
+      "id": 69,
+      "day": 4,
+      "exp": {
+        "steps": [
+          {
+            "material": "gerichtstinte",
+            "dose": 1,
+            "process": "none"
+          },
+          {
+            "material": "knochenmehl",
+            "dose": 1,
+            "process": "none"
+          }
+        ],
+        "vessel": "iron",
+        "heat": "none",
+        "probe": false,
+        "cond": {
+          "phase": "day",
+          "weather": "mist",
+          "moon": "waxing",
+          "fog": "thin"
+        }
+      },
+      "obs": {
+        "readings": [
+          {
+            "channel": "GLOW",
+            "bin": 2,
+            "sign": 1
+          },
+          {
+            "channel": "HEAT",
+            "bin": 0,
+            "sign": 0
+          },
+          {
+            "channel": "COLOUR",
+            "bin": 0,
+            "sign": 0,
+            "masked": true
+          },
+          {
+            "channel": "SMELL",
+            "bin": 2,
+            "sign": -1
+          }
+        ],
+        "effectSign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "effectName": "Bannen",
+        "potency": 4,
+        "form": "Tinktur",
+        "sideHints": [
+          "alles in der Nähe trocknet aus"
+        ],
+        "warning": "der Topf summt bedrohlich",
+        "backfire": null,
+        "signs": []
+      },
+      "key": "GLOW:2+,HEAT:0,COLOUR:M,SMELL:2-|um das Gefäß bleibt ein klarer Kreis in der Luft|4|Tinktur|alles in der Nähe trocknet aus|W||",
+      "opts": {
+        "instruments": [],
+        "known": [
+          "ward",
+          "repel",
+          "purify"
+        ]
+      }
+    },
+    {
+      "id": 72,
+      "day": 4,
+      "exp": {
+        "steps": [
+          {
+            "material": "gerichtstinte",
+            "dose": 1,
+            "process": "none"
+          },
+          {
+            "material": "knochenmehl",
+            "dose": 1,
+            "process": "none"
+          }
+        ],
+        "vessel": "iron",
+        "heat": "none",
+        "probe": false,
+        "cond": {
+          "phase": "day",
+          "weather": "mist",
+          "moon": "waxing",
+          "fog": "thin"
+        }
+      },
+      "obs": {
+        "readings": [
+          {
+            "channel": "GLOW",
+            "bin": 2,
+            "sign": 1
+          },
+          {
+            "channel": "HEAT",
+            "bin": 0,
+            "sign": 0
+          },
+          {
+            "channel": "COLOUR",
+            "bin": 0,
+            "sign": 0,
+            "masked": true
+          },
+          {
+            "channel": "SMELL",
+            "bin": 2,
+            "sign": -1
+          }
+        ],
+        "effectSign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "effectName": "Bannen",
+        "potency": 4,
+        "form": "Tinktur",
+        "sideHints": [
+          "alles in der Nähe trocknet aus"
+        ],
+        "warning": "der Topf summt bedrohlich",
+        "backfire": null,
+        "signs": []
+      },
+      "key": "GLOW:2+,HEAT:0,COLOUR:M,SMELL:2-|um das Gefäß bleibt ein klarer Kreis in der Luft|4|Tinktur|alles in der Nähe trocknet aus|W||",
+      "opts": {
+        "instruments": [],
+        "known": [
+          "ward",
+          "repel",
+          "purify"
+        ]
+      }
+    }
+  ],
+  "theories": [],
+  "codex": [],
+  "knownEffects": [
+    "ward",
+    "repel",
+    "purify"
+  ],
+  "instruments": [],
+  "vessels": [
+    "clay",
+    "iron",
+    "stone"
+  ],
+  "requests": [
+    {
+      "id": 2,
+      "request": "der-sarg-ist-zu-leicht",
+      "villager": "bewohner:leonhard-eisele",
+      "symptom": "Das frische Grab auf dem Friedhof ist heute Morgen eingesunken, nur in der Mitte.",
+      "day": 1,
+      "deadline": 3,
+      "status": "done",
+      "lines": [
+        "Das frische Grab auf dem Friedhof ist heute Morgen eingesunken, nur in der Mitte. Gönn mir ein kleines Ja.",
+        "Halt die Hände überm Tisch.",
+        "(Du weißt jetzt, was das Zeichen „um das Gefäß bleibt ein klarer Kreis in der Luft“ bedeutet: Bannen.)",
+        "Mir fällt vor Freude nur der halbe Dank ein.",
+        "Das Moos zieht sich zurück und wächst jetzt am Rand des Friedhofs, eine grüne Linie zum Nebel. Am Morgen fehlen auch die Kleider der Kathrein aus ihrem Haus.",
+        "Einen Gefallen. Ruf mich, wenn du mehr brauchst."
+      ]
+    },
+    {
+      "id": 4,
+      "request": "klopfen-an-der-scheune",
+      "villager": "bewohner:leonhard-eisele",
+      "symptom": "Heut Nacht hat's an die Scheune geklopft, und dann hat es meinen Namen gesagt. Falsch betont.",
+      "day": 1,
+      "deadline": 3,
+      "status": "done",
+      "lines": [
+        "Mit etwas Glück hörst du raus, woran's fehlt. Heut Nacht hat's an die Scheune geklopft, und dann hat es meinen Namen gesagt. Falsch betont.",
+        "Nimm die freie Hand vom Riegel.",
+        "(Du weißt jetzt, was das Zeichen „die Flamme der Kerze neigt sich weg“ bedeutet: Abwehren.)",
+        "Wenn dir wer die Tür weist, schick ihn zu mir.",
+        "Das Klopfen hört auf. Zwei Nächte später klopft es an der Scheune nebenan.",
+        "Was dir zusteht, zuerst. Einen Korb mit Zutaten. Dann mein Dank."
+      ]
+    },
+    {
+      "id": 6,
+      "request": "brunnen-eisen",
+      "villager": "bewohner:gerlinde-haas",
+      "symptom": "Wer aus dem Brunnen trinkt, hat morgens Rost am Zahnfleisch. Ich hab's gestern an meinem Mann gesehen.",
+      "day": 1,
+      "deadline": 5,
+      "status": "done",
+      "lines": [
+        "Wer aus dem Brunnen trinkt, hat morgens Rost am Zahnfleisch. Ich hab's gestern an meinem Mann gesehen. Und bevor du fragst: Nein, ich hab nichts damit zu tun.",
+        "Verantwortest du das Pulver vor den andern?",
+        "(Du weißt jetzt, was das Zeichen „die Flüssigkeit wird klar und kalt“ bedeutet: Läutern.)",
+        "Die Hände ganz ruhig. Schau doch.",
+        "Das Wasser ist klar. Ganz unten im Brunnen liegt jetzt etwas Grünes, das vorher nicht da war, und es bewegt sich nicht mehr.",
+        "Endlich kann ich mich erkenntlich zeigen. 4 Münzen."
+      ]
+    },
+    {
+      "id": 36,
+      "request": "korn-keimt-nach-innen",
+      "villager": "bewohner:walburga-imhof",
+      "symptom": "Wenn wir das Korn nicht bis zur Aussaat halten, hungern wir im Sommer. Es fängt schon an zu treiben.",
+      "day": 2,
+      "deadline": 8,
+      "status": "open",
+      "lines": [
+        "Wenn wir das Korn nicht bis zur Aussaat halten, hungern wir im Sommer. Es fängt schon an zu treiben. Den ganzen Weg hatt ich das Gefühl, wer zählt meine Schritte."
+      ],
+      "adapt": {
+        "drop": [
+          0
+        ]
+      },
+      "journeyDone": true
+    },
+    {
+      "id": 48,
+      "request": "jost-geht-im-schlaf",
+      "villager": "bewohner:walburga-imhof",
+      "symptom": "Jost war heute früh barfuß und hatte Nebel in den Haaren. Er hat das Bett nicht verlassen, sagt er.",
+      "day": 3,
+      "deadline": 6,
+      "status": "done",
+      "lines": [
+        "Jost war heute früh barfuß und hatte Nebel in den Haaren. Er hat das Bett nicht verlassen, sagt er. Sag mir nur eins. Hab ich noch Zeit?",
+        "Das Pulver. Riecht's nach Eisen? Halt still, ich riech selbst. Gut. Kein Eisen.",
+        "Deine Mühe hat sich gelohnt. Meine auch, ich hab dich gefunden.",
+        "Jost kommt nachts bis an die Haustür, nicht weiter. Er steht dort bis zum Morgen, die Hand auf der Klinke, und draußen steht jemand und hat die Hand auch auf der Klinke.",
+        "Ein ehrlicher Lohn für ehrliche Arbeit. Einen Gefallen."
+      ]
+    },
+    {
+      "id": 65,
+      "request": "die-vierzehnte-lampe",
+      "villager": "bewohner:mechthild-raitz",
+      "symptom": "Meine Laterne ist warm geworden. Sie war noch nie warm. Ich hab sie nicht angezündet.",
+      "day": 4,
+      "deadline": 8,
+      "status": "open",
+      "lines": [
+        "Was zwei nicht schaffen, mag ich sehen. Meine Laterne ist warm geworden. Sie war noch nie warm. Ich hab sie nicht angezündet."
+      ],
+      "journeyDone": true
+    },
+    {
+      "id": 76,
+      "request": "schatten-bleibt-stehen",
+      "villager": "bewohner:walburga-imhof",
+      "symptom": "Der Schatten von Kaspar war heut früh schon am Nebelrand, als Kaspar noch geschlafen hat.",
+      "day": 5,
+      "deadline": 8,
+      "status": "open",
+      "lines": [
+        "Für einen Handschlag bin ich gut. Für das da brauch ich dich. Der Schatten von Kaspar war heut früh schon am Nebelrand, als Kaspar noch geschlafen hat."
+      ],
+      "adapt": {
+        "drop": [
+          0,
+          1
+        ],
+        "add": "ward",
+        "minPotency": 1
+      }
+    }
+  ],
+  "villagers": [
+    {
+      "id": "bewohner:ambros-zehnder",
+      "trust": -5,
+      "patience": 3,
+      "lost": false,
+      "house": 0
+    },
+    {
+      "id": "bewohner:gerlinde-haas",
+      "trust": 30,
+      "patience": 4,
+      "lost": false,
+      "house": 1
+    },
+    {
+      "id": "bewohner:jost-imhof",
+      "trust": 10,
+      "patience": 6,
+      "lost": false,
+      "house": 2
+    },
+    {
+      "id": "bewohner:kaspar-imhof",
+      "trust": 30,
+      "patience": 6,
+      "lost": false,
+      "house": 3
+    },
+    {
+      "id": "bewohner:kunigunde-pfister",
+      "trust": 20,
+      "patience": 6,
+      "lost": false,
+      "house": 4
+    },
+    {
+      "id": "bewohner:leonhard-eisele",
+      "trust": 40,
+      "patience": 5,
+      "lost": false,
+      "house": 5
+    },
+    {
+      "id": "bewohner:ottilie-brandauer",
+      "trust": 5,
+      "patience": 5,
+      "lost": false,
+      "house": 6
+    },
+    {
+      "id": "bewohner:walburga-imhof",
+      "trust": 15,
+      "patience": 4,
+      "lost": false,
+      "house": 7
+    },
+    {
+      "id": "bewohner:wendelin-faehr",
+      "trust": -10,
+      "patience": 3,
+      "lost": false,
+      "house": 8
+    },
+    {
+      "id": "bewohner:agnes-ruoff",
+      "trust": -25,
+      "patience": 2,
+      "lost": false,
+      "house": 9
+    },
+    {
+      "id": "bewohner:mechthild-raitz",
+      "trust": -20,
+      "patience": 3,
+      "lost": false,
+      "house": 10
+    },
+    {
+      "id": "bewohner:hieronymus-strobl",
+      "trust": -30,
+      "patience": 2,
+      "lost": false,
+      "house": 11
+    }
+  ],
+  "lamps": [
+    {
+      "id": 39,
+      "ring": 1,
+      "frame": "iron",
+      "fuel": {
+        "id": 38,
+        "name": "Pulver Nr. 7",
+        "exp": {
+          "steps": [
+            {
+              "material": "glockenbronze",
+              "dose": 1,
+              "process": "none"
+            },
+            {
+              "material": "eisenspan",
+              "dose": 1,
+              "process": "none"
+            }
+          ],
+          "vessel": "clay",
+          "heat": "none",
+          "probe": false,
+          "cond": {
+            "phase": "day",
+            "weather": "clear",
+            "moon": "new",
+            "fog": "thin"
+          }
+        },
+        "effect": "ward",
+        "potency": 2,
+        "form": "powder",
+        "sides": [],
+        "tags": [
+          "metal",
+          "sacred"
+        ],
+        "sign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "day": 2
+      },
+      "nightsLeft": 1,
+      "lastNight": true
+    },
+    {
+      "id": 42,
+      "ring": 1,
+      "frame": "iron",
+      "fuel": {
+        "id": 41,
+        "name": "Pulver Nr. 8",
+        "exp": {
+          "steps": [
+            {
+              "material": "glockenbronze",
+              "dose": 1,
+              "process": "none"
+            },
+            {
+              "material": "eisenspan",
+              "dose": 1,
+              "process": "none"
+            }
+          ],
+          "vessel": "clay",
+          "heat": "none",
+          "probe": false,
+          "cond": {
+            "phase": "day",
+            "weather": "clear",
+            "moon": "new",
+            "fog": "thin"
+          }
+        },
+        "effect": "ward",
+        "potency": 2,
+        "form": "powder",
+        "sides": [],
+        "tags": [
+          "metal",
+          "sacred"
+        ],
+        "sign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "day": 2
+      },
+      "nightsLeft": 1,
+      "lastNight": true
+    },
+    {
+      "id": 45,
+      "ring": 1,
+      "frame": "iron",
+      "fuel": {
+        "id": 44,
+        "name": "Pulver Nr. 9",
+        "exp": {
+          "steps": [
+            {
+              "material": "glockenbronze",
+              "dose": 1,
+              "process": "none"
+            },
+            {
+              "material": "eisenspan",
+              "dose": 1,
+              "process": "none"
+            }
+          ],
+          "vessel": "clay",
+          "heat": "none",
+          "probe": false,
+          "cond": {
+            "phase": "day",
+            "weather": "clear",
+            "moon": "new",
+            "fog": "thin"
+          }
+        },
+        "effect": "ward",
+        "potency": 2,
+        "form": "powder",
+        "sides": [],
+        "tags": [
+          "metal",
+          "sacred"
+        ],
+        "sign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "day": 2
+      },
+      "nightsLeft": 1,
+      "lastNight": true
+    },
+    {
+      "id": 51,
+      "ring": 2,
+      "frame": "iron",
+      "fuel": {
+        "id": 50,
+        "name": "Tinktur Nr. 10",
+        "exp": {
+          "steps": [
+            {
+              "material": "glockenbronze",
+              "dose": 1,
+              "process": "none"
+            },
+            {
+              "material": "steinsalz",
+              "dose": 1,
+              "process": "none"
+            }
+          ],
+          "vessel": "iron",
+          "heat": "none",
+          "probe": false,
+          "cond": {
+            "phase": "day",
+            "weather": "storm",
+            "moon": "waxing",
+            "fog": "thin"
+          }
+        },
+        "effect": "ward",
+        "potency": 5,
+        "form": "tincture",
+        "sides": [],
+        "tags": [
+          "metal",
+          "sacred",
+          "salt"
+        ],
+        "sign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "day": 3
+      },
+      "nightsLeft": 5,
+      "lastNight": true
+    },
+    {
+      "id": 54,
+      "ring": 2,
+      "frame": "iron",
+      "fuel": {
+        "id": 53,
+        "name": "Tinktur Nr. 11",
+        "exp": {
+          "steps": [
+            {
+              "material": "glockenbronze",
+              "dose": 1,
+              "process": "none"
+            },
+            {
+              "material": "steinsalz",
+              "dose": 1,
+              "process": "none"
+            }
+          ],
+          "vessel": "iron",
+          "heat": "none",
+          "probe": false,
+          "cond": {
+            "phase": "day",
+            "weather": "storm",
+            "moon": "waxing",
+            "fog": "thin"
+          }
+        },
+        "effect": "ward",
+        "potency": 5,
+        "form": "tincture",
+        "sides": [],
+        "tags": [
+          "metal",
+          "sacred",
+          "salt"
+        ],
+        "sign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "day": 3
+      },
+      "nightsLeft": 5,
+      "lastNight": true
+    },
+    {
+      "id": 57,
+      "ring": 2,
+      "frame": "iron",
+      "fuel": {
+        "id": 56,
+        "name": "Tinktur Nr. 12",
+        "exp": {
+          "steps": [
+            {
+              "material": "glockenbronze",
+              "dose": 1,
+              "process": "none"
+            },
+            {
+              "material": "steinsalz",
+              "dose": 1,
+              "process": "none"
+            }
+          ],
+          "vessel": "iron",
+          "heat": "none",
+          "probe": false,
+          "cond": {
+            "phase": "day",
+            "weather": "storm",
+            "moon": "waxing",
+            "fog": "thin"
+          }
+        },
+        "effect": "ward",
+        "potency": 5,
+        "form": "tincture",
+        "sides": [],
+        "tags": [
+          "metal",
+          "sacred",
+          "salt"
+        ],
+        "sign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "day": 3
+      },
+      "nightsLeft": 5,
+      "lastNight": true
+    },
+    {
+      "id": 68,
+      "ring": 3,
+      "frame": "stone",
+      "fuel": {
+        "id": 67,
+        "name": "Tinktur Nr. 14",
+        "exp": {
+          "steps": [
+            {
+              "material": "gerichtstinte",
+              "dose": 1,
+              "process": "none"
+            },
+            {
+              "material": "knochenmehl",
+              "dose": 1,
+              "process": "none"
+            }
+          ],
+          "vessel": "iron",
+          "heat": "none",
+          "probe": false,
+          "cond": {
+            "phase": "day",
+            "weather": "mist",
+            "moon": "waxing",
+            "fog": "thin"
+          }
+        },
+        "effect": "ward",
+        "potency": 4,
+        "form": "tincture",
+        "sides": [
+          "tide"
+        ],
+        "tags": [
+          "liquid",
+          "ash",
+          "twin",
+          "bone"
+        ],
+        "sign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "day": 4
+      },
+      "nightsLeft": 6,
+      "lastNight": true
+    },
+    {
+      "id": 71,
+      "ring": 3,
+      "frame": "stone",
+      "fuel": {
+        "id": 70,
+        "name": "Tinktur Nr. 15",
+        "exp": {
+          "steps": [
+            {
+              "material": "gerichtstinte",
+              "dose": 1,
+              "process": "none"
+            },
+            {
+              "material": "knochenmehl",
+              "dose": 1,
+              "process": "none"
+            }
+          ],
+          "vessel": "iron",
+          "heat": "none",
+          "probe": false,
+          "cond": {
+            "phase": "day",
+            "weather": "mist",
+            "moon": "waxing",
+            "fog": "thin"
+          }
+        },
+        "effect": "ward",
+        "potency": 4,
+        "form": "tincture",
+        "sides": [
+          "tide"
+        ],
+        "tags": [
+          "liquid",
+          "ash",
+          "twin",
+          "bone"
+        ],
+        "sign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "day": 4
+      },
+      "nightsLeft": 6,
+      "lastNight": true
+    },
+    {
+      "id": 74,
+      "ring": 3,
+      "frame": "stone",
+      "fuel": {
+        "id": 73,
+        "name": "Tinktur Nr. 16",
+        "exp": {
+          "steps": [
+            {
+              "material": "gerichtstinte",
+              "dose": 1,
+              "process": "none"
+            },
+            {
+              "material": "knochenmehl",
+              "dose": 1,
+              "process": "none"
+            }
+          ],
+          "vessel": "iron",
+          "heat": "none",
+          "probe": false,
+          "cond": {
+            "phase": "day",
+            "weather": "mist",
+            "moon": "waxing",
+            "fog": "thin"
+          }
+        },
+        "effect": "ward",
+        "potency": 4,
+        "form": "tincture",
+        "sides": [
+          "tide"
+        ],
+        "tags": [
+          "liquid",
+          "ash",
+          "twin",
+          "bone"
+        ],
+        "sign": "um das Gefäß bleibt ein klarer Kreis in der Luft",
+        "day": 4
+      },
+      "nightsLeft": 6,
+      "lastNight": true
+    }
+  ],
+  "lampNights": [
+    {
+      "lampId": 42,
+      "ring": 1,
+      "frame": "iron",
+      "fuelName": "Pulver Nr. 8",
+      "held": true,
+      "burnedOut": false,
+      "day": 2
+    },
+    {
+      "lampId": 45,
+      "ring": 1,
+      "frame": "iron",
+      "fuelName": "Pulver Nr. 9",
+      "held": true,
+      "burnedOut": false,
+      "day": 2
+    },
+    {
+      "lampId": 8,
+      "ring": 0,
+      "frame": "iron",
+      "fuelName": "Des Meisters Licht",
+      "held": true,
+      "burnedOut": true,
+      "day": 3
+    },
+    {
+      "lampId": 11,
+      "ring": 0,
+      "frame": "iron",
+      "fuelName": "Pulver Nr. 1",
+      "held": true,
+      "burnedOut": false,
+      "day": 3
+    },
+    {
+      "lampId": 14,
+      "ring": 0,
+      "frame": "iron",
+      "fuelName": "Pulver Nr. 2",
+      "held": true,
+      "burnedOut": false,
+      "day": 3
+    },
+    {
+      "lampId": 17,
+      "ring": 0,
+      "frame": "iron",
+      "fuelName": "Pulver Nr. 3",
+      "held": true,
+      "burnedOut": false,
+      "day": 3
+    },
+    {
+      "lampId": 39,
+      "ring": 1,
+      "frame": "iron",
+      "fuelName": "Pulver Nr. 7",
+      "held": true,
+      "burnedOut": false,
+      "day": 3
+    },
+    {
+      "lampId": 42,
+      "ring": 1,
+      "frame": "iron",
+      "fuelName": "Pulver Nr. 8",
+      "held": true,
+      "burnedOut": false,
+      "day": 3
+    },
+    {
+      "lampId": 45,
+      "ring": 1,
+      "frame": "iron",
+      "fuelName": "Pulver Nr. 9",
+      "held": true,
+      "burnedOut": false,
+      "day": 3
+    },
+    {
+      "lampId": 51,
+      "ring": 2,
+      "frame": "iron",
+      "fuelName": "Tinktur Nr. 10",
+      "held": true,
+      "burnedOut": false,
+      "day": 3
+    },
+    {
+      "lampId": 54,
+      "ring": 2,
+      "frame": "iron",
+      "fuelName": "Tinktur Nr. 11",
+      "held": true,
+      "burnedOut": false,
+      "day": 3
+    },
+    {
+      "lampId": 57,
+      "ring": 2,
+      "frame": "iron",
+      "fuelName": "Tinktur Nr. 12",
+      "held": true,
+      "burnedOut": false,
+      "day": 3
+    },
+    {
+      "lampId": 11,
+      "ring": 0,
+      "frame": "iron",
+      "fuelName": "Pulver Nr. 1",
+      "held": true,
+      "burnedOut": true,
+      "day": 4
+    },
+    {
+      "lampId": 14,
+      "ring": 0,
+      "frame": "iron",
+      "fuelName": "Pulver Nr. 2",
+      "held": true,
+      "burnedOut": true,
+      "day": 4
+    },
+    {
+      "lampId": 17,
+      "ring": 0,
+      "frame": "iron",
+      "fuelName": "Pulver Nr. 3",
+      "held": true,
+      "burnedOut": true,
+      "day": 4
+    },
+    {
+      "lampId": 39,
+      "ring": 1,
+      "frame": "iron",
+      "fuelName": "Pulver Nr. 7",
+      "held": true,
+      "burnedOut": false,
+      "day": 4
+    },
+    {
+      "lampId": 42,
+      "ring": 1,
+      "frame": "iron",
+      "fuelName": "Pulver Nr. 8",
+      "held": true,
+      "burnedOut": false,
+      "day": 4
+    },
+    {
+      "lampId": 45,
+      "ring": 1,
+      "frame": "iron",
+      "fuelName": "Pulver Nr. 9",
+      "held": true,
+      "burnedOut": false,
+      "day": 4
+    },
+    {
+      "lampId": 51,
+      "ring": 2,
+      "frame": "iron",
+      "fuelName": "Tinktur Nr. 10",
+      "held": true,
+      "burnedOut": false,
+      "day": 4
+    },
+    {
+      "lampId": 54,
+      "ring": 2,
+      "frame": "iron",
+      "fuelName": "Tinktur Nr. 11",
+      "held": true,
+      "burnedOut": false,
+      "day": 4
+    },
+    {
+      "lampId": 57,
+      "ring": 2,
+      "frame": "iron",
+      "fuelName": "Tinktur Nr. 12",
+      "held": true,
+      "burnedOut": false,
+      "day": 4
+    },
+    {
+      "lampId": 68,
+      "ring": 3,
+      "frame": "stone",
+      "fuelName": "Tinktur Nr. 14",
+      "held": true,
+      "burnedOut": false,
+      "day": 4
+    },
+    {
+      "lampId": 71,
+      "ring": 3,
+      "frame": "stone",
+      "fuelName": "Tinktur Nr. 15",
+      "held": true,
+      "burnedOut": false,
+      "day": 4
+    },
+    {
+      "lampId": 74,
+      "ring": 3,
+      "frame": "stone",
+      "fuelName": "Tinktur Nr. 16",
+      "held": true,
+      "burnedOut": false,
+      "day": 4
+    }
+  ],
+  "beds": [
+    {
+      "material": "grabmoos",
+      "planted": 3
+    },
+    {
+      "material": "holunder",
+      "planted": 3
+    },
+    {
+      "material": "reifbeere",
+      "planted": 3
+    }
+  ],
+  "fog": 0,
+  "housesLost": 0,
+  "fogCalls": 0,
+  "backfires": 0,
+  "lost": false,
+  "log": [
+    {
+      "day": 1,
+      "time": "06:12",
+      "text": "Letzthof. Der alte Meister ist fort, die Werkstatt ist jetzt deine. Ringsum Nebel.",
+      "kind": "info"
+    },
+    {
+      "day": 1,
+      "time": "06:12",
+      "text": "Leonhard Eisele kommt zur Werkstatt: „Das frische Grab auf dem Friedhof ist heute Morgen eingesunken, nur in der Mitte. Gönn mir ein kleines Ja.“",
+      "kind": "voice"
+    },
+    {
+      "day": 1,
+      "time": "06:12",
+      "text": "Leonhard Eisele kommt zur Werkstatt: „Mit etwas Glück hörst du raus, woran's fehlt. Heut Nacht hat's an die Scheune geklopft, und dann hat es meinen Namen gesagt. Falsch betont.“",
+      "kind": "voice"
+    },
+    {
+      "day": 1,
+      "time": "06:12",
+      "text": "Gerlinde Haas kommt zur Werkstatt: „Wer aus dem Brunnen trinkt, hat morgens Rost am Zahnfleisch. Ich hab's gestern an meinem Mann gesehen. Und bevor du fragst: Nein, ich hab nichts damit zu tun.“",
+      "kind": "voice"
+    },
+    {
+      "day": 1,
+      "time": "06:12",
+      "text": "Eine Laterne am Rand brennt noch: das letzte Licht des alten Meisters. Es reicht für 3 Nächte.",
+      "kind": "win"
+    },
+    {
+      "day": 1,
+      "time": "06:12",
+      "text": "Auf der Werkbank liegt ein Zettel des Meisters: „Laternenlicht: erst Eisenspan, dann 1 Löffel Glockenbronze. Im Eisentopf.“ Eine Menge ist verwischt.",
+      "kind": "info"
+    },
+    {
+      "day": 1,
+      "time": "08:17",
+      "text": "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht.",
+      "kind": "win"
+    },
+    {
+      "day": 1,
+      "time": "08:17",
+      "text": "Du trägst die verwischte Menge auf dem Zettel nach: 1 Löffel Eisenspan. Jetzt kannst du dieses Licht nachbrauen, so oft du willst.",
+      "kind": "win"
+    },
+    {
+      "day": 1,
+      "time": "08:37",
+      "text": "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht.",
+      "kind": "win"
+    },
+    {
+      "day": 1,
+      "time": "08:57",
+      "text": "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht.",
+      "kind": "win"
+    },
+    {
+      "day": 1,
+      "time": "18:17",
+      "text": "Die Dämmerung kommt. Die Leute holen die Wäsche rein und verriegeln die Läden.",
+      "kind": "fog"
+    },
+    {
+      "day": 1,
+      "time": "18:17",
+      "text": "Leonhard Eisele: Halt die Hände überm Tisch. (Du weißt jetzt, was das Zeichen „um das Gefäß bleibt ein klarer Kreis in der Luft“ bedeutet: Bannen.) Mir fällt vor Freude nur der halbe Dank ein. Das Moos zieht sich zurück und wächst jetzt am Rand des Friedhofs, eine grüne Linie zum Nebel. Am Morgen fehlen auch die Kleider der Kathrein aus ihrem Haus. Einen Gefallen. Ruf mich, wenn du mehr brauchst.",
+      "kind": "win"
+    },
+    {
+      "day": 1,
+      "time": "20:36",
+      "text": "Nacht. Der Nebel kriecht über den Zaun.",
+      "kind": "fog"
+    },
+    {
+      "day": 1,
+      "time": "20:36",
+      "text": "Leonhard Eisele: Nimm die freie Hand vom Riegel. (Du weißt jetzt, was das Zeichen „die Flamme der Kerze neigt sich weg“ bedeutet: Abwehren.) Wenn dir wer die Tür weist, schick ihn zu mir. Das Klopfen hört auf. Zwei Nächte später klopft es an der Scheune nebenan. Was dir zusteht, zuerst. Einen Korb mit Zutaten. Dann mein Dank.",
+      "kind": "win"
+    },
+    {
+      "day": 1,
+      "time": "20:56",
+      "text": "Jetzt weißt du es, über Gerlinde Haas: Hat vor dem Winter etwas in den Brunnen gekippt, damit die Leute Bier statt Wasser trinken. Seitdem schmeckt das Wasser nach Eisen. Was sie gekippt hat, hatte sie von einem Händler aus dem Nebel, der seither nicht wiederkam.",
+      "kind": "voice"
+    },
+    {
+      "day": 1,
+      "time": "20:56",
+      "text": "Gerlinde Haas: Verantwortest du das Pulver vor den andern? (Du weißt jetzt, was das Zeichen „die Flüssigkeit wird klar und kalt“ bedeutet: Läutern.) Die Hände ganz ruhig. Schau doch. Das Wasser ist klar. Ganz unten im Brunnen liegt jetzt etwas Grünes, das vorher nicht da war, und es bewegt sich nicht mehr. Endlich kann ich mich erkenntlich zeigen. 4 Münzen.",
+      "kind": "win"
+    },
+    {
+      "day": 2,
+      "time": "05:09",
+      "text": "Der Nebel ist zurückgewichen (0/10).",
+      "kind": "win"
+    },
+    {
+      "day": 2,
+      "time": "05:09",
+      "text": "Die Laternen halten. Der Nebel weicht bis zum nächsten Ring zurück. Der Nebel weicht vom Zaun. Dahinter liegt schwarzer Boden, der nachgibt, und Wasser, das nichts spiegelt. In der Werkstatt riecht etwas anders als gestern: Die Dinge haben eine Eigenschaft mehr.",
+      "kind": "win"
+    },
+    {
+      "day": 2,
+      "time": "05:09",
+      "text": "Ring 1: In der Werkstatt fällt das Tuch von: Feuerstelle, Braukessel, Mörser, Feuerschale, Einweichbottich. Am Nebelrand beim Brunnen wächst jetzt: Steinsalz, Sauerteig, Nebelfaser, Ziegenmilch, Teer, Augenmünze. Neues Saatgut für den Garten: Bleicher Pilz, Wermut. Nachkaufen kannst du es beim Krämer. Beim Krämer gibt es neue Gefäße: Glaskolben, Knochenbecher, Zinnkrug.",
+      "kind": "win"
+    },
+    {
+      "day": 2,
+      "time": "05:09",
+      "text": "Jemand kommt aus dem Nebel: Agnes Ruoff, Hebamme und Knochenrichterin. „Ich bin Hebamme. Zum Schlafen genügt mir ein Schober. Wer mich nachts braucht, kommt bis ans Lager und fasst mich an der Schulter.“",
+      "kind": "voice"
+    },
+    {
+      "day": 2,
+      "time": "05:09",
+      "text": "Agnes Ruoff schreibt dir auf, womit man draußen Licht gemacht hat: „Laternenlicht: erst Eisenspan, dann Glockenbronze. Im Eisentopf.“ Wie viel von jedem, ist verwischt.",
+      "kind": "voice"
+    },
+    {
+      "day": 2,
+      "time": "05:09",
+      "text": "Die Leute legen zusammen, damit du dir neues Werkzeug kaufen kannst (20 Münzen).",
+      "kind": "win"
+    },
+    {
+      "day": 2,
+      "time": "05:09",
+      "text": "Walburga Imhof kommt zur Werkstatt: „Wenn wir das Korn nicht bis zur Aussaat halten, hungern wir im Sommer. Es fängt schon an zu treiben. Den ganzen Weg hatt ich das Gefühl, wer zählt meine Schritte.“",
+      "kind": "voice"
+    },
+    {
+      "day": 2,
+      "time": "05:09",
+      "text": "Tag 2. Klarer Himmel.",
+      "kind": "info"
+    },
+    {
+      "day": 2,
+      "time": "08:56",
+      "text": "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht.",
+      "kind": "win"
+    },
+    {
+      "day": 2,
+      "time": "09:16",
+      "text": "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht.",
+      "kind": "win"
+    },
+    {
+      "day": 2,
+      "time": "09:36",
+      "text": "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht.",
+      "kind": "win"
+    },
+    {
+      "day": 2,
+      "time": "09:36",
+      "text": "Du gehst zum verlassenen Speicher am Feldrand. Der Speicher hat ein Dach aus Grassoden. Die Tür ist nicht abgeschlossen, aber sie klemmt von innen.",
+      "kind": "fog"
+    },
+    {
+      "day": 2,
+      "time": "09:36",
+      "text": "Die Salzfässer stehen noch da. Auf einem sitzt jemand, der aussieht wie der Großvater, und rührt sich nicht. Das Salz unter ihm ist rot. Du nimmst Steinsalz mit (3).",
+      "kind": "voice"
+    },
+    {
+      "day": 2,
+      "time": "18:12",
+      "text": "Die Dämmerung kommt. Die Leute holen die Wäsche rein und verriegeln die Läden.",
+      "kind": "fog"
+    },
+    {
+      "day": 2,
+      "time": "20:36",
+      "text": "Nacht. Der Nebel kriecht über den Zaun.",
+      "kind": "fog"
+    },
+    {
+      "day": 3,
+      "time": "05:00",
+      "text": "Der Nebel ist zurückgewichen (0/10).",
+      "kind": "win"
+    },
+    {
+      "day": 3,
+      "time": "05:00",
+      "text": "Die Laternen halten. Der Nebel weicht bis zum nächsten Ring zurück. Der Nebel gibt Dächer frei. Höfe, halb im Boden, als hätte die Erde sie langsam geschluckt. Die Fenster sind dunkel.",
+      "kind": "win"
+    },
+    {
+      "day": 3,
+      "time": "05:00",
+      "text": "Ring 2: In der Werkstatt fällt das Tuch von: Destille, Eiskiste. Am Nebelrand beim Brunnen wächst jetzt: Kupferdraht, Vergessener Brief, Totenkerze, Sole. Neues Saatgut für den Garten: Grabmoos, Holunder, Reifbeere, Mohnsaft. Nachkaufen kannst du es beim Krämer. Beim Krämer gibt es neue Gefäße: Kupferkessel, Steinschale.",
+      "kind": "win"
+    },
+    {
+      "day": 3,
+      "time": "05:00",
+      "text": "Jemand kommt aus dem Nebel: Mechthild Raitz, Laternenträgerin. „Trocken wär gut.“",
+      "kind": "voice"
+    },
+    {
+      "day": 3,
+      "time": "05:00",
+      "text": "Mechthild Raitz schreibt dir auf, womit man draußen Licht gemacht hat: „Laternenlicht: erst Glockenbronze, dann 1 Löffel Steinsalz. Im Kupferkessel.“ (Kupferkessel: beim Krämer, 30 Münzen) Eine Menge ist verwischt.",
+      "kind": "voice"
+    },
+    {
+      "day": 3,
+      "time": "05:00",
+      "text": "Die Leute legen zusammen, damit du dir neues Werkzeug kaufen kannst (30 Münzen).",
+      "kind": "win"
+    },
+    {
+      "day": 3,
+      "time": "05:00",
+      "text": "Walburga Imhof kommt zur Werkstatt: „Jost war heute früh barfuß und hatte Nebel in den Haaren. Er hat das Bett nicht verlassen, sagt er. Sag mir nur eins. Hab ich noch Zeit?“",
+      "kind": "voice"
+    },
+    {
+      "day": 3,
+      "time": "05:00",
+      "text": "Tag 3. Sturm.",
+      "kind": "info"
+    },
+    {
+      "day": 3,
+      "time": "07:47",
+      "text": "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht.",
+      "kind": "win"
+    },
+    {
+      "day": 3,
+      "time": "07:47",
+      "text": "Du trägst die verwischte Menge auf dem Zettel nach: 1 Löffel Glockenbronze. Jetzt kannst du dieses Licht nachbrauen, so oft du willst.",
+      "kind": "win"
+    },
+    {
+      "day": 3,
+      "time": "08:07",
+      "text": "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht.",
+      "kind": "win"
+    },
+    {
+      "day": 3,
+      "time": "08:27",
+      "text": "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht.",
+      "kind": "win"
+    },
+    {
+      "day": 3,
+      "time": "08:47",
+      "text": "Walburga Imhof: Das Pulver. Riecht's nach Eisen? Halt still, ich riech selbst. Gut. Kein Eisen. Deine Mühe hat sich gelohnt. Meine auch, ich hab dich gefunden. Jost kommt nachts bis an die Haustür, nicht weiter. Er steht dort bis zum Morgen, die Hand auf der Klinke, und draußen steht jemand und hat die Hand auch auf der Klinke. Ein ehrlicher Lohn für ehrliche Arbeit. Einen Gefallen.",
+      "kind": "win"
+    },
+    {
+      "day": 3,
+      "time": "18:23",
+      "text": "Die Dämmerung kommt. Die Leute holen die Wäsche rein und verriegeln die Läden.",
+      "kind": "fog"
+    },
+    {
+      "day": 3,
+      "time": "20:47",
+      "text": "Nacht. Der Nebel kriecht über den Zaun.",
+      "kind": "fog"
+    },
+    {
+      "day": 4,
+      "time": "05:11",
+      "text": "Eine Laterne ist heruntergebrannt.",
+      "kind": "fog"
+    },
+    {
+      "day": 4,
+      "time": "05:11",
+      "text": "Der Nebel ist zurückgewichen (0/10).",
+      "kind": "win"
+    },
+    {
+      "day": 4,
+      "time": "05:11",
+      "text": "Die Laternen halten. Der Nebel weicht bis zum nächsten Ring zurück. Der Nebel zieht sich zurück und gibt ein Dorf frei, größer als Letzthof. Es ist vollkommen still. Nicht einmal Vögel.",
+      "kind": "win"
+    },
+    {
+      "day": 4,
+      "time": "05:11",
+      "text": "Ring 3: In der Werkstatt fällt das Tuch von: Grabkiste, Mondfenster. Am Nebelrand beim Brunnen wächst jetzt: Fingernagel, Eichengalle, Rost, Weihwasser, Moorwasser, Gerichtstinte. Beim Krämer gibt es neue Gefäße: Silberschale, Bernsteinphiole.",
+      "kind": "win"
+    },
+    {
+      "day": 4,
+      "time": "05:11",
+      "text": "Jemand kommt aus dem Nebel: Hieronymus Strobl, Gerichtsschreiber eines Gerichts, das es nicht mehr gibt. „Unterwegs ist mir der Zeuge abhandengekommen. Stell einen Schemel neben mich, damit bei seiner Ankunft die Reihenfolge gewahrt bleibt.“",
+      "kind": "voice"
+    },
+    {
+      "day": 4,
+      "time": "05:11",
+      "text": "Hieronymus Strobl schreibt dir auf, womit man draußen Licht gemacht hat: „Laternenlicht: erst Kahnpech, dann Steinsalz. In der Steinschale.“ (Steinschale: beim Krämer, 26 Münzen) Wie viel von jedem, ist verwischt.",
+      "kind": "voice"
+    },
+    {
+      "day": 4,
+      "time": "05:11",
+      "text": "Die Leute legen zusammen, damit du dir neues Werkzeug kaufen kannst (40 Münzen).",
+      "kind": "win"
+    },
+    {
+      "day": 4,
+      "time": "05:11",
+      "text": "Mechthild Raitz kommt zur Werkstatt: „Was zwei nicht schaffen, mag ich sehen. Meine Laterne ist warm geworden. Sie war noch nie warm. Ich hab sie nicht angezündet.“",
+      "kind": "voice"
+    },
+    {
+      "day": 4,
+      "time": "05:11",
+      "text": "Tag 4. Dunst liegt über den Feldern.",
+      "kind": "info"
+    },
+    {
+      "day": 4,
+      "time": "08:15",
+      "text": "Neues Gefäß: Steinschale.",
+      "kind": "win"
+    },
+    {
+      "day": 4,
+      "time": "08:35",
+      "text": "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht.",
+      "kind": "win"
+    },
+    {
+      "day": 4,
+      "time": "08:55",
+      "text": "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht.",
+      "kind": "win"
+    },
+    {
+      "day": 4,
+      "time": "09:15",
+      "text": "Die Laterne brennt mit einem Licht, vor dem der Nebel zurückweicht.",
+      "kind": "win"
+    },
+    {
+      "day": 4,
+      "time": "09:15",
+      "text": "Du gehst zum Laternenhaus von Raitzbach. Zwischen den Häusern sind Leute. Sie stehen an den Fenstern. Geh in der Mitte der Straße, und schau auf das Pflaster.",
+      "kind": "fog"
+    },
+    {
+      "day": 4,
+      "time": "09:15",
+      "text": "Dreizehn Lampen brennen ohne Docht und ohne Öl. An jedem Fenster der Straße steht jemand und sieht hinaus, still, die Hände an der Scheibe, und alle haben Mechthilds Augen. Der vierzehnte Haken ist leer und warm.",
+      "kind": "voice"
+    },
+    {
+      "day": 4,
+      "time": "18:15",
+      "text": "Die Dämmerung kommt. Die Leute holen die Wäsche rein und verriegeln die Läden.",
+      "kind": "fog"
+    },
+    {
+      "day": 4,
+      "time": "20:39",
+      "text": "Nacht. Der Nebel kriecht über den Zaun.",
+      "kind": "fog"
+    },
+    {
+      "day": 5,
+      "time": "05:03",
+      "text": "3 Laternen sind heruntergebrannt.",
+      "kind": "fog"
+    },
+    {
+      "day": 5,
+      "time": "05:03",
+      "text": "Der Nebel ist zurückgewichen (0/10).",
+      "kind": "win"
+    },
+    {
+      "day": 5,
+      "time": "05:03",
+      "text": "Die Laternen im stillen Dorf halten. Dahinter, wo kein Ring mehr ist, siehst du zum ersten Mal einen Pfad, den dir niemand gezeigt hat. Er beginnt am Tor.",
+      "kind": "fog"
+    },
+    {
+      "day": 5,
+      "time": "05:03",
+      "text": "Walburga Imhof kommt zur Werkstatt: „Für einen Handschlag bin ich gut. Für das da brauch ich dich. Der Schatten von Kaspar war heut früh schon am Nebelrand, als Kaspar noch geschlafen hat.“",
+      "kind": "voice"
+    },
+    {
+      "day": 5,
+      "time": "05:03",
+      "text": "Tag 5. Dunst liegt über den Feldern.",
+      "kind": "info"
+    }
+  ],
+  "nextId": 77,
+  "weather": "mist",
+  "journey": null,
+  "achievements": [
+    "quest:dead",
+    "quest:visitor",
+    "quest:water",
+    "geheimnis",
+    "ring",
+    "journey",
+    "ring",
+    "quest:fog",
+    "ring",
+    "journey"
+  ],
+  "usedLines": [
+    "bring_problem.hope.any.00346",
+    "bring_problem.hope.any.00345",
+    "bring_problem.distrust.lying.00002",
+    "try_item.distrust.any.00256",
+    "thanks.gratitude.any.00014",
+    "pay.gratitude.any.00171",
+    "try_item.distrust.any.00277",
+    "thanks.gratitude.any.00017",
+    "pay.gratitude.any.00166",
+    "try_item.distrust.any.00283",
+    "thanks.gratitude.any.00027",
+    "pay.gratitude.any.00192",
+    "fig.agnes-ruoff.015",
+    "bring_problem.fear.any.00318",
+    "arrival.indifference.any.00283",
+    "bring_problem.fear.any.00320",
+    "fig.walburga-imhof.002",
+    "thanks.gratitude.any.00021",
+    "pay.gratitude.any.00177",
+    "fig.hieronymus-strobl.018",
+    "bring_problem.hope.any.00339",
+    "bring_problem.any.honest.00083"
+  ],
+  "zettel": {
+    "materials": [
+      "kahnpech",
+      "steinsalz"
+    ],
+    "vessel": "stone",
+    "doses": [
+      null,
+      null
+    ],
+    "ring": 3,
+    "von": "Hieronymus Strobl"
+  },
+  "nebel": {
+    "zungen": [],
+    "banne": [],
+    "fragmente": [],
+    "merkmale": [],
+    "grenze": "offen",
+    "grenzFront": null,
+    "grenzeNaechte": 0,
+    "erinnert": false
+  },
+  "stats": {
+    "brews": 16,
+    "potionsUsed": 16,
+    "lampsLit": 12,
+    "journeys": 2
+  },
+  "secretsKnown": [
+    "bewohner:gerlinde-haas#das-wasser"
+  ],
+  "nacht": {
+    "day": 5,
+    "fogBefore": 0,
+    "fogAfter": 0,
+    "teile": [
+      {
+        "text": "Der Nebel kriecht jede Nacht",
+        "n": 1
+      },
+      {
+        "text": "12 Laternen hielten",
+        "n": -12
+      }
+    ],
+    "lampsHeld": 12,
+    "lampsFlickered": 0,
+    "burnedOut": 3,
+    "lost": [],
+    "ringOpened": null,
+    "expired": 0
+  },
+  "ausbau": [
+    "korb",
+    "winde",
+    "docht"
+  ],
+  "processed": {
+    "eisenspan|grind": 1
+  },
+  "pending": [
+    {
+      "material": "eisenspan",
+      "process": "bury",
+      "n": 1,
+      "readyDay": 6
+    }
+  ]
+}

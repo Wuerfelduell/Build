@@ -1,0 +1,17 @@
+# kan_SOUND 16x16
+................
+.....kkkkkkkkkk.
+.....kwwwwwwwwk.
+.....kwwwwwwwwk.
+.....kwwkkkkwwk.
+.....kwwk..kwwk.
+.....kwwk..kwwk.
+.....kwwkkkkwwk.
+..kkkkwwkwwwwwk.
+.kkwwwwwkwwwwwk.
+.kwwwwwwkwwwwwk.
+.kwwwwwwkkwwwkk.
+.kwwwwwkkkkkkk..
+.kkwwwkk........
+..kkkkk.........
+................

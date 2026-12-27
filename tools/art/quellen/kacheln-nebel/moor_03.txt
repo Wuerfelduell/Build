@@ -1,0 +1,17 @@
+# moor_03 16x16
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeebbbbbeeeeeeee
+eebfFFccceeeeeee
+eeeccccceeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeebbbbbbeee
+eeeeeebbfccccbee
+eeeeeeecccceeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee

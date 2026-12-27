@@ -1,0 +1,17 @@
+# reiter_hover 32x16
+................................
+................................
+...MMMMMMMMMMMMMMMMMMMMMMMMMM...
+..MllllllllllllllllllllllllllM..
+.MllllllllllllllllllllllllllllM.
+MllllllllllllllllllllllllllllllM
+MllllllllllllllllllllllllllllllM
+MllllllllllllllllllllllllllllllM
+MllllllllllllllllllllllllllllllM
+MllllllllllllllllllllllllllllllM
+MllllllllllllllllllllllllllllllM
+MllllllllllllllllllllllllllllllM
+MllllllllllllllllllllllllllllllM
+MllllllllllllllllllllllllllllllM
+MllllllllllllllllllllllllllllllM
+MllllllllllllllllllllllllllllllM

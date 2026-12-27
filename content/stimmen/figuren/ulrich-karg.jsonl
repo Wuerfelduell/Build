@@ -1,0 +1,15 @@
+{"id":"fig.ulrich-karg.001","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:ulrich-karg","text":"Um den Rest in meinen Schuhen, du hast noch nie einen Müller aus dem Weiher steigen sehen. Wo darf ich ausleeren?"}
+{"id":"fig.ulrich-karg.002","occasion":"arrival","feeling":"*","stance":"*","villager":"bewohner:ulrich-karg","text":"Schlag ein, Meister, ich trag dir jeden Sack vom Tor bis an die Bank, wenn ich heut Nacht auf dem Wagen schlafen darf."}
+{"id":"fig.ulrich-karg.003","occasion":"greeting","feeling":"*","stance":"*","villager":"bewohner:ulrich-karg","text":"Eine Hand hinterm Rücken, Meister? Da setz ich auf die andere."}
+{"id":"fig.ulrich-karg.004","occasion":"bring_problem","feeling":"*","stance":"lying","villager":"bewohner:ulrich-karg","text":"Ich verwett mein Hemd, damit hab ich nichts zu tun. {Symptom}"}
+{"id":"fig.ulrich-karg.005","occasion":"describe_symptom","feeling":"*","stance":"lying","villager":"bewohner:ulrich-karg","text":"Da kannst du jeden fragen, der mit mir gewettet hat. {Detail}"}
+{"id":"fig.ulrich-karg.006","occasion":"directions","feeling":"*","stance":"*","villager":"bewohner:ulrich-karg","text":"Du gehst {ZumZiel}. Was gilt's, dass du den Rückweg schneller schaffst?"}
+{"id":"fig.ulrich-karg.007","occasion":"journey_back","feeling":"*","stance":"*","villager":"bewohner:ulrich-karg","text":"Hast du {AmZiel} noch an die Heimfahrt geglaubt? Ich hätt schon fast gezahlt."}
+{"id":"fig.ulrich-karg.008","occasion":"try_item","feeling":"*","stance":"*","villager":"bewohner:ulrich-karg","text":"Wetten, dass ich beim ersten Schnuppern niesen muss?"}
+{"id":"fig.ulrich-karg.009","occasion":"side_effect","feeling":"*","stance":"*","villager":"bewohner:ulrich-karg","text":"{Nebenwirkung} Auf den Ausgang hat keiner gesetzt, am wenigsten ich."}
+{"id":"fig.ulrich-karg.010","occasion":"pay","feeling":"*","stance":"*","villager":"bewohner:ulrich-karg","text":"Gut, du gewinnst. Hier hast du {Preis} und meinen Handschlag dazu.","tags":["money"]}
+{"id":"fig.ulrich-karg.011","occasion":"gossip","feeling":"*","stance":"*","villager":"bewohner:ulrich-karg","text":"Eine Wette wär noch offen wegen {Person}. {Geruecht}","tags":["gossip"]}
+{"id":"fig.ulrich-karg.012","occasion":"hint","feeling":"*","stance":"unsure","villager":"bewohner:ulrich-karg","text":"Da hab ich seinerzeit einen halben Sack draufgesetzt. {Hinweis}"}
+{"id":"fig.ulrich-karg.013","occasion":"fog_fear","feeling":"*","stance":"*","villager":"bewohner:ulrich-karg","text":"Ich biet dir meinen ganzen Lohn, wenn du mir sagst, dass du das Schlagen unterm Boden auch hörst.","tags":["fog"]}
+{"id":"fig.ulrich-karg.014","occasion":"farewell","feeling":"*","stance":"*","villager":"bewohner:ulrich-karg","text":"Wer zuerst am Tor ist, darf dem andern den Weg versperren."}
+{"id":"fig.ulrich-karg.015","occasion":"complain","feeling":"*","stance":"*","villager":"bewohner:ulrich-karg","text":"Du nennst das ein volles Maß? Heb einmal den Boden an, ich kenn den Griff.","secret":"der-metzen"}

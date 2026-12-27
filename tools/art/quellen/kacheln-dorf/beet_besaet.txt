@@ -1,0 +1,17 @@
+# beet_besaet 16x16
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+bbbeeBBBBBeebbbb
+bbbeebbbbbeebbbb
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+bbbeeBBBBBeebbbb
+bbbeebbbbbeebbbb
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+bbBeeBBBbbeebbbb
+bbbeebbbbbeebbbb
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee

@@ -1,0 +1,47 @@
+{
+  "lagen": {
+    "still": { "name": "Es ist still", "auftakt": "Der Nebel steht heute ruhig. Zu ruhig, würden die Alten sagen." },
+    "horchen": { "name": "Etwas horcht", "auftakt": "Der Nebel hält manchmal den Atem an. Dann horcht etwas. Bleib stehen, bis es weiterzieht." },
+    "folgt": { "name": "Etwas geht mit", "auftakt": "Neben dir im Nebel geht etwas im selben Schritt. Noch hält es Abstand. Es will wissen, wohin du gehst." },
+    "lichter": { "name": "Lichter im Nebel", "auftakt": "Abseits brennen Lichter, gelbe und blaue. Auf den ersten Stein hat jemand mit Kreide geschrieben: „Trau den {Lüge} nicht.“" },
+    "schwaden": { "name": "Der Nebel atmet", "auftakt": "Der Nebel zieht in Schwaden über die Steine und wieder fort, wie Atem. Geh, wenn er ausatmet." }
+  },
+  "horcht": ["Etwas horcht. Steh still.", "Der Nebel hält den Atem an. Steh still.", "Kein Laut mehr. Steh still."],
+  "vorbei": ["Es zieht weiter. Du hörst, wie es leise deinen Schritt übt.", "Es geht. Etwas Nasses schleift hinter ihm her.", "Es war so nah, dass du seinen Atem riechst. Er riecht nach deiner Werkstatt.", "Der Nebel atmet wieder. Du auch.", "Es hat dich nicht gehört. Oder es hat Zeit."],
+  "ertappt": "Es hat dich gehört.",
+  "schwadeZu": "Der Nebel schlägt über dir zusammen.",
+  "verfolgt": "Hinter dir gehen die Steine aus, einer nach dem anderen. Lauf.",
+  "eingeholt": "Es hat dich eingeholt.",
+  "entkommen": "Am Tor bleibt es stehen. Du hörst, wie es umkehrt. Es hat es nicht eilig.",
+  "fluestern": ["Warte.", "Hier entlang.", "Du hast etwas verloren.", "{Name}?", "Es ist noch warm.", "Dreh dich nicht um.", "Kennst du mich noch?", "Mach das Licht aus.", "Wir sind fast da.", "Du gehst falsch.", "Sag deinen Namen.", "{Name} war auch hier.", "Komm heim.", "Nicht so laut.", "Er hat dich gesehen."],
+  "fundstuecke": [
+    { "id": "milchzahn", "name": "Ein Milchzahn an einer Schnur", "text": "Er wackelt manchmal, als säße er noch in einem Mund.", "gabe": "leben" },
+    { "id": "faehrpfennig", "name": "Der Pfennig eines Fährmanns", "text": "Auf beiden Seiten ist dasselbe Gesicht. Auf einer schläft es.", "gabe": "flucht" },
+    { "id": "kinderhandschuh", "name": "Ein Kinderhandschuh", "text": "Innen ist er warm. Immer.", "gabe": "leben" },
+    { "id": "glockenkloeppel", "name": "Ein Klöppel ohne Glocke", "text": "Wenn du damit zuschlägst, läutet es irgendwo weit weg.", "gabe": "stock" },
+    { "id": "blindes-glas", "name": "Ein blindes Brillenglas", "text": "Du siehst nichts hindurch. Aber du wirst auch schlechter gesehen.", "gabe": "horchen" },
+    { "id": "knotenschnur", "name": "Eine Schnur mit elf Knoten", "text": "Jemand hat gezählt. Beim zwölften hat er aufgehört.", "gabe": "sammlung" },
+    { "id": "rabenfeder", "name": "Eine weiße Rabenfeder", "text": "Sie fällt schneller als ein Stein.", "gabe": "beute" },
+    { "id": "schluessel", "name": "Ein Schlüssel aus Knochen", "text": "Er passt in kein Schloss von Letzthof. Du hast es bei allen versucht, auch bei denen, die du nicht kennst.", "gabe": "sammler" },
+    { "id": "sargnagel", "name": "Ein krummer Sargnagel", "text": "Von innen krumm geschlagen.", "gabe": "stock" },
+    { "id": "wachsohr", "name": "Ein Ohr aus Wachs", "text": "Votivgabe, sagt der Verstand. Es ist abends weicher als morgens.", "gabe": "horchen" },
+    { "id": "hochzeitsband", "name": "Ein Hochzeitsband", "text": "Zwei Namen sind eingestickt. Einer davon trennt sich jede Nacht ein Stück weiter auf.", "gabe": "leben" },
+    { "id": "kompassnadel", "name": "Eine Nadel ohne Kompass", "text": "Sie zeigt auf dich. Egal, wer sie hält.", "gabe": "beute" },
+    { "id": "puppenauge", "name": "Ein Puppenauge", "text": "Es schließt sich, wenn du es hinlegst. Wie es soll. Nur nicht sofort.", "gabe": "sammlung" },
+    { "id": "maulwurfspfote", "name": "Eine Maulwurfspfote", "text": "Sie gräbt nachts kleine Mulden ins Regalbrett.", "gabe": "sammler" },
+    { "id": "taufloeffel", "name": "Ein Tauflöffel", "text": "Der Name darauf ist deiner. Das Jahr stimmt nicht.", "gabe": "leben" },
+    { "id": "siegelring", "name": "Ein Siegelring", "text": "Er drückt das Zeichen deiner Werkstatt ins Wachs. Der alte Meister trug keinen Ring.", "gabe": "sammlung" }
+  ],
+  "gaben": {
+    "leben": "+{n} Leben im Kampf",
+    "sammlung": "+{n} Sammlung zu Kampfbeginn",
+    "stock": "+{n} Schaden mit dem Stock",
+    "flucht": "Die Flucht aus einem Kampf gelingt immer",
+    "beute": "+{n} Beute nach einem Sieg",
+    "horchen": "Horcht etwas, hast du mehr Zeit, stehen zu bleiben",
+    "sammler": "+{n} am ersten Fund jedes Wegs"
+  },
+  "alleGefunden": "Du kennst das Ding schon. Du nimmst stattdessen, was darunter liegt.",
+  "kundeBoss": "Was am Ziel wartet: {Wer}. {Zeichen}",
+  "kundeFrei": "Am Ziel wartet nichts mehr, das dir den Weg versperrt."
+}

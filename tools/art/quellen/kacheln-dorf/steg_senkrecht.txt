@@ -1,0 +1,17 @@
+# steg_senkrecht 16x16
+..ooooooooBBBee.
+..ooBBBBBBBBBee.
+..ooBBBBBBBBBee.
+...eeeeeeeeeeee.
+..oooooooooBBee.
+..ooBBBBBBBBBee.
+..ooBBBBBBBBBee.
+...eeeeeeeeeeee.
+..ooooooooooBee.
+..ooBBBBBBBBBee.
+..ooBBBBBBBBBee.
+...eeeeeeeeeeee.
+..ooooooooBBBee.
+..ooBBBBBBBBBee.
+..ooBBBBBBBBBee.
+...eeeeeeeeeeee.

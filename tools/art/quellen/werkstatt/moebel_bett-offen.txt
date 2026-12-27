@@ -1,0 +1,17 @@
+# moebel_bett-offen 32x16
+................................
+..kkkk..........................
+.koooBkkkkk.....................
+.kBBBBkhhhhkkkkkkkkkkkkkkk......
+.kBBBBhhhhhhhhhhhhhmmmmmmmk.....
+.kBBohhhhhhhhhhhhmmmmmmmmmBkkk..
+.kBBBBhhhhhhhhhmmmmmmmmmmmBooBk.
+.kBBBBBhhhhhhhmmmmmmmmmmmmBBBBk.
+.kBBBBBBBBBhMMmmmmmmmmmmmmBBBBk.
+.kBBBBBBBBBMMMllllllllllllBBBBk.
+.kBBBBBBBBBlllllllllllllllBBBBk.
+.kBBBBBBBBBBBBBBBBBBBBBBBBBBBBk.
+.kBBBBkkkkkkkkkkkkkkkkkkkkBBBBk.
+.kBBBBk..................kBBBBk.
+..kkkk....................kkkk..
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn

@@ -1,0 +1,122 @@
+/* Co-op: the frame around the two halves (schale.ts) and what is different inside a half (seite.ts). */
+html.koop-schale,html.koop-schale body {height:100%;margin:0;overflow:hidden;background:#060907}
+html.koop-schale body>:not(.koop) {display:none!important}
+.koop {position:fixed;inset:0}
+.koop-haelften {position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u) * 2);background:var(--leder-d)}
+.koop-haelften iframe {width:100%;height:100%;border:0;display:block;background:#060907}
+/* join and pause page */
+.koop-blatt {position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,5,4,.72);z-index:5}
+.koop-blatt[hidden] {display:none}
+.koop-buch {display:grid;gap:calc(var(--u) * 5);width:min(calc(var(--u) * 330),calc(100vw - var(--u) * 16));max-height:calc(100vh - var(--u) * 8);overflow:auto;box-sizing:border-box;
+  padding:calc(var(--u) * 8) calc(var(--u) * 10);border:calc(var(--u) * 8) solid transparent;border-image:url(/ui/grimoire/rahmen-leder.png) 8 / calc(var(--u) * 8) stretch;
+  background:url(/ui/grimoire/papier.png) 0 0 / calc(var(--u) * 32) repeat;background-clip:padding-box;color:var(--tinte);font-size:calc(var(--t) * 6.5);image-rendering:pixelated}
+.koop-buch h2 {margin:0;text-align:center;color:var(--tinte);font-size:calc(var(--t) * 13);text-shadow:none}
+.koop-buch p {margin:0;color:var(--tinte);text-align:center}
+.koop-leute {display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u) * 12)}
+.koop-person {display:grid;justify-items:center;gap:calc(var(--u) * 3);align-content:start}
+.koop-person img {width:calc(var(--u) * 32);height:calc(var(--u) * 64);image-rendering:pixelated}
+.koop-person strong {font-size:calc(var(--t) * 9)}
+.koop-person[data-n="1"] strong {color:var(--tinte-gruen)} .koop-person[data-n="2"] strong {color:var(--tinte-rot)}
+.koop-person dl {display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u) * 1) calc(var(--u) * 4);margin:0;width:100%}
+.koop-person dt {text-align:right;color:var(--tinte-blass)} .koop-person dd {margin:0}
+.koop-stand {min-height:calc(var(--t) * 12);font-weight:700}
+.koop-person.bereit .koop-stand {color:var(--tinte-gruen)}
+.koop-buch footer {display:flex;justify-content:center;gap:calc(var(--u) * 6)}
+.koop-buch button {color:var(--tinte);background:none;border:calc(var(--u) * 4) solid transparent;border-image:url(/ui/grimoire/knopf.png) 4 fill / calc(var(--u) * 4) stretch;box-shadow:none;
+  min-height:calc(var(--u) * 14);padding:0 calc(var(--u) * 4);font-size:calc(var(--t) * 6);cursor:pointer}
+
+/* inside a half: the selection each player moves, in their colour */
+html[data-haelfte] {--koop:#5f9a52}
+html[data-haelfte="2"] {--koop:#c4503f}
+.koop-wahl {outline:var(--u) solid var(--koop)!important;outline-offset:var(--u)!important}
+.koop-feld {outline-style:dashed!important;background-color:rgba(255,240,190,.9)!important}
+html[data-haelfte] .world-controls {display:none!important}
+html[data-haelfte="2"] :is(.hotbar,.book-tabs) kbd {display:none}
+.koop-wo {position:fixed;right:calc(var(--u) * 6);bottom:calc(var(--u) * 6);z-index:9;padding:var(--u) calc(var(--u) * 4);font:calc(var(--t) * 5.5) var(--pix);color:#f0dcb0;background:rgba(20,12,10,.72);pointer-events:none}
+.koop-wo:empty,body:has(#panel:not([hidden]),.seite,.kampf,.lost,.titel) .koop-wo {display:none}
+/* half the width: the strap keeps day, hour, fog and coins; the book's tabs stay inside the picture */
+html[data-haelfte] :is(.hud-wetter,.hud-phase,.hud-ort,.hud-tagbogen) {display:none}
+html[data-haelfte] .hud-tag {white-space:nowrap}
+@media (min-width:800px) {html[data-haelfte] #panel:not(.at-station,[data-tab=gespraech]) {left:calc(50% + var(--u) * 13);width:calc(100vw - var(--u) * 46)}}
+html[data-haelfte] #prompt {left:auto;right:calc(var(--u) * 6);bottom:calc(var(--u) * 20);transform:none}
+@media (max-width:799px) {
+  html[data-haelfte] .hud-stats {flex-wrap:nowrap}
+  html[data-haelfte] .nebel-kopf {display:none}
+  html[data-haelfte] .nebel-marken i {width:calc(var(--u) * 7)}
+  html[data-haelfte] .hud-nebel {min-width:0}
+  html[data-haelfte] .nebel-fuss {white-space:nowrap}
+  html[data-haelfte] .leitfaden {top:calc(var(--u) * 22);bottom:auto;width:calc(var(--u) * 116)}
+  html[data-haelfte] .lf-schritte {display:none}
+  html[data-haelfte] #toast {bottom:calc(var(--u) * 42)}
+}
+/* the fight in a narrow half: both stand side by side above the move list; the course of the fight stays in the last lines */
+@media (max-width:959px) {
+  html[data-haelfte] .kbox {grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"head" "kopf" "stage" "log";padding:calc(var(--u) * 3);gap:calc(var(--u) * 2);overflow:hidden}
+  html[data-haelfte] .kopf {overflow:hidden;gap:calc(var(--u) * 4)}
+  html[data-haelfte] .kampf .fight-stage {min-height:0;max-height:43vh;overflow:auto;padding:calc(var(--u) * 2) calc(var(--u) * 4)}
+  html[data-haelfte] .klog {margin:0;max-height:calc(var(--u) * 34);padding:0 calc(var(--u) * 4);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+  html[data-haelfte] .klog::before {display:none}
+  html[data-haelfte] .fight-stage .ring-wrap {height:calc(var(--u) * 58);min-height:0}
+  html[data-haelfte] :is(.creature-sign,.keeper-sign) {width:auto;min-height:0}
+  html[data-haelfte] .combatant h2 {font-size:calc(var(--t) * 8);margin:0}
+}
+@media (max-width:799px) {
+  html[data-haelfte] .pause-button {display:none}
+  html[data-haelfte] .hud-rechts {display:flex!important}
+  html[data-haelfte] .hud-stats {gap:calc(var(--u) * 4)}
+  html[data-haelfte] .kampf:has(.defense-button,.timing-button) :is(.tells,.fight-stage>p.dim) {display:none}
+  /* the creature's name stands beside the round counter, above its own block */
+  html[data-haelfte] .kopf {overflow:visible;gap:calc(var(--u) * 2)}
+  html[data-haelfte] :is(.zuege,.defense-button) kbd,html[data-haelfte] .potion-taste {display:inline-block!important}
+  html[data-haelfte] .potion-action .potion-taste {top:0;right:0}
+}
+/* the path's calls (pfad-leben.ts) stand below the guide's slip */
+html[data-haelfte] .pfadruf {top:41%;width:max-content;max-width:90vw}
+/* the lab at half the width (entdeckung.css): a step's name gets its own line, the filters stand two by two */
+html[data-haelfte] #panel .steps .step {flex-wrap:wrap;row-gap:calc(var(--u) * 1)}
+html[data-haelfte] #panel .steps .step-head {flex:1 1 calc(100% - var(--u) * 16)}
+html[data-haelfte] .filters {grid-template-columns:repeat(2,minmax(0,1fr))}
+/* both choose at once: the row of digits is green's, so red's buttons do not name them */
+html[data-haelfte].zahlen-fremd .kampf kbd.zahl.zahl {display:none!important}
+/* two halves need a wide screen and a keyboard or gamepads: phones are not offered the game for two */
+@media (max-width:799px),(max-height:500px) {.titel-zweit {display:none!important}}
+/* a boss for two (kampf.ts, combat/zuzweit.ts): the other keeper beside you, whom it looks at, waiting for each other */
+.mit-hueter {display:flex;align-items:center;gap:calc(var(--u) * 3);margin-top:calc(var(--u) * 2);padding:calc(var(--u) * 1.5) calc(var(--u) * 3);background:rgba(18,10,8,.78);box-shadow:0 0 0 var(--u) rgba(0,0,0,.5);color:#e8d9b8;order:6}
+.mit-hueter .kampf-bild {width:calc(var(--u) * 16)!important;height:calc(var(--u) * 32)!important}
+.mit-hueter>div {display:grid;gap:var(--u);min-width:calc(var(--u) * 80)}
+.mit-hueter .meter {width:100%;height:calc(var(--u) * 6);order:0;box-sizing:border-box}
+.mit-hueter.liegt {color:#f08a72}
+.mit-wartet {order:6;margin:calc(var(--u) * 2) 0 0;color:#e8d9b8;text-shadow:0 1px 0 #000}
+.kampf .combatant .intent .intent-blick {color:var(--tinte-blau)} .kampf .combatant .intent .intent-blick.dich {color:var(--tinte-rot);font-weight:700}
+.zuege>button.helfen {grid-column:1/-1}
+.kampf-wartet {display:grid;align-content:center;justify-items:center;text-align:center;gap:calc(var(--u) * 3);min-height:calc(var(--u) * 60)}
+.kampf-wartet :is(h3,p) {margin:0}
+html[data-haelfte] .combatant.you.schwach .mit-hueter .meter {border-color:#000;box-shadow:none;animation:none}
+/* narrow halves: the other keeper stands in the free corner beside the round, and every line counts */
+@media (max-width:799px) {
+  /* life and Sammlung in one line under the bar, so a full bag never pushes them out of the picture */
+  html[data-haelfte] .combatant.you {grid-template-columns:auto auto minmax(0,1fr);align-items:start;row-gap:var(--u)}
+  html[data-haelfte] .combatant.you>* {grid-column:2/-1}
+  html[data-haelfte] .combatant.you>.keeper-sign {grid-column:1;grid-row:1/6}
+  html[data-haelfte] .combatant.you>.meter {grid-row:1}
+  html[data-haelfte] .combatant.you>p.small {grid-column:2;grid-row:2;margin:0;white-space:nowrap}
+  html[data-haelfte] .combatant.you>.concentration {grid-column:3;grid-row:2;align-self:center;margin:0}
+  html[data-haelfte] .combatant.you>span.dim {display:none}
+  html[data-haelfte] .kampf .mit-hueter {position:fixed;left:calc(var(--u) * 3);top:calc(var(--u) * 3);right:calc(var(--u) * 98);max-width:calc(var(--u) * 200);box-sizing:border-box;margin:0;padding:var(--u) calc(var(--u) * 3);z-index:2}
+  html[data-haelfte] .mit-hueter .kampf-bild {width:calc(var(--u) * 9)!important;height:calc(var(--u) * 18)!important}
+  html[data-haelfte] .mit-hueter>div {flex:1;min-width:0;grid-template-columns:auto minmax(0,1fr);column-gap:calc(var(--u) * 3);align-items:center}
+  html[data-haelfte] .mit-hueter .meter {grid-column:1/-1;grid-row:2;height:calc(var(--u) * 4)}
+  html[data-haelfte] .mit-hueter span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html[data-haelfte] .kampf .intent {flex-flow:row wrap;column-gap:calc(var(--u) * 5)}
+  html[data-haelfte] .kampf .intent>strong {flex-basis:100%}
+  /* too much to say about the creature: its own rule is left out first (it wraps out of sight), never your life */
+  html[data-haelfte] .kampf .kopf {min-height:0}
+  html[data-haelfte] .kampf .kopf>.foe {flex:0 1 auto;min-height:0;grid-template-rows:minmax(0,1fr)}
+  html[data-haelfte] .kampf .foe-info {align-self:stretch;min-height:0;flex-flow:column wrap;align-content:flex-start;overflow:hidden}
+  html[data-haelfte] .kampf .foe-info>* {max-width:100%;box-sizing:border-box}
+  html[data-haelfte] .combatant.you .keeper-sign .kampf-bild {width:calc(var(--u) * 16);height:calc(var(--u) * 32)}
+  html[data-haelfte] .combatant .foe-info .eigenart {order:1}
+  html[data-haelfte] .combatant.foe .creature-sign {align-self:start}
+  html[data-haelfte] .kampf:has(.mit-hueter):has(.defense-button,.timing-button,.helfen) :is(.eigenart,.tells) {display:none}
+}
+@media (max-width:959px) {html[data-haelfte] .potion-seen {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}

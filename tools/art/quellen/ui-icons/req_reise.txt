@@ -1,0 +1,17 @@
+# req_reise 16x16
+................
+..kkkkkkkkkk....
+..kwwwwwwwFkk...
+..kwwwwwwwFFkk..
+..kwwwwwwCFFFk..
+..kwwwwwwCCwFk..
+..kwwwCCCCCCFk..
+..kwwwCCwCCwFk..
+..kwwwCCwCwwFk..
+..kwwwCCwwwwFk..
+..kwwCCCwwwwFk..
+..kwwwwwwwwwFk..
+..kwwwwwwwwwFk..
+..kFFFFFFFFFFk..
+..kkkkkkkkkkkk..
+................

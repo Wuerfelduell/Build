@@ -1,0 +1,17 @@
+# wald-deko_dornen 16x16
+................
+................
+................
+................
+................
+........kkk.kkk.
+..kkkkkkkBkkkBk.
+..kBkkBkkBkkBkk.
+.kkkBkkBBBkBBkk.
+.kBkBBkkBkBkkBk.
+.kkBkBBBBBkkBkk.
+.kkkBBkBkkBBkBk.
+.kBkkBBBkBBBBkk.
+.kkBBkBBBBkBkk..
+..kkBBBBkBBBBk..
+...kkkkkkkkkkk..

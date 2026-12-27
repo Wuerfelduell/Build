@@ -1,0 +1,17 @@
+# ui_lehrbuch 16x16
+................
+..kkkkkkkkkkkk..
+..kwFmmmmmmmmk..
+..kwFmmmmmmmmk..
+..kwFmmwwwmmmk..
+..kwFmwwmwwmmk..
+..kwFwwmmmwwmk..
+..kwFmwwmwwmmk..
+..kwFmmwwwmmmk..
+..kwFmmmmmmmmk..
+..kwFmmmmmmmmk..
+..kwFFFFFFFFFk..
+..kFwwwwwwwwwk..
+..kFFFFFFFFFFk..
+..kkkkkkkkkkkk..
+................

@@ -1,0 +1,9 @@
+# balken_konz_links 4x8
+..Cl
+.CCC
+Cnnn
+Cnnn
+Cnnn
+Cnnn
+.Cdd
+..Cl

@@ -1,0 +1,17 @@
+# ring4_08 16x16
+ffffffffffffffff
+ffffffffffffffff
+ffffffffffffffff
+ffffffffffffffff
+fffffFFFFFFfffff
+ffffwwwwfffFffff
+fffFFfffffffFfff
+ffFFfffffffffFff
+ffFFfffffffffFff
+fffFFfffffffFfff
+ffffFFfffffFffff
+fffffFFFFFFfffff
+ffffffffffffffff
+ffffffffffffffff
+ffffffffffffffff
+ffffffffffffffff

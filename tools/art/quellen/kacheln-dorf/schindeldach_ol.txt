@@ -1,0 +1,17 @@
+# schindeldach_ol 16x16
+.....TSsTTTTTTTT
+....TSsTTTTTTTTT
+....TSsSSSSSSSSS
+....TSseeeeeeeee
+...TSsSsSSSSSSSs
+...TSsSsSTTTTSSs
+...TSssssSSSSSss
+..TSssssssssssss
+..TSsSSSSSSsSSSS
+..TSsSSSSSSsSSSS
+.TSsSSSSSSSsSSSS
+.TSsSSSSSSSsSSSS
+.TSsSSSSSSSsSSSS
+TSssSTTTTSSsSTTT
+TSsssSSSSSsssSSS
+TSssssssssssssss

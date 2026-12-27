@@ -1,0 +1,17 @@
+# hackklotz 16x16
+................
+...........kkk..
+....kkkk..kBBBk.
+...kSSSSkkBBBBk.
+...kSSSSBBBBkk..
+...kSSSSBBBk....
+..kkSSSSBBBkk...
+.kBBBBBBBBBBBk..
+.kBBBBBBBBBBBk..
+.kBBBBBBBBBBBk..
+..kBBBBBBBBBek..
+..kBBBBBBBBBek..
+..kBBBBBBBBBek..
+..keeeeeeeeeek..
+...kkkkkkkkkknn.
+.....nnnnnnnnn..

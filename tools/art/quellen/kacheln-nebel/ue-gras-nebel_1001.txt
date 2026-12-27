@@ -1,0 +1,17 @@
+# ue-gras-nebel_1001 16x16
+nnnnnnfnlmmmmmmm
+nnnnnnnfllmmmmmm
+nnfnfnfnflmmmmmm
+nfnfnfnfnlmmmmmm
+nnnnfnfnlmmmmmmm
+nnnfnfnflmmmlmmm
+fnfnfnfnlmmllllm
+nfnfnnnflllfnlll
+llllfnfnllfnfnff
+mmmlllllllnfnfnn
+mmmmlllmmlfnnnnn
+mmmlllmmlfnfnnnn
+mmmmllllfnnnnnnn
+mmmmmmllnnnnnnnn
+mmmmmmmlfnnnnnnn
+mmmmmmmlfnnnnnnn

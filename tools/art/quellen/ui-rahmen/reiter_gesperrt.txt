@@ -1,0 +1,17 @@
+# reiter_gesperrt 32x16
+................................
+................................
+...ffffffffffffffffffffffffff...
+..fnnnnnnnnnnnnnnnnnnnnnnnnnnf..
+.fnnnnnnnnnnnnnnnnnnnnnnnnnnnnf.
+fnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnf
+fnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnf
+fnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnf
+fnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnf
+fnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnf
+fnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnf
+fnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnf
+fnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnf
+fnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnf
+fnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnf
+fllllllllllllllllllllllllllllllf

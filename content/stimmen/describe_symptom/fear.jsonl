@@ -1,0 +1,21 @@
+{"id":"describe_symptom.fear.honest.00001","occasion":"describe_symptom","feeling":"fear","stance":"honest","text":"Mehr? Na gut. {Detail} Reicht das?"}
+{"id":"describe_symptom.fear.any.00305","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"{Detail} Musst du jetzt auch schlucken?"}
+{"id":"describe_symptom.fear.any.00306","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"Halt die Lampe ruhig. {Detail}"}
+{"id":"describe_symptom.fear.any.00307","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"Vor dem Teil graut mir. {Detail}"}
+{"id":"describe_symptom.fear.any.00308","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"{Detail} Ist das ein schlimmes Zeichen?"}
+{"id":"describe_symptom.fear.any.00309","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"Hörst du, wie mir die Luft wegbleibt? {Detail}"}
+{"id":"describe_symptom.fear.any.00310","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"{Detail} Gib acht, wem du das sagst."}
+{"id":"describe_symptom.fear.any.00311","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"Nicht so dicht an mein Ohr. {Detail}"}
+{"id":"describe_symptom.fear.any.00312","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"{Detail} Meine Knie fangen wieder an."}
+{"id":"describe_symptom.fear.any.00313","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"Ich krieg's nur leise heraus. {Detail}"}
+{"id":"describe_symptom.fear.any.00314","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"{Detail} Kann das auf mich zurückfallen?"}
+{"id":"describe_symptom.fear.any.00315","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"Wagst du dich da noch dran? {Detail}"}
+{"id":"describe_symptom.fear.any.00316","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"{Detail} Soll ich mich vorsorglich von wem verabschieden?"}
+{"id":"describe_symptom.fear.any.00317","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"Mir ist kalt bis ins Zahnfleisch. {Detail}"}
+{"id":"describe_symptom.fear.any.00318","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"{Detail} Tu mir den Gefallen und erschrick nicht."}
+{"id":"describe_symptom.fear.any.00319","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"Riechst du meinen Angstschweiß? {Detail}"}
+{"id":"describe_symptom.fear.any.00320","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"{Detail} Lieber wär ich mit dir zu zweit, wenn du nachschaust."}
+{"id":"describe_symptom.fear.any.00321","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"Kann mich hier einer hören? {Detail}"}
+{"id":"describe_symptom.fear.any.00322","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"{Detail} Woher krieg ich jetzt einen ruhigen Atem?"}
+{"id":"describe_symptom.fear.any.00323","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"Wenn ich stocke, fass mich nicht an. {Detail}"}
+{"id":"describe_symptom.fear.any.00324","occasion":"describe_symptom","feeling":"fear","stance":"*","text":"{Detail} Lass mich damit nicht allein."}

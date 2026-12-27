@@ -1,0 +1,13 @@
+# zahl_frost_0 8x12
+........
+.kkkkk..
+kkFFFkk.
+kFkkkFk.
+kFkkFFk.
+kFkFkFk.
+kFFkkFk.
+kFkkkFk.
+kkCCCkk.
+.kkkkk..
+........
+........

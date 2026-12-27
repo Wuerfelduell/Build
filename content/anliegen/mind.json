@@ -1,0 +1,1000 @@
+[
+  {
+    "id": "glockenschlaege-im-schlaf",
+    "domain": "mind",
+    "ring": 0,
+    "symptoms": [
+      "Ich höre nachts eine Glocke. Wir haben keine Glocke. Ich zähle die Schläge, und morgens fehlt mir die Zeit dazwischen.",
+      "Ich kann nicht mehr schlafen, weil irgendwo unten etwas schlägt, dumpf, wie durch Wasser.",
+      "Meine Stunden stimmen nicht mehr. Ich rufe drei, und alle sehen mich an, weil die Sonne schon untergeht."
+    ],
+    "details": [
+      "Es schlägt nur, wenn ich in der Kapelle liege. Im Freien höre ich nichts, aber da schlafe ich nicht, da friert man.",
+      "Ich hab die Schläge mitgeschrieben, mit Strichen an der Wand. Es werden jede Nacht mehr.",
+      "Ich geh nicht zum Brunnen. Das hat damit nichts zu tun. Gar nichts."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "calm",
+        "forget"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "liquid",
+        "clues": [
+          "Aber nichts Nasses, hörst du? Nichts aus Wasser, nichts zum Trinken. Was nass ist, hört mit."
+        ]
+      }
+    ],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Ambros ruft die Stunden jetzt die ganze Nacht. Niemand im Dorf schläft mehr richtig. Nach einer Woche ruft er Namen statt Stunden."
+    },
+    "outcomes": {
+      "silence": "Ambros schläft zum ersten Mal seit Monaten durch. Morgens steht er am Brunnen, ohne es zu merken, die Hand auf dem Rand, und weiß nicht, wie er dahin kam.",
+      "calm": "Er hört die Glocke noch, aber sie stört ihn nicht mehr. Er zählt mit wie mit einem Freund. Die Striche an der Wand werden weiter mehr.",
+      "forget": "Er weiß nicht mehr, dass es je eine Glocke gab. Er weiß auch nicht mehr, warum er den Brunnen meidet, und holt am nächsten Tag zum ersten Mal Wasser."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "die-zweite-abschrift",
+    "domain": "mind",
+    "ring": 3,
+    "after": [
+      "das-siegel-des-gerichts"
+    ],
+    "symptoms": [
+      "Die zweite Abschrift liegt nicht mehr in meinen Akten. Sie liegt im Archiv unter dem Gericht. Ich habe sie dort gesehen, im Traum, und ich träume nie.",
+      "Auf meinen Papieren steht jeden Morgen ein Name mehr aus Letzthof. In meiner Schrift. Ich schreibe nachts nicht.",
+      "Ich muss die zweite Abschrift lesen. Ganz. Ich habe nur die Ortsnamen gelesen, und das war ein Verfahrensfehler."
+    ],
+    "details": [
+      "Vermerk: Das Archiv liegt unter dem Saal, die Treppe hinter dem Richtertisch. Wer hinuntergeht, wird aufgerufen.",
+      "Wer die Abschrift liest, liest auch, wer die Gegend angezeigt hat. Ich vermute, dass ich den Namen kenne. Ich vermute es seit Wochen.",
+      "Es ist ein Urteil, keine Krankheit. Ein Urteil kann man aufheben. Dafür braucht es einen, der den Fehler findet."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "sever",
+        "forget"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "fogtouched",
+        "clues": [
+          "Nichts, was schon im Nebel war. Das ist Beweismittel, und Beweismittel werden nicht verunreinigt."
+        ]
+      },
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Nachts tagt das Gericht. Wenn du das Urteil anfassen willst, musst du es tun, während verhandelt wird."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "cave",
+      "name": "das Archiv unter dem Gericht",
+      "nameTo": "zum Archiv unter dem Gericht",
+      "nameAt": "im Archiv unter dem Gericht",
+      "ring": 3,
+      "task": "witness",
+      "goal": "Im Archiv unter dem Gericht die zweite Abschrift finden und lesen, was über Letzthof darin steht.",
+      "directions": [
+        "Wie zum Gerichtssaal: den Anschlagzetteln nach, die dreizehn Stufen hinauf, über den auf der siebten.",
+        "Hinter dem Richtertisch führt eine Treppe hinunter. Unten sind Regale bis an die Decke, und jedes Fach hat einen Ortsnamen."
+      ],
+      "atDestination": "Das Fach „Letzthof“ ist das einzige, in dem noch etwas liegt. Die zweite Abschrift ist ausgefüllt bis auf eine Zeile: das Datum der Vollstreckung. Darunter steht der Name dessen, der angezeigt hat. Es ist der Name, mit dem der Mesner nachts gerufen wird."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Hieronymus schreibt in der sechsten Nacht das Datum in die Zeile. Er weiß nicht, warum. Am Morgen ist der Nebel bis an den Brunnen gekommen."
+    },
+    "outcomes": {
+      "reveal": "Hieronymus liest es, liest es noch einmal und geht zu Ambros in die Kapelle. Sie reden die ganze Nacht. Am Morgen ruft Ambros zum ersten Mal keine Stunde aus, sondern einen Namen: seinen eigenen.",
+      "sever": "Die Abschrift reißt quer durch den Ortsnamen. Hieronymus vermerkt: Verfahren eingestellt mangels Zuständigkeit. Er lacht dabei, zum ersten Mal, und es klingt furchtbar.",
+      "forget": "Hieronymus vergisst, dass es eine zweite Abschrift gab. Er schreibt weiter, jede Nacht, und jeden Morgen steht ein Name weniger aus Letzthof auf seinem Papier."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 5
+    },
+    "reveals": [
+      {
+        "villager": "bewohner:hieronymus-strobl",
+        "secret": "die-zweite-abschrift"
+      }
+    ],
+    "askers": {
+      "villagers": [
+        "bewohner:hieronymus-strobl"
+      ]
+    },
+    "outcomeOther": "Die zweite Abschrift ist zu lesen, ganz. Hieronymus liest dir die letzte Zeile vor und schweigt dann so lange, dass die Kerze herunterbrennt. Am Morgen geht er zu Ambros."
+  },
+  {
+    "id": "das-verlegte-amen",
+    "domain": "mind",
+    "ring": 0,
+    "symptoms": [
+      "Mir kommt das Amen schon beim ersten Wort heraus. Danach bring ich das Gebet nicht mehr zusammen.",
+      "Ich fang ein Vaterunser an und bin schon fertig. Die Leute knien noch und warten.",
+      "Seit Sonntag fällt mir von jedem Gebet bloß der Schluss ein. Auch von dem für die Kranken."
+    ],
+    "details": [
+      "In der Sakristei weiß ich noch jedes Wort. Auf der Kanzel ist Schluss.",
+      "Am Sonntag hab ich die halbe Litanei ausgelassen. Die Suppe war schon aufgetragen.",
+      "Wenn der Hirtenbub mit den Lippen mitgeht, komm ich bis zur dritten Bitte."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "bind",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Die Kranken schicken den Mesner wieder heim. Für ein Amen reicht ihnen der Nachbar."
+    },
+    "outcomes": {
+      "reveal": "Auf der Kanzel sieht Ambros, wie weit unten die Leute schon sind. Sie beten ihm voraus. Er lässt sie anfangen und hat zum ersten Mal das letzte Wort.",
+      "bind": "Die Worte hängen wieder aneinander. Beim Tischgebet kommt die Litanei gleich mit. Die Suppe wird kalt.",
+      "ward": "Auf der Kanzel bringt Ambros den Segen ganz zu Ende. Vom Kirchhof her sagt einer ungeduldig Amen, bis die Tür zufällt."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "das-blaue-tuch",
+    "domain": "mind",
+    "ring": 0,
+    "symptoms": [
+      "Ich kann auf dem blauen Läufer in der Kapelle nicht stehen. Ich mein, ich fall von einer Brücke.",
+      "Mitten im Gang packt mich der Schwindel. Ich seh unter dem blauen Tuch das Wasser schießen.",
+      "Über den Läufer komm ich bloß auf allen vieren. Ich weiß doch, wie dick die Steinplatten drunter sind."
+    ],
+    "details": [
+      "Den Stoff hat die Witwe vom Brückenwart gebracht. Ich hab ihr dafür zwei Kerzen versprochen.",
+      "Roll ich den Läufer auf, ist mir bloß an den beiden Enden schlecht.",
+      "Fähr ist barfuß drüber. Auf halbem Weg hat er die Hosen hochgekrempelt."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "reveal",
+        "anchor",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "tide",
+        "clues": [
+          "Lass mir die Finger von allem, was Wasser steigen lässt. Es schwappt schon über den Saum."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Ambros springt über die vermeintliche Lücke. Sein Knie trifft die Kante der untersten Altarstufe.",
+      "hurt": ["bewohner:ambros-zehnder"]
+    },
+    "outcomes": {
+      "calm": "Ambros geht aufrecht durch den Gang. Die Leute sehen, wie er auf halbem Weg innehält und den Enten Platz macht.",
+      "reveal": "Zwischen den Wellen kommen Trittsteine zum Vorschein. Ambros markiert jeden mit Kreide. Der letzte hat sich über Nacht bewegt.",
+      "anchor": "Das Tuch liegt fest auf Stein. Beim Aufrollen zieht es Ambros beinahe die Arme aus. Die Witwe mag es jetzt auch nicht mehr.",
+      "ward": "Das Wasser teilt sich vor den Stiefeln des Mesners. Die Leute gehen dicht hinter ihm. Fähr wartet ab, bis sie drüben sind, und wirft die Angel aus."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "die-schlechte-nachricht",
+    "domain": "mind",
+    "ring": 0,
+    "symptoms": [
+      "Ich krieg ein Grinsen, sobald mir einer sein Leid sagt. Ich schäm mich bis unter die Haare.",
+      "Gestern hat mir eine vom Tod ihres Bruders erzählt. Ich hab gelacht. Es war mir zum Heulen.",
+      "Wenn einer weint, zieht's mir die Mundwinkel bis zu den Ohren. Die Leute halten mich für ein Vieh."
+    ],
+    "details": [
+      "Am Beichtstuhl hat einer ein lachendes Maul ins Holz geschnitten. Auf meiner Seite.",
+      "Ich hab's mit dem Daumen zugehalten. Da konnt ich der Frau wenigstens die Hand geben.",
+      "Der Bruder war mein Freund. Ich hab mich vor dem Begräbnis im Schuppen versteckt."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "sever",
+        "calm"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 3,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Die Witwe legt den Kranz allein nieder. Als Ambros die Hand nach ihrem Korb ausstreckt, spuckt sie hinein."
+    },
+    "outcomes": {
+      "ward": "Bei der nächsten Klage bleibt Ambros ernst. Im Beichtstuhl splittert das Holz an beiden Mundwinkeln.",
+      "sever": "Ein Span löst sich aus dem Holz und fällt Ambros von der Lippe. Jetzt weint er um seinen Freund, mitten in der Predigt.",
+      "calm": "Die Witwe erzählt vom letzten Tag ihres Bruders. Ambros hält still bis zum Ende. Als sie einen Witz von ihm erzählt, traut er sich nicht zu lachen."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "der-geruch-vom-sonntag",
+    "domain": "mind",
+    "ring": 0,
+    "symptoms": [
+      "Ich halt jeden Tag für Sonntag, sobald ich die saubere Wäsche riech.",
+      "Meine frischen Hemden bringen mich um die Werktage. Heut hab ich die Bauern schon wieder vom Feld gerufen.",
+      "Ich zieh ein gewaschenes Hemd an und bin felsenfest gewiss, dass heut keiner arbeiten darf."
+    ],
+    "details": [
+      "Das kommt von der letzten Wäsche. Meine Sonntagsstola ist mit in den Kessel geraten.",
+      "An den Bündchen sitzt der Geruch am stärksten. Da hat die Stola abgefärbt.",
+      "Gestern im alten Kittel hab ich als Einziger gewusst, dass Montag ist."
+    ],
+    "needs": {
+      "anyOf": [
+        "purify",
+        "reveal",
+        "forget"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Bei Tagesanbruch zieh ich mich an. Komm da, ehe ich die Leut wieder zusammenbrüll."
+        ]
+      }
+    ],
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Ambros wäscht sein Hemd nur noch samstags. In der vordersten Bank wird unter der Woche viel Platz frei."
+    },
+    "outcomes": {
+      "purify": "Die Hemden riechen nach Lauge. Ambros kennt den Wochentag wieder. Auf der Stola sind jetzt zwei schmutzige Ärmel zu sehen.",
+      "reveal": "Im Morgenlicht schimmert auf jedem Bündchen ein kleiner Altar. Ambros schlägt die Ärmel um. Beim Händewaschen hält er kurz Andacht.",
+      "forget": "Der Duft sagt ihm nichts mehr. Am Sonntag geht der Mesner als Erster mit der Hacke aufs Feld."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "die-enge-bank",
+    "domain": "mind",
+    "ring": 0,
+    "symptoms": [
+      "Ich krieg Angst, dass einer stehen muss. Ich rück auf der leeren Bank so lang, bis ich runterfall.",
+      "Beim Hinsetzen denk ich jedes Mal, ich nehm einem den Platz weg. Die Kapelle ist leer.",
+      "Ich steh jetzt zum Essen. Kaum sitz ich, schäm ich mich vor den Leuten, die neben mir stehen könnten."
+    ],
+    "details": [
+      "Den Platz am Gang hab ich im Winter einem Bettler verweigert. Er hat nach Schaf gerochen.",
+      "Wenn ich einen Hut neben mich lege, langt mir der Platz für eine ganze Mahlzeit.",
+      "Die Magd saß gestern auch bloß auf einer Backe. An derselben Stelle."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "ward",
+        "calm"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "visitor",
+      "text": "Ein Mann im Schafpelz setzt sich mitten in den Gang. Wer hinauswill, muss ihm auf die ausgestreckte Hand treten."
+    },
+    "outcomes": {
+      "reveal": "Im Staub zeichnet sich eine freie Stelle zwischen zwei breiten Hintern ab. Ambros passt gerade hinein. Er nimmt ab jetzt die Kollekte auch in der leeren Kapelle ab.",
+      "ward": "Am Bankende bleibt ein Platz für Ambros frei. Die übrigen Bänke schieben sich so dicht zusammen, dass keiner mehr die Knie dazwischen kriegt.",
+      "calm": "Ambros macht es sich bequem. Auf halbem Weg durch die Suppe legt sich ihm ein müder Kopf auf die Schulter. Er isst vorsichtig weiter."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "die-haende-am-gelaender",
+    "domain": "mind",
+    "ring": 1,
+    "after": [
+      "das-blaue-tuch"
+    ],
+    "symptoms": [
+      "Wegen dem Läufer bin ich zur Witwe vom Brückenwart. Sie steht am Steg und kann die Hände nicht vom Geländer nehmen.",
+      "Ich hab der Witwe die Kerzen gebracht. Sie traut sich am Steg nicht loszulassen, obwohl sie längst am Ufer steht.",
+      "Die Frau vom blauen Tuch meint, sie stürzt, wenn sie die Finger aufmacht. Ich hab ihr den Boden gezeigt. Sie glaubt mir nicht."
+    ],
+    "details": [
+      "Auf dem Holz sind zehn helle Stellen. Die Hände ihres Mannes waren größer.",
+      "Ich hab ihr beim ersten Besuch eine Kerze in die Hand gedrückt. Da ging der Daumen auf.",
+      "Unter dem Steg brüllt einer, sie soll ihn festhalten. Ich hab ihr gesagt, ich hör nichts."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "calm",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "bridge",
+      "name": "der Steg am Rechen",
+      "nameTo": "zum Steg am Rechen",
+      "nameAt": "am Steg am Rechen",
+      "ring": 1,
+      "task": "find_person",
+      "goal": "Die Witwe am Ufer suchen und nachsehen, was sie festhält.",
+      "directions": [
+        "Am Hoftor mit der Sense im Querholz rechts halten.",
+        "Hinter der gespaltenen Esche siehst du die Zinken vom Rechen aus dem Schlamm ragen. Der Steg liegt quer davor."
+      ],
+      "atDestination": "Die Witwe steht bis zu den Knöcheln im trockenen Laub. Von unten umklammern zehn blasse Finger ihre Hände. An einem sitzt ein breiter Ring. Wo sein Ring ihren berührt, wird aus zwei halben Rosen eine ganze."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Der Steg treibt am fünften Morgen aufrecht im Schilf. Zwei Hände am Ende des Geländers winken noch, bevor er ganz versinkt."
+    },
+    "outcomes": {
+      "reveal": "Die Witwe sieht die Finger. Sie streift dem Toten den Ring ab, und er lässt sie los. Beide Ringe sitzen ihr jetzt zu eng.",
+      "calm": "Die Frau setzt sich an den Rand und hält noch eine Weile die Hand ihres Mannes. Dann steht sie auf. Ambros muss mit ihr den ganzen Weg Hand in Hand gehen.",
+      "ward": "Die Finger greifen ins Leere. Die Witwe kommt heim und nimmt beim Beten die Hände auseinander, sooft Ambros wegsieht."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "die-angst-vorm-einschlafen",
+    "domain": "mind",
+    "ring": 1,
+    "symptoms": [
+      "Seit ich auf dem leeren Hof gewacht hab, wach ich jedes Mal auf, wenn mir im Traum einer die Augen zudrückt.",
+      "Ich schlaf im Sitzen ein. Sobald ich lieg, fühl ich zwei Daumen auf den Lidern und bin hellwach.",
+      "Drei Nächte bin ich schon auf den Beinen. Im Liegen seh ich den Alten vom Hof über mir, wie bei der Totenwache."
+    ],
+    "details": [
+      "Der Alte hat damals noch geatmet. Ich hab die Hand schon ausgestreckt gehabt.",
+      "Bei offener Tür bleibt er im Traum draußen stehen und reibt sich die Daumen.",
+      "Vom langen Wachen seh ich ihn jetzt auch mittags, wenn ich blinzle."
+    ],
+    "needs": {
+      "anyOf": [
+        "ward",
+        "forget",
+        "mend"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "night",
+        "clues": [
+          "Nachts leg ich mich hin. Komm dann. Am Tag soll mich keiner so sehen."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Ambros schläft im Stehen ein. Er kommt mit einer aufgeplatzten Braue und einem Stück Kerzenleuchter in der Faust zu sich.",
+      "hurt": ["bewohner:ambros-zehnder"]
+    },
+    "outcomes": {
+      "ward": "Der Alte bleibt vor der Tür. Ambros schläft bis zum Mittag und findet zwei fettige Abdrücke auf dem Riegel.",
+      "forget": "Ambros vergisst den verfrühten Handgriff. Als ihn die Leute zur nächsten Wache holen, bittet er um eine genaue Anleitung.",
+      "mend": "Im Traum nimmt Ambros die Hand rechtzeitig zurück. Der Alte blinzelt. Ambros schläft durch und fragt morgens, ob auf dem Hof wieder jemand wohnt."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "heimweh-nach-dem-schweinestall",
+    "domain": "mind",
+    "ring": 1,
+    "symptoms": [
+      "Ich hab Heimweh nach dem Schweinestall am Rain. Ich bin in einem ordentlichen Haus aufgewachsen!",
+      "Beim Beten kommt mir der Stall am Rain in den Sinn. Mir laufen vor Sehnsucht die Tränen, wenn ich an den Trog denk.",
+      "Ich will heim, sag ich zu mir, und steh schon halb draußen beim verfallenen Schweinehof."
+    ],
+    "details": [
+      "Vom Hof hab ich ein Brett mitgenommen. Ich knie jeden Abend drauf.",
+      "Wenn die Pfister den Schrot anrührt, bin ich glücklich. Das dauert genau bis zum ersten Löffel.",
+      "Unten am Brett ist mit dem Messer ein Ringelschwanz eingeritzt. Ich hab ihn übersehen."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "sever",
+        "purge",
+        "repel"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Ambros zieht sich mit einer Schüssel Schrot in die Sakristei zurück. Den Löffel lässt er draußen."
+    },
+    "outcomes": {
+      "reveal": "Unter dem Dreck kommt der Rufname der alten Zuchtsau zum Vorschein. Ambros dreht das Brett um und betet für sie. Beim Wort Schinken stockt er noch.",
+      "sever": "Das Brett springt entzwei. Ambros mag heim in seine Kapelle. Eine Hälfte des Bretts scharrt sich unterm Strohsack ein.",
+      "purge": "Ambros hustet eine Handvoll Spreu in den Hut. Die Sehnsucht ist weg. Er pflanzt die Körner hinter der Kapelle und zäunt das Beet gut ein.",
+      "repel": "Der erste Zug Stallluft treibt Ambros zurück in die Kapelle. Beim Abendessen bittet er um einen Platz weit weg vom Speck."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 3
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "der-falsche-trost",
+    "domain": "mind",
+    "ring": 1,
+    "symptoms": [
+      "Ich wollt der Magd vom abgebrannten Hof gut zureden. Jetzt kommt sie mit dem Karren. Ich hab ihr den Altar versprochen!",
+      "Sobald ich einen vom Brand am Rain tröste, versprech ich ihm, was ich grad anschau. Gestern war das die halbe Kapelle.",
+      "Ich hab der armen Frau bloß sagen wollen, dass sie bei uns schlafen kann. Mein Mund hat ihr gleich das Dach dazu geschenkt."
+    ],
+    "details": [
+      "Als es brannte, hab ich gerufen, sie kriegen alles wieder. Ich hab doch gemeint, vom Herrgott.",
+      "Mit geschlossenen Augen geht's. Da versprech ich ihnen höchstens eine gute Nacht.",
+      "Beim Versprechen hör ich hinterm linken Ohr einen flüstern. Der stottert beim Wort „mein“. Ich hab noch nie gestottert."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "ward",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Die Magd und zwei Knechte laden den Altar auf. Ambros bestreitet vor allen, je sein Wort gegeben zu haben. Die Magd lässt ihn den Karren selber abladen."
+    },
+    "outcomes": {
+      "silence": "Beim ersten „Du kriegst“ bleibt Ambros die Stimme weg. Er rückt der Magd seinen Strohsack hin. Sie schläft schon, als er ihr noch die Decke anbieten will.",
+      "ward": "Der Einflüsterer kommt nicht mehr an Ambros heran. Die Magd kriegt einen Schlafplatz. Auf dem Heimweg verspricht ihr der Kutscher beide Pferde.",
+      "reveal": "Im blanken Leuchter sieht Ambros auf seiner Schulter einen rußigen Knecht sitzen. Er setzt ihn der Magd auf den Karren. Sie nimmt ihren Mann in die Arme und lässt den Altar stehen."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "die-ausgeborgte-trauer",
+    "domain": "mind",
+    "ring": 2,
+    "symptoms": [
+      "Am Moor seh ich eine Schürze auf der Leine. Dann muss ich weinen. Ich kenn die Frau gar nicht.",
+      "Ich heul um eine Waschfrau aus dem toten Dorf. Frag mich nicht, wie sie aussieht. Ich weiß bloß, wie sie die Schürze bindet.",
+      "Beim Blick vom Glockenstuhl auf die Wäsche drüben fehlt mir eine Frau, die ich nie gesehen hab."
+    ],
+    "details": [
+      "Die Schürze trocknet nie. Alle Hemden daneben sind steif vom Wind.",
+      "Kaspar hat für mich hingeschaut. Jetzt weint er auch. Sag's seiner Mutter nicht.",
+      "Häng ich mein Tuch vors Fenster, tut's gleich weniger weh. Bis der Wind dreht."
+    ],
+    "needs": {
+      "anyOf": [
+        "sever",
+        "calm",
+        "reveal"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidSideEffect",
+        "sideEffect": "dream",
+        "clues": [
+          "Keine Träume dazu. Da kann ich schlecht wegschauen."
+        ]
+      }
+    ],
+    "journey": {
+      "destination": "bog",
+      "name": "die Bleiche im Moor",
+      "nameTo": "zur Bleiche im Moor",
+      "nameAt": "auf der Bleiche im Moor",
+      "ring": 2,
+      "task": "retrieve_object",
+      "goal": "Die nasse Schürze von der Leine holen. Die Taschen beisammenlassen.",
+      "directions": [
+        "Hinter dem versunkenen Backhaus steht ein Waschzuber auf einem Pfahl.",
+        "Vom Zuber bis zu den drei Birken liegen flache Steine. Die Leine hängt zwischen den letzten beiden."
+      ],
+      "atDestination": "Das Tuch ist trocken bis auf zwei Flecken in Augenhöhe. In den Taschen stecken die schweren, nassen Enden von zwei Zöpfen. Beim Abnehmen fällt dir ein, wie die Frau dich früher gekämmt hat."
+    },
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Die beiden hängen ein Bettuch vors Fenster. In der Früh tropft der Nebel daraus bis in die Kapelle."
+    },
+    "outcomes": {
+      "sever": "Die Bänder reißen. Mechthild wischt sich das Gesicht trocken. Du hast noch den ganzen Heimweg das Ziehen am Scheitel.",
+      "calm": "Mechthild wäscht die Schürze aus und hängt sie zu ihren Sachen. Jetzt weint sie bloß, wenn sie will. Am ersten Abend will sie lange.",
+      "reveal": "Auf der Rückseite sieht man zwei Mädchen an der Leine stehen. Eins weint. Mechthild dreht die Schürze auf rechts und hängt sie so auf, dass die beiden einander sehen."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:mechthild-raitz"
+      ]
+    }
+  },
+  {
+    "id": "der-streit-im-kopf",
+    "domain": "mind",
+    "ring": 2,
+    "symptoms": [
+      "Sobald ich die Augen zumach, streiten die zwei vom Mühlhof in meinem Kopf. Beide haben recht. Das ist das Schlimme.",
+      "Ich hab jetzt auch am Tag Streit im Kopf. Links ihn, rechts seine Frau. Immer geht's um die gleiche Tür.",
+      "Ich komm zu keinem eigenen Gedanken. Die Müllerin in meinem Kopf will raus, der Müller will zusperren."
+    ],
+    "details": [
+      "Das fing mit dem Schlüssel vom Mühlhof an. Der steckte in einem Stück Seife.",
+      "Ein Ohr zuhalten hilft. Dann muss ich aber mit dem andern selber streiten.",
+      "Die Tür hat auf beiden Seiten einen Riegel. Hat mir die Frau heut früh gesagt."
+    ],
+    "needs": {
+      "anyOf": [
+        "silence",
+        "open",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "deadlineDays": 4,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Mechthild wirft den Schlüssel in den Abtritt. Als du sie ansprichst, schreien dich drei Stimmen an."
+    },
+    "outcomes": {
+      "silence": "Endlich still. Die beiden schreiben ihre Beschwerden jetzt in die Seife. Mechthild wäscht sich sehr oft die Hände.",
+      "open": "Im Kopf geht die Tür auf. Die Frau geht hinaus, der Mann hinterher. Mechthild hört noch lange, wie jemand versucht, auf Zehenspitzen zurückzukommen.",
+      "ward": "Die Stimmen bleiben im Schlüssel. Kaspar hält ihn sich ans Ohr und erfährt als Erster, worüber sie sich wirklich streiten."
+    },
+    "reward": {
+      "kind": "hint",
+      "amount": 1
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:mechthild-raitz"
+      ]
+    }
+  },
+  {
+    "id": "der-morgen-im-wald",
+    "domain": "mind",
+    "ring": 2,
+    "symptoms": [
+      "Ich hab eine Erinnerung an einen Morgen im Wald hinterm Moor. Es kommt jeden Tag ein Stück dazu. Ich war nie dort.",
+      "Wenn ich an gestern denk, hab ich wieder die Schlinge vom Vogelfänger in der Hand. Gestern hab ich den Friedhof gejätet.",
+      "Mir rutscht der ganze gestrige Tag weg. Dafür weiß ich jetzt genau, wo hinter den toten Höfen die Vogelfallen stehen."
+    ],
+    "details": [
+      "Ich hab einen Star aus dem Käfig vom Vogelfänger gelassen. Der hat mir mit meiner Stimme gedankt.",
+      "An der linken Hand seh ich im Kopf einen Ring. Ich hab zeitlebens keinen getragen.",
+      "Schau, unter den Nägeln ist noch Erde vom Jäten. Solang ich die seh, weiß ich's.",
+      "Gestern hab ich den Star vor die Tür gesetzt. Heut früh wusste ich auf einmal wieder, wo ich die Hacke hingestellt hab."
+    ],
+    "needs": {
+      "anyOf": [
+        "preserve",
+        "reveal",
+        "sever"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "useAt",
+        "time": "dawn",
+        "clues": [
+          "Bei Sonnenaufgang kommt das erste Stück vom fremden Tag. Da sei hier, solange ich meinen noch hab."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_lost",
+      "text": "Ambros steht vor der Frühmette auf und geht Fallen stellen. Am Abend sitzt ein Star auf der Kanzel und zieht Würmer aus der Erde zwischen den Dielen.",
+      "gone": ["bewohner:ambros-zehnder"]
+    },
+    "outcomes": {
+      "preserve": "Ambros behält den gestrigen Tag. Den Morgen im Wald hebt er sich für den Winter auf. Er kann dort inzwischen jeden Vogel beim Ruf nennen.",
+      "reveal": "Im blanken Ring spiegelt sich das Gesicht des Fängers. Ambros erkennt seinen Oheim und kann die Tage wieder auseinanderhalten. Über einen spricht er jetzt ungern.",
+      "sever": "Die fremden Bilder reißen ab. Der Star landet am Fenster und bittet Ambros so lange um den Schluss, bis der ein Ende erfindet."
+    },
+    "reward": {
+      "kind": "favour",
+      "amount": 2
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:ambros-zehnder"
+      ]
+    }
+  },
+  {
+    "id": "die-schuld-von-morgen",
+    "domain": "mind",
+    "ring": 3,
+    "symptoms": [
+      "Ich hab ein derart schlechtes Gewissen wegen eines Diebstahls, den ich morgen um die Mittagsstunde begehen soll, dass ich nicht essen kann.",
+      "Mich reut jeder Bissen vom gestohlenen Braten. Der Braten läuft noch als Gans im Hof herum.",
+      "Ich gestehe seit drei Tagen denselben Gänsediebstahl. Tatzeit morgen. Das schlechte Gewissen ist pünktlich seit Dienstag da."
+    ],
+    "details": [
+      "Die Gans gehört nach dem Fußring der Köchin am Gericht. Die Küche ist seit Jahren ausgebrannt.",
+      "Im Sitzen geht's. Sobald ich das Messer ansetz, schmeckt alles nach angebrannter Haut.",
+      "Im Schutt liegt noch der Bratspieß. An dessen Griff hab ich mir damals die Hand versengt. Das gehört nicht zur Sache.",
+      "Eine Aussage hab ich unterschlagen. Die Köchin sagte damals, ich solle mir ruhig ein Stück nehmen."
+    ],
+    "needs": {
+      "anyOf": [
+        "reveal",
+        "forget",
+        "ward"
+      ],
+      "minPotency": 3
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "ruin",
+      "name": "die ausgebrannte Gerichtsküche",
+      "nameTo": "zur ausgebrannten Gerichtsküche",
+      "nameAt": "in der ausgebrannten Gerichtsküche",
+      "ring": 3,
+      "task": "witness",
+      "goal": "Am Spieß nachsehen, wer den Braten in Empfang nimmt.",
+      "directions": [
+        "Geh vor der Gerichtstreppe am steinernen Hund vorbei zur niedrigen Mauer.",
+        "Hinter den verkohlten Birnbäumen liegt ein Haufen Scherben. Tritt auf die weißen. Die blauen melden Gäste."
+      ],
+      "atDestination": "Auf dem Spieß dreht sich ein gebratenes Tier mit einem Stück Papier im Schnabel. Eine Hand mit einer frischen Brandblase greift durch die Wand und unterschreibt für den Empfang. Die Feder schreibt morgen."
+    },
+    "deadlineDays": 6,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Hieronymus bricht beim Verlesen seines Geständnisses vor Schwäche zusammen. Die Gans frisst ihm die letzten Brotkrumen aus der Westentasche.",
+      "hurt": ["bewohner:hieronymus-strobl"]
+    },
+    "outcomes": {
+      "reveal": "Im Abdruck der Hand fehlt ein Finger. Hieronymus zählt seine eigenen, nimmt den Widerruf auf und verlangt von der Wirtin zehn Portionen auf Rechnung des Unbekannten.",
+      "forget": "Hieronymus vergisst die Tat und isst mit Appetit. Die Gans folgt ihm jetzt auf Schritt und Tritt. Abends schläft sie vor seinem Bett.",
+      "ward": "Als die Schuld wieder an ihn heranwill, bleibt ein Fettfleck außen auf der Weste zurück. Hieronymus speist in Hemdsärmeln. Die Weste hängt er über den leeren Zeugenstuhl."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 7
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:hieronymus-strobl"
+      ]
+    }
+  },
+  {
+    "id": "der-halbe-wunsch",
+    "domain": "mind",
+    "ring": 3,
+    "symptoms": [
+      "Sobald ich mir etwas wünsche, will ich im selben Atemzug das Gegenteil. Ich steh seit einer Stunde halb im Mantel.",
+      "Ich krieg keine Entscheidung mehr zustande. Beim Aufstehen zieht's mich mit genau derselben Macht ins Bett.",
+      "Ich hab mich beim Schreiber im stillen Dorf für eine freie Stelle beworben und kann seither zu nichts mehr Ja sagen, ohne zugleich Nein zu meinen."
+    ],
+    "details": [
+      "Der Schreiber verlangt zwei Ausfertigungen. Eine für den Bewerber und eine für den, der's sich anders überlegt.",
+      "Solange mir einer befiehlt, was ich zu tun hab, geht's. Das ist kein Zustand für einen Beamten.",
+      "Meinen halben Lohn hab ich schon. Der steckt in einer Felsspalte unter seinem Schreibpult."
+    ],
+    "needs": {
+      "anyOf": [
+        "bind",
+        "anchor",
+        "reveal",
+        "purge"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Keine Metalle. Die Münze vom Vorschuss dreht sich noch immer auf der Kante, und ich kann sie nicht aufheben."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "fog_gain",
+      "text": "Hieronymus lässt das Fenster halb offen. Durch den Spalt kommt mehr Nebel herein, als durch die ganze Tür wieder hinauswill."
+    },
+    "outcomes": {
+      "bind": "Beide Wünsche einigen sich auf einen Spaziergang im Mantel. Hieronymus trägt das Bettzeug unter dem Arm.",
+      "anchor": "Die erste Entscheidung gilt. Hieronymus kündigt die Stelle und verbringt den Rest des Tages damit, zu bereuen, wie rasch das ging.",
+      "reveal": "Im Futter des Mantels sitzt ein zweiter Bewerber, dünn wie ein Schnittmuster. Hieronymus trennt ihn heraus und schickt ihn mit einer ausgezeichneten Empfehlung fort.",
+      "purge": "Mit einem Schluckauf fährt die zweite Meinung aus Hieronymus heraus. Sie setzt sich vor dem Fenster auf die Rinne und ruft bei jedem Beschluss dazwischen."
+    },
+    "reward": {
+      "kind": "goods",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:hieronymus-strobl"
+      ]
+    }
+  },
+  {
+    "id": "der-sturz-vom-birnbaum",
+    "domain": "mind",
+    "ring": 1,
+    "symptoms": [
+      "Ich hab der Wirtin erzählt, wie wir als Kinder vom Birnbaum gefallen sind, weißt noch? Das war erfunden. Seit heut früh hinkt sie.",
+      "Du hast doch auch gehört, wie ich die Geschichte vom Birnbaum erzählt hab. Da war kein Birnbaum. Aber die Gerlinde hat jetzt die Narbe davon.",
+      "Mir rutscht halt manchmal ein Gestern heraus, das keins war. Jetzt sitzt die Wirtin in der Schänke und hat sich das Bein daran gebrochen, vor dreißig Jahren."
+    ],
+    "details": [
+      "Sie kann dir den Ast beschreiben. Sie weiß sogar, wer unten gestanden ist und gelacht hat. Ich, sagt sie.",
+      "Ich hab ihr gesagt, es war gelogen. Da hat sie geweint und gesagt, das hab ich damals auch schon behauptet.",
+      "Die Narbe ist alt. Die ist älter als die Wirtin, wenn du mich fragst."
+    ],
+    "needs": {
+      "anyOf": [
+        "forget",
+        "mend",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 1
+    },
+    "constraints": [],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "trust_loss",
+      "text": "Gerlinde hat Hedwig Hausverbot gegeben, rückwirkend, seit der Kindheit. Beide wissen noch genau, wie es dazu kam."
+    },
+    "outcomes": {
+      "forget": "Gerlinde steht auf und geht, als wäre nie etwas gewesen. Den Birnbaum vermisst sie trotzdem. Sie fragt jeden, ob hier nicht einmal etwas geblüht hat.",
+      "mend": "Das Bein ist wieder gerade. Der Sturz ist geblieben, nur geht er jetzt gut aus. Gerlinde erzählt ihn jeden Abend und landet jedes Mal weicher.",
+      "reveal": "Gerlinde sieht die Naht in der Erinnerung, dort, wo Hedwig sie angestückelt hat. Sie zieht daran. Das Hinken fällt ab. Die nächste Runde zahlt Hedwig.",
+      "ward": "Was Hedwig jetzt erfindet, bleibt bei ihr. Sie hat seit gestern drei Kinder, einen Bruder bei den Soldaten und ein sehr müdes Knie."
+    },
+    "reward": {
+      "kind": "coin",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:hedwig-saumer"
+      ]
+    }
+  },
+  {
+    "id": "das-abgeschabte-wort",
+    "domain": "mind",
+    "ring": 3,
+    "symptoms": [
+      "Ich habe ein Wort aus einem Blatt geschabt. Seitdem hat es keiner mehr. Du sitzt gerade darauf. Auf dem Boden, meine ich, früher war da etwas dazwischen.",
+      "Ein Schreibfehler, eine Kleinigkeit. Ich hab ihn sauber entfernt, und heute früh saß die ganze Schänke auf der Erde und wusste nicht, warum ihr der Rücken wehtut.",
+      "Mir ist ein Wort abhandengekommen. Mir ist zu wenig. Uns. Vier Beine hat es, und man lehnt sich an."
+    ],
+    "details": [
+      "Der Schmied hat gestern eins zerhackt, weil er nicht wusste, wozu es gut ist. Es stand im Weg. Es hatte vier Beine und er bekam es mit der Angst.",
+      "Die Krümel vom Abschaben hab ich noch. In der Tasche. Sie ordnen sich, wenn ich nicht hinsehe.",
+      "Beim Ausbessern war mir, als führe einer das Messer mit. Vorsichtiger als ich. Kundiger."
+    ],
+    "needs": {
+      "anyOf": [
+        "mend",
+        "preserve",
+        "reveal",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [
+      {
+        "kind": "forbidTag",
+        "tag": "metal",
+        "clues": [
+          "Nichts aus Eisen. Aus Klingen, um es genau zu sagen. Mit einer Klinge hat es angefangen."
+        ]
+      }
+    ],
+    "deadlineDays": 5,
+    "ifIgnored": {
+      "consequence": "villager_hurt",
+      "text": "Anselm hat versucht, es selbst auszubessern. Jetzt fehlt auch das Wort für das, womit man eine Tür aufmacht. Er steht seit dem Mittag davor.",
+      "hurt": ["bewohner:anselm-feder"]
+    },
+    "outcomes": {
+      "mend": "Das Wort steht wieder da, mit einer dünnen Stelle in der Mitte. Seither bricht in Letzthof jeder Stuhl an derselben Sprosse. Aber man sitzt.",
+      "preserve": "Was noch da ist, bleibt. Das eine Wort kommt nicht zurück. Leonhard erfindet das Ding neu und nennt es Rastel. Alle finden das einen guten Namen.",
+      "reveal": "Unter der Schabstelle liest Anselm, was vor dem Wort dort stand. Es war ein Name. Er schreibt ihn darüber, und beide kommen wieder: der Stuhl, und einer, der sich dankbar daraufsetzt.",
+      "ward": "Aus dem Blatt geht kein Wort mehr hinaus. Die fehlenden vier Beine stehen am Morgen vor der Schänke, unbenutzt, und keiner hat etwas gesehen. Gehört, sagt Anselm."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 4
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:anselm-feder"
+      ]
+    }
+  },
+  {
+    "id": "der-juengere-am-pfosten",
+    "domain": "mind",
+    "ring": 3,
+    "symptoms": [
+      "Zur Schlehenblüte bin ich mir begegnet. Er wird mich nach dem Weg fragen, und ich hab ihm den falschen gesagt.",
+      "Da draußen steht einer mit meinem Korb und meinen Ohren und sucht den Birnbaum. Heuer ist er noch jung. Er weiß nicht, dass man wieder heraus muss.",
+      "Ich hab zwei Mäntel, Junge. Den einen trag ich. Den anderen hat gestern einer angehabt, der genauso friert wie ich, bloß vierzig Sommer weniger."
+    ],
+    "details": [
+      "Er hat gelacht, wie ich ihm gesagt hab, wer ich bin. Ich weiß noch, wie ich gelacht hab. Dem Alten hab ich kein Wort geglaubt.",
+      "Beim Pfosten an der Grenze wartet er, bis der Raps kommt. Dort wird's bald wieder Winter gewesen sein.",
+      "Sag ihm nichts vom Mantel. Er wird ihn sich selber nähen müssen, sonst hab ich keinen."
+    ],
+    "needs": {
+      "anyOf": [
+        "calm",
+        "reveal",
+        "open",
+        "ward"
+      ],
+      "minPotency": 2
+    },
+    "constraints": [],
+    "journey": {
+      "destination": "shrine",
+      "name": "der Grenzpfosten im Rain",
+      "nameTo": "zum Grenzpfosten im Rain",
+      "nameAt": "am Grenzpfosten im Rain",
+      "ring": 3,
+      "task": "find_person",
+      "goal": "Den jungen Mann mit dem Bienenkorb finden.",
+      "directions": [
+        "Am Rain entlang, wo auf der einen Seite Schnee liegt und auf der anderen die Kirschen reif sind.",
+        "Bleib in der Mitte. Wenn dir der Bart wächst, bist du zu weit links."
+      ],
+      "atDestination": "Am Pfosten lehnt ein junger Mann mit einem Korb voll Bienen. Er fragt dich, ob der Weg nach Hause noch derselbe ist. Du suchst nach einer Antwort, und während du suchst, zählt er mit dem Finger die Nägel im Holz und hört bei seinem auf."
+    },
+    "deadlineDays": null,
+    "ifIgnored": {
+      "consequence": "none",
+      "text": "Zur nächsten Schlehenblüte wird er wieder dort stehen."
+    },
+    "outcomes": {
+      "calm": "Der Junge am Pfosten setzt den Korb ab und schläft ein, im Stehen, wie Imker das können. Dietrich erinnert sich seit heute an einen guten Schlaf, mitten in einem schlechten Jahr.",
+      "reveal": "Beide sehen denselben Nagel im selben Holz. Der Jüngere wird blass. Der Ältere sagt: Heuer noch nicht. Mehr hat er sich damals auch nicht gesagt.",
+      "open": "Im Pfosten geht ein Spalt auf, und es riecht nach Birnen. Der Junge steigt hinein. Dietrich hält ihm den Korb und schaut dabei auf seine eigenen Hände, wie alt sie schon sind.",
+      "ward": "Der Jüngere kommt nicht näher als bis zum Pfosten. Er winkt noch. Dietrich winkt nicht zurück, er weiß, dass damals auch keiner gewunken hat."
+    },
+    "reward": {
+      "kind": "clarity",
+      "amount": 5
+    },
+    "askers": {
+      "villagers": [
+        "bewohner:dietrich-gassner"
+      ]
+    }
+  }
+]

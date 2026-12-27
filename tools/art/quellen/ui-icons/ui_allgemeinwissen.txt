@@ -1,0 +1,17 @@
+# ui_allgemeinwissen 16x16
+................
+...kkkkkkkkkkk..
+...kMMMMMMMMMk..
+...kMMMMwMMMMk..
+...kMMMMwMMMMk..
+...kMMMwwwMMMk..
+...kMwwwwwwwMk..
+...kMMMwwwMMMk..
+...kMMMMwMMMMk..
+...kMMMMwMMMMk..
+...kMMMMMMMMMk..
+...kMMMMkMMMMk..
+...kMMMkkkMMMk..
+...kMMkk.kkMMk..
+...kkkk...kkkk..
+................

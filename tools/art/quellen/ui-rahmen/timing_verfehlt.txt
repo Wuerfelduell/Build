@@ -1,0 +1,17 @@
+# timing_verfehlt 8x16
+pppppppp
+.pppppp.
+..pppp..
+..nppn..
+..nppn..
+..nppn..
+..nppn..
+..nppn..
+..nppn..
+..nppn..
+..nppn..
+..nppn..
+..nppn..
+..pppp..
+.pppppp.
+pppppppp

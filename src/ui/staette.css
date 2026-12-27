@@ -1,0 +1,16 @@
+/* Pages at the places in the fog (src/ui/staette.ts), on top of the encounter page (world/wege.css) */
+.statt-liste {display:grid;gap:calc(var(--u) * 2);line-height:1.35}
+.staette .bg-preis {max-width:48%}
+.waage-tisch {display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u) * 3)}
+.waage-feld {display:grid;align-content:start;gap:calc(var(--u) * 2);padding:calc(var(--u) * 3);min-height:calc(var(--u) * 26);box-shadow:inset 0 0 0 var(--u) rgba(60,40,20,.35);transition:transform .3s;box-sizing:border-box}
+.waage-0 {grid-column:1 / -1}
+.waage-1,.waage-2 {border-bottom:calc(var(--u) * 2) solid rgba(60,40,20,.55)}
+/* The lighter side goes up */
+.waage-tisch.links .waage-1,.waage-tisch.rechts .waage-2 {transform:translateY(calc(var(--u) * -3))}
+.waage-tisch.links .waage-2,.waage-tisch.rechts .waage-1 {transform:translateY(calc(var(--u) * 2))}
+.waage-muenzen {display:flex;flex-wrap:wrap;gap:calc(var(--u) * 2)}
+.staette .statt-muenze {margin:0;min-width:max(calc(var(--u) * 19),40px);min-height:max(calc(var(--u) * 14),36px);padding:0 calc(var(--u) * 2);text-align:center}
+.waage-knoepfe {display:flex;flex-wrap:wrap;gap:calc(var(--u) * 3)}
+.waage-knoepfe button {margin:0}
+.waage-protokoll ul {margin-top:calc(var(--u) * 1)}
+@media (prefers-reduced-motion:reduce) {.waage-feld {transition:none}}

@@ -1,0 +1,17 @@
+# nebelwand_02 16x16
+FFFFFFFFFFFFFFFF
+FFFFFFFFFFFFFFFF
+FFFFFfFfFFFFFFFF
+FFFFFFfFfFFFFFFF
+FFFFFfFfFfFfFfFF
+FFFFfffffFfFfFfF
+FfFfFfffffFfFfFF
+fFfFffnfffffffff
+FfFffnfnfnfffffF
+ffffnfnfnfnfnfff
+fffnfnfnfnfnfnff
+nfnfnnnnnfnfnfnn
+fnfnfnnnnnfnfnff
+nfnfnnnnnnnnnnnn
+fnfnnnnnnnnnnnnf
+nnnnnnnnnnnnnnnn

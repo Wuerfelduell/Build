@@ -1,0 +1,215 @@
+{
+  "tier": "core",
+  "ring": 0,
+  "name": "Walburga Imhof",
+  "sex": "f",
+  "age": 38,
+  "trade": "Bäuerin",
+  "home": "Der Imhof-Hof am Südweg: Haus, Stall, ein Acker, auf dem nur noch Rüben wachsen. Die Axt steht neben dem Bett.",
+  "temperament": "hard",
+  "fog": "afraid",
+  "secrets": [
+    {
+      "id": "der-mann",
+      "text": "Ist nicht sicher, dass der Mann, der im Herbst aus dem Nebel zurückkam, ihr Jost ist. Er hat die richtige Narbe und die falschen Hände. Sie stellt ihn jeden Morgen den Leuten vor, damit er nicht merkt, dass sie es nicht weiß.",
+      "severity": 5,
+      "knownBy": [
+        "bewohner:agnes-ruoff"
+      ]
+    },
+    {
+      "id": "das-halbe-brot",
+      "text": "Legt jeden Morgen ein halbes Brot an den Nebelrand. Das hat ihre Mutter getan und deren Mutter. Seit Jost zurück ist, ist das Brot morgens nicht mehr angerührt.",
+      "severity": 2,
+      "knownBy": [
+        "bewohner:kunigunde-pfister"
+      ]
+    }
+  ],
+  "standingLie": {
+    "claim": "Jost ist wie immer. Er war schon immer still, frag wen du willst.",
+    "protects": "der-mann"
+  },
+  "quirks": [
+    {
+      "text": "Verbietet Eisen an allem, was ihrem Sohn gehört: kein Messer, keine Nägel im Schuh, keine Schnalle.",
+      "behaviour": "Ein Mittel für Kaspar oder für den Hof darf kein Metall enthalten, und sie merkt es am Geruch."
+    },
+    {
+      "text": "Spricht mit den Rüben, wenn sie hackt, und nennt jede beim Namen eines Toten aus dem Dorf.",
+      "behaviour": "Wer zuhört, erfährt Namen von Toten, die sonst keiner mehr nennt. Manche davon stehen in Ottilies Hauptbuch."
+    },
+    {
+      "text": "Steckt einen dürren Halm zwischen Tür und Pfosten, sobald sie den Stall verlässt. Den Riegel probiert sie erst danach.",
+      "behaviour": "Liegt der Halm morgens innen, hat einer die Tür zum Stall aufgedrückt. Steckt er noch, kann man sich die Suche nach Spuren an der Tür sparen."
+    }
+  ],
+  "voice": {
+    "syntax": "Knapp, laut, mit Händen in den Hüften. Fragt nicht, sagt an. Wenn sie Angst hat, wird sie noch kürzer.",
+    "favouriteWord": "Schluss",
+    "tic": "Wischt sich die Hände an der Schürze ab, auch wenn sie sauber sind.",
+    "sampleLines": [
+      "Kein Eisen an mein Kind. Schluss.",
+      "Jost, das ist der Meister. Meister, das ist Jost. Ja, schon wieder.",
+      "Die Rüben wachsen. Das ist das Einzige hier, was tut, was es soll.",
+      "Der Rücken tut weh. Hacken geht. Bücken machst heut du.",
+      "Stiefel aus! Den Acker hab ich gern vor dem Haus.",
+      "Wenn's noch länger regnet, zieh ich die Rüben am Zopf aus dem Dreck.",
+      "Kaspar wächst mir aus den Hosen. Oben passt noch alles. Unten fehlt ein ganzer Winter.",
+      "Den alten Meister hab ich einmal zum Hüten hingestellt. Am Abend war er heiser und die Ziegen im Kraut.",
+      "Mach das Gatter hinter dir zu. Ganz zu. Schluss mit dem Spalt.",
+      "Heut ist mir die Hacke mitten im Stiel gebrochen. Hab bis Mittag mit der kurzen Hälfte geschafft.",
+      "Kunigunde hat recht. Ich ess zu wenig. Sag ihr das bloß nicht.",
+      "Ruhe jetzt. Da hat's im Stall gerufen.",
+      "Du kriegst den Hocker. Ich bleib stehen. Sonst schlaf ich ein.",
+      "Auf dem Südweg liegt ein Schuh. Seit gestern liegt der zweite daneben. Lass sie.",
+      "Drei Teller auf den Tisch. Wer später kommt, isst kalt. Wer gar nicht kommt, dem heb ich's auf."
+    ]
+  },
+  "voiceRules": {
+    "address": "",
+    "nameStyle": "firstname",
+    "prefixes": [],
+    "suffixes": [
+      "Schluss."
+    ],
+    "affixChance": 0.08,
+    "forbiddenTags": [
+      "flirt",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "goods",
+      "labour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Bild von Jost, das vor dem Herbst gemacht wurde, damit sie die Hände vergleichen kann",
+    "favourAsk": "Geh zum Holzschlag, wo sie ihn gefunden haben. Er hatte eine Axt dabei, als er ging, und keine, als er kam. Bring mir die Axt."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:kaspar-imhof",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr Sohn. Sie würde für ihn in den Nebel gehen, und genau davor hat sie Angst."
+    },
+    {
+      "to": "bewohner:jost-imhof",
+      "kind": "family",
+      "strength": 3,
+      "note": "Jost legt seinen Löffel nach dem Essen quer über den Teller. Walburga wartet das kleine Klappern ab, ehe sie sich nach dem Geschirr bückt."
+    },
+    {
+      "to": "bewohner:leonhard-eisele",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Der Schmied will dem Jungen ein Messer machen. Sie hat ihm die Tür vor der Nase zugeschlagen, zweimal."
+    },
+    {
+      "to": "bewohner:agnes-ruoff",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Die Hebamme hat Jost untersucht und hinterher nur gesagt: „Sauber.“ Walburga hat seitdem nicht gefragt, was das heißt."
+    },
+    {
+      "to": "bewohner:kunigunde-pfister",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Kunigunde schneidet den Laib für sie schon in der Backstube entzwei. Seit der Sache am Grenzstein steckt sie Walburga noch ein Tuch zu. Ein frisches, jeden Morgen."
+    },
+    {
+      "to": "bewohner:ambros-zehnder",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Ambros geht beim Aufsagen der Toten am Ackerzaun auf und ab. Wenn sie mit der Hacke auf einen Stein schlägt, fängt er vorn an. Einmal hat es bis zum Mittag gedauert."
+    },
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Gerlinde kann mit einem Blick die ganze Schänke still kriegen. Wenn beim dritten Ruf der Lärm abreißt, hört Walburga den Buben sogar mit vollem Mund antworten."
+    },
+    {
+      "to": "bewohner:ottilie-brandauer",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Ottilie hat die eine krumme Rübe viermal gewogen. Jedes Mal wollte sie den Namen dazu hören. Bezahlt hat sie die Rübe freilich nur einmal."
+    },
+    {
+      "to": "bewohner:wendelin-faehr",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Wendelin schneidet die morschen Enden von seinen alten Tauen ab, ehe er sie an den Stall hängt. Saubere Enden kann der Bub selber flechten. Dafür darf der Alte die erste Milch haben."
+    },
+    {
+      "to": "bewohner:elsbeth-reiter",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Die Reiterin hat den Rest vom Hemdstoff noch. Den wickelt sie mir jedes Mal neu ein, wenn ich ihn wieder nicht mitnehm."
+    },
+    {
+      "to": "bewohner:veit-reiter",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Den Hirten hab ich an einer Latte heimgeführt. Jetzt verspricht er mir jeden Morgen ein Lamm, sobald er wieder eins hat."
+    },
+    {
+      "to": "bewohner:salome-gruber",
+      "kind": "owes",
+      "strength": 1,
+      "note": "Salome hat mir einen Spaten geborgt. Beim Umstechen hab ich unter dem Griff den Namen meiner Mutter gefunden. Den geb ich ihr erst nach der Ernte."
+    },
+    {
+      "to": "bewohner:trude-moos",
+      "kind": "feud",
+      "strength": 2,
+      "note": "Trude hat mir eine Gans zum Jäten geschickt. Ein Beet hat sie blank. Mitsamt den Rüben."
+    }
+  ],
+  "trust": 0,
+  "patience": 4,
+  "domains": [
+    "field",
+    "child",
+    "livestock",
+    "visitor"
+  ],
+  "problemHonesty": "sometimes",
+  "lore": {
+    "topics": [
+      "weather",
+      "tag:organic",
+      "tag:metal"
+    ],
+    "distortions": [
+      "superstition",
+      "partial"
+    ],
+    "source": "Bauernsprüche von der Mutter und der Großmutter. Die Hälfte stimmt, keiner weiß, welche Hälfte."
+  },
+  "routine": {
+    "dawn": {
+      "at": "rand",
+      "does": "Legt ein halbes Brot auf den Grenzstein am Nebelrand und bleibt einen Moment stehen, ohne zu beten.",
+      "reveals": "das-halbe-brot"
+    },
+    "day": {
+      "at": "beet",
+      "does": "Hackt Rüben und redet mit ihnen."
+    },
+    "dusk": {
+      "at": "haus",
+      "does": "Ruft Kaspar herein, dreimal, jedes Mal lauter."
+    },
+    "night": {
+      "at": "haus",
+      "does": "Sitzt angezogen auf der Bettkante, die Axt in Reichweite. Jost schläft daneben.",
+      "reveals": "der-mann"
+    }
+  }
+}

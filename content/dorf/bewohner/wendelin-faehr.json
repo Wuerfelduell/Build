@@ -1,0 +1,207 @@
+{
+  "tier": "anchor",
+  "ring": 0,
+  "name": "Wendelin Fähr",
+  "sex": "m",
+  "age": 74,
+  "trade": "Fährmann ohne Fluss",
+  "home": "Umgedrehter Kahn am Nordrand, mit Lehm abgedichtet",
+  "temperament": "cold",
+  "fog": "knows",
+  "secrets": [
+    {
+      "id": "der-letzte-fahrgast",
+      "text": "Hat in der Nacht, als der Fluss im Nebel verschwand, einen Fahrgast übergesetzt, der nicht bezahlt hat. Der Fahrgast sitzt seitdem jede Nacht im Kahn, auf der hinteren Bank. Wendelin schläft vorne und redet nicht über die hintere Bank.",
+      "severity": 5,
+      "knownBy": []
+    },
+    {
+      "id": "die-muenzen",
+      "text": "Sammelt die Münzen, die man Toten auf die Augen legt. Er gräbt nicht, er wartet, bis der Nebel sie freigibt. Zwei Krüge voll unter den Bodenbrettern.",
+      "severity": 3,
+      "knownBy": [
+        "bewohner:gerlinde-haas"
+      ]
+    }
+  ],
+  "standingLie": {
+    "claim": "Den Fluss gibt's noch. Er liegt nur grad woanders.",
+    "protects": "der-letzte-fahrgast"
+  },
+  "quirks": [
+    {
+      "text": "Rudert jeden Abend eine Stunde lang auf trockenem Gras, im umgedrehten Kahn sitzend, mit einem einzelnen Ruder.",
+      "behaviour": "Wer ihn dabei stört, bekommt drei Tage lang keine Auskunft. Wer mitrudert, bekommt eine."
+    },
+    {
+      "text": "Legt beim Warten das Ohr an den Brunnenrand und hebt für jeden Schritt, den er unten hört, einen Finger.",
+      "behaviour": "An seiner Hand kann man abzählen, wie viele Schritte er noch abwartet, bevor er vom Rand zurückweicht. Beim fünften geht er, auch ohne Fährgeld."
+    },
+    {
+      "text": "Knüpft nach dem Rudern eine Schlinge für jede Hand, die mit angefasst hat. Die eigene zählt er nie mit.",
+      "behaviour": "Wer am nächsten Morgen die Schlingen mit der Zahl der Helfer vergleicht, merkt, ob in der Dämmerung noch einer mitgerudert hat."
+    }
+  ],
+  "voice": {
+    "syntax": "Kurze Sätze, nie mehr als acht Wörter. Antwortet oft mit einer Frage nach dem Fährgeld.",
+    "favouriteWord": "Ufer",
+    "tic": "Klopft zweimal auf Holz, bevor er etwas Wahres sagt.",
+    "sampleLines": [
+      "Eisen. Eisen macht alles leise. Auch dich.",
+      "Wer zahlt, kommt an. Wer nicht zahlt, sitzt hinten.",
+      "Das Ufer ist näher als gestern. Merkst du's nicht?",
+      "Geht, Junge. Rudern wär mir lieber.",
+      "Hast du Fährgeld? Dann hab ich Zeit.",
+      "Regen von oben stört mich wenig. Von unten schon.",
+      "Der alte Meister zahlte immer für die Rückfahrt. Zuerst.",
+      "Fass mal an. So schwer war's Ruder gestern.",
+      "Am Ufer stehen Stiefel. Die Spitzen zeigen her.",
+      "Zehnder brüllt wieder. Gegen Wind kommt er an.",
+      "Schlecht geschlafen. Die Leine war straff.",
+      "Halt den Eimer still. Da schwimmt ein Knopf.",
+      "Zwei Ufer, eine Fahrt. Wozu brauchst du Quittung?",
+      "Meine Hände rudern weiter. Im Schlaf, sagt man.",
+      "Bleib noch bis zum Anlegen. Heut umsonst."
+    ]
+  },
+  "voiceRules": {
+    "address": "Junge",
+    "nameStyle": "surname",
+    "prefixes": [
+      "Klopf, klopf."
+    ],
+    "suffixes": [
+      "Das kostet."
+    ],
+    "affixChance": 0.1,
+    "forbiddenTags": [
+      "flirt",
+      "laugh",
+      "sitting"
+    ],
+    "replace": [
+      {
+        "from": "Gott",
+        "to": "das andere Ufer"
+      }
+    ]
+  },
+  "price": {
+    "takes": [
+      "coin"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine Münze, die noch niemand auf ein Auge gelegt hat",
+    "favourAsk": "Bring mir das Ruder zurück, das in der alten Mühle an der Wand hängt. Rühr die Bank daneben nicht an."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Sie schweigt über die Krüge, er schuldet ihr dafür jeden Winter ein Fass Lampenöl."
+    },
+    {
+      "to": "bewohner:kaspar-imhof",
+      "kind": "loyalty",
+      "strength": 2,
+      "note": "Der Junge bringt ihm Ziegenmilch und fragt nie nach der hinteren Bank."
+    },
+    {
+      "to": "bewohner:ambros-zehnder",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Der Mesner will ihm das Grab verweigern. Wendelin hat gelacht. Er hat nicht vor, in ein Grab zu gehen, sondern ans andere Ufer."
+    },
+    {
+      "to": "bewohner:ottilie-brandauer",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Brandauer wiegt erst das volle Fass. Dann lässt sie ihn das leere heimtragen. Die Schuld wiegt immer gleich viel."
+    },
+    {
+      "to": "bewohner:hieronymus-strobl",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Strobl will am Brunnen kein Fährgeld zahlen. Er hält nur eine Zeile zu. Wendelin kennt den Kahn am Rand der Seite."
+    },
+    {
+      "to": "bewohner:walburga-imhof",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Die Bäuerin prüft jedes Tau mit beiden Händen. Erst dann darf der Junge dran. So hält man's am Ufer auch."
+    },
+    {
+      "to": "bewohner:jost-imhof",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Der Holzfäller bringt ihn sicher heim. Mit Worten, vom Brunnen aus. Für den Rückweg nimmt Wendelin kein Geld."
+    },
+    {
+      "to": "bewohner:leonhard-eisele",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Eisele hält ihm den Hammer noch immer hin. Der Keil sitzt fest. Den versprochenen Nagel sieht der Alte nirgends."
+    },
+    {
+      "to": "bewohner:veit-reiter",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Der Reiter lässt den Hund ans Ufer. Bis er nass ist, warten wir zwei."
+    },
+    {
+      "to": "bewohner:ulrich-karg",
+      "kind": "owes",
+      "strength": 4,
+      "note": "Karg ist wieder oben. Die Hände voll. Wohin er will, sagt er erst im Kahn."
+    },
+    {
+      "to": "bewohner:salome-gruber",
+      "kind": "feud",
+      "strength": 5,
+      "note": "Die Gruber kennt ihr Geld am Rand. Ich geb ihr nur noch Wechselgeld im Tuch."
+    }
+  ],
+  "trust": -10,
+  "patience": 3,
+  "domains": [
+    "fog",
+    "dead",
+    "water"
+  ],
+  "problemHonesty": "sometimes",
+  "lore": {
+    "topics": [
+      "vessel",
+      "tag:metal",
+      "fog"
+    ],
+    "distortions": [
+      "partial",
+      "superstition"
+    ],
+    "source": "Hat vierzig Jahre lang Leute über einen Fluss gebracht, der Dinge mitnimmt. Weiß, was schwimmt und was sinkt, aber nicht warum."
+  },
+  "routine": {
+    "dawn": {
+      "at": "friedhof",
+      "does": "Geht zwischen den Gräbern umher, den Blick am Boden, als suche er etwas Kleines, Rundes.",
+      "reveals": "die-muenzen"
+    },
+    "day": {
+      "at": "brunnen",
+      "does": "Sitzt auf dem Brunnenrand und fragt jeden, der Wasser holt, nach dem Fährgeld."
+    },
+    "dusk": {
+      "at": "haus",
+      "does": "Rudert im umgedrehten Kahn auf dem Gras, eine Stunde lang, mit einem Ruder."
+    },
+    "night": {
+      "at": "haus",
+      "does": "Schläft vorn im Kahn. Auf der hinteren Bank sitzt jemand, und es ist nicht Wendelin.",
+      "reveals": "der-letzte-fahrgast"
+    }
+  }
+}

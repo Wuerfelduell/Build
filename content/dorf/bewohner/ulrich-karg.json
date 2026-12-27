@@ -1,0 +1,183 @@
+{
+  "tier": "settler",
+  "ring": 2,
+  "name": "Ulrich Karg",
+  "sex": "m",
+  "age": 24,
+  "trade": "Müllergeselle aus der versunkenen Mühle",
+  "home": "Im Karren am Brunnenweg, den Kopf auf einem Sack voll trockener Spreu, die Füße jede Nacht im Nassen.",
+  "temperament": "sly",
+  "fog": "touched",
+  "secrets": [
+    {
+      "id": "der-metzen",
+      "text": "Hat in seinen hölzernen Metzen einen zweiten Boden gedrückt. Die Handvoll Korn dazwischen röstet er abends für die Krähen, damit sie ihn beim Schlafen in Ruhe lassen.",
+      "severity": 1,
+      "knownBy": [
+        "bewohner:ottilie-brandauer"
+      ]
+    },
+    {
+      "id": "das-sieb",
+      "text": "Fand in der Kiste mit den ausgesiebten Dingen einen Ehering. Er erkannte die Kerbe, die sein Vater beim Mähen hineingehauen hatte. Er warf ihn zurück ins Mehl für Ottilie. Kunigunde fand ihn im Sack.",
+      "severity": 3,
+      "knownBy": []
+    },
+    {
+      "id": "das-rad",
+      "text": "Ist durchs Wasser bis zur Dachluke der Mühle getaucht. Drinnen war seine Schürze trocken. Nebel lief in den Trichter, das Rad ging, und Ulrich band noch drei volle Säcke für den Laden zu, ehe er wieder hinaufschwamm.",
+      "severity": 5,
+      "knownBy": []
+    }
+  ],
+  "standingLie": {
+    "claim": "Abgesoffen ist abgesoffen, Meister, und seit das Dach unter Wasser liegt, steht das Rad.",
+    "protects": "das-rad"
+  },
+  "quirks": [
+    {
+      "text": "Klopft jedes Maß mit dem Ellenbogen ab, bevor er es dir reicht.",
+      "behaviour": "Zieht er beim zweiten Ton den Arm an, lohnt es sich, ihm beim Füllen über die Schulter zu schauen."
+    },
+    {
+      "text": "Spuckt beim Klang einer Sense in die Faust und reibt die Spucke auf dem Ringfinger trocken.",
+      "behaviour": "Mitten im Sieben hält er so lange inne, dass man sehen kann, welche Fundstücke er von der Bäckerin zurückwill."
+    },
+    {
+      "text": "Holt Luft, ehe er unter einem Türsturz durchgeht, und atmet erst auf der anderen Seite der Stube aus.",
+      "behaviour": "Kriegt er unterwegs keine Luft mehr, dreht er um. Am Brunnen schafft er die längste Strecke und verrät dabei, wohin er taucht."
+    }
+  ],
+  "voice": {
+    "syntax": "Macht aus allem eine Wette. Stellt erst den Einsatz hin und lässt sein Gegenüber den Ausgang raten, auch wenn er ihn längst kennt.",
+    "favouriteWord": "gilt's",
+    "tic": "Bietet die flache Hand zum Einschlagen an und zieht sie im letzten Augenblick weg.",
+    "sampleLines": [
+      "Um einen Zahn, du fragst mich gleich, ob mir der andere auch noch wehtut.",
+      "Ich sag, es regnet, ehe der da vorn die Leiter runter ist. Du hältst dagegen?",
+      "Meine Mütze gegen deine, der Hahn kräht heut von unterm Misthaufen.",
+      "Gilt's auch, wenn ich im Schlaf gearbeitet hab? Dann hätt ich gern den halben Lohn.",
+      "Da hast du einen Heller. Hab behauptet, du erkennst mich frisch gewaschen nimmer.",
+      "Ein Bein ist mir eingeschlafen. Welches, sag ich dir nach dem Aufstehen.",
+      "Um den Platz am Herd hätt ich beinahe meine Hose verspielt. Dann wär er mir recht gewesen.",
+      "Der alte Meister hat mich immer raten lassen, welche Hand. Der hat die Münze im Mund gehabt.",
+      "Schlag ein, die Krähe auf dem Dach kann meinen Namen besser als der Mesner.",
+      "Du gibst mir deinen trockenen Schuh und ich zeig dir, wie man mit einem auskommt.",
+      "Wer von uns kann länger unters Wasser schaun? Augen zu gilt nicht.",
+      "Wette verloren. Der Mehlstaub geht mir bis auf die Kopfhaut, da kannst du schreiben drauf.",
+      "Leg die Hand daneben. Wenn deine mehr Schwielen hat, trag ich dir den Sack.",
+      "Keinen Pfennig setz ich mehr auf die Sonne. Gestern ist sie auf der verkehrten Seite runter.",
+      "Heut hätt ich gern, dass einer gegen mich hält, wenn ich sag, wir kommen da nimmer raus."
+    ]
+  },
+  "voiceRules": {
+    "address": "Meister",
+    "nameStyle": "surname",
+    "prefixes": [],
+    "suffixes": [
+      "Gilt's?"
+    ],
+    "affixChance": 0.12,
+    "forbiddenTags": [
+      "religious",
+      "threat"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "coin",
+      "labour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Sieb mit Haaren vom eigenen Hofpferd",
+    "favourAsk": "Tauch hinterm Moor bis zum First hinunter und klopf an die Luke. Eine Wette hab ich noch laufen, ob mir einer aufmacht."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:kunigunde-pfister",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Die Pfister stellt mir jeden Tag die Schüssel mit dem, was im Sieb geblieben ist, vor die Füße. Um mein Augenlicht, die weiß genau, wonach ich such."
+    },
+    {
+      "to": "bewohner:ottilie-brandauer",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Die Brandauer hat mir den Metzen bis zum Rand mit Wasser gefüllt. Rate, wo die ersten Tropfen rauskamen."
+    },
+    {
+      "to": "bewohner:wendelin-faehr",
+      "kind": "owed",
+      "strength": 4,
+      "note": "Der Fährmann schuldet mir einen Ruderschlag. Hat gewettet, ich komm mit beiden Händen voll vom Grund herauf."
+    },
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Die Haas hat mir den Karren unterm Hintern weggewonnen. Solang ich die Räder gangbar halt, darf ich drin wohnen."
+    },
+    {
+      "to": "bewohner:leonhard-eisele",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Der Eisele lässt mich raten, wie oft er den Nagel treffen muss. Wenn ich zu hoch lieg, haut er halt noch ein paarmal drauf."
+    },
+    {
+      "to": "bewohner:elsbeth-reiter",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Der Reiterin hab ich einen leeren Sack voll Lohn versprochen. Um ein Haar hätt sie mich samt der Flicken mit eingenäht."
+    },
+    {
+      "to": "bewohner:dietrich-gassner",
+      "kind": "loyalty",
+      "strength": 2,
+      "note": "Gassner hat gewettet, eine Biene findet mich auch unter einem Sack. Zum Glück hat er dazu gesagt, dass ich stillhalten muss."
+    }
+  ],
+  "trust": 3,
+  "patience": 5,
+  "domains": [
+    "trade",
+    "water",
+    "field"
+  ],
+  "problemHonesty": "often",
+  "lore": {
+    "topics": [
+      "dose",
+      "process",
+      "tag:organic"
+    ],
+    "distortions": [
+      "partial",
+      "inverted"
+    ],
+    "source": "Hat für den alten Meister Proben gesiebt und mit dem Lehrbuben gewettet, welchen Rückstand der Alte behält."
+  },
+  "routine": {
+    "dawn": {
+      "at": "kraemer",
+      "does": "Klopft im ersten Licht ein Kornmaß auf den Ladentisch, bis sich innen eine runde Holzscheibe hebt.",
+      "reveals": "der-metzen"
+    },
+    "day": {
+      "at": "backstube",
+      "does": "Hält einen Grashalm um den Ringfinger und ritzt mit dem Nagel eine schiefe Kerbe hinein.",
+      "reveals": "das-sieb"
+    },
+    "dusk": {
+      "at": "tor",
+      "does": "Streut geröstetes Korn auf den Torbalken und pfeift den Krähen nach."
+    },
+    "night": {
+      "at": "brunnen",
+      "does": "Taucht den Kopf in den Trog und bindet blind drei Säcke zu, im Takt eines schlagenden Rads.",
+      "reveals": "das-rad"
+    }
+  }
+}

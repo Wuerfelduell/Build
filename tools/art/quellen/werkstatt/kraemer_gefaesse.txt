@@ -1,0 +1,17 @@
+# kraemer_gefaesse 32x16
+................................
+................................
+................................
+..kkkkkkkkkkkkkkkkkkkkkkkkkkk...
+.kFFFFFFFFFFFFFFFFFFFFFFFFFFFk..
+..kfffffffkkfffffffkkfffffffk...
+.kOfffffffOOfffffffOOfffffffOk..
+..kfffffffkkfffffffkkfffffffkk..
+.kofffffffoofffffffoofffffffoek.
+.kBBfffffBBBBfffffBBBBfffffBBek.
+.kBBBBBBBBBBBBBBBBBBBBBBBBBBBek.
+.kBBBBBBBBBBBBBBBBBBBBBBBBBBBek.
+.kBBBBBBBBBBBBBBBBBBBBBBBBBBBek.
+.keeeeeeeeeeeeeeeeeeeeeeeeeeeek.
+..kkkkkkkkkkkkkkkkkkkkkkkkkkkk..
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn

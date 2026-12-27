@@ -1,0 +1,13 @@
+{"id":"fig.wendelin-faehr.001","occasion":"greeting","feeling":"*","stance":"*","text":"Klopf, klopf. Du lebst noch. Das kostet bald extra.","villager":"bewohner:wendelin-faehr"}
+{"id":"fig.wendelin-faehr.002","occasion":"hint","feeling":"*","stance":"sure","text":"Was schwimmt, kommt zurück. Was sinkt, nicht. {Hinweis}","villager":"bewohner:wendelin-faehr"}
+{"id":"fig.wendelin-faehr.003","occasion":"directions","feeling":"*","stance":"*","text":"{ZumZiel}. Zahl vorher. Wer nachher zahlen will, kommt nicht nachher.","villager":"bewohner:wendelin-faehr"}
+{"id":"fig.wendelin-faehr.004","occasion":"greeting","feeling":"anger","stance":"*","villager":"bewohner:wendelin-faehr","text":"Geh zu Fuß, Junge. Durchs Tiefe."}
+{"id":"fig.wendelin-faehr.005","occasion":"greeting","feeling":"distrust","stance":"*","villager":"bewohner:wendelin-faehr","text":"Klingt nach Gruß. Klingt's auch nach Fährgeld?","tags":["money"]}
+{"id":"fig.wendelin-faehr.006","occasion":"greeting","feeling":"indifference","stance":"*","villager":"bewohner:wendelin-faehr","text":"Ein Fuß drüben, einer hier. Entscheid dich."}
+{"id":"fig.wendelin-faehr.007","occasion":"greeting","feeling":"hope","stance":"*","villager":"bewohner:wendelin-faehr","text":"Rück ans Ufer, Junge. Ich leg an."}
+{"id":"fig.wendelin-faehr.008","occasion":"greeting","feeling":"gratitude","stance":"*","villager":"bewohner:wendelin-faehr","text":"Klopf, klopf. Für dich ruder ich auf Borg.","tags":["money"]}
+{"id":"fig.wendelin-faehr.009","occasion":"greeting","feeling":"fear","stance":"*","villager":"bewohner:wendelin-faehr","text":"Komm vor. Hinten klopft's von unten."}
+{"id":"fig.wendelin-faehr.010","occasion":"fog_fear","feeling":"fear","stance":"*","villager":"bewohner:wendelin-faehr","text":"Das Ufer fehlt. Den Schlag kenn ich trotzdem.","tags":["fog"]}
+{"id":"fig.wendelin-faehr.011","occasion":"fog_fear","feeling":"fear","stance":"*","villager":"bewohner:wendelin-faehr","text":"Ruder still. Das Weiße zieht den Kahn.","tags":["fog"]}
+{"id":"fig.wendelin-faehr.012","occasion":"fog_fear","feeling":"fear","stance":"*","villager":"bewohner:wendelin-faehr","text":"Hörst du Geld im Gras, Junge? Nicht bücken.","tags":["money","fog"]}
+{"id":"fig.wendelin-faehr.013","occasion":"fog_fear","feeling":"fear","stance":"*","villager":"bewohner:wendelin-faehr","text":"Zweimal ans Holz. Einmal antwortet's. Einer fehlt.","tags":["fog"]}

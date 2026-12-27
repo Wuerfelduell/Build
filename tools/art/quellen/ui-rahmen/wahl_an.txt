@@ -1,0 +1,13 @@
+# wahl_an 12x12
+...gggggg...
+..gnnnnnng..
+.gnnnnnnnng.
+gnnnggggnnng
+gnnggggggnng
+gnnggggggnng
+gnnggggggnng
+gnnggggggnng
+gnnnggggnnng
+.gnnnnnnnng.
+..gnnnnnng..
+...gggggg...

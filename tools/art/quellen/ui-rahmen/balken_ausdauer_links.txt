@@ -1,0 +1,9 @@
+# balken_ausdauer_links 4x8
+..ol
+.ooo
+onnn
+onnn
+onnn
+onnn
+.odd
+..ol

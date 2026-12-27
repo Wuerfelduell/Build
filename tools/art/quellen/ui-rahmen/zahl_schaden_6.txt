@@ -1,0 +1,13 @@
+# zahl_schaden_6 8x12
+........
+..kkkk..
+.kkppk..
+kkpkkk..
+kpkkkk..
+kppppkk.
+kpkkkpk.
+kpkkkpk.
+kkRRRkk.
+.kkkkk..
+........
+........

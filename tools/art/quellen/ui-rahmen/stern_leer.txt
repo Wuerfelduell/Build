@@ -1,0 +1,9 @@
+# stern_leer 8x8
+...mm...
+...mm...
+mmmddmmm
+.mddddm.
+..mddm..
+.mddddm.
+.mdmmdm.
+mmm..mmm

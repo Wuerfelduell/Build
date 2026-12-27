@@ -1,0 +1,17 @@
+# stumpf_alt 16x16
+................
+................
+....kkkkkkk.....
+..kkoooooookk...
+.koooBBBBBoook..
+.kooBBBBBBBookk.
+.koooBBBBBoooBBk
+..kooooooooBBBBk
+..koBBBBBBBBBBk.
+..koBBBBBBBBBk..
+..koBBBBBBBBek..
+..kBBBBBBBBBek..
+..keeeeeeeeeek..
+...kkkkkkkkkk...
+...nnnnnnnnnnnn.
+.....nnnnnnnnn..

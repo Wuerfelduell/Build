@@ -1,0 +1,17 @@
+# stempel_erledigt 32x16
+.......................kkkkkkk..
+................kkkkkkkkMMMMMk..
+.........kkkkkkkkMMMMMMMkkkkMk..
+..kkkkkkkkMMMMMMMkkkkkkkk..kMk..
+..kMMMMMMMkkkkkkkkkkggk....kMk..
+..kMkkkkkkk......kkggkk....kMk..
+..kMk....kkk....kkggkk.....kMk..
+..kMk....kgkk...kggkk......kMk..
+..kMk....kggkk.kkgkk.......kMk..
+..kMk....kkggkkkgkk........kMk..
+..kMk.....kkggkggk.....kkkkkMk..
+..kMk......kkgggkkkkkkkkMMMMMk..
+..kMk....kkkkkkkkMMMMMMMkkkkkk..
+..kMkkkkkkMMMMMMMkkkkkkkk.......
+..kMMMMMMMkkkkkkkk..............
+..kkkkkkkkk.....................

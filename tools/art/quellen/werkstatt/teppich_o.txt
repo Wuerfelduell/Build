@@ -1,0 +1,17 @@
+# teppich_o 16x16
+BBBBBBBBBBBBBBBB
+oooooooooooooooo
+oooooooooooooooo
+BBBBBBBBBBBBBBBB
+mmmmmmmBBBllllll
+mmmmmmBBoBBlllll
+mmmmmBBoooBBllll
+mmmmBBollloBBlll
+lllBBoolllooBBbb
+llllBBollloBBbbb
+lllllBBoooBBbbbb
+llllllBBoBBbbbbb
+lllllllBBBbbbbbb
+llllllllBbbbbbbb
+llllllllbbbbbbbb
+llllllllbbbbbbbb

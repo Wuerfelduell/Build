@@ -1,0 +1,17 @@
+# req_offen 16x16
+................
+..kkkkkkkkkk....
+..kwwwwwwwFkk...
+..kwwwwwwwFFkk..
+..kwwwwwwwFFFk..
+..kwwwwwwwwwFk..
+..kwwFFFFFwwFk..
+..kwwwwwwwwwFk..
+..kwwFFFFwwwFk..
+..kwwwwwwwwwFk..
+..kwwwwwwwwwFk..
+..kwwwwwwwwwFk..
+..kwwwwwwwwwFk..
+..kFFFFFFFFFFk..
+..kkkkkkkkkkkk..
+................

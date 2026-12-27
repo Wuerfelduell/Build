@@ -1,0 +1,17 @@
+# kiste 16x16
+................
+..kkkkkkkkkkkk..
+.kooooooooooook.
+.kooooooooooook.
+.keBBBBBBBoooek.
+.keBBBBBBoooBek.
+.keBBBBooooBBek.
+.keBBBooooBBBek.
+.keBBoooBBBBBek.
+.keBoooBBBBBBek.
+.keoooBBBBBBBek.
+.keooBBBBBBBBek.
+.keeeeeeeeeeeek.
+..kkkkkkkkkkkk..
+...nnnnnnnnnnnn.
+.....nnnnnnnnn..

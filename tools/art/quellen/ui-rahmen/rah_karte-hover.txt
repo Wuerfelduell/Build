@@ -1,0 +1,25 @@
+# rah_karte-hover 24x24
+.MMMMMMMMMMMMMMMMMMMMMM.
+MMddddddddddddddddddddMM
+MddddddddddddddddddddddM
+MddddddddddddddddddddddM
+MddddddddddddddddddddddM
+MddddddddddddddddddddddM
+MddddddddddddddddddddddM
+MddddddddddddddddddddddM
+MddddddddddddddddddddddM
+MddddddddddddddddddddddM
+MddddddddddddddddddddddM
+MddddddddddddddddddddddM
+MddddddddddddddddddddddM
+MddddddddddddddddddddddM
+MddddddddddddddddddddddM
+MddddddddddddddddddddddM
+MddddddddddddddddddddddM
+MddddddddddddddddddddddM
+MddddddddddddddddddddddM
+MddddddddddddddddddddddM
+MddddddddddddddddddddddM
+MddddddddddddddddddddddM
+MMddddddddddddddddddddMM
+.MMMMMMMMMMMMMMMMMMMMMM.

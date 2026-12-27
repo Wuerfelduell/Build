@@ -1,0 +1,201 @@
+{
+  "tier": "settler",
+  "ring": 1,
+  "name": "Agnes Ruoff",
+  "sex": "f",
+  "age": 33,
+  "trade": "Hebamme und Knochenrichterin",
+  "home": "Anfangs im Heuschober, später das leere Haus am Brunnen",
+  "temperament": "cold",
+  "fog": "touched",
+  "secrets": [
+    {
+      "id": "woher",
+      "text": "Kommt aus einem Dorf im zweiten Ring, das es nicht mehr gibt. Sie war die Letzte dort. Sie ist nicht gegangen, als der Nebel kam. Sie ist gegangen, als er wieder ging.",
+      "severity": 5,
+      "knownBy": []
+    },
+    {
+      "id": "die-kinder",
+      "text": "Trägt eine Schnur mit elf Knoten um den Hals. Für jedes Kind, das sie geholt hat und das nicht geblieben ist. Der letzte Knoten ist frisch.",
+      "severity": 3,
+      "knownBy": [
+        "bewohner:kaspar-imhof"
+      ]
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich bin aus dem Süden. Bin dem Weg gefolgt, bis er aufgehört hat.",
+    "protects": "woher"
+  },
+  "quirks": [
+    {
+      "text": "Ihr Atem dampft nicht, auch nicht im Frost.",
+      "behaviour": "Nachts halten die Dinge aus dem Nebel vor ihrer Tür Abstand. Niemand weiß, ob aus Angst oder aus Höflichkeit."
+    },
+    {
+      "text": "Wäscht sich die Hände in Asche, nie in Wasser.",
+      "behaviour": "Verweigert alles, was flüssig gegeben wird. Ein Mittel für sie muss trocken sein."
+    },
+    {
+      "text": "Schließt die Augen, sobald jemand über die Schwelle tritt. Nennt das kranke Bein, ehe der Mund aufgeht.",
+      "behaviour": "Am Schritt hört sie, wer hinkt. Sagt sie beim zweiten Besuch das andere Bein an, lohnt es sich, die Geschichte vom Sturz noch einmal anzuhören."
+    }
+  ],
+  "voice": {
+    "syntax": "Sachlich wie ein Befund. Nennt Körperteile beim Namen. Keine Fragen, nur Feststellungen.",
+    "favouriteWord": "sauber",
+    "tic": "Prüft bei jedem, mit dem sie redet, kurz den Puls am Handgelenk, ohne zu fragen.",
+    "sampleLines": [
+      "Dein Puls ist zu schnell. Du lügst oder du hast Fieber.",
+      "Das Wasser hier hat jemand gemacht. Das wächst nicht so.",
+      "Ich hab elf geholt. Zählen kann ich.",
+      "Der linke Daumen geht wieder. Zum Einrenken brauch ich beide.",
+      "Sauber genäht. Beim Ärmel hast du dir mehr Mühe gegeben als beim Ohr.",
+      "Im Schober schlief ich besser. Da fiel der Regen gleich durch.",
+      "Ein Kind hat mir heut in die Hand gespuckt. Die Lunge ist gut.",
+      "Du hinkst erst, seit du mich siehst.",
+      "Kunigunde Pfister hat zwei Schwielen am Handgelenk. Die eine ist von mir.",
+      "Der alte Meister muss Linkshänder gewesen sein. Schau dir die Mulde im Griff an.",
+      "Seit der Früh drei verrenkte Kiefer. Alle vom Gähnen. Keiner will wach gelegen haben.",
+      "Am Rand hör ich auf zu schlucken. Sonst überhör ich die Schritte.",
+      "Deine Finger sind sauber. Unter den Nägeln fängt die Werkstatt wieder an.",
+      "Zum ersten Mal hat mich einer vor dem Essen geholt. Sonst holen sie mich, wenn er schon kalt ist.",
+      "Heut hab ich bis zum Morgen geschlafen. Die Schuhe hatte ich noch an."
+    ]
+  },
+  "voiceRules": {
+    "address": "",
+    "nameStyle": "full",
+    "prefixes": [],
+    "suffixes": [
+      "Sauber."
+    ],
+    "affixChance": 0.1,
+    "forbiddenTags": [
+      "laugh",
+      "flirt",
+      "religious"
+    ],
+    "replace": []
+  },
+  "price": {
+    "takes": [
+      "goods",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Säckchen Asche aus einem Herd, in dem nie Fleisch gebraten wurde",
+    "favourAsk": "Geh in die Kate am Moor, wo ich hergekommen bin, und bring mir das Kästchen unter der Schwelle. Mach es nicht auf."
+  },
+  "bonds": [
+    {
+      "to": "bewohner:gerlinde-haas",
+      "kind": "feud",
+      "strength": 4,
+      "note": "Weiß, dass jemand das Wasser verdorben hat, und sieht die Wirtin dabei zu lange an."
+    },
+    {
+      "to": "bewohner:kaspar-imhof",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Hat dem Jungen den Arm gerichtet. Will nichts dafür, sagt sie."
+    },
+    {
+      "to": "bewohner:walburga-imhof",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Hat Jost untersucht. Hat gesagt: „Sauber.“ Hat nicht gesagt, wessen Puls sie da gefühlt hat."
+    },
+    {
+      "to": "bewohner:kunigunde-pfister",
+      "kind": "loyalty",
+      "strength": 1,
+      "note": "Die Bäckerin hält morgens schon das Handgelenk hin. Erst wenn Agnes loslässt, riecht sie an deren Fingern. Eine saubere Reihenfolge."
+    },
+    {
+      "to": "bewohner:jost-imhof",
+      "kind": "complicity",
+      "strength": 2,
+      "note": "Beim Nicken am Tor geht der Blick des Holzfällers jedes Mal knapp an Agnes vorbei. Sie hat sich einmal umgedreht. Einmal genügt."
+    },
+    {
+      "to": "bewohner:mechthild-raitz",
+      "kind": "complicity",
+      "strength": 2,
+      "note": "Das Mädchen setzt sich auf der Werkstattschwelle so weit nach links, dass rechts noch einer Platz hat. Für beide langt der Platz, für die Laterne auch."
+    },
+    {
+      "to": "bewohner:elsbeth-reiter",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Elsbeth legt mir die Tücher heiß um die Handgelenke. Beim zweiten Packen zittern die Finger schon weniger."
+    },
+    {
+      "to": "bewohner:veit-reiter",
+      "kind": "feud",
+      "strength": 2,
+      "note": "Veit schiebt sich beim Pfeifen einen losen Zahn gegen die Zunge. Den hab ich schon zweimal in der Hand gehabt."
+    },
+    {
+      "to": "bewohner:salome-gruber",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Salome legt sich zum Einrenken bäuchlings auf die Erde. Von unten kann sie keiner mehr überraschen, sagt sie."
+    },
+    {
+      "to": "bewohner:trude-moos",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Trude wickelt mir den Finger ein, vom Nagel bis an die Schulter. Für den Rückweg hebt sie die Binde wieder auf."
+    },
+    {
+      "to": "bewohner:dietrich-gassner",
+      "kind": "owed",
+      "strength": 4,
+      "note": "Unter Gassners Hut sitzt eine Biene. Den Stachel hab ich gezogen, die Schwellung geht zurück. Den Lohn stellt er täglich vor die falsche Tür."
+    }
+  ],
+  "trust": -25,
+  "patience": 2,
+  "domains": [
+    "body",
+    "child",
+    "dead"
+  ],
+  "problemHonesty": "never",
+  "lore": {
+    "topics": [
+      "tag:ash",
+      "tag:fogtouched",
+      "process",
+      "dose"
+    ],
+    "distortions": [
+      "true"
+    ],
+    "source": "Hat draußen überlebt. Weiß, was im Nebel hält und was zerfällt, und sagt es nur, wenn man genau fragt."
+  },
+  "routine": {
+    "dawn": {
+      "at": "backstube",
+      "does": "Holt ein Brot und prüft der Bäckerin den Puls, jeden Morgen, ohne zu fragen."
+    },
+    "day": {
+      "at": "haus",
+      "does": "Richtet Knochen und zählt dabei Knoten an einer Schnur um ihren Hals.",
+      "reveals": "die-kinder"
+    },
+    "dusk": {
+      "at": "rand",
+      "does": "Steht am Nebelrand, mit dem Rücken zum Dorf. Ihr Atem dampft nicht.",
+      "reveals": "woher"
+    },
+    "night": {
+      "at": "haus",
+      "does": "Wäscht sich die Hände in Asche. Vor ihrer Tür hält der Nebel Abstand."
+    }
+  }
+}

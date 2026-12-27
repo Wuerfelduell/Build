@@ -1,0 +1,17 @@
+# dielen-alt_01 16x16
+eeeeeeeeeeeeeeee
+bbbeBBBBbbbbbbbb
+bbbebbbbbbbbbbbb
+bbbebbbbbbbbbbbb
+bbbebbbbbbbbbbbb
+eeeeeeeeeeeeeeee
+bbbbbbbbbbbeBBBB
+bbbbbbbbbbbebbbb
+bbbbbbbbbbbebbbb
+bbbbbbbbbbbebbbb
+eeeeeeeeeeeeeeee
+bbbbbbeBBBBbbbbb
+bbbbbbebbbbbbbbb
+bbbbbbebbbbbbbbb
+bbbbbbebbbbbbbbb
+eeeeeeeeeeeeeeee

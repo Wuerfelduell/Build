@@ -1,0 +1,201 @@
+Datei	Größe	Beschreibung	nahtlos
+licht_rund-32.png	32x32	Runder Lichtschein
+licht_rund-64.png	64x64	Runder Lichtschein
+licht_rund-128.png	128x128	Runder Lichtschein
+licht_kegel.png	64x64	Lichtmaske kegel
+licht_fenster.png	32x32	Lichtmaske fenster
+licht_flackern-1.png	64x64	Lichtmaske flackern-1
+licht_flackern-2.png	64x64	Lichtmaske flackern-2
+licht_flackern-3.png	64x64	Lichtmaske flackern-3
+nebel-a.png	64x64	Ziehende Nebeldecke	nahtlos
+nebel-b.png	64x64	Ziehende Nebeldecke	nahtlos
+nebel_schwade_01.png	32x16	Bodenschwade, Bild 1
+nebel_schwade_02.png	32x16	Bodenschwade, Bild 2
+nebel_schwade_03.png	32x16	Bodenschwade, Bild 3
+nebel_schwade_04.png	32x16	Bodenschwade, Bild 4
+nebel_vignette-ol.png	64x64	Nebelrand ol
+nebel_vignette-or.png	64x64	Nebelrand or
+nebel_vignette-ul.png	64x64	Nebelrand ul
+nebel_vignette-ur.png	64x64	Nebelrand ur
+wetter_regen_01.png	16x16	Schräger Regen, Bild 1
+wetter_regen_02.png	16x16	Schräger Regen, Bild 2
+wetter_regen_03.png	16x16	Schräger Regen, Bild 3
+wetter_spritzer_01.png	16x16	Aufprall im Wasser, Bild 1
+wetter_spritzer_02.png	16x16	Aufprall im Wasser, Bild 2
+wetter_spritzer_03.png	16x16	Aufprall im Wasser, Bild 3
+wetter_schnee_01.png	16x16	Schneefall, Bild 1
+wetter_schnee_02.png	16x16	Schneefall, Bild 2
+wetter_schnee_03.png	16x16	Schneefall, Bild 3
+wetter_blatt_01.png	16x16	Herbstblatt im Sturm, Bild 1
+wetter_blatt_02.png	16x16	Herbstblatt im Sturm, Bild 2
+wetter_blatt_03.png	16x16	Herbstblatt im Sturm, Bild 3
+wetter_reif_01.png	16x16	Reifkristalle, Bild 1	nahtlos
+wetter_reif_02.png	16x16	Reifkristalle, Bild 2	nahtlos
+wetter_blitz_01.png	32x64	Gewitter, Bild 1
+wetter_blitz_02.png	32x64	Gewitter, Bild 2
+wetter_dunst_01.png	64x32	Dunstband, Bild 1
+wetter_dunst_02.png	64x32	Dunstband, Bild 2
+feuer_funken_01.png	16x16	Aufsteigende Funken, Bild 1
+feuer_funken_02.png	16x16	Aufsteigende Funken, Bild 2
+feuer_funken_03.png	16x16	Aufsteigende Funken, Bild 3
+feuer_funken_04.png	16x16	Aufsteigende Funken, Bild 4
+feuer_glut_01.png	16x16	Glutteilchen, Bild 1
+feuer_glut_02.png	16x16	Glutteilchen, Bild 2
+feuer_glut_03.png	16x16	Glutteilchen, Bild 3
+feuer_rauch_01.png	16x32	Kaminrauch, Bild 1
+feuer_rauch_02.png	16x32	Kaminrauch, Bild 2
+feuer_rauch_03.png	16x32	Kaminrauch, Bild 3
+feuer_rauch_04.png	16x32	Kaminrauch, Bild 4
+feuer_dampf_01.png	16x16	Dampf, Bild 1
+feuer_dampf_02.png	16x16	Dampf, Bild 2
+feuer_dampf_03.png	16x16	Dampf, Bild 3
+brau_COLOUR_neg_01.png	16x16	Blaue Wolke, Bild 1
+brau_COLOUR_neg_02.png	16x16	Blaue Wolke, Bild 2
+brau_COLOUR_neg_03.png	16x16	Blaue Wolke, Bild 3
+brau_COLOUR_pos_01.png	16x16	Rote Wolke, Bild 1
+brau_COLOUR_pos_02.png	16x16	Rote Wolke, Bild 2
+brau_COLOUR_pos_03.png	16x16	Rote Wolke, Bild 3
+brau_GLOW_neg_01.png	16x16	Kaltes Leuchten, Bild 1
+brau_GLOW_neg_02.png	16x16	Kaltes Leuchten, Bild 2
+brau_GLOW_neg_03.png	16x16	Kaltes Leuchten, Bild 3
+brau_GLOW_pos_01.png	16x16	Warmes Leuchten, Bild 1
+brau_GLOW_pos_02.png	16x16	Warmes Leuchten, Bild 2
+brau_GLOW_pos_03.png	16x16	Warmes Leuchten, Bild 3
+brau_SOUND_neg_01.png	16x16	Tiefe Ringe, Bild 1
+brau_SOUND_neg_02.png	16x16	Tiefe Ringe, Bild 2
+brau_SOUND_neg_03.png	16x16	Tiefe Ringe, Bild 3
+brau_SOUND_pos_01.png	16x16	Hohe Ringe, Bild 1
+brau_SOUND_pos_02.png	16x16	Hohe Ringe, Bild 2
+brau_SOUND_pos_03.png	16x16	Hohe Ringe, Bild 3
+brau_SMELL_neg_01.png	16x16	Scharfer Geruch, Bild 1
+brau_SMELL_neg_02.png	16x16	Scharfer Geruch, Bild 2
+brau_SMELL_neg_03.png	16x16	Scharfer Geruch, Bild 3
+brau_SMELL_pos_01.png	16x16	Runder Duft, Bild 1
+brau_SMELL_pos_02.png	16x16	Runder Duft, Bild 2
+brau_SMELL_pos_03.png	16x16	Runder Duft, Bild 3
+brau_HEAT_neg_01.png	16x16	Reif, Bild 1
+brau_HEAT_neg_02.png	16x16	Reif, Bild 2
+brau_HEAT_neg_03.png	16x16	Reif, Bild 3
+brau_HEAT_pos_01.png	16x16	Hitzeflimmern, Bild 1
+brau_HEAT_pos_02.png	16x16	Hitzeflimmern, Bild 2
+brau_HEAT_pos_03.png	16x16	Hitzeflimmern, Bild 3
+brau_TEXTURE_neg_01.png	16x16	Rieselnde Körner, Bild 1
+brau_TEXTURE_neg_02.png	16x16	Rieselnde Körner, Bild 2
+brau_TEXTURE_neg_03.png	16x16	Rieselnde Körner, Bild 3
+brau_TEXTURE_pos_01.png	16x16	Glatter Glanz, Bild 1
+brau_TEXTURE_pos_02.png	16x16	Glatter Glanz, Bild 2
+brau_TEXTURE_pos_03.png	16x16	Glatter Glanz, Bild 3
+brau_MOTION_neg_01.png	16x16	Sinkende Blasen, Bild 1
+brau_MOTION_neg_02.png	16x16	Sinkende Blasen, Bild 2
+brau_MOTION_neg_03.png	16x16	Sinkende Blasen, Bild 3
+brau_MOTION_pos_01.png	16x16	Brodelnde Blasen, Bild 1
+brau_MOTION_pos_02.png	16x16	Brodelnde Blasen, Bild 2
+brau_MOTION_pos_03.png	16x16	Brodelnde Blasen, Bild 3
+brau_SHADOW_neg_01.png	16x16	Schrumpfender Schatten, Bild 1
+brau_SHADOW_neg_02.png	16x16	Schrumpfender Schatten, Bild 2
+brau_SHADOW_neg_03.png	16x16	Schrumpfender Schatten, Bild 3
+brau_SHADOW_pos_01.png	16x16	Wachsender Schatten, Bild 1
+brau_SHADOW_pos_02.png	16x16	Wachsender Schatten, Bild 2
+brau_SHADOW_pos_03.png	16x16	Wachsender Schatten, Bild 3
+rueck_HEAT_leicht.png	32x32	Feuer – leicht
+rueck_HEAT_schwer.png	32x32	Feuer – schwer
+rueck_WEIGHT_leicht.png	32x32	Bruch – leicht
+rueck_WEIGHT_schwer.png	32x32	Bruch – schwer
+rueck_MEMORY_leicht.png	32x32	Verblassende Schrift – leicht
+rueck_MEMORY_schwer.png	32x32	Verblassende Schrift – schwer
+rueck_HUNGER_leicht.png	32x32	Sog – leicht
+rueck_HUNGER_schwer.png	32x32	Sog – schwer
+rueck_ECHO_leicht.png	32x32	Nachhall – leicht
+rueck_ECHO_schwer.png	32x32	Nachhall – schwer
+rueck_LIGHT_leicht.png	32x32	Blendung – leicht
+rueck_LIGHT_schwer.png	32x32	Blendung – schwer
+rueck_ROT_leicht.png	32x32	Fäulnis – leicht
+rueck_ROT_schwer.png	32x32	Fäulnis – schwer
+rueck_TIDE_leicht.png	32x32	Flut – leicht
+rueck_TIDE_schwer.png	32x32	Flut – schwer
+rueck_BLOOD_leicht.png	32x32	Blut – leicht
+rueck_BLOOD_schwer.png	32x32	Blut – schwer
+rueck_DREAM_leicht.png	32x32	Traum – leicht
+rueck_DREAM_schwer.png	32x32	Traum – schwer
+rueck_BONE_leicht.png	32x32	Splitter – leicht
+rueck_BONE_schwer.png	32x32	Splitter – schwer
+rueck_THRESHOLD_leicht.png	32x32	Offenes Tor – leicht
+rueck_THRESHOLD_schwer.png	32x32	Offenes Tor – schwer
+marke_anliegen.png	16x16	Markierung anliegen
+marke_frage.png	16x16	Markierung frage
+marke_erledigt.png	16x16	Markierung erledigt
+marke_gespraech.png	16x16	Markierung gespraech
+marke_handel.png	16x16	Markierung handel
+marke_gefahr.png	16x16	Markierung gefahr
+marke_ziel.png	16x16	Markierung ziel
+marke_laterne.png	16x16	Markierung laterne
+marke_werkstatt.png	16x16	Markierung werkstatt
+marke_brunnen.png	16x16	Markierung brunnen
+marke_pfad.png	16x16	Markierung pfad
+marke_nebel.png	16x16	Markierung nebel
+umwelt_wasser_01.png	16x16	Bewegung wasser, Bild 1
+umwelt_wasser_02.png	16x16	Bewegung wasser, Bild 2
+umwelt_wasser_03.png	16x16	Bewegung wasser, Bild 3
+umwelt_gras_01.png	16x16	Bewegung gras, Bild 1
+umwelt_gras_02.png	16x16	Bewegung gras, Bild 2
+umwelt_gras_03.png	16x16	Bewegung gras, Bild 3
+umwelt_fahne_01.png	16x16	Bewegung fahne, Bild 1
+umwelt_fahne_02.png	16x16	Bewegung fahne, Bild 2
+umwelt_fahne_03.png	16x16	Bewegung fahne, Bild 3
+umwelt_laterne_01.png	16x16	Bewegung laterne, Bild 1
+umwelt_laterne_02.png	16x16	Bewegung laterne, Bild 2
+umwelt_laterne_03.png	16x16	Bewegung laterne, Bild 3
+ereignis_bann_01.png	32x32	Ereignis bann, Bild 1
+ereignis_bann_02.png	32x32	Ereignis bann, Bild 2
+ereignis_bann_03.png	32x32	Ereignis bann, Bild 3
+ereignis_bann_04.png	32x32	Ereignis bann, Bild 4
+ereignis_nebelstoss_01.png	32x32	Ereignis nebelstoss, Bild 1
+ereignis_nebelstoss_02.png	32x32	Ereignis nebelstoss, Bild 2
+ereignis_nebelstoss_03.png	32x32	Ereignis nebelstoss, Bild 3
+ereignis_nebelstoss_04.png	32x32	Ereignis nebelstoss, Bild 4
+ereignis_erkenntnis_01.png	32x32	Ereignis erkenntnis, Bild 1
+ereignis_erkenntnis_02.png	32x32	Ereignis erkenntnis, Bild 2
+ereignis_erkenntnis_03.png	32x32	Ereignis erkenntnis, Bild 3
+ereignis_erkenntnis_04.png	32x32	Ereignis erkenntnis, Bild 4
+ereignis_verlust_01.png	32x32	Ereignis verlust, Bild 1
+ereignis_verlust_02.png	32x32	Ereignis verlust, Bild 2
+ereignis_verlust_03.png	32x32	Ereignis verlust, Bild 3
+ereignis_verlust_04.png	32x32	Ereignis verlust, Bild 4
+wissen_determinism.png	24x24	Derselbe Versuch unter denselben Umständen gibt immer dasselbe Ergebnis.
+wissen_additive.png	24x24	Bevor ein Gesetz greift, addieren sich die Zutaten einfach: zwei Löffel sind doppelt so viel wie einer.
+wissen_stages.png	24x24	Jedes Gebräu durchläuft dieselben Stufen in derselben Reihenfolge: Zubereiten, Mischen, Wechselwirken, Umgebung, Anstoßen, Halt, Wirkung.
+wissen_one-channel.png	24x24	Jede Eigenschaft zeigt sich an genau einem Sinn, und jeder Sinn zeigt genau eine Eigenschaft.
+wissen_bipolar.png	24x24	Jede Eigenschaft hat zwei Pole, und für beide gibt es Zutaten.
+wissen_cap-clay.png	24x24	Eine Tonschale trägt nicht mehr als fünf.
+wissen_cap-iron.png	24x24	Ein Eisentopf trägt nicht mehr als acht.
+wissen_cap-glass.png	24x24	Ein Glaskolben trägt sechs, und im Glas sieht man die Farbe immer klar.
+wissen_cap-bone.png	24x24	Ein Knochenbecher trägt nur vier. Er ist gefährlich und stark.
+wissen_probe.png	24x24	Eine Probe halbiert alles, abgerundet zur Null hin. Sie platzt fast nie, aber kleine Werte verschwinden.
+wissen_bins.png	24x24	Ohne Instrument sieht man nur: nichts, schwach (eins oder zwei), stark (drei und mehr).
+wissen_mask-sound.png	24x24	Ein lauter Klang überdeckt einen schwachen Geruch.
+wissen_mask-glow.png	24x24	Helles Licht überdeckt die Farbe, außer im Glas.
+wissen_mask-motion.png	24x24	Starke Bewegung überdeckt die Beschaffenheit.
+wissen_warn.png	24x24	Jede Gefahr warnt vorher: knistert das Gefäß, ist es kurz vor dem Platzen.
+wissen_side.png	24x24	Was stark ist und nicht zur Wirkung gehört, wird zur Nebenwirkung.
+wissen_kind-opposition.png	24x24	Es gibt Gesetze der Art „das eine löscht das andere“.
+wissen_kind-gate.png	24x24	Es gibt Eigenschaften, die nur zu bestimmten Stunden wirken.
+wissen_kind-threshold.png	24x24	Manches springt erst über, wenn genug davon da ist.
+wissen_kind-vessel.png	24x24	Gefäße haben eigene Gesetze.
+wissen_lamp.png	24x24	Eine Laterne hält nur, wenn ihr Licht ein Bann ist und dem Nebel an jeder seiner Eigenschaften widerspricht.
+wissen_lamp-frame.png	24x24	Das Gestell einer Laterne trägt so viel wie das Gefäß, aus dem es gemacht ist.
+wissen_fog-forgets.png	24x24	Wen der Nebel nimmt, den vergisst man.
+wissen_feed.png	24x24	Wer einem Ding gibt, woraus es gemacht ist, heilt es.
+wissen_unmake.png	24x24	Wer einem Ding das Gegenteil gibt, woraus es gemacht ist, zerlegt es.
+wissen_telegraph.png	24x24	Ein Ding aus dem Nebel zeigt, was es vorhat, bevor es es tut. Wer hinsieht, wird nicht überrascht.
+wissen_night-shapes.png	24x24	Was am Werktisch für Regen, Mond und Stunde gilt, gilt draußen auch für die Dinge im Nebel.
+wissen_phases.png	24x24	Was im Nebel lange lebt, wechselt die Gestalt. Nach jedem Wandel musst du es neu lesen.
+wissen_too-much.png	24x24	Ein Ding, das noch eine Gestalt übrig hat, zerfällt nicht. Zu viel auf einmal verpufft.
+wissen_path.png	24x24	Die Steine des Pfads gehören dem Nebel nicht. Was neben dem Pfad ruft, ruft jeden.
+wissen_cleared.png	24x24	Wo du ein Ding aus dem Nebel vertrieben hast, bleibt der Boden frei, bis du gehst.
+wissen_waking.png	24x24	Wenn eine neue Eigenschaft erwacht, bleibt alles Bewiesene wahr. Es kommt nur etwas dazu.
+wissen_one-more.png	24x24	Es gibt immer noch eine Eigenschaft mehr.
+titel_letzthof.png	320x180	Letzthof bei Mondlicht
+titel_werkstatt.png	320x180	Licht in der Werkstatt
+titel_verloren.png	320x180	Der Nebel nimmt das Dorf
+titel_neue-welt.png	320x180	Morgen einer neuen Welt
+titel_logo.png	160x48	Die letzte Werkstatt

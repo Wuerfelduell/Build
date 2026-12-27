@@ -1,0 +1,17 @@
+# taste_d 16x16
+................
+kkkkkkkkkkkkkkkk
+kFwwwwwwwwwwwwFk
+kFddddddddddddFk
+kFdddwwwwdddddFk
+kFdddwdddwddddFk
+kFdddwdddwddddFk
+kFdddwdddwddddFk
+kFdddwdddwddddFk
+kFdddwdddwddddFk
+kFdddwwwwdddddFk
+kFddddddddddddFk
+kFFFFFFFFFFFFFFk
+kffffffffffffffk
+kkkkkkkkkkkkkkkk
+................

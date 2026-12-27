@@ -1,0 +1,47 @@
+/* style.css hides sub tabs on wide screens, where the notebook shows both pages at once; here they are the only way */
+#panel .leute-reiter {display:flex; margin:6px 0 12px}
+#panel .leute-reiter button {flex:0 1 auto; min-width:120px}
+/* Gerede: the page in the Leute book and the part of a talk (src/ui/gerede.ts) */
+.motte {display:inline-block; width:14px; height:10px; vertical-align:-1px; image-rendering:pixelated; background:currentColor; clip-path:polygon(0 0,30% 0,45% 30%,55% 30%,70% 0,100% 0,100% 45%,72% 62%,58% 100%,42% 100%,28% 62%,0 45%)}
+.motte.angst {color:#6a5a86}
+.motte.mut {color:#b8801c}
+.gerede-themen {display:flex; flex-wrap:wrap; gap:6px; margin:8px 0}
+.gerede-themen button .motte {margin-right:6px}
+.gerede-themen button.on {font-weight:700; text-decoration:underline; text-underline-offset:3px}
+.gerede .card > blockquote {margin:4px 0 8px}
+.gerede-stimmung {display:flex; align-items:center; gap:10px; margin:8px 0 4px}
+.gerede-waage {position:relative; flex:1; height:10px; border:2px solid var(--ink); background:linear-gradient(90deg,#6a5a86,#b7a9c8 40%,#d9ccaa 50%,#e6cd84 60%,#b8801c)}
+.gerede-waage .strich {position:absolute; top:0; bottom:0; width:2px; margin-left:-1px; background:var(--ink); opacity:.4}
+.gerede-waage .zeiger {position:absolute; top:-6px; bottom:-6px; width:6px; margin-left:-3px; background:var(--ink)}
+.gerede-netz {position:relative; width:100%; max-width:680px; aspect-ratio:1/.8; margin:12px auto}
+.gerede-netz svg {position:absolute; inset:0; width:100%; height:100%}
+.gerede-netz .wort {fill:none; stroke-width:3; vector-effect:non-scaling-stroke; stroke:var(--ink); opacity:.85}
+.gerede-netz .wort.angst {stroke:#6a5a86}
+.gerede-netz .wort.mut {stroke:#b8801c}
+.gerede-netz .wort.heute {stroke-dasharray:5 6; opacity:.7}
+.wort-spitze {position:absolute; width:12px; height:12px; background:var(--ink); clip-path:polygon(0 0,100% 50%,0 100%); pointer-events:none}
+.wort-spitze.angst {background:#6a5a86}
+.wort-spitze.mut {background:#b8801c}
+#panel .gerede-netz button.kopf {position:absolute; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:0; min-width:0; min-height:0; width:auto; height:auto; padding:2px; margin:0; border:0; border-image:none!important; background:none!important; box-shadow:none; filter:none; line-height:1.1}
+#panel .gerede-netz button.kopf:hover .name,#panel .gerede-netz button.kopf:focus-visible .name {background:var(--ink); color:#efe3c4}
+.gerede-netz .kopf .bildnis-rahmen {margin:0; outline:3px solid transparent}
+.gerede-netz .kopf.angst .bildnis-rahmen {outline-color:#6a5a86}
+.gerede-netz .kopf.mut .bildnis-rahmen {outline-color:#d09a2c}
+.gerede-netz .kopf .name {font-size:.8em; margin-top:3px; padding:0 3px; background:rgba(226,212,176,.85)}
+.gerede-netz .kopf.on .name {font-weight:700; text-decoration:underline}
+.gerede-netz .staerke {position:absolute; top:-7px; display:flex; gap:1px}
+.gerede-netz .staerke .motte {filter:drop-shadow(0 0 1px #efe3c4) drop-shadow(0 0 1px #efe3c4)}
+.gerede-netz.voll .bildnis-rahmen {zoom:.72}
+.gerede-reden .glaube {display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:6px 0}
+.gerede-reden .glaube p {flex:1 1 220px; margin:0}
+.gerede-dann {list-style:none; padding:0; margin:8px 0}
+.gerede-dann li {margin:4px 0}
+.brauch {color:var(--proven)}
+.art-erzaehlt {font-style:italic}
+.morgen .gerede-neu {font-style:italic}
+@media (max-width:799px),(max-height:500px) {
+  .gerede-netz {aspect-ratio:1/1.15}
+  .gerede-netz .kopf .bildnis-rahmen {zoom:.7}
+  .gerede-netz.voll .kopf .bildnis-rahmen {zoom:.5}
+  .gerede-netz .kopf .name {font-size:.7em}
+}

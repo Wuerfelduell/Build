@@ -1,0 +1,9 @@
+# stern_voll 8x8
+...MM...
+...MM...
+MMMggMMM
+.MggggM.
+..MggM..
+.MggggM.
+.MgMMgM.
+MMM..MMM

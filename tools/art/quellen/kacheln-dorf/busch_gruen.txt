@@ -1,0 +1,17 @@
+# busch_gruen 16x16
+................
+.....kkkkk......
+....kmmmllk.....
+...kMMMmmllk....
+..kMMMMMmmllk...
+..kmMMMmmmlllk..
+.kMmmmmmmmllllk.
+kMMlmmmmmlllmllk
+kmMllmmmllllmllk
+kmmmlllllllmmllk
+klmmmlllllmmlllk
+kllmmmllmmmllllk
+.kllllllllllllk.
+..kllllllllllk..
+...kkkkkkkkkknn.
+.....nnnnnnnnn..

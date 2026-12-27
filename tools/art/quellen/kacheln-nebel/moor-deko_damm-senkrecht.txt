@@ -1,0 +1,17 @@
+# moor-deko_damm-senkrecht 16x16
+.....kkkkkkkkkk.
+.....kOooBBBBBkk
+....kkkBBoooBBek
+....kOOooeeeBekk
+....kkkBBBBBBBkk
+....kkkBBoooBBek
+....kOOooeeeBekk
+....kkkBBBBBBBkk
+.....kkBBoooBBek
+.....kOooeeeBekk
+.....kkBBBBBBBkk
+....kkkBBoooBBek
+....kOOooeeeBekk
+....kkkBBBBBBBek
+.....kOoooooBBkk
+.....kkkkkkkkkk.

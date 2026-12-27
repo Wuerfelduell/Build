@@ -1,0 +1,13 @@
+# zahl_glut_8 8x12
+........
+.kkkkk..
+kkAAAkk.
+kAkkkAk.
+kAkkkAk.
+kkAAAkk.
+kAkkkAk.
+kAkkkAk.
+kkaaakk.
+.kkkkk..
+........
+........

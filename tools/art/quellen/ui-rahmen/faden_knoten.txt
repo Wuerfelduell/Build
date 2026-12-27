@@ -1,0 +1,9 @@
+# faden_knoten 8x8
+........
+..OOO...
+.Oo..O..
+oooOOooo
+..OooO..
+...ooO..
+.....o..
+........
