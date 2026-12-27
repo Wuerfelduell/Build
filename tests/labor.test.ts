@@ -6,13 +6,18 @@ import { describe, expect, it } from "vitest";
 import * as kampf from "../src/combat/werte.ts";
 import * as balance from "../src/game/balance.ts";
 import * as nebel from "../src/game/nebel-werte.ts";
+import * as gerede from "../src/game/gerede-werte.ts";
+import * as umstand from "../src/game/umstand.ts";
+import * as wege from "../src/game/wege-werte.ts";
 import { stufen, verzeichnis } from "../tools/labor/katalog.ts";
 import { setzen } from "../tools/labor/stellen.ts";
 import { loadContent } from "../src/dorf/load.ts";
 import { generateWorld } from "../src/magic/generate/world.ts";
 import { newRun } from "../src/game/run.ts";
 import { nebelOf } from "../src/game/nebel.ts";
-import { Labor, Zeitlimit } from "../tools/labor/messen.ts";
+import { Labor, Zeitlimit, schluessel } from "../tools/labor/messen.ts";
+import { spaeteres } from "../tools/labor/spieler-spaet.ts";
+import { starte } from "../tools/labor/start.ts";
 import { sicht } from "../tools/labor/sicht.ts";
 import { effekt } from "../tools/labor/statistik.ts";
 import { protokoll } from "../tools/labor/verlauf.ts";
@@ -20,14 +25,14 @@ import { bericht } from "../tools/labor/bericht.ts";
 import { spieler } from "../tools/labor/typen.ts";
 
 describe("Stellwerte", () => {
-  it("erfasst jede Zahl der drei Module genau einmal, auch in verschachtelten Listen", () => {
+  it("erfasst jede Zahl der sechs Module genau einmal, auch in verschachtelten Listen", () => {
     const soll: Record<string, number> = {};
     function sammeln(pfad: string, wert: unknown) {
       if (typeof wert === "number") soll[pfad] = wert;
       else if (wert && typeof wert === "object")
         for (const [k, v] of Object.entries(wert)) sammeln(pfad + "." + k, v);
     }
-    for (const modul of [balance, nebel, kampf])
+    for (const modul of [balance, nebel, kampf, gerede, umstand, wege])
       for (const [k, v] of Object.entries(modul)) sammeln(k.toLowerCase(), v);
     const zahlen = verzeichnis();
     expect(zahlen).toHaveLength(Object.keys(soll).length);
@@ -105,10 +110,14 @@ describe("Spieler und Labor", () => {
     kontrollieren(r);
     kontrollieren(v.pfahl());
     kontrollieren(v);
-    const code = readFileSync("tools/labor/spieler.ts", "utf8");
-    for (const name of verboten) expect(code).not.toMatch(new RegExp("\\b" + name + "\\b"));
-    expect(code.match(/^import (?!type).*$/gm)).toEqual(['import { stream } from "../../src/magic/rng.ts";']);
-    expect(code).not.toContain("import(");
+    // Die beiden Dateien der Spieler dürfen nur den Zufall laden und einander
+    const zufall = 'import { stream } from "../../src/magic/rng.ts";';
+    for (const [datei, importe] of [["spieler", [zufall, 'import { spaeteres } from "./spieler-spaet.ts";']], ["spieler-spaet", [zufall]]] as const) {
+      const code = readFileSync(`tools/labor/${datei}.ts`, "utf8");
+      for (const name of verboten) expect(code).not.toMatch(new RegExp("\\b" + name + "\\b"));
+      expect(code.match(/^import (?!type).*$/gm)).toEqual(importe);
+      expect(code).not.toContain("import(");
+    }
   });
 
   it("speichert auch eine nur kurz erreichte Nebelspitze und zählt volle Tage", () => {
@@ -172,6 +181,37 @@ describe("Spieler und Labor", () => {
       expect(a.lauf.ergebnis).toBe("Verlust");
       expect(balance.BALANCE.startCoins).not.toBe(51);
     } finally { rmSync(ordner, { recursive: true, force: true }); }
+  });
+
+  it("beginnt den Lauf mit seinem Umstand und unterscheidet Fälle im Schlüssel", () => {
+    const job = { seed: world.seed, spieler: "helfer" as const, patzer: 0, werte: {} };
+    expect(schluessel("x", { ...job, fall: {} })).toBe(schluessel("x", job));
+    expect(schluessel("x", { ...job, fall: { ohne: ["orte", "regal"], stufe: 0 } })).toBe(schluessel("x", { ...job, fall: { ohne: ["regal", "orte"] } }));
+    expect(schluessel("x", { ...job, fall: { stufe: 2 } })).not.toBe(schluessel("x", job));
+    const leicht = starte(world, c), schwer = starte(world, c, { umstaende: ["belagerung"], stufe: 6 });
+    expect(leicht.lauf).toBeUndefined();
+    expect(schwer.lauf).toEqual({ umstaende: ["belagerung"], stufe: 6 });
+    expect(schwer.fog).toBe(leicht.fog + 2);
+    // Die Theke gibt es nur in besonderen Läufen
+    expect(sicht(leicht, c).theke).toBeNull();
+    expect(sicht(schwer, c).theke!.ware.length).toBeGreaterThan(0);
+  });
+
+  it("zeigt vom Regal nur, was das Tonbuch sicher weiß, und lässt ausgelassene Teile in Ruhe", () => {
+    for (const ohne of [undefined, ["regal"] as const]) {
+      const s = starte(world, c), v = sicht(s, c);
+      s.ring = 1;
+      s.coins = 40;
+      const m = Object.keys(s.stock)[0]!;
+      for (let i = 0; i < 4; i++) v.brauen({ vessel: "clay", heat: "none", steps: [{ material: Object.keys(s.stock)[i] ?? m, dose: 1, process: "none" }] });
+      const n = s.potions.length, spaet = spaeteres(v, "forscher", "x", 0, () => {}, { ohne: [...ohne ?? []] });
+      expect(v.neigung(0, 1)).toBeNull();
+      spaet.abends(1);
+      // Stumme Fläschchen und das dritte vom selben Ton bleiben in der Tasche
+      expect(s.potions.length < n).toBe(!ohne);
+      spaet.morgens(2);
+      expect(s.potions.length).toBe(n);
+    }
   });
 
   it("zieht paarweise dieselben Seeds und lässt einzelne Siegtage nicht als Beleg gelten", () => {

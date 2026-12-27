@@ -90,6 +90,11 @@ ${l.anliegen} Anliegen · ${l.versuche} Versuche · ${l.gesetze} Gesetze · ${l.
       mkdirSync("docs/bericht", { recursive: true });
       atomar(datei + ".json", JSON.stringify(b) + "\n");
       await schreiben(b);
+    } else if (modus === "gesamt") {
+      const text = await (await import("./labor/gesamt.ts")).gesamt(labor, n, ab);
+      const ziel = option("nach") ?? "docs/bericht/gesamt.md";
+      atomar(ziel, text);
+      console.log(text + "\nGeschrieben nach " + ziel);
     } else {
       const welten = seeds(n, ab), alle = spieler;
       const basis = (await labor.gruppen([{}], welten, alle, fall))[0]!;

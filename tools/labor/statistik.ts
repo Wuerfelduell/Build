@@ -23,10 +23,14 @@ export function effekt(basis: Gruppe, gruppe: Gruppe, wer: Spieler, m: Merkmal):
     jetzt.push(b);
     if (a != null) unterschiede.push(b - a);
   }
-  const paare = unterschiede.length;
-  const ergebnis = { wert: mittel(jetzt), delta: mittel(unterschiede), paare };
-  if (paare < 2) return { ...ergebnis, von: null, bis: null };
-  const rng = stream("labor/bootstrap", wer + "/" + m + "/" + paare);
+  return { wert: mittel(jetzt), ...spanne(unterschiede, wer + "/" + m) };
+}
+
+/** Mittel der Unterschiede und seine 95-%-Spanne (2.000-mal neu gezogen). */
+export function spanne(unterschiede: number[], name: string): Omit<Effekt, "wert"> {
+  const paare = unterschiede.length, delta = mittel(unterschiede);
+  if (paare < 2) return { delta, paare, von: null, bis: null };
+  const rng = stream("labor/bootstrap", name + "/" + paare);
   const mittelwerte = [];
   for (let i = 0; i < 2000; i++) {
     let summe = 0;
@@ -34,7 +38,7 @@ export function effekt(basis: Gruppe, gruppe: Gruppe, wer: Spieler, m: Merkmal):
     mittelwerte.push(summe / paare);
   }
   mittelwerte.sort((a, b) => a - b);
-  return { ...ergebnis, von: mittelwerte[49]!, bis: mittelwerte[1950]! };
+  return { delta, paare, von: mittelwerte[49]!, bis: mittelwerte[1950]! };
 }
 
 // Für die Auswahl auch gegenläufige Wirkungen mitzählen. Ein voller

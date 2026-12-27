@@ -94,7 +94,10 @@ export function spaeteres(v: Sicht, wer: Gast, seed: string, patzer: number, not
       for (const p of v.flaschen) if (p.ton !== null && !mitTon.has(p.ton)) mitTon.set(p.ton, p.rezept);
       if (!licht || !v.plaetze) return;
       let gebraut = false;
-      for (const st of mag("stuecke", tag) ? v.stuecke : []) for (const o of st.offen) {
+      for (const st of mag("stuecke", tag) ? v.stuecke : []) for (const { platz } of st.offen) {
+        // Neu ablesen: Ein Fläschchen kann eben erst woanders eingesetzt worden sein
+        const o = v.stuecke.find(x => x.id === st.id)?.offen.find(x => x.platz === platz);
+        if (!o) continue;
         if (o.passt.length) {
           const p = v.flaschen.filter(x => o.passt.includes(x.id)).sort((a, b) => a.stufe - b.stufe || Number(a.zwei) - Number(b.zwei))[0]!;
           const r = v.einlegen(st.id, o.platz, p.id);

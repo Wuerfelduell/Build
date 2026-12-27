@@ -13,6 +13,23 @@
 - Die erste vollständige Suche mit acht parallelen Prozessen dauerte 40 Minuten und 16 Sekunden. Mit der Auswahl der Vorschläge waren es rund 45 Minuten. Die 6.344 Läufe der Endfassung summieren sich auf 18.947 Sekunden. Ein erneuter Aufruf mit vollständigem Cache dauerte gut drei Sekunden.
 - Fertig sind der [Offline-Bericht](bericht/balance.html), die [Tabellen](bericht/balance.md) und die [Rohdaten](bericht/balance.json). Das HTML lässt sich nach dem Herunterladen direkt öffnen. Im Offline-Test funktionierten alle 100 Messpunkte bei Bildschirmbreiten von 320 bis 1.280 Pixeln. Der Neuaufbau aus JSON lieferte bytegleiche Tabellen und HTML.
 
+## Alles inbegriffen
+
+Seit dem 27. Dezember 2026 spielen die fünf Spieler auch, was nach den ersten Gesetzen kommt: Reiferegal, Mischkelch, Meisterstücke, Braukessel und geübte Rezepte (`docs/KUNST.md`), Gerede (`docs/GEREDE.md`), Orte im Nebel (`docs/WEGE.md`), Prüfversuche im Notizbuch, Umstände und Prüfungen (`docs/LAEUFE.md`) und den Boss zu zweit (`docs/KOOP.md`). Was sie damit anfangen, steht in `tools/labor/spieler-spaet.ts` (die vier Gäste, mit dem, was `sicht-spaet.ts` zeigt) und `tools/spaet-bot.ts` (der Kenner).
+
+```sh
+npm run labor -- gesamt 40 --warm              # alles auf einmal, schreibt docs/bericht/gesamt.md
+npm run labor -- profil 20 --stufe=3 --umstand=regenzeit
+npm run labor -- lauf PRUEF-3 helfer --zuzweit
+npm run labor -- zahl balance.kunst.reifMuenzen.2 0 10 --welten=40
+```
+
+- `--ohne=regal,orte` lässt Teile aus. Der Vergleich mit dem vollen Lauf auf derselben Welt zeigt, was sie bringen.
+- `--umstand`, `--stufe` und `--zuzweit` stellen den Lauf ein, `--ab=40` beginnt bei einer anderen Welt.
+- Auch die Zahlen aus `gerede-werte.ts`, `umstand.ts` und `wege-werte.ts` sind jetzt Stellwerte. `suche` lässt Umstände und Prüfungen aus, weil sie im gewöhnlichen Lauf nichts ändern.
+- Annahmen: Ein Ort im Nebel kostet 30 Minuten, ein Rätsel misslingt mit dem doppelten Patzerwert. Zu zweit kämpft die zweite Person genauso gut und kommt nur zum Boss. Was eine zweite Person im Dorf an Zeit spart, ist nicht gemessen.
+- „≈“ in `gesamt.md` heißt kein messbarer Unterschied. Gemittelt wird erst je Welt, weil die vier Gäste einer Welt nicht unabhängig sind.
+
 ## Die drei Vorschläge
 
 Für die Auswahl haben wir insgesamt 14 Kombinationen auf denselben zehn Welten ausprobiert. Die drei ausgewählten Kombinationen sind in `tools/labor/suche.ts` hinterlegt. Jede wurde als Ganzes mit allen Profilen gespielt. Die Spannen sind deshalb eine Orientierung für diese Welten. Eine unabhängige Bestätigung auf weiteren Welten steht aus.
@@ -54,7 +71,7 @@ Der Katalog durchläuft alle Zahlen in den exportierten Objekten und Listen der 
 | Profil | Patzer | Vorgehen |
 |---|---:|---|
 | Kenner | 0 | Spielt die bestehende Lauf-CLI, kennt richtige Rezepte und geht ohne Kämpfe ans Ziel. |
-| Forscher | 0,06 | Variiert jeweils eine Bedingung, prüft Vermutungen im Notizbuch und übernimmt ausschließlich bewiesene Gesetze. |
+| Forscher | 0,06 | Variiert jeweils eine Bedingung, prüft Vermutungen im Notizbuch und übernimmt ausschließlich bewiesene Gesetze. Geht für die Orte im Nebel öfter hinaus. |
 | Probierer | 0,22 | Mischt frei, wiederholt gelungene Flaschen und schreibt selten etwas auf. |
 | Helfer | 0,12 | Befragt das Dorf und kümmert sich zuerst um Anliegen. Er zündet bei steigendem oder bereits hohem Nebel Laternen an. |
 | Kämpfer | 0,15 | Nimmt angebotene Wege und oft Abzweigungen, kämpft mit geschätztem Takt und hält die Vorräte klein. |
