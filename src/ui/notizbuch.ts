@@ -65,9 +65,9 @@ export class Notebook {
     const paar = vergleichspaar(s, r), probe = paar ? null : gegenprobe(s, r);
     return h("li", "", h("strong", "", r.titel), h("span", "small dim", ` · ${r.facts.length} ${viele ? "Befunde" : "Befund"}`),
       r.gemeinsam.length ? h("p", "small", `Gemeinsam ist ihnen: ${r.gemeinsam.map((g, i) => (i === 0 && r.immer ? `${g} (bisher jedes Mal)` : g)).join(", ")}`)
-        : r.teil ? h("p", "small", `Nicht alle haben dasselbe gemeinsam, vielleicht steckt mehr als eine Ursache dahinter. Aber bei Versuch ${r.teil.facts.map(nr).join(", ")}: ${r.teil.was}.`)
+        : r.nie ? null : r.teil ? h("p", "small", `Nicht alle haben dasselbe gemeinsam, vielleicht steckt mehr als eine Ursache dahinter. Aber bei Versuch ${r.teil.facts.map(nr).join(", ")}: ${r.teil.was}.`)
         : h("p", "small dim", viele ? "Nichts Auffälliges verbindet sie. Vielleicht steckt mehr als eine Ursache dahinter." : "Ein einzelner Befund. Wiederhol ihn und ändere dabei nur eine Sache."),
-      r.nie ? h("p", "small", `${r.nie.charAt(0).toUpperCase() + r.nie.slice(1)} ist das dagegen noch nie passiert.`) : null,
+      r.nie ? h("p", "small", `${r.nie.charAt(0).toUpperCase() + r.nie.slice(1)} ist das noch nie passiert, sonst jedes Mal.`) : null,
       probe ? h("p", "small", `Zum Vergleich fehlt noch: ${versuchText(s, probe)}`) : null,
       row(paar ? button(`Versuch ${nr(paar[0].id)} und ${nr(paar[1].id)} vergleichen`, () => { this.selected = [paar[0].id, paar[1].id]; this.page = "befunde"; v.refresh(); document.querySelector("#panel .notebook-comparison")?.scrollIntoView({ block: "start" }); }, { cls: "small", key: "paar-" + r.key, title: "Diese beiden unterscheiden sich in nur einer Sache." })
           : probe && this.onPlan ? button("Auf die Werkbank legen", () => this.onPlan!(probe), { cls: "small", key: "gegenprobe-" + r.key }) : null,
