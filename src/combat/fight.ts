@@ -1060,12 +1060,13 @@ export function blowType(f: Fight, a: Attack): string {
 /** What a blow would do to the keeper as things stand: wounds, and whether the drunk essence takes it in or makes it worse. */
 export function blowPreview(f: Fight, a: Attack): { dmg: number; note: "" | "fängt" | "doppelt" } {
   const k = f.keeper, w = f.world;
-  if (a.axis < 0 || a.axis === w.fog.axis) return { dmg: a.dmg, note: "" };
+  const halb = (n: number) => (f.lage.gewappnet && n > 0 ? Math.max(1, Math.floor(n * KAMPF.wappnen.wunde)) : n);
+  if (a.axis < 0 || a.axis === w.fog.axis) return { dmg: halb(a.dmg), note: "" };
   const kv = k.K[a.axis] ?? 0;
   const D = w.axes.map(() => 0); D[a.axis] = a.sign * a.dmg;
   const r = resolveHit(w, f.ring, D, k.K);
   const dmg = Math.max(0, Math.round(r.damage - r.heal));
-  return { dmg, note: !kv ? "" : Math.sign(kv) === a.sign ? "fängt" : "doppelt" };
+  return { dmg: halb(dmg), note: !kv ? "" : Math.sign(kv) === a.sign ? "fängt" : "doppelt" };
 }
 
 /** Ward rule from the lamp test: the creature can't reach you while the ward opposes each of its strong axes at least as strongly. */
@@ -1112,7 +1113,7 @@ export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
   const net = Math.round(r.damage - r.heal);
   // Keeper defence (18.5): neutral K takes the hit ×1; shared sign absorbs; opposed sign doubles.
   const voll = a.axis < 0 || a.axis === w.fog.axis ? a.dmg : Math.max(0, net);
-  const taken = f.lage.gewappnet && voll > 0 ? Math.max(1, Math.floor(voll * KAMPF.wappnen.wunde)) : voll;
+  const taken = f.lage.gewappnet && voll > 0 ? Math.max(1, Math.floor(voll * KAMPF.wappnen.wunde)) : voll; // as in blowPreview
   k.hp = Math.max(0, Math.min(k.hpMax, k.hp - taken));
   f.stats.taken += Math.max(0, taken);
   if (taken > 0) f.turn.hit = true;
