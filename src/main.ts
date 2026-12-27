@@ -3,7 +3,8 @@ import { generateCheckedWorld } from "./magic/solver/identify.ts";
 import { GENERATOR_VERSION } from "./magic/index.ts";
 import { loadBrowserContent } from "./game/content-browser.ts";
 import { advance, day, logSeit, newRun, vorwaermen, type LogEntry, type RunState } from "./game/run.ts";
-import { clearRun, loadRun, saveRun } from "./game/save.ts";
+import { clearRun, loadRun, saveRun, sichereMorgen, unlesbarBeiseite } from "./game/save.ts";
+import Pruefer from "./magic/worker.ts?worker&inline"; // inline: a window left open over a new version still finds it
 import { award, loadKnown, saveKnown } from "./game/knowledge-general.ts";
 import { App, type Game } from "./ui/app.ts";
 import { Ereignisse } from "./ui/ereignisse.ts";
@@ -18,6 +19,7 @@ import { pruefeSchritte } from "./game/einstieg.ts";
 import { pruefeMeister } from "./game/meisterschritte.ts";
 import { Meldungen } from "./ui/meldungen.ts";
 import { nebelOf } from "./game/nebel.ts";
+import { andereswo, nurEinFenster, startFehler } from "./ui/startfehler.ts";
 import { titelbild } from "./ui/titel.ts";
 import "./ui/werkstatt-ui.css"; // layout of the skin, loaded after every module's own CSS
 import "./ui/grimoire.css"; // the grimoire look on top (leather, paper, ink) on the shared pixel grid
@@ -76,7 +78,11 @@ async function boot() {
     url.searchParams.delete("seed");
     history.replaceState(null, "", url);
   }
+  // The same run in a second window: the older one saves, then stands still (before this one loads)
+  let abgeloest = false, bereit: (() => void) | null = null;
+  await nurEinFenster(() => { abgeloest = true; bereit?.(); });
   let saved = fresh ? null : loadRun();
+  const unlesbar = !fresh && unlesbarBeiseite();
   // A run from an older generator whose outer rings are not checked yet cannot be finished: its rings would be rolled
   // with a different grammar. Start a new world instead (fully checked old worlds keep going).
   const stale = !!saved && saved.world.version !== GENERATOR_VERSION && (saved.world.meta.checked ?? 0) < 3;
@@ -130,6 +136,10 @@ async function boot() {
   await Promise.race([document.fonts.load('16px "Pixelify Sans"'), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
   const app = new App(g);
   const leitfaden = new Leitfaden(g);
+  // The village is built a moment later, outside this function: a save that breaks it there must not end in a dark screen
+  const kaputt = (e: ErrorEvent) => { if (!view?.szene()?.players.length) startFehler(loader, e.error ?? e.message); };
+  window.addEventListener("error", kaputt);
+  setTimeout(() => window.removeEventListener("error", kaputt), 20_000);
   view = startWorld(document.getElementById("spiel")!, g, app);
   const ereignisse = new Ereignisse(g, () => !!view?.blocking());
   const neueWelt = () => frisch(g, app, view!, ereignisse);
@@ -138,6 +148,7 @@ async function boot() {
   // Title picture first; the welcome page (first start only) follows once it is gone
   if (HAELFTE) { schale()!.bereit(haelfteStarten(g, app, view, neueWelt)); willkommen(g); }
   else void titelbild(g, saved ? `Weiter in Welt ${s.seed} · Tag ${Math.floor(s.time / 600) + 1}` : `Neue Welt ${s.seed}`).then(() => willkommen(g));
+  if (unlesbar) toast(saved ? "Der letzte Spielstand war beschädigt. Es geht am Morgen davor weiter." : "Der Spielstand war nicht lesbar. Er liegt beiseite, eine neue Welt beginnt.", "danger");
   if (stale) toast("Der Spielstand stammt aus einer älteren Fassung der Welt. Eine neue Welt beginnt.", "fog");
   toast(saved ? `Weiter in Welt ${s.seed}, Tag ${Math.floor(s.time / 600) + 1}.` : `Welt ${s.seed}. Die Leute von Letzthof warten.`);
   // A new world: say what the hands brought along from the last ones
@@ -150,7 +161,7 @@ async function boot() {
     worker?.terminate();
     worker = null;
     if ((g.s.world.meta.checked ?? 0) >= 3 || g.s.world.version !== GENERATOR_VERSION) return;
-    worker = new Worker(new URL("./magic/worker.ts", import.meta.url), { type: "module" });
+    worker = new Pruefer();
     const seed = g.s.seed;
     worker.onmessage = (e: MessageEvent<{ world: RunState["world"]; ring: number; ok: boolean; reasons: string[] }>) => {
       if (g.s.seed !== seed) return;
@@ -218,6 +229,7 @@ async function boot() {
       // At dawn a dozen lines come at once and only three toasts fit: the morning report says them all instead
       const neu = logSeit(g.s, logVorher);
       const berichtet = g.s.nacht?.day !== nachtVorher && !g.s.lost;
+      if (berichtet) sichereMorgen(g.s);
       // The very first evening stays quiet: rumours and noises are in the log, the banner says that night falls
       const still = istNeu(g.s) && day(g.s) === 1;
       if (!berichtet) for (const e of neu) if (e.kind !== "info" && !(still && (e.kind === "voice" || e.kind === "fog"))) melde(e.text, e.kind);
@@ -245,6 +257,8 @@ async function boot() {
     ereignisse.ende();
   };
   takt(schritt);
+  bereit = () => { g.save(); andereswo(g); };
+  if (abgeloest) bereit();
   window.addEventListener("beforeunload", () => g.save());
   // Phones close a page in the background without asking: save as soon as it is out of sight
   window.addEventListener("pagehide", () => g.save());
@@ -316,7 +330,6 @@ async function zweiteHaelfte() {
 haelfteVorbereiten();
 const start = !HAELFTE && new URLSearchParams(location.search).has("koop") ? async () => starteSchale() : HAELFTE === 2 ? zweiteHaelfte : boot;
 start().catch((e) => {
-  loader.hidden = false;
-  loader.textContent = `Fehler beim Start: ${e instanceof Error ? e.message : e}`;
+  startFehler(loader, e);
   console.error(e);
 });

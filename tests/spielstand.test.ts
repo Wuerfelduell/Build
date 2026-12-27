@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, it, vi } from "vitest";
 import { day, newRun, SAVE_VERSION, type RunState } from "../src/game/run.ts";
-import { loadRun, saveRun } from "../src/game/save.ts";
+import { loadRun, saveRun, sichereMorgen, unlesbarBeiseite } from "../src/game/save.ts";
 
 function speicher() {
   const values = new Map<string, string>();
@@ -68,4 +68,24 @@ it.each([3, 4])("lädt den eingefrorenen Spielstand v%i mitsamt Welt und Fortsch
   expect(migrated).toStrictEqual({ processed: {}, pending: [], ...old, recipes: [], saveVersion: SAVE_VERSION });
   saveRun(migrated!, storage);
   expect(loadRun(storage)).toStrictEqual(migrated);
+});
+
+it("fällt bei kaputtem Stand auf den letzten Morgen zurück und legt den kaputten beiseite", () => {
+  const values = new Map<string, string>(), key = "letzte-werkstatt:spielstand";
+  const box = { getItem: (k: string) => values.get(k) ?? null, setItem: (k: string, v: string) => { values.set(k, v); }, removeItem: (k: string) => { values.delete(k); } };
+  const s = loadRun({ getItem: () => fixture(4) })!;
+  sichereMorgen(s, box);
+  expect(loadRun(box), "ohne Stand kein altes Dorf").toBeNull();
+  values.set(key, fixture(4).slice(0, 5000));
+  expect(loadRun(box)?.seed).toBe(s.seed);
+  expect(unlesbarBeiseite(box)).toBe(true);
+  expect(loadRun(box)?.seed).toBe(s.seed);
+  expect(values.get(`${key}:defekt`)).toHaveLength(5000);
+  expect(unlesbarBeiseite(box)).toBe(false);
+  // Without a copy of the morning nothing readable is left, but the broken one is kept
+  values.clear();
+  values.set(key, "{");
+  expect(unlesbarBeiseite(box)).toBe(true);
+  expect(loadRun(box)).toBeNull();
+  expect(values.get(`${key}:defekt`)).toBe("{");
 });

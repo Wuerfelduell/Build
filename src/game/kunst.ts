@@ -110,7 +110,7 @@ function merke(s: RunState, b: Beobachtung): number[] {
   if (m.length !== 1) return [];
   k.bekannt.push(b.ton);
   s.coins += K.tonMuenzen;
-  log(s, `Verstanden: ${tonName(s, b.ton)} reift neben ${tonName(s, m[0]!.mag)} und leidet neben ${tonName(s, m[0]!.meidet)} (+${K.tonMuenzen} Münzen).`, "win");
+  log(s, `Verstanden: ${tonName(s, b.ton)} reift neben ${tonName(s, m[0]!.mag)}${m[0]!.meidet === null ? "" : ` und leidet neben ${tonName(s, m[0]!.meidet)}`} (+${K.tonMuenzen} Münzen).`, "win");
   s.achievements.push("ton");
   return [b.ton];
 }

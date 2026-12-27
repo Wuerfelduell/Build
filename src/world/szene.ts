@@ -1458,6 +1458,8 @@ export class WeltSzene extends Phaser.Scene {
       if (!offen && (dx + dy) % 2) continue;
       const img = this.add.image(x0 + (dx + 0.5) * TILE, y0 + (dy + 0.5) * TILE - 5, key).setScale(SCALE).setDepth(y0 + dy * TILE + TILE + 0.1);
       img.setData("beet", bett); this.spotSprites.push(img);
+      // An endless tween outlives its picture: without this every way back into the village would keep a set of them
+      img.once("destroy", () => this.tweens.killTweensOf(img));
       if (k === "regt sich") this.tweens.add({ targets: img, angle: { from: -14, to: 14 }, duration: 420, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
       if (k === "offen") this.tweens.add({ targets: img, scale: { from: SCALE, to: SCALE * 1.25 }, duration: 900, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
     }

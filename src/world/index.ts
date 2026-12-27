@@ -398,6 +398,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
     parent: el,
     backgroundColor: "#121614",
     pixelArt: true,
+    audio: { noAudio: true }, // no sound yet: no audio context that keeps a phone awake
     scale: { mode: Phaser.Scale.RESIZE, width: el.clientWidth || 800, height: el.clientHeight || 600 },
     scene: [],
   });

@@ -36,12 +36,18 @@ const hash = (x: number, y: number, salt: number) => {
   h = Math.imul(h ^ (h >>> 13), 1274126177);
   return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 };
+/** The last cell of each noise (by salt): neighbouring pixels share it, so its corners are hashed once and not per pixel. */
+const ZELLEN = 128, zelleKey = new Float64Array(ZELLEN * 4).fill(NaN), zelle = new Float64Array(ZELLEN * 4);
 /** Smooth value noise with cells of `z` pixels. */
 const rauschen = (x: number, y: number, z: number, salt: number) => {
-  const gx = x / z, gy = y / z, i = Math.floor(gx), j = Math.floor(gy);
+  const gx = x / z, gy = y / z, i = Math.floor(gx), j = Math.floor(gy), n = (salt & (ZELLEN - 1)) * 4;
+  if (zelleKey[n] !== i || zelleKey[n + 1] !== j || zelleKey[n + 2] !== salt || zelleKey[n + 3] !== z) {
+    zelleKey[n] = i; zelleKey[n + 1] = j; zelleKey[n + 2] = salt; zelleKey[n + 3] = z;
+    zelle[n] = hash(i, j, salt); zelle[n + 1] = hash(i + 1, j, salt); zelle[n + 2] = hash(i, j + 1, salt); zelle[n + 3] = hash(i + 1, j + 1, salt);
+  }
   let u = gx - i, v = gy - j;
   u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v);
-  const a = hash(i, j, salt), b = hash(i + 1, j, salt), c = hash(i, j + 1, salt), d = hash(i + 1, j + 1, salt);
+  const a = zelle[n]!, b = zelle[n + 1]!, c = zelle[n + 2]!, d = zelle[n + 3]!;
   return (a + (b - a) * u) * (1 - v) + (c + (d - c) * u) * v;
 };
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((n) => (n + 0.5) / 16 - 0.5);
@@ -52,16 +58,26 @@ const stufe = (farben: readonly Farbe[], wert: number, x: number, y: number, bre
 };
 
 /** Irregular stones: nearest of the jittered cell centres. Returns the stone's hash and how deep inside it we are (0 = joint). */
+const steinKey = new Float64Array(3 * 5).fill(NaN), stein = new Float64Array(3 * 9);
 function pflaster(x: number, y: number, zx: number, zy: number, salt: number): { id: number; tief: number; oben: boolean } {
   const reihe = Math.floor(y / zy);
   let d1 = 1e9, d2 = 1e9, id = 0, sy = 0;
   for (let j = reihe - 1; j <= reihe + 1; j++) {
     const versatz = (j & 1) * zx * 0.5, i0 = Math.floor((x - versatz) / zx);
-    for (let i = i0 - 1; i <= i0 + 1; i++) {
-      const h1 = hash(i, j, salt), h2 = hash(i, j, salt + 1);
-      const cx = (i + 0.5 + (h1 - 0.5) * 0.5) * zx + versatz, cy = (j + 0.5 + (h2 - 0.5) * 0.4) * zy;
-      const d = Math.hypot((x - cx) / zx, (y - cy) / zy);
-      if (d < d1) { d2 = d1; d1 = d; id = h1 * 0.61 + h2 * 0.39; sy = cy; } else if (d < d2) d2 = d;
+    // The three stones of this row nearby stay the same for the next pixels
+    const r = j - reihe + 1, k = r * 5, n = r * 9;
+    if (steinKey[k] !== j || steinKey[k + 1] !== i0 || steinKey[k + 2] !== salt || steinKey[k + 3] !== zx || steinKey[k + 4] !== zy) {
+      steinKey[k] = j; steinKey[k + 1] = i0; steinKey[k + 2] = salt; steinKey[k + 3] = zx; steinKey[k + 4] = zy;
+      for (let m = 0; m < 3; m++) {
+        const i = i0 - 1 + m, h1 = hash(i, j, salt), h2 = hash(i, j, salt + 1);
+        stein[n + m * 3] = (i + 0.5 + (h1 - 0.5) * 0.5) * zx + versatz;
+        stein[n + m * 3 + 1] = (j + 0.5 + (h2 - 0.5) * 0.4) * zy;
+        stein[n + m * 3 + 2] = h1 * 0.61 + h2 * 0.39;
+      }
+    }
+    for (let m = n; m < n + 9; m += 3) {
+      const cy = stein[m + 1]!, dx = (x - stein[m]!) / zx, dy = (y - cy) / zy, d = Math.sqrt(dx * dx + dy * dy);
+      if (d < d1) { d2 = d1; d1 = d; id = stein[m + 2]!; sy = cy; } else if (d < d2) d2 = d;
     }
   }
   return { id, tief: d2 - d1, oben: y < sy - zy * 0.18 };
@@ -104,14 +120,23 @@ function streuen(px: Uint32Array, r: Rechteck, z: number, salt: number, stempel:
 
 type Rechteck = { x: number; y: number; w: number; h: number };
 
+/** A field asked for many times per pixel (its neighbours too): worked out once, with a rim of three pixels around `r`. */
+function einmal(r: Rechteck, roh: (x: number, y: number) => number) {
+  const b = r.w + 6, h = r.h + 6, werte = new Float64Array(b * h);
+  for (let j = 0, n = 0; j < h; j++) for (let i = 0; i < b; i++) werte[n++] = roh(i + r.x - 3, j + r.y - 3);
+  return (x: number, y: number) => { const i = x - r.x + 3, j = y - r.y + 3; return i >= 0 && j >= 0 && i < b && j < h ? werte[j * b + i]! : roh(x, y); };
+}
+
 /** Bilinear field over the tiles: 1 where `ist` holds, sampled at an art pixel. The map edge continues outward. */
 function feld(k: Karte, ist: (t: number, x: number, y: number) => number) {
   const f = new Float32Array(k.w * k.h);
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) f[y * k.w + x] = ist(k.tiles[y * k.w + x]!, x, y);
   const at = (x: number, y: number) => f[Math.max(0, Math.min(k.h - 1, y)) * k.w + Math.max(0, Math.min(k.w - 1, x))]!;
+  let li = NaN, lj = NaN, a = 0, b = 0, c = 0, d = 0;
   return (px: number, py: number) => {
     const gx = (px + 0.5) / TILE - 0.5, gy = (py + 0.5) / TILE - 0.5, i = Math.floor(gx), j = Math.floor(gy), u = gx - i, v = gy - j;
-    return (at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - v) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * v;
+    if (i !== li || j !== lj) { li = i; lj = j; a = at(i, j); b = at(i + 1, j); c = at(i, j + 1); d = at(i + 1, j + 1); }
+    return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v;
   };
 }
 
@@ -138,7 +163,7 @@ function dorf(k: Karte, opt: BodenOpt, r: Rechteck, px: Uint32Array) {
   const GRASFARBEN = nass ? [P.d, P.l, P.l, P.lm, P.m] : [P.l, P.lm, P.m, P.m, P.mM];
   const ERDE = nass ? [P.e, P.eb, P.eb, P.b] : [P.eb, P.b, P.b, P.bB];
   const PFLASTER = [P.sS, P.S, P.S, P.sS, P.sS, P.S, P.s, P.H];
-  const wegWert = (x: number, y: number) => weg(x, y) + (rauschen(x, y, 9, s + 1) - 0.5) * 0.34 + (rauschen(x, y, 4, s + 2) - 0.5) * 0.12;
+  const wegWert = einmal(r, (x, y) => weg(x, y) + (rauschen(x, y, 9, s + 1) - 0.5) * 0.34 + (rauschen(x, y, 4, s + 2) - 0.5) * 0.12);
   const schnee = (x: number, y: number) => rauschen(x, y, 26, s + 20) * 0.65 + rauschen(x, y, 8, s + 21) * 0.35;
   for (let Y = 0; Y < r.h; Y++) for (let X = 0; X < r.w; X++) {
     const x = X + r.x, y = Y + r.y, w = wegWert(x, y);
@@ -256,7 +281,7 @@ function pfad(k: Karte, opt: BodenOpt, ring: number, r: Rechteck, px: Uint32Arra
   const weg = feld(k, (_t, x, y) => (offen(x, y) ? 1 : 0));
   // Planks and slabs keep close to the tile; trodden earth wanders a little more. Never far: one step beside it is a fight.
   const streu = R === 1 ? 0.06 : R >= 3 ? 0.14 : 0.24;
-  const wert = (x: number, y: number) => weg(x, y) + (rauschen(x, y, 8, s + 1) - 0.5) * streu;
+  const wert = einmal(r, (x, y) => weg(x, y) + (rauschen(x, y, 8, s + 1) - 0.5) * streu);
   const SCHWELLE = 0.45;
   const wasser = (x: number, y: number) => (R === 1 || R === 2 ? rauschen(x, y * 1.6, 34, s + 5) * 0.75 + rauschen(x, y * 1.6, 11, s + 6) * 0.25 : 0);
   const nass = R === 1 ? 0.64 : 0.74;
@@ -293,8 +318,8 @@ function pfad(k: Karte, opt: BodenOpt, ring: number, r: Rechteck, px: Uint32Arra
       if (wa > nass) c = wasser(x, y - 1) - Math.max(0, w) * 0.5 <= nass ? P.k : wa > nass + 0.09 ? (hash(x >> 2, y, s + 13) < 0.035 ? P.cC : P.c) : P.n;
       if (R === 3) {
         // Floors of rooms that are no longer there
-        const st = pflaster(x, y, 14, 12, s + 14);
-        if (rauschen(x, y, 44, s + 15) > 0.55 && st.id > 0.3) c = st.tief < 0.1 ? P.s : st.oben ? P.S : P.sS;
+        const st = rauschen(x, y, 44, s + 15) > 0.55 ? pflaster(x, y, 14, 12, s + 14) : null;
+        if (st && st.id > 0.3) c = st.tief < 0.1 ? P.s : st.oben ? P.S : P.sS;
       }
       if (R === 4) {
         // The land repeats itself: rings that no one drew

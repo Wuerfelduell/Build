@@ -62,7 +62,7 @@ function toeneBuch(s: RunState) {
     h("div", "toene", ...alle.map((t) => {
       const m = moeglich(s, t), mag = [...new Set(m.map((n) => n.mag))], meidet = [...new Set(m.flatMap((n) => n.meidet ?? []))];
       const n = gesehen.filter((b) => b.ton === t).length, andere = kreisVon(s, t).length;
-      const zeile = (wort: string, xs: number[]) => h("p", "small", h("span", "dim", wort + " "), xs.length === 1 ? h("strong", "", tonName(s, xs[0]!)) : xs.length < andere ? xs.map((x) => tonName(s, x)).join(" oder ") : "noch offen");
+      const zeile = (wort: string, xs: number[]) => h("p", "small", h("span", "dim", wort + " "), !xs.length && n ? "nichts" : xs.length === 1 ? h("strong", "", tonName(s, xs[0]!)) : xs.length < andere ? xs.map((x) => tonName(s, x)).join(" oder ") : "noch offen");
       const el = card(h("strong", "ton", tonName(s, t)), zeile("mag", mag), zeile("meidet", meidet), h("p", "small dim", m.length === 1 ? "Verstanden." : n ? `${n} ${n === 1 ? "Beobachtung" : "Beobachtungen"}` : "Noch nie neben einem anderen Ton gesehen."));
       if (m.length === 1) el.classList.add("focus");
       return el;
