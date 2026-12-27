@@ -17,7 +17,7 @@ type Schluessel = "verletzt" | "obdachlos" | "gesund" | "nachbarn" | "vonSelbst"
 const T = (TEXTE as unknown as { _folgen: Record<Schluessel, string[]> })._folgen;
 const vorname = (name: string) => name.split(" ")[0]!;
 const satz = (s: RunState, id: string, k: Schluessel): string => stream(s.seed, `folge-${k}-${id}-${day(s)}`).pick(T[k]);
-const mit = (text: string, name: string, stufe = 0) => text.replaceAll("{Name}", vorname(name)).replaceAll("{Stufe}", `${stufe} von ${F.bauStufen}`);
+const mit = (text: string, name: string, stufe = 0) => text.replaceAll("{Name}", vorname(name)).replaceAll("{Stufe}", `${stufe} von ${F.bauStufen} Teilen`);
 const vertrauen = (vs: VillagerState, n: number) => { vs.trust = Math.min(100, vs.trust + n); };
 
 export const ruht = (s: RunState, id: string): boolean => !!s.villagers.find((x) => x.id === id)?.wunde;
@@ -118,6 +118,6 @@ export function notText(s: RunState, vs: VillagerState): string[] {
   const n = vs.wunde ? vs.wunde.bis - day(s) : 0;
   return [
     ...(vs.wunde ? [`Verletzt. Bringt keine Anliegen, noch ${n === 1 ? "eine Nacht" : `${n} Nächte`}. Ein Besuch mit Verband hilft sofort.`] : []),
-    ...(vs.bau ? [`Ohne Dach. Zahlt nur einen Teil, bis das Haus wieder steht (${vs.bau.stufe} von ${F.bauStufen}). Im Gespräch kannst du mitbauen.`] : []),
+    ...(vs.bau ? [`Ohne Dach. Zahlt nur einen Teil, bis das Haus wieder steht (${vs.bau.stufe} von ${F.bauStufen} Teilen). Im Gespräch kannst du mitbauen.`] : []),
   ];
 }

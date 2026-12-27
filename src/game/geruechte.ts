@@ -9,6 +9,7 @@ import {
   type Law, type World,
 } from "../magic/index.ts";
 import { imGefaess } from "../magic/grammar/vessels.ts";
+import TEXTE from "../../content/dorf/gespraeche.json" with { type: "json" };
 import type { Villager } from "./content.ts";
 import { stufe } from "./gerede-werte.ts";
 import type { RunState } from "./run.ts";
@@ -53,17 +54,15 @@ const SUPERSTITIONS = [
   "Salz über die Schulter, bevor du anfängst. Über die linke. Die rechte ist für die Toten.",
   "Ein Haar von dem, für den es ist. Ohne das wirkt gar nichts.",
   "Nicht in den Kessel schauen, wenn er brodelt. Er schaut zurück.",
-  "Der alte Meister hat jedem Gebräu einen Namen gegeben. Ohne Namen wird es böse.",
+  "Jedes Gebräu braucht einen Namen. Ohne Namen wird es böse.",
   "Bei offenem Fenster brauen, damit das Schlechte rauskann.",
 ];
 
-const FRAMES = [
-  "Der alte Meister hat mal gesagt:",
-  "Hab ich dem Meister über die Schulter geguckt. Er hat dabei gemurmelt:",
-  "Das weiß hier jeder. Oder wusste es:",
-  "Ich sag dir, was ich gehört hab:",
-  "Schreib's dir auf, wenn du willst:",
-];
+/** How they lead into it: in their own words, after where they have it from (content/dorf/gespraeche.json `hinweis`). */
+const FRAMES = ["Ich sag dir, was ich gehört hab:", "Schreib's dir auf, wenn du willst:"];
+const rahmen = (id: string): readonly string[] => (TEXTE as unknown as Record<string, { hinweis?: string[] }>)[id]?.hinweis ?? [];
+/** What they say, in their voice: the saying itself in inner quotes, then what they add. */
+const spruch = (frame: string, line: string, dazu = "") => `„${frame} ‚${line}‘${dazu && ` ${dazu}`}“`;
 
 function shift(text: string, law: Law, world: World, rnd: () => number): string | null {
   const t = trigger(law);
@@ -90,11 +89,11 @@ function invert(text: string, law: Law, world: World): string | null {
   return null;
 }
 
-function partial(text: string, law: Law): string {
+function partial(text: string, law: Law): [string, string] {
   const t = trigger(law);
-  if (t) return `${t.kind === "vessel" ? imGefaess(t.label) : t.kind === "process" ? `Wenn's ${t.label} ist` : `Bei ${t.label}`}, da ist was anders. Was genau, hat er nie gesagt.`;
+  if (t) return [`${t.kind === "vessel" ? imGefaess(t.label) : t.kind === "process" ? `Wenn's ${t.label} ist,` : `Bei ${t.label}`} wird was anders.`, "Was genau, hat mir keiner gesagt."];
   const cut = text.split(/[:.]/)[0]!;
-  return `${cut} … Weiter hab ich nicht zugehört.`;
+  return [`${cut} …`, "Weiter hab ich nicht zugehört."];
 }
 
 /**
@@ -109,11 +108,12 @@ export function geruecht(s: RunState, v: Villager, told: readonly Hinweis[], key
   // What the village thinks of the old master bends it too (gerede.ts): fear leaves superstition, courage the truth
   const rede = stufe(s, "meister");
   const d = rede < 0 ? "superstition" : rede === 2 ? "true" : rede === 1 && gewuerfelt !== "true" ? "partial" : gewuerfelt;
-  const frame = FRAMES[Math.floor(rnd() * FRAMES.length)]!;
+  const frames = [...rahmen(v.id), ...rahmen(v.id), ...FRAMES];
+  const frame = frames[Math.floor(rnd() * frames.length)]!;
   if (d === "superstition") {
     const left = SUPERSTITIONS.filter((x) => !told.some((h) => h.text.includes(x)));
     const line = left.length ? left[Math.floor(rnd() * left.length)]! : null;
-    return line ? { law: null, d, text: `${frame} „${line}“` } : null;
+    return line ? { law: null, d, text: spruch(frame, line) } : null;
   }
   const said = new Set(told.map((h) => h.law));
   // Laws whose wording names other laws ("Das Gesetz „L2“ …") are workshop language, not village talk
@@ -124,12 +124,12 @@ export function geruecht(s: RunState, v: Villager, told: readonly Hinweis[], key
   const law = pool[Math.floor(rnd() * pool.length)]!;
   const truth = describeLaw(law, s.world);
   // The distortion that actually applied (a law without an hour cannot get the wrong hour: then it comes out half)
-  let eff = d, bent: string | null = null;
+  let eff = d, bent: string | null = null, dazu = "";
   if (d === "inverted") { bent = invert(truth, law, s.world); if (!bent) eff = "shifted"; }
   if (eff === "shifted") { bent = shift(truth, law, s.world, rnd); if (!bent) eff = "partial"; }
-  if (eff === "partial") bent = partial(truth, law);
+  if (eff === "partial") [bent, dazu] = partial(truth, law);
   if (eff === "true" || bent === null) { eff = "true"; bent = truth; }
-  return { law: law.id, d: eff, text: `${frame} „${bent}“` };
+  return { law: law.id, d: eff, text: spruch(frame, bent, dazu) };
 }
 
 /** After the law is proven (codex): did she tell it right? "wahr", "halb" (true but incomplete), "falsch". */

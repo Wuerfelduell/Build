@@ -4,7 +4,7 @@ Die 60 Vorfälle in `content/dorf/ereignisse.json` betreffen das ganze Dorf. Jed
 
 ## Einbau ins Spiel
 
-Das Regelmodul `src/game/ereignisse.ts` verändert ausschließlich den übergebenen Lauf. Fenster und Aufrufe im Spieltakt sind noch offen.
+Das Regelmodul `src/game/ereignisse.ts` verändert ausschließlich den übergebenen Lauf. Das Fenster ist `src/ui/ereignis.ts`.
 
 1. Nach `resolveNight` die Zeilen von `ereignisMorgen(s, c)` zum Morgenbericht hinzufügen. Der Aufruf wendet fällige Folgen an und schreibt sie samt Beträgen ins Protokoll. Ein zweiter Aufruf liefert keine Wiederholung. Auch an einem Ringmorgen werden bestehende Folgen fällig.
 2. Wenn kein anderes Fenster ansteht, im Spieltakt `offenesEreignis(s) ?? pruefeEreignis(s, c)` abfragen. Das deckt auch das Laden mitten in einer Entscheidung ab. Beim Öffnen die Uhr anhalten. Titel, Ort und Eingangstext anzeigen.

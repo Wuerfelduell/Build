@@ -24,7 +24,7 @@ export const AUSBAU: readonly AusbauDef[] = [
   { id: "werkbank2", name: "Dicke Bohlen", text: `Die Werkbank wackelt nicht mehr. Jedes Gebräu dauert ${A.werkbankMinuten} Minuten weniger.`, ort: "werkstatt", fromRing: 0, bild: "werk:werkbank_stufe-2" },
   { id: "pinnwand", name: "Pinnwand", text: `Neue Anliegen mit Frist lassen dir ${A.pinnwandTage === 1 ? "einen Tag" : `${A.pinnwandTage} Tage`} mehr.`, ort: "werkstatt", fromRing: 0, bild: "werk:pinnwand_voll" },
   { id: "schrein", name: "Kodexschrein", text: `Zeigt, wie viel vom Kodex geschrieben ist. Jedes neue Gesetz bringt ${A.schreinMuenzen} Münzen mehr.`, ort: "werkstatt", fromRing: 0, bild: "werk:kodex-schrein_stufe-5" },
-  { id: "truhe", name: "Gepolsterte Truhe", text: `Kein Fläschchen bekommt mehr Sprünge. Der Krämer zahlt ${A.truheMuenzen === 1 ? "eine Münze" : `${A.truheMuenzen} Münzen`} mehr dafür.`, ort: "werkstatt", fromRing: 0, bild: "werk:moebel_truhe" },
+  { id: "truhe", name: "Gepolsterte Truhe", text: `Kein Fläschchen bekommt mehr Sprünge. Die Krämerin zahlt ${A.truheMuenzen === 1 ? "eine Münze" : `${A.truheMuenzen} Münzen`} mehr dafür.`, ort: "werkstatt", fromRing: 0, bild: "werk:moebel_truhe" },
   { id: "docht", name: "Gewachste Dochte", text: "Jede neue Laterne brennt eine Nacht länger.", ort: "werkstatt", fromRing: 1, bild: "werk:moebel_kerze" },
   { id: "kessel", name: "Kupferboden für den Braukessel", text: "Der Kessel fasst zwei Portionen mehr.", ort: "werkstatt", fromRing: 1, bild: "werk:kessel_leer" },
   { id: "sanduhr", name: "Große Sanduhr", text: "Mahlen, Einweichen und alles andere Verarbeiten dauert nur halb so lang.", ort: "werkstatt", fromRing: 1, bild: "werk:moebel_sanduhr" },

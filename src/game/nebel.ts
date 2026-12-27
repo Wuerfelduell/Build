@@ -76,11 +76,17 @@ export function ortName(ort: OrtId): string {
   const [k, n] = ort.split(":");
   return fill(T.zungen.ortName[k as "beet"], { Nr: Number(n ?? 0) + 1 });
 }
+/** Where the fog lies: "auf Beet 2", "im Brunnen", "an den Laternenpfählen". */
+export function ortWo(ort: OrtId): string {
+  const [k, n] = ort.split(":");
+  return fill(T.zungen.ortWo[k as "beet"], { Nr: Number(n ?? 0) + 1 });
+}
+const ortTexte = (ort: OrtId) => ({ Ort: ortName(ort), Wo: ortWo(ort) });
 export const zungeAn = (s: RunState, ort: OrtId): Zunge | undefined => nebelOf(s).zungen.find((z) => z.ort === ort);
 export const gebannt = (s: RunState, ort: OrtId): boolean => nebelOf(s).banne.some((b) => b.ort === ort && b.naechte > 0);
 /** Is this place blocked by fog? Then the action there does not work (run.ts asks before gather, plant, harvest, buy). */
 export function blockiert(s: RunState, ort: OrtId): string | null {
-  return zungeAn(s, ort) ? fill(T.zungen.blockiert, { Ort: ortName(ort) }) : null;
+  return zungeAn(s, ort) ? fill(T.zungen.blockiert, ortTexte(ort)) : null;
 }
 
 // ---------- What can be brewed now (the solvability of tongues) ----------
@@ -141,12 +147,12 @@ export function nebelNacht(s: RunState, d: number): number {
   const haelt = Math.max(1, NEBEL.zungeNaechteMax - (kunstKann(s, "edel") ? BALANCE.kunst.glockeNaechte : 0));
   for (const z of n.zungen.filter((x) => NEBEL.zungeNaechteMax > 0 && d - x.day > haelt)) {
     n.zungen = n.zungen.filter((x) => x !== z);
-    log(s, fill(T.zungen.laesstLos, { Ort: ortName(z.ort) }), "fog");
+    log(s, fill(T.zungen.laesstLos, ortTexte(z.ort)), "fog");
   }
   for (const z of n.zungen) delta += zungeNacht(s, z);
   for (const b of n.banne) {
     b.naechte--;
-    if (b.naechte <= 0) log(s, fill(T.zungen.bannAus, { Ort: ortName(b.ort) }), "fog");
+    if (b.naechte <= 0) log(s, fill(T.zungen.bannAus, ortTexte(b.ort)), "fog");
   }
   n.banne = n.banne.filter((b) => b.naechte > 0);
   // A keeper who holds the fog down still meets it: a quiet night brings one tongue now and then, and the border fights back
@@ -164,14 +170,14 @@ export function nebelNacht(s: RunState, d: number): number {
       const beds = s.beds.length, bedsBlocked = n.zungen.filter((z) => kind(z.ort) === "beet").length;
       const ok = frei.filter((o) => !(kind(o) === "brunnen" && bedsBlocked >= beds - 1) && !(kind(o) === "beet" && zungeAn(s, "brunnen") && bedsBlocked + 1 >= beds));
       const target = ok.length ? rng.pick(ok) : null;
-      if (target && gebannt(s, target)) log(s, fill(T.zungen.gebannt, { Ort: ortName(target) }), "win");
+      if (target && gebannt(s, target)) log(s, fill(T.zungen.gebannt, ortTexte(target)), "win");
       else if (target) {
         const cure = chooseCure(s, target, `zunge-heil-${d}`);
         if (cure) {
           const art = rng.pick((NEBEL.zungenArten as readonly ZungenArt[]).filter((a) => !ruhig || a !== "ruft"));
           n.zungen.push({ id: s.nextId++, ort: target, effect: cure.effect, potency: cure.potency, day: d, art });
           const kommt = rng.pick((T.zungen.kommt as Record<OrtArt, string[]>)[kind(target)]);
-          log(s, `${fill(kommt, { Ort: ortName(target) })} ${T.zungen.art[art]} ${zungenHinweis(cure.effect)}`, "danger");
+          log(s, `${fill(kommt, ortTexte(target))} ${T.zungen.art[art]} ${zungenHinweis(cure.effect)}`, "danger");
         }
       }
     }
@@ -182,16 +188,16 @@ export function nebelNacht(s: RunState, d: number): number {
 /** One night of a tongue that stayed: its fog, and what a gnawing one takes. */
 function zungeNacht(s: RunState, z: Zunge): number {
   const art = z.art ?? "liegt";
-  const Ort = ortName(z.ort);
-  if (art === "ruft") { log(s, fill(T.zungen.bleibtRuft, { Ort }), "fog"); return NEBEL.zungeRuftNebel; }
-  if (art === "liegt") { log(s, fill(T.zungen.bleibt, { Ort }), "fog"); return NEBEL.zungeNebelProNacht; }
+  const texte = ortTexte(z.ort);
+  if (art === "ruft") { log(s, fill(T.zungen.bleibtRuft, texte), "fog"); return NEBEL.zungeRuftNebel; }
+  if (art === "liegt") { log(s, fill(T.zungen.bleibt, texte), "fog"); return NEBEL.zungeNebelProNacht; }
   // zehrt: takes something from its place, no extra fog
   const k = kind(z.ort);
   if (k === "beet") { const b = s.beds[Number(z.ort.split(":")[1])]; if (b?.material) b.planted += NEBEL.zehrtWachstumTage; }
   else if (k === "brunnen") for (const m of Object.keys(s.sources)) s.sources[m] = Math.max(0, (s.sources[m] ?? 0) - NEBEL.zehrtQuelle);
   else if (k === "kraemer") s.coins = Math.min(s.coins, Math.max(0, s.coins - NEBEL.zehrtMuenzen)); // a debt stays as it is
   else if (k === "laterne") for (const l of s.lamps) l.nightsLeft = Math.max(1, l.nightsLeft - NEBEL.zehrtLaterne);
-  log(s, fill(T.zungen.zehrt[k], { Ort }), "fog");
+  log(s, fill(T.zungen.zehrt[k], texte), "fog");
   return 0;
 }
 
@@ -209,10 +215,10 @@ export function vertreiben(s: RunState, zungeId: number, potionId: number): { ok
   if (!z || !flasche) return { ok: false, text: "Das geht nicht." };
   const p = seiteMit(flasche, [z.effect], z.potency) ?? flasche;
   advance(s, NEBEL.zungeMinuten * SECONDS_PER_MINUTE, null);
-  const Ort = ortName(z.ort);
-  if (p.effect !== z.effect) return { ok: false, text: fill(T.zungen.falsch, { Ort }) };
+  const texte = ortTexte(z.ort);
+  if (p.effect !== z.effect) return { ok: false, text: fill(T.zungen.falsch, texte) };
   s.potions = s.potions.filter((x) => x !== flasche);
-  if (p.potency < z.potency) return { ok: false, text: fill(T.zungen.zuSchwach, { Ort }) };
+  if (p.potency < z.potency) return { ok: false, text: fill(T.zungen.zuSchwach, texte) };
   n.zungen = n.zungen.filter((x) => x !== z);
   s.fog = Math.max(0, s.fog - NEBEL.zungeVertriebenRelief - plus(s, "zungeNebel"));
   s.coins += plus(s, "zungeMuenzen");
@@ -221,7 +227,7 @@ export function vertreiben(s: RunState, zungeId: number, potionId: number): { ok
   zaehle(s, "tonguesDriven");
   tat(s, null, "vertrieben", ({ beet: "beete", brunnen: "brunnen", kraemer: "kraemer", laterne: "laternen" } as const)[kind(z.ort)], 1);
   zaehle(s, "potionsUsed");
-  const text = fill(T.zungen.vertrieben, { Ort });
+  const text = fill(T.zungen.vertrieben, texte);
   log(s, text, "win");
   return { ok: true, text };
 }
@@ -231,7 +237,7 @@ export function bannen(s: RunState, ort: OrtId, potionId: number): { ok: boolean
   const n = nebelOf(s);
   const flasche = s.potions.find((x) => x.id === potionId), p = flasche && (seiteMit(flasche, NEBEL.bannWirkungen) ?? flasche);
   if (!p || !orte(s).includes(ort)) return { ok: false, text: "Das geht nicht." };
-  if (zungeAn(s, ort)) return { ok: false, text: fill(T.zungen.blockiert, { Ort: ortName(ort) }) };
+  if (zungeAn(s, ort)) return { ok: false, text: fill(T.zungen.blockiert, ortTexte(ort)) };
   if (!p.effect || !NEBEL.bannWirkungen.includes(p.effect)) return { ok: false, text: "Das hält keinen Nebel ab." };
   s.potions = s.potions.filter((x) => x !== flasche);
   advance(s, NEBEL.zungeMinuten * SECONDS_PER_MINUTE, null);
@@ -241,7 +247,7 @@ export function bannen(s: RunState, ort: OrtId, potionId: number): { ok: boolean
   const old = n.banne.find((b) => b.ort === ort);
   if (old) old.naechte = Math.max(old.naechte, naechte);
   else n.banne.push({ ort, naechte });
-  const text = fill(T.zungen.bannGesetzt, { Ort: ortName(ort), Naechte: naechte });
+  const text = fill(T.zungen.bannGesetzt, { ...ortTexte(ort), Naechte: naechte });
   log(s, text, "win");
   return { ok: true, text };
 }

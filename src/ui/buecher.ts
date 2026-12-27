@@ -113,13 +113,13 @@ export class Books {
     const s=v.g.s;
     const buy=(name:string,description:string,price:number,owned:boolean,action:()=>void,key:string,pic?:Element,kredit=false)=>card(h("div","item-head",pic??null,h("strong","",name),h("span","dim",owned?"✓ Gekauft":price+" Münzen")),h("p","small dim",description),!owned?button(kredit?`Anschreiben lassen (${price-s.coins} Schulden)`:"Kaufen",action,{disabled:s.coins<price&&!kredit,key}):null);
     const instruments=channels(s).map(ch=>buy(INSTRUMENT_FOR[ch].name,"Zeigt "+CHANNEL_LABEL[ch]+" genau.",INSTRUMENT_FOR[ch].price,s.instruments.includes(ch),()=>{if(buyInstrument(s,ch))v.changed("Neues Instrument: "+INSTRUMENT_FOR[ch].name+". Es steht jetzt auf dem Messtisch.","win");},"instrument-"+ch,art("ins:"+ch,"eye")));
-    const vessels=VESSELS.filter(x=>x.ring<=s.ring&&s.world.vessels.includes(x.id)).map(x=>buy(x.name,"Gefäß für die Werkbank",x.price,s.vessels.includes(x.id),()=>{if(buyVessel(s,x.id))v.changed("Neues Gefäß: "+x.name+"."+(s.coins<0?` Der Krämer schreibt ${-s.coins} an. Was du verdienst, geht zuerst dorthin.`:""),"win");},"buy-"+x.id,art("ves:"+x.id,"flask"),vesselKauf(s,x.id)==="kredit"));
+    const vessels=VESSELS.filter(x=>x.ring<=s.ring&&s.world.vessels.includes(x.id)).map(x=>buy(x.name,"Gefäß für die Werkbank",x.price,s.vessels.includes(x.id),()=>{if(buyVessel(s,x.id))v.changed("Neues Gefäß: "+x.name+"."+(s.coins<0?` Die Krämerin schreibt ${-s.coins} an. Was du verdienst, geht zuerst dorthin.`:""),"win");},"buy-"+x.id,art("ves:"+x.id,"flask"),vesselKauf(s,x.id)==="kredit"));
     const seeds=seedsForSale(s).map(m=>{const pr=seedPrice(s,m.id);return card(h("div","item-head",samenBild(m.id),h("strong","",m.name),h("span","dim",pr+" Münzen")),h("p","small dim",`Hast du: ${s.stock[m.id]??0}. Säen im Garten.`),button("Ein Korn kaufen",()=>{if(buySeed(s,m.id))v.changed(`Saatgut: ${m.name}. Säen kannst du im Garten.`,"info");},{disabled:s.coins<pr,key:"seed-"+m.id}));});
     const rest=nachschubRest(s),theke=nachschub(s).map(m=>{const pr=NACHSCHUB.preis[m.rarity];return card(h("div","item-head",art("mat:"+m.id,"flask"),h("strong","",m.name),h("span","dim",pr+" Münzen")),h("p","small dim",`Hast du: ${s.stock[m.id]??0}.`),button("Kaufen",()=>{if(buyNachschub(s,m.id))v.changed(`Gekauft: ${m.name}.`,"info");},{disabled:s.coins<pr||rest<1,key:"theke-"+m.id}));});
     const n=nebelOrtTeile(v,"kraemer");
     // Selling: the Krämer takes bottles off the shelf. Träge ones (no sign) first, all of them in one go.
     const plain=s.potions.filter(p=>!p.sign);
-    const sell=(ids:number[],what:string)=>{const coins=sellPotions(s,ids);v.changed(coins?`${what} verkauft: +${coins} ${coins===1?"Münze":"Münzen"}.`:"Der Krämer winkt ab.",coins?"info":"danger");};
+    const sell=(ids:number[],what:string)=>{const coins=sellPotions(s,ids);v.changed(coins?`${what} verkauft: +${coins} ${coins===1?"Münze":"Münzen"}.`:"Die Krämerin winkt ab.",coins?"info":"danger");};
     const sales=s.potions.length?h("div","",
       plain.length?row(button(`Alle ohne Zeichen verkaufen (${plain.length}× · +${plain.reduce((n,p)=>n+sellPrice(p,s),0)})`,()=>sell(plain.map(p=>p.id),plain.length===1?"Ein Fläschchen":plain.length+" Fläschchen"),{key:"sell-plain"})):null,
       h("details","sell-list",h("summary","small","Einzeln verkaufen ("+s.potions.length+")"),
@@ -152,7 +152,7 @@ export class Books {
   measure(v:View) {
     const s=v.g.s;
     const list=s.instruments.map(ch=>card(h("div","item-head",art("ins:"+ch,"eye"),h("strong","",INSTRUMENT_FOR[ch].name)),h("p","small dim","Zeigt "+CHANNEL_LABEL[ch]+" als genaue Zahl. Wirkt bei jedem Gebräu an der Werkbank.")));
-    return h("section","stores",heading("Messtisch"),list.length?h("div","item-grid",...list):empty("Der Tisch ist leer. Instrumente gibt es beim Krämer."));
+    return h("section","stores",heading("Messtisch"),list.length?h("div","item-grid",...list):empty("Der Tisch ist leer. Instrumente gibt es bei der Krämerin."));
   }
   lamps(v:View) {
     const s=v.g.s;

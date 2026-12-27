@@ -152,7 +152,7 @@ export function bestellungKarte(v: View): HTMLElement | null {
   const node = card(h("div", "item-head", art("mat:" + b.material, "sprout"), h("strong", "", `${b.n}× ${matName(s, b.material)}`), h("span", "dim", `${b.lohn} Münzen`)),
     h("p", "erzaehlt", b.text), meter(Math.min(habe, b.n), b.n, "erde", `${habe} von ${b.n}`),
     h("p", "small dim", `Du hast ${habe}. ${left > 0 ? `Noch ${left} ${left === 1 ? "Tag" : "Tage"}.` : "Heute ist der letzte Tag."} Wer nicht liefert, verliert nichts.`),
-    button("Liefern", () => { const r = liefereBestellung(s); if (r) v.changed(`Der Krämer zählt nach und nickt: +${r.lohn} Münzen.`, "win"); }, { disabled: habe < b.n || !!blockiert(s, "kraemer"), cls: "primary", key: "bestellung" }));
+    button("Liefern", () => { const r = liefereBestellung(s); if (r) v.changed(`Die Krämerin zählt nach und nickt: +${r.lohn} Münzen.`, "win"); }, { disabled: habe < b.n || !!blockiert(s, "kraemer"), cls: "primary", key: "bestellung" }));
   node.classList.add("bestellung");
   return h("div", "", h("h3", "", "Bestellung"), node);
 }

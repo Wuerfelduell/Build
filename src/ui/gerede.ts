@@ -95,10 +95,10 @@ function wer(v: View, k: GeredeKarte): HTMLElement {
   const name = def.name.split(" ")[0]!, w = r.gewusst.includes(person) ? r.glaube[person] : undefined, art = artBekannt(s, c, person), heute = vorhersage(v, k.t).find((x) => x.von === person);
   const von = w?.von && w.von !== "du" && w.von !== "tat" && r.worte.some((x) => x.gesehen && x.von === w.von && x.an === person) ? villagerOf(c, w.von)?.name.split(" ")[0] : null;
   return card(h("strong", "", def.name),
-    w ? h("p", "small", motte(w.w), ` „${satz(k.t, w.w)}“`) : h("p", "small dim", `Was ${name} davon hält, hast du noch nicht gesehen.`),
+    w ? h("p", "small", motte(w.w), ` „${satz(k.t, w.w, person)}“`) : h("p", "small dim", `Was ${name} davon hält, hast du noch nicht gesehen.`),
     w?.von === "du" ? h("p", "small dim", "Von dir.") : w?.von === "tat" ? h("p", "small dim", "Hat gesehen, was du getan hast.") : von ? h("p", "small dim", `Von ${von}.`) : w && r.quelleBekannt && r.quelle === person ? h("p", "small dim", "Hier hat es angefangen.") : w && !w.von ? null : w ? h("p", "small dim", "Von wem, weißt du nicht. Frag nach.") : null,
     h("p", "small art-erzaehlt", art ? `Beim Weitererzählen: ${artName(art)}.` : `Wie ${name} Dinge weitererzählt, weißt du noch nicht.`),
-    heute ? h("p", "small", `Heute Abend: erzählt es ${villagerOf(c, heute.an)?.name.split(" ")[0]}${heute.raus === null ? "." : `, und zwar so: „${satz(k.t, heute.raus)}“`}`) : null);
+    heute ? h("p", "small", `Heute Abend erzählt ${name} es ${villagerOf(c, heute.an)?.name.split(" ")[0]}${heute.raus === null ? " weiter." : ` weiter, und zwar so: „${satz(k.t, heute.raus, person)}“`}`) : null);
 }
 
 export function geredeSeite(v: View): HTMLElement {
@@ -131,11 +131,11 @@ export function geredeTeil(v: View, id: string, sagte: (frage: string, a: Antwor
   if (!hatGerede(s) || s.ruf?.villager === id) return null;
   const name = villagerOf(c, id)?.name.split(" ")[0] ?? "", rest = worteUebrig(s), n = gewicht(s, id);
   const glaube = laufend(s).filter(({ r }) => r.glaube[id]).map(({ t, r }) => h("div", "glaube",
-    h("p", "small", motte(r.glaube[id]!.w), ` „${satz(t, r.glaube[id]!.w)}“`),
+    h("p", "small", motte(r.glaube[id]!.w), ` „${satz(t, r.glaube[id]!.w, id)}“`),
     button("Wo hast du das her?", () => sagte(`Wo hast du das her? (${themaText(t).name})`, woher(s, c, id, t)), { key: `woher-${t}` })));
   const t = (stoff && themen.includes(stoff) ? stoff : null) ?? laufend(s).find(({ r }) => r.glaube[id])?.t ?? laufend(s)[0]?.t ?? themen[0]!;
   const alt = glaubt(s, t, id), nach = (w: number) => Math.max(-3, Math.min(3, alt + w));
-  const dann = (w: number) => (nach(w) ? `„${satz(t, nach(w))}“` : `${name} glaubt dann gar nichts mehr davon.`);
+  const dann = (w: number) => (nach(w) ? `„${satz(t, nach(w), id)}“` : `${name} glaubt dann gar nichts mehr davon.`);
   const wort = (seite: 1 | -1) => button(seite > 0 ? "Mut machen" : "Angst machen", () => sagte(seite > 0 ? `Mut machen (${themaText(t).name})` : `Angst machen (${themaText(t).name})`, sagen(s, c, id, t, seite)),
     { disabled: !rest || !n || (Math.sign(alt) === seite && Math.abs(alt) >= 3), key: `gerede-${seite > 0 ? "mut" : "angst"}`, title: dann(seite * n) });
   const p = beweise(s, t)[0], art = artBekannt(s, c, id);

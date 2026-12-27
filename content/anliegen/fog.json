@@ -267,7 +267,7 @@
       "gone": ["bewohner:jost-imhof"]
     },
     "outcomes": {
-      "anchor": "Jost bleibt, und er bleibt Jost, so wie er jetzt ist. Walburga stellt ihn am nächsten Morgen nicht mehr vor. Sie sagt nur: Das ist meiner. Er nickt, als wüsste er es.",
+      "anchor": "Jost bleibt, und er bleibt Jost, so wie er jetzt ist. Walburga stellt ihn am nächsten Morgen nicht mehr vor. Sie sagt nur: „Das ist meiner.“ Er nickt, als wüsste er es.",
       "bind": "Jost und die Kate sind jetzt verbunden: Er schläft ruhig, solange dort draußen niemand die Wege wegwischt. Walburga geht jede Woche hin und zeichnet sie nach.",
       "reveal": "Walburga erfährt, wer in der Kate gewohnt hat. Sie geht nach Hause, setzt sich zu Jost und hält seine Hand, die falsche, die ganze Nacht. Am Morgen sagt sie, sie wisse jetzt, dass es egal ist."
     },
@@ -349,7 +349,7 @@
     },
     "outcomes": {
       "seal": "Das Grab schließt sich über dem Mann und seiner Laterne. Mechthild trägt ihre leere Laterne weiter, aber sie stellt sie nachts ab, neben das Bett, und schläft. Sie zählt nicht mehr bis vierzehn.",
-      "preserve": "Der Laternenwärter bleibt, wie er ist, mit dem Finger zurück an der Hand. Im stillen Dorf brennt jetzt eine Lampe mehr. Mechthild sieht sie vom Glockenstuhl aus und sagt: Er macht weiter. Gut.",
+      "preserve": "Der Laternenwärter bleibt, wie er ist, mit dem Finger zurück an der Hand. Im stillen Dorf brennt jetzt eine Lampe mehr. Mechthild sieht sie vom Glockenstuhl aus und sagt: „Er macht weiter. Gut.“",
       "ward": "Der Nebel um das Grab weicht, und um Mechthild auch. Sie kann jetzt an den Brunnen gehen. Sie tut es nicht, aber sie könnte, und sie sagt es jedem, der fragt."
     },
     "reward": {
@@ -1235,7 +1235,7 @@
       "silence": "Der Finger schläft jetzt mit den anderen. Morgens ist er manchmal gekrümmt, als hätte ihm jemand die Feder weggenommen.",
       "bind": "Trude trägt den Finger in einem roten Faden. Er zuckt noch, wenn eine Lampe brennt. Sie sagt ihm dann die Regeln auf, bis er aufhört.",
       "ward": "An der Torlampe bleibt der Ruß glatt. Weiter draußen, wo keine Lampe mehr steht, schreibt es weiter. Man sieht es am Morgen im Tau.",
-      "reveal": "Der halbe Name wird ganz. Er gehört keinem von hier. Trude liest ihn laut, zweimal, und aus dem Nebel sagt jemand: Hier."
+      "reveal": "Der halbe Name wird ganz. Er gehört keinem von hier. Trude liest ihn laut, zweimal, und aus dem Nebel sagt jemand: „Hier.“"
     },
     "reward": {
       "kind": "favour",

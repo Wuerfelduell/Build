@@ -112,7 +112,7 @@
     },
     "outcomes": {
       "reveal": "Hieronymus liest es, liest es noch einmal und geht zu Ambros in die Kapelle. Sie reden die ganze Nacht. Am Morgen ruft Ambros zum ersten Mal keine Stunde aus, sondern einen Namen: seinen eigenen.",
-      "sever": "Die Abschrift reißt quer durch den Ortsnamen. Hieronymus vermerkt: Verfahren eingestellt mangels Zuständigkeit. Er lacht dabei, zum ersten Mal, und es klingt furchtbar.",
+      "sever": "Die Abschrift reißt quer durch den Ortsnamen. Hieronymus vermerkt: „Verfahren eingestellt mangels Zuständigkeit.“ Er lacht dabei, zum ersten Mal, und es klingt furchtbar.",
       "forget": "Hieronymus vergisst, dass es eine zweite Abschrift gab. Er schreibt weiter, jede Nacht, und jeden Morgen steht ein Name weniger aus Letzthof auf seinem Papier."
     },
     "reward": {
@@ -142,7 +142,7 @@
       "Seit Sonntag fällt mir von jedem Gebet bloß der Schluss ein. Auch von dem für die Kranken."
     ],
     "details": [
-      "In der Sakristei weiß ich noch jedes Wort. Auf der Kanzel ist Schluss.",
+      "In der Sakristei weiß ich noch jedes Wort. Seit wir keinen Pfarrer haben, muss ich auf die Kanzel, und dort ist Schluss.",
       "Am Sonntag hab ich die halbe Litanei ausgelassen. Die Suppe war schon aufgetragen.",
       "Wenn der Hirtenbub mit den Lippen mitgeht, komm ich bis zur dritten Bitte."
     ],
@@ -239,7 +239,7 @@
       "Wenn einer weint, zieht's mir die Mundwinkel bis zu den Ohren. Die Leute halten mich für ein Vieh."
     ],
     "details": [
-      "Am Beichtstuhl hat einer ein lachendes Maul ins Holz geschnitten. Auf meiner Seite.",
+      "Am Beichtstuhl hat einer ein lachendes Maul ins Holz geschnitten. Auf der Seite vom Pfarrer. Dort sitz jetzt ich, und lossprechen darf ich keinen.",
       "Ich hab's mit dem Daumen zugehalten. Da konnt ich der Frau wenigstens die Hand geben.",
       "Der Bruder war mein Freund. Ich hab mich vor dem Begräbnis im Schuppen versteckt."
     ],
@@ -259,7 +259,7 @@
     },
     "outcomes": {
       "ward": "Bei der nächsten Klage bleibt Ambros ernst. Im Beichtstuhl splittert das Holz an beiden Mundwinkeln.",
-      "sever": "Ein Span löst sich aus dem Holz und fällt Ambros von der Lippe. Jetzt weint er um seinen Freund, mitten in der Predigt.",
+      "sever": "Ein Span löst sich aus dem Holz und fällt Ambros von der Lippe. Jetzt weint er um seinen Freund, mitten im Rosenkranz.",
       "calm": "Die Witwe erzählt vom letzten Tag ihres Bruders. Ambros hält still bis zum Ende. Als sie einen Witz von ihm erzählt, traut er sich nicht zu lachen."
     },
     "reward": {
@@ -282,7 +282,7 @@
       "Ich zieh ein gewaschenes Hemd an und bin felsenfest gewiss, dass heut keiner arbeiten darf."
     ],
     "details": [
-      "Das kommt von der letzten Wäsche. Meine Sonntagsstola ist mit in den Kessel geraten.",
+      "Das kommt von der letzten Wäsche. Die Stola vom alten Pfarrer ist mit in den Kessel geraten.",
       "An den Bündchen sitzt der Geruch am stärksten. Da hat die Stola abgefärbt.",
       "Gestern im alten Kittel hab ich als Einziger gewusst, dass Montag ist."
     ],
@@ -983,7 +983,7 @@
     },
     "outcomes": {
       "calm": "Der Junge am Pfosten setzt den Korb ab und schläft ein, im Stehen, wie Imker das können. Dietrich erinnert sich seit heute an einen guten Schlaf, mitten in einem schlechten Jahr.",
-      "reveal": "Beide sehen denselben Nagel im selben Holz. Der Jüngere wird blass. Der Ältere sagt: Heuer noch nicht. Mehr hat er sich damals auch nicht gesagt.",
+      "reveal": "Beide sehen denselben Nagel im selben Holz. Der Jüngere wird blass. Der Ältere sagt: „Heuer noch nicht.“ Mehr hat er sich damals auch nicht gesagt.",
       "open": "Im Pfosten geht ein Spalt auf, und es riecht nach Birnen. Der Junge steigt hinein. Dietrich hält ihm den Korb und schaut dabei auf seine eigenen Hände, wie alt sie schon sind.",
       "ward": "Der Jüngere kommt nicht näher als bis zum Pfosten. Er winkt noch. Dietrich winkt nicht zurück, er weiß, dass damals auch keiner gewunken hat."
     },

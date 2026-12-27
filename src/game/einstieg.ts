@@ -196,7 +196,7 @@ export function zettelText(s: RunState): string {
   const tail = !smudged ? "" : hidden === z.materials.length ? " Wie viel von jedem, ist verwischt." : hidden === 1 ? " Eine Menge ist verwischt." : " Manche Mengen sind verwischt.";
   const v = vesselById(z.vessel);
   const fire = (z.heat ? ` Flamme: ${HEAT_LABEL[z.heat]}.` : "") + (z.stunden?.length ? ` Nur ${z.stunden.map((p) => STUNDE[p]).join(" oder ")} brauen, sonst platzt es.` : "");
-  const buy = s.vessels.includes(z.vessel) ? "" : ` (${v.name}: beim Krämer, ${v.price} Münzen)`;
+  const buy = s.vessels.includes(z.vessel) ? "" : ` (${v.name}: bei der Krämerin, ${v.price} Münzen)`;
   return `„Laternenlicht: ${list}. ${imGefaess(v.name)}.${fire}“${buy}${tail}`;
 }
 

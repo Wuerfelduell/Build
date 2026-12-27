@@ -3,7 +3,7 @@ import { loadContent } from "../src/dorf/load.ts";
 import { newRun, phase } from "../src/game/run.ts";
 import { BALANCE } from "../src/game/balance.ts";
 import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
-import { abschied, verlustStimme, zuruf, faeden, pruefeFaeden, nachtRuf, gerufen, nichtDaheim, nachtZeichen, besuch, begegnung, chronik, geheimnisStand, geheimnisWege, reden, stand, themen } from "../src/game/gespraech.ts";
+import { abschied, duSagst, verlustStimme, zuruf, faeden, pruefeFaeden, nachtRuf, gerufen, nichtDaheim, nachtZeichen, besuch, begegnung, chronik, geheimnisStand, geheimnisWege, reden, stand, themen } from "../src/game/gespraech.ts";
 import TEXTE from "../content/dorf/gespraeche.json" with { type: "json" };
 
 const content = loadContent();
@@ -41,6 +41,32 @@ describe("Gespräche", () => {
     s.time += BALANCE.daySeconds;
     reden(s, content, AMBROS, "befinden");
     expect(v.trust).toBe(BALANCE.leute.redenBis + 5);
+  });
+  it("asked how they are, people speak of what has just happened to them, once", () => {
+    const T = (TEXTE as unknown as { _befinden: Record<string, string[]> })._befinden;
+    const s = fresh(), v = s.villagers.find((x) => x.id === AMBROS)!;
+    v.wunde = { bis: 5 };
+    expect(T.wunde).toContain(reden(s, content, AMBROS, "befinden").zeilen[0]!.slice(1, -1));
+    delete v.wunde;
+    s.time += BALANCE.daySeconds;
+    v.heim = 2;
+    expect(T.heim).toContain(reden(s, content, AMBROS, "befinden").zeilen[0]!.slice(1, -1));
+    s.time += BALANCE.daySeconds;
+    expect(Object.values(T).flat()).not.toContain(reden(s, content, AMBROS, "befinden").zeilen[0]!.slice(1, -1));
+  });
+  it("nobody chats about people who are gone or not here yet", () => {
+    const s = fresh(), jost = "bewohner:jost-imhof", walburga = "bewohner:walburga-imhof";
+    s.villagers.find((x) => x.id === jost)!.lost = true;
+    stand(s, walburga).gehoert = [`vergessen:${jost}`];
+    for (let d = 0; d < 20; d++) {
+      const z = reden(s, content, walburga, "befinden").zeilen[0]!;
+      expect(z).not.toMatch(/Jost|Agnes/);
+      s.time += BALANCE.daySeconds;
+    }
+  });
+  it("what people say about each other is in their own words", () => {
+    // Narration ("Hat dem Jungen …", "Er schuldet ihr …") would be put in quotes
+    for (const v of content.villagers) for (const b of v.bonds) expect(b.note, `${v.id} über ${b.to}`).not.toMatch(new RegExp(`^(Hat|Weiß|Kauft|Backt|Macht|Sitzt|Verkauft) |\\b${v.name.split(" ")[0]}\\b`));
   });
   it("seeing what someone does at the right hour, then asking once they trust you, reveals the secret", () => {
     const s = fresh();
@@ -128,8 +154,28 @@ describe("Gespräche", () => {
     const bond = content.villagers.find((v) => v.id === AMBROS)!.bonds.find((b) => s.villagers.some((x) => x.id === b.to))!;
     s.villagers.find((x) => x.id === bond.to)!.lost = true;
     const a = reden(s, content, AMBROS, "befinden");
-    expect(a.zeilen[0]).toContain("Wer soll das sein?");
+    const vergessen = content.villagers.find((v) => v.id === bond.to)!.name;
+    expect(a.zeilen[0]).toContain(vergessen);
+    // Two people have to be asked, then the village has it behind it; whoever came later never knew them
+    const gefragt = s.villagers.filter((x) => !x.lost && x.id !== AMBROS).filter((x) => reden(s, content, x.id, "befinden").zeilen[0]!.includes(vergessen));
+    expect(gefragt.length).toBeLessThanOrEqual(1 + content.villagers.filter((v) => v.bonds.some((b) => b.to === bond.to && (b.kind === "family" || b.kind === "love"))).length);
     expect(chronik(s, content).find((e) => e.id === bond.to)!.name).toContain("▒");
+  });
+  it("a chosen topic reads as what the keeper says or does", () => {
+    expect(duSagst("Wie geht's dir?")).toBe("Du: Wie geht's dir?");
+    expect(duSagst("Nach der Glocke fragen")).toBe("Du fragst nach der Glocke.");
+    expect(duSagst("Fragen, woher das Mehl kommt")).toBe("Du fragst, woher das Mehl kommt.");
+  });
+  it("a denied confession is not asked for again until they trust you", () => {
+    const s = fresh(), v = content.villagers.find((x) => x.id === AMBROS)!;
+    s.secretsKnown = [`${AMBROS}#${v.standingLie!.protects}`];
+    trust(s, AMBROS, BALANCE.leute.beichteAb - 1);
+    reden(s, content, AMBROS, "nachbohren");
+    expect(reden(s, content, AMBROS, "vorhalten").kind).toBe("danger");
+    s.leute![AMBROS]!.heute = [];
+    expect(themen(s, content, AMBROS).find((t) => t.id === "vorhalten")!.offen).toBe(false);
+    trust(s, AMBROS, BALANCE.leute.beichteAb);
+    expect(themen(s, content, AMBROS).find((t) => t.id === "vorhalten")!.offen).toBe(true);
   });
   it("evening visits: at most one per day, only from people who like you", () => {
     const s = fresh();

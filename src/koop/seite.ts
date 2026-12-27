@@ -17,7 +17,7 @@ const TUT: Record<StationId, string> = {
   werkbank: "steht an der Werkbank", feuer: "schürt das Feuer", regal: "sucht im Regal", instrumente: "misst am Messtisch", braukessel: "rührt im Kessel",
   moerser: "steht am Mörser", feuerschale: "verbrennt etwas", bottich: "weicht etwas ein", destille: "steht an der Destille", eiskiste: "öffnet die Eiskiste", grabkiste: "gräbt an der Grabkiste", mondfenster: "steht am Mondfenster",
   reiferegal: "steht am Reiferegal", mischkelch: "steht am Mischkelch", trockengestell: "steht am Trockengestell", lehrlingspult: "schreibt am Lehrlingspult", kompost: "steht am Komposthaufen",
-  beet: "gräbt im Beet", brunnen: "schöpft am Brunnen", kraemer: "feilscht beim Krämer", laterne: "steht am Laternenpfahl", lehrbuch: "liest im Lehrbuch", haus: "redet mit jemandem",
+  beet: "gräbt im Beet", brunnen: "schöpft am Brunnen", kraemer: "feilscht bei der Krämerin", laterne: "steht am Laternenpfahl", lehrbuch: "liest im Lehrbuch", haus: "redet mit jemandem",
 };
 const istRichtung = (t: Tat): t is Richtungstat => RICHTUNGEN.includes(t as Richtungstat);
 

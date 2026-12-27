@@ -1,7 +1,7 @@
 // Gespräch screen (at a villager, E) and the Chronik book (L): the HTML side of src/game/gespraech.ts.
 import "./gespraech.css";
 import { BALANCE } from "../game/balance.ts";
-import { braucht, chronik, faeden, gerufen, geheimnisStand, reden, themen, vertrauenWort, type Antwort } from "../game/gespraech.ts";
+import { braucht, chronik, duSagst, faeden, gerufen, geheimnisStand, reden, themen, vertrauenWort, type Antwort } from "../game/gespraech.ts";
 import { whereAt } from "../dorf/routine.ts";
 import { hilftSicher } from "../game/leitfaden.ts";
 import { phase, villagerOf } from "../game/run.ts";
@@ -51,16 +51,16 @@ export class Gespraech {
       h("div", "person-head", bild, h("div", "", h("h3", "", def.name), h("span", "dim", def.trade)),
         h("span", "small vertrauen", vertrauenWort(vs.trust))),
       meter(vs.trust + 100, 200, "trust-meter", "Vertrauen"),
-      does ? h("p", "small dim", "Gerade: " + does) : null,
     );
-    const verlauf = h("div", "speech gespraech-verlauf", ...this.verlauf.flatMap((a) => a.zeilen.map((z) => { const el = zeile(z); el.classList.add("k-" + a.kind); return el; })));
+    // What they are doing stands where there is room for the whole sentence, above the talk
+    const verlauf = h("div", "speech gespraech-verlauf", does && !this.verlauf.some((a) => a.zeilen.some((z) => z.includes(does))) ? h("p", "small erzaehlt", "Gerade: " + does) : null, ...this.verlauf.flatMap((a) => a.zeilen.map((z) => { const el = zeile(z); el.classList.add("k-" + a.kind); return el; })));
     // First days: only what can be asked now, not what is still missing for the rest
     const liste = themen(s, c, def.id).filter((t) => t.offen || !istNeu(s));
     const knöpfe = h("div", "themen", ...liste.map((t) => h("div", "thema",
       button(t.label, () => {
         const a = reden(s, c, def.id, t.id);
         this.gesicht = ausdruckNach(s, def.id, t.id, a);
-        this.verlauf.push({ zeilen: [`Du: ${t.label}`], kind: "info" }, a);
+        this.verlauf.push({ zeilen: [duSagst(t.label)], kind: "info" }, a);
         if (this.verlauf.length > 24) this.verlauf.splice(0, this.verlauf.length - 24);
         v.changed();
         const box = document.querySelector(".gespraech-verlauf");

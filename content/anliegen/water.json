@@ -5,7 +5,7 @@
     "ring": 0,
     "symptoms": [
       "Der Brunnen schmeckt nach Eisen. Nach altem Eisen, wie ein Nagel, den man zu lang im Mund hatte.",
-      "Wer aus dem Brunnen trinkt, hat morgens Rost am Zahnfleisch. Ich hab's gestern an meinem Mann gesehen.",
+      "Wer aus dem Brunnen trinkt, hat morgens Rost am Zahnfleisch. Ich hab's gestern beim Schmied gesehen.",
       "Die Eimer kommen aus dem Brunnen rauf und sind innen braun. Jeden Morgen. Ich schrubb sie jeden Abend."
     ],
     "details": [
@@ -40,7 +40,7 @@
     "deadlineDays": 4,
     "ifIgnored": {
       "consequence": "villager_hurt",
-      "text": "Am vierten Morgen kann der alte Bäcker nicht mehr schlucken. Er sitzt am Brunnenrand und spuckt rostrotes Wasser in den Schnee."
+      "text": "Am vierten Morgen kann keiner mehr schlucken, der getrunken hat. Sie sitzen der Reihe nach am Brunnenrand und spucken rostrotes Wasser auf die Steine."
     },
     "outcomes": {
       "purify": "Das Wasser ist klar. Ganz unten im Brunnen liegt jetzt etwas Grünes, das vorher nicht da war, und es bewegt sich nicht mehr.",
@@ -64,7 +64,7 @@
         "secret": "das-wasser"
       }
     ],
-    "outcomeOther": "Das Wasser schmeckt am nächsten Morgen nach nichts, nicht nach Eisen, nicht nach Wasser. Gerlinde schöpft als Erste, trinkt, und sagt beim Absetzen leise, mehr zu sich: Dann war's wohl doch nicht der Frost."
+    "outcomeOther": "Das Wasser schmeckt am nächsten Morgen nach nichts, nicht nach Eisen, nicht nach Wasser. Gerlinde schöpft als Erste, trinkt, und sagt beim Absetzen leise, mehr zu sich: „Dann war's wohl doch nicht der Frost.“"
   },
   {
     "id": "das-fass-singt",
@@ -183,7 +183,7 @@
         "bewohner:gerlinde-haas"
       ]
     },
-    "outcomeOther": "Der Wagen hört auf zu tropfen. Als du das Hauptbuch auf Ottilies Waage legst, wiegt es nichts. Sie liest den Namen darin und sagt: Lorenz. Er hat immer Handschuhe getragen. Ich hab sie ihm gestrickt."
+    "outcomeOther": "Der Wagen hört auf zu tropfen. Als du das Hauptbuch auf Ottilies Waage legst, wiegt es nichts. Sie liest den Namen darin und sagt: „Lorenz. Er hat immer Handschuhe getragen. Ich hab sie ihm gestrickt.“"
   },
   {
     "id": "das-ruder-in-der-muehle",

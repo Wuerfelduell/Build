@@ -15,7 +15,7 @@
         },
         {
           "name": "eine Kinderschaukel",
-          "text": "Das Seil ist neu. Das Brett ist nass. Niemand in Letzthof hat ein Kind, das hier schaukeln würde."
+          "text": "Das Seil ist neu. Das Brett ist nass. Kein Kind aus Letzthof darf so nah an den Rand."
         }
       ]
     },
@@ -138,13 +138,13 @@
         "Jemand hat in der Nacht auf {Ort} gestanden. Die Fußspuren sind aus Nebel."
       ],
       "brunnen": [
-        "Am Morgen liegt Nebel im Brunnenschacht. Der Eimer kommt leer herauf, und der Wegrand sieht aus, als hätte dort nie etwas gewachsen.",
+        "Am Morgen liegt Nebel im Brunnenschacht. Der Eimer kommt leer herauf, und der Wegrand sieht aus, als wäre dort nie etwas gewachsen.",
         "Aus dem Brunnen steigt Nebel statt Wasser. Wer hineinruft, hört eine fremde Stimme antworten.",
         "Der Wegrand am Brunnen ist grau geworden. Die Pflanzen dort stehen still, auch wenn der Wind geht."
       ],
       "kraemer": [
-        "Nebel hängt zwischen den Regalen des Krämers. Er steht davor und weiß nicht mehr, was er verkauft.",
-        "Der Krämer sitzt vor seinem Stand und zählt Münzen, die nicht da sind. Hinter ihm wabert Nebel.",
+        "Nebel hängt zwischen den Regalen der Krämerin. Sie steht davor und weiß nicht mehr, was sie verkauft.",
+        "Die Krämerin sitzt vor ihrem Stand und zählt Münzen, die nicht da sind. Hinter ihr wabert Nebel.",
         "Am Krämerstand liegt Nebel auf den Waren wie Staub. Wer ihn wegwischt, hat ihn an den Fingern."
       ],
       "laterne": [
@@ -159,25 +159,31 @@
       "kraemer": "den Krämerstand",
       "laterne": "die Laternenpfähle"
     },
-    "bleibt": "Der Nebel auf {Ort} ist geblieben und hat Nachschub gerufen.",
-    "vertrieben": "Der Nebel zieht sich von {Ort} zurück wie eine Hand, die sich verbrannt hat.",
-    "laesstLos": "Der Nebel auf {Ort} hat gefunden, was er suchte, oder das Warten satt. Am Morgen ist er fort.",
-    "falsch": "Der Nebel auf {Ort} rührt sich nicht. Das war nicht, was er fürchtet.",
-    "zuSchwach": "Der Nebel auf {Ort} weicht ein Stück und kommt zurück. Die Wirkung war richtig, aber zu schwach.",
-    "blockiert": "Auf {Ort} liegt Nebel. Erst muss er weg.",
-    "gebannt": "Am Morgen liegt Nebel überall um {Ort}, aber nicht darauf. Das Bannzeichen hält.",
+    "ortWo": {
+      "beet": "auf Beet {Nr}",
+      "brunnen": "im Brunnen",
+      "kraemer": "am Krämerstand",
+      "laterne": "an den Laternenpfählen"
+    },
+    "bleibt": "Der Nebel {Wo} ist geblieben und hat Nachschub gerufen.",
+    "vertrieben": "Der Nebel {Wo} zieht sich zurück wie eine Hand, die sich verbrannt hat.",
+    "laesstLos": "Der Nebel {Wo} hat gefunden, was er suchte, oder das Warten satt. Am Morgen ist er fort.",
+    "falsch": "Der Nebel {Wo} rührt sich nicht. Das war nicht, was er fürchtet.",
+    "zuSchwach": "Der Nebel {Wo} weicht ein Stück und kommt zurück. Die Wirkung war richtig, aber zu schwach.",
+    "blockiert": "Noch liegt Nebel {Wo}. Erst muss er weg.",
+    "gebannt": "Am Morgen liegt Nebel überall um {Ort}, aber nicht dort. Das Bannzeichen hält.",
     "bannGesetzt": "Du setzt das Bannzeichen an {Ort}. Für {Naechte} Nächte sollte der Nebel dort nicht hinkommen.",
-    "bannAus": "Das Bannzeichen an {Ort} ist erloschen.",
+    "bannAus": "Das Bannzeichen {Wo} ist erloschen.",
     "art": {
       "liegt": "Er liegt nur da und wartet.",
       "zehrt": "Er zehrt an dem, was er bedeckt.",
       "ruft": "Er summt leise, und draußen antwortet etwas."
     },
-    "bleibtRuft": "Der Nebel auf {Ort} hat die ganze Nacht gerufen. Der Rand ist näher gekommen.",
+    "bleibtRuft": "Der Nebel {Wo} hat die ganze Nacht gerufen. Der Rand ist näher gekommen.",
     "zehrt": {
-      "beet": "Der Nebel auf {Ort} hat an den Wurzeln gezehrt. Was dort wächst, ist zurückgefallen.",
+      "beet": "Der Nebel {Wo} hat an den Wurzeln gezehrt. Was dort wächst, ist zurückgefallen.",
       "brunnen": "Der Nebel im Brunnen hat getrunken. Am Wegrand ist weniger zu holen.",
-      "kraemer": "Aus der Kasse des Krämers fehlt eine Münze, und aus deiner auch.",
+      "kraemer": "Aus der Kasse der Krämerin fehlt eine Münze, und aus deiner auch.",
       "laterne": "Der Nebel an den Pfählen hat an den Flammen gezehrt. Die Laternen brennen schneller herunter."
     }
   },

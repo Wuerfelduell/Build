@@ -73,6 +73,9 @@ export type ActiveRequest = {
   saidNoMore?: boolean;
   /** Day on which the villager already said not_today. */
   refusedDay?: number;
+  /** Day it was fulfilled or ran out, and day of the last bottle that did nothing: people speak of it when asked how they are. */
+  ende?: number;
+  daneben?: number;
 };
 
 export type Lamp = { readonly id: number; readonly ring: number; readonly frame: string; readonly fuel: Potion; nightsLeft: number; lastNight: boolean | null; /** The lantern stand already spared it a flickering night (ausbau.ts). */ geschont?: boolean };
@@ -84,6 +87,8 @@ export type Bed = { material: string | null; planted: number;
 export type VillagerState = { readonly id: string; trust: number; patience: number; lost: boolean; readonly house: number;
   /** Vanished after a missed request (fort.ts): since that day, back on day `bis` (null: for good). Not set when the fog took the house. */
   fort?: { readonly seit: number; readonly bis: number | null };
+  /** Day they came back from the fog (fort.ts). */
+  heim?: number;
   /** Injured until that day, or until the keeper cares for them (folgen.ts). */
   wunde?: { readonly bis: number };
   /** House lost after a missed request (folgen.ts): parts rebuilt, last day the keeper helped, day the neighbours do the next part. */
@@ -686,12 +691,12 @@ export function askMore(s: RunState, c: GameContent, ar: ActiveRequest): { ok: b
   ar.told = (ar.told ?? 0) + 1;
   if (ar.askDay !== day(s)) { ar.askDay = day(s); ar.askedToday = 0; }
   ar.askedToday = (ar.askedToday ?? 0) + 1;
-  // A frame sentence that was already used reads like a repeat: then the bare detail is said.
-  const line = speak(s, c, v, "describe_symptom", { Detail: detail }, "honest", true) ?? detail;
+  // Every other time with a sentence of their own around it; one that was already used reads like a repeat
+  const line = (ar.told % 2 ? speak(s, c, v, "describe_symptom", { Detail: detail }, "honest", true) : null) ?? detail;
   ar.lines.push(line);
   if (r.journey && !ar.lines.some((l) => l.startsWith("Weg:"))) {
-    const d = speak(s, c, v, "directions", { Ziel: r.journey.name, ZumZiel: r.journey.nameTo, AmZiel: r.journey.nameAt }) ?? r.journey.directions.join(" ");
-    ar.lines.push(`Weg: ${d}`);
+    // The way itself, as the request describes it (the voice bank only knows general talk about ways)
+    ar.lines.push(`Weg: ${r.journey.directions.join(" ")}`);
   }
   return { ok: true, text: line };
 }
@@ -728,20 +733,23 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
   if (t) lines.push(t);
   if (res.ok) {
     ar.status = "done";
+    ar.ende = day(s);
     vs.trust = Math.min(100, vs.trust + BALANCE.trustSuccess);
+    // First what happened, then what they say to it
+    const story = r.outcomes[p.effect as keyof typeof r.outcomes] ?? r.outcomeOther;
+    if (story) { lines.push(story); erzaehlt.add(story); }
+    const zeichen: string[] = [];
     if (p.effect && !s.knownEffects.includes(p.effect)) {
       s.knownEffects.push(p.effect);
-      lines.push(`(Du weißt jetzt, was das Zeichen „${p.sign}“ bedeutet: ${EFFECTS[p.effect].name}.)`);
+      zeichen.push(`(Du weißt jetzt, was das Zeichen „${p.sign}“ bedeutet: ${EFFECTS[p.effect].name}.)`);
     }
     if (p.sides.length) {
       const side = p.sides.map((a) => ARCHETYPES[a.toUpperCase() as keyof typeof ARCHETYPES]?.side[1] ?? a).join("; ");
       lines.push(speak(s, c, v, "side_effect", { Nebenwirkung: `${cap(side)}.` }) ?? `Es hat gewirkt, aber ${side}.`);
     } else lines.push(speak(s, c, v, "thanks", {}) ?? "Es hat gewirkt.");
-    const story = r.outcomes[p.effect as keyof typeof r.outcomes] ?? r.outcomeOther;
-    if (story) { lines.push(story); erzaehlt.add(story); }
     const pay = r.reward.kind === "coin" ? `${lohn} ${lohn === 1 ? "Münze" : "Münzen"}` : r.reward.kind === "goods" ? "einen Korb mit Zutaten" : r.reward.kind === "clarity" ? "ein Versprechen" : "einen Gefallen";
-    applyReward(s, { ...r, reward: { ...r.reward, amount: lohn } });
-    lines.push(speak(s, c, v, "pay", { Preis: pay }) ?? `Du bekommst ${pay}.`);
+    const ertrag = applyReward(s, { ...r, reward: { ...r.reward, amount: lohn } });
+    lines.push(speak(s, c, v, "pay", { Preis: pay }) ?? `Du bekommst ${pay}.`, ...(ertrag ? [`(${ertrag})`] : []), ...zeichen);
     // Whoever is helped with a ripe bottle notices
     const st = reifeStufe(flasche), mehr = BALANCE.kunst.reifMuenzen[st] ?? 0;
     if (st) {
@@ -759,6 +767,7 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
     vs.trust = Math.max(-100, vs.trust + BALANCE.trustFail);
     vs.patience--;
     zaehle(s, "failedDeliveries");
+    ar.daneben = day(s);
     lines.push(speak(s, c, v, "failed", {}) ?? `Es hat nicht gewirkt (${res.why}).`);
     lines.push(`(${cap(res.why)}.)`);
     log(s, `${v.name}: ${lines.join(" ")}`, "danger");
@@ -787,15 +796,26 @@ export function wetterAm(s: RunState, d: number): Weather {
 /** Tomorrow's weather: what the lamps lit today will face in their second night. */
 export const wetterMorgen = (s: RunState): Weather => wetterAm(s, day(s) + 1);
 
-function applyReward(s: RunState, r: Request) {
+/** Pays out; returns in plain words what a basket, a promise or a favour turned out to be. */
+function applyReward(s: RunState, r: Request): string | null {
   const amt = r.reward.amount;
   if (r.reward.kind === "coin") s.coins += amt;
   else if (r.reward.kind === "goods") {
     const mats = s.world.materials.filter((m) => m.ring <= s.ring);
     const rng = stream(s.seed, `goods-${s.nextId++}`);
-    for (let i = 0; i < Math.max(2, amt); i++) { const m = rng.pick(mats); s.stock[m.id] = (s.stock[m.id] ?? 0) + 1; }
-  } else if (r.reward.kind === "clarity") s.fog = Math.max(0, s.fog - Math.max(1, Math.round(amt / 2)));
-  else s.coins += Math.max(1, Math.round(amt / 2));
+    const korb: Record<string, number> = {};
+    for (let i = 0; i < Math.max(2, amt); i++) { const m = rng.pick(mats); s.stock[m.id] = (s.stock[m.id] ?? 0) + 1; korb[m.id] = (korb[m.id] ?? 0) + 1; }
+    return `Im Korb: ${Object.entries(korb).map(([id, n]) => `${n}× ${matName(s, id)}`).join(", ")}.`;
+  } else if (r.reward.kind === "clarity") {
+    const vorher = s.fog;
+    s.fog = Math.max(0, s.fog - Math.max(1, Math.round(amt / 2)));
+    return vorher > s.fog ? `Das Versprechen gilt schon: Der Nebel weicht (−${vorher - s.fog}).` : "Der Nebel ist schon so weit fort, wie er geht.";
+  } else {
+    const n = Math.max(1, Math.round(amt / 2));
+    s.coins += n;
+    return `Der Gefallen bringt dir ${n} ${n === 1 ? "Münze" : "Münzen"} ein.`;
+  }
+  return null;
 }
 
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
@@ -914,7 +934,7 @@ export function buyVessel(s: RunState, id: string): boolean {
   if (!art) return false;
   s.coins -= v.price;
   s.vessels.push(id);
-  log(s, art === "bar" ? `Neues Gefäß: ${v.name}.` : `Neues Gefäß: ${v.name}. Der Krämer schreibt ${-s.coins} ${s.coins === -1 ? "Münze" : "Münzen"} an.`, "win");
+  log(s, art === "bar" ? `Neues Gefäß: ${v.name}.` : `Neues Gefäß: ${v.name}. Die Krämerin schreibt ${-s.coins} ${s.coins === -1 ? "Münze" : "Münzen"} an.`, "win");
   return true;
 }
 
@@ -1009,6 +1029,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   const overdue = s.requests.filter((r) => r.status === "open" && r.deadline !== null && r.deadline < d);
   for (const r of overdue) {
     r.status = "expired";
+    r.ende = d;
     const vs = s.villagers.find((v) => v.id === r.villager);
     if (vs) { vs.trust = Math.max(-100, vs.trust + BALANCE.trustOverdue); vs.patience--; }
     const req = c?.requests.find((x) => x.id === r.request);
@@ -1095,7 +1116,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     if (s.fog > 0) teile.push({ text: `Ring ${s.ring} öffnet sich`, n: -Math.min(s.fog, BALANCE.ringOpenRelief) });
     s.fog = Math.max(0, s.fog - BALANCE.ringOpenRelief);
     const woke = s.world.axes.filter((a) => !a.hidden && a.wakesAtRing === s.ring);
-    log(s, `Die Laternen halten. Der Nebel weicht bis zum nächsten Ring zurück. ${ringOeffnet(s.ring)}${woke.length ? " In der Werkstatt riecht etwas anders als gestern: Die Dinge haben eine Eigenschaft mehr." : ""}`, "win");
+    log(s, `Die Laternen halten. ${ringOeffnet(s.ring)}${woke.length ? " In der Werkstatt riecht etwas anders als gestern: Die Dinge haben eine Eigenschaft mehr." : ""}`, "win");
     // Every material of the new ring is renewable: non-plants get a source at the fog edge, plants come as seeds for the garden
     for (const m of s.world.materials.filter((x) => x.ring === s.ring)) {
       if (m.plant) s.stock[m.id] = (s.stock[m.id] ?? 0) + BALANCE.ringPlantSeeds;
@@ -1110,8 +1131,8 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
       const teileNeu = [
         stationen.length ? `In der Werkstatt fällt das Tuch von: ${stationen.join(", ")}.` : "",
         quellen.length ? `Am Nebelrand beim Brunnen wächst jetzt: ${quellen.join(", ")}.` : "",
-        samen.length ? `Neues Saatgut für den Garten: ${samen.join(", ")}. Nachkaufen kannst du es beim Krämer.` : "",
-        gefaesse.length ? `Beim Krämer gibt es neue Gefäße: ${gefaesse.join(", ")}.` : "",
+        samen.length ? `Neues Saatgut für den Garten: ${samen.join(", ")}. Nachkaufen kannst du es bei der Krämerin.` : "",
+        gefaesse.length ? `Bei der Krämerin gibt es neue Gefäße: ${gefaesse.join(", ")}.` : "",
       ].filter(Boolean);
       if (teileNeu.length) log(s, `Ring ${s.ring}: ${teileNeu.join(" ")}`, "win");
     }

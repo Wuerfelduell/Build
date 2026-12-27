@@ -38,7 +38,7 @@
     },
     "outcomes": {
       "reveal": "Auf der leeren Schale liegen Fingerabdrücke aus Asche, kleine und große, übereinander. Ottilie zählt sie und nickt. Es sind so viele, wie Namen in ihrem Buch stehen.",
-      "ward": "Die Schale hebt sich. Für einen Tag. Dann hängt sie wieder unten, und Ottilie sagt: Gut. Sie sind also noch da. Ich hatte schon Angst.",
+      "ward": "Die Schale hebt sich. Für einen Tag. Dann hängt sie wieder unten, und Ottilie sagt: „Gut. Sie sind also noch da. Ich hatte schon Angst.“",
       "anchor": "Die Waage steht still. Sie wiegt jetzt gar nichts mehr, auch kein Mehl. Ottilie verkauft nach Augenmaß, und die Preise sind plötzlich ehrlich."
     },
     "reward": {
@@ -63,7 +63,7 @@
     "details": [
       "Das oberste Regal verkaufe ich nicht. Das gehört nicht mir. Es gehört den Leuten, die keiner mehr kennt.",
       "Die Stimmen sind leiser an Tagen, an denen ich die Namen im Buch laut vorlese.",
-      "Hieronymus sagt, das sei aktenkundig. Ich hab ihn nicht gefragt.",
+      "Eine Stimme sagt immer nur einen Preis. Es ist der Preis, den ich für sie verlangt hab.",
       "Wenn ich eine Sache vom obersten Regal herunternehme, ist sie leicht wie Asche und riecht nach Herdfeuer."
     ],
     "needs": {
@@ -113,7 +113,7 @@
         "secret": "die-ware"
       }
     ],
-    "outcomeOther": "Die Dinge auf dem obersten Regal stehen still. Ottilie nimmt eines herunter, wiegt es, schreibt einen Namen dazu und stellt es zurück. Sie sagt: Die kommen alle von draußen. Ich hol sie, morgens. Jetzt weißt du's."
+    "outcomeOther": "Die Dinge auf dem obersten Regal stehen still. Ottilie nimmt eines herunter, wiegt es, schreibt einen Namen dazu und stellt es zurück. Sie sagt: „Die kommen alle von draußen. Ich hol sie, morgens. Jetzt weißt du's.“"
   },
   {
     "id": "die-liste-am-moorweg",
@@ -170,7 +170,7 @@
     },
     "outcomes": {
       "preserve": "Die Liste bleibt, wie sie ist, Wort für Wort, und Ottilie liest sie dir vor, langsam, zweimal. Sie gibt sie dir nicht. Sie sagt, du sollst Ambros nach den Seiten fragen.",
-      "reveal": "Unter der Liste erscheint mehr Schrift, blasser, älter: eine Zeichnung des Altarsteins in der Kapelle und ein Pfeil darunter. Ottilie sagt: Na also. Ich hab's mir gedacht.",
+      "reveal": "Unter der Liste erscheint mehr Schrift, blasser, älter: eine Zeichnung des Altarsteins in der Kapelle und ein Pfeil darunter. Ottilie sagt: „Na also. Ich hab's mir gedacht.“",
       "bind": "Die Liste hält, solange Ottilies Buch hält. Seitdem trägt sie das Buch überall mit sich, sogar zum Brunnen, und schreibt jeden Abend den Namen des alten Meisters neu hinein."
     },
     "reward": {

@@ -196,7 +196,7 @@ export function liefereBestellung(s: RunState): Bestellung | null {
   g.bestellAb = day(s) + G.bestellung.pause;
   zaehle(s, "bestellungen");
   tat(s, null, "bestellt", "kraemer", 1);
-  log(s, `Bestellung erfüllt: ${b.n}× ${matName(s, b.material)} für den Krämer (+${b.lohn} Münzen).`, "win");
+  log(s, `Bestellung erfüllt: ${b.n}× ${matName(s, b.material)} für die Krämerin (+${b.lohn} Münzen).`, "win");
   return b;
 }
 function neueBestellung(s: RunState, g: GartenStand, letzte: string | null): Bestellung {
@@ -233,12 +233,12 @@ export function gartenMorgen(s: RunState): string[] {
   let letzte: string | null = null;
   if (g.bestellung && g.bestellung.bis < d) {
     letzte = g.bestellung.material;
-    out.push(`Bestellung verfallen: ${matName(s, letzte)}. Der Krämer hat es jetzt woanders her und trägt es dir nicht nach.`);
+    out.push(`Bestellung verfallen: ${matName(s, letzte)}. Die Krämerin hat es jetzt woanders her und trägt es dir nicht nach.`);
     delete g.bestellung;
     g.bestellAb = d + G.bestellung.pause;
   } else if (!g.bestellung && d >= g.bestellAb) {
     g.bestellung = neueBestellung(s, g, letzte);
-    out.push(`Der Krämer bestellt: ${g.bestellung.text} (${g.bestellung.lohn} Münzen)`);
+    out.push(`Die Krämerin bestellt: ${g.bestellung.text} (${g.bestellung.lohn} Münzen)`);
   }
   for (const t of out) log(s, t, "info");
   return out;

@@ -95,49 +95,49 @@
       "to": "bewohner:ottilie-brandauer",
       "kind": "owes",
       "strength": 4,
-      "note": "Drei Säcke Mehl im Rückstand. Die Krämerin mahnt nie. Das ist schlimmer."
+      "note": "Drei Säcke Mehl steh ich bei der Ottilie im Rückstand, Meisterchen. Sie mahnt nie. Das ist schlimmer."
     },
     {
       "to": "bewohner:walburga-imhof",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Backt ihr das Brot für den Nebelrand und nimmt nichts dafür. Sie hat Walburga einmal weinen sehen, beim Grenzstein."
+      "note": "Der Walburga back ich das Brot für den Rand, und dafür nehm ich nichts. Ich hab sie einmal weinen sehen, beim Grenzstein. Das sagst du ihr aber nicht."
     },
     {
       "to": "bewohner:agnes-ruoff",
       "kind": "loyalty",
       "strength": 2,
-      "note": "Die Hebamme kam ins Dorf, und am selben Abend war das kleine Brot zum ersten Mal weg. Kunigunde hält das für ein gutes Zeichen."
+      "note": "Am ersten Abend, an dem die Hebamme da war, war mein kleines Brot zum ersten Mal weg. Das ist ein gutes Zeichen. Ganz sicher ist das eins."
     },
     {
       "to": "bewohner:ambros-zehnder",
       "kind": "owed",
       "strength": 2,
-      "note": "Ambros trägt die abgeschnittene Rinde bis hinter die Kapelle und weicht sie dort heimlich ein. Die Bäckerin wartet immer noch auf den versprochenen Schemel für die alten Leutchen."
+      "note": "Der Ambros trägt die abgeschnittene Rinde hinter die Kapelle und weicht sie dort heimlich ein, der Arme. Auf den Schemel für meine alten Leutchen wart ich trotzdem noch."
     },
     {
       "to": "bewohner:gerlinde-haas",
       "kind": "complicity",
       "strength": 3,
-      "note": "Gerlinde füllt den Napf der Bäckerin bis an den Rand, auch wenn am Laib eine ganze Ecke fehlt. Schimpft Kunigunde vorn über die Preise, gibt es hinten noch einen Nachschlag."
+      "note": "Die Gerlinde macht mir den Napf voll bis an den Rand, auch wenn am Laib ein ganzes Eckerl fehlt. Und schimpf ich vorn schön laut, gibt's hinten noch einen Nachschlag."
     },
     {
       "to": "bewohner:jost-imhof",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Jost bringt ihr das Brennholz mit den Kerben vom Großwerden immer ganz nach oben gebunden. Das darf sie aussortieren, bevor es einer klein macht."
+      "note": "Der Jost bindet mir die Bretter mit den Kerben vom Großwerden immer obenauf. Die leg ich dann weg, bevor sie mir einer kleinhackt."
     },
     {
       "to": "bewohner:kaspar-imhof",
       "kind": "loyalty",
       "strength": 1,
-      "note": "Kaspar beißt den Ziegen aus Teig zuerst das fünfte Bein ab. Dann dürfen die vier übrigen einmal übers Fensterbrett spazieren, ehe sie auch dran sind."
+      "note": "Der Kaspar beißt meinen Teigziegen zuerst das fünfte Beinchen ab. Dann dürfen sie noch einmal übers Fensterbrett spazieren, und dann sind sie dran."
     },
     {
       "to": "bewohner:leonhard-eisele",
       "kind": "loyalty",
       "strength": 2,
-      "note": "Leonhard riecht bis in die Haare nach der Schmiede. Wenn in der Backstube der Riegel klemmt, ist das der liebste Geruch der Bäckerin. Er schiebt ihn mit dem kleinen Finger auf."
+      "note": "Der Leonhard riecht bis in die Haare nach Schmiede. Wenn mir der Riegel klemmt, ist das der liebste Geruch, den ich kenn. Er schiebt ihn mit dem kleinen Finger auf."
     },
     {
       "to": "bewohner:ulrich-karg",

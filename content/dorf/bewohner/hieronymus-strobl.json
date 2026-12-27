@@ -4,7 +4,7 @@
   "name": "Hieronymus Strobl",
   "sex": "m",
   "age": 63,
-  "trade": "Gerichtsschreiber eines Gerichts, das es nicht mehr gibt",
+  "trade": "Gerichtsschreiber eines Gerichts, das es nicht mehr geben dürfte",
   "home": "Kommt aus dem dritten Ring mit einem Aktenbündel auf dem Rücken. Wohnt in der Schänke, im Hinterzimmer, zwischen Papierstapeln, die jede Nacht höher werden.",
   "temperament": "mad",
   "fog": "knows",
@@ -79,7 +79,7 @@
     "replace": [
       {
         "from": "Nebel",
-        "to": "Vollstreckung"
+        "to": "Vollzug"
       }
     ]
   },
@@ -99,25 +99,25 @@
       "to": "bewohner:gerlinde-haas",
       "kind": "feud",
       "strength": 3,
-      "note": "Die Wirtin klemmt vor dem Schlafengehen ein Haar zwischen die Seiten ihres Buchs. Neuerdings ist es ein langes, helles. Seine eigenen taugen nicht mehr als Ersatz."
+      "note": "Die Wirtin klemmt vor dem Schlafengehen ein Haar zwischen die Seiten ihres Buchs. Neuerdings ist es ein langes, helles. Meine eigenen taugen, wie ich vermerken muss, nicht mehr als Ersatz."
     },
     {
       "to": "bewohner:ottilie-brandauer",
       "kind": "complicity",
       "strength": 3,
-      "note": "Die Krämerin liest ihm bei Ladenschluss die Namen vor. Setzt er bei einem zum Nachnamen an, legt sie das Lineal quer über die Zeile und wartet ab, ob er ihn zu Ende bringt."
+      "note": "Die Krämerin liest mir bei Ladenschluss die Namen vor. Setze ich bei einem zum Nachnamen an, legt sie das Lineal quer über die Zeile und wartet, ob ich ihn zu Ende bringe."
     },
     {
       "to": "bewohner:wendelin-faehr",
       "kind": "owed",
       "strength": 2,
-      "note": "Hat in seinen Akten einen Fährmann, der einen Verurteilten übersetzte, ohne Fährgeld. Er hat es ihm noch nicht gesagt."
+      "note": "In meinen Akten steht ein Fährmann, der einen Verurteilten übersetzte und kein Fährgeld nahm. Ich hab es ihm noch nicht eröffnet."
     },
     {
       "to": "bewohner:ambros-zehnder",
       "kind": "feud",
       "strength": 1,
-      "note": "Der Mesner bezeugt auf jedem Grab, der Betreffende ruhe, und brüllt bei der geringsten Nachfrage den ganzen Friedhof wach. Der Schreiber lässt die Frage offen."
+      "note": "Der Mesner bezeugt auf jedem Grab, der Betreffende ruhe. Bei der geringsten Nachfrage brüllt er den ganzen Friedhof wach. Ich lasse die Frage offen."
     },
     {
       "to": "bewohner:salome-gruber",

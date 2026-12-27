@@ -97,55 +97,55 @@
       "to": "bewohner:wendelin-faehr",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Der Alte hat seinen Schatten gesehen und nichts gesagt. Das zählt."
+      "note": "Also, der Alte hat meinen Schatten gesehen und nichts gesagt. Eigentlich sagt jeder was."
     },
     {
       "to": "bewohner:agnes-ruoff",
       "kind": "owes",
       "strength": 2,
-      "note": "Sie hat ihm den Arm gerichtet und nichts dafür genommen. Er weiß nicht, was er ihr jetzt schuldet, und das macht ihm Angst."
+      "note": "Die Agnes hat mir den Arm gerichtet und nichts dafür gewollt. Also schuld ich ihr jetzt was, und ich weiß nicht, was. Das ist schlimmer als der Arm."
     },
     {
       "to": "bewohner:walburga-imhof",
       "kind": "family",
       "strength": 4,
-      "note": "Seine Mutter ruft ihn abends dreimal. Er könnte beim ersten Mal antworten. Beim zweiten klingt sie aber schon so, als hätte sie ihn den ganzen Winter vermisst."
+      "note": "Die Mama ruft mich abends dreimal. Eigentlich hör ich sie beim ersten Mal. Aber beim zweiten klingt sie schon so, als wär ich den ganzen Winter weg gewesen."
     },
     {
       "to": "bewohner:leonhard-eisele",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Sitzt beim Schmied und sieht zu. Weiß, dass unter dem Amboss etwas für ihn liegt, und fragt nie danach."
+      "note": "Also, unterm Amboss liegt was für mich. Ich weiß es, und der Schmied weiß, dass ich's weiß. Ich frag nicht. Sonst nimmt's die Mama."
     },
     {
       "to": "bewohner:jost-imhof",
       "kind": "family",
       "strength": 5,
-      "note": "Wenn der Vater ihn am Tor nicht gleich erkennt, pfeift Kaspar die ersten drei Töne. Heut hat der Vater den vierten gewusst. Schief gilt auch."
+      "note": "Wenn der Vater mich am Tor nicht gleich kennt, pfeif ich ihm die ersten drei Töne. Neulich hat er den vierten gewusst. Schief gilt auch."
     },
     {
       "to": "bewohner:ambros-zehnder",
       "kind": "complicity",
       "strength": 2,
-      "note": "Ambros braucht beide Hände zum Dirigieren und Kaspars Finger zum Zählen. Die Strophe mit den ganzen Vätern haben sie schon dreimal ausgelassen."
+      "note": "Der Ambros braucht beide Hände zum Dirigieren, also zähl ich ihm die Strophen mit den Fingern. Die mit den ganzen Vätern haben wir schon dreimal ausgelassen."
     },
     {
       "to": "bewohner:kunigunde-pfister",
       "kind": "loyalty",
       "strength": 1,
-      "note": "Kunigunde backt ihm aus Teigresten Ziegen. Die mit vier Beinen verkauft sie, die mit fünf darf er behalten. In letzter Zeit verzählt sie sich oft."
+      "note": "Die Kunigunde backt Ziegen aus dem Teigrest. Die mit vier Beinen verkauft sie, die mit fünf gehören mir. Eigentlich verzählt sie sich in letzter Zeit ziemlich oft."
     },
     {
       "to": "bewohner:ottilie-brandauer",
       "kind": "owes",
       "strength": 2,
-      "note": "Ottilie hat ihm eine Handvoll Knöpfe geborgt. Für jeden muss er ihr einen anderen Ziegenruf vormachen. Zwei fehlen noch, und den vom Bock kennt sie schon."
+      "note": "Die Ottilie hat mir Knöpfe geborgt, und für jeden muss ich ihr einen anderen Ziegenruf vormachen. Zwei fehlen noch. Also, den vom Bock kennt sie schon."
     },
     {
       "to": "bewohner:mechthild-raitz",
       "kind": "loyalty",
       "strength": 2,
-      "note": "Mechthild hat auf der Werkstattschwelle einen Käfer auf den Rücken gelegt, damit Kaspar ihn mit einem Halm retten konnte. Beim zweiten Mal hat er gemerkt, dass sie ihn bloß dabehalten wollte."
+      "note": "Die Mechthild hat mir einen Käfer auf den Rücken gelegt, damit ich ihn retten kann. Beim zweiten Mal hab ich's gemerkt. Eigentlich wollt sie bloß, dass ich noch dableib."
     },
     {
       "to": "bewohner:veit-reiter",

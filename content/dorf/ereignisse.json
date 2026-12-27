@@ -78,7 +78,7 @@
       "jost-imhof",
       "walburga-imhof"
     ],
-    "text": "Ottilies Stand ist leer. Du siehst im Staub die Ränder der Töpfe und eine breite Spur zum Imhof. Jost sagt, die Krämerin habe ihn fürs Ausräumen bezahlt. Ottilie nennt ihn einen Dieb. Hinter Walburga warten alle, die vor dem Winter etwas bei der Krämerin hinterlegt haben. Keiner rückt von der Hoftür.",
+    "text": "Ottilies Stand ist leer. Du siehst im Staub die Ränder der Töpfe und eine breite Spur zum Hof der Imhofs. Jost sagt, die Krämerin habe ihn fürs Ausräumen bezahlt. Ottilie nennt ihn einen Dieb. Hinter Walburga warten alle, die vor dem Winter etwas bei der Krämerin hinterlegt haben. Keiner rückt von der Hoftür.",
     "wahl": [
       {
         "id": "tragen",
@@ -137,7 +137,7 @@
       {
         "id": "kufen",
         "text": "Abnehmen lassen, was an Eisen unter den Kufen sitzt.",
-        "ergebnis": "Leonhard legt das Eisen in den Sand. Aus den niedrigen Bänken wird vor der Backstube eine lange Tafel. Kaspar rutscht bis ans Ende und macht noch ein Stück Platz für dich.",
+        "ergebnis": "Leonhard legt das Eisen in den Sand. Die Schlitten stellt ihr vor der Backstube aneinander, das gibt eine lange Tafel, nur recht niedrig. Kaspar rutscht bis ans Ende und macht noch ein Stück Platz für dich.",
         "wirkt": [
           {
             "vertrauen": "leonhard-eisele",
@@ -840,7 +840,7 @@
       {
         "id": "hand",
         "text": "Dich mit Agnes vor die Tür stellen und Hände ansehen.",
-        "ergebnis": "Eine Frau schimpft, weil Agnes sie wieder am Handgelenk packt. Beim Schimpfen hat sie die Schließe schon mit dem Handrücken aufgeschoben. Agnes legt ihr die Kette um. Beim Zuknöpfen verfängt sich ihr Daumen in einem der vielen Knoten an Agnes' Hals.",
+        "ergebnis": "Eine Frau schimpft, weil Agnes sie wieder am Handgelenk packt. Beim Schimpfen hat sie die Schließe schon mit dem Handrücken aufgeschoben. Agnes legt ihr die Kette um. Beim Einhaken verfängt sich ihr Daumen in einem der vielen Knoten an Agnes' Hals.",
         "wirkt": [
           {
             "vertrauen": "agnes-ruoff",
@@ -1459,7 +1459,7 @@
       {
         "id": "suchen",
         "text": "Schnuppern lassen, wem was gehört.",
-        "ergebnis": "Veit läuft mit der Nase über die Schürzen, immer hinter dem Hund her, den du nirgends siehst. Den Kamm kriegt ein Mann mit blanker Glatze. An den Zinken hängt noch das Haar seiner Frau.",
+        "ergebnis": "Veit läuft mit der Nase über die Schürzen, immer dem Hund hinterher, der schon beim Übernächsten ist. Den Kamm kriegt ein Mann mit blanker Glatze. An den Zinken hängt noch das Haar seiner Frau.",
         "wirkt": [
           {
             "vertrauen": "veit-reiter",
@@ -3068,7 +3068,7 @@
       {
         "id": "teilen",
         "text": "Teilen, bis jeder eine Schürze voll tragen kann.",
-        "ergebnis": "Jeder geht einzeln unter den Bienen durch. Veit kniet sich zum Schluss hin und bindet dem Hund ein Säckchen um. Auf der anderen Seite hat der Hund noch das Säckchen. Eine weiße Spur führt zum Backofen. Veit greift ins Leere und krault drauflos.",
+        "ergebnis": "Jeder geht einzeln unter den Bienen durch. Veit kniet sich zum Schluss hin und bindet dem Hund ein Säckchen um. Auf der anderen Seite hat der Hund noch das Säckchen. Eine weiße Spur führt zum Backofen. Davor liegt Bleß, satt und bestäubt, das Säckchen leer. Veit krault drauflos, bis es staubt.",
         "wirkt": [
           {
             "vertrauen": "veit-reiter",

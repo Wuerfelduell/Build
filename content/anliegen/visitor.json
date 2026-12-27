@@ -11,7 +11,7 @@
     "details": [
       "Ich hab einmal aufgemacht. Da war niemand. Aber im Schnee waren Abdrücke wie von Händen, nicht von Füßen.",
       "Es kommt immer kurz vor Mitternacht. Wenn ich die Lampe auslass, klopft es leiser.",
-      "Meine Frau sagt, ich soll's reinlassen. Meine Frau ist seit zwei Wintern tot."
+      "Meine Großmutter sagt, ich soll's reinlassen. Meine Großmutter ist seit zwölf Wintern tot."
     ],
     "needs": {
       "anyOf": [
@@ -37,19 +37,17 @@
     },
     "outcomes": {
       "repel": "Das Klopfen hört auf. Zwei Nächte später klopft es an der Scheune nebenan.",
-      "reveal": "In der Nacht sieht der Bauer, was klopft. Er sagt nicht, was es ist. Er hat seitdem eine zweite Schale auf dem Tisch stehen.",
-      "ward": "Das Klopfen bleibt draußen. Es klopft jetzt jede Nacht, geduldig, und der Bauer schläft nicht mehr, aber er lebt."
+      "reveal": "In der Nacht sieht Walburga, was klopft. Sie sagt nicht, was es ist. Seitdem steht bei den Imhofs eine Schale mehr auf dem Tisch.",
+      "ward": "Das Klopfen bleibt draußen. Es klopft jetzt jede Nacht, geduldig, und Walburga schläft nicht mehr, aber sie lebt."
     },
     "reward": {
       "kind": "goods",
       "amount": 3
     },
     "askers": {
-      "trades": [
-        "Bauer",
-        "Ziegenhirte"
-      ],
-      "minAge": 16
+      "villagers": [
+        "bewohner:walburga-imhof"
+      ]
     }
   },
   {
@@ -98,7 +96,7 @@
     },
     "outcomes": {
       "ward": "Das Kratzen hört auf, der Ofen bleibt kalt und leer. Kunigunde legt weiter jede Nacht ein kleines Brot hinein. Es bleibt liegen. Sie weint jedes Mal ein bisschen, wenn sie es morgens wegwirft.",
-      "repel": "Etwas Kleines rennt in der Nacht über den Brunnenplatz zum Rand hin, man hört es weinen. Der Ofen ist frei. Agnes sagt am nächsten Tag kein Wort zu Kunigunde.",
+      "repel": "Etwas Kleines rennt in der Nacht über den Brunnenplatz zum Rand hin, man hört es weinen. Der Ofen ist frei. Am Brunnen sagt am nächsten Tag keiner ein Wort zu Kunigunde.",
       "lure": "Es kommt heraus, in der Nacht, zu dem Ding, und Kunigunde sieht es. Sie sagt nicht, was es war. Sie backt ab jetzt jede Nacht zwei kleine Brote, und beide sind morgens weg."
     },
     "reward": {
@@ -197,7 +195,7 @@
         "secret": "das-urteil"
       }
     ],
-    "outcomeOther": "Hieronymus nimmt das Siegel, ohne es anzusehen, und legt es oben auf seine Akten. Er vermerkt: Beweismittel gesichert. Dann liest er dir das Urteil vor, Wort für Wort, und am Ende steht da: Vergessen."
+    "outcomeOther": "Hieronymus nimmt das Siegel, ohne es anzusehen, und legt es oben auf seine Akten. Er vermerkt: „Beweismittel gesichert.“ Dann liest er dir das Urteil vor, Wort für Wort, und am Ende steht da: „Vergessen.“"
   },
   {
     "id": "der-mann-mit-dem-sieb",
@@ -1065,7 +1063,7 @@
     "deadlineDays": 6,
     "ifIgnored": {
       "consequence": "visitor",
-      "text": "Er hat aufgehört zu klopfen. Er wohnt jetzt im Torhaus, unter Anselms Pult, und wenn jemand fragt, sagen beide: Niemand daheim."
+      "text": "Er hat aufgehört zu klopfen. Er wohnt jetzt im Torhaus, unter Anselms Pult, und wenn jemand fragt, sagen beide: „Niemand daheim.“"
     },
     "outcomes": {
       "reveal": "Auf dem Umschlag kommt eine Schrift hoch wie ein blauer Fleck. Der am Tor liest seinen Namen und bekommt davon ein Gesicht. Es ist ein müdes. Er bedankt sich mit dem Mund, den er seit eben hat.",

@@ -50,6 +50,7 @@ export function heimkehr(s: RunState, c: GameContent): void {
     if (!vs.fort || vs.fort.bis === null || (BALANCE.fort.an && vs.fort.bis > day(s))) continue;
     delete vs.fort;
     vs.lost = false;
+    vs.heim = day(s);
     const name = (villagerOf(c, vs.id)?.name ?? "Jemand").split(" ")[0]!;
     log(s, stream(s.seed, `heimkehr-${vs.id}-${day(s)}`).pick(NEBEL_TEXTE.zurueck as string[]).replaceAll("{Name}", name), "voice");
   }

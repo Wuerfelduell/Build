@@ -129,7 +129,7 @@ export const mirror: Template = {
     s.essence[a] = -s.essence[a]!;
     return true;
   },
-  describe: (p, w) => `Bei ${axisName(w, num(p, "axis"))} gibt es kein ${pole(w, num(p, "axis"), -1)}, nur Stärke: alles wird zu ${pole(w, num(p, "axis"), 1)}.`,
+  describe: (p, w) => `Bei ${axisName(w, num(p, "axis"))} zählt nur die Stärke, ${pole(w, num(p, "axis"), -1)} gibt es nicht: alles wird zu ${pole(w, num(p, "axis"), 1)}.`,
   paramSpace: (w, ring) => awake(w, ring).map((axis) => ({ axis })),
   subject: (p) => `mirror:${p.axis}`,
 };

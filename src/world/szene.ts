@@ -512,7 +512,7 @@ export class WeltSzene extends Phaser.Scene {
     for (const sp of k.spots) {
       if (sp.kind === "werkstatt") this.label("Werkstatt", sp.x, sp.y - 2.2);
       if (sp.kind === "brunnen") this.label("Brunnen", sp.x - 1, sp.y - 0.4);
-      if (sp.kind === "kraemer") this.label("Krämer", sp.x + 1, sp.y - 0.4);
+      if (sp.kind === "kraemer") this.label("Krämerin", sp.x + 1, sp.y - 0.4);
       if (sp.kind === "kapelle") this.label("Kapelle", sp.x, sp.y - 4.6);
       if (sp.kind === "tor") this.label("Tor zum Nebel", sp.x, sp.y);
       if (sp.kind === "station") this.label("Kompost", sp.x + 0.5, sp.y + 0.8, false, true, 3);
