@@ -143,6 +143,23 @@ export function nichtDaheim(s: RunState, v: Villager): string {
 
 export type Thema = { readonly id: string; readonly label: string; readonly offen: boolean; readonly warum?: string };
 
+const TUT: Record<string, string> = {
+  "Die Lüge vorhalten": "Du hältst die Lüge vor.",
+  "Ein Fläschchen ohne Zeichen schenken": "Du schenkst ein Fläschchen ohne Zeichen.",
+  "Ambros bei seinem Taufnamen nennen": "Du nennst Ambros bei seinem Taufnamen.",
+  "Um das Siegel bitten": "Du bittest um das Siegel.",
+  "Im Schankbuch lesen": "Du liest im Schankbuch.",
+};
+/** A chosen topic as it stands in the talk: a question as said, anything else as what the keeper does. */
+export function duSagst(label: string): string {
+  if (label.endsWith("?")) return `Du: ${label}`;
+  const nach = /^Nach (.+) fragen$/.exec(label), frage = /^Fragen, (.+)$/.exec(label), weck = /^(.+) wecken$/.exec(label);
+  if (nach) return `Du fragst nach ${nach[1]}.`;
+  if (frage) return `Du fragst, ${frage[1]}.`;
+  if (weck) return `Du weckst ${weck[1]}.`;
+  return TUT[label] ?? `(${label})`;
+}
+
 function neuerTag(s: RunState, st: LeuteStand) {
   if (st.tag !== day(s)) { st.tag = day(s); st.heute = []; }
 }
@@ -294,7 +311,7 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
     const z: string[] = [];
     const nacht = phase(s) === "night";
     // Somebody who lived here with them is gone (the outermost house goes first, so whoever came later never met them)
-    const lost = kannteVerlorene(s, vs), jetzt = lage(s, v, vs);
+    const lost = kannteVerlorene(s, vs), fehlt = gesagtVon(s, "fehlt:"), jetzt = lage(s, v, vs);
     // Someone they were bound to was taken by the fog: they no longer remember who (fog = das Vergessene)
     // Not from people who came later and never met them, and outside the family only two have to be asked
     const weg = v.bonds.find((b) => {
@@ -314,7 +331,10 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
       (st.gehoert ??= []).push(`ring:${s.ring}`);
       z.push(rede(reihum(s, "ring", n, LAGE.ring)));
     } else if (nacht) z.push(`„${speak(s, c, v, "fog_fear", {}) ?? "Nicht so laut. Er hört zu."}“`);
-    else if (lost && rng.chance(0.35)) z.push(rede(rng.pick(VERGESSEN.befinden)));
+    else if (lost && fehlt < VERGESSEN.befinden.length && rng.chance(0.35)) {
+      (st.gehoert ??= []).push(`fehlt:${day(s)}`);
+      z.push(rede(reihum(s, "fehlt", fehlt, VERGESSEN.befinden)));
+    }
     else {
       const lines = v.voice.sampleLines;
       const neu = lines.findIndex((l, i) => i >= (st.saetze ?? 0) && !(st.gesagt ?? []).includes(i) && passtJetzt(s, c, v, l));

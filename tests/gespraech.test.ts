@@ -3,7 +3,7 @@ import { loadContent } from "../src/dorf/load.ts";
 import { newRun, phase } from "../src/game/run.ts";
 import { BALANCE } from "../src/game/balance.ts";
 import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
-import { abschied, verlustStimme, zuruf, faeden, pruefeFaeden, nachtRuf, gerufen, nichtDaheim, nachtZeichen, besuch, begegnung, chronik, geheimnisStand, geheimnisWege, reden, stand, themen } from "../src/game/gespraech.ts";
+import { abschied, duSagst, verlustStimme, zuruf, faeden, pruefeFaeden, nachtRuf, gerufen, nichtDaheim, nachtZeichen, besuch, begegnung, chronik, geheimnisStand, geheimnisWege, reden, stand, themen } from "../src/game/gespraech.ts";
 import TEXTE from "../content/dorf/gespraeche.json" with { type: "json" };
 
 const content = loadContent();
@@ -160,6 +160,22 @@ describe("Gespräche", () => {
     const gefragt = s.villagers.filter((x) => !x.lost && x.id !== AMBROS).filter((x) => reden(s, content, x.id, "befinden").zeilen[0]!.includes(vergessen));
     expect(gefragt.length).toBeLessThanOrEqual(1 + content.villagers.filter((v) => v.bonds.some((b) => b.to === bond.to && (b.kind === "family" || b.kind === "love"))).length);
     expect(chronik(s, content).find((e) => e.id === bond.to)!.name).toContain("▒");
+  });
+  it("a chosen topic reads as what the keeper says or does", () => {
+    expect(duSagst("Wie geht's dir?")).toBe("Du: Wie geht's dir?");
+    expect(duSagst("Nach der Glocke fragen")).toBe("Du fragst nach der Glocke.");
+    expect(duSagst("Fragen, woher das Mehl kommt")).toBe("Du fragst, woher das Mehl kommt.");
+  });
+  it("a denied confession is not asked for again until they trust you", () => {
+    const s = fresh(), v = content.villagers.find((x) => x.id === AMBROS)!;
+    s.secretsKnown = [`${AMBROS}#${v.standingLie!.protects}`];
+    trust(s, AMBROS, BALANCE.leute.beichteAb - 1);
+    reden(s, content, AMBROS, "nachbohren");
+    expect(reden(s, content, AMBROS, "vorhalten").kind).toBe("danger");
+    s.leute![AMBROS]!.heute = [];
+    expect(themen(s, content, AMBROS).find((t) => t.id === "vorhalten")!.offen).toBe(false);
+    trust(s, AMBROS, BALANCE.leute.beichteAb);
+    expect(themen(s, content, AMBROS).find((t) => t.id === "vorhalten")!.offen).toBe(true);
   });
   it("evening visits: at most one per day, only from people who like you", () => {
     const s = fresh();

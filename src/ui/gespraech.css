@@ -25,3 +25,5 @@ img.bildnis {width:24px; height:48px; image-rendering:pixelated; margin-bottom:-
 .gespraech > .card:first-of-type img.bildnis {width:32px; height:64px; margin-bottom:0}
 .belauscht {border-left:2px solid var(--fog);padding-left:8px;margin:6px 0}
 .belauscht p {margin:2px 0}
+/* The seal that closes the page sits in the corner: nothing to read or press under it */
+@media (min-width:800px) and (min-height:501px) {#panel .gespraech :is(.themen,.gespraech-verlauf) {padding-right:calc(var(--u) * 16)}}
