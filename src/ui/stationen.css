@@ -1,0 +1,36 @@
+/* Station screens: options that take one tap, compact lists. Loaded last, sizes on the pixel grid (--u) and type step (--t). */
+.knopfwahl {display:flex;flex-wrap:wrap;gap:calc(var(--u) * 1)}
+#panel .knopfwahl button {min-width:calc(var(--u) * 14);margin:0}
+#panel :is(.knopfwahl button,button.saat).an {border-image-source:url(/ui/grimoire/knopf-hover.png);color:var(--tinte-rot);font-weight:700}
+#panel .knopfwahl .icon,#panel .knopfwahl .icon.pix {width:calc(var(--u) * 16);height:calc(var(--u) * 16);--size:calc(var(--u) * 16);padding:0;border:0;background:none;display:block}
+#panel .knopfwahl button.an::after {content:none}
+.knopfwahl.verwischt {outline:var(--u) dashed var(--tinte-rot);outline-offset:var(--u)}
+.flamme {display:flex;align-items:center;gap:calc(var(--u) * 3);padding:calc(var(--u) * 2)}
+/* The hearth: three flames of the same width */
+.feuerstelle .knopfwahl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:calc(var(--u) * 260);margin:0 auto calc(var(--u) * 4)}
+.flamme {display:flex;flex-direction:column;justify-content:center}
+.feuerstelle .dim {text-align:center}
+
+/* The bench */
+#panel .step .loeffel {align-self:center}
+@container (min-width:700px) {
+  #panel .step .loeffel {display:none}
+  /* the note lies on one strip, its button beside it */
+  #panel .bench>.zettel {max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 calc(var(--u) * 6);align-items:center}
+  #panel .bench>.zettel button {grid-column:2;grid-row:1/span 2}
+  #panel .bench>.zettel p {margin-bottom:0}
+}
+@media (pointer:coarse) {.drag-handle {display:none}}
+#panel .brau-leiste {bottom:calc(var(--u) * -8);margin-bottom:calc(var(--u) * -8)}
+.gefaess {margin:calc(var(--u) * 3) 0}
+#panel .gefaess p {margin:0 0 calc(var(--u) * 2)}
+#panel .gefaess .knopfwahl button {padding:0 calc(var(--u) * 1);min-height:calc(var(--u) * 20)}
+.leiste-schritte {display:flex;flex-wrap:wrap;gap:calc(var(--u) * 1);min-width:0}
+#panel .brau-leiste .leiste-schritte button {flex:0 1 auto;min-width:0}
+/* The vessel stays in sight while the shelf scrolls */
+@media (min-width:800px) and (min-height:501px) {
+  @container (min-width:700px) {#panel .bench-controls>.bench-rechts {position:sticky;top:0;align-self:start;max-height:calc(100vh - var(--u) * 76);overflow:auto;scrollbar-width:thin}}
+}
+
+/* The kettle */
+.portionen {align-items:center}

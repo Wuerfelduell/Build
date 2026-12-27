@@ -31,6 +31,8 @@ export const BALANCE = {
     askerOpen: 3, askerBefore: 0.5,
     /** Same domain as the last request; belongs to the newest open ring; goes on with a chain; first request of a newcomer. */
     sameDomain: 0.5, newestRing: -0.8, chain: -1, newcomer: -1.2,
+    /** The village, or the asker, is afraid of what the request is about (gerede.ts). */
+    angst: -0.7,
   },
   /** Settlers wait in the fog and move in one per dawn, two while at least this many are waiting. The first of a ring comes at once. */
   settlersTwoFrom: 4,

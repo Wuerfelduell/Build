@@ -23,6 +23,7 @@ import { BALANCE } from "./balance.ts";
 import { zaehle } from "./statistik.ts";
 import { GRENZEN, plus } from "./umstand.ts";
 import { SECONDS_PER_MINUTE } from "./clock.ts";
+import { tat } from "./gerede.ts";
 import { advance, log, type Potion, type RunState } from "./run.ts";
 
 export type OrtId = string; // "beet:0", "beet:1", ..., "brunnen", "kraemer"
@@ -224,6 +225,7 @@ export function vertreiben(s: RunState, zungeId: number, potionId: number): { ok
   if (!s.knownEffects.includes(z.effect)) s.knownEffects.push(z.effect);
   s.achievements.push("zunge");
   zaehle(s, "tonguesDriven");
+  tat(s, null, "vertrieben", ({ beet: "beete", brunnen: "brunnen", kraemer: "kraemer", laterne: "laternen" } as const)[kind(z.ort)], 1);
   zaehle(s, "potionsUsed");
   const text = fill(T.zungen.vertrieben, texte);
   log(s, text, "win");

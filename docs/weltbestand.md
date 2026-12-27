@@ -60,7 +60,7 @@ Es gibt 64 Anliegen mit einem Weg (`journey` in `content/anliegen/*.json`). Alle
 | Verlassener Speicher am Feldrand | 0 | Einziges Ziel in Ring 0. | fest | `anliegen/field.json` → `korn-keimt-nach-innen` |
 | Verschlucktes Haus am Moorweg | 1 | Alle Fenster, keine Tür. Tisch für vier, kalte Suppe, Liste des alten Meisters. | fest | `anliegen/trade.json` → `die-liste-am-moorweg` |
 | Kate am Moor | 1 | Agnes' altes Haus, unter der Schwelle ein Kästchen, das zählt. | fest | `anliegen/dead.json` → `das-kaestchen-unter-der-schwelle` |
-| Grab der alten Hebamme am Kreuzweg | 1 | Nicht dasselbe wie das Kindergrab. | fest | `anliegen/dead.json` → `grab-der-hebamme` |
+| Grab der alten Hebamme am Kreuzweg | 1 | Kunigundes Mutter, die alte Hebamme. Nicht dasselbe wie das Kindergrab. | fest | `anliegen/dead.json` → `grab-der-hebamme` |
 | Holzschlag | 1 | Dort steht einer, der aussieht wie Jost. | fest | `anliegen/fog.json` → `der-andere-am-holzschlag` |
 | Zugenagelter Hasenhof | 1 | Leonhard hat die Tür vernagelt, von innen klopft es. | fest | `anliegen/house.json` → `die-zugenagelte-tuer` |
 | Erlenhof | 1 | Verlassener Hof der Geschwister Reiter. | fest | `anliegen/visitor.json` → `die-leine-am-erlenhof` |
@@ -139,7 +139,7 @@ Alle zwanzig sind **fest**. Fundstelle ist jeweils `content/dorf/bewohner/<Datei
 | Jost Imhof, 45 | Holzfäller | Zeichnet schlafend Wege durch den Nebel. Weiß, dass er nicht ganz derselbe ist, der in den Wald ging. | fest | `jost-imhof.json` |
 | Walburga Imhof, 38 | Bäuerin | Zweifelt, ob der Heimgekehrte ihr Mann ist. Legt jeden Morgen ein halbes Brot an den Nebelrand. | fest | `walburga-imhof.json` |
 | Kaspar Imhof, 12 | Ziegenhirte | Eine Ziege kommt trocken aus dem Regen. Sein Schatten bleibt manchmal stehen. | fest | `kaspar-imhof.json` |
-| Kunigunde Pfister, 29 | Bäckerin | Lässt nachts ein Brot ohne Salz im Ofen, morgens ist es weg. Fand einen Fingernagel im Mehl und backte weiter. | fest | `kunigunde-pfister.json` |
+| Kunigunde Pfister, 29 | Bäckerin | Lässt nachts ein Brot ohne Salz im Ofen, morgens ist es weg. Fand einen Fingernagel im Mehl und backte weiter. Ihre Mutter war die alte Hebamme. | fest | `kunigunde-pfister.json` |
 | Leonhard Eisele, 51 | Schmied | Schlägt jede Nacht einen Nagel in seine Schwelle. Nagelt Türen am Rand zu, einmal war noch jemand drin. | fest | `leonhard-eisele.json` |
 
 **Siedler, die mit den Ringen kommen**
@@ -239,7 +239,7 @@ Alle Wesen sind als Gegner **fest**, und jedes hat eine eigene Kampfregel (`docs
 | Taufname | Ambros' Taufname steht auf der zweiten Abschrift. Der Name selbst wird nie genannt. | fest | `src/game/gespraech.ts` (`taufname`), `docs/GESCHICHTE.md` |
 | „Gott“, „Herrgott“, „Teufel“, „Hölle“ | Nur als Redensart, etwa „Vergelt's dir Gott“. Keine Figur, kein Wirken. | angedeutet | `content/stimmen/`, `content/anliegen/mind.json` |
 | „Das andere Ufer“ | Wendelins Sprachfilter ersetzt „Gott“ durch „das andere Ufer“. Mehr steht dazu nirgends. | angedeutet | `content/dorf/bewohner/wendelin-faehr.json` (`replace`) |
-| Bildstöcke und Schreine | Bildstock am Rain, Bildstock der Schreiber, kleiner Schrein am Weg mit Zähnen und Haaren. Wem sie gelten, ist offen. | fest | `anliegen/dead.json` → `das-wachs-im-mund`, `anliegen/visitor.json` → `die-frau-aus-den-falten`, `content/wege/begegnungen.json` (`schrein-klein`) |
+| Bildstöcke und Schreine | Bildstock am Rain, Hirtenbild am Viehgatter, Bildstock der Schreiber, kleiner Schrein am Weg mit Zähnen und Haaren. Wem sie gelten, ist offen. | fest | `anliegen/dead.json` → `das-wachs-im-mund`, `anliegen/visitor.json` → `die-frau-aus-den-falten`, `content/wege/begegnungen.json` (`schrein-klein`) |
 | Geweihte Stoffe | Eigenschaft „Geweiht“ an acht Zutaten: Weihwasser, Weihrauch, Kerzenstumpf, Totenkerze, Holunder, Bernstein, Silberstaub, Glockenbronze. | fest | `src/magic/grammar/materials.ts`, `src/magic/grammar/tags.ts` |
 | Wer oder was sie geweiht hat | Wird nicht gesagt. | angedeutet | `src/magic/grammar/tags.ts` |
 | Opfergaben an den Nebel | Halbes Brot am Rand, kleines Brot im Ofen. Der Brauch geht mindestens auf Walburgas Großmutter zurück. | fest | `content/dorf/bewohner/walburga-imhof.json`, `content/dorf/bewohner/kunigunde-pfister.json` |
