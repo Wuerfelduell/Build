@@ -1,0 +1,26 @@
+/* ==========================================================================
+   Feinschliff (Dezember 2026): weniger Rahmen, weniger Zeilen, ein Blick genügt.
+   Wird als Letztes geladen. Betrifft Buch, HUD, Meldungen und Seiten über der Welt; die Stationen haben eigene Regeln.
+   ========================================================================== */
+
+/* the wax seal wears a drawn cross; a letter x this small ran together with its shadow */
+.close-button::before {content:"";width:calc(var(--u) * 7);height:calc(var(--u) * 7);background:#f6dcc4;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v1h-2zM5 0h2v1h-2zM0 1h3v1h-3zM4 1h3v1h-3zM1 2h5v1h-5zM2 3h3v1h-3zM1 4h5v1h-5zM0 5h3v1h-3zM4 5h3v1h-3zM0 6h2v1h-2zM5 6h2v1h-2z'/%3E%3C/svg%3E") center / 100% 100% no-repeat}
+.close-button {display:grid;place-items:center}
+
+/* the open book on a big screen: its tabs stand along the top edge with their names, so the page needs no second title */
+@media (min-width:800px) and (min-height:501px) {
+  #panel:not(.at-station) .book-tabs {position:static;flex-direction:row;gap:var(--u);margin:0;padding:calc(var(--u) * 5) calc(var(--u) * 22) 0 0;border-bottom:var(--u) solid rgba(43,29,20,.6)}
+  #panel:not(.at-station) .book-tabs button {flex:0 1 auto;width:auto;height:calc(var(--u) * 24);display:flex;align-items:center;gap:calc(var(--u) * 2);padding:0 calc(var(--u) * 3) 0 var(--u);
+    border-bottom-width:0;border-image-width:calc(var(--u) * 4) calc(var(--u) * 4) 0;font-size:calc(var(--t) * 6.5);color:var(--tinte-blass);transform:none}
+  #panel:not(.at-station) .book-tabs .tab-name {display:inline;font-size:inherit;letter-spacing:0;overflow:visible}
+  #panel:not(.at-station) .book-tabs kbd {position:static;font-size:calc(var(--t) * 4.5);opacity:.75}
+  #panel:not(.at-station) .book-tabs button.on {transform:none;height:calc(var(--u) * 28);margin-top:calc(var(--u) * -4);font-size:calc(var(--t) * 8.5);font-weight:600;color:var(--tinte)}
+  #panel:not(.at-station) .book-header {position:absolute;top:calc(var(--u) * 6);right:calc(var(--u) * 6);padding:0;z-index:3}
+  #panel:not(.at-station) .book-header::after,#panel:not(.at-station) .esc-hinweis,#panel:not(.at-station) .fenster-bild,#panel:not(.at-station) .fenster-titel {display:none}
+}
+
+@media (min-width:800px) and (max-width:1100px) {#panel:not(.at-station) .book-tabs kbd {display:none}}
+
+/* names in the talk's web of rumours: wide enough for a finger, however short the name */
+@media (pointer:coarse) {#panel .gerede-netz button.kopf {min-width:44px}}

@@ -311,6 +311,7 @@ export class App {
     // The screen's own heading moves into the window's head: one big title, nothing repeated below it.
     const kopf=screen.querySelector<HTMLElement>(":scope > .section-head h2, :scope > h2");
     this.titel.textContent=kopf?.textContent??"";
+    this.panel.setAttribute("aria-label",this.titel.textContent||"Bücher der Werkstatt");
     if(kopf){const sh=kopf.closest(".section-head");kopf.remove();if(sh&&!sh.textContent?.trim())sh.remove();}
     const proc:Record<string,string>={moerser:"proc:grind",feuerschale:"proc:burn",bottich:"proc:steep",destille:"proc:distil",eiskiste:"proc:freeze",grabkiste:"proc:bury",mondfenster:"proc:moonlight"};
     const bildKey=this.tab==="verarbeiten"?proc[this.station?.id??""]??"proc:grind":SCREEN_ART[this.tab];
