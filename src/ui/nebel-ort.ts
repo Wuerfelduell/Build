@@ -3,16 +3,15 @@
 import { handgriffeEnde } from "./garten.ts";
 import { chronikEnde } from "./neue-welt.ts";
 import { holzschnitt } from "./holzschnitt.ts";
-import { T, bannen, epilog, ortName, ortStatus, vertreiben, weiterspielen, type OrtId } from "../game/nebel.ts";
+import { T, bannen, epilog, ortStatus, vertreiben, weiterspielen, type OrtId } from "../game/nebel.ts";
 import type { Game } from "./app.ts";
 import { statistik } from "../game/statistik.ts";
 import { SEITEN, geschichteOf, waehleEnde } from "../game/geschichte.ts";
 import { NEBEL } from "../game/nebel-werte.ts";
 import { seiteMit } from "../game/kunst.ts";
-import { button, card, field, h, row, select } from "./dom.ts";
-import { potionLabel, type View } from "./views.ts";
-
-const chosen = new Map<string, string>();
+import { button, card, ding, h, mehrfach, row } from "./dom.ts";
+import { art } from "./icons.ts";
+import { potionReading, stapel, type View } from "./views.ts";
 
 /** A blocking tongue belongs on top of a station's screen; the quiet offer to set a ward goes below its own work. */
 export function nebelOrtTeile(v: View, ort: OrtId): { oben: HTMLElement | null; unten: HTMLElement | null } {
@@ -23,30 +22,22 @@ export function nebelOrtTeile(v: View, ort: OrtId): { oben: HTMLElement | null; 
 export function nebelOrt(v: View, ort: OrtId): HTMLElement | null {
   const s = v.g.s;
   const st = ortStatus(s, ort);
-  const pick = (key: string, list: typeof s.potions) => {
-    const sel = select("Fläschchen", key, list.map((p) => [String(p.id), potionLabel(s, p)] as const), chosen.get(key) ?? "", (x) => chosen.set(key, x));
-    chosen.set(key, sel.value);
-    return sel;
-  };
   if (st.zunge) {
     const z = st.zunge;
-    const sel = pick(`zunge-${ort}`, s.potions);
     return card(
-      h("div", "item-head", h("strong", "danger", `Nebel auf ${ortName(ort)}`)),
+      h("div", "item-head", h("strong", "danger", "Hier liegt Nebel")),
       h("p", "", st.hinweis),
-      h("p", "dim small", `Jede Nacht, die er bleibt, kommt der Nebel näher. Stärke mindestens ${z.potency}.`),
-      field("Womit vertreiben?", sel),
-      button("Ausprobieren", () => { const r = vertreiben(s, z.id, Number(sel.value)); v.changed(r.text, r.ok ? "win" : "danger"); }, { disabled: !s.potions.length, key: `vertreiben-${ort}` }),
+      h("p", "dim small", `Solange er hier liegt, geht nichts, und jede Nacht kommt er näher. Womit vertreiben? Stärke mindestens ${z.potency}.`),
+      s.potions.length ? h("div", "ding-liste", ...stapel(s.potions).map(({ p, n }) => ding(art("ves:" + p.exp.vessel, "flask"), p.name + mehrfach(n), potionReading(s, p),
+        button("Ausprobieren", () => { const r = vertreiben(s, z.id, p.id); v.changed(r.text, r.ok ? "win" : "danger"); }, { key: `vertreiben-${ort}-${p.id}` })))) : h("p", "small dim", "Du trägst kein Fläschchen. Brau eins an der Werkbank."),
     );
   }
   const wards = s.potions.filter((p) => seiteMit(p, NEBEL.bannWirkungen));
   if (!wards.length && !st.bann) return null;
-  const sel = pick(`bann-${ort}`, wards);
-  return card(
-    h("div", "item-head", h("strong", "", "Bannzeichen")),
-    st.bann ? h("p", "success", `Ein Bannzeichen hält hier noch ${st.bann} ${st.bann === 1 ? "Nacht" : "Nächte"}.`) : h("p", "dim small", "Ein bannendes Fläschchen hier hält den Nebel einige Nächte fern."),
-    wards.length ? row(sel, button("Setzen", () => { const r = bannen(s, ort, Number(sel.value)); v.changed(r.text, r.ok ? "win" : "danger"); }, { key: `bannen-${ort}` })) : null,
-  );
+  return h("div", "", h("h3", "", "Bannzeichen"),
+    st.bann ? h("p", "success small", `Ein Bannzeichen hält hier noch ${st.bann} ${st.bann === 1 ? "Nacht" : "Nächte"}.`) : h("p", "dim small", "Ein bannendes Fläschchen hier hält den Nebel einige Nächte fern."),
+    wards.length ? h("div", "ding-liste", ...stapel(wards).map(({ p, n }) => ding(art("ves:" + p.exp.vessel, "flask"), p.name + mehrfach(n), potionReading(s, p),
+      button("Setzen", () => { const r = bannen(s, ort, p.id); v.changed(r.text, r.ok ? "win" : "danger"); }, { key: `bannen-${ort}-${p.id}` })))) : null);
 }
 
 /** The epilogue after the fog border held (Seb: epilogue, then choose a new world or stay). Same look as the lost screen. */

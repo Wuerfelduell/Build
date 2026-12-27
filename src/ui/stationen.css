@@ -34,3 +34,59 @@
 
 /* The kettle */
 .portionen {align-items:center}
+
+/* Things in a list: one line each, two or three beside each other where there is room */
+.ding-liste {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(var(--t) * 150)),1fr));gap:0 calc(var(--u) * 8)}
+.ding {display:flex;align-items:center;gap:calc(var(--u) * 3);min-width:0;padding:calc(var(--u) * 1.5) 0;border-bottom:var(--u) dotted rgba(60,40,15,.3)}
+#panel .ding .icon,#panel .ding .icon.pix {width:calc(var(--u) * 20);height:calc(var(--u) * 20);--size:calc(var(--u) * 20);padding:0;border:0;background:none;flex:none}
+.ding-text {flex:1 1 0;min-width:0;line-height:1.2;hyphens:auto;overflow-wrap:break-word}
+.ding-text>* {display:block}
+#panel .ding-text strong {font-weight:600;font-size:calc(var(--t) * 6.5)}
+.ding-knoepfe {display:flex;gap:calc(var(--u) * 1);flex:none}
+#panel .ding-knoepfe button {margin:0}
+.fertig-zeile {display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u) * 2) calc(var(--u) * 6);margin-top:calc(var(--u) * 3)}
+.fertig {display:inline-flex;align-items:center;gap:calc(var(--u) * 2)}
+#panel .fertig .icon,#panel .fertig .icon.pix {width:calc(var(--u) * 16);height:calc(var(--u) * 16);--size:calc(var(--u) * 16);padding:0;border:0;background:none}
+.sammel-kopf {align-items:center;margin-bottom:calc(var(--u) * 3)}
+.bestellung p {margin:calc(var(--u) * 1) 0 0}
+/* A thing to tap: picture on the left, its words under each other */
+#panel button.saat {display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;gap:0 calc(var(--u) * 3);line-height:1.2}
+#panel button.saat>* {grid-column:2;min-width:0;hyphens:auto;overflow-wrap:break-word}
+#panel button.saat>.icon:first-child {grid-column:1;grid-row:1/span 4;align-self:center}
+@media (max-width:799px) {#panel.at-station .fenster-titel {font-size:calc(var(--t) * 9)}}
+#panel .bau-liste .bau-bild {width:calc(var(--u) * 24);height:calc(var(--u) * 24)}
+.lehrbuch-ende {margin-top:calc(var(--u) * 6)}
+.lehrbuch-ende .row {align-items:center}
+/* An empty place on the shelf */
+.reife-platz.leer {justify-content:flex-start;padding:0;border:0;opacity:1;min-height:calc(var(--u) * 24)}
+#panel .reife-platz.leer button {width:100%;height:100%;max-height:calc(var(--u) * 80);border-image:none;border:var(--u) dashed rgba(60,40,15,.4);color:var(--tinte-blass)}
+#panel .reife-platz.leer.ziel button {border-color:var(--tinte-rot);color:var(--tinte-rot)}
+#panel .lamp-fuels {margin:0}
+/* The Lehrbuch: written lines on a page, two columns where there is room */
+.lehr-zeilen {columns:calc(var(--t) * 150) 2;column-gap:calc(var(--u) * 12)}
+.lehr-zeile {break-inside:avoid;padding:calc(var(--u) * 3) 0;border-bottom:var(--u) dotted rgba(60,40,15,.3)}
+#panel .lehr-zeile p {margin:0;font-family:var(--hand);font-size:calc(var(--t) * 7)}
+/* Upright phones: a place on the shelf is one line with its buttons on the right */
+@media (max-width:500px) {
+  .reife-reihe {grid-template-columns:1fr}
+  .reife-platz:not(.leer) {display:grid;grid-template-columns:minmax(0,1fr) calc(var(--u) * 52);column-gap:calc(var(--u) * 6);align-items:center}
+  .reife-platz:not(.leer)>* {grid-column:1}
+  .reife-platz:not(.leer)>.row {grid-column:2;grid-row:1/span 6;margin:0}
+}
+/* Lamp posts: the goal on one strip */
+.lampen-ziel {display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u) * 3) calc(var(--u) * 8)}
+.lampen-ziel>div:last-child {flex:1 1 calc(var(--t) * 120);min-width:0}
+#panel .lampen-ziel p {margin:0 0 calc(var(--u) * 1)}
+.lampen-ziel .lamp-progress {margin:0;flex:none}
+#panel .front {margin:0}
+/* Recipes: a strip above the ingredients, the book below */
+.rezept-leiste {display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u) * 1) calc(var(--u) * 2);margin-bottom:calc(var(--u) * 3)}
+#panel .rezept-leiste button {margin:0}
+.bench-links {min-width:0;align-self:start}
+@container (min-width:700px) {.bench-controls>.bench-links {grid-column:1}}
+#panel .recipe-name {width:100%;box-sizing:border-box;padding:0;font-weight:600;background:none;border-radius:0;border-bottom:var(--u) dashed rgba(60,40,15,.35)}
+
+/* Phone landscape: four places a row, so a bottle's name keeps its words whole */
+@media (max-height:500px) and (min-width:700px) {
+  .reife-reihe {grid-template-columns:repeat(4,1fr)}
+}

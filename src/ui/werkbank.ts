@@ -4,11 +4,11 @@ import { unlocked } from "../game/knowledge-general.ts";
 import { conditions, phase, matName, FORM_NAME } from "../game/run.ts";
 import { freieProben } from "../game/kunst.ts";
 import { have, unkey } from "../game/verarbeiten.ts";
-import { button, card, empty, h, heading, knopfwahl, row } from "./dom.ts";
+import { button, ding, empty, h, heading, knopfwahl, mehrfach, row } from "./dom.ts";
 import { icon, art } from "./icons.ts";
-import { potionReading, type View } from "./views.ts";
-import { recipeBook } from "./rezeptbuch.ts";
-import { imBuch, noteRecipe } from "../game/rezepte.ts";
+import { potionReading, stapel, type View } from "./views.ts";
+import { recipeBook, rezeptLeiste } from "./rezeptbuch.ts";
+import { imBuch, noteRecipe, type Recipe } from "../game/rezepte.ts";
 import { braue, erwarte, type Befund } from "../game/entdeckung.ts";
 import { abweichungsListe, erwartungsLeiste, insKodex, theorieText } from "./entdeckung.ts";
 import { passt, zettelAktiv, zettelText } from "../game/einstieg.ts";
@@ -28,7 +28,7 @@ export class Bench {
     return h("section", "stores feuerstelle", h("h2", "", "Feuerstelle"), flame, 
       knopfwahl("Flamme", "heat", (["none","low","high"] as const).map(x => [x, HEAT_NAME[x]]), this.heat, value => { this.heat = value as Heat; v.refresh(); },
         x => h("span", "flamme", art("heat:" + x, "flask"), HEAT_NAME[x as Heat])),
-      h("p", "dim", "So wird an der Werkbank gebraut, bis du es hier änderst. Legst du dort ein Rezept auf, stellt sich die Flamme von selbst ein."));
+      h("p", "dim", "So brennt es unter jedem Gebräu, bis du es änderst. Ein Rezept stellt die Flamme von selbst ein."));
   }
   probe = false;
   last: Befund | null = null;
@@ -150,9 +150,10 @@ export class Bench {
       ganz ? h("label", "check", probe, freieProben(s) ? "nur eine Probe (heute noch frei: kostet keine Zutaten)" : "nur eine Probe") : "",
       lack ? h("p","danger","Dafür reicht dein Vorrat nicht.") : document.createTextNode(""),
       row(brew, button("Leeren", () => { this.steps=[]; v.refresh(); }, {disabled: !this.steps.length, key:"clear"}), h("span","dim small",PHASE_LABEL[phase(s)])));
+    const auflegen = (r: Recipe) => { this.steps = r.steps.map(st => ({ ...st })); this.vessel = r.vessel; this.heat = r.heat; this.probe = false; v.refresh(); };
     // The finding sits where the keeper is looking: above the empty vessel, below it once the next mix is begun
     const rechts = h("div", "bench-rechts", vessel);
-    const controls = h("fieldset", "bench-controls", h("legend", "sr-only", "Brauen"), h("h3", "", "Zutaten"), ingredients, rechts);
+    const controls = h("fieldset", "bench-controls", h("legend", "sr-only", "Brauen"), h("h3", "", "Zutaten"), h("div", "bench-links", enabled ? rezeptLeiste(v, auflegen) : null, ingredients), rechts);
     controls.disabled = !enabled;
     // The old master's note (einstieg.ts): lays its ingredients out in order, one spoon each; the amounts are the puzzle
     const z = note;
@@ -187,11 +188,8 @@ export class Bench {
             : ganz && r.potion && s.potions.some(p => p.id === r.potion!.id) ? button("Ins Rezeptbuch", () => { const n = noteRecipe(s, r.potion!.id); v.changed(n.text, n.ok ? "win" : "info"); }, { key: "note-recipe" }) : null)));
       }
     }
-    if (enabled && (ganz || s.recipes.length)) root.append(recipeBook(v, r => {
-      this.steps = r.steps.map(st => ({ ...st })); this.vessel = r.vessel; this.heat = r.heat; this.probe = false;
-      v.changed(`${r.name} liegt auf der Werkbank.`);
-    }));
-    if (ganz || s.potions.length) root.append(h("h3","","Fläschchen ("+s.potions.length+")"), s.potions.length ? h("div","bottle-strip", ...s.potions.map(p=>card(icon("flask"), h("strong","",p.name), h("span","dim small", FORM_NAME[p.form] ?? p.form), h("p","",potionReading(s,p))))) : empty("Noch kein Fläschchen abgefüllt."));
+    if (enabled && (ganz || s.recipes.length)) root.append(recipeBook(v));
+    if (ganz || s.potions.length) root.append(h("h3","","Fläschchen ("+s.potions.length+")"), s.potions.length ? h("div","ding-liste", ...stapel(s.potions).map(({ p, n }) => ding(art("ves:" + p.exp.vessel, "flask"), p.name + mehrfach(n), `${FORM_NAME[p.form] ?? p.form} · ${potionReading(s,p)}`))) : empty("Noch kein Fläschchen abgefüllt."));
     if (leiste) root.append(leiste);
     return root;
   }

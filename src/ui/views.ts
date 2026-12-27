@@ -21,3 +21,13 @@ function wirkungText(s: RunState, p: Potion) {
 }
 export const potionLabel = (s: RunState, p: Potion) => `${p.name} · ${FORM_NAME[p.form] ?? p.form} · ${potionReading(s, p)}`;
 export const potionOptions = (s: RunState): Option[] => s.potions.map(p => [String(p.id), potionLabel(s, p)]);
+
+/** Bottles that are alike in every way (a kettle's batch) as one entry, in the order of the first. */
+export function stapel(list: readonly Potion[]): { p: Potion; n: number }[] {
+  const m = new Map<string, { p: Potion; n: number }>();
+  for (const p of list) {
+    const k = JSON.stringify([p.exp.steps, p.exp.vessel, p.exp.heat, p.effect, p.potency, p.form, p.sign, p.reife ?? 0, p.zweit ?? null, p.ton ?? null]), da = m.get(k);
+    if (da) da.n++; else m.set(k, { p, n: 1 });
+  }
+  return [...m.values()];
+}
