@@ -8,6 +8,7 @@ import {
   type GeredeKarte,
 } from "../game/gerede.ts";
 import type { Antwort } from "../game/gespraech.ts";
+import { ortZumGerede, stattName } from "../game/staetten.ts";
 import { phase, villagerOf, type RunState } from "../game/run.ts";
 import { EFFECTS } from "../magic/index.ts";
 import { button, card, empty, field, h, row, select } from "./dom.ts";
@@ -98,6 +99,7 @@ export function geredeSeite(v: View): HTMLElement {
     b.setAttribute("aria-pressed", String(x === k));
     return b;
   }));
+  const ort = k.runde ? ortZumGerede(s, k.t) : null;
   const T = themaText(k.t), n = k.runde ? Object.keys(k.runde.glaube).length : 0, alle = s.villagers.filter((x) => !x.lost).length;
   return h("div", "gerede", wahl, card(
     h("h3", "", k.name),
@@ -106,6 +108,7 @@ export function geredeSeite(v: View): HTMLElement {
     k.runde ? h("p", "small dim", `${n} von ${alle} Leuten reden davon, seit ${k.tage ? `${k.tage} ${k.tage === 1 ? "Tag" : "Tagen"}` : "heute"}.`) : null,
     k.wirkt ? h("p", "small " + (k.stufe < 0 ? "danger" : "hilft"), k.wirkt) : k.brauch ? null : h("p", "small dim", "Noch glauben es zu wenige. Es hat keine Folgen."),
     k.brauch ? h("p", "small brauch", `✦ Brauch: ${T.brauch.name}. ${T.brauch.text}`) : k.stufe === 2 ? h("p", "small hilft", `Alle glauben daran. Hält es noch ${W.brauchNaechte - k.reif === 1 ? "eine Nacht" : `${W.brauchNaechte - k.reif} Nächte`}, wird ein Brauch daraus, der bleibt.`) : null),
+  ort ? h("p", "small hilft", ort.bekannt ? `Etwas davon kommt aus dem Nebel. ${stattName(ort.id)} ist noch nicht in Ordnung. Bringst du es zu Ende, macht das hier Mut.` : `Etwas davon kommt aus dem Nebel. Solange davon geredet wird, führt ein Wegweiser am Weg am ehesten dorthin, und auf dem Brett steht ein Name.`) : null,
   k.runde ? netz(v, k) : null, k.runde ? wer(v, k) : null,
   h("p", "small dim", `Jeder erzählt es abends einem weiter: dem Vertrautesten, der es noch nicht so sieht. Angst und Mut heben sich auf. Auch was du tust, zählt: Wem du beim Brunnen hilfst, der redet anders über den Brunnen. Nach ${W.haelt} Tagen ist jedes Gerede vergessen.`));
 }

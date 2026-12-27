@@ -4,6 +4,7 @@ import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, HEAT_LABEL, MOON_LABEL, PHASE_LA
 import { HIDDEN_TAGS, LAW_TAGS } from "../magic/grammar/tags.ts";
 import { angepinnt, ideasFrom, type Fact, type Theory, type TheoryIdea } from "../game/knowledge.ts";
 import { abweichungen, gesetzeImRing, pruefversuch, raetsel, type Pruefversuch } from "../game/entdeckung.ts";
+import { gehoert } from "../game/gehoert.ts";
 import { GESETZFORMEN, ausgefuellt, gesetzText, gesetzZitat, gesetzform, type Luecke } from "../game/gesetzformen.ts";
 import { abweichungsListe, insKodex, sinnBild, theorieText, versuchText } from "./entdeckung.ts";
 import { addTheory, matName, theoryStatus, type RunState, type TheoryInput, removeTheory } from "../game/run.ts";
@@ -178,7 +179,14 @@ export class Notebook {
           offen && !p ? button("Wie prüfe ich das?",()=>{this.proben.set(t.id,{facts:s.facts.length,p:pruefversuch(s,t)});v.refresh();},{key:"probe-"+t.id,cls:"quiet small",title:"Sucht einen Versuch, der wahr und falsch unterscheiden kann. Was dabei herauskommt, siehst du erst beim Brauen."}) : null,
           button("Streichen",()=>{if(removeTheory(s,t.id))v.changed("Theorie gestrichen.","info");},{key:"strike-"+t.id,cls:"quiet small",title:"Aus dem Notizbuch streichen (der Kodex bleibt)"})));
     });
-    return h("div","page-inner",h("h3","","Theorien ("+s.theories.length+")"), this.builder(v), ...items, !items.length?empty("Noch keine Theorien. Schreib eine Vermutung auf."):null);
+    return h("div","page-inner",h("h3","","Theorien ("+s.theories.length+")"), this.builder(v), this.gesagt(v), ...items, !items.length?empty("Noch keine Theorien. Schreib eine Vermutung auf."):null);
+  }
+  /** Laws somebody has told: true, but the codex wants proof. One tap makes a theory of them. */
+  private gesagt(v: View) {
+    const s = v.g.s, da = gehoert(s);
+    return da.length ? h("section","gehoert",h("h4","","Gehört, nicht bewiesen"),h("p","small dim","Wer dir das gesagt hat, hat nicht gelogen. In den Kodex kommt es erst, wenn deine Versuche es zeigen."),
+      ...da.map(x=>card(h("p","theory-text",`„${x.text}“`),h("p","small dim",x.von+"."),
+        x.idee?row(button("Als Theorie anpinnen",()=>{addTheory(s,x.idee!);v.changed("Als Theorie angepinnt. Frag dort, wie du sie prüfst.","info");},{cls:"quiet small",key:"gehoert-"+x.law})):null))) : null;
   }
   private builder(v: View) {
     const s=v.g.s, d=this.draft;
