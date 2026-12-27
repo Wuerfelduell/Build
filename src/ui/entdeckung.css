@@ -34,6 +34,8 @@
 .kodex-ring {margin-bottom:calc(var(--u) * 6)}
 #panel .kodex-ring h4 {margin:0 0 calc(var(--u) * 2)}
 #panel .kodex-ring.ganz h4 {color:var(--tinte-gruen)}
+.ahnungen {list-style:none;margin:calc(var(--u) * 2) 0 0;padding:0}
+#panel .ahnungen li {color:var(--tinte-blau)}
 .gesetz-marken {display:flex;gap:calc(var(--u) * 2)}
 .gesetz-marken i {width:calc(var(--u) * 8);height:calc(var(--u) * 4);box-shadow:inset 0 0 0 var(--u) var(--tinte)}
 .gesetz-marken i.voll {background:var(--messing)}

@@ -3,6 +3,8 @@ import { loadContent } from "../src/dorf/load.ts";
 import { abweichungen, erwarte, gegenprobe, grundText, raetsel, schreibeGesetz, vergleichspaar, vermutungen } from "../src/game/entdeckung.ts";
 import { theorieFuer, theoryKey, type Fact } from "../src/game/knowledge.ts";
 import { ideasFrom, unterschied } from "../src/game/vermuten.ts";
+import { ahnungText, ahnungen, nieProbiert } from "../src/game/ahnung.ts";
+import { CHANNELS, CHANNEL_LABEL, TEMPLATES } from "../src/magic/index.ts";
 import { addTheory, conditions, newRun, theoryStatus } from "../src/game/run.ts";
 import { generateCheckedWorld, generateSolvableWorld } from "../src/magic/solver/identify.ts";
 import { braueFrei, pruefeGesetze } from "../tools/gesetze.ts";
@@ -111,4 +113,19 @@ describe("discovery", () => {
     if (r.status === "widerlegt") expect(grundText(r.grund!)).toMatch(/^Dann /);
     else expect(r.status).toBe("ungeprüft"); // the sense sleeps at both hours
   });
+
+  it("hunches come with findings, name no sense, and end with the law; what was never tried is listed", () => {
+    for (const t of Object.keys(TEMPLATES)) expect(ahnungText({ template: t })).not.toBe(ahnungText({ template: "?" }));
+    for (const c of CHANNELS) if (c !== "MOTION" && c !== "SHADOW") for (const t of Object.keys(TEMPLATES)) expect(ahnungText({ template: t })).not.toContain(CHANNEL_LABEL[c]);
+    const { world } = generateSolvableWorld("GESETZ-1");
+    const s = newRun(world.seed, content, { world });
+    expect(ahnungen(s, 0)).toEqual([]);
+    expect(nieProbiert(s).umstaende).toContain("in der Nacht");
+    const mats = world.materials.filter((m) => m.ring === 0);
+    for (const phase of ["day", "night"] as const) for (const m of mats) for (const dose of [1, 2, 3] as const) braueFrei(s, { ...plain, steps: [{ material: m.id, dose, process: "none" }], phase });
+    expect(nieProbiert(s).umstaende).not.toContain("in der Nacht");
+    expect(ahnungen(s, 0).length).toBeGreaterThan(0);
+    s.codex = world.laws.filter((l) => l.ring === 0).map((l) => l.id);
+    expect(ahnungen(s, 0)).toEqual([]);
+  }, 30_000);
 });

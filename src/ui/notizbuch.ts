@@ -5,7 +5,7 @@ import { LAW_TAGS } from "../magic/grammar/tags.ts";
 import { angepinnt, type Fact, type Theory, type TheoryIdea } from "../game/knowledge.ts";
 import { abweichungen, einzeln, gegenprobe, gesetzeImRing, grundText, pruefversuch, raetsel, stundengesetze as stundenGesetze, vergleichspaar, vermutungen, type Pruefversuch, type Raetsel } from "../game/entdeckung.ts";
 import { GESETZFORMEN, ausgefuellt, gesetzText, gesetzZitat, gesetzform, seitenText, werteText, type Luecke } from "../game/gesetzformen.ts";
-import { abweichungsListe, insKodex, sinnBild, theorieText, versuchText } from "./entdeckung.ts";
+import { abweichungsListe, ahnungsListe, insKodex, nieProbiertText, sinnBild, theorieText, versuchText } from "./entdeckung.ts";
 import { unterschied } from "../game/vermuten.ts";
 import { addTheory, matName, theoryStatus, type RunState, type TheoryInput, removeTheory } from "../game/run.ts";
 import { istNeu, notizSeiten, type NotizSeite } from "../game/einfuehrung.ts";
@@ -67,6 +67,7 @@ export class Notebook {
       r.gemeinsam.length ? h("p", "small", `Gemeinsam ist ihnen: ${r.gemeinsam.map((g, i) => (i === 0 && r.immer ? `${g} (bisher jedes Mal)` : g)).join(", ")}`)
         : r.teil ? h("p", "small", `Nicht alle haben dasselbe gemeinsam, vielleicht steckt mehr als eine Ursache dahinter. Aber bei Versuch ${r.teil.facts.map(nr).join(", ")}: ${r.teil.was}.`)
         : h("p", "small dim", viele ? "Nichts Auffälliges verbindet sie. Vielleicht steckt mehr als eine Ursache dahinter." : "Ein einzelner Befund. Wiederhol ihn und ändere dabei nur eine Sache."),
+      r.nie ? h("p", "small", `${r.nie.charAt(0).toUpperCase() + r.nie.slice(1)} ist das dagegen noch nie passiert.`) : null,
       probe ? h("p", "small", `Zum Vergleich fehlt noch: ${versuchText(s, probe)}`) : null,
       row(paar ? button(`Versuch ${nr(paar[0].id)} und ${nr(paar[1].id)} vergleichen`, () => { this.selected = [paar[0].id, paar[1].id]; this.page = "befunde"; v.refresh(); document.querySelector("#panel .notebook-comparison")?.scrollIntoView({ block: "start" }); }, { cls: "small", key: "paar-" + r.key, title: "Diese beiden unterscheiden sich in nur einer Sache." })
           : probe && this.onPlan ? button("Auf die Werkbank legen", () => this.onPlan!(probe), { cls: "small", key: "gegenprobe-" + r.key }) : null,
@@ -94,7 +95,7 @@ export class Notebook {
       return h("li", "", h("strong", "", matName(s, id)), h("span", "small dim", ` · in ${tries.length} ${tries.length === 1 ? "Versuch" : "Versuchen"}`),
         h("p", alone ? "" : "dim small", alone ? `Allein (${alone.exp.steps[0]!.dose} Löffel, ${PHASE_LABEL[alone.exp.cond.phase]}): ${describeObservation(alone.obs)}` : "Noch nie allein gebraut."));
     });
-    return h("div", "overview", ...raetselTeil,
+    return h("div", "overview", ...raetselTeil, istNeu(s) ? null : nieProbiertText(s),
       h("h3", "", "Zeichen"), signRows.length ? h("ul", "overview-list", ...signRows) : empty("Noch kein Gebräu trug ein Zeichen."),
       h("h3", "", "Zutaten"), matRows.length ? h("ul", "overview-list", ...matRows) : null,
       nieGebraut.length ? h("p", "small dim", `Noch nie gebraut: ${nieGebraut.map((id) => matName(s, id)).join(", ")}. Eine Zutat allein zeigt am klarsten, was sie mitbringt.`) : matRows.length ? null : empty("Noch keine Zutaten."));
@@ -280,7 +281,7 @@ export class Notebook {
         const da = gesetzeImRing(s,r), hab = gesetze.filter(l=>l.ring===r);
         const marken = h("span","gesetz-marken",...da.map((_,i)=>h("i",i<hab.length?"voll":"")));
         return h("section","kodex-ring"+(hab.length===da.length?" ganz":""),h("h4","",`Ring ${r}: ${hab.length} von ${da.length} Gesetzen`),marken,
-          ...hab.map(l=>h("article","law",h("span","stamp status-bewiesen","Bewiesen"),h("p","",gesetzText(l,s.world)))));
+          ...hab.map(l=>h("article","law",h("span","stamp status-bewiesen","Bewiesen"),h("p","",gesetzText(l,s.world)))), ahnungsListe(s,r));
       }),
       achsen.size ? h("h4","","Die Namen dahinter") : null,
       achsen.size ? h("ul","overview-list",...[...achsen].map(i=>s.world.axes[i]!).filter(a=>a.channel).map(a=>h("li","",h("strong","",a.poles[1]),` ist ${CHANNEL_WORDS[a.channel!].posWord}, `,h("strong","",a.poles[0]),` ist ${CHANNEL_WORDS[a.channel!].negWord} `,h("span","small dim",`(${CHANNEL_LABEL[a.channel!]})`)))) : null,

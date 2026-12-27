@@ -6,10 +6,11 @@
 // is wrong wherever an unknown law acts, and that deviation is the clue. Writing the right law into the codex makes
 // the expectation right and the deviations explain themselves.
 import {
-  CHANNEL_LABEL, CHANNEL_WORDS, HEAT_LABEL, MOON_LABEL, PHASES, PHASE_LABEL, PROCESSES_BY_RING, PROCESS_LABEL, TAG_LABEL, TUNING, WEATHER_LABEL,
+  CHANNEL_LABEL, CHANNEL_WORDS, HEAT_LABEL, MOON_LABEL, PHASES, PHASE_LABEL, PHASE_WANN, PROCESSES_BY_RING, PROCESS_LABEL, TAG_LABEL, TUNING, WEATHER_LABEL,
   binOf, observe, stream, obsKey, vesselById, type Channel, type Experiment, type Heat, type Law, type Material, type Observation, type Process, type Reading, type Step, type World,
 } from "../magic/index.ts";
 import { HIDDEN_TAGS, LAW_TAGS } from "../magic/grammar/tags.ts";
+import { imGefaess } from "../magic/grammar/vessels.ts";
 import { BALANCE } from "./balance.ts";
 import { prepareBrewer } from "../magic/engine/brew.ts";
 import { MASKS } from "../magic/grammar/channels.ts";
@@ -236,7 +237,7 @@ export function abweichungen(s: RunState, f: Fact): readonly Abweichung[] {
   return a;
 }
 /** Senses that something in this brew stirs, whether or not they showed in the end. */
-function imSpiel(s: RunState, f: Fact): readonly Channel[] {
+export function sinneImSpiel(s: RunState, f: Fact): readonly Channel[] {
   abweichungen(s, f);
   return modellOf(s).spiel.get(f.id) ?? [];
 }
@@ -249,6 +250,8 @@ export type Raetsel = {
   readonly gemeinsam: readonly string[];
   /** Nothing joins all of them, but this joins some: probably more than one cause. */
   readonly teil: { readonly was: string; readonly facts: readonly number[] } | null;
+  /** An hour or vessel in which this sense always behaved, while everywhere else it did not. */
+  readonly nie: string | null;
   /** The first thing they share never went without the deviation so far. */
   readonly immer: boolean;
 };
@@ -270,7 +273,7 @@ function umstaende(s: RunState, f: Fact): string[] {
   if (e.steps.length > 2) out.push("mehr als zwei Zutaten");
   const stark = f.obs.readings.filter((r) => lesbar(r) && r.bin === 2);
   for (const r of stark) out.push(sinnStark(r.channel, r.sign));
-  for (const c of imSpiel(s, f)) out.push(sinnDabei(c));
+  for (const c of sinneImSpiel(s, f)) out.push(sinnDabei(c));
   return [...new Set(out)];
 }
 const sinnDabei = (c: Channel) => `${CHANNEL_LABEL[c]} spielt mit`;
@@ -299,6 +302,17 @@ export function raetsel(s: RunState): Raetsel[] {
       .filter((x) => x.n >= 2 && x.quote >= Math.min(1, grund * 1.5) && anteil.get(x.u)! < s.facts.length * 0.8)
       .sort((x, y) => y.n - x.n || y.quote - x.quote);
   };
+  /** Where the sense takes part and never went wrong. Says most when the puzzle has no circumstance of its own ("only by day"). */
+  const niemals = (ids: readonly number[], c: Channel): string | null => {
+    const dabei = s.facts.filter((f) => sinneImSpiel(s, f).includes(c)), odd = new Set(ids);
+    const orte: [string, (f: Fact) => boolean][] = [...PHASES.map((p): [string, (f: Fact) => boolean] => [PHASE_WANN[p], (f) => f.exp.cond.phase === p]),
+      ...s.vessels.map((v): [string, (f: Fact) => boolean] => [imGefaess(vesselById(v).name), (f) => f.exp.vessel === v])];
+    for (const [name, hier] of orte) {
+      const da = dabei.filter(hier), sonst = dabei.filter((f) => !hier(f));
+      if (da.length >= 2 && sonst.length >= 2 && da.every((f) => !odd.has(f.id)) && sonst.every((f) => odd.has(f.id))) return name;
+    }
+    return null;
+  };
   const mach = (key: string, titel: string, ids: readonly number[], c: Channel | null): Raetsel => {
     const v = ids.length < 2 ? [] : verbindet(ids, c), alle = v.filter((x) => x.n === ids.length);
     // A shared ingredient already says its traits, a strong sense that it plays a part
@@ -312,6 +326,7 @@ export function raetsel(s: RunState): Raetsel[] {
     return {
       key, titel, facts: ids, gemeinsam: gemeinsam.map((x) => x.u),
       teil: best ? { was: best.u, facts: ids.filter((i) => um.get(i)!.includes(best.u)) } : null,
+      nie: c && ids.length > 1 ? niemals(ids, c) : null,
       immer: gemeinsam[0]?.quote === 1,
     };
   };
