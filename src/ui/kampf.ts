@@ -443,6 +443,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     const tags=[attacks.some(a=>a.unparryable)?"⚠ nicht parierbar, ausweichen!":"",attacks.some(a=>a.kind==="echo")?"die Echos schlagen mit":""].filter(Boolean).join(" · ");
     const ring=h("div","ring"),core=h("div","ring-core"),label=h("div","ring-label","");
     const ziel=h("div","ring ring-ziel");
+    ring.style.opacity="0";
     const ringWrap=h("div","ring-wrap",label,ziel,ring,core);
     const fenster=fensterMult(f);
     if(fenster>1)ringWrap.classList.add("gewappnet");
@@ -450,9 +451,10 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     const parry=button("Parieren",()=>{},{cls:"defense-button"});parry.append(h("kbd","",TASTE.parade));
     const dodge=button("Ausweichen",()=>{},{cls:"defense-button"});dodge.append(h("kbd","",TASTE.schlag));
     sofort(parry,()=>press("parry"));sofort(dodge,()=>press("dodge"));
-    const result=h("p","defense-result","");
-    display(h("h3","ansage",titel),...(tags?[h("p","ansage-tags",tags)]:[]),pips,ringWrap,result,
-      ...(kennt?[]:[h("p","dim small","Ausweichen geht leichter. Parieren gibt Sammlung und einen Konter, alles pariert einen Gegenschlag.")]),row(dodge,parry));
+    // Before the first blow of the first fights, the line for the result says how to answer it
+    const result=h("p","defense-result"+(kennt?"":" anleitung"),kennt?"":"Drück, wenn der rote Ring den Kreis berührt. Ausweichen geht leichter, Parieren gibt Sammlung und einen Konter.");
+    display(h("h3","ansage",titel),...(tags?[h("p","ansage-tags",tags)]:[]),pips,ringWrap,result,row(dodge,parry));
+    if(!kennt)result.style.minHeight=result.offsetHeight+"px"; // the buttons stay put when the word is shorter
     focus(root);
     // Timeline: each ring appears after the previous impact (gap), then closes over its lead
     const start=uhr(true)+KAMPF.telegraph[f.round>2?1:0];
@@ -500,7 +502,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     function press(kind:"parry"|"dodge"){
       if(closed)return;
       const now=uhr();
-      if(now-verpasst<KAMPF.nachDruck){verpasst=-1e9;result.textContent="Zu spät";gedrueckt=now;verfehlt.ohne--;verfehlt.spaet++;return;}
+      if(now-verpasst<KAMPF.nachDruck){verpasst=-1e9;result.className="defense-result danger";result.textContent="Zu spät";gedrueckt=now;verfehlt.ohne--;verfehlt.spaet++;return;}
       if(cur>=attacks.length)return;
       const p=plan[cur]!,offset=now-p.impact;
       if(p.frueh||now<p.appear||offset< -KAMPF.earlyLimit||now-gedrueckt<KAMPF.prellen)return; // zählt noch nicht
@@ -520,7 +522,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
       const now=uhr(),p=plan[cur]!,a=attacks[cur]!;
       if(now<p.appear){ring.style.opacity="0";label.textContent=cur?"":"…";}
       else{
-        if(shown!==cur){shown=cur;ringWrap.classList.toggle("schwer",a.unparryable);ringWrap.classList.toggle("echo",a.kind==="echo");ringWrap.classList.toggle("verkehrt",!!a.verkehrt);ringWrap.classList.remove("attempted");parry.classList.toggle("geht-nicht",a.unparryable);if(a.kind!=="echo"){stelle("angriff_01",a.lead);setTimeout(()=>{if(!closed&&shown===cur&&!plan[cur]?.done)stelle("angriff_02",a.lead);},a.lead*.6);}if(a.kind!=="echo"){foeImg.style.setProperty("--dauer",a.lead+"ms");ruck(foeImg,a.unparryable?"holt-weit-aus":"holt-aus");}}
+        if(shown!==cur){shown=cur;ringWrap.classList.toggle("schwer",a.unparryable);ringWrap.classList.toggle("echo",a.kind==="echo");ringWrap.classList.toggle("verkehrt",!!a.verkehrt);ringWrap.classList.remove("attempted");parry.classList.toggle("geht-nicht",a.unparryable);if(cur)result.classList.add("vorbei");if(a.kind!=="echo"){stelle("angriff_01",a.lead);setTimeout(()=>{if(!closed&&shown===cur&&!plan[cur]?.done)stelle("angriff_02",a.lead);},a.lead*.6);}if(a.kind!=="echo"){foeImg.style.setProperty("--dauer",a.lead+"ms");ruck(foeImg,a.unparryable?"holt-weit-aus":"holt-aus");}}
         const u=Math.min(1,(now-p.appear)/a.lead);
         const closedShare=(RING_CURVES[a.curve]??RING_CURVES.linear!)(u);
         const after=Math.max(0,now-p.impact)/a.lead;
