@@ -4,7 +4,7 @@ import Phaser from "phaser";
 import { DEPTH } from "./licht.ts";
 import { tex } from "./kunst.ts";
 
-export type Wetterart = "clear" | "rain" | "storm" | "frost" | "mist";
+export type Wetterart = "innen" | "clear" | "rain" | "storm" | "frost" | "mist";
 type Teil = { img: Phaser.GameObjects.Image; vx: number; vy: number; spin: number };
 
 const SCALE = 0.5;
@@ -13,7 +13,9 @@ const RAND = 30;
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 /** How many particles of which picture, and how they move (world units per second). */
 const ART: Record<Wetterart, { f: string[]; n: number; vx: [number, number]; vy: [number, number]; alpha: number; spin?: number }[]> = {
-  clear: [],
+  innen: [],
+  // A few leaves on a still day, so the air is never quite empty
+  clear: [{ f: ["wetter_blatt_01", "wetter_blatt_02", "wetter_blatt_03"], n: 4, vx: [-15, -7], vy: [5, 11], alpha: 0.7, spin: 0.9 }],
   rain: [{ f: ["wetter_regen_01", "wetter_regen_02", "wetter_regen_03"], n: 70, vx: [-40, -25], vy: [220, 280], alpha: 0.55 }],
   storm: [
     { f: ["wetter_regen_01", "wetter_regen_02", "wetter_regen_03"], n: 110, vx: [-120, -80], vy: [280, 340], alpha: 0.6 },
@@ -31,7 +33,7 @@ export class Wetter {
 
   constructor(private scene: Phaser.Scene) {}
 
-  /** Call every frame: `art` is today's weather, or "clear" indoors. */
+  /** Call every frame: `art` is today's weather, or "innen" indoors. */
   update(art: Wetterart, dt: number, time: number) {
     if (art !== this.art) this.setze(art);
     const v = this.scene.cameras.main.worldView;
