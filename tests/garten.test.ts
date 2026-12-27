@@ -6,7 +6,7 @@ import { AUSBAU, RANG, angeboten, brewMinutesOf, hatAusbau, kaufeAusbau, naechst
 import { BALANCE } from "../src/game/balance.ts";
 import { moonOf } from "../src/game/clock.ts";
 import {
-  BLUETEN_JE, BODEN_NAME, GARTEN_TEXT, bluehHinweis, bluehzeit, bluetenVon, bodenFehlt, bodenStufe, durstig, erdeEinarbeiten, ernte, ertragVon, gartenMorgen, gartenOf,
+  BLUETEN_JE, BODEN_NAME, GARTEN_TEXT, bluehHinweis, bluehzeit, bluetenVon, bodenFehlt, bodenStufe, durstig, ernte, ertragVon, gartenMorgen, gartenOf,
   giesse, knospe, kompostiere, lehrlingAufgabe, liefereBestellung, pflanzen,
 } from "../src/game/garten.ts";
 import { HANDGRIFFE, gesamt, kann, ladeWerk, leeresWerk, nachtragen, speichereWerk, zielVon, type HandgriffId } from "../src/game/handgriffe.ts";
@@ -75,18 +75,24 @@ describe("Garten", () => {
     expect(bodenFehlt(s.beds[0]!)).toBeNull();
   });
 
-  it("turns leftovers into earth overnight", () => {
+  it("turns leftovers into earth overnight, straight into the bed closest to better soil", () => {
     const s = lauf(), id = Object.keys(s.stock)[0]!;
     s.stock[id] = 5;
     expect(kompostiere(s, id, 4)).toBe(false);
     s.ausbau = ["kompost"];
     expect(kompostiere(s, id, 6)).toBe(false);
     expect(kompostiere(s, id, 5)).toBe(true);
+    s.beds[1]!.boden = G.bodenAb[0]! - 1;
     gartenMorgen(s);
-    expect(gartenOf(s).erde).toBe(Math.floor(5 / G.kompostJeErde));
+    expect(gartenOf(s).erde).toBe(0);
     expect(gartenOf(s).haufen).toBe(5 % G.kompostJeErde);
-    expect(erdeEinarbeiten(s, 0)).toBe(true);
-    expect(s.beds[0]!.boden).toBe(1);
+    expect(bodenStufe(s.beds[1]!)).toBe(1);
+    expect(s.beds[0]!.boden ?? 0).toBe(0);
+    // An old save may still have earth standing about; with nothing left to improve it simply waits
+    for (const b of s.beds) b.boden = G.bodenAb.at(-1)!;
+    gartenOf(s).erde = 2;
+    expect(gartenMorgen(s).some((t) => t.includes("Komposthaufen"))).toBe(false);
+    expect(gartenOf(s).erde).toBe(2);
   });
 });
 
@@ -170,6 +176,15 @@ describe("Bestellungen", () => {
 });
 
 describe("Ausbau", () => {
+  it("what everybody can see being built gives the village courage about it", () => {
+    const s = lauf();
+    delete s.neuling;
+    s.coins = 99;
+    expect(kaufeAusbau(s, "winde")).toBe(true);
+    expect(s.gerede!.taten).toMatchObject([{ anlass: "gebaut", t: "brunnen", seite: 1 }]);
+    expect(kaufeAusbau(s, "werkbank2")).toBe(true);
+    expect(s.gerede!.taten).toHaveLength(1);
+  });
   it("everything can be bought in the end, each once, and the ranks follow", () => {
     const s = lauf();
     s.ring = 3; s.coins = 9999; s.fog = 9;

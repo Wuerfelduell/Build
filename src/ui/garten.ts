@@ -1,17 +1,18 @@
 // Screens of the garden and of the growing workshop: a bed, the compost heap, the drying rack with the fog blossoms, the
 // apprentices' desk, the Krämer's order, the upgrades, and the Handgriffe in the Lehrbuch. Rules: src/game/garten.ts,
 // ausbau.ts, handgriffe.ts.
-import { AUSBAU, RANG, angeboten, hatAusbau, kaufeAusbau, naechsterRang, priceOf, rang, type AusbauDef, type AusbauOrt } from "../game/ausbau.ts";
+import { laufend, themaText } from "../game/gerede.ts";
+import { AUSBAU, AUSBAU_THEMA, RANG, angeboten, hatAusbau, kaufeAusbau, naechsterRang, priceOf, rang, type AusbauDef, type AusbauOrt } from "../game/ausbau.ts";
 import { BALANCE } from "../game/balance.ts";
 import {
-  BODEN_NAME, KNOSPE_TEXT, LEHRLING, blueteText, bluehHinweis, bodenFehlt, bodenStufe, durstig, erdeEinarbeiten, ernte, ertragVon, gartenOf, giesse, knospe,
+  BODEN_NAME, KNOSPE_TEXT, LEHRLING, blueteText, bluehHinweis, bodenFehlt, bodenStufe, durstig, ernte, ertragVon, gartenOf, giesse, knospe,
   BLUETEN_JE, BLUETE_ART, bluetenVon, bluetenZahl, kompostiere, lehrlingAufgabe, liefereBestellung, nass, pflanzen, reif, tageBisReif, wuchsStufe,
 } from "../game/garten.ts";
 import { HANDGRIFFE, gesamt, ladeWerk, zielVon } from "../game/handgriffe.ts";
 import { blockiert } from "../game/nebel.ts";
 import { day, matName, plant, type Bed, type RunState } from "../game/run.ts";
 import { bluetenBild } from "../world/bluete.ts";
-import { button, card, empty, h, heading, meter, row } from "./dom.ts";
+import { button, card, details, empty, h, heading, meter, row } from "./dom.ts";
 import { art, letzthofKey } from "./icons.ts";
 import { nebelOrtTeile } from "./nebel-ort.ts";
 import type { View } from "./views.ts";
@@ -76,12 +77,11 @@ function leer(v: View, i: number, zu: boolean) {
 }
 
 function erde(v: View, i: number, b: Bed, zu: boolean) {
-  const s = v.g.s, st = bodenStufe(b), fehlt = bodenFehlt(b), ab = BALANCE.garten.bodenAb, g = gartenOf(s), haben = b.boden ?? 0;
+  const s = v.g.s, st = bodenStufe(b), fehlt = bodenFehlt(b), ab = BALANCE.garten.bodenAb, haben = b.boden ?? 0;
   const von = st ? ab[st - 1]! : 0, bis = ab[st] ?? von;
   return card(h("div", "item-head", h("strong", "", BODEN_NAME[st]!), h("span", "dim small", st ? `+${BALANCE.garten.bodenPlus[st - 1]} je Ernte` : "")),
     fehlt === null ? h("p", "small success", "Besser wird Erde nicht.") : meter(haben - von, bis - von, "erde", `Bis zu besserer Erde: ${haben - von} von ${bis - von}`),
-    fehlt === null ? null : h("p", "small dim", `Noch ${fehlt} bis ${BODEN_NAME[st + 1]}. Jede Ernte zählt${hatAusbau(s, "kompost") ? ", und jeder Eimer vom Kompost." : "."}`),
-    hatAusbau(s, "kompost") && fehlt !== null ? button(`Dunkle Erde einarbeiten (${g.erde})`, () => { const vor = bodenStufe(b); if (erdeEinarbeiten(s, i)) v.changed(bodenStufe(b) > vor ? `Das Beet hat jetzt ${BODEN_NAME[bodenStufe(b)]}.` : "Eingearbeitet. Die Erde riecht nach Regen.", bodenStufe(b) > vor ? "win" : "info"); }, { disabled: zu || g.erde < 1, key: "erde-" + i }) : null);
+    fehlt === null ? null : h("p", "small dim", `Noch ${fehlt} bis ${BODEN_NAME[st + 1]}. Jede Ernte zählt${hatAusbau(s, "kompost") ? ", und jeder Eimer vom Kompost." : "."}`));
 }
 
 /** The bed as a picture: soil (Codex order 05) with the plant at its stage (order 01, pfl_<material>_01..05), as the village draws it. */
@@ -103,12 +103,14 @@ function beetBild(s: RunState, b: Bed) {
 // ---------- Compost ----------
 
 export function kompostSeite(v: View): HTMLElement {
-  const s = v.g.s, g = gartenOf(s), je = BALANCE.garten.kompostJeErde;
+  const s = v.g.s, g = gartenOf(s), je = BALANCE.garten.kompostJeErde, halt = BALANCE.garten.kompostBehalten;
   const da = s.world.materials.filter((m) => (s.stock[m.id] ?? 0) > 0);
+  const zuviel = da.reduce((n, m) => n + Math.max(0, s.stock[m.id]! - halt), 0);
   const wirf = (id: string, n: number) => { if (kompostiere(s, id, n)) v.changed(`${n}× ${matName(s, id)} auf den Haufen geworfen.`, "info"); };
   return h("section", "stores", heading("Komposthaufen"),
-    card(h("p", "", g.erde ? `${g.erde} Eimer dunkle Erde stehen bereit. Einarbeiten kannst du sie am Beet.` : "Noch keine dunkle Erde fertig."),
-      h("p", "small dim", `Auf dem Haufen: ${g.haufen}. Aus je ${je} Dingen wird über Nacht ein Eimer Erde.`)),
+    card(h("p", "", g.haufen ? `Auf dem Haufen: ${g.haufen}. ${g.haufen >= je ? `Morgen früh ${Math.floor(g.haufen / je) === 1 ? "liegt ein Eimer" : `liegen ${Math.floor(g.haufen / je)} Eimer`} dunkle Erde in den Beeten.` : `Es fehlen noch ${je - g.haufen}.`}` : "Der Haufen ist leer. Er wartet."),
+      h("p", "small dim", `Aus je ${je} Dingen wird über Nacht ein Eimer Erde. Er geht von selbst in das Beet, dem am wenigsten zu besserer Erde fehlt.${s.beds.every((b) => bodenFehlt(b) === null) ? " Besser werden deine Beete aber nicht mehr." : ""}`)),
+    zuviel ? row(button(`Überfluss hinaufwerfen (${zuviel})`, () => { for (const m of da) kompostiere(s, m.id, s.stock[m.id]! - halt); v.changed(`${zuviel} Dinge auf den Haufen geworfen. Von allem hast du noch höchstens ${halt}.`, "info"); }, { key: "kompost-viel", cls: "primary", title: `Behält von allem ${halt}.` }), h("span", "small dim", `Behält von allem ${halt}.`)) : null,
     h("h3", "", "Hinaufwerfen"), da.length ? h("div", "item-grid", ...da.map((m) => { const n = s.stock[m.id]!; return card(h("div", "item-head", art("mat:" + m.id, "flask"), h("strong", "", m.name), h("span", "dim small", `×${n}`)),
       row(button("1×", () => wirf(m.id, 1), { key: "k1-" + m.id }), button(`${je}×`, () => wirf(m.id, je), { disabled: n < je, key: "k2-" + m.id }), button("Bis auf 3", () => wirf(m.id, n - 3), { disabled: n <= 3, key: "k3-" + m.id }))); })) : empty("Du hast nichts übrig."));
 }
@@ -160,25 +162,26 @@ export function bestellungKarte(v: View): HTMLElement | null {
 export function ausbauTeil(v: View): HTMLElement[] {
   const s = v.g.s, habe = (s.ausbau ?? []).length, r = rang(s), ziel = naechsterRang(s);
   const karte = (a: AusbauDef) => {
-    const da = hatAusbau(s, a.id), preis = priceOf(a.id, s);
-    const x = card(h("div", "item-head", bauBild(a), h("strong", "", a.name), h("span", "dim", da ? "✓ Steht" : `${preis} Münzen`)), h("p", "small dim", a.text),
-      da ? null : button("Bauen", () => {
+    const preis = priceOf(a.id, s), t = AUSBAU_THEMA[a.id], rede = t && laufend(s).find((x) => x.t === t);
+    return card(h("div", "item-head", bauBild(a), h("strong", "", a.name), h("span", "dim", `${preis} Münzen`)), h("p", "small dim", a.text),
+      rede ? h("p", "small hilft", `Im Dorf reden sie gerade darüber: ${themaText(rede.t).name}. Wer das hier stehen sieht, fasst Mut.`) : null,
+      button("Bauen", () => {
         const vor = rang(s);
         if (!kaufeAusbau(s, a.id)) return;
         v.changed(`${a.name}: ${wo(a)}`, "win");
         if (rang(s) > vor) v.notify(`Rang der Werkstatt: ${RANG[rang(s)]}. Der Nebel weicht ein Stück.`, "win");
       }, { disabled: s.coins < preis || !!blockiert(s, "kraemer"), key: "ausbau-" + a.id }));
-    if (da) x.classList.add("steht");
-    return x;
   };
   const gruppe = (ort: AusbauOrt, titel: string) => {
-    const list = AUSBAU.filter((a) => a.ort === ort && (hatAusbau(s, a.id) || angeboten(s, a))).sort((a, b) => Number(hatAusbau(s, a.id)) - Number(hatAusbau(s, b.id)));
+    const list = AUSBAU.filter((a) => a.ort === ort && !hatAusbau(s, a.id) && angeboten(s, a));
     return list.length ? [h("h4", "", titel), h("div", "item-grid", ...list.map(karte))] : [];
   };
+  const steht = AUSBAU.filter((a) => hatAusbau(s, a.id)), alt = details(`Steht schon (${steht.length})`, [h("ul", "small", ...steht.map((a) => h("li", "", h("strong", "", a.name), `: ${a.text}`)))]);
+  alt.dataset.control = "ausbau-steht";
   const spaeter = AUSBAU.filter((a) => !hatAusbau(s, a.id) && !angeboten(s, a)).length;
   return [h("h3", "", "Ausbau"), card(h("div", "item-head", h("strong", "", RANG[r]!), h("span", "dim", `${habe} von ${AUSBAU.length}`)), meter(habe, ziel ?? AUSBAU.length, "erde", `Ausbauten: ${habe}`),
     h("p", "small dim", ziel === null ? "Mehr Werkstatt gibt es nicht." : `Noch ${ziel - habe} bis „${RANG[r + 1]}“. Mit jedem Rang weicht der Nebel um eine Stufe.`)),
-    ...gruppe("werkstatt", "In der Werkstatt"), ...gruppe("garten", "Im Garten"), ...gruppe("dorf", "Draußen"), ...(spaeter ? [h("p", "small dim", `${spaeter} weitere kommen mit den Ringen oder bauen auf etwas auf.`)] : [])];
+    ...gruppe("werkstatt", "In der Werkstatt"), ...gruppe("garten", "Im Garten"), ...gruppe("dorf", "Draußen"), ...(steht.length ? [alt] : []), ...(spaeter ? [h("p", "small dim", `${spaeter} weitere kommen mit den Ringen oder bauen auf etwas auf.`)] : [])];
 }
 const wo = (a: AusbauDef) => (a.ort === "werkstatt" ? "steht jetzt in der Werkstatt." : a.ort === "garten" ? "der Garten ist gewachsen." : "steht jetzt draußen.");
 

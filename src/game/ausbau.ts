@@ -4,7 +4,8 @@
 import { BALANCE } from "./balance.ts";
 import { kunstKann } from "./kunst.ts";
 import { kann } from "./handgriffe.ts";
-import { mitGerede, redet } from "./gerede-werte.ts";
+import { mitGerede, redet, type ThemaId } from "./gerede-werte.ts";
+import { tat } from "./gerede.ts";
 import { log, type RunState } from "./run.ts";
 import { zaehle } from "./statistik.ts";
 import { GRENZEN, mitGrenze, plus } from "./umstand.ts";
@@ -37,6 +38,9 @@ export const AUSBAU: readonly AusbauDef[] = [
   { id: "winde", name: "Brunnenwinde", text: "Am Brunnen liegt jeden Morgen mehr bereit.", ort: "dorf", fromRing: 0, bild: "dorf:eimer" },
 ];
 
+/** What everybody can see being built, and what the village says about it (gerede.ts). */
+export const AUSBAU_THEMA: Partial<Record<AusbauId, ThemaId>> = { winde: "brunnen", beet4: "beete", beet5: "beete", beet6: "beete", staender: "laternen", bank: "zuviel" };
+
 /** The price today; the Handgriff "Augenmaß" makes everything a little cheaper. */
 export const priceOf = (id: AusbauId, s?: RunState): number => (s && kann(s, "augenmass") ? Math.max(1, Math.round(A.price[id] * (1 - BALANCE.handgriffe.rabattProzent / 100))) : A.price[id]);
 export const hatAusbau = (s: RunState, id: AusbauId): boolean => (s.ausbau ?? []).includes(id);
@@ -58,6 +62,8 @@ export function kaufeAusbau(s: RunState, id: AusbauId): boolean {
   const vor = rang(s);
   stelleAuf(s, id);
   zaehle(s, "ausbauten");
+  const thema = AUSBAU_THEMA[id];
+  if (thema) tat(s, null, "gebaut", thema, 1);
   s.achievements.push("ausbau");
   const nun = rang(s);
   if (nun > vor) {

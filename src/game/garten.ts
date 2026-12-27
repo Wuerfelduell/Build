@@ -23,7 +23,7 @@ const G = BALANCE.garten;
 export type LehrlingAufgabe = "giessen" | "ernten" | "sammeln" | "frei";
 export type Bestellung = { readonly nr: number; readonly material: string; readonly n: number; readonly bis: number; readonly lohn: number; readonly text: string };
 export type GartenStand = {
-  /** Compost: things on the heap, and portions of dark earth ready to be dug in. */
+  /** Compost: things on the heap, and portions of dark earth no bed has taken yet. */
   haufen: number; erde: number;
   /** Harvests per plant, and the days its fog blossoms were picked (first, second, third). */
   geerntet: Record<string, number>; blueten: Record<string, number[]>;
@@ -110,20 +110,24 @@ export function gesaet(s: RunState, b: Bed): void {
 
 // ---------- Compost ----------
 
-/** Throw raw ingredients on the heap (ausbau "kompost"). They turn into earth overnight. */
+/** Throw raw ingredients on the heap (ausbau "kompost"). They turn into earth overnight, and the earth goes straight into the beds. */
 export function kompostiere(s: RunState, material: string, n: number): boolean {
   if (!hatAusbau(s, "kompost") || n < 1 || (s.stock[material] ?? 0) < n) return false;
   s.stock[material]! -= n;
   gartenOf(s).haufen += n;
   return true;
 }
-/** Dig one portion of dark earth into a bed. */
-export function erdeEinarbeiten(s: RunState, i: number): boolean {
-  const g = gartenOf(s), b = s.beds[i];
-  if (!b || g.erde < 1 || bodenFehlt(b) === null || blockiert(s, `beet:${i}`)) return false;
-  g.erde--;
-  b.boden = (b.boden ?? 0) + 1;
-  return true;
+/** Spreads the dark earth: each portion goes to the bed that is closest to better soil. Returns how many were used and how many beds got better. */
+function verteileErde(s: RunState, g: GartenStand): { n: number; besser: number } {
+  let n = 0, besser = 0;
+  while (g.erde > 0) {
+    const b = s.beds.filter((x, i) => bodenFehlt(x) !== null && !blockiert(s, `beet:${i}`)).sort((x, y) => bodenFehlt(x)! - bodenFehlt(y)!)[0];
+    if (!b) break;
+    if (bodenFehlt(b) === 1) besser++;
+    b.boden = (b.boden ?? 0) + 1;
+    g.erde--; n++;
+  }
+  return { n, besser };
 }
 
 // ---------- Fog blossoms ----------
@@ -217,8 +221,9 @@ export function gartenMorgen(s: RunState): string[] {
   if (g.haufen >= G.kompostJeErde) {
     const n = Math.floor(g.haufen / G.kompostJeErde);
     g.haufen -= n * G.kompostJeErde; g.erde += n;
-    out.push(`Der Komposthaufen dampft: ${n} Eimer dunkle Erde für die Beete.`);
   }
+  const erde = g.erde > 0 ? verteileErde(s, g) : null;
+  if (erde?.n) out.push(`Der Komposthaufen dampft: ${erde.n} Eimer dunkle Erde liegen schon in den Beeten.${erde.besser ? ` ${erde.besser === 1 ? "Ein Beet hat" : `${erde.besser} Beete haben`} jetzt bessere Erde.` : ""}`);
   if (s.weather === "rain" || s.weather === "storm") {
     const n = s.beds.filter((b) => b.material && !reif(s, b)).length;
     s.beds.forEach((b, i) => { if (b.material && !reif(s, b)) wasser(s, i); });

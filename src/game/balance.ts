@@ -72,6 +72,8 @@ export const BALANCE = {
     bodenAb: [4, 12, 24] as readonly number[], bodenPlus: [1, 2, 3] as readonly number[], bodenProErnte: 1,
     /** Compost: ingredients per portion of earth (one portion = one soil point). */
     kompostJeErde: 3,
+    /** "Überfluss": the one button on the heap keeps this many of everything. */
+    kompostBehalten: 8,
     /** Fog blossoms (three per plant): coins for each, extra harvest of that plant from then on, every how many the fog falls back and by
      *  how much, and after how many harvests of a plant its hour is known, then its moon, then its weather. */
     blueteMuenzen: 3, bluetePlus: 1, blueteNebelJe: 3, blueteNebel: 1, hinweisNach: [1, 2, 3] as readonly number[],
