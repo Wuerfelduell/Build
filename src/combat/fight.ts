@@ -149,7 +149,7 @@ export type Lage = {
   /** Two keepers: this one is pulling the other up this round. */
   hilft?: boolean;
 };
-export type Zeichen = { readonly art: "gegenpol" | "naehrt" | "treffer" | "wankt" | "benommen" | "wandel" | "eigen" | "echo"; readonly axis?: number; readonly text?: string };
+export type Zeichen = { readonly art: "gegenpol" | "naehrt" | "treffer" | "wankt" | "benommen" | "wandel" | "eigen" | "echo"; readonly axis?: number; readonly text?: string; /** Good news for the keeper. */ readonly gut?: boolean; /** It happened to the keeper, not to the creature. */ readonly du?: boolean };
 
 /** What keepsakes and encounters bring into a fight: life, starting Sammlung, stick damage, a sure escape. */
 export type Gaben = { readonly leben?: number; readonly sammlung?: number; readonly stock?: number; readonly flucht?: boolean };
@@ -466,7 +466,7 @@ export function fightTells(f: Fight): string[] {
 function fogTell(w: World, c: Creature): string[] {
   const v = c.C[w.fog.axis] ?? 0;
   if (c.ring < 4 || !v) return [];
-  if (c.veiled) return ["Um es ist der Nebel dichter. Woraus es noch gemacht ist, kannst du nicht sehen."];
+  if (c.veiled) return ["Im Nebel um es steckt noch etwas, das du nicht siehst."];
   const ax = w.axes[w.fog.axis]!;
   return [`Der Kompass zittert: ${ax.poles[v > 0 ? 1 : 0]} ${Math.abs(v)}`];
 }
@@ -499,13 +499,16 @@ export function intentOf(f: Fight): Telegraph | null {
   }
   if (attacks.some((a) => a.unparryable)) tags.push("⚠ nicht parierbar, ausweichen!");
   if (b === "sammeln" && !stopped) tags.push("⚡ nächste Runde kommt der schwere Schlag");
+  if (isHardened(c)) tags.push("deine Treffer wirken nur halb");
+  if (isVanished(c)) tags.push("nichts trifft es jetzt, nur Rauch");
+  if (attacks.length && wardHolds(f)) tags.push("dein Bann hält es ab");
   if (calls) tags.push("ruft ein Echo");
   if (attacks.some((a) => a.kind === "curse")) tags.push("Treffer hinterlässt einen Fluch");
   if (attacks.some((a) => a.drain)) tags.push("Treffer heilen es");
   if (attacks.some((a) => a.steal)) tags.push(`Treffer kosten ${KAMPF.zehrAp} Sammlung`);
   if (isMirroring(c)) tags.push("⚠ ein Wurf jetzt fliegt zu dir zurück");
   else if (b === "spiegeln") tags.push("Enthüllt: du siehst durch die Spiegel");
-  if (b === "wueten" && !c.status.bind && !stopped) tags.push("viele schwache Schläge: alle parieren gibt Gegenschlag");
+  if (b === "wueten" && !c.status.bind && !stopped) tags.push("alle parieren: Gegenschlag");
   const own = attacks.filter((a) => a.kind !== "echo").length;
   const expected = Math.max(1, blowCount(f));
   if (c.boss && own > expected && (b === "schlag" || b === "saugen")) tags.push("in Rage: setzt nach!");
@@ -605,6 +608,28 @@ export function eigenart(f: Fight): { name: string; text: string } | null {
   return EIGEN_TEXT[e];
 }
 
+/** What stands for or against a move right now, as the keeper can know it: shown on its button before it is made. */
+export function zugHinweis(f: Fight, m: Move, form = ""): { text: string; gut: boolean } | null {
+  const c = f.creature, schlag = m === "strike" || m === "schwung";
+  if (!schlag && m !== "throw") return null;
+  const gegen = (text: string) => ({ text, gut: false }), fuer = (text: string) => ({ text, gut: true });
+  if (!f.keeper.curses.taub && !verbirgt(f)) {
+    if (isVanished(c) && form !== "Rauch") return gegen("geht hindurch");
+    if (m === "throw" && isMirroring(c)) return gegen("kommt zurück");
+    if (isHardened(c)) {
+      if (m === "schwung") return fuer("bricht die Kruste");
+      return gegen(schlag && eigenOf(c) === "kachel" ? "Kruste: halb, außer genau" : "Kruste: wirkt halb");
+    }
+  }
+  const mult = eigenMult(f, m);
+  if (mult < 1) return gegen(eigenOf(c) === "nachhall" ? "zweimal gleich: wirkt halb" : eigenOf(c) === "chor" ? "Echos davor: wirkt halb" : "es kostet vor: wirkt halb");
+  if (mult > 1 || eigenExtra(f, m) > 0) return fuer("wiegt jetzt schwerer");
+  if (schlag && f.open) return fuer(`Blöße: +${KAMPF.bloesse}`);
+  if (m === "schwung" && f.lage.fest > 0) return gegen("es steht fest, wankt nicht");
+  if (m === "strike" && f.keeper.curses.klamm) return gegen("klamm: keine Sammlung");
+  return null;
+}
+
 /** How much the creature's rule changes what this move does. */
 function eigenMult(f: Fight, m: Move): number {
   const c = f.creature, z = f.lage;
@@ -641,6 +666,7 @@ function pegelSinkt(f: Fight) {
   if (eigenOf(f.creature) !== "pegel" || f.lage.zahl <= 0 || f.creature.charged || f.creature.intent === "schwer") return;
   f.lage.zahl--;
   sagAllen(f, "Das Wasser weicht ein Stück zurück.", "you");
+  zeige(f, { art: "eigen", text: "Wasser sinkt", gut: true });
 }
 
 /** The keeper's timing bar for a move, as creature and move make it: how long it runs, and whether the bright field wanders. */
@@ -745,7 +771,7 @@ function applyEffect(f: Fight, e: Eff) {
 
 function hitCreature(f: Fight, D: readonly number[], wucht: number, mult: number, what: string, opts: { smoke?: boolean; thrown?: boolean; effect?: Eff | null; extra?: number; eigen?: number } = {}) {
   const c = f.creature;
-  if (isVanished(c) && !opts.smoke) { say(f, `${cap(what)} geht durch ${wen(c.name)} hindurch, als wäre es nicht da.`, "info"); return; }
+  if (isVanished(c) && !opts.smoke) { zeige(f, { art: "eigen", text: "Geht hindurch" }); say(f, `${cap(what)} geht durch ${wen(c.name)} hindurch, als wäre es nicht da.`, "info"); return; }
   const scaled = D.map((v) => Math.trunc(v * mult));
   const r = resolveHit(f.world, f.ring, scaled, c.C, wucht * mult, fogHittable(f.world, c));
   f.facts.push({ D: scaled, C: [...c.C], result: r });
@@ -775,11 +801,13 @@ function hitCreature(f: Fight, D: readonly number[], wucht: number, mult: number
       const done = damageCreature(f, net);
       const lost = net - done;
       zeige(f, { art: gegen ? "gegenpol" : "treffer", axis: gegen?.axis ?? r.perAxis[0]?.axis });
+      if (crust) zeige(f, { art: "eigen", text: "Kruste: halb" });
+      if ((opts.eigen ?? 1) < 1) zeige(f, { art: "eigen", text: "Nur halb" });
       say(f, `${cap(what)} trifft: ${done} Schaden${r.cross ? `, ${r.cross} davon über einen Gegensatz` : ""}.${warum}${crust}${(opts.eigen ?? 1) < 1 ? " Es wirkt nur halb." : ""}${lost > 0 && !f.outcome ? " Der Rest verpufft, während es sich wandelt." : ""}`, "you");
       f.log.splice(vor, 0, f.log.pop()!); // first the hit, then what it did
 
     } else if (fed.length || net < 0) { const n = healCreature(f, -net); say(f, `${cap(what)} nährt ${wen(c.name)}. Es wächst (${n}).`, "danger"); zeige(f, { art: "naehrt", axis: fed[0]?.axis }); if (opts.thrown && eigenOf(c) === "satt") betaeube(f, `${cap(c.name)} kaut und schluckt und hat dich vergessen.`); }
-    else say(f, `${cap(what)} prallt ab.`, "info");
+    else { zeige(f, { art: "eigen", text: "Prallt ab" }); say(f, `${cap(what)} prallt ab.`, "info"); }
   }
   if (f.outcome) return;
   if (opts.thrown && eigenOf(c) === "kosten" && c.phase === phase) f.lage.offen = true;
@@ -843,7 +871,7 @@ export function playerAct(f: Fight, a: Action): void {
     if (f.outcome) return;
     if (eigen === "hohl" && !isVanished(c)) wanke(f);
     if (eigen === "pegel") pegelSinkt(f);
-    if (eigen === "gesichtslos" && !z.offen) { z.offen = true; say(f, `Für einen Moment verstehst du, was ${c.name} vorhat.`, "you"); }
+    if (eigen === "gesichtslos" && !z.offen) { z.offen = true; say(f, `Für einen Moment verstehst du, was ${c.name} vorhat.`, "you"); zeige(f, { art: "eigen", text: "Durchschaut!", gut: true }); }
   };
   if (a.kind === "helfen") { z.hilft = true; say(f, `Du greifst nach ${f.mit!.wer}s Arm und ziehst.`, "you"); return; }
   if (a.kind === "wappnen") {
@@ -858,7 +886,7 @@ export function playerAct(f: Fight, a: Action): void {
     k.ap -= KAMPF.schwung.cost;
     f.blowBy = a.grade === "meister" ? "meister" : null;
     const vorbei = isVanished(c);
-    if (a.grade !== "miss" && isHardened(c)) { c.status.open = 1; say(f, "Die Kruste springt.", "you"); }
+    if (a.grade !== "miss" && isHardened(c)) { c.status.open = 1; say(f, "Die Kruste springt.", "you"); zeige(f, { art: "eigen", text: "Kruste gesprengt!", gut: true }); }
     const extra = KAMPF.schwung.dmg[a.grade] + (a.grade === "miss" ? 0 : strikeBonus(f) + extra0);
     f.open = false;
     const salbe = f.salve, eff = salbe?.effect ?? null;
@@ -873,7 +901,7 @@ export function playerAct(f: Fight, a: Action): void {
     const precise = a.grade === "perfect" || a.grade === "meister";
     if (precise) f.stats.precise++;
     const kachel = precise && eigen === "kachel" && isHardened(c);
-    if (kachel) { c.status.open = EIGENART.kachel.offen; say(f, "Der Schlag sitzt. Die Kruste springt in Scherben.", "you"); }
+    if (kachel) { c.status.open = EIGENART.kachel.offen; say(f, "Der Schlag sitzt. Die Kruste springt in Scherben.", "you"); zeige(f, { art: "eigen", text: "Kruste gesprengt!", gut: true }); }
     if (!k.curses.klamm) k.ap = Math.min(KAMPF.apMax, k.ap + (precise ? KAMPF.apPerPerfect : KAMPF.apPerStrike));
     const mult = GRADE_MULT[a.grade];
     f.blowBy = a.grade === "meister" ? "meister" : null;
@@ -1092,7 +1120,7 @@ export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
     k.ap = Math.min(KAMPF.apMax, k.ap + KAMPF.apPerParry);
     const z = f.lage, eigen = eigenOf(c);
     if (z.pfand.length) { z.pfand.pop(); say(f, "Du reißt dein Fläschchen vom Haken.", "you"); }
-    if (eigen === "faden" && !z.offen) { z.offen = true; say(f, "Dein Stock fährt durch den Faden. Er reißt.", "you"); zeige(f, { art: "eigen" }); }
+    if (eigen === "faden" && !z.offen) { z.offen = true; say(f, "Dein Stock fährt durch den Faden. Er reißt.", "you"); zeige(f, { art: "eigen", text: "Faden gerissen!", gut: true }); }
     if (a.kind === "echo") { c.echoes = Math.max(0, c.echoes - 1); say(f, `Pariert (${typ}). Das Echo zerfällt.`, "you"); zeige(f, { art: "echo" }); return; }
     const counter = Math.max(1, Math.round(KAMPF.strikeBase * KAMPF.counterMult * 2 * (eigen === "wolle" ? EIGENART.wolleKonter : 1)));
     f.blowBy = "konter";
@@ -1121,11 +1149,11 @@ export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
   const heavy = a.kind === "heavy" ? " mit aller Kraft" : "";
   if (net < 0) say(f, `${who} trifft${heavy} mit ${typ}, aber es fließt in dich hinein, ohne zu schaden.`, "info");
   else say(f, `${who} trifft${heavy} mit ${typ}: ${taken}.`, "foe");
-  if (a.steal && taken > 0 && k.ap > 0) { const n = Math.min(k.ap, KAMPF.zehrAp); k.ap -= n; say(f, `${cap(c.name)} zieht dir die Gedanken ab (−${n} Sammlung).`, "danger"); }
+  if (a.steal && taken > 0 && k.ap > 0) { const n = Math.min(k.ap, KAMPF.zehrAp); k.ap -= n; say(f, `${cap(c.name)} zieht dir die Gedanken ab (−${n} Sammlung).`, "danger"); f.zeichen.push({ art: "eigen", text: `−${n} Sammlung`, du: true }); }
   if (a.drain && taken > 0) { const n = healCreature(f, taken); if (n) say(f, `${cap(c.name)} trinkt davon (+${n}).`, "danger"); }
   if (a.kind === "curse" && c.curse) {
     if (k.guard) say(f, "Der Fluch findet keinen Halt an dir.", "you");
-    else { k.curses[c.curse] = KAMPF.curseTurns; say(f, `${CURSE_TEXT[c.curse].onHit} (${CURSE_TEXT[c.curse].name}: ${CURSE_TEXT[c.curse].desc})`, "danger"); }
+    else { k.curses[c.curse] = KAMPF.curseTurns; say(f, `${CURSE_TEXT[c.curse].onHit} (${CURSE_TEXT[c.curse].name}: ${CURSE_TEXT[c.curse].desc})`, "danger"); f.zeichen.push({ art: "eigen", text: `Fluch: ${CURSE_TEXT[c.curse].name}`, du: true }); }
   }
   if (k.hp <= 0) faellt(f);
 }
@@ -1166,7 +1194,7 @@ function eigenEnde(f: Fight): (() => void) | null {
     case "vergisst": return heil && !c.status.dazed ? () => betaeube(f, `${cap(c.name)} sieht an dir vorbei. Sie weiß nicht mehr, warum sie hier steht.`) : null;
     case "zaehlen": {
       if (!t.blows) return null;
-      if (t.parried === t.blows) { if (z.zahl) sagAllen(f, `${cap(c.name)} hat sich verzählt und beginnt von vorn.`, "you"); z.zahl = 0; }
+      if (t.parried === t.blows) { if (z.zahl) sagAllen(f, `${cap(c.name)} hat sich verzählt und beginnt von vorn.`, "you"); if (z.zahl) zeige(f, { art: "eigen", text: "Verzählt!", gut: true }); z.zahl = 0; }
       else z.zahl = (z.zahl + 1) % EIGENART.zaehlen.bis;
       return null;
     }
@@ -1196,7 +1224,7 @@ function eigenEnde(f: Fight): (() => void) | null {
     }
     case "pegel": {
       if (c.intent === "schwer" || c.charged) { z.zahl = 0; return null; }
-      if (++z.zahl >= EIGENART.pegel) { z.zahl = 0; c.charged = true; sagAllen(f, "Das Wasser steht dir bis zur Brust. Es zieht sich zurück, um auszuholen.", "danger"); }
+      if (++z.zahl >= EIGENART.pegel) { z.zahl = 0; c.charged = true; sagAllen(f, "Das Wasser steht dir bis zur Brust. Es zieht sich zurück, um auszuholen.", "danger"); zeige(f, { art: "eigen", text: "Die Flut kommt!" }); }
       return null;
     }
     default: return null;
@@ -1210,14 +1238,15 @@ function nachsetzen(f: Fight) {
   if (f.turn.blows > 0 && f.turn.parried === f.turn.blows && !isVanished(c)) {
     f.stats.ripostes++;
     say(f, "Alles pariert. Du setzt nach.", "you");
+    f.zeichen.push({ art: "eigen", text: "Gegenschlag!", gut: true });
     f.blowBy = "gegenschlag";
     hitCreature(f, f.salve?.D ?? [], KAMPF.strikeBase, KAMPF.riposteMult, "dein Gegenschlag");
     f.blowBy = null;
     if (f.outcome) return;
-    if (eigenOf(c) === "kraehen") { c.echoes = 0; c.status.reveal = Math.max(c.status.reveal ?? 0, 2); sagAllen(f, `Die Krähen stieben auf. ${cap(c.name)} steht allein da.`, "you"); zeige(f, { art: "eigen" }); }
+    if (eigenOf(c) === "kraehen") { c.echoes = 0; c.status.reveal = Math.max(c.status.reveal ?? 0, 2); sagAllen(f, `Die Krähen stieben auf. ${cap(c.name)} steht allein da.`, "you"); zeige(f, { art: "eigen", text: "Enthüllt!", gut: true }); }
   }
   // Through the round unhurt: an opening for the next strike
-  else if (f.turn.blows > 0 && !f.turn.hit) { f.open = true; say(f, `${cap(c.name)} greift ins Leere. Du siehst eine Blöße.`, "you"); }
+  else if (f.turn.blows > 0 && !f.turn.hit) { f.open = true; say(f, `${cap(c.name)} greift ins Leere. Du siehst eine Blöße.`, "you"); f.zeichen.push({ art: "eigen", text: "Blöße!", gut: true }); }
 }
 
 /** Ends the round. With two keepers (f.mit) call it once, from either side: it does both. */

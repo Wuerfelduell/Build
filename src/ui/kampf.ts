@@ -1,7 +1,7 @@
 import { EFFECTS, vesselById } from "../magic/index.ts";
 import { KAMPF, QTE, WINDOW, type Grade } from "../combat/werte.ts";
 import { RING_CURVES } from "../combat/werte.ts";
-import { STIL, attackName, balken, blowPreview, wardHolds, drinkCost, eigenart, fensterMult, throwCost, blowType, isMirroring, canAct, endRound, enemyPlan, enemyResolve, fightTells, intentOf, strikeBonus, judgeDefense, judgeTiming, makeZone, playerAct, potionAction, statusList, type Action, type Attack, type Fight, type PotionLike, type Telegraph, type Zeichen } from "../combat/fight.ts";
+import { STIL, attackName, balken, blowPreview, wardHolds, drinkCost, eigenart, fensterMult, throwCost, blowType, isMirroring, canAct, endRound, enemyPlan, enemyResolve, fightTells, intentOf, strikeBonus, judgeDefense, judgeTiming, makeZone, playerAct, potionAction, statusList, zugHinweis, type Action, type Attack, type Fight, type PotionLike, type Telegraph, type Zeichen } from "../combat/fight.ts";
 import { button, empty, h, meter, row } from "./dom.ts";
 import { art, icon } from "./icons.ts";
 import { durch, greife, handle, zeigt, type Runde } from "../combat/zuzweit.ts";
@@ -13,13 +13,15 @@ type PotionView = PotionLike & {readonly effect:string|null;readonly known:boole
 const runden=(n:number)=>`${n} ${n===1?"Runde":"Runden"}`;
 const cap=(s:string)=>s.charAt(0).toUpperCase()+s.slice(1);
 const gradeText:Record<Grade,string>={meister:"Meistertreffer!",perfect:"Genau getroffen",good:"Gut getroffen",miss:"Daneben"};
-/** The announcement as Nebelakten shows it: "Attacke (2 Schläge)", damage and type per blow, warnings. */
-export function ansage(t:Telegraph):{titel:string;schlaege:string;tags:string}{
-  const n=t.blows.length;
-  const titel=n?`${t.attack}${n>1?` (${n} Schläge)`:""}`:t.behaviour==="sammeln"?"Holt aus":t.short;
-  const schlaege=t.blows.map(b=>`${b.kind==="echo"?"Echo ":""}${b.type} ${b.dmg}${b.note==="fängt"?" (dein Trank fängt es)":b.note==="doppelt"?" (dein Trank macht es schlimmer)":""}`).join(" · ");
-  return {titel,schlaege,tags:t.tags.join(" · ")};
+/** The announcement as Nebelakten shows it: the attack, one mark per blow with its damage and type, warnings. */
+export function ansage(t:Telegraph):{titel:string;zahl:string;tags:string}{
+  const n=t.blows.length,ruht=!n&&t.behaviour!=="sammeln"&&!t.verborgen;
+  return {titel:n?t.attack:ruht?"nichts":t.behaviour==="sammeln"?"Holt aus":t.short,zahl:n?`${n} ${n===1?"Schlag":"Schläge"}`:"",tags:t.tags.join(" · ")};
 }
+const hieb=(b:Telegraph["blows"][number])=>{
+  const e=h("span","hieb "+(b.note==="fängt"?"gefangen":b.note==="doppelt"?"doppelt":b.kind==="heavy"?"schwer":b.kind),h("i",""),h("b","",String(b.dmg))," "+(b.kind==="echo"?"Echo ":"")+b.type+(b.note==="fängt"?", dein Trank fängt es":b.note==="doppelt"?", dein Trank macht es schlimmer":""));
+  return e;
+};
 const BASE=import.meta.env.BASE_URL;
 /** Codex art (public/art/kampf): the stage behind the fight, by ring; the first boss stands at the well. */
 const BUEHNE=["dorfrand","moor","kraehenwald","spiegelsee","nebelgrenze"];
@@ -110,19 +112,19 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     const an=intent?ansage(intent):null;
     const blick=f.outcome||!f.mit||f.gesehen===undefined?"":f.gesehen?"Es sieht dich an.":`Es sieht ${f.mit.wer} an.${intent?.behaviour==="schwer"?" Dich trifft nichts.":""}`;
     const plan=h("div","intent"+(intent?.behaviour==="schwer"||intent?.behaviour==="sammeln"?" danger":""),
-      h("strong","",intent?.verborgen?`Du siehst nicht, was es vorhat: ${intent.tags[0]}`:an?`Als Nächstes: ${an.titel}`:f.outcome?"":"Du weißt nicht, was es vorhat."),
-      ...(an?.schlaege?[h("span","intent-schlaege small",an.schlaege)]:[]),
+      h("strong","",intent?.verborgen?`Du siehst nicht, was es vorhat: ${intent.tags[0]}`:an?`${stand==="abwehr"?"Jetzt":"Als Nächstes"}: ${an.titel}`:f.outcome?"":"Du weißt nicht, was es vorhat."),
+      ...(an?.zahl?[h("span","intent-schlaege small",h("span","sr-only",an.zahl+": "),...intent!.blows.map(hieb))]:[]),
       ...(an?.tags&&!intent?.verborgen?[h("span","intent-tags small",an.tags)]:[]),
       ...(blick?[h("span","intent-blick small"+(f.gesehen?" dich":""),blick)]:[]));
-    const eigen=eigenart(f);
+    const eigen=eigenart(f),gestalt=c.phases.length>1?` · Gestalt ${c.phase+1}/${c.phases.length}`:"";
     const leben=meter(c.hp,c.hpMax,"foe","Leben der Kreatur");
     // Notches where the next forms begin
     for(const p of c.phases.slice(1))if(p.at*c.hpMax<c.hp){const n=h("i","kerbe");n.style.left=`${p.at*100}%`;leben.append(n);}
     const echos=h("div","echos",...Array.from({length:c.echoes},()=>pix(kreaturBild(c.id,0,false,1),"Ein Echo")));
     head.replaceChildren(h("div","fight-round",h("span","dim small",c.boss?"Am Ziel":"Abseits des Pfads"),h("strong","","Runde "+f.round)),
-      h("div","kopf",h("section","combatant foe"+(c.boss?" boss":""),h("div","creature-sign",echos,foeImg),h("div","foe-info",h("h2","",cap(c.name)),leben,h("p","small dim",`${c.hp}/${c.hpMax} Leben`),...(f.outcome?[]:[plan]),
+      h("div","kopf",h("section","combatant foe"+(c.boss?" boss":""),h("div","creature-sign",echos,foeImg),h("div","foe-info",h("h2","",cap(c.name)),leben,h("p","small dim",`${c.hp}/${c.hpMax} Leben${gestalt}`),...(f.outcome?[]:[plan]),
         ...(eigen&&!f.outcome?[h("p","eigenart small",h("strong","",eigen.name+": "),eigen.text)]:[]),
-        h("div","status-list",...(f.outcome?[]:st.creature).map(t=>h("span","chip",t))),...(f.outcome?[]:[h("ul","tells",...fightTells(f).map(t=>h("li","",cap(t))))]))),
+        h("div","status-list",...(f.outcome?[]:st.creature.filter(t=>!t.startsWith("Gestalt "))).map(t=>h("span","chip",t))),...(f.outcome?[]:[h("ul","tells",...fightTells(f).map(t=>h("li","",cap(t))))]))),
       h("section","combatant you"+(k.hp>0&&k.hp<=k.hpMax*0.3?" schwach":""),h("h2","","Du"),h("div","keeper-sign",keeperImg),meter(k.hp,k.hpMax,"you","Dein Leben"),h("p","small dim",`${k.hp}/${k.hpMax} Leben`),h("span","small dim","Sammlung"),concentration,h("div","status-list",...status.map(t=>h("span","chip",t))),...andere())));
     logs.replaceChildren(...(eigen&&!f.outcome&&f.round===1?[h("li","regel",h("strong","",eigen.name+": "),eigen.text)]:[]),...f.log.slice(-7).map(l=>h("li",l.kind,l.text)));
     logs.scrollTop=f.round===1&&innerHeight<=500?0:logs.scrollHeight; // sideways phones read the rule there first
@@ -180,7 +182,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
   /** What just happened, as pictures and words over the creature (fight.ts Zeichen). */
   function zeigeZeichen(zs:Zeichen[]){
     let n=0;
-    const wort=(t:string,cls:string)=>zahl(foeImg,t,"wort "+cls,n++*24+30);
+    const wort=(t:string,cls:string)=>zahl(foeImg,t,"wort "+cls,n++*26+30);
     for(const z of zs){
       const kanal=z.axis!==undefined&&z.axis>=0?f.world.axes[z.axis]?.channel:null;
       if(z.art==="gegenpol"){effekt(foeImg,kanal?[`treffer_${kanal}_01`,`treffer_${kanal}_02`]:["spritzer_01","spritzer_02","spritzer_03"]);wort("Gegenpol!","gegen");}
@@ -189,7 +191,11 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
       else if(z.art==="wankt"){ruck(foeImg,"wankt");wort("Wankt!","gut");}
       else if(z.art==="benommen"){ruck(foeImg,"wankt");wort("Benommen!","gut");}
       else if(z.art==="echo")effekt(foeImg,["rauch_01","rauch_02","rauch_03"]);
-      else if(z.art==="eigen"&&z.text)wort(z.text,"schlecht");
+      else if(z.art==="eigen"&&z.text){
+        if(z.du)zahl(keeperImg,z.text,"wort schlecht",54);
+        else wort(z.text,z.gut?"gut":"schlecht");
+        if(z.text==="Gegenschlag!")pose("schlagen",3,90);
+      }
       else if(z.art==="wandel"){
         const b=WANDEL[f.creature.id];
         if(b)b.forEach((x,i)=>setTimeout(()=>{if(!closed)stelle("wandel"+x,420);},i*320));
@@ -278,16 +284,18 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
     if(runde){
       mitZuletzt=mitStand();auffrischen=[];
       if(f.keeper.hp<=0||!runde.dabei.includes(f)){warte();return;}
-      stand="wahl";
     }
+    stand="wahl";
     busy=false;
-    const strike=button("Zuschlagen",()=>act({kind:"strike",grade:"miss"}),{cls:"primary"});strike.append(h("kbd","",TASTE.schlag));
+    /** The line under a move: what it brings, or what stands for or against it right now. */
+    const tipp=(m:"strike"|"schwung",sonst:string,aus=false)=>{const w=aus?null:zugHinweis(f,m);return h("span",w?"small hinweis "+(w.gut?"gut":"schlecht"):"small dim",w?.text??sonst);};
+    const strike=button("Zuschlagen",()=>act({kind:"strike",grade:"miss"}),{cls:"primary"});strike.append(h("kbd","",TASTE.schlag),tipp("strike",`+${KAMPF.apPerStrike} Sammlung, genau +${KAMPF.apPerPerfect}`));
     strike.title=`Ein Schlag im Takt. +${KAMPF.apPerStrike} Sammlung, +${KAMPF.apPerPerfect} bei genauem Treffer.`;
     // The very first fight stays plain: the two other moves join in round 3, marked as new
     const zuege=kennt||f.round>2;
     const schwungNein=canAct(f,{kind:"schwung",grade:"miss"});
     const schwung=button("Voller Schwung",()=>act({kind:"schwung",grade:"miss"}),{disabled:!!schwungNein,cls:"zug"});
-    schwung.append(h("kbd","zahl","2"),h("span","small dim",`${KAMPF.schwung.cost} Sammlung · bringt es ins Wanken`));
+    schwung.append(h("kbd","zahl","2"),tipp("schwung",schwungNein?`braucht ${KAMPF.schwung.cost} Sammlung`:`${KAMPF.schwung.cost} Sammlung · bringt es ins Wanken`,!!schwungNein));
     schwung.title=schwungNein??`Mit beiden Händen: ${KAMPF.schwung.dmg.good} Schaden, genau ${KAMPF.schwung.dmg.perfect}. Bricht Krusten, nimmt ihm gesammelte Kraft und einen Schlag. Die Marke läuft schneller.`;
     const wappnen=button("Wappnen",()=>act({kind:"wappnen"}),{cls:"zug"});
     wappnen.append(h("kbd","zahl","3"),h("span","small dim",`+${KAMPF.wappnen.ap} Sammlung · leichter abwehren`));
@@ -316,7 +324,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
       const a:Action=potionAction(potion.form)==="throw"?{kind:"throw",potion,grade:"good"}:{kind:"use",potion};
       const why=canAct(f,a), cost=a.kind==="throw"?throwCost(f,potion.form):drinkCost(f);
       const weiss=erfahren.get(sud(potion));
-      const zurueck=a.kind==="throw"&&isMirroring(f.creature);
+      const zurueck=a.kind==="throw"&&isMirroring(f.creature),w=a.kind==="throw"&&!why?zugHinweis(f,"throw",potion.form):null;
       const b=button("",()=>nimm(),{disabled:!!why,title:zurueck?"Es spiegelt: der Wurf fliegt zu dir zurück.":why??"",cls:"potion-action"+(zurueck?" gefahr":"")});
       const vessel = potion.exp.vessel;
       const pair = h("span","potion-icons",icon("flask"),art("ves:"+vessel,"flask"));
@@ -325,7 +333,7 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
       const frei=()=>gleiche.filter(x=>!runde?.vergeben.has(x.id));
       const nimm=()=>{const q=frei()[0];if(!why&&q)act({...a,potion:q} as Action);};
       taste.push(nimm);
-      b.append(pair,h("strong","",p.name+" "+verb+(gleiche.length>1?` × ${gleiche.length}`:"")),h("span","sr-only",pair.title),h("span","small dim",`${cost} Sammlung${p.known&&p.effect?" · "+(EFFECTS[p.effect as keyof typeof EFFECTS]?.name??""):""}${why?" · "+why:""}`),...(weiss?[h("span","small potion-weiss",(weiss.gestalt===f.creature.phase?"Eben: ":"In seiner vorigen Gestalt: ")+weiss.text)]:p.seen?[h("span","small dim potion-seen",p.seen)]:[]));
+      b.append(pair,h("strong","",p.name+" "+verb+(gleiche.length>1?` × ${gleiche.length}`:"")),h("span","sr-only",pair.title),h("span","small dim",`${why==="Zu wenig Sammlung."?"braucht ":""}${cost} Sammlung${p.known&&p.effect?" · "+(EFFECTS[p.effect as keyof typeof EFFECTS]?.name??""):""}${why&&why!=="Zu wenig Sammlung."?" · "+why:""}`),...(w?[h("span","small hinweis "+(w.gut?"gut":"schlecht"),w.text)]:[]),...(weiss?[h("span","small potion-weiss",(weiss.gestalt===f.creature.phase?"Eben: ":"In seiner vorigen Gestalt: ")+weiss.text)]:p.seen?[h("span","small dim potion-seen",p.seen)]:[]));
       if(taste.length<=6)b.append(h("kbd","potion-taste zahl",String(taste.length+3)));
       if(runde){
         const name=b.querySelector("strong")!;
@@ -394,11 +402,9 @@ export function runFightUi(f:Fight,potions:PotionView[],done:(f:Fight)=>void,end
    */
   function defend(attacks:Attack[]){
     if(closed)return;
-    if(runde){
-      if(!attacks.length||f.keeper.hp<=0){warte();durch(runde,f);return;}
-      stand="abwehr";
-    }
+    if(runde){if(!attacks.length||f.keeper.hp<=0){warte();durch(runde,f);return;}}
     else if(f.outcome||!attacks.length){endRound(f);choose();return;}
+    stand="abwehr";
     const c=f.creature;
     const titel=`${cap(c.name)}: ${attackName(c)}${attacks.length>1?` (${attacks.length} Schläge)`:""}`;
     const tags=[attacks.some(a=>a.unparryable)?"⚠ nicht parierbar, ausweichen!":"",attacks.some(a=>a.kind==="echo")?"die Echos schlagen mit":""].filter(Boolean).join(" · ");
