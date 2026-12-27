@@ -119,7 +119,7 @@ export function bluetenSeite(v: View): HTMLElement {
   const s = v.g.s, g = gartenOf(s), alle = pflanzen(s), n = bluetenZahl(s), max = alle.length * BLUETEN_JE, je = BALANCE.garten.blueteNebelJe;
   const rest = n >= max ? null : Math.min(je - (n % je), max - n);
   return h("section", "stores", heading("Trockengestell"),
-    h("p", "dim", "Jede Pflanze hat eine Stunde, in der sie anders blüht. Lass sie reif stehen und sieh zu verschiedenen Zeiten nach. Die zweite Blüte wartet auf ihren Mond, die dritte auf ihr Wetter."),
+    h("p", "dim", "Jede Pflanze hat eine Stunde, in der sie anders blüht. Lass sie reif stehen und sieh zu verschiedenen Zeiten nach. Die zweite Blüte wartet auf ihren Mond, die dritte auf ihr Wetter. Eine Pflanze, die geblüht hat, trägt mehr" + (s.ring >= 1 ? ", und was du aus ihr braust, reift schneller." : ".")),
     h("p", "", h("strong", "", `${n} von ${max} Nebelblüten`), rest === null ? " · Alle. Der Nebel riecht sie bis an die Grenze." : ` · Noch ${rest}, dann weicht der Nebel um eine Stufe.`),
     h("div", "blueten-tafel", ...alle.map((m) => {
       const da = bluetenVon(s, m.id), b = blueteText(m.id), hin = bluehHinweis(s, m.id), ernten = g.geerntet[m.id] ?? 0;
@@ -129,9 +129,11 @@ export function bluetenSeite(v: View): HTMLElement {
         : hin.stunde ? `${da ? "Die nächste öffnet" : "Öffnet"} sich ${[hin.stunde, hin.rest].filter(Boolean).join(", ")}${hin.ganz ? "." : da === 1 ? ", aber nur bei einem bestimmten Mond." : ", aber nur bei einem bestimmten Wetter."}`
         : ernten ? `Noch ${fehlt === 1 ? "eine Ernte" : `${fehlt} Ernten`}, dann kennst du ihre Stunde.` : "Noch nie geerntet.";
       const reihe = h("div", "blueten-reihe", ...Array.from({ length: BLUETEN_JE }, (_, k) => { const x = bluetenBild(m.id, k < da); if (k >= da) x.classList.add("fehlt"); return x; }));
-      return h("article", "card bluete" + (da ? " da" : ""), h("div", "item-head", art("mat:" + m.id, "sprout"), h("strong", "", m.name)), reihe, da ? h("p", "", b.name + ".") : null, da ? h("p", "small erzaehlt", b.text) : null, h("p", "small dim", zeit));
+      return h("article", "card bluete" + (da ? " da" : ""), h("div", "item-head", art("mat:" + m.id, "sprout"), h("strong", "", m.name)), reihe, da ? h("p", "", b.name + ".") : null, da ? h("p", "small erzaehlt", b.text) : null, da && s.ring >= 1 ? h("p", "small success", vorgereift(da) >= BALANCE.kunst.reifAb[0]! ? "Fläschchen mit dieser Pflanze sind schon gereift, wenn du sie abfüllst." : "Fläschchen mit dieser Pflanze sind schon halb gereift, wenn du sie abfüllst.") : null, h("p", "small dim", zeit));
     })));
 }
+
+const vorgereift = (blueten: number) => Math.min(BALANCE.kunst.blueteReifeMax, blueten * BALANCE.kunst.blueteReife);
 
 // ---------- Apprentices ----------
 

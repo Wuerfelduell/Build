@@ -32,6 +32,16 @@ describe("Ansage wie in Nebelakten", () => {
     expect(intentOf(f)!.blows[0]!.note).toBe("fängt");
     expect(intentOf(f)!.blows[0]!.dmg).toBe(0);
   });
+  it("the announced damage is what lands, also behind Wappnen", () => {
+    for (const wappnen of [false, true]) {
+      const f = startFight(w, 0, creature("ertrunkene", C3()), 24, "wappnen");
+      f.creature.intent = "schlag";
+      if (wappnen) playerAct(f, { kind: "wappnen" });
+      const sagt = intentOf(f)!.blows.reduce((s, b) => s + b.dmg, 0);
+      for (const a of enemyPlan(f)) enemyResolve(f, a, "miss");
+      expect(24 - f.keeper.hp).toBe(sagt);
+    }
+  });
   it("the heavy blow can't be parried, only dodged, and the telegraph says so", () => {
     const f = startFight(w, 0, creature("hohle", C3()), 24, "schwer");
     f.creature.intent = "schwer"; f.creature.charged = true;

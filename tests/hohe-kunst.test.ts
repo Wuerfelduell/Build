@@ -10,7 +10,8 @@ import {
 } from "../src/game/kunst.ts";
 import { kunstLuecken } from "../src/game/kunst-pruefung.ts";
 import { brewBatch, noteRecipe } from "../src/game/rezepte.ts";
-import { checkNeeds, doBrew, lightLamp, newRun, resolveNight, ringOutcomes, sellPrice, type Potion, type RunState } from "../src/game/run.ts";
+import { gartenOf } from "../src/game/garten.ts";
+import { checkNeeds, deliver, doBrew, lightLamp, newRun, resolveNight, ringOutcomes, sellPrice, type Potion, type RunState } from "../src/game/run.ts";
 import { loadRun } from "../src/game/save.ts";
 import { generateCheckedWorld, solveRing } from "../src/magic/solver/identify.ts";
 import type { Request } from "../src/game/content.ts";
@@ -130,6 +131,34 @@ describe("Töne und Reiferegal", () => {
     const jung = gib(s, p), alt = gib(s, mitReife(p, 99));
     lightLamp(s, jung.id, p.exp.vessel); lightLamp(s, alt.id, p.exp.vessel);
     expect(s.lamps.at(-1)!.nightsLeft).toBeGreaterThan(s.lamps.at(-2)!.nightsLeft);
+  });
+});
+
+describe("Garten, Regal und Anliegen", () => {
+  it("a plant that has bloomed gives riper bottles, from ring 1 on and only up to the limit", () => {
+    const pflanze = (s: RunState) => s.world.materials.find((x) => x.plant && x.ring === 0)!.id;
+    const brau = (ring: number, blueten: number) => {
+      const s = lauf(ring), m = pflanze(s);
+      gartenOf(s).blueten[m] = Array.from({ length: blueten }, () => 1);
+      s.stock[m] = 9;
+      const r = doBrew(s, { steps: [{ material: m, dose: 1, process: "none" }], vessel: "clay" });
+      return r.ok && r.potion ? r.potion.reife ?? 0 : null;
+    };
+    expect([brau(0, 3), brau(1, 0), brau(1, 1), brau(1, 3)]).toEqual([0, 0, K.blueteReife, K.blueteReifeMax]);
+  });
+  it("whoever gets a ripe bottle pays what the Krämer would add, and trusts the keeper more", () => {
+    const gib1 = (punkte: number) => {
+      const s = lauf(1), r = content.requests.find((x) => x.reward.kind === "coin" && !x.journey && !x.constraints.length)!, v = s.villagers[0]!;
+      v.trust = 0;
+      const muenzen = s.coins;
+      s.requests = [{ id: 5000, request: r.id, villager: v.id, symptom: "", day: 1, deadline: null, status: "open", lines: [] }];
+      const p = gib(s, mitReife({ ...ringOutcomes(s)[0]!, effect: r.needs.anyOf[0] as Potion["effect"], potency: 3, form: r.needs.form?.[0] ?? "tincture", sides: [] } as Potion, punkte));
+      expect(deliver(s, content, 5000, p.id).ok).toBe(true);
+      return { muenzen: s.coins - muenzen, trust: v.trust };
+    };
+    const jung = gib1(0), edel = gib1(K.reifAb[1]!);
+    expect(edel.muenzen - jung.muenzen).toBe(K.reifMuenzen[2]);
+    expect(edel.trust - jung.trust).toBe(K.reifVertrauen[2]);
   });
 });
 

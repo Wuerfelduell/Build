@@ -47,7 +47,7 @@ Auf jedem Weg steht abseits ein Wegweiser. Er führt zu einem von acht kleinen O
 | Läuthaus | 3 | drei Rufe nach den Regeln am Balken beantworten | Nebel zurück | Mut für den nächsten Kampf |
 | Deine Werkstatt | nach drei gelösten Orten | eins von drei Dingen nehmen | Nebel, zwei Gesetze oder jemand kommt heim | |
 
-**Regeln:** Jedes Rätsel hat genau eine Lösung, und alle Hinweise dafür stehen am Ort. Zwei Fehler schließen den Ort nur für diesen Weg. Die letzte Wahl jeder Seite kostet nichts. Kein Ort ist nötig, um zu gewinnen. Zeit vergeht wie auf dem Pfad, ein Schritt in den Nebel ist auch hier ein Kampf. Was offen ist, steht im Inventar und auf dem Wegweiser. Neu laden bringt dich an denselben Ort zurück. Zu zweit teilen sich beide denselben Ort und dasselbe Rätsel.
+**Regeln:** Jedes Rätsel hat genau eine Lösung, und alle Hinweise dafür stehen am Ort. Zwei Fehler schließen den Ort nur für diesen Weg. Die letzte Wahl jeder Seite kostet nichts. Kein Ort ist nötig, um zu gewinnen. Zeit vergeht wie auf dem Pfad, ein Schritt in den Nebel ist auch hier ein Kampf. Was offen ist, steht im Inventar und auf dem Wegweiser. Redet das Dorf gerade über etwas, das zu einem unbekannten Ort gehört (`STATT_THEMA`), führt das neue Brett zuerst dorthin und trägt seinen Namen. Gesetze, die dort jemand sagt, stehen im Notizbuch unter Theorien und lassen sich mit einem Tipp anpinnen (`src/game/gehoert.ts`, auch für Blätter des Meisters und die Seite unter dem Altarstein). Bewiesen sind sie damit nicht. Neu laden bringt dich an denselben Ort zurück. Zu zweit teilen sich beide denselben Ort und dasselbe Rätsel.
 
 ## Prüfen
 
