@@ -400,7 +400,7 @@ async function effektbilder(p: Page) {
     const motive = ["01", "02", "03"].map(n => "/art/kampf/spritzer_" + n + ".png");
     const gegner = el.querySelector<HTMLImageElement>('img[src*="_lauern_"]');
     if (!gegner) throw Error("Kein Bild des Gegners am Rundenanfang");
-    for (const pose of ["lauern_01","lauern_02","angriff_01","angriff_02","angriff_03","getroffen","zerfall_03"]) {
+    for (const pose of ["lauern_01","lauern_02","angriff_01","angriff_02","angriff_03","getroffen","zerfall_01","zerfall_02","zerfall_03"]) {
       motive.push(gegner.src.replace(/lauern_0[12]\.png$/, pose + ".png"));
     }
     await Promise.all(motive.map(src => {
@@ -429,7 +429,7 @@ export async function duell(p: Page, gewinnen: boolean, verwunden = false) {
       if (gewinnen) {
         const t = Math.round(QTE.dur * ziel);
         for (let rest = t; rest > 0; rest -= 300) await p.clock.fastForward(Math.min(300, rest));
-      }
+      } else await p.clock.fastForward(Math.ceil(QTE.dur * QTE.erst) + 20); // davor zählt ein Druck noch nicht
       await p.keyboard.press("Space");
       await expect(kampf(p)).toContainText(gewinnen ? "Meistertreffer!" : "Daneben");
 
@@ -452,6 +452,7 @@ export async function duell(p: Page, gewinnen: boolean, verwunden = false) {
       }
     }
     await expect(kampf(p)).toContainText(gewinnen ? "Es ist fort." : "Der Nebel hat dich.");
+    await p.clock.fastForward(400); // so lange nimmt das Ergebnis noch keinen Druck an
   } finally { await p.clock.resume(); }
 }
 
