@@ -9,6 +9,7 @@ import { stream, type Moon, type Phase, type Weather } from "../magic/index.ts";
 import { hatAusbau } from "./ausbau.ts";
 import { BALANCE } from "./balance.ts";
 import { SECONDS_PER_MINUTE, moonOf } from "./clock.ts";
+import { tat } from "./gerede.ts";
 import { redet } from "./gerede-werte.ts";
 import { kann } from "./handgriffe.ts";
 import { blockiert } from "./nebel.ts";
@@ -172,6 +173,7 @@ function pflueckeBluete(s: RunState, material: string) {
   const g = gartenOf(s);
   const nr = (g.blueten[material] ??= []).push(day(s));
   zaehle(s, "blueten");
+  tat(s, null, "bluete", "beete", 1);
   s.coins += G.blueteMuenzen;
   const n = bluetenZahl(s), b = blueteText(material), alle = pflanzen(s).length * BLUETEN_JE;
   log(s, `Nebelblüte: ${b.name}${BLUETE_ART[nr - 1]} (${matName(s, material)}).${nr === 1 ? ` ${b.text}` : ""} +${G.blueteMuenzen} Münzen, und ${matName(s, material)} trägt ab jetzt mehr.`, "win");
@@ -193,6 +195,7 @@ export function liefereBestellung(s: RunState): Bestellung | null {
   delete g.bestellung;
   g.bestellAb = day(s) + G.bestellung.pause;
   zaehle(s, "bestellungen");
+  tat(s, null, "bestellt", "kraemer", 1);
   log(s, `Bestellung erfüllt: ${b.n}× ${matName(s, b.material)} für den Krämer (+${b.lohn} Münzen).`, "win");
   return b;
 }
