@@ -2,9 +2,9 @@
 // The art comes from the Codex asset orders (docs: /letzte-werkstatt/codex-assets, tools/art); this file only decides
 // which frame of which atlas lands on which tile. Map generation stays untouched: same seed, same village.
 import { stream } from "../magic/index.ts";
-import type { StationId } from "../game/stationen.ts";
+import { station, type StationId } from "../game/stationen.ts";
 import type { Schatten } from "./boden.ts";
-import { T, fogDist, tileAt, type Karte, type Spot } from "./karte.ts";
+import { T, fogDist, freieWege, tileAt, type Karte, type Spot } from "./karte.ts";
 
 /** Atlases in public/art/atlas (tools/art/atlas.py). */
 export const ATLANTEN = { dorf: "kacheln-dorf", nebel: "kacheln-nebel", werk: "werkstatt", fig: "figuren", fx: "effekte", garten: "garten", bau: "bauten" } as const;
@@ -14,7 +14,7 @@ export type Bild = { readonly a: Atlas; readonly f: string };
 /** Drawn into the ground canvas: at tile (x, y), shifted by dx/dy pixels (art pixels, 16 per tile). */
 export type Decal = Bild & { readonly x: number; readonly y: number; readonly dx?: number; readonly dy?: number };
 /** A standing thing, drawn as a sprite sorted by its foot: px/py is the bottom centre in art pixels. */
-export type Prop = Bild & { readonly px: number; readonly py: number; readonly tint?: number; readonly station?: StationId; readonly haus?: number; readonly gebäude?: "werkstatt" | "kapelle" };
+export type Prop = Bild & { readonly px: number; readonly py: number; readonly tint?: number; readonly station?: StationId; readonly haus?: number; readonly gebäude?: "werkstatt" | "kapelle"; /** A small thing on this one tile (bush, barrel, grave): one walks round it, see hindernisse. */ readonly auf?: { readonly x: number; readonly y: number } };
 export type Bühne = { readonly ground: Decal[]; readonly props: Prop[] };
 
 const b = (a: Atlas, f: string): Bild => ({ a, f });
@@ -57,12 +57,17 @@ const TREES = ["baum_tanne", "baum_tanne", "baum_tanne", "baum_eiche", "baum_eic
 
 /** What stands and lies in Letzthof. The ground itself is painted by boden.ts. */
 export function bühneDorf(k: Karte, seed: string, ausbau: readonly string[] = [], rang = 0): Bühne {
-  const props: Prop[] = [], late: Decal[] = [];
+  const props: Prop[] = [];
   const t = (x: number, y: number) => tileAt(k, x, y);
+  const klein = (f: string, x: number, y: number) => props.push({ ...b("dorf", f), px: (x + 0.5) * 16, py: (y + 1) * 16, auf: { x, y } });
+  // A tree is three tiles tall: in front of a door, a lamp post or the gate only something low grows
+  const orte = k.spots.filter((s) => s.kind === "haus" || s.kind === "laterne" || s.kind === "tor");
+  const verdeckt = (x: number, y: number) => orte.some((s) => Math.abs(s.x - x) <= 1 && y >= s.y && y <= s.y + 2);
   const salt = dorfSalz(seed);
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
     const tile = t(x, y), r = hash(x, y, salt), px = (x + 0.5) * 16, py = (y + 1) * 16;
-    if (tile === T.baum) props.push({ ...b("dorf", pick(TREES, hash(x, y, salt + 7))), px: px + Math.round((r - 0.5) * 8), py: py - Math.round(hash(x, y, salt + 8) * 5) });
+    if (tile === T.baum && verdeckt(x, y)) props.push({ ...b("dorf", pick(["stumpf_alt", "busch_gruen", "busch_dorn", "fels_klein"], hash(x, y, salt + 7))), px, py });
+    else if (tile === T.baum) props.push({ ...b("dorf", pick(TREES, hash(x, y, salt + 7))), px: px + Math.round((r - 0.5) * 8), py: py - Math.round(hash(x, y, salt + 8) * 5) });
     if (tile === T.brunnen) props.push({ ...b("dorf", "brunnen_dach"), px, py });
     if (tile === T.werkbank) props.push({ ...b("dorf", "stand_offen"), px, py });
     if (tile === T.zaun) {
@@ -72,7 +77,7 @@ export function bühneDorf(k: Karte, seed: string, ausbau: readonly string[] = [
     if (tile === T.gras) {
       const d = fogDist(k, x + 0.5, y + 0.5), rr = hash(x, y, salt + 3);
       const amWeg = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => t(x + dx!, y + dy!) === T.weg);
-      if (!amWeg && d > 8 && d < 17 && rr < 0.03) late.push({ ...b("dorf", pick(["busch_gruen", "busch_gruen", "busch_beeren", "busch_dorn", "fels_klein", "stumpf_alt"], rr / 0.03)), x, y });
+      if (!amWeg && d > 8 && d < 17 && rr < 0.03) klein(pick(["busch_gruen", "busch_gruen", "busch_beeren", "busch_dorn", "fels_klein", "stumpf_alt"], rr / 0.03), x, y);
     }
   }
   for (const sp of k.spots) {
@@ -83,7 +88,7 @@ export function bühneDorf(k: Karte, seed: string, ausbau: readonly string[] = [
   // Small things where people work: bucket at the well, goods at the stall, graves behind the chapel, a scarecrow
   const free = (x: number, y: number) => t(x, y) === T.gras;
   const spot = (kind: Spot["kind"]) => k.spots.find((s) => s.kind === kind);
-  const at = (f: string, x: number, y: number) => { if (free(x, y)) late.push({ ...b("dorf", f), x, y }); };
+  const at = (f: string, x: number, y: number) => { if (free(x, y)) klein(f, x, y); };
   const well = spot("brunnen"); if (well) { at("eimer", well.x - 1, well.y + 1); at("trog", well.x - 2, well.y - 1); }
   const stall = spot("kraemer"); if (stall) { at("fass", stall.x + 2, stall.y + 1); at("sack", stall.x + 2, stall.y - 1); at("kiste", stall.x + 3, stall.y + 1); }
   const chap = spot("kapelle");
@@ -106,7 +111,14 @@ export function bühneDorf(k: Karte, seed: string, ausbau: readonly string[] = [
   }
   const tor = spot("tor"); if (tor && free(tor.x - 1, tor.y - 1)) props.push({ ...b("dorf", "schild_rechts"), px: (tor.x - 0.5) * 16, py: tor.y * 16 });
   for (const h of k.spots.filter((s) => s.kind === "haus")) if (h.index! % 3 === 0) at(pick(["holzstapel", "fass", "regentonne", "hackklotz"], (h.index! / 3) % 1 + hash(h.x, h.y) * 0.99), h.x + 2, h.y - 1);
-  return { ground: late, props };
+  return { ground: [], props };
+}
+
+/** Tiles of the village taken by small things, as y * w + x. Never in the middle of a lane the fog leaves open, and never a place one uses: there one steps over them. */
+export function hindernisse(k: Karte, props: readonly Prop[]): Set<number> {
+  const lassen = freieWege(k, 0);
+  for (const s of k.spots) lassen.add(s.y * k.w + s.x);
+  return new Set(props.flatMap((p) => (p.auf && !lassen.has(p.auf.y * k.w + p.auf.x) ? [p.auf.y * k.w + p.auf.x] : [])));
 }
 
 // ---------- Fog path ----------
@@ -186,33 +198,53 @@ export const merkmalBild: Bild = b("nebel", "grenzstein_wach");
 // ---------- The workshop inside ----------
 
 /** Station → picture: in use, and covered (cloth: shown dark). Frames of an animation are listed in order. */
-export const STATION_BILD: Record<string, { an: string[]; aus: string }> = {
-  feuer: { an: ["feuerstelle_klein_01", "feuerstelle_klein_02", "feuerstelle_klein_03"], aus: "feuerstelle_aus" },
+export const STATION_BILD: Record<string, { an: string[]; aus: string; nachts?: string[]; fertig?: string }> = {
+  feuer: { an: ["feuerstelle_klein_01", "feuerstelle_klein_02", "feuerstelle_klein_03"], nachts: ["feuerstelle_gross_01", "feuerstelle_gross_02", "feuerstelle_gross_03"], aus: "feuerstelle_aus" },
   werkbank: { an: ["werkbank_stufe-1"], aus: "werkbank_stufe-1" },
-  moerser: { an: ["moerser_leer"], aus: "moerser_leer" },
+  moerser: { an: ["moerser_leer"], aus: "moerser_leer", fertig: "moerser_fertig" },
   regal: { an: ["regal_voll"], aus: "regal_leer" },
-  destille: { an: ["destille_leer"], aus: "destille_leer" },
-  eiskiste: { an: ["eiskiste_leer"], aus: "eiskiste_leer" },
+  destille: { an: ["destille_leer"], aus: "destille_leer", fertig: "destille_fertig" },
+  eiskiste: { an: ["eiskiste_leer"], aus: "eiskiste_leer", fertig: "eiskiste_fertig" },
   instrumente: { an: ["messtisch_leer"], aus: "messtisch_leer" },
-  feuerschale: { an: ["feuerschale_leer"], aus: "feuerschale_leer" },
-  bottich: { an: ["einweichbottich_leer"], aus: "einweichbottich_leer" },
+  feuerschale: { an: ["feuerschale_arbeitet_01", "feuerschale_arbeitet_02"], aus: "feuerschale_leer" },
+  bottich: { an: ["einweichbottich_leer"], aus: "einweichbottich_leer", fertig: "einweichbottich_fertig" },
   braukessel: { an: ["kessel_arbeitet_01", "kessel_arbeitet_02"], aus: "kessel_leer" },
-  grabkiste: { an: ["grabkiste_leer"], aus: "grabkiste_leer" },
-  mondfenster: { an: ["mondfenster_leer"], aus: "mondfenster_leer" },
+  grabkiste: { an: ["grabkiste_leer"], aus: "grabkiste_leer", fertig: "grabkiste_fertig" },
+  mondfenster: { an: ["mondfenster_leer"], nachts: ["mondfenster_arbeitet_01", "mondfenster_arbeitet_02"], aus: "mondfenster_leer", fertig: "mondfenster_fertig" },
   reiferegal: { an: ["kraemer_flaschen"], aus: "kraemer_leer" },
   mischkelch: { an: ["kapelle_kelch"], aus: "kapelle_kelch" },
   trockengestell: { an: ["trockengestell_arbeitet_01"], aus: "trockengestell_leer" },
   lehrlingspult: { an: ["lehrlingspult_arbeitet_01", "lehrlingspult_arbeitet_02"], aus: "lehrlingspult_leer" },
 };
+/** The windows of the workshop: by day, at night, and when nothing but fog stands before them. */
+export const FENSTER = ["innen_fenster-tag", "innen_fenster-nacht", "innen_fenster-nebel"] as const;
 /** The measuring table fills up with the instruments you own. */
 export const messtisch = (n: number) => (n <= 0 ? "messtisch_leer" : `messtisch_${Math.min(3, n)}`);
 
 /** What the workshop looks like at this point of the run: upgrades bought, laws in the codex and in the world, lamps burning, fog blossoms hung up. */
-export type WerkstattStand = { readonly ausbau: readonly string[]; readonly kodex: number; readonly laternen: number; readonly blueten: number; readonly alleBlueten: boolean; /** Bottles on the Reiferegal, and the pictures of the finished Meisterstücke (kunst.ts). */ readonly reifend?: number; readonly stuecke?: readonly string[] };
+export type WerkstattStand = { readonly ausbau: readonly string[]; readonly kodex: number; readonly laternen: number; readonly blueten: number; readonly alleBlueten: boolean; /** Bottles on the Reiferegal, and the pictures of the finished Meisterstücke (kunst.ts). */ readonly reifend?: number; readonly stuecke?: readonly string[];
+  /** Ingredients and bottles in the house, processes with something ready to use, something under the earth, instruments owned, deep night. */
+  readonly vorrat?: number; readonly fertig?: ReadonlySet<string>; readonly vergraben?: boolean; readonly instrumente?: number; readonly nacht?: boolean };
+
+/** The picture of a station as things stand (more than one: they take turns). */
+export function stationBild(id: StationId, on: boolean, w: WerkstattStand): string[] {
+  const def = STATION_BILD[id]!, da = (a: string) => w.ausbau.includes(a);
+  if (id === "instrumente") return [messtisch(w.instrumente ?? 0)];
+  if (id === "werkbank") return [`werkbank_stufe-${da("werkbank3") ? 3 : da("werkbank2") ? 2 : 1}`];
+  if (id === "trockengestell") return [w.alleBlueten ? "trockengestell_fertig" : w.blueten ? def.an[0]! : def.aus];
+  if (id === "reiferegal") return [w.reifend ? def.an[0]! : def.aus];
+  if (id === "regal") return [(w.vorrat ?? 99) >= 14 ? "regal_voll" : w.vorrat ? "regal_halb" : "regal_leer"];
+  if (!on) return [def.aus];
+  if (id === "grabkiste" && w.vergraben) return ["grabkiste_arbeitet_01", "grabkiste_arbeitet_02"];
+  const p = station(id).process;
+  if (def.fertig && p && w.fertig?.has(p)) return [def.fertig];
+  return w.nacht && def.nachts || def.an;
+}
 const LEER: WerkstattStand = { ausbau: [], kodex: 0, laternen: 0, blueten: 0, alleBlueten: false };
 const stufe = (anteil: number) => Math.max(0, Math.min(5, anteil > 0 ? Math.max(1, Math.floor(anteil * 5)) : 0));
 
-export function bühneWerkstatt(k: Karte, usable: (id: StationId) => boolean, instruments = 0, w: WerkstattStand = LEER): Bühne {
+export function bühneWerkstatt(k: Karte, usable: (id: StationId) => boolean, instruments = 0, stand: WerkstattStand = LEER): Bühne {
+  const w = { ...stand, instrumente: instruments };
   const da = (id: string) => w.ausbau.includes(id);
   const ground: Decal[] = [], props: Prop[] = [], late: Decal[] = [];
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
@@ -232,18 +264,14 @@ export function bühneWerkstatt(k: Karte, usable: (id: StationId) => boolean, in
       late.push({ ...b("werk", `teppich_${name}`), x: kessel.x + dx, y: kessel.y + dy });
     }
   }
-  for (const x of [6, 11]) if (tileAt(k, x, 1) === T.mauer) late.push({ ...b("werk", "innen_fenster-nebel"), x, y: 1 });
+  // (the two windows are drawn by the scene: they show the hour and the weather, szene.ts)
   late.push({ ...b("werk", "innen_balken-kraeuter"), x: 14, y: 0, dy: 8 });
   for (const sp of k.spots) {
     if (sp.kind !== "station" || !sp.station || !sp.area) continue;
     const a = sp.area, def = STATION_BILD[sp.station];
     if (!def) continue;
     const on = usable(sp.station);
-    const f = sp.station === "instrumente" ? messtisch(instruments)
-      : sp.station === "werkbank" ? `werkbank_stufe-${da("werkbank3") ? 3 : da("werkbank2") ? 2 : 1}`
-      : sp.station === "trockengestell" ? (w.alleBlueten ? "trockengestell_fertig" : w.blueten ? def.an[0]! : def.aus)
-      : sp.station === "reiferegal" ? (w.reifend ? def.an[0]! : def.aus)
-      : on ? def.an[0]! : def.aus;
+    const f = stationBild(sp.station, on, w)[0]!;
     // Against a side wall the picture leans on the wall; otherwise it stands centred on its tiles
     const breit = /^(regal_)/.test(f) ? 16 : 32;
     const left = a.x * 16, right = (a.x + a.w) * 16;
@@ -312,7 +340,8 @@ export function alleNamen(): Bild[] {
   for (const f of ["pfad-deko_steinmaennchen", "pfad-deko_pflock", "pfad-deko_zweigkreuz", "pfad-deko_laternenrest", merkmalBild.f]) out.push(b("nebel", f));
   for (const z of ZIELE) out.push(b("nebel", `ziel_${z}`));
   for (const f of FUNDSTELLEN) out.push(b("nebel", `fundstelle_${f}_voll`), b("nebel", `fundstelle_${f}_leer`));
-  for (const d of Object.values(STATION_BILD)) for (const f of [...d.an, d.aus]) out.push(b("werk", f));
+  for (const d of Object.values(STATION_BILD)) for (const f of [...d.an, d.aus, ...(d.nachts ?? []), ...(d.fertig ? [d.fertig] : [])]) out.push(b("werk", f));
+  for (const f of ["regal_halb", "grabkiste_arbeitet_01", "grabkiste_arbeitet_02", ...FENSTER]) out.push(b("werk", f));
   for (let n = 0; n <= 3; n++) out.push(b("werk", messtisch(n)));
   for (let n = 0; n <= 5; n++) out.push(b("werk", `kodex-schrein_stufe-${n}`), b("werk", `laternenstaender_stufe-${n}`));
   for (const f of ["werkbank_stufe-2", "werkbank_stufe-3", "trockengestell_fertig", "moebel_bett", "pinnwand_voll", "moebel_truhe", "moebel_sanduhr", "moebel_kerze", "moebel_laterne", "moebel_becher", "moebel_teekrug", "moebel_teller", "moebel_schluessel", "moebel_spiegel"]) out.push(b("werk", f));

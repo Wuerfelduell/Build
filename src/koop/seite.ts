@@ -3,6 +3,8 @@
 import { h } from "../ui/dom.ts";
 import type { App, Game } from "../ui/app.ts";
 import type { WorldView } from "../world/index.ts";
+import type { StationId } from "../game/stationen.ts";
+import { stattName } from "../game/staetten.ts";
 import type { WeltSzene } from "../world/szene.ts";
 import { HAELFTE, TASTE, partner, schale, type Seite } from "./partner.ts";
 import { RICHTUNGEN, naechstes, type Richtungstat, type Spieler, type Tat } from "./tasten.ts";
@@ -10,6 +12,13 @@ import "./koop.css";
 
 const AUSWAHL = "button:not(:disabled),select:not(:disabled),textarea,input,summary";
 const TEXT = "textarea,input:not([type=checkbox])";
+/** What the other keeper is doing at a station, for the sign at the edge. */
+const TUT: Record<StationId, string> = {
+  werkbank: "steht an der Werkbank", feuer: "schürt das Feuer", regal: "sucht im Regal", instrumente: "misst am Messtisch", braukessel: "rührt im Kessel",
+  moerser: "steht am Mörser", feuerschale: "verbrennt etwas", bottich: "weicht etwas ein", destille: "steht an der Destille", eiskiste: "öffnet die Eiskiste", grabkiste: "gräbt an der Grabkiste", mondfenster: "steht am Mondfenster",
+  reiferegal: "steht am Reiferegal", mischkelch: "steht am Mischkelch", trockengestell: "steht am Trockengestell", lehrlingspult: "schreibt am Lehrlingspult", kompost: "steht am Komposthaufen",
+  beet: "gräbt im Beet", brunnen: "schöpft am Brunnen", kraemer: "feilscht bei der Krämerin", laterne: "steht am Laternenpfahl", lehrbuch: "liest im Lehrbuch", haus: "redet mit jemandem",
+};
 const istRichtung = (t: Tat): t is Richtungstat => RICHTUNGEN.includes(t as Richtungstat);
 
 /** Before Phaser starts: losing the browser's focus to the other half is no reason to stop walking. */
@@ -227,8 +236,8 @@ export function haelfteStarten(g: Game, app: App, view: WorldView, neueWelt: () 
   const woIst = (p: Seite) => {
     const f = p.szene();
     if (p.kaempft()) return "kämpft im Nebel";
-    if (f?.mode === "pfad") return "ist auf dem Pfad";
-    if (p.app.isOpen() && p.app.station) return { werkbank: "steht an der Werkbank", gespraech: "redet mit jemandem", beet: "gräbt im Beet", sammeln: "schöpft am Brunnen", laden: "feilscht bei der Krämerin", laternen: "steht am Laternenpfahl", kessel: "rührt im Kessel", kompost: "steht am Komposthaufen", blueten: "steht am Trockengestell", lehrling: "schreibt am Lehrlingspult" }[p.app.tab as string] ?? "arbeitet";
+    if (f?.mode === "pfad") return f.statt ? `ist abseits: ${stattName(f.statt)}` : "ist auf dem Pfad";
+    if (p.app.isOpen() && p.app.station) return TUT[p.app.station.id];
     if (p.app.isOpen()) return "liest";
     return f?.mode === "werkstatt" ? "ist in der Werkstatt" : p.g.where === "garten" ? "ist im Garten" : "ist im Dorf";
   };

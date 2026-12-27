@@ -1,7 +1,7 @@
 // Nebelakten-style turn: announced attacks with their blows, heavy blows that can't be parried, the counter-strike.
 import { describe, expect, it } from "vitest";
 import { generateWorld } from "../src/magic/index.ts";
-import { endRound, enemyPlan, enemyResolve, intentOf, judgeTiming, makeZone, plannedBlows, playerAct, reachableWeapons, rollCreature, startFight, type Creature } from "../src/combat/fight.ts";
+import { endRound, enemyPlan, enemyResolve, intentOf, judgeTiming, makeZone, plannedBlows, playerAct, reachableWeapons, rollCreature, startFight, zugHinweis, type Creature } from "../src/combat/fight.ts";
 import { BESTIARY } from "../src/combat/wesen.ts";
 import { KAMPF, RING_CURVES, RING_CURVES_SANFT } from "../src/combat/werte.ts";
 
@@ -115,5 +115,38 @@ describe("neue Bewegungen", () => {
     for (const a of enemyPlan(f)) enemyResolve(f, a, "parry");
     expect(f.outcome).toBe("won");
     expect(f.stats.finish).toBe("konter");
+  });
+});
+
+describe("Was für oder gegen einen Zug spricht", () => {
+  const f0 = (id: string) => startFight(w, 0, creature(id, C3()), 24, "hinweis");
+  it("a crust halves the strike, and the full swing breaks it", () => {
+    const f = f0("hohle");
+    f.creature.intent = "haut";
+    expect(zugHinweis(f, "strike")).toEqual({ text: "Kruste: wirkt halb", gut: false });
+    expect(zugHinweis(f, "schwung")!.gut).toBe(true);
+    expect(intentOf(f)!.tags.join(" ")).toContain("nur halb");
+  });
+  it("nothing but smoke holds on a creature that has thinned out", () => {
+    const f = f0("wollkind");
+    f.creature.intent = "schwinden";
+    expect(zugHinweis(f, "strike")!.text).toBe("geht hindurch");
+    expect(zugHinweis(f, "throw", "Pulver")!.text).toBe("geht hindurch");
+    expect(zugHinweis(f, "throw", "Rauch")).toBeNull();
+  });
+  it("gives nothing away that the keeper cannot see", () => {
+    const f = f0("gesichtslos");
+    f.creature.intent = "schwinden";
+    expect(zugHinweis(f, "strike")).toBeNull();
+    const g = f0("hohle");
+    g.creature.intent = "haut"; g.keeper.curses.taub = 2;
+    expect(zugHinweis(g, "strike")).toBeNull();
+  });
+  it("the echo of the last move warns before it is made again", () => {
+    const f = f0("nachhallding");
+    f.creature.intent = "schlag";
+    playerAct(f, { kind: "strike", grade: "good" });
+    expect(zugHinweis(f, "strike")!.gut).toBe(false);
+    expect(zugHinweis(f, "throw", "Pulver")).toBeNull();
   });
 });

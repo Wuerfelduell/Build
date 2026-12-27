@@ -21,7 +21,7 @@ import { NACHSCHUB, besonders, maxOffenOf, mitGrenze, nebelMehr, plus, wetterLis
 import { STATIONEN } from "./stationen.ts";
 import { brewMinutesOf, deadlineExtra, gatherMinutesOf, hatAusbau, lampNightsExtra, probeMinutesOf, sellExtra, sourceMaxOf, sourceRefillOf, stelleAuf } from "./ausbau.ts";
 import { ernte, gartenMorgen, gesaet } from "./garten.ts";
-import { grundton, kunstKann, kunstNacht, mitReife, nutzeFreieProbe, reifeStufe, rezeptZu, seiteMit, uebe, uebung } from "./kunst.ts";
+import { bluetenReife, grundton, kunstKann, kunstNacht, mitReife, nutzeFreieProbe, REIFE_NAME, reifeStufe, rezeptZu, seiteMit, uebe, uebung } from "./kunst.ts";
 import { kann, type HandgriffId } from "./handgriffe.ts";
 import { lerneAusFehlschlag, meisterRezept, meistersErbe, ringZettel, zettelErgaenzen, type NachtBericht, type Zettel } from "./einstieg.ts";
 import { folgen, folgenNacht, lohnVon, ruht } from "./folgen.ts";
@@ -170,6 +170,8 @@ export type RunState = {
   /** Places behind the signposts and what the keeper did there (staetten.ts), and the laws they told. */
   staetten?: Partial<Record<import("./staetten.ts").StattId, import("./staetten.ts").StattStand>>;
   stattWahrheit?: string[];
+  /** Laws somebody handed over in full, with where from (gehoert.ts). */
+  gesagt?: { law: string; von: string }[];
   /** The keeper's life out on the journey and the Sammlung waiting for the next fight, so a reload does not heal. */
   unterwegs?: { leben: number; mut: number; /** The place the keeper is in right now. */ statt?: import("./staetten.ts").StattId };
   /** A fight that has begun: after a reload the same one starts again instead of being escaped. */
@@ -363,7 +365,8 @@ export function doBrew(s: RunState, input: { steps: Step[]; vessel: string; heat
       day: day(s),
       ton: grundton(s.world, outcome.essence, fact.ring ?? s.ring),
     };
-    if (geuebt >= 3) potion = mitReife(potion, BALANCE.kunst.uebungReife);
+    const reife = (geuebt >= 3 ? BALANCE.kunst.uebungReife : 0) + bluetenReife(s, input.steps);
+    if (reife) potion = mitReife(potion, reife);
     s.potions.push(potion);
     uebe(s, rezept, 1);
   }
@@ -745,9 +748,15 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
       lines.push(speak(s, c, v, "side_effect", { Nebenwirkung: `${cap(side)}.` }) ?? `Es hat gewirkt, aber ${side}.`);
     } else lines.push(speak(s, c, v, "thanks", {}) ?? "Es hat gewirkt.");
     const pay = r.reward.kind === "coin" ? `${lohn} ${lohn === 1 ? "Münze" : "Münzen"}` : r.reward.kind === "goods" ? "einen Korb mit Zutaten" : r.reward.kind === "clarity" ? "ein Versprechen" : "einen Gefallen";
-    const mehr = applyReward(s, { ...r, reward: { ...r.reward, amount: lohn } });
-    if (mehr) zeichen.unshift(`(${mehr})`);
-    lines.push(speak(s, c, v, "pay", { Preis: pay }) ?? `Du bekommst ${pay}.`, ...zeichen);
+    const ertrag = applyReward(s, { ...r, reward: { ...r.reward, amount: lohn } });
+    lines.push(speak(s, c, v, "pay", { Preis: pay }) ?? `Du bekommst ${pay}.`, ...(ertrag ? [`(${ertrag})`] : []), ...zeichen);
+    // Whoever is helped with a ripe bottle notices
+    const st = reifeStufe(flasche), mehr = BALANCE.kunst.reifMuenzen[st] ?? 0;
+    if (st) {
+      s.coins += mehr;
+      vs.trust = Math.min(100, vs.trust + (BALANCE.kunst.reifVertrauen[st] ?? 0));
+      lines.push(`(Weil es ${REIFE_NAME[st]} war: ${mehr} ${mehr === 1 ? "Münze" : "Münzen"} dazu und mehr Vertrauen.)`);
+    }
     s.achievements.push(`quest:${r.domain}`);
     revealSecrets(s, c, r);
     log(s, `${v.name}: ${lines.join(" ")}`, "win");

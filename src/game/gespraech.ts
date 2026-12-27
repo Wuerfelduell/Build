@@ -571,6 +571,7 @@ export const FOLGEN: readonly Folge[] = [
     tun: (s) => {
       const laws = s.world.laws.filter((l) => l.ring <= s.ring && !s.codex.includes(l.id) && lesbar(l, s.world));
       const law = laws.length ? laws[Math.floor(stream(s.seed, "folge-seiten").next() * laws.length)]! : null;
+      if (law) (s.gesagt ??= []).push({ law: law.id, von: "Auf der Seite unter dem Altarstein" });
       return [law
         ? `Auf der Seite steht, in der engen Schrift des alten Meisters: „${describeLaw(law, s.world)}“ Beweisen musst du es selbst, aber jetzt weißt du, wonach du suchst.`
         : "Die Seiten sind leer bis auf Flecken. Was draufstand, hast du schon selbst herausgefunden."];
