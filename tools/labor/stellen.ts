@@ -1,15 +1,21 @@
-// Nur die drei Datenmodule laden. Spielregeln (z. B. clock.ts und run.ts)
+// Nur die Datenmodule laden. Spielregeln (z. B. clock.ts und run.ts)
 // übernehmen Werte schon beim Import und müssen deshalb erst nach setzen()
 // im frischen Kindprozess dynamisch importiert werden.
 import * as balance from "../../src/game/balance.ts";
 import * as nebel from "../../src/game/nebel-werte.ts";
 import * as kampf from "../../src/combat/werte.ts";
+import * as gerede from "../../src/game/gerede-werte.ts";
+import * as umstand from "../../src/game/umstand.ts";
+import * as wege from "../../src/game/wege-werte.ts";
 import type { Werte } from "./typen.ts";
 
 export const quellen: Record<string, object> = {
   "src/game/balance.ts": balance,
   "src/game/nebel-werte.ts": nebel,
   "src/combat/werte.ts": kampf,
+  "src/game/gerede-werte.ts": gerede,
+  "src/game/umstand.ts": umstand,
+  "src/game/wege-werte.ts": wege,
 };
 
 type Feld = { datei: string; objekt: object; key: string; wert: number };
@@ -33,7 +39,7 @@ export function felder() {
 
 const positiv = new Set([
   "balance.daySeconds", "balance.fogLevelsPerHouse", "balance.askPerDay",
-  "kampf.zerfasern.alle", "kampf.wuchtMult", "kampf.substancePer",
+  "gerede_werte.nebelBrauchAlle", "kampf.zerfasern.alle", "kampf.wuchtMult", "kampf.substancePer",
 ]);
 
 export function setzen(werte: Werte): void {

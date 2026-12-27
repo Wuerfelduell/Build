@@ -24,7 +24,8 @@ export async function suche(labor: Labor): Promise<Bericht> {
   const katalog = verzeichnis(labor.root);
   console.error("Ausgangslage · alle Profile");
   const basis = (await labor.gruppen([{}], seeds(10)))[0]!;
-  const verstellbar = katalog.filter(z => !z.fest);
+  // Umstände und Prüfungen ändern im gewöhnlichen Lauf nichts. Sie misst `gesamt`, einzelne `zahl` mit --umstand.
+  const verstellbar = katalog.filter(z => !z.fest && !/^(umstaende|pruefungen|grenzen|nachschub|laeufe)\./.test(z.pfad));
   for (const z of katalog) if (z.fest) console.error(z.pfad + " · " + z.hinweis);
   console.error("Grobe Suche · " + verstellbar.length + " Zahlen");
   const grob = await reihen(labor, basis, verstellbar, false);

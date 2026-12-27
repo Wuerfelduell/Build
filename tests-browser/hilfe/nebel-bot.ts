@@ -19,7 +19,7 @@ registerHooks({
   },
 })
 export const generateCheckedWorld = () => ({ world })
-export const solveRing = () => ({ world })
+export const solveOuterRings = () => [{ world }]
 
 const bilder: Record<string, RunState> = {}
 let nacht: RunState | undefined

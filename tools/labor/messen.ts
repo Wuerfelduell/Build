@@ -5,13 +5,13 @@ import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { availableParallelism } from "node:os";
 import type { World } from "../../src/magic/types.ts";
-import { spieler, type Gruppe, type Lauf, type Spieler, type Werte } from "./typen.ts";
+import { spieler, type Fall, type Gruppe, type Lauf, type Spieler, type Werte } from "./typen.ts";
 import { felder } from "./stellen.ts";
 
 export const standard: Record<Spieler, number> = {
   kenner: 0, forscher: 0.06, probierer: 0.22, helfer: 0.12, kaempfer: 0.15,
 };
-export const seeds = (n: number) => Array.from({ length: n }, (_, i) => "PRUEF-" + i);
+export const seeds = (n: number, ab = 0) => Array.from({ length: n }, (_, i) => "PRUEF-" + (i + ab));
 export const cache = resolve("tools/.cache/labor");
 export const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8" }).trim();
 export const hash = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
@@ -25,13 +25,18 @@ export class Zeitlimit extends Error {
 }
 
 type Ergebnis = { lauf: Lauf; tagebuch: string[]; ms: number };
-type Job = { seed: string; spieler: Spieler; patzer: number; werte: Werte };
+type Job = { seed: string; spieler: Spieler; patzer: number; werte: Werte; fall?: Fall };
 type Optionen = { bis?: number; parallel?: number; patzer?: number; ordner?: string; root?: string; warm?: boolean };
 const basiswerte = felder();
+/** Gleiche Läufe bekommen denselben Schlüssel, egal wie der Fall geschrieben ist. Der gewöhnliche Lauf bleibt leer. */
+export const ordne = (f: Fall = {}): Fall => ({
+  ...(f.umstaende?.length && { umstaende: [...f.umstaende].sort() }), ...(f.stufe && { stufe: f.stufe }),
+  ...(f.ohne?.length && { ohne: [...f.ohne].sort() }), ...(f.zuzweit && { zuzweit: true }),
+});
 export function schluessel(inhalt: string, job: Job) {
   const einstellungen = Object.entries(job.werte).filter(([pfad, v]) => basiswerte.get(pfad)?.wert !== v)
     .sort(([a], [b]) => a.localeCompare(b));
-  return hash([inhalt, job.seed, job.spieler, job.patzer, einstellungen]);
+  return hash([inhalt, job.seed, job.spieler, job.patzer, einstellungen, ordne(job.fall)]);
 }
 
 const flags = ["--experimental-transform-types", "--no-warnings"];
@@ -82,7 +87,7 @@ export class Labor {
     this.patzer = opt.patzer;
     this.ordner = opt.ordner ?? cache;
     mkdirSync(this.ordner, { recursive: true });
-    const dateien = ["spieler", "sicht", "stellen", "kenner", "verlauf", "probe", "abbild", "frueh"];
+    const dateien = ["spieler", "sicht", "stellen", "kenner", "verlauf", "probe", "abbild", "frueh", "start", "sicht-spaet", "spieler-spaet"];
     this.inhalt = hash([commit, process.version, process.platform, process.arch, Intl.DateTimeFormat().resolvedOptions().locale,
       ...dateien.map(x => readFileSync(resolve(this.root, "tools/labor/" + x + ".ts"), "utf8"))]);
   }
@@ -129,8 +134,8 @@ export class Labor {
     return ["tools/labor/probe.ts"];
   }
 
-  async lauf(seed: string, wer: Spieler, werte: Werte = {}): Promise<Ergebnis> {
-    const job = { seed, spieler: wer, patzer: this.patzer ?? standard[wer], werte };
+  async lauf(seed: string, wer: Spieler, werte: Werte = {}, fall: Fall = {}): Promise<Ergebnis> {
+    const job: Job = { seed, spieler: wer, patzer: this.patzer ?? standard[wer], werte, fall: ordne(fall) };
     const id = schluessel(this.inhalt, job);
     const datei = resolve(this.ordner, id + ".json");
     try {
@@ -155,16 +160,20 @@ export class Labor {
       return eintrag;
     } catch (e) {
       if (e instanceof Zeitlimit) throw e;
-      throw new Error(`${seed} · ${wer} · ${JSON.stringify(werte)} · ${e}`);
+      throw new Error(`${seed} · ${wer} · ${JSON.stringify(werte)} · ${JSON.stringify(job.fall)} · ${e}`);
     }
   }
 
-  async gruppen(varianten: Werte[], welten: string[], typen: readonly Spieler[] = spieler): Promise<Gruppe[]> {
-    const result = varianten.map(werte => ({ werte, laeufe: [] as Lauf[] }));
+  /** Jede Variante sind andere Zahlen, ein anderer Fall oder beides. `fall` gilt für alle, die keinen eigenen nennen. */
+  async gruppen(varianten: Werte[], welten: string[], typen: readonly Spieler[] = spieler, faelle: Fall | readonly Fall[] = {}): Promise<Gruppe[]> {
+    const result = varianten.map((werte, i): Gruppe => {
+      const fall = ordne(Array.isArray(faelle) ? faelle[i] : faelle as Fall);
+      return { werte, ...(Object.keys(fall).length && { fall }), laeufe: [] as Lauf[] };
+    });
     const jobs = result.flatMap(g => welten.flatMap(seed => typen.map(wer => ({ g, seed, wer }))));
     const dateien = new Set(readdirSync(this.ordner));
     const fehlt = jobs.filter(({ g, seed, wer }) => {
-      const job = { seed, spieler: wer, patzer: this.patzer ?? standard[wer], werte: g.werte };
+      const job = { seed, spieler: wer, patzer: this.patzer ?? standard[wer], werte: g.werte, fall: g.fall };
       return !dateien.has(schluessel(this.inhalt, job) + ".json");
     }).length;
     const proLauf = this.anzahl ? this.sekunden / this.anzahl : 9;
@@ -175,7 +184,7 @@ export class Labor {
       while (pos < jobs.length) {
         const nr = pos++, { g, seed, wer } = jobs[nr]!;
         try {
-          g.laeufe[nr % (welten.length * typen.length)] = (await this.lauf(seed, wer, g.werte)).lauf;
+          g.laeufe[nr % (welten.length * typen.length)] = (await this.lauf(seed, wer, g.werte, g.fall)).lauf;
         } catch (e) { pos = jobs.length; throw e; }
         fertig++;
         if (fertig % 100 === 0 || fertig === jobs.length) {

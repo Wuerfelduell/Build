@@ -25,7 +25,7 @@ registerHooks({
 // lauf-cli liest von allen vier Generatoraufrufen nur .world und spielt erst
 // nach dem letzten. einstieg-cli nennt seine Seeds EIN-n, auch für den Zufallsbot.
 export const generateCheckedWorld = () => ({ world });
-export const solveRing = () => ({ world });
+export const solveOuterRings = () => [{ world }];
 export const stream = (_seed: string, name: string, version?: number) => zufall(world.seed, name, version);
 
 function beobachten<T extends object, K extends keyof T>(obj: T, key: K, record: (value: T[K]) => void) {

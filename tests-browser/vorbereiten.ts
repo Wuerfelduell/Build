@@ -22,7 +22,7 @@ const key = hash.digest("hex");
 const manifest = cache + "/staende.json";
 if (!existsSync(manifest) || JSON.parse(readFileSync(manifest, "utf8")).key !== key) {
   const c = loadContent();
-  // Der bestehende Prüfstand verwendet generateCheckedWorld und solveRing
+  // Der bestehende Prüfstand verwendet generateCheckedWorld und solveOuterRings
   // für alle vier Ringe. Damit startet kein konkurrierender Ring-Worker.
   const start = newRun("PROBE-1", c, { world: welten("PROBE-1")[3]!.world });
   const morgen = structuredClone(start);

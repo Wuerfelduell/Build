@@ -7,6 +7,7 @@ import { lampCandidates as kandidaten } from "../../src/magic/generate/fog.ts";
 import { stream, type Experiment, type World } from "../../src/magic/index.ts";
 import { gather as sammeln, phase as uhr, type RunState } from "../../src/game/run.ts";
 import type { GameContent } from "../../src/game/content.ts";
+import type { Fall } from "./typen.ts";
 import { arrive, endJourney, startGrenze } from "../../src/game/journey.ts";
 export * from "../../src/game/run.ts";
 export * from "../../src/game/nebel.ts";
@@ -26,7 +27,7 @@ let auslassen: () => boolean;
 export const loadContent = () => inhalt;
 export const newRun = () => stand;
 export const generateCheckedWorld = () => ({ world: stand.world });
-export const solveRing = generateCheckedWorld;
+export const solveOuterRings = () => [{ world: stand.world }];
 export const gather = (s: RunState, id: string) => auslassen() ? 0 : sammeln(s, id);
 
 // Die CLI würfelt denselben Versuchsraum bei jeder Flasche erneut aus.
@@ -47,7 +48,7 @@ export function brew(_w: World, e: Experiment, { ring }: { ring: number }) {
   return plan.get(ring)!(e);
 }
 
-export async function kenner(s: RunState, c: GameContent, patzer: number) {
+export async function kenner(s: RunState, c: GameContent, patzer: number, { ohne = [] }: Fall = {}) {
   stand = s;
   inhalt = c;
   const rng = stream(s.seed, "labor/kenner/ernte");
@@ -64,7 +65,9 @@ export async function kenner(s: RunState, c: GameContent, patzer: number) {
   });
   const log = console.log;
   try {
-    for (const k of ["DUMP", "DUMPRING", "DUMPGRENZE", "WARUM"]) delete process.env[k];
+    for (const k of ["LAUF", "STUFE", "GARTEN", "DUMP", "DUMPRING", "DUMPGRENZE", "WARUM"]) delete process.env[k];
+    // Regal, Kelch und Meisterstücke hängen für ihn zusammen
+    process.env.SPAET = [!ohne.includes("regal") && !ohne.includes("stuecke") && "kunst", !ohne.includes("gerede") && "gerede", !ohne.includes("orte") && "orte"].filter(Boolean).join(",");
     process.argv.splice(2, Infinity, s.seed, "40");
     console.log = () => {};
     await import(cli.href);

@@ -24,7 +24,7 @@ it("spielt mit dem Lauf-Bot bis Tag 5 und erhält den gesamten Zustand", async (
   const output = vi.spyOn(console, "log").mockImplementation(() => {});
   vi.doMock("../src/magic/solver/identify.ts", async importOriginal => ({
     ...await importOriginal<typeof import("../src/magic/solver/identify.ts")>(),
-    generateCheckedWorld: () => ({ world }), solveRing: () => ({ world }),
+    generateCheckedWorld: () => ({ world }), solveOuterRings: () => [{ world }],
   }));
   vi.doMock("../src/game/run.ts", async importOriginal => ({
     ...await importOriginal<typeof import("../src/game/run.ts")>(),

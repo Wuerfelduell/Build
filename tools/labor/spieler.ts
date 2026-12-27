@@ -2,7 +2,8 @@
 // tatsächlich Zutaten und Zeit. Der allwissende Vergleich spielt separat.
 import { stream } from "../../src/magic/rng.ts";
 import type { Mischung, Sicht } from "./sicht.ts";
-import type { Spieler } from "./typen.ts";
+import { spaeteres } from "./spieler-spaet.ts";
+import type { Fall, Spieler } from "./typen.ts";
 
 type Gast = Exclude<Spieler, "kenner">;
 type Flasche = Sicht["flaschen"][number];
@@ -23,7 +24,7 @@ function varianten(z: NonNullable<Sicht["zettel"]>) {
   return liste.sort((a, b) => menge(a) - menge(b));
 }
 
-export function spiele(v: Sicht, spieler: Gast, seed: string, patzer: number, notiz: (text: string) => void) {
+export function spiele(v: Sicht, spieler: Gast, seed: string, patzer: number, notiz: (text: string) => void, fall: Fall = {}) {
   const forscht = spieler === "forscher", hilft = spieler === "helfer", kaempft = spieler === "kaempfer";
   const probiert = spieler === "probierer";
   const erprobt = new Map<number, Mischung>();
@@ -32,6 +33,7 @@ export function spiele(v: Sicht, spieler: Gast, seed: string, patzer: number, no
   const vonDerWand = new Set<string>();
   const zungenVersuche = new Set<string>();
   const statistik = { wege: 0, kaempfe: 0 };
+  const spaet = spaeteres(v, spieler, seed, patzer, notiz, fall);
   const besten = () => ["stone", "copper", "iron", ...v.gefaesse].find(x => v.gefaesse.includes(x))!;
   const beschreibe = (m: Mischung) => m.steps.map(x => x.dose + "× " + v.name(x.material)).join(" + ");
 
@@ -52,7 +54,8 @@ export function spiele(v: Sicht, spieler: Gast, seed: string, patzer: number, no
     function helfen() {
       for (const bitte of v.bitten) {
         if (!zeit() || bitte.weg) continue;
-        const passt = (p: Flasche) => p.wirkung && bitte.hilft.includes(p.wirkung) && p.staerke! >= bitte.mindestens;
+        const passt = (p: Flasche) => (p.wirkung && bitte.hilft.includes(p.wirkung) && p.staerke! >= bitte.mindestens)
+          || (p.zweit && bitte.hilft.includes(p.zweit.wirkung) && p.zweit.staerke >= bitte.mindestens);
         let flasche = v.flaschen.find(passt);
         if (!flasche && (hilft || probiert)) {
           const rezept = bitte.hilft.map(w => mittel.get(w)).find(m => m && verfuegbar(m));
@@ -76,11 +79,11 @@ export function spiele(v: Sicht, spieler: Gast, seed: string, patzer: number, no
 
     function aufbrechen(id: number, wohin: string) {
       if (!zeit(100)) return;
-      const w = v.reisen(id, kaempft && weg.chance(0.45), patzer);
+      const w = v.reisen(id, { umweg: kaempft && weg.chance(0.45), patzer, ort: spaet.folgtWegweiser(tag, statistik.wege), kaempft, forscht });
       if (!w) return;
       statistik.wege++;
       statistik.kaempfe += w.kaempfe.length;
-      notiz("Weg " + wohin + (w.kaempfe.length ? " · " + w.kaempfe.join(", ") : "") + (w.ziel ? " · angekommen" : " · umgekehrt"));
+      notiz("Weg " + wohin + (w.kaempfe.length ? " · " + w.kaempfe.join(", ") : "") + (w.orte ? " · " + w.orte : "") + (w.ziel ? " · angekommen" : " · umgekehrt"));
     }
 
     function verfuegbar(m: Mischung) {
@@ -101,10 +104,14 @@ export function spiele(v: Sicht, spieler: Gast, seed: string, patzer: number, no
         if (v.pflanzen.includes(st.material) && v.muenzen > 4) {
           for (let i = 0; i < fehlend && v.haben(st.material, "none") < st.dose; i++) if (!v.saat(st.material)) break;
         }
+        // In besonderen Läufen verkauft der Krämer unter der Theke, was nicht wächst
+        const ware = v.theke?.ware.find(x => x.id === st.material);
+        if (ware) while (v.haben(st.material, st.process) + v.haben(st.material, "none") < st.dose && v.muenzen >= ware.preis && v.nachkaufen(ware.id)) { /* Stück für Stück */ }
         if (st.process !== "none") v.verarbeiten(st.material, st.process, fehlend);
       }
     }
 
+    spaet.morgens(tag);
     for (const b of betroffene) {
       v.fragen(b.id);
       if (hilft) v.fragen(b.id);
@@ -146,7 +153,8 @@ export function spiele(v: Sicht, spieler: Gast, seed: string, patzer: number, no
     for (const [id, n] of Object.entries(v.quellen)) {
       if (n > 0 && zeit(360) && (reserviert.has(id) || v.haben(id, "none") < (kaempft ? 2 : 5))) v.sammeln(id);
     }
-    if (!zeit()) { if (v.tag === tag && !v.ende) v.schlafen(); continue; }
+    const zubett = () => { if (v.tag === tag && !v.ende) { spaet.abends(tag); v.schlafen(); } };
+    if (!zeit()) { zubett(); continue; }
 
     if (v.grenze === "offen") aufbrechen(-1, "zum Kompass");
     else if (v.grenze === "kompass" && v.lichter.length < v.ziel) {
@@ -155,7 +163,7 @@ export function spiele(v: Sicht, spieler: Gast, seed: string, patzer: number, no
       for (const [id, n] of Object.entries(v.vorrat)) if (n > (alt[id] ?? 0) + 1) vonDerWand.add(id);
     }
     for (const b of betroffene) {
-      if (b.weg && (kaempft || hilft || (b.frist === tag && weg.chance(0.5)))) aufbrechen(b.id, b.weg);
+      if (b.weg && (kaempft || hilft || (b.frist === tag && weg.chance(0.5)) || spaet.neugierig(tag))) aufbrechen(b.id, b.weg);
     }
 
     // Nach dem Kompass gibt es keinen neuen Zettel. Erst alte Lichter
@@ -205,6 +213,8 @@ export function spiele(v: Sicht, spieler: Gast, seed: string, patzer: number, no
           erprobt.set(front, p.rezept);
           continue;
         }
+        const bewaehrt = erprobt.get(front);
+        if (bewaehrt && fehlt() > 1 && !versuche && spaet.kessel(bewaehrt, fehlt())) { versuche++; continue; }
         if (++versuche > max) break;
         const offen = reihe.filter(m => !versucht.has(marke(m)));
         let rezept = erprobt.get(front) ?? (probiert && offen.length ? mischen.pick(offen) : offen[0]);
@@ -253,6 +263,7 @@ export function spiele(v: Sicht, spieler: Gast, seed: string, patzer: number, no
           if (d) v.vergleichen(a.id, d.id);
         }
         for (const regel of v.beweisen()) notiz("Im Kodex bewiesen: " + regel);
+        spaet.pruefen(zeit, reserviert);
       }
     }
     for (let i = 0; i < (hilft ? 4 : probiert ? 3 : kaempft ? 1 : 0) && zeit(100) && rueckschlaege < 2; i++) {
@@ -264,12 +275,13 @@ export function spiele(v: Sicht, spieler: Gast, seed: string, patzer: number, no
       const p = v.flaschen.find(x => x.wirkung === "ward");
       if (p && v.nebel >= 2 && fehlt() <= 0) v.bann("laterne", p.id);
     }
-    if (zeit() && v.flaschen.length > 8) v.verkaufen(v.flaschen.slice(0, -6).map(p => p.id));
+    if (zeit()) spaet.werkeln(tag, fehlt() <= 0, m => verfuegbar(m) ? m : null, mittel);
+    if (zeit() && v.flaschen.length > spaet.behalten()) spaet.verkaufen();
     if (hilft && zeit()) {
       v.warten(["night"]);
       if (zeit(10) && v.ruf && !patzt()) v.reden(v.ruf);
     }
-    if (v.tag === tag && !v.ende) v.schlafen();
+    zubett();
   }
   return statistik;
 }

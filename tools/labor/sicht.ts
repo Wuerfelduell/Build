@@ -9,7 +9,7 @@ import { VESSELS } from "../../src/magic/grammar/vessels.ts";
 import { stream } from "../../src/magic/rng.ts";
 import { KAMPF, QTE } from "../../src/combat/werte.ts";
 import { canAct, endRound, enemyPlan, enemyResolve, intentOf, judgeDefense, judgeTiming, makeZone, playerAct,
-  potionAction, spawnBoss, spawnCreature, startFight, type Action, type Creature } from "../../src/combat/fight.ts";
+  potionAction, spawnBoss, spawnCreature, startFight, type Action, type Attack, type Creature, type Fight } from "../../src/combat/fight.ts";
 import { dayFraction, moonOf, SECONDS_PER_MINUTE } from "../../src/game/clock.ts";
 import { pruefeSchritte, zeichenNicht, zettelAktiv } from "../../src/game/einstieg.ts";
 import { pruefeMeister } from "../../src/game/meisterschritte.ts";
@@ -27,11 +27,16 @@ import { afterFight, arrive, bossAt, endJourney, find, startGrenze, startJourney
 import { WEGE } from "../../src/game/wege-werte.ts";
 import { begegnungAn, beuteNehmen, gabe, lebenMax, preisText, waehle, wegOf, type Slot } from "../../src/game/wege.ts";
 import * as R from "../../src/game/run.ts";
+import { dazu, durch, handle, neueRunde, vereint } from "../../src/combat/zuzweit.ts";
+import { besucheOrt, etikett, spaeteSicht, zufallFuerOrte } from "./sicht-spaet.ts";
+import type { Fall } from "./typen.ts";
 
 export type Mischung = { steps: Step[]; vessel: string; heat: Heat; probe?: boolean };
 export type Sicht = ReturnType<typeof sicht>;
 
-export function sicht(s: R.RunState, c: GameContent) {
+export type Reise = { umweg: boolean; patzer: number; /** Folgt dem Wegweiser zu einem Ort im Nebel. */ ort?: boolean; kaempft?: boolean; forscht?: boolean };
+
+export function sicht(s: R.RunState, c: GameContent, fall: Fall = {}) {
   const nebel = nebelOf(s);
   const ende = () => s.lost || nebel.erinnert;
   const minuten = () => (1 - dayFraction(s.time)) * 1440;
@@ -55,6 +60,7 @@ export function sicht(s: R.RunState, c: GameContent) {
     return {
       id: p.id, form: p.form, zeichen: p.sign,
       wirkung: bekannt ? p.effect : null, staerke: bekannt ? p.potency : null,
+      ...etikett(s, p),
       ausgeschlossen: !bekannt && p.effect ? [...zeichenNicht(s, p.effect)] : [],
       rezept: { steps: p.exp.steps.map(x => ({ ...x })), vessel: p.exp.vessel, heat: p.exp.heat },
     };
@@ -82,7 +88,7 @@ export function sicht(s: R.RunState, c: GameContent) {
   // Kampf (src/world/index.ts). Der Gast wählt Umweg und Takt. Der Adapter
   // drückt Tasten zu einer geschätzten Zeit, er setzt keine Schadenswerte.
   let nummer = 0;
-  function reisen(id: number, umweg: boolean, patzer: number) {
+  function reisen(id: number, { umweg, patzer, ort, kaempft = false, forscht = false }: Reise) {
     const grenze = id === -1;
     const start = grenze ? startGrenze(s) : startJourney(s, c, id);
     if (!start.ok || !s.journey) return null;
@@ -90,19 +96,21 @@ export function sicht(s: R.RunState, c: GameContent) {
     const opts = { leben: wesenLeben(s), kompass: nebel.grenze === "kompass" };
     const kaempfe: string[] = [];
     let leben = lebenMax(s), mut = 0;
+    let orte = "";
     function kampf(gegner: Creature) {
-      const f = startFight(s.world, gegner.ring, gegner, leben, s.seed + ":" + s.time, {
-        leben: gabe(s, "leben"), sammlung: gabe(s, "sammlung") + mut, stock: gabe(s, "stock"), flucht: gabe(s, "flucht") > 0,
-      });
+      // Wie in src/world/index.ts: Mantel, Hemd und Bett zählen zur Obergrenze
+      const gaben = { leben: lebenMax(s) - KAMPF.keeperHp, sammlung: gabe(s, "sammlung") + mut, stock: gabe(s, "stock"), flucht: gabe(s, "flucht") > 0 };
+      const f = startFight(s.world, gegner.ring, gegner, leben, s.seed + ":" + s.time, gaben);
       mut = 0;
       const zufall = stream(s.seed, "labor-takt-" + (++nummer));
       const traenke = bestand();
       const fehler = (breite: number) => (zufall.next() + zufall.next() - 1) * breite * (zufall.chance(patzer) ? 2.7 : 1);
-      while (!f.outcome) {
+      // Beide wählen aus derselben Tasche
+      const zugVon = (f: Fight, vergeben: readonly number[] = []): Action => {
         const zone = makeZone(zufall.next);
         const grade = judgeTiming(Math.min(1, Math.max(0, zone.center + fehler(154) / QTE.dur)), zone);
         const ansage = intentOf(f)?.behaviour;
-        const mittel = traenke.filter(p => !f.spent.includes(p.id));
+        const mittel = traenke.filter(p => !f.spent.includes(p.id) && !vergeben.includes(p.id));
         const trank = mittel.find(p => p.form === "tincture" && p.wirkung === "mend" && f.keeper.hp < f.keeper.hpMax / 2)
           ?? (ansage !== "spiegeln" && ansage !== "haut" && ansage !== "schwinden"
             ? mittel.find(p => ["powder", "smoke", "salve"].includes(p.form) && p.wirkung !== "mend" && !!p.zeichen) : null);
@@ -112,18 +120,40 @@ export function sicht(s: R.RunState, c: GameContent) {
           const aktion: Action = potionAction(potion.form) === "use" ? { kind: "use", potion } : { kind: "throw", potion, grade };
           if (!canAct(f, aktion)) zug = aktion;
         }
-        playerAct(f, f.round > 35 ? { kind: "flee" } : zug);
-        for (const a of enemyPlan(f)) {
-          const taste = a.unparryable || f.keeper.hp < 8 || zufall.chance(0.35) ? "dodge" : "parry";
-          const offset = fehler(154 * Math.sqrt(600 / a.lead));
-          enemyResolve(f, a, judgeDefense(offset < -KAMPF.earlyLimit ? null : taste, offset));
+        return f.round > 35 ? { kind: "flee" } : zug;
+      };
+      const wehre = (f: Fight, a: Attack) => {
+        const taste = a.unparryable || f.keeper.hp < 8 || zufall.chance(0.35) ? "dodge" : "parry";
+        const offset = fehler(154 * Math.sqrt(600 / a.lead));
+        enemyResolve(f, a, judgeDefense(offset < -KAMPF.earlyLimit ? null : taste, offset));
+      };
+      if (fall.zuzweit && gegner.boss) {
+        // Die zweite Person kommt mit an und kämpft genauso gut. Regeln: src/combat/zuzweit.ts
+        const r = neueRunde(f, "Grün");
+        dazu(r, "Rot", lebenMax(s), { ...gaben, sammlung: gabe(s, "sammlung") });
+        while (!f.outcome) {
+          const vergeben: number[] = [];
+          for (const x of [...r.dabei]) if (x.keeper.hp > 0 && !f.outcome) {
+            const zug: Action = x.mit && x.mit.keeper.hp <= 0 ? { kind: "helfen" } : zugVon(x, vergeben);
+            if ("potion" in zug) vergeben.push(zug.potion.id);
+            handle(r, x, zug);
+          }
+          const n = Math.max(0, ...r.dabei.map(x => r.plan.get(x)?.length ?? 0));
+          for (let i = 0; i < n; i++) for (const x of r.dabei) { const a = r.plan.get(x)?.[i]; if (a && x.keeper.hp > 0) wehre(x, a); }
+          for (const x of [...r.dabei]) durch(r, x);
         }
-        endRound(f);
+        afterFight(s, vereint(r));
+      } else {
+        while (!f.outcome) {
+          playerAct(f, zugVon(f));
+          for (const a of enemyPlan(f)) wehre(f, a);
+          endRound(f);
+        }
+        afterFight(s, f);
       }
-      afterFight(s, f);
       if (f.outcome === "won") kampfBlatt(s);
       kaempfe.push(gegner.name + " " + (f.outcome === "won" ? "besiegt" : f.outcome === "lost" ? "verloren" : "geflohen") + " in " + f.round + " Runden");
-      leben = f.keeper.hp;
+      leben = Math.max(1, f.keeper.hp);
       return f.outcome === "won";
     }
     // Wie auf der Begegnungsseite: Der letzte Knopf lässt einen
@@ -154,6 +184,14 @@ export function sicht(s: R.RunState, c: GameContent) {
       gehen(15);
       for (const index of pfad.nischen.keys()) weiter &&= begegne({ art: "n", index });
     }
+    if (weiter && ort) {
+      const b = besucheOrt(s, c, { patzer, kaempft, forscht, wund: leben < lebenMax(s) * 0.6 }, zufallFuerOrte(s), gehen);
+      if (b) {
+        leben = b.heil ? lebenMax(s) : Math.max(Math.min(leben, WEGE.lebenMin), Math.min(lebenMax(s), leben + b.leben));
+        mut += b.mut;
+        orte = b.ort + (b.geloest ? " gelöst" : "");
+      }
+    }
     const r = weiter ? bossAt(s) : null;
     const boss = r === null ? null : spawnBoss(s.world, r, R.conditions(s), opts);
     const ziel = weiter && (!boss || kampf(boss));
@@ -167,11 +205,11 @@ export function sicht(s: R.RunState, c: GameContent) {
     }
     endJourney(s);
     gehen(35);
-    return { kaempfe, ziel, text };
+    return { kaempfe, ziel, text, orte };
   }
 
   const eingetragen = new Set<number>();
-  return {
+  const grund = {
     get tag() { return R.day(s); },
     get phase() { return R.phase(s); },
     get rest() { return minuten(); },
@@ -288,4 +326,7 @@ export function sicht(s: R.RunState, c: GameContent) {
       if (!ende()) traumDerNacht(s, heute);
     },
   };
+  // Kein Objekt-Spread: Das würde die Anzeigen einmal ablesen und dann einfrieren.
+  const spaet = spaeteSicht(s, c, gehen);
+  return Object.defineProperties(grund, Object.getOwnPropertyDescriptors(spaet)) as typeof grund & typeof spaet;
 }

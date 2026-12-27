@@ -2,8 +2,9 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { Labor, Zeitlimit, atomar, seeds } from "./labor/messen.ts";
 import { festhalten, spielstand } from "./labor/stand.ts";
 import { effekt } from "./labor/statistik.ts";
-import { merkmale, spieler, type Bericht, type Gruppe, type Spieler } from "./labor/typen.ts";
+import { merkmale, spieler, systeme, type Bericht, type Fall, type Gruppe, type Spieler, type System } from "./labor/typen.ts";
 import { felder } from "./labor/stellen.ts";
+import { UMSTAENDE } from "../src/game/umstand.ts";
 
 const anfang = Date.now();
 const args = process.argv.slice(2);
@@ -15,7 +16,10 @@ const hilfe = `npm run labor -- lauf <seed> <spieler> [--patzer=0.1]
                  zahl <pfad> <werte...>
                  suche [--warm] [--stunden=2] [--parallel=4]
                  vergleich <commit>
-                 bericht`;
+                 bericht
+                 gesamt [welten=20]
+Dazu für lauf, profil, zahl und vergleich:
+                 --umstand=regenzeit,garten --stufe=0..6 --ohne=${systeme.join(",")} --zuzweit --ab=<erste Welt>`;
 
 function zeige(g: Gruppe, basis?: Gruppe) {
   for (const wer of spieler) {
@@ -44,14 +48,18 @@ async function schreiben(b: Bericht) {
 
 async function main() {
   if (modus === "bericht") return schreiben(JSON.parse(readFileSync(datei + ".json", "utf8")));
-  if (!modus || !["lauf", "profil", "zahl", "suche", "vergleich"].includes(modus)) throw new Error(hilfe);
+  if (!modus || !["lauf", "profil", "zahl", "suche", "vergleich", "gesamt"].includes(modus)) throw new Error(hilfe);
   const stunden = Number(option("stunden") ?? Infinity);
   const parallel = Number(option("parallel") ?? 0);
   const patzer = option("patzer") == null ? undefined : Number(option("patzer"));
   if (!(stunden >= 0) || !Number.isSafeInteger(parallel) || parallel < 0 ||
       (patzer != null && !(patzer >= 0 && patzer <= 1))) throw new Error("Ungültige Grenze oder Patzerquote.");
   const bis = anfang + 3600000 * stunden;
-  const n = modus === "profil" ? Number(a ?? 10) : 10;
+  const liste = (name: string) => option(name)?.split(",").filter(Boolean) ?? [];
+  const fall: Fall = { umstaende: liste("umstand"), stufe: Number(option("stufe") ?? 0), ohne: liste("ohne") as System[], zuzweit: args.includes("--zuzweit") };
+  if (fall.umstaende!.some(x => !UMSTAENDE.some(u => u.id === x)) || fall.ohne!.some(x => !systeme.includes(x)) || !(fall.stufe! >= 0 && fall.stufe! <= 6)) throw new Error(hilfe);
+  const ab = Number(option("ab") ?? 0);
+  const n = modus === "profil" ? Number(a ?? 10) : modus === "gesamt" ? Number(a ?? 20) : Number(option("welten") ?? 10);
   if (!Number.isSafeInteger(n) || n < 1) throw new Error("Positive Anzahl Welten nötig.");
   if (modus === "lauf" && (!a || !spieler.includes(rest[0] as Spieler))) throw new Error(hilfe);
   if (modus === "vergleich" && !a) throw new Error(hilfe);
@@ -73,7 +81,7 @@ async function main() {
     console.error(`Spielstand ${labor.commit} · bis zu ${gesamt} Läufe · ${labor.parallel} Prozesse · vor Cachetreffern etwa ${Math.ceil(gesamt * 9 / Math.min(gesamt, labor.parallel))} s mit fertigen Welten.`);
     if (Date.now() >= bis) throw new Zeitlimit();
     if (modus === "lauf") {
-      const { lauf: l, tagebuch } = await labor.lauf(a!, rest[0] as Spieler);
+      const { lauf: l, tagebuch } = await labor.lauf(a!, rest[0] as Spieler, {}, fall);
       console.log(`${l.seed} · ${l.spieler} · Patzer ${l.patzer}\n` + tagebuch.join("\n"));
       console.log(`${l.ergebnis} an Tag ${l.tag} · Ringe ${l.ringe.map(x => x ?? "–").join("/")} · Nebel bis ${l.nebel} · Münzen ${l.muenzen.join(" → ")}
 ${l.anliegen} Anliegen · ${l.versuche} Versuche · ${l.gesetze} Gesetze · ${l.kaempfe} Kämpfe · ${l.wege} Wege · ${l.verloren.length} Leute verloren · leere Tage ${l.leer.join(", ") || "keine"} · längste Durststrecke ${l.durst}`);
@@ -82,11 +90,17 @@ ${l.anliegen} Anliegen · ${l.versuche} Versuche · ${l.gesetze} Gesetze · ${l.
       mkdirSync("docs/bericht", { recursive: true });
       atomar(datei + ".json", JSON.stringify(b) + "\n");
       await schreiben(b);
+    } else if (modus === "gesamt") {
+      const text = await (await import("./labor/gesamt.ts")).gesamt(labor, n, ab);
+      const ziel = option("nach") ?? "docs/bericht/gesamt.md";
+      atomar(ziel, text);
+      console.log(text + "\nGeschrieben nach " + ziel);
     } else {
-      const basis = (await labor.gruppen([{}], seeds(n)))[0]!;
+      const welten = seeds(n, ab), alle = spieler;
+      const basis = (await labor.gruppen([{}], welten, alle, fall))[0]!;
       zeige(basis);
       if (modus === "zahl") {
-        for (const g of await labor.gruppen(werte.map(v => ({ [a!]: v })), seeds(n))) {
+        for (const g of await labor.gruppen(werte.map(v => ({ [a!]: v })), welten, alle, fall)) {
           console.log(a + " = " + g.werte[a!]);
           zeige(g, basis);
         }
@@ -94,7 +108,7 @@ ${l.anliegen} Anliegen · ${l.versuche} Versuche · ${l.gesetze} Gesetze · ${l.
         const alt = festhalten(a!);
         try {
           const laborAlt = new Labor(alt.commit, { root: alt.root, bis, patzer, warm: args.includes("--warm"), parallel: labor.parallel });
-          const gruppe = (await laborAlt.gruppen([{}], seeds(n)))[0]!;
+          const gruppe = (await laborAlt.gruppen([{}], welten, alle, fall))[0]!;
           console.log(alt.commit + " · Änderung gegenüber " + stand.commit);
           zeige(gruppe, basis);
         } finally { alt.entfernen(); }
