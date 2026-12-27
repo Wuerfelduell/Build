@@ -65,7 +65,7 @@ export async function starten(p: Page, daten: Record<string, string>, url = "/?o
 }
 
 async function bereit(p: Page) {
-  await p.waitForFunction(() => window.app && window.spiel || document.body.innerText.includes("Fehler beim Start"), null, { timeout: 60_000 });
+  await p.waitForFunction(() => window.app && window.spiel || document.body.innerText.includes("lässt sich nicht öffnen"), null, { timeout: 60_000 });
   await p.evaluate(() => {
     if (!window.app) throw Error(document.body.innerText);
     // Die Szene übergibt die Fußkachel bei jedem Bild an die UI. Nur

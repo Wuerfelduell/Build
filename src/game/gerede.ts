@@ -138,7 +138,9 @@ type Grund = { anlass: Anlass; t: ThemaId; seite: 1 | -1; wer?: string };
 
 function gruende(s: RunState, n: Nachtlage): Grund[] {
   const g = stand(s), z = zaehlerOf(s), out: Grund[] = [];
-  const mehr = (k: string, jetzt: number) => { const alt = g.vorher[k] ?? 0; g.vorher[k] = jetzt; return jetzt > alt; };
+  // A save from before the talk existed: what was done long ago is no news
+  const alterStand = !Object.keys(g.vorher).length && day(s) > 2;
+  const mehr = (k: string, jetzt: number) => { const alt = g.vorher[k] ?? (alterStand ? jetzt : 0); g.vorher[k] = jetzt; return jetzt > alt; };
   const letzter = (st: string) => { const r = [...s.requests].reverse().find((x) => x.status === st); return r && da(s, r.villager) ? r.villager : undefined; };
   if (n.knall) out.push({ anlass: "knall", t: "flaschen", seite: -1 }, { anlass: "knall", t: "meister", seite: -1 });
   if (n.gerufen) out.push({ anlass: "gerufen", t: "glocke", seite: -1 });
