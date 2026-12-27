@@ -216,7 +216,15 @@
     "ernte": "Ich hab gesehen, was du aus der Erde ziehst. Das hat nicht mal geschrien.",
     "verkauft": "Beim Krämer hab ich eine von deinen Flaschen in der Hand gehabt. Die war warm.",
     "geweckt": "Du hast jemanden vom Rand zurückgeholt. Das hat sich rumgesprochen, eh ihr daheim wart.",
+    "versaeumt": "Ich hab dich gebeten, und du bist nicht gekommen. Etwas anderes schon.",
+    "vertrieben": "Der Nebel ist da gelegen wie ein Hund. Du hast ihn weggeschickt, und er ist gegangen.",
+    "bluete": "In deinem Garten hat was geblüht, das es nicht gibt. Es hat gut gerochen. Das ist ja das Schlimme.",
+    "bestellt": "Du hast dem Krämer gebracht, was er wollte. Er hat gelächelt. Das hat hier noch keiner gesehen.",
+    "stueck": "Bei dir hängt jetzt was an der Wand, das der Alte nie fertig gekriegt hat. Es ist ganz still, wenn man's anschaut.",
+    "ort": "Da draußen ist heut Nacht was ruhig geworden, das nie ruhig war. Ich hab's bis ins Bett gehört.",
+    "umstand": "Das weiß doch jeder. Seit du da bist, fragt nur keiner mehr nach.",
     "traum": "Hab ich geträumt. Es hat mir jemand ins Ohr gesagt, und das Ohr war am Morgen nass.",
+    "tat": "Von keinem. Ich hab gesehen, was du gemacht hast. Und was nicht.",
     "du": "Das hast du mir erzählt."
   },
   "hoert": {
