@@ -1,0 +1,1402 @@
+[
+  {
+    "datei": "alte-werkstatt_erwacht.png",
+    "schluessel": "alte-werkstatt:erwacht",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "alte-werkstatt_vergessen.png",
+    "schluessel": "alte-werkstatt:vergessen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "alte-werkstatt_verlassen.png",
+    "schluessel": "alte-werkstatt:verlassen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_aufstieg_01.png",
+    "schluessel": "anomalie:aufstieg_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_aufstieg_02.png",
+    "schluessel": "anomalie:aufstieg_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_aufstieg_03.png",
+    "schluessel": "anomalie:aufstieg_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_aufstieg_04.png",
+    "schluessel": "anomalie:aufstieg_04",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_auge_01.png",
+    "schluessel": "anomalie:auge_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_auge_02.png",
+    "schluessel": "anomalie:auge_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_auge_03.png",
+    "schluessel": "anomalie:auge_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_auge_04.png",
+    "schluessel": "anomalie:auge_04",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_echo_01.png",
+    "schluessel": "anomalie:echo_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_echo_02.png",
+    "schluessel": "anomalie:echo_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_echo_03.png",
+    "schluessel": "anomalie:echo_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_echo_04.png",
+    "schluessel": "anomalie:echo_04",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_riss_01.png",
+    "schluessel": "anomalie:riss_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_riss_02.png",
+    "schluessel": "anomalie:riss_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_riss_03.png",
+    "schluessel": "anomalie:riss_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_riss_04.png",
+    "schluessel": "anomalie:riss_04",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_sog_01.png",
+    "schluessel": "anomalie:sog_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_sog_02.png",
+    "schluessel": "anomalie:sog_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_sog_03.png",
+    "schluessel": "anomalie:sog_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_sog_04.png",
+    "schluessel": "anomalie:sog_04",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_welle_01.png",
+    "schluessel": "anomalie:welle_01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_welle_02.png",
+    "schluessel": "anomalie:welle_02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_welle_03.png",
+    "schluessel": "anomalie:welle_03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "anomalie_welle_04.png",
+    "schluessel": "anomalie:welle_04",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_asche_leer.png",
+    "schluessel": "fundstelle:asche_leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_asche_voll.png",
+    "schluessel": "fundstelle:asche_voll",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_beeren_leer.png",
+    "schluessel": "fundstelle:beeren_leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_beeren_voll.png",
+    "schluessel": "fundstelle:beeren_voll",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_eisen_leer.png",
+    "schluessel": "fundstelle:eisen_leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_eisen_voll.png",
+    "schluessel": "fundstelle:eisen_voll",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_fragment_leer.png",
+    "schluessel": "fundstelle:fragment_leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_fragment_voll.png",
+    "schluessel": "fundstelle:fragment_voll",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_glas_leer.png",
+    "schluessel": "fundstelle:glas_leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_glas_voll.png",
+    "schluessel": "fundstelle:glas_voll",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_glimmer_leer.png",
+    "schluessel": "fundstelle:glimmer_leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_glimmer_voll.png",
+    "schluessel": "fundstelle:glimmer_voll",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_harz_leer.png",
+    "schluessel": "fundstelle:harz_leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_harz_voll.png",
+    "schluessel": "fundstelle:harz_voll",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_knochen_leer.png",
+    "schluessel": "fundstelle:knochen_leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_knochen_voll.png",
+    "schluessel": "fundstelle:knochen_voll",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_kraut_leer.png",
+    "schluessel": "fundstelle:kraut_leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_kraut_voll.png",
+    "schluessel": "fundstelle:kraut_voll",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_kreide_leer.png",
+    "schluessel": "fundstelle:kreide_leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_kreide_voll.png",
+    "schluessel": "fundstelle:kreide_voll",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_muschel_leer.png",
+    "schluessel": "fundstelle:muschel_leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_muschel_voll.png",
+    "schluessel": "fundstelle:muschel_voll",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_pilze_leer.png",
+    "schluessel": "fundstelle:pilze_leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_pilze_voll.png",
+    "schluessel": "fundstelle:pilze_voll",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_rinde_leer.png",
+    "schluessel": "fundstelle:rinde_leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_rinde_voll.png",
+    "schluessel": "fundstelle:rinde_voll",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_salz_leer.png",
+    "schluessel": "fundstelle:salz_leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_salz_voll.png",
+    "schluessel": "fundstelle:salz_voll",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_torf_leer.png",
+    "schluessel": "fundstelle:torf_leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_torf_voll.png",
+    "schluessel": "fundstelle:torf_voll",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_wollgras_leer.png",
+    "schluessel": "fundstelle:wollgras_leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "fundstelle_wollgras_voll.png",
+    "schluessel": "fundstelle:wollgras_voll",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "grenzstein_gebunden.png",
+    "schluessel": "grenzstein:gebunden",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "grenzstein_stumm.png",
+    "schluessel": "grenzstein:stumm",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "grenzstein_wach.png",
+    "schluessel": "grenzstein:wach",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "grenzstein_zerbrochen.png",
+    "schluessel": "grenzstein:zerbrochen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "moor-deko_bult.png",
+    "schluessel": "moor-deko:bult",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "moor-deko_damm-senkrecht.png",
+    "schluessel": "moor-deko:damm-senkrecht",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "moor-deko_damm-waagrecht.png",
+    "schluessel": "moor-deko:damm-waagrecht",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "moor-deko_irrlicht.png",
+    "schluessel": "moor-deko:irrlicht",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "moor-deko_karren.png",
+    "schluessel": "moor-deko:karren",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "moor-deko_totholz.png",
+    "schluessel": "moor-deko:totholz",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "moor-deko_tuempel.png",
+    "schluessel": "moor-deko:tuempel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "moor-deko_wollgras.png",
+    "schluessel": "moor-deko:wollgras",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "moor_01.png",
+    "schluessel": "moor:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "moor_02.png",
+    "schluessel": "moor:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "moor_03.png",
+    "schluessel": "moor:03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebel-dicht_01.png",
+    "schluessel": "nebel-dicht:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebel-dicht_02.png",
+    "schluessel": "nebel-dicht:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebel-erdrueckend_01.png",
+    "schluessel": "nebel-erdrueckend:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebel-erdrueckend_02.png",
+    "schluessel": "nebel-erdrueckend:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebel_01.png",
+    "schluessel": "nebel:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebel_02.png",
+    "schluessel": "nebel:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebel_03.png",
+    "schluessel": "nebel:03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebel_04.png",
+    "schluessel": "nebel:04",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebelland-deko_baum.png",
+    "schluessel": "nebelland-deko:baum",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebelland-deko_brunnenrand.png",
+    "schluessel": "nebelland-deko:brunnenrand",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebelland-deko_glocke.png",
+    "schluessel": "nebelland-deko:glocke",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebelland-deko_schatten.png",
+    "schluessel": "nebelland-deko:schatten",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebelland-deko_spiegel.png",
+    "schluessel": "nebelland-deko:spiegel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebelland-deko_stuhl.png",
+    "schluessel": "nebelland-deko:stuhl",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebelland-deko_treppe.png",
+    "schluessel": "nebelland-deko:treppe",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebelland-deko_tuer.png",
+    "schluessel": "nebelland-deko:tuer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebelland_01.png",
+    "schluessel": "nebelland:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebelland_02.png",
+    "schluessel": "nebelland:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebelland_03.png",
+    "schluessel": "nebelland:03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebelwand-seite_01.png",
+    "schluessel": "nebelwand-seite:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebelwand-seite_02.png",
+    "schluessel": "nebelwand-seite:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebelwand-seite_03.png",
+    "schluessel": "nebelwand-seite:03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebelwand-seite_04.png",
+    "schluessel": "nebelwand-seite:04",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebelwand_01.png",
+    "schluessel": "nebelwand:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebelwand_02.png",
+    "schluessel": "nebelwand:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebelwand_03.png",
+    "schluessel": "nebelwand:03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "nebelwand_04.png",
+    "schluessel": "nebelwand:04",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad-deko_fussspuren.png",
+    "schluessel": "pfad-deko:fussspuren",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad-deko_knochenzeichen.png",
+    "schluessel": "pfad-deko:knochenzeichen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad-deko_laternenrest.png",
+    "schluessel": "pfad-deko:laternenrest",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad-deko_pflock.png",
+    "schluessel": "pfad-deko:pflock",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad-deko_seil-senkrecht.png",
+    "schluessel": "pfad-deko:seil-senkrecht",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad-deko_seil-waagrecht.png",
+    "schluessel": "pfad-deko:seil-waagrecht",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad-deko_steinmaennchen.png",
+    "schluessel": "pfad-deko:steinmaennchen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad-deko_zweigkreuz.png",
+    "schluessel": "pfad-deko:zweigkreuz",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad-kreide_kreis.png",
+    "schluessel": "pfad-kreide:kreis",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad-kreide_kreuz.png",
+    "schluessel": "pfad-kreide:kreuz",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad-kreide_pfeil.png",
+    "schluessel": "pfad-kreide:pfeil",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad-kreide_strich.png",
+    "schluessel": "pfad-kreide:strich",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad_0000.png",
+    "schluessel": "pfad:0000",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad_0001.png",
+    "schluessel": "pfad:0001",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad_0010.png",
+    "schluessel": "pfad:0010",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad_0011.png",
+    "schluessel": "pfad:0011",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad_0100.png",
+    "schluessel": "pfad:0100",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad_0101.png",
+    "schluessel": "pfad:0101",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad_0110.png",
+    "schluessel": "pfad:0110",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad_0111.png",
+    "schluessel": "pfad:0111",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad_1000.png",
+    "schluessel": "pfad:1000",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad_1001.png",
+    "schluessel": "pfad:1001",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad_1010.png",
+    "schluessel": "pfad:1010",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad_1011.png",
+    "schluessel": "pfad:1011",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad_1100.png",
+    "schluessel": "pfad:1100",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad_1101.png",
+    "schluessel": "pfad:1101",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad_1110.png",
+    "schluessel": "pfad:1110",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "pfad_1111.png",
+    "schluessel": "pfad:1111",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ring4_01.png",
+    "schluessel": "ring4:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ring4_02.png",
+    "schluessel": "ring4:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ring4_03.png",
+    "schluessel": "ring4:03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ring4_04.png",
+    "schluessel": "ring4:04",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ring4_05.png",
+    "schluessel": "ring4:05",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ring4_06.png",
+    "schluessel": "ring4:06",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ring4_07.png",
+    "schluessel": "ring4:07",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ring4_08.png",
+    "schluessel": "ring4:08",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ring4_09.png",
+    "schluessel": "ring4:09",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ring4_10.png",
+    "schluessel": "ring4:10",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ring4_11.png",
+    "schluessel": "ring4:11",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ring4_12.png",
+    "schluessel": "ring4:12",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ruinen-deko_bogen.png",
+    "schluessel": "ruinen-deko:bogen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ruinen-deko_geroell.png",
+    "schluessel": "ruinen-deko:geroell",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ruinen-deko_kette.png",
+    "schluessel": "ruinen-deko:kette",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ruinen-deko_mauerstumpf.png",
+    "schluessel": "ruinen-deko:mauerstumpf",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ruinen-deko_relief.png",
+    "schluessel": "ruinen-deko:relief",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ruinen-deko_saeule.png",
+    "schluessel": "ruinen-deko:saeule",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ruinen-deko_schacht.png",
+    "schluessel": "ruinen-deko:schacht",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ruinen-deko_spitzhacke.png",
+    "schluessel": "ruinen-deko:spitzhacke",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ruinen_01.png",
+    "schluessel": "ruinen:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ruinen_02.png",
+    "schluessel": "ruinen:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ruinen_03.png",
+    "schluessel": "ruinen:03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ue-gras-nebel_0001.png",
+    "schluessel": "ue-gras-nebel:0001",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ue-gras-nebel_0010.png",
+    "schluessel": "ue-gras-nebel:0010",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ue-gras-nebel_0011.png",
+    "schluessel": "ue-gras-nebel:0011",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ue-gras-nebel_0100.png",
+    "schluessel": "ue-gras-nebel:0100",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ue-gras-nebel_0101.png",
+    "schluessel": "ue-gras-nebel:0101",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ue-gras-nebel_0110.png",
+    "schluessel": "ue-gras-nebel:0110",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ue-gras-nebel_0111.png",
+    "schluessel": "ue-gras-nebel:0111",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ue-gras-nebel_1000.png",
+    "schluessel": "ue-gras-nebel:1000",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ue-gras-nebel_1001.png",
+    "schluessel": "ue-gras-nebel:1001",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ue-gras-nebel_1010.png",
+    "schluessel": "ue-gras-nebel:1010",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ue-gras-nebel_1011.png",
+    "schluessel": "ue-gras-nebel:1011",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ue-gras-nebel_1100.png",
+    "schluessel": "ue-gras-nebel:1100",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ue-gras-nebel_1101.png",
+    "schluessel": "ue-gras-nebel:1101",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ue-gras-nebel_1110.png",
+    "schluessel": "ue-gras-nebel:1110",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ufer-deko_boje.png",
+    "schluessel": "ufer-deko:boje",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ufer-deko_muscheln.png",
+    "schluessel": "ufer-deko:muscheln",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ufer-deko_netzpfahl.png",
+    "schluessel": "ufer-deko:netzpfahl",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ufer-deko_reiher.png",
+    "schluessel": "ufer-deko:reiher",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ufer-deko_schilf.png",
+    "schluessel": "ufer-deko:schilf",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ufer-deko_stein-wasser.png",
+    "schluessel": "ufer-deko:stein-wasser",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ufer-deko_treibholz.png",
+    "schluessel": "ufer-deko:treibholz",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ufer-deko_wrackteil.png",
+    "schluessel": "ufer-deko:wrackteil",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ufer_01.png",
+    "schluessel": "ufer:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ufer_02.png",
+    "schluessel": "ufer:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ufer_03.png",
+    "schluessel": "ufer:03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "wald-deko_ameisen.png",
+    "schluessel": "wald-deko:ameisen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "wald-deko_dornen.png",
+    "schluessel": "wald-deko:dornen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "wald-deko_farn.png",
+    "schluessel": "wald-deko:farn",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "wald-deko_hochsitz.png",
+    "schluessel": "wald-deko:hochsitz",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "wald-deko_pilzring.png",
+    "schluessel": "wald-deko:pilzring",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "wald-deko_stamm.png",
+    "schluessel": "wald-deko:stamm",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "wald-deko_tanne.png",
+    "schluessel": "wald-deko:tanne",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "wald-deko_wurzel.png",
+    "schluessel": "wald-deko:wurzel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "wald_01.png",
+    "schluessel": "wald:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "wald_02.png",
+    "schluessel": "wald:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "wald_03.png",
+    "schluessel": "wald:03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ziel_bog.png",
+    "schluessel": "ziel:bog",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ziel_bridge.png",
+    "schluessel": "ziel:bridge",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ziel_camp.png",
+    "schluessel": "ziel:camp",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ziel_cave.png",
+    "schluessel": "ziel:cave",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ziel_farm.png",
+    "schluessel": "ziel:farm",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ziel_grave.png",
+    "schluessel": "ziel:grave",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ziel_grove.png",
+    "schluessel": "ziel:grove",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ziel_mill.png",
+    "schluessel": "ziel:mill",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ziel_ruin.png",
+    "schluessel": "ziel:ruin",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ziel_shrine.png",
+    "schluessel": "ziel:shrine",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ziel_well.png",
+    "schluessel": "ziel:well",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/nebel"
+  },
+  {
+    "datei": "ziel_wreck.png",
+    "schluessel": "ziel:wreck",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/nebel"
+  }
+]

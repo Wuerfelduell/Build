@@ -1,0 +1,1451 @@
+[
+  {
+    "datei": "bank.png",
+    "schluessel": "bank",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "baum_birke.png",
+    "schluessel": "baum:birke",
+    "b": 32,
+    "h": 48,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "baum_eiche.png",
+    "schluessel": "baum:eiche",
+    "b": 32,
+    "h": 48,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "baum_kahl.png",
+    "schluessel": "baum:kahl",
+    "b": 32,
+    "h": 48,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "baum_tanne.png",
+    "schluessel": "baum:tanne",
+    "b": 32,
+    "h": 48,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "beet_besaet.png",
+    "schluessel": "beet:besaet",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "beet_gehackt.png",
+    "schluessel": "beet:gehackt",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "beet_leer.png",
+    "schluessel": "beet:leer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "beet_nass.png",
+    "schluessel": "beet:nass",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "beet_nebel.png",
+    "schluessel": "beet:nebel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "brunnen_dach.png",
+    "schluessel": "brunnen:dach",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "brunnen_offen.png",
+    "schluessel": "brunnen:offen",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "busch_beeren.png",
+    "schluessel": "busch:beeren",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "busch_dorn.png",
+    "schluessel": "busch:dorn",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "busch_gruen.png",
+    "schluessel": "busch:gruen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "eimer.png",
+    "schluessel": "eimer",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "fass.png",
+    "schluessel": "fass",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "fels_gross.png",
+    "schluessel": "fels:gross",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "fels_klein.png",
+    "schluessel": "fels:klein",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "fenster_dunkel.png",
+    "schluessel": "fenster:dunkel",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "fenster_kapelle-licht.png",
+    "schluessel": "fenster:kapelle-licht",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "fenster_kapelle.png",
+    "schluessel": "fenster:kapelle",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "fenster_laden.png",
+    "schluessel": "fenster:laden",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "fenster_licht.png",
+    "schluessel": "fenster:licht",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "garten_sprossen.png",
+    "schluessel": "garten:sprossen",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "gaube.png",
+    "schluessel": "gaube",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "grab_alt.png",
+    "schluessel": "grab:alt",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "grab_frisch.png",
+    "schluessel": "grab:frisch",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "grab_kreuz.png",
+    "schluessel": "grab:kreuz",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "grab_schief.png",
+    "schluessel": "grab:schief",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "grab_stein.png",
+    "schluessel": "grab:stein",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "gras-dunkel_01.png",
+    "schluessel": "gras-dunkel:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "gras-dunkel_02.png",
+    "schluessel": "gras-dunkel:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "gras-nebelberuehrt_01.png",
+    "schluessel": "gras-nebelberuehrt:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "gras-nebelberuehrt_02.png",
+    "schluessel": "gras-nebelberuehrt:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "gras_01.png",
+    "schluessel": "gras:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "gras_02.png",
+    "schluessel": "gras:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "gras_03.png",
+    "schluessel": "gras:03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "gras_04.png",
+    "schluessel": "gras:04",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "hackklotz.png",
+    "schluessel": "hackklotz",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "heu.png",
+    "schluessel": "heu",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "holzstapel.png",
+    "schluessel": "holzstapel",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "holzwand_l.png",
+    "schluessel": "holzwand:l",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "holzwand_m.png",
+    "schluessel": "holzwand:m",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "holzwand_o.png",
+    "schluessel": "holzwand:o",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "holzwand_ol.png",
+    "schluessel": "holzwand:ol",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "holzwand_or.png",
+    "schluessel": "holzwand:or",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "holzwand_r.png",
+    "schluessel": "holzwand:r",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "holzwand_u.png",
+    "schluessel": "holzwand:u",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "holzwand_ul.png",
+    "schluessel": "holzwand:ul",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "holzwand_ur.png",
+    "schluessel": "holzwand:ur",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "kamin_kalt.png",
+    "schluessel": "kamin:kalt",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "kamin_rauch.png",
+    "schluessel": "kamin:rauch",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "kapelle_kreuz.png",
+    "schluessel": "kapelle:kreuz",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "kapelle_turm.png",
+    "schluessel": "kapelle:turm",
+    "b": 32,
+    "h": 48,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "karren.png",
+    "schluessel": "karren",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "kiste.png",
+    "schluessel": "kiste",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "kompost.png",
+    "schluessel": "kompost",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "matsch_01.png",
+    "schluessel": "matsch:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "matsch_02.png",
+    "schluessel": "matsch:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "mauer_0000.png",
+    "schluessel": "mauer:0000",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "mauer_0001.png",
+    "schluessel": "mauer:0001",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "mauer_0010.png",
+    "schluessel": "mauer:0010",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "mauer_0011.png",
+    "schluessel": "mauer:0011",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "mauer_0100.png",
+    "schluessel": "mauer:0100",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "mauer_0101.png",
+    "schluessel": "mauer:0101",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "mauer_0110.png",
+    "schluessel": "mauer:0110",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "mauer_0111.png",
+    "schluessel": "mauer:0111",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "mauer_1000.png",
+    "schluessel": "mauer:1000",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "mauer_1001.png",
+    "schluessel": "mauer:1001",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "mauer_1010.png",
+    "schluessel": "mauer:1010",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "mauer_1011.png",
+    "schluessel": "mauer:1011",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "mauer_1100.png",
+    "schluessel": "mauer:1100",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "mauer_1101.png",
+    "schluessel": "mauer:1101",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "mauer_1110.png",
+    "schluessel": "mauer:1110",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "mauer_1111.png",
+    "schluessel": "mauer:1111",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "pfad_0000.png",
+    "schluessel": "pfad:0000",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "pfad_0001.png",
+    "schluessel": "pfad:0001",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "pfad_0010.png",
+    "schluessel": "pfad:0010",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "pfad_0011.png",
+    "schluessel": "pfad:0011",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "pfad_0100.png",
+    "schluessel": "pfad:0100",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "pfad_0101.png",
+    "schluessel": "pfad:0101",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "pfad_0110.png",
+    "schluessel": "pfad:0110",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "pfad_0111.png",
+    "schluessel": "pfad:0111",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "pfad_1000.png",
+    "schluessel": "pfad:1000",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "pfad_1001.png",
+    "schluessel": "pfad:1001",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "pfad_1010.png",
+    "schluessel": "pfad:1010",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "pfad_1011.png",
+    "schluessel": "pfad:1011",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "pfad_1100.png",
+    "schluessel": "pfad:1100",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "pfad_1101.png",
+    "schluessel": "pfad:1101",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "pfad_1110.png",
+    "schluessel": "pfad:1110",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "pfad_1111.png",
+    "schluessel": "pfad:1111",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "pfahl_aus.png",
+    "schluessel": "pfahl:aus",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "pfahl_licht.png",
+    "schluessel": "pfahl:licht",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "platz_01.png",
+    "schluessel": "platz:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "platz_02.png",
+    "schluessel": "platz:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "regentonne.png",
+    "schluessel": "regentonne",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "sack.png",
+    "schluessel": "sack",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "schild_links.png",
+    "schluessel": "schild:links",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "schild_rechts.png",
+    "schluessel": "schild:rechts",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "schindeldach_l.png",
+    "schluessel": "schindeldach:l",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "schindeldach_m.png",
+    "schluessel": "schindeldach:m",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "schindeldach_o.png",
+    "schluessel": "schindeldach:o",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "schindeldach_ol.png",
+    "schluessel": "schindeldach:ol",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "schindeldach_or.png",
+    "schluessel": "schindeldach:or",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "schindeldach_r.png",
+    "schluessel": "schindeldach:r",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "schindeldach_u.png",
+    "schluessel": "schindeldach:u",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "schindeldach_ul.png",
+    "schluessel": "schindeldach:ul",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "schindeldach_ur.png",
+    "schluessel": "schindeldach:ur",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "stand_offen.png",
+    "schluessel": "stand:offen",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "stand_waren.png",
+    "schluessel": "stand:waren",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "stand_zu.png",
+    "schluessel": "stand:zu",
+    "b": 32,
+    "h": 32,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "steg_ende.png",
+    "schluessel": "steg:ende",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "steg_pfahl.png",
+    "schluessel": "steg:pfahl",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "steg_senkrecht.png",
+    "schluessel": "steg:senkrecht",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "steg_waagrecht.png",
+    "schluessel": "steg:waagrecht",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "steinwand_l.png",
+    "schluessel": "steinwand:l",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "steinwand_m.png",
+    "schluessel": "steinwand:m",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "steinwand_o.png",
+    "schluessel": "steinwand:o",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "steinwand_ol.png",
+    "schluessel": "steinwand:ol",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "steinwand_or.png",
+    "schluessel": "steinwand:or",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "steinwand_r.png",
+    "schluessel": "steinwand:r",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "steinwand_u.png",
+    "schluessel": "steinwand:u",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "steinwand_ul.png",
+    "schluessel": "steinwand:ul",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "steinwand_ur.png",
+    "schluessel": "steinwand:ur",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "strohdach_flicken.png",
+    "schluessel": "strohdach:flicken",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "strohdach_l.png",
+    "schluessel": "strohdach:l",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "strohdach_m.png",
+    "schluessel": "strohdach:m",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "strohdach_o.png",
+    "schluessel": "strohdach:o",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "strohdach_ol.png",
+    "schluessel": "strohdach:ol",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "strohdach_or.png",
+    "schluessel": "strohdach:or",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "strohdach_r.png",
+    "schluessel": "strohdach:r",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "strohdach_u.png",
+    "schluessel": "strohdach:u",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "strohdach_ul.png",
+    "schluessel": "strohdach:ul",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "strohdach_ur.png",
+    "schluessel": "strohdach:ur",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "stumpf_alt.png",
+    "schluessel": "stumpf:alt",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "trog.png",
+    "schluessel": "trog",
+    "b": 32,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "tuer_kapelle.png",
+    "schluessel": "tuer:kapelle",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "tuer_offen.png",
+    "schluessel": "tuer:offen",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "tuer_zu.png",
+    "schluessel": "tuer:zu",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-matsch_0001.png",
+    "schluessel": "ue-gras-matsch:0001",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-matsch_0010.png",
+    "schluessel": "ue-gras-matsch:0010",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-matsch_0011.png",
+    "schluessel": "ue-gras-matsch:0011",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-matsch_0100.png",
+    "schluessel": "ue-gras-matsch:0100",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-matsch_0101.png",
+    "schluessel": "ue-gras-matsch:0101",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-matsch_0110.png",
+    "schluessel": "ue-gras-matsch:0110",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-matsch_0111.png",
+    "schluessel": "ue-gras-matsch:0111",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-matsch_1000.png",
+    "schluessel": "ue-gras-matsch:1000",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-matsch_1001.png",
+    "schluessel": "ue-gras-matsch:1001",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-matsch_1010.png",
+    "schluessel": "ue-gras-matsch:1010",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-matsch_1011.png",
+    "schluessel": "ue-gras-matsch:1011",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-matsch_1100.png",
+    "schluessel": "ue-gras-matsch:1100",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-matsch_1101.png",
+    "schluessel": "ue-gras-matsch:1101",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-matsch_1110.png",
+    "schluessel": "ue-gras-matsch:1110",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-wasser_0001.png",
+    "schluessel": "ue-gras-wasser:0001",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-wasser_0010.png",
+    "schluessel": "ue-gras-wasser:0010",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-wasser_0011.png",
+    "schluessel": "ue-gras-wasser:0011",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-wasser_0100.png",
+    "schluessel": "ue-gras-wasser:0100",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-wasser_0101.png",
+    "schluessel": "ue-gras-wasser:0101",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-wasser_0110.png",
+    "schluessel": "ue-gras-wasser:0110",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-wasser_0111.png",
+    "schluessel": "ue-gras-wasser:0111",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-wasser_1000.png",
+    "schluessel": "ue-gras-wasser:1000",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-wasser_1001.png",
+    "schluessel": "ue-gras-wasser:1001",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-wasser_1010.png",
+    "schluessel": "ue-gras-wasser:1010",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-wasser_1011.png",
+    "schluessel": "ue-gras-wasser:1011",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-wasser_1100.png",
+    "schluessel": "ue-gras-wasser:1100",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-wasser_1101.png",
+    "schluessel": "ue-gras-wasser:1101",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-wasser_1110.png",
+    "schluessel": "ue-gras-wasser:1110",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-weg_0001.png",
+    "schluessel": "ue-gras-weg:0001",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-weg_0010.png",
+    "schluessel": "ue-gras-weg:0010",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-weg_0011.png",
+    "schluessel": "ue-gras-weg:0011",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-weg_0100.png",
+    "schluessel": "ue-gras-weg:0100",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-weg_0101.png",
+    "schluessel": "ue-gras-weg:0101",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-weg_0110.png",
+    "schluessel": "ue-gras-weg:0110",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-weg_0111.png",
+    "schluessel": "ue-gras-weg:0111",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-weg_1000.png",
+    "schluessel": "ue-gras-weg:1000",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-weg_1001.png",
+    "schluessel": "ue-gras-weg:1001",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-weg_1010.png",
+    "schluessel": "ue-gras-weg:1010",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-weg_1011.png",
+    "schluessel": "ue-gras-weg:1011",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-weg_1100.png",
+    "schluessel": "ue-gras-weg:1100",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-weg_1101.png",
+    "schluessel": "ue-gras-weg:1101",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "ue-gras-weg_1110.png",
+    "schluessel": "ue-gras-weg:1110",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "vogelscheuche.png",
+    "schluessel": "vogelscheuche",
+    "b": 16,
+    "h": 32,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "wasser_01.png",
+    "schluessel": "wasser:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "wasser_02.png",
+    "schluessel": "wasser:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "wasser_03.png",
+    "schluessel": "wasser:03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "weg-nebelberuehrt_01.png",
+    "schluessel": "weg-nebelberuehrt:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "weg_01.png",
+    "schluessel": "weg:01",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "weg_02.png",
+    "schluessel": "weg:02",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "weg_03.png",
+    "schluessel": "weg:03",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "weg_04.png",
+    "schluessel": "weg:04",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "zaun_0000.png",
+    "schluessel": "zaun:0000",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "zaun_0001.png",
+    "schluessel": "zaun:0001",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "zaun_0010.png",
+    "schluessel": "zaun:0010",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "zaun_0011.png",
+    "schluessel": "zaun:0011",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "zaun_0100.png",
+    "schluessel": "zaun:0100",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "zaun_0101.png",
+    "schluessel": "zaun:0101",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "zaun_0110.png",
+    "schluessel": "zaun:0110",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "zaun_0111.png",
+    "schluessel": "zaun:0111",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "zaun_1000.png",
+    "schluessel": "zaun:1000",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "zaun_1001.png",
+    "schluessel": "zaun:1001",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "zaun_1010.png",
+    "schluessel": "zaun:1010",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "zaun_1011.png",
+    "schluessel": "zaun:1011",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "zaun_1100.png",
+    "schluessel": "zaun:1100",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "zaun_1101.png",
+    "schluessel": "zaun:1101",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "zaun_1110.png",
+    "schluessel": "zaun:1110",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  },
+  {
+    "datei": "zaun_1111.png",
+    "schluessel": "zaun:1111",
+    "b": 16,
+    "h": 16,
+    "ordner": "public/art/kacheln/dorf"
+  }
+]
