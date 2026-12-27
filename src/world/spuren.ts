@@ -30,7 +30,7 @@ export class Spuren {
     const px = Math.round(x - (dy / d) * s), py = Math.round(y - 1 + (dx / d) * s);
     const alt = this.drucke.length >= MAX ? this.drucke[this.naechster]! : null;
     const img = alt?.img ?? this.scene.add.image(0, 0, "__WHITE").setOrigin(0, 0).setTint(0x3c5560).setDepth(0.4);
-    img.setPosition(px, py).setDisplaySize(quer ? 2 : 1, quer ? 1 : 2);
+    img.setPosition(px, py).setDisplaySize(quer ? 3 : 2, quer ? 2 : 3);
     if (alt) { alt.seit = now; this.naechster = (this.naechster + 1) % MAX; } else this.drucke.push({ img, seit: now });
   }
 
@@ -38,7 +38,7 @@ export class Spuren {
     if (!this.drucke.length) return;
     if (!schnee || GRAFIK.einfach) { this.neu(); return; }
     const now = this.scene.time.now;
-    for (const d of this.drucke) d.img.setAlpha(Math.max(0, 0.5 * (1 - (now - d.seit) / DAUER)));
+    for (const d of this.drucke) d.img.setAlpha(Math.max(0, 0.6 * (1 - (now - d.seit) / DAUER)));
   }
 }
 
