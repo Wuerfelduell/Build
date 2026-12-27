@@ -1,6 +1,6 @@
 # Die hohe Kunst: Handwerk nach den ersten Gesetzen
 
-Ab Ring 1 kommt zum Brauen etwas hinzu, das mit jedem Ring mehr zusammenhängt: **Töne verstehen → reifen lassen → vereinen → Meisterstücke.** Regeln in `src/game/kunst.ts`, Seiten in `src/ui/kunst.ts`, Texte in `content/kunst/kunst.json`, Zahlen in `BALANCE.kunst`.
+Ab Ring 2 kommt zum Brauen etwas hinzu, das mit jedem Ring mehr zusammenhängt: **Töne verstehen → reifen lassen → vereinen → Meisterstücke.** Regeln in `src/game/kunst.ts`, Seiten in `src/ui/kunst.ts`, Texte in `content/kunst/kunst.json`, Zahlen in `BALANCE.kunst`.
 
 Alles hier hilft nur. Kein Ring, kein Anliegen und keine Laterne braucht es, und in Ring 0 ist nichts davon zu sehen außer zwei verhängten Plätzen in der Werkstatt.
 
@@ -11,16 +11,20 @@ Alles hier hilft nur. Kein Ring, kein Anliegen und keine Laterne braucht es, und
 - Das Tonbuch am Regal schreibt nur auf, was aus den eigenen Beobachtungen zwingend folgt (`moeglich`, `wissen`). Es kennt die Wahrheit nicht.
 - Ein Gesetz eines neuen Rings kann einen Ton verstummen lassen (etwa in einer von zehn Welten). Wer ihn mochte, sucht sich dann einen anderen. Der Morgenbericht sagt es, und alte Beobachtungen zu diesem Ton gelten nicht mehr.
 
-## Reiferegal (ab Ring 1)
+## Reiferegal (ab Ring 2)
 
 Fünf Plätze nebeneinander. Über Nacht: +1 für jeden Nachbarn, den der Ton mag, −1 für jeden, den er meidet. Ab 2 Punkten ist ein Fläschchen **gereift**, ab 6 **edel**. Jede Stufe gibt eine Stärke mehr (höchstens 5) und mehr Münzen beim Krämer. Gereifter Brennstoff brennt länger. Fläschchen ohne Zeichen sind gute Nachbarn, also ist auch ein misslungenes Gebräu etwas wert.
 
+<<<<<<< Updated upstream
 Was zum Regal führt und wohin es geht:
 
 - **Garten:** Je Nebelblüte, die eine Pflanze gegeben hat, startet jedes Fläschchen aus ihr mit einem Punkt mehr (`blueteReife`, höchstens `blueteReifeMax`). Nach der zweiten Blüte ist es also schon beim Abfüllen gereift.
 - **Anliegen:** Wer ein gereiftes Fläschchen bekommt, legt die gleichen Münzen dazu wie der Krämer (`reifMuenzen`) und vertraut dir mehr (`reifVertrauen`).
 
 ## Mischkelch (Meisterstücke ab Ring 1, Vereinen ab Ring 2)
+=======
+## Mischkelch (ab Ring 2)
+>>>>>>> Stashed changes
 
 Das zweite Fläschchen kommt in das erste. Mag der Ton des ersten den des zweiten, entsteht ein **Zweiklang** mit beiden Wirkungen. Ist er ihm egal, passiert nichts. Meidet er ihn, verdirbt das zweite und das erste ist wieder jung. Ein Zweiklang hilft bei Anliegen, Nebelzungen, Bannzeichen, Begegnungen, Entscheidungen und Gerüchten im Dorf mit beiden Wirkungen. Im Kampf und in der Laterne zählt nur die erste.
 

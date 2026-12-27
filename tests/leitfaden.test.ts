@@ -68,4 +68,16 @@ describe("village fog keeps lanes open", () => {
     expect([...ids]).toContain("neben-saat");
     expect([...ids].join()).toMatch(/reden|fragen/);
   });
+  it("sends a keeper with coins but no seed left to the Krämer", () => {
+    const s = newRun("TEST-1", content, { world });
+    // The note asks for something that grows (the first ring's note seldom does)
+    s.zettel = { ...s.zettel!, materials: [world.materials.find((x) => x.plant && x.ring === 0)!.id, ...s.zettel!.materials.slice(1)] };
+    doBrew(s, { steps: [{ material: s.world.materials.find((x) => x.ring === 0)!.id, dose: 1, process: "none" }], vessel: "clay" });
+    s.potions = []; s.lamps = [];
+    for (const x of s.world.materials) { s.stock[x.id] = x.plant ? 0 : 20; s.sources[x.id] = 0; }
+    s.coins = 0;
+    expect(naechsterSchritt(s, content, "werkstatt").kurz).not.toMatch(/^Kauf Saat/);
+    s.coins = 200;
+    expect(naechsterSchritt(s, content, "werkstatt")).toMatchObject({ id: "zettel-fehlt", ort: { platz: "kraemer" }, kurz: expect.stringMatching(/^Kauf Saat/) });
+  });
 });

@@ -264,6 +264,10 @@ export type NachtBericht = {
   /** What was said and seen this morning, word for word: who arrived, who asks for help, what the fog did in the village. */
   readonly ankunft?: readonly string[];
   readonly bitten?: readonly string[];
+  /** The people of this morning: who moved in, who asks for something, each with their own words. Optional for older saves. */
+  readonly leute?: readonly { readonly id: string; readonly neu: boolean; readonly gruss?: string; readonly bitte?: string }[];
+  /** Lamps of the current front that flickered, and those that burned out. */
+  readonly vorn?: { readonly flackerten: number; readonly aus: number };
   /** The garden's morning: rain, compost, apprentices, the Krämer's order (garten.ts). */
   readonly garten?: readonly string[];
   /** What ripened or suffered on the Reiferegal (kunst.ts). */

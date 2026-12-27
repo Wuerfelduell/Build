@@ -11,7 +11,7 @@ Alles hier hilft nur. Kein Teil davon ist nötig, um zu gewinnen, und nichts dav
 
 ## Ausbau (`src/game/ausbau.ts`)
 
-19 Stücke am Krämerstand, jedes sieht man danach in der Werkstatt oder im Dorf. Mit 3, 7, 12 und 17 Stücken steigt der Rang der Werkstatt, und der Nebel weicht je eine Stufe. Neue Stücke bekommen einen eigenen freien Platz in `karte.ts`; nichts, was schon steht, rückt.
+19 Stücke am Krämerstand, jedes sieht man danach in der Werkstatt oder im Dorf. Mit 3, 7, 12 und 17 Stücken steigt der Rang der Werkstatt, und der Nebel weicht je eine Stufe. Vor Ring 2 steht ein Stück erst im Angebot, wenn es etwas zu verbessern gibt (Regentonne nach der ersten Ernte, Truhe nach dem ersten Verkauf). Neue Stücke bekommen einen eigenen freien Platz in `karte.ts`; nichts, was schon steht, rückt.
 
 ## Handgriffe (`src/game/handgriffe.ts`)
 

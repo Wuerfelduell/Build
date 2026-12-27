@@ -10,6 +10,7 @@ import {
   giesse, knospe, kompostiere, lehrlingAufgabe, liefereBestellung, pflanzen,
 } from "../src/game/garten.ts";
 import { HANDGRIFFE, gesamt, kann, ladeWerk, leeresWerk, nachtragen, speichereWerk, zielVon, type HandgriffId } from "../src/game/handgriffe.ts";
+import { zaehle } from "../src/game/statistik.ts";
 import { lebenMax } from "../src/game/wege.ts";
 import { advance, conditions, day, harvest, newRun, phase, plant, wetterAm, type RunState } from "../src/game/run.ts";
 import { MATERIAL_POOL } from "../src/magic/grammar/materials.ts";
@@ -189,6 +190,17 @@ describe("Ausbau", () => {
     expect(s.fog).toBe(9 - BALANCE.ausbau.rangNebel * (RANG.length - 1));
     expect(brewMinutesOf(s)).toBeLessThan(BALANCE.brewMinutes);
     expect(lebenMax(s)).toBeGreaterThan(lebenMax(lauf()));
+  });
+
+  it("starts with a short list and grows with what the keeper has done", () => {
+    const s = lauf(), da = () => AUSBAU.filter((a) => !hatAusbau(s, a.id) && angeboten(s, a)).map((a) => a.id);
+    expect(da().length).toBeLessThanOrEqual(5);
+    expect(da()).not.toContain("regentonne");
+    expect(kaufeAusbau({ ...s, coins: 999 }, "regentonne")).toBe(false);
+    zaehle(s, "ernten");
+    expect(da()).toContain("regentonne");
+    s.ring = 2; // from here on nothing is held back but what builds on another piece
+    expect(AUSBAU.filter((a) => a.fromRing <= 2 && !a.nach && !angeboten(s, a))).toEqual([]);
   });
 
   it("stands in the world: every bed and every piece can be walked to, and no house is built on a future bed", () => {

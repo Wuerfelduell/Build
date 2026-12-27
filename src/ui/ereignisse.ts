@@ -1,7 +1,7 @@
 // The screens that come up by themselves: the morning report, an event in the village, the loss, the epilogue. In co-op each half shows its own.
 import { lostScreen, type App, type Game } from "./app.ts";
 import { epilogScreen } from "./nebel-ort.ts";
-import { morgenBericht } from "./leitfaden.ts";
+import { morgenBericht } from "./morgenbericht.ts";
 import { ereignisSeite, ereignisWartet } from "./ereignis.ts";
 import { pruefeEreignis } from "../game/ereignisse.ts";
 import { nebensachen } from "../game/einfuehrung.ts";
