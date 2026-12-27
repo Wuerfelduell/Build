@@ -165,6 +165,8 @@ export type RunState = {
   /** Places behind the signposts and what the keeper did there (staetten.ts), and the laws they told. */
   staetten?: Partial<Record<import("./staetten.ts").StattId, import("./staetten.ts").StattStand>>;
   stattWahrheit?: string[];
+  /** Laws somebody handed over in full, with where from (gehoert.ts). */
+  gesagt?: { law: string; von: string }[];
   /** The keeper's life out on the journey and the Sammlung waiting for the next fight, so a reload does not heal. */
   unterwegs?: { leben: number; mut: number; /** The place the keeper is in right now. */ statt?: import("./staetten.ts").StattId };
   /** A fight that has begun: after a reload the same one starts again instead of being escaped. */

@@ -9,7 +9,7 @@ import { describeLaw, stream } from "../magic/index.ts";
 import type { GameContent } from "./content.ts";
 import { day, log, villagerOf, type RunState } from "./run.ts";
 import { zaehle } from "./statistik.ts";
-import { tat } from "./gerede.ts";
+import { laufend, tat } from "./gerede.ts";
 import type { ThemaId } from "./gerede-werte.ts";
 import { STAETTEN } from "./wege-werte.ts";
 import { beuteNehmen, preisText, wegKey, wegOf, zahlen, type Folge, type Preis } from "./wege.ts";
@@ -71,11 +71,21 @@ export function bretter(s: RunState): Brett[] {
   const bekannt = darf.filter((id) => kenne(s, id));
   const neu = darf.filter((id) => !kenne(s, id) && (id !== "kammer" || geloesteZahl(s) >= STAETTEN.kammerAb));
   // The last place, once it may be found, waits for nobody
-  const einer = neu.includes("kammer") ? "kammer" : neu.length ? stream(s.seed, `statt-${hierWeg(s)}`).pick(neu) : null;
+  // What the village talks about can be read out here: such a place comes first, and its board has a name
+  const rede = neu.filter((id) => beredet(s, id));
+  const einer = neu.includes("kammer") ? "kammer" : neu.length ? stream(s.seed, `statt-${hierWeg(s)}`).pick(rede.length ? rede : neu) : null;
+  const benannt = !!einer && rede.includes(einer) && einer !== "kammer";
   return [
-    ...(einer ? [{ id: einer, neu: true, text: TEXT.gabelung.neu, hinweis: TEXT.gabelung.neuHinweis } as Brett] : []),
+    ...(einer ? [{ id: einer, neu: true, text: benannt ? TEXT.gabelung.gerede.replace("{Ort}", stattName(einer)) : TEXT.gabelung.neu, hinweis: benannt ? TEXT.gabelung.geredeHinweis : TEXT.gabelung.neuHinweis } as Brett] : []),
     ...bekannt.map((id) => ({ id, neu: false, text: stattName(id), hinweis: lage(s, id) })),
   ];
+}
+
+const beredet = (s: RunState, id: StattId): boolean => laufend(s).some(({ t }) => t === STATT_THEMA[id]);
+/** The place behind something the village talks about, as long as it can be reached and is not put right yet. */
+export function ortZumGerede(s: RunState, t: ThemaId): { id: StattId; bekannt: boolean } | null {
+  const id = STATT_IDS.find((x) => x !== "kammer" && STATT_THEMA[x] === t && STAETTEN.ring[x] <= s.ring && !geloest(s, x));
+  return id ? { id, bekannt: kenne(s, id) } : null;
 }
 
 /** One line on what waits at a known place. */
@@ -263,9 +273,8 @@ function wahrheit(s: RunState, key: string): string[] {
   log(s, `Im Nebel gehört: ${t}`, "voice");
   return [t];
 }
-/** What the places have told so far that is not in the codex yet. */
-export const wahrheiten = (s: RunState): string[] => (s.stattWahrheit ?? []).filter((id) => !s.codex.includes(id))
-  .flatMap((id) => { const l = s.world.laws.find((x) => x.id === id); return l ? [describeLaw(l, s.world)] : []; });
+/** Did the places tell a law that is not in the codex yet? (Listed in the notebook, gehoert.ts.) */
+export const wahrheiten = (s: RunState): number => (s.stattWahrheit ?? []).filter((id) => !s.codex.includes(id)).length;
 
 /** Hints are shared out between two things that can be read. */
 const teil = (saetze: readonly Satz[], n: 0 | 1) => saetze.filter((_, i) => i % 2 === n).map((x) => x.text);
