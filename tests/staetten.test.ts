@@ -6,10 +6,11 @@ import { loadContent } from "../src/dorf/load.ts";
 import { describeLaw } from "../src/magic/index.ts";
 import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
 import { BALANCE } from "../src/game/balance.ts";
-import { newRun, type Potion, type RunState } from "../src/game/run.ts";
+import { gehoert } from "../src/game/gehoert.ts";
+import { addTheory, newRun, theoryStatus, type Potion, type RunState } from "../src/game/run.ts";
 import { STAETTEN } from "../src/game/wege-werte.ts";
 import { gabe, lebenMax, wegOf } from "../src/game/wege.ts";
-import { DINGE, STATT_IDS, STATT_TEXT, ansicht, beruehre, biegeAb, bleichRaetsel, bretter, dingDa, dingName, geloest, kerzen, kippe, leichteMuenze, nenne, ruf, stattOf, wachRaetsel, wahrheiten, wiege, wiegenRest, type Ansicht, type StattId } from "../src/game/staetten.ts";
+import { DINGE, STATT_IDS, STATT_TEXT, ansicht, beruehre, biegeAb, bleichRaetsel, bretter, dingDa, dingName, geloest, kerzen, kippe, leichteMuenze, nenne, ortZumGerede, ruf, stattOf, wachRaetsel, wahrheiten, wiege, wiegenRest, type Ansicht, type StattId } from "../src/game/staetten.ts";
 import { SOLID, T, findPath, makePfad, tileAt } from "../src/world/karte.ts";
 import { PLAENE, dingBild, makeStatt, stattBilder } from "../src/world/staetten-karte.ts";
 import { ATLANTEN } from "../src/world/kunst-wahl.ts";
@@ -27,6 +28,7 @@ const hin = (s: RunState, id: StattId) => {
 };
 const flasche = (id: number): Potion => ({ id, name: `Nr. ${id}`, exp: { steps: [], vessel: "clay", heat: "none", probe: false, cond: {} as never }, effect: null, potency: 0, form: "tincture", sides: [], tags: [], sign: null, day: 1 });
 const tu = (s: RunState, id: StattId, d: string, i = 0) => { const a = ansicht(s, content, id, d)!; expect(a.wahl[i]!.geht, `${id} ${d} ${i}`).toBe(true); return a.wahl[i]!.tun(); };
+const redet = (s: RunState, t: "glocke", wer: string) => { s.gerede = { ab: 9, runden: { [t]: { seit: 1, anlass: "traum", quelle: wer, glaube: { [wer]: { w: -2, bis: 99 } }, satt: {}, worte: [], gewusst: [wer] } }, brauch: [], reif: {}, bekannt: [t], arten: [], wort: { tag: 0, n: 0 }, vorher: {} }; };
 const PERM = [0, 1, 2, 3].flatMap((a) => [0, 1, 2, 3].flatMap((b) => [0, 1, 2, 3].flatMap((c) => [0, 1, 2, 3].map((d) => [a, b, c, d])))).filter((p) => new Set(p).size === 4);
 
 describe("Orte im Nebel: Wegweiser", () => {
@@ -59,6 +61,23 @@ describe("Orte im Nebel: Wegweiser", () => {
       stattOf(s, neu[0]!.id).geloest ??= 1;
     }
     expect([...gefunden].sort()).toEqual([...STATT_IDS].sort());
+  });
+  it("what the village talks about names its board and comes first", () => {
+    for (let i = 0; i < 6; i++) {
+      const s = lauf(i);
+      s.journey = { requestId: 1, ring: 3, destination: "well" };
+      s.ring = 3;
+      expect(bretter(s)[0]!.text).toBe(STATT_TEXT.gabelung.neu);
+      expect(ortZumGerede(s, "glocke")).toEqual({ id: "laeuthaus", bekannt: false });
+      const wer = s.villagers.find((v) => !v.lost)!.id;
+      redet(s, "glocke", wer);
+      expect(bretter(s)[0]).toMatchObject({ id: "laeuthaus", neu: true });
+      expect(bretter(s)[0]!.text).toContain("Das Läuthaus");
+      stattOf(s, "laeuthaus").wege.push("x");
+      stattOf(s, "laeuthaus").geloest = 1;
+      expect(ortZumGerede(s, "glocke")).toBeNull();
+      expect(bretter(s)[0]!.id).not.toBe("laeuthaus");
+    }
   });
   it("the last place waits until enough others are finished", () => {
     const s = lauf();
@@ -184,9 +203,15 @@ describe("Orte im Nebel: ein Besuch nach dem anderen", () => {
     tu(s, "beinhaus", "altar");
     expect(s.potions.length).toBe(1);
     expect(new Set(s.stattWahrheit).size).toBe(2);
-    expect(wahrheiten(s).length).toBe(2);
+    expect(wahrheiten(s)).toBe(2);
+    expect(gehoert(s).map((x) => x.law).sort()).toEqual([...s.stattWahrheit!].sort());
+    // Pinned as a theory it leaves the list, and it still has to be proven
+    const x = gehoert(s)[0]!, th = addTheory(s, x.idee!);
+    expect(gehoert(s).some((y) => y.law === x.law)).toBe(false);
+    expect(theoryStatus(s, th).status).not.toBe("widerlegt");
     s.codex.push(...s.stattWahrheit!);
-    expect(wahrheiten(s)).toEqual([]);
+    expect(wahrheiten(s)).toBe(0);
+    expect(gehoert(s)).toEqual([]);
   });
   it("Näherin: one step a path, and the shadow makes every flight work", () => {
     const s = lauf(), vorher = lebenMax(s);

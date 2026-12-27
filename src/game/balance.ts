@@ -118,6 +118,10 @@ export const BALANCE = {
     /** Practised recipes: bottles from which a recipe is "geläufig", "sicher", "im Schlaf"; minutes saved from the first on,
      *  free bottles in a kettle batch of at least `gratisAb` portions from the second on, ripening points a bottle starts with from the third on. */
     uebungAb: [4, 10, 20] as readonly number[], uebungMinuten: 5, gratisAb: 3, gratis: 1, uebungReife: 1,
+    /** Fog blossoms and the shelf: ripening points a bottle starts with per blossom its best plant has given, and at most. */
+    blueteReife: 1, blueteReifeMax: 2,
+    /** A ripe bottle handed to somebody: trust more by stage. The coins are the Krämer's (reifMuenzen). */
+    reifVertrauen: [0, 5, 10] as readonly number[],
   },
   /** Fog: level 0 (clear) .. lossLevel (workshop swallowed, run lost). */
   fogStart: 2,
