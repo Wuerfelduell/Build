@@ -284,6 +284,8 @@ describe("Ausbau der Werkstatt", () => {
     expect(A.gatherMinutesOf(s)).toBeLessThan(BALANCE.gatherMinutes);
     expect(A.kaufeAusbau(s, "docht")).toBe(false); // ring 1 only
     s.ring = 1;
+    expect(A.kaufeAusbau(s, "kessel")).toBe(false); // nothing for the kettle to brew yet
+    s.ring = 2;
     expect(A.kaufeAusbau(s, "kessel")).toBe(true);
     expect(A.maxBatchOf(s)).toBe(BALANCE.kettle.maxBatch + BALANCE.ausbau.kesselExtra);
   });

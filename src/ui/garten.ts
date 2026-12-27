@@ -178,7 +178,7 @@ export function ausbauTeil(v: View): HTMLElement[] {
   const spaeter = AUSBAU.filter((a) => !hatAusbau(s, a.id) && !angeboten(s, a)).length;
   return [h("h3", "", "Ausbau"), card(h("div", "item-head", h("strong", "", RANG[r]!), h("span", "dim", `${habe} von ${AUSBAU.length}`)), meter(habe, ziel ?? AUSBAU.length, "erde", `Ausbauten: ${habe}`),
     h("p", "small dim", ziel === null ? "Mehr Werkstatt gibt es nicht." : `Noch ${ziel - habe} bis „${RANG[r + 1]}“. Mit jedem Rang weicht der Nebel um eine Stufe.`)),
-    ...gruppe("werkstatt", "In der Werkstatt"), ...gruppe("garten", "Im Garten"), ...gruppe("dorf", "Draußen"), ...(spaeter ? [h("p", "small dim", `${spaeter} weitere kommen mit den Ringen oder bauen auf etwas auf.`)] : [])];
+    ...gruppe("werkstatt", "In der Werkstatt"), ...gruppe("garten", "Im Garten"), ...gruppe("dorf", "Draußen"), ...(spaeter ? [h("p", "small dim", `${spaeter} weitere bietet der Krämer an, sobald du sie brauchen kannst.`)] : [])];
 }
 const wo = (a: AusbauDef) => (a.ort === "werkstatt" ? "steht jetzt in der Werkstatt." : a.ort === "garten" ? "der Garten ist gewachsen." : "steht jetzt draußen.");
 

@@ -2,7 +2,7 @@
 // only (no DOM), so it never gets out of step with the rules. Shown in the HUD (src/ui/leitfaden.ts).
 import { raetsel } from "./entdeckung.ts";
 import { BALANCE } from "./balance.ts";
-import { checkNeeds, conditions, day, lampTest, phase, requestOf, villagerOf, theoryStatus, type ActiveRequest, type Potion, type RunState } from "./run.ts";
+import { checkNeeds, conditions, day, lampTest, phase, requestOf, seedPrice, seedsForSale, villagerOf, theoryStatus, type ActiveRequest, type Potion, type RunState } from "./run.ts";
 import { vesselById } from "../magic/grammar/vessels.ts";
 import type { Process } from "../magic/types.ts";
 import type { GameContent } from "./content.ts";
@@ -177,6 +177,9 @@ function schritt(s: RunState, c: GameContent | null, where: "werkstatt" | "dorf"
     const mat = s.world.materials.find((m) => m.id === knapp);
     const name = mat?.name ?? knapp;
     const growing = s.beds.some((b) => b.material === knapp);
+    // Nothing left to sow, but coins in the purse: seed from the Krämer beats waiting for the shoot by the fence
+    const saat = mat?.plant && !growing && !(s.stock[knapp] ?? 0) && seedsForSale(s).some((m) => m.id === knapp) && s.beds.some((b) => !b.material) ? seedPrice(s, knapp) : null;
+    if (saat !== null && s.coins >= saat && !nebelOf(s).zungen.some((x) => x.ort === "kraemer")) return { id: "zettel-fehlt", kurz: `Kauf Saat: ${name}`, ziel: z, ort: { platz: "kraemer" }, tipp: `Der Zettel braucht ${name}, und du hast nichts mehr davon. Der Krämer verkauft die Saat für ${saat} ${saat === 1 ? "Münze" : "Münzen"}. Säe sie im Garten südlich vom Platz.` };
     if (mat?.plant) return { id: "zettel-fehlt", kurz: growing ? "Im Garten wächst Nachschub" : `Säe ${name}`, ziel: z, ort: { platz: "beet" }, tipp: growing ? `${name} geht dir aus. Bis zur Ernte: Hilf den Leuten und probier andere Zutaten.`
       : (s.stock[knapp] ?? 0) > 0 ? `${name} geht dir aus, und der Zettel braucht es. Säe den Rest im Garten südlich vom Platz: Nach ${reifTage(s)} Tagen erntest du ${BALANCE.harvest + plus(s, "ernte")}.`
       : `${name} ist alle, und der Zettel braucht es. Morgen früh wächst am Zaun ein Schössling: Säe ihn im Garten südlich vom Platz.` };

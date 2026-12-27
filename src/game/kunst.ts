@@ -1,4 +1,4 @@
-// Die hohe Kunst: what the workshop offers once the first laws are known (from ring 1 on). Numbers in BALANCE.kunst,
+// Die hohe Kunst: what the workshop offers once the first laws are known (the two stations open in ring 2). Numbers in BALANCE.kunst,
 // texts in content/kunst/kunst.json, rules in docs/KUNST.md.
 //
 // - Grundton: the sense that speaks loudest in a bottle. In every world each tone likes one other tone and shuns another
