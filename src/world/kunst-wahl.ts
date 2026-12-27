@@ -4,7 +4,7 @@
 import { stream } from "../magic/index.ts";
 import { station, type StationId } from "../game/stationen.ts";
 import type { Schatten } from "./boden.ts";
-import { T, fogDist, freieWege, tileAt, type Karte, type Spot } from "./karte.ts";
+import { T, WEITERE_BEETE, fogDist, freieWege, tileAt, type Karte, type Spot } from "./karte.ts";
 
 /** Atlases in public/art/atlas (tools/art/atlas.py). */
 export const ATLANTEN = { dorf: "kacheln-dorf", nebel: "kacheln-nebel", werk: "werkstatt", fig: "figuren", fx: "effekte", garten: "garten", bau: "bauten" } as const;
@@ -14,7 +14,7 @@ export type Bild = { readonly a: Atlas; readonly f: string };
 /** Drawn into the ground canvas: at tile (x, y), shifted by dx/dy pixels (art pixels, 16 per tile). */
 export type Decal = Bild & { readonly x: number; readonly y: number; readonly dx?: number; readonly dy?: number };
 /** A standing thing, drawn as a sprite sorted by its foot: px/py is the bottom centre in art pixels. */
-export type Prop = Bild & { readonly px: number; readonly py: number; readonly tint?: number; readonly station?: StationId; readonly haus?: number; readonly gebäude?: "werkstatt" | "kapelle"; /** A small thing on this one tile (bush, barrel, grave): one walks round it, see hindernisse. */ readonly auf?: { readonly x: number; readonly y: number } };
+export type Prop = Bild & { readonly px: number; readonly py: number; readonly tint?: number; readonly station?: StationId; readonly haus?: number; readonly gebäude?: "werkstatt" | "kapelle"; /** A thing on these tiles (bush, barrel, grave, cart): one walks round it, see hindernisse. */ readonly auf?: readonly { readonly x: number; readonly y: number }[] };
 export type Bühne = { readonly ground: Decal[]; readonly props: Prop[] };
 
 const b = (a: Atlas, f: string): Bild => ({ a, f });
@@ -59,8 +59,9 @@ const TREES = ["baum_tanne", "baum_tanne", "baum_tanne", "baum_eiche", "baum_eic
 export function bühneDorf(k: Karte, seed: string, ausbau: readonly string[] = [], rang = 0): Bühne {
   const props: Prop[] = [];
   const t = (x: number, y: number) => tileAt(k, x, y);
-  const klein = (f: string, x: number, y: number) => props.push({ ...b("dorf", f), px: (x + 0.5) * 16, py: (y + 1) * 16, auf: { x, y } });
+  const klein = (f: string, x: number, y: number) => props.push({ ...b("dorf", f), px: (x + 0.5) * 16, py: (y + 1) * 16, auf: [{ x, y }] });
   // A tree is three tiles tall: in front of a door, a lamp post or the gate only something low grows
+  const beimBeet = (x: number, y: number) => WEITERE_BEETE.some((o) => { const dx = x - k.center.x - o.dx, dy = y - k.center.y - o.dy; return dx >= -1 && dx <= 2 && dy >= 0 && dy <= 3; });
   const orte = k.spots.filter((s) => s.kind === "haus" || s.kind === "laterne" || s.kind === "tor");
   const verdeckt = (x: number, y: number) => orte.some((s) => Math.abs(s.x - x) <= 1 && y >= s.y && y <= s.y + 2);
   const salt = dorfSalz(seed);
@@ -77,7 +78,7 @@ export function bühneDorf(k: Karte, seed: string, ausbau: readonly string[] = [
     if (tile === T.gras) {
       const d = fogDist(k, x + 0.5, y + 0.5), rr = hash(x, y, salt + 3);
       const amWeg = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => t(x + dx!, y + dy!) === T.weg);
-      if (!amWeg && d > 8 && d < 17 && rr < 0.03) klein(pick(["busch_gruen", "busch_gruen", "busch_beeren", "busch_dorn", "fels_klein", "stumpf_alt"], rr / 0.03), x, y);
+      if (!amWeg && !beimBeet(x, y) && d > 8 && d < 17 && rr < 0.03) klein(pick(["busch_gruen", "busch_gruen", "busch_beeren", "busch_dorn", "fels_klein", "stumpf_alt"], rr / 0.03), x, y);
     }
   }
   for (const sp of k.spots) {
@@ -94,18 +95,18 @@ export function bühneDorf(k: Karte, seed: string, ausbau: readonly string[] = [
   const chap = spot("kapelle");
   if (chap) [[3, -1], [4, -2], [5, -1], [4, 0], [6, -2]].forEach(([dx, dy], n) => at(pick(["grab_stein", "grab_kreuz", "grab_alt", "grab_schief", "grab_frisch"], n / 5), chap.x + dx!, chap.y + dy!));
   const beds = k.spots.filter((s) => s.kind === "beet");
-  if (beds.length) { const f = beds[0]!; if (free(f.x - 2, f.y + 1) && free(f.x - 2, f.y + 2)) props.push({ ...b("dorf", "vogelscheuche"), px: (f.x - 1.5) * 16, py: (f.y + 3) * 16 }); }
+  if (beds.length) { const f = beds[0]!; if (free(f.x - 2, f.y + 1) && free(f.x - 2, f.y + 2)) props.push({ ...b("dorf", "vogelscheuche"), px: (f.x - 1.5) * 16, py: (f.y + 3) * 16, auf: [{ x: f.x - 2, y: f.y + 2 }] }); }
   // What the keeper has added to the village (ausbau.ts), and what gathers around a workshop that people talk about
   const hof = spot("werkstatt"), da = (id: string) => ausbau.includes(id);
   const kompost = k.spots.find((s) => s.station === "kompost")?.area; if (kompost) props.push({ ...b("dorf", "kompost"), px: (kompost.x + 1) * 16, py: (kompost.y + 1) * 16 });
-  if (da("regentonne") && beds.length > 1) props.push({ ...b("dorf", "regentonne"), px: (beds[0]!.x + 2.5) * 16, py: (beds[0]!.y + 2) * 16 });
+  if (da("regentonne") && beds.length > 1) props.push({ ...b("dorf", "regentonne"), px: (beds[0]!.x + 2.5) * 16, py: (beds[0]!.y + 2) * 16, auf: [{ x: beds[0]!.x + 2, y: beds[0]!.y + 1 }] });
   if (da("korb") && well) props.push({ ...b("werk", "moebel_korb"), px: (well.x - 0.5) * 16, py: (well.y + 1) * 16 + 10 });
   if (da("winde") && well) { props.push({ ...b("dorf", "eimer"), px: (well.x - 2) * 16 + 4, py: (well.y + 1) * 16 + 2 }, { ...b("dorf", "kiste"), px: (well.x - 2) * 16 - 8, py: (well.y + 1) * 16 }); }
   if (hof) {
     const mitte = (hof.x + 0.5) * 16, wand = hof.y * 16;
-    if (da("bank")) props.push({ ...b("dorf", "bank"), px: mitte + 34, py: wand + 12 });
-    if (rang >= 1) props.push({ ...b("dorf", "holzstapel"), px: mitte - 40, py: wand + 8 });
-    if (rang >= 2) props.push({ ...b("dorf", "karren"), px: mitte - 74, py: wand + 14 });
+    if (da("bank")) props.push({ ...b("dorf", "bank"), px: mitte + 34, py: wand + 12, auf: [{ x: hof.x + 2, y: hof.y }, { x: hof.x + 3, y: hof.y }] });
+    if (rang >= 1) props.push({ ...b("dorf", "holzstapel"), px: mitte - 40, py: wand + 8, auf: [{ x: hof.x - 3, y: hof.y }, { x: hof.x - 2, y: hof.y }] });
+    if (rang >= 2) props.push({ ...b("dorf", "karren"), px: mitte - 74, py: wand + 14, auf: [{ x: hof.x - 5, y: hof.y }, { x: hof.x - 4, y: hof.y }] });
     if (rang >= 3) for (const dx of [-15, 15]) props.push({ ...b("werk", "moebel_laterne"), px: mitte + dx, py: wand + 6 });
     if (rang >= 4) props.push({ ...b("fx", "umwelt_fahne_01"), px: mitte + 58, py: wand - 2 });
   }
@@ -118,7 +119,7 @@ export function bühneDorf(k: Karte, seed: string, ausbau: readonly string[] = [
 export function hindernisse(k: Karte, props: readonly Prop[]): Set<number> {
   const lassen = freieWege(k, 0);
   for (const s of k.spots) lassen.add(s.y * k.w + s.x);
-  return new Set(props.flatMap((p) => (p.auf && !lassen.has(p.auf.y * k.w + p.auf.x) ? [p.auf.y * k.w + p.auf.x] : [])));
+  return new Set(props.flatMap((p) => (p.auf ?? []).map((a) => a.y * k.w + a.x).filter((i) => !lassen.has(i))));
 }
 
 // ---------- Fog path ----------

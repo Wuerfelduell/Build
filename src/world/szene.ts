@@ -37,6 +37,7 @@ import { LEUTE_FARBEN, SCALE, makeTextures } from "./platzhalter.ts";
 import { kunstDa, malen, oberkante, preloadKunst, tex, texSchnee } from "./kunst.ts";
 import { Wetter } from "./wetter.ts";
 import { Leben } from "./leben.ts";
+import { Spuren, hauch } from "./spuren.ts";
 import { Spuk } from "./spuk.ts";
 import { Augen, Bildrand, Dunst, Fundflug, GRAFIK, Hinweis, Irrlichter, NebelDecke, funken, rauch, staub, stimmungsTexturen } from "./stimmung.ts";
 import { brauchtHilfe } from "../game/folgen.ts";
@@ -54,8 +55,8 @@ const P1_KEYS: Controls = { up: ["W", "UP"], down: ["S", "DOWN"], left: ["A", "L
 /** Which keeper this scene plays (the red one in the right half). */
 const FIGUR_NR = HAELFTE === 2 ? 2 : 1;
 
-type Player = { n: 1 | 2; sprite: Phaser.GameObjects.Image; dir: Richtung; step: number; keys: Record<keyof Controls, Phaser.Input.Keyboard.Key[]>; path: { x: number; y: number }[]; lastSafe: { x: number; y: number } };
-type Npc = { id: string; house: number; sprite: Phaser.GameObjects.Image; path: { x: number; y: number }[]; wait: number; home: Spot; does?: string; fig?: string; step?: number; szene?: { x: number; y: number } };
+type Player = { n: 1 | 2; sprite: Phaser.GameObjects.Image; dir: Richtung; step: number; keys: Record<keyof Controls, Phaser.Input.Keyboard.Key[]>; path: { x: number; y: number }[]; /** How long (seconds) a walk to a clicked place has not moved on. */ stockt?: number; lastSafe: { x: number; y: number } };
+type Npc = { id: string; house: number; sprite: Phaser.GameObjects.Image; path: { x: number; y: number }[]; wait: number; home: Spot; does?: string; fig?: string; step?: number; /** Where they stand when they have arrived (platzFuer). */ platz?: { x: number; y: number; merk: string }; szene?: { x: number; y: number } };
 
 export type SceneHooks = {
   onSpot(spot: Spot, player: 1 | 2): void;
@@ -169,6 +170,7 @@ export class WeltSzene extends Phaser.Scene {
   private leben!: Leben;
   private augen!: Augen;
   private spuk!: Spuk;
+  private spuren!: Spuren;
   /** Phase of day last shown in the banner. */
   private lastPhase = "";
   /** Fog level the blanket was last drawn for (-1: new map, draw at once). */
@@ -201,6 +203,7 @@ export class WeltSzene extends Phaser.Scene {
     this.leben = new Leben(this);
     this.augen = new Augen(this);
     this.spuk = new Spuk(this);
+    this.spuren = new Spuren(this);
     if (this.game.canvas.parentElement) {
       this.rand = new Bildrand(this.game.canvas.parentElement);
       this.fund = new Fundflug(document.body, (k) => art(k, k === "ui:coin" ? "shield" : "flask"));
@@ -222,15 +225,15 @@ export class WeltSzene extends Phaser.Scene {
     const cam = this.cameras.main;
     // Always a whole number: the world shares one pixel grid with the UI (ui/raster.ts)
     const u = raster(this.scale.width, this.scale.height);
-    if (this.mode !== "werkstatt" || !this.karte) { cam.setZoom(u); return; }
+    if (this.mode !== "werkstatt" || !this.karte) { this.folgt = true; cam.setZoom(u); return; }
     const z = Math.min((this.scale.width - 40) / ((this.karte.w + 1) * TILE), (this.scale.height - 60 * u) / ((this.karte.h + 1) * TILE));
     cam.setZoom(Math.max(u, Math.min(6, Math.floor(z))));
     // The whole room fits: hold it still in the middle (a little below centre, clear of the HUD), else follow the keeper
     const fits = (this.karte.w * TILE * cam.zoom <= this.scale.width) && (this.karte.h * TILE * cam.zoom <= this.scale.height - 120);
-    if (fits) { cam.stopFollow(); cam.removeBounds(); cam.centerOn((this.karte.w / 2) * TILE, (this.karte.h / 2) * TILE); }
+    this.folgt = !fits;
+    if (fits) { cam.removeBounds(); cam.centerOn((this.karte.w / 2) * TILE, (this.karte.h / 2) * TILE); }
     else {
       cam.setBounds(-TILE * 4, -TILE * 4, (this.karte.w + 8) * TILE, (this.karte.h + 8) * TILE);
-      if (this.players[0]) cam.startFollow(this.players[0].sprite, true, 0.15, 0.15);
     }
   }
 
@@ -303,6 +306,7 @@ export class WeltSzene extends Phaser.Scene {
     this.leben.abbauen();
     this.augen.weg();
     this.spuk.neu(this.time.now);
+    this.spuren.neu();
     this.cameras.main.fadeIn(this.mode === "pfad" ? 1100 : 450, 4, 8, 6);
     this.biss = false;
     this.fitZoom();
@@ -469,7 +473,7 @@ export class WeltSzene extends Phaser.Scene {
     mk(1, FIGUR_NR === 2 ? "hüter2" : "hüter", P1_KEYS, daneben ? 0.85 : 0); // near enough to reach the same door
     this.mit?.destroy();
     this.mit = undefined;
-    this.cameras.main.startFollow(this.players[0]!.sprite, true, 0.1, 0.1);
+    this.kam = null;
     for (const p of this.players) this.lighting.add({ x: 0, y: 0, follow: p.sprite, offsetY: -10, radius: this.mode === "pfad" ? 78 : 54, intensity: 0.9, color: FIGUR_NR === 1 ? 0xffc070 : 0xffa080, glowAlpha: 0.18, flicker: 0.12, nacht: this.mode === "pfad" ? 0.35 : 1 });
   }
 
@@ -484,6 +488,8 @@ export class WeltSzene extends Phaser.Scene {
     this.beetStand = null;
     this.build(k, this.kunst ? bühneDorf(k, s.seed, s.ausbau, rang(s)) : undefined, { seed: s.seed });
     if (this.kunst) this.baueFenster(k, s.seed);
+    const fahne = this.props.find((p) => (p.getData("bild") as Bild | undefined)?.f === "umwelt_fahne_01");
+    if (fahne) this.anim.push({ img: fahne, frames: [1, 2, 3, 2].map((n) => tex(this, { a: "fx", f: `umwelt_fahne_0${n}` })), ms: 280 });
     this.kept = freieWege(k);
     for (const sp of k.spots) {
       if (sp.kind === "laterne") {
@@ -853,6 +859,54 @@ export class WeltSzene extends Phaser.Scene {
 
   // ---------- Per frame ----------
 
+  /** Footprints and breath on frosty days, steam over the kettle. */
+  private kleinigkeiten(dt: number) {
+    const s = this.g.s, p = this.players[0]?.sprite, frost = s.weather === "frost" && this.mode !== "werkstatt";
+    const schnee = frost && this.mode === "dorf" && this.kunst;
+    if (schnee && p) {
+      this.spuren.gang("hüter", p.x, p.y);
+      for (const n of this.npcs) if (n.sprite.visible) this.spuren.gang(n.id, n.sprite.x, n.sprite.y);
+    }
+    this.spuren.update(schnee);
+    const seite = (r: Richtung) => (r === "links" ? -1 : r === "rechts" ? 1 : 0);
+    if (frost && p && this.players[0]!.dir !== "oben" && Math.random() < dt * 0.45) hauch(this, p.x, p.y - 20, seite(this.players[0]!.dir));
+    if (schnee && Math.random() < dt * 1.2) {
+      const da = this.npcs.filter((n) => n.sprite.visible && this.cameras.main.worldView.contains(n.sprite.x, n.sprite.y)), n = da[Math.floor(Math.random() * da.length)];
+      if (n) hauch(this, n.sprite.x, n.sprite.y - n.sprite.displayHeight * 0.68, n.sprite.flipX ? -1 : 1);
+    }
+    if (this.mode === "werkstatt" && Math.random() < dt * 2 && usable("braukessel", s.ring)) {
+      const k = this.props.find((x) => x.getData("station") === "braukessel");
+      if (k) hauch(this, k.x + Phaser.Math.Between(-6, 6), k.y - 24, 0, 0xc8e0cc, 0.45);
+    }
+  }
+
+  /** Whether the camera goes with the keeper (not in a workshop that fits the screen). */
+  private folgt = true;
+  /** Where the camera is on its way (middle of the view), and how far it looks ahead; null: jump to the keeper. */
+  private kam: { x: number; y: number; vx: number; vy: number } | null = null;
+  /**
+   * The camera drifts after the keeper and looks a little ahead where they walk. Its own instead of Phaser's follow: that
+   * one rounds its position every frame, so it hung ten pixels behind to the right and below and the keeper trembled.
+   * Here keeper and camera are rounded together, and the pace does not depend on the frame rate.
+   */
+  private kamera(dt: number) {
+    const p = this.players[0], cam = this.cameras.main;
+    if (!p?.sprite.scene) return;
+    const s = p.sprite, rx = Math.round(s.x), ry = Math.round(s.y), geht = p.step > 0 && this.mode !== "werkstatt";
+    s.setDisplayOrigin(s.width / 2 + (s.x - rx) / s.scaleX, s.height + (s.y - ry) / s.scaleY);
+    if (!this.folgt) { this.kam = null; return; }
+    const k = this.kam ??= { x: s.x, y: s.y, vx: 0, vy: 0 };
+    const vor = 1 - Math.exp(-dt * 1.6), nach = 1 - Math.exp(-dt * 6.3);
+    k.vx += ((geht ? (p.dir === "links" ? -22 : p.dir === "rechts" ? 22 : 0) : 0) - k.vx) * vor;
+    k.vy += ((geht ? (p.dir === "oben" ? -14 : p.dir === "unten" ? 14 : 0) : 0) - k.vy) * vor;
+    k.x += (s.x + k.vx - k.x) * nach;
+    k.y += (s.y + k.vy - k.y) * nach;
+    // Never further than the map: else the camera would lag behind when the keeper turns round at its edge
+    const hw = cam.width / 2, hh = cam.height / 2;
+    if (cam.useBounds) { k.x = cam.clampX(k.x - hw) + hw; k.y = cam.clampY(k.y - hh) + hh; }
+    cam.setRoundPixels(true).setScroll(Math.round(rx - Math.round(s.x - k.x) - hw), Math.round(ry - Math.round(s.y - k.y) - hh));
+  }
+
   /** Trees, roofs and other tall things thin out while the keeper stands behind them, so one never loses sight of them. */
   private durchblick(dt: number) {
     const p = this.players[0]?.sprite;
@@ -874,6 +928,7 @@ export class WeltSzene extends Phaser.Scene {
     for (const p of this.players) p.sprite.setDepth(p.sprite.y);
     if (HAELFTE) this.zeigeMit();
     this.durchblick(dt);
+    this.kamera(Math.min(0.25, delta / 1000));
     const erster = this.players[0];
     // Co-op: the path's dangers hold still for both while either one fights or reads, like the clock
     const haelt = !!HAELFTE && (this.g.halte > 0 || !!partner()?.kaempft());
@@ -912,7 +967,8 @@ export class WeltSzene extends Phaser.Scene {
       if (!a.frames.length) { a.img.setAlpha(0.22 * (1 - this.lighting.lage.grad) * (0.9 + 0.1 * Math.sin(time * 0.0009))); continue; }
       a.img.setTexture(a.frames[Math.floor(time / a.ms) % a.frames.length]!);
     }
-    this.wetter?.update(this.mode === "werkstatt" ? "clear" : s.weather, dt, time);
+    this.wetter?.update(this.mode === "werkstatt" ? "innen" : s.weather, dt, time);
+    this.kleinigkeiten(dt);
     this.stimmung(time, dt);
     if (this.mode === "dorf") this.leben.update(time, dt, this.players[0] ? { x: this.players[0].sprite.x, y: this.players[0].sprite.y } : null, this.lighting.lage.grad);
     this.updateLabels();
@@ -955,8 +1011,11 @@ export class WeltSzene extends Phaser.Scene {
     if (!dx && !dy) { this.pose(p, false, dt); return; }
     const len = Math.hypot(dx, dy);
     const vx = (dx / len) * SPEED * dt, vy = (dy / len) * SPEED * dt;
-    this.tryMove(p, vx, 0);
-    this.tryMove(p, 0, vy);
+    const amWeg = p.path.length > 0;
+    const a = !vx || this.tryMove(p, vx, 0, amWeg), b = !vy || this.tryMove(p, 0, vy, amWeg);
+    if (!a && !vy) this.umDieEcke(p, Math.sign(vx), 0, SPEED * dt);
+    if (!b && !vx) this.umDieEcke(p, 0, Math.sign(vy), SPEED * dt);
+    if (amWeg) { p.stockt = a && b ? 0 : (p.stockt ?? 0) + dt; if (p.stockt > 1.2) { p.stockt = 0; p.path = []; } }
     p.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "links" : "rechts") : dy < 0 ? "oben" : "unten";
     if (this.kunst) this.pose(p, true, dt);
     else if (vx) p.sprite.setFlipX(vx < 0);
@@ -984,7 +1043,17 @@ export class WeltSzene extends Phaser.Scene {
     this.time.delayedCall(320, () => { this.biss = false; this.hooks.onFogStep(at, n); });
   }
 
-  private tryMove(p: Player, vx: number, vy: number) {
+  /** Walking straight on with one shoulder against a corner: slip past it, if the way ahead of the feet is open. */
+  private umDieEcke(p: Player, dx: number, dy: number, weit: number) {
+    if (this.biss) return;
+    const f = this.feet(p), x = f.x + dx, y = f.y + dy, t = tileAt(this.karte, x, y);
+    if (this.versperrt(t, x, y) || t === T.nebel || this.inVillageFog(x, y)) return;
+    if (dx) { const ab = (f.y + 0.5) * TILE + 3 - p.sprite.y; if (Math.abs(ab) > 0.3) this.tryMove(p, 0, Math.sign(ab) * Math.min(weit, Math.abs(ab)), true); }
+    else { const ab = (f.x + 0.5) * TILE - p.sprite.x; if (Math.abs(ab) > 0.3) this.tryMove(p, Math.sign(ab) * Math.min(weit, Math.abs(ab)), 0, true); }
+  }
+
+  /** One step, if nothing is in the way. `sacht`: the fog stops the keeper instead of biting (the game walks them, not the player). */
+  private tryMove(p: Player, vx: number, vy: number, sacht = false): boolean {
     const nx = p.sprite.x + vx, ny = p.sprite.y + vy - 3; // feet
     const k = this.karte;
     // Something was built or dug where the keeper stands: let them walk out of it
@@ -992,16 +1061,19 @@ export class WeltSzene extends Phaser.Scene {
     for (const [ox, oy] of [[-4, -2], [4, -2], [-4, 2], [4, 2]] as const) {
       const tx = Math.floor((nx + ox) / TILE), ty = Math.floor((ny + oy) / TILE);
       const t = tileAt(k, tx, ty);
-      if (this.versperrt(t, tx, ty) && !steckt) return;
+      if (this.versperrt(t, tx, ty) && !steckt) return false;
       if (this.mode === "dorf" && this.inVillageFog(tx, ty)) {
         if (this.time.now - this.blockedToast > 2500) { this.blockedToast = this.time.now; this.g.toast("Der Nebel steht wie eine Wand. Ohne Auftrag führt kein Weg hinaus.", "fog"); }
         p.path = [];
-        return;
+        return false;
       }
       if (this.mode === "pfad" && t === T.nebel) {
+        // Only a shoulder brushes the fog while the feet still have stones before them: no bite, the keeper slips past
+        const m = { x: Math.floor((nx + Math.sign(vx) * 4) / TILE), y: Math.floor((ny + Math.sign(vy) * 2) / TILE) };
+        if (sacht || tileAt(k, m.x, m.y) !== T.nebel) return false;
         p.path = [];
         this.ueberfall({ x: tx, y: ty }, p.n);
-        return;
+        return false;
       }
     }
     p.sprite.x = nx; p.sprite.y = ny + 3;
@@ -1012,6 +1084,7 @@ export class WeltSzene extends Phaser.Scene {
     const tx = Math.floor(p.sprite.x / TILE), ty = Math.floor((p.sprite.y - 3) / TILE);
     if (tileAt(k, tx, ty) !== T.nebel) p.lastSafe = { x: tx, y: ty };
     this.updateWhere(p);
+    return true;
   }
 
   /** Where the keeper stands decides what can be done (bench only in the workshop, gathering only outside). */
@@ -1252,13 +1325,6 @@ export class WeltSzene extends Phaser.Scene {
         if (fps < 36) { GRAFIK.setze("einfach", false); this.g.toast("Grafik vereinfacht, damit es flüssig läuft. F schaltet um.", "info"); }
       }
     }
-    // The camera looks a little ahead where the keeper walks (not in the small workshop)
-    if (p) {
-      const walking = p.step > 0 && this.mode !== "werkstatt";
-      const ax = walking ? (p.dir === "links" ? 22 : p.dir === "rechts" ? -22 : 0) : 0, ay = walking ? (p.dir === "oben" ? 14 : p.dir === "unten" ? -14 : 0) : 0;
-      const off = this.cameras.main.followOffset, k = Math.min(1, dt * 1.6);
-      off.set(off.x + (ax - off.x) * k, off.y + (ay - off.y) * k);
-    }
     let dicke = 0;
     if (this.mode === "pfad") dicke = 0.4 + Math.min(4, this.pfadRing) * 0.07;
     else if (this.mode === "dorf") dicke = s.weather === "mist" || s.fog >= 5 ? Math.min(0.35, s.fog * 0.025 + (s.weather === "mist" ? 0.2 : 0)) : 0;
@@ -1350,13 +1416,14 @@ export class WeltSzene extends Phaser.Scene {
       // Called by the fog tonight (gespraech.ts nachtRuf): asleep on the way to a lamp post at the edge
       const step = gerufen(s, n.id) ? { at: "rand" as Place, does: "schläft im Gehen" } : v.wunde ? { at: "haus" as Place, does: "ruht sich aus" } : def ? whereAt(def, ph) : { at: "haus" as Place, does: "" };
       const target = this.placeTile(n, step.at);
-      const goal = n.szene ?? target ?? { x: n.home.x, y: n.home.y };
+      const goal = n.szene ?? (target ? this.platzFuer(n, target) : { x: n.home.x, y: n.home.y });
       if (!n.path.length) {
         n.wait -= dt;
         if (n.wait <= 0) {
           n.wait = 2 + Math.random() * 3;
           const at = { x: Math.floor(n.sprite.x / TILE), y: Math.floor((n.sprite.y - 3) / TILE) };
           if (Math.hypot(at.x - goal.x, at.y - goal.y) > (n.szene ? 0 : 1)) n.path = findPath(k, at, goal, passable);
+          else if (!n.szene && step.at !== "haus" && !gerufen(s, n.id)) this.vertreibeZeit(n, at, goal, passable);
         }
       } else {
         const wp = n.path[0]!;
@@ -1372,6 +1439,32 @@ export class WeltSzene extends Phaser.Scene {
       n.sprite.setVisible(!!n.szene || !(atHome && (step.at === "haus" || step.at === "unterwegs")));
       n.sprite.setDepth(n.sprite.y);
     }
+  }
+
+  /** The free tile nearest to where someone wants to be, so that nobody stands in a bed, in a barrel or in somebody else. */
+  private platzFuer(n: Npc, z: { x: number; y: number }): { x: number; y: number } {
+    const merk = `${z.x},${z.y}`;
+    if (n.platz?.merk === merk) return n.platz;
+    const k = this.karte;
+    let best = z, weit = Infinity;
+    for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+      const x = z.x + dx, y = z.y + dy, d = Math.hypot(dx, dy);
+      if (d >= weit || x < 1 || y < 1 || x >= k.w - 1 || y >= k.h - 1 || this.versperrt(tileAt(k, x, y), x, y)) continue;
+      if (k.spots.some((sp) => sp.x === x && sp.y === y) && d > 0 || this.npcs.some((o) => o !== n && o.platz?.x === x && o.platz.y === y)) continue;
+      best = { x, y }; weit = d;
+    }
+    n.platz = { x: best.x, y: best.y, merk };
+    return n.platz;
+  }
+
+  /** People who have arrived do not freeze: they shift a step, look the other way, and turn to a keeper who comes close. */
+  private vertreibeZeit(n: Npc, at: { x: number; y: number }, um: { x: number; y: number }, frei: (t: number, x: number, y: number) => boolean) {
+    const p = this.players[0]?.sprite;
+    if (p && Math.hypot(p.x - n.sprite.x, p.y - n.sprite.y) < 2.5 * TILE) { n.sprite.setFlipX(p.x < n.sprite.x); n.wait = 0.6; return; }
+    n.wait = 3 + Math.random() * 6;
+    if (Math.random() < 0.5) { n.sprite.setFlipX(!n.sprite.flipX); return; }
+    const [dx, dy] = [[1, 0], [-1, 0], [0, 1], [0, -1]][Math.floor(Math.random() * 4)] as [number, number], x = at.x + dx, y = at.y + dy;
+    if (Math.hypot(x - um.x, y - um.y) <= 1 && frei(tileAt(this.karte, x, y), x, y) && !this.npcs.some((o) => o !== n && o.sprite.visible && Math.hypot((x + 0.5) * TILE - o.sprite.x, (y + 0.8) * TILE - o.sprite.y) < 12)) n.path = [{ x, y }];
   }
 
   /** Villagers walking: their own walk frames where Codex order 11 drew them (leute_<typ>_rechts_geh_01 …),
