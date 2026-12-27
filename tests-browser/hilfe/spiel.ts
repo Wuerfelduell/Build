@@ -1,6 +1,8 @@
 import { zaehlerOf as kampfstand } from "../../src/game/statistik.ts";
+import { bühneDorf, hindernisse } from "../../src/world/kunst-wahl.ts";
+import { rang } from "../../src/game/ausbau.ts";
 import { QTE, WINDOW } from "../../src/combat/werte.ts";
-import { findPath, fogDist, fogRadius, freieWege, makeLetzthof, makeWerkstatt, makePfad, SOLID, TILE, tileAt, type Karte } from "../../src/world/karte.ts";
+import { findPath, fogDist, fogRadius, freieWege, makeLetzthof, makeWerkstatt, makePfad, TILE, tileAt, versperrt, type Karte } from "../../src/world/karte.ts";
 import { station as daten, type StationId } from "../../src/game/stationen.ts";
 import { test as basis, expect, type Locator, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
@@ -174,6 +176,13 @@ export async function gehen(p: Page, weg: Punkt[]) {
   }, weg);
 }
 
+/** Büsche, Fässer und Gräber im Dorf stehen im Weg, siehe kunst-wahl.ts. */
+async function imWeg(p: Page, k: Karte): Promise<Set<number>> {
+  if (k.w === 17) return new Set();
+  const s = await zustand(p);
+  return hindernisse(k, bühneDorf(k, s.seed, s.ausbau, rang(s)).props);
+}
+
 async function karte(p: Page): Promise<Karte> {
   // Wie WeltSzene: gekaufte Ausbauten stehen als feste Kacheln und eigene Orte auf der Karte.
   const { seed, villagers, beds, ausbau, garten } = await zustand(p);
@@ -182,8 +191,8 @@ async function karte(p: Page): Promise<Karte> {
     : makeLetzthof(seed, villagers.length, beds.length, undefined, ausbau);
 }
 async function route(p: Page, k: Karte, ziel: Punkt) {
-  const von = await position(p), frei = freieWege(k), nebel = fogRadius((await zustand(p)).fog);
-  const weg = findPath(k, von, ziel, (t, x, y) => !SOLID.has(t) && (k.w === 17 || frei.has(y*k.w+x) || fogDist(k,x+.5,y+.5) <= nebel));
+  const von = await position(p), frei = freieWege(k), steht = await imWeg(p, k), nebel = fogRadius((await zustand(p)).fog);
+  const weg = findPath(k, von, ziel, (t, x, y) => !versperrt(t) && !steht.has(y*k.w+x) && (k.w === 17 || frei.has(y*k.w+x) || fogDist(k,x+.5,y+.5) <= nebel));
   if (!weg.length && (von.x !== ziel.x || von.y !== ziel.y)) throw Error("Kein Weg nach " + JSON.stringify(ziel));
   await gehen(p, weg);
 }
@@ -193,9 +202,9 @@ export async function bewegen(p: Page) {
   if ((await zustand(p)).journey) {
     await gehen(p, [{ x: von.x, y: von.y - 1 }]);
   } else {
-    const k = await karte(p);
+    const k = await karte(p), steht = await imWeg(p, k);
     const ziel = [{x:von.x+1,y:von.y},{x:von.x-1,y:von.y},{x:von.x,y:von.y+1},{x:von.x,y:von.y-1}]
-      .find(q => !SOLID.has(tileAt(k,q.x,q.y)));
+      .find(q => !versperrt(tileAt(k,q.x,q.y)) && !steht.has(q.y*k.w+q.x));
     if (!ziel) throw Error("Eingeschlossen bei " + JSON.stringify(von));
     await gehen(p, [ziel]);
   }
@@ -543,8 +552,8 @@ export function dorf(p: Page) {
       await feld.blur();
     },
     async kessel(name: string, anzahl: number) {
-      await expect(fenster.getByRole("textbox", { name: "Name des Rezepts" })).toHaveValue(name);
-      await auswahl("Portionen", String(anzahl));
+      await expect(fenster.getByRole("heading", { name })).toBeVisible();
+      await fenster.getByRole("radiogroup", { name: "Portionen" }).getByRole("radio", { name: String(anzahl), exact: true }).click();
     },
     ansetzen: () => taste("Ansetzen").click(),
     async theorien() {

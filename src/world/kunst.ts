@@ -75,3 +75,14 @@ export function texSchnee(scene: Phaser.Scene, bild: Bild): string {
   scene.textures.addCanvas(key, c);
   return key;
 }
+
+const oben = new Map<string, number>();
+/** Empty rows above the drawing in its picture, in art pixels. */
+export function oberkante(scene: Phaser.Scene, key: string): number {
+  const alt = oben.get(key);
+  if (alt !== undefined) return alt;
+  const c = scene.textures.get(key).getSourceImage() as HTMLCanvasElement, d = c.getContext?.("2d")?.getImageData(0, 0, c.width, c.height).data;
+  const i = d ? d.findIndex((a, n) => n % 4 === 3 && a > 40) : 0, y = Math.max(0, Math.floor(i / 4 / c.width / RES));
+  oben.set(key, y);
+  return y;
+}

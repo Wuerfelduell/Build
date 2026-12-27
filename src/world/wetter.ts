@@ -8,6 +8,9 @@ export type Wetterart = "clear" | "rain" | "storm" | "frost" | "mist";
 type Teil = { img: Phaser.GameObjects.Image; vx: number; vy: number; spin: number };
 
 const SCALE = 0.5;
+/** How far outside the view the particles still fly, in world units. */
+const RAND = 30;
+const mod = (a: number, n: number) => ((a % n) + n) % n;
 /** How many particles of which picture, and how they move (world units per second). */
 const ART: Record<Wetterart, { f: string[]; n: number; vx: [number, number]; vy: [number, number]; alpha: number; spin?: number }[]> = {
   clear: [],
@@ -36,11 +39,12 @@ export class Wetter {
     for (const t of this.teile) {
       t.img.x += t.vx * dt; t.img.y += t.vy * dt;
       if (t.spin) t.img.rotation += t.spin * dt;
-      const out = t.img.y > v.bottom + 8 || t.img.x < v.left - 40 || t.img.x > v.right + 40 || t.img.y < v.top - 40;
-      if (out) {
-        if (t.vy > 100 && Math.random() < 0.25) this.spritzer(Phaser.Math.Between(v.left, v.right), Phaser.Math.Between(v.top, v.bottom));
-        this.platziere(t, v, true);
-      }
+      // What leaves the view comes back in on the other side, so the weather stays even however the camera moves or jumps
+      const x = v.left - RAND + mod(t.img.x - v.left + RAND, v.width + 2 * RAND), y = v.top - RAND + mod(t.img.y - v.top + RAND, v.height + 2 * RAND);
+      if (x === t.img.x && y === t.img.y) continue;
+      if (t.vy > 100 && y < t.img.y && Math.random() < 0.25) this.spritzer(Phaser.Math.Between(v.left, v.right), Phaser.Math.Between(v.top, v.bottom));
+      // (a new place on the other axis, or the same row of drops would come round for ever)
+      t.img.setPosition(y < t.img.y ? v.left - RAND + Math.random() * (v.width + 2 * RAND) : x, y);
     }
     if (this.art === "storm" && time > this.nextBlitz) {
       this.nextBlitz = time + 6000 + Math.random() * 9000;
@@ -60,17 +64,9 @@ export class Wetter {
     for (const g of ART[art]) for (let i = 0; i < g.n; i++) {
       const img = this.scene.add.image(0, 0, tex(this.scene, { a: "fx", f: g.f[i % g.f.length]! })).setScale(SCALE).setAlpha(g.alpha).setDepth(DEPTH.dark + 2);
       const t = { img, vx: Phaser.Math.FloatBetween(...g.vx), vy: Phaser.Math.FloatBetween(...g.vy), spin: g.spin ? Phaser.Math.FloatBetween(-g.spin, g.spin) : 0 };
-      this.platziere(t, v, false);
+      img.setPosition(v.left + Math.random() * Math.max(v.width, 320), v.top + Math.random() * Math.max(v.height, 200));
       this.teile.push(t);
     }
-  }
-
-  /** Anywhere in view at the start; afterwards back in at the upwind edge. */
-  private platziere(t: Teil, v: Phaser.Geom.Rectangle, rand: boolean) {
-    const w = Math.max(v.width, 320), h = Math.max(v.height, 200);
-    if (!rand) { t.img.setPosition(v.left + Math.random() * w, v.top + Math.random() * h); return; }
-    if (Math.abs(t.vy) > Math.abs(t.vx)) t.img.setPosition(v.left + Math.random() * (w + 60), v.top - 10);
-    else t.img.setPosition(t.vx > 0 ? v.left - 30 : v.right + 30, v.top + Math.random() * h);
   }
 
   private spritzer(x: number, y: number) {

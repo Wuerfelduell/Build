@@ -18,7 +18,7 @@ export async function abbild(p: Page, name: string, root: Locator) {
   await p.screenshot({path: dir + "/" + bild, quality: 85});
   // Manche Chromium-Pakete enthalten kein deutsches Trennwörterbuch.
   // Nur die Fähigkeit des Browsers messen, unabhängig vom CSS des Spiels.
-  const trennt = await p.evaluate(() => {
+  const trennt = await root.evaluate(() => {
     const probe = document.createElement("div");
     probe.lang = "de";
     probe.style.cssText = "position:fixed;left:-1000px;top:0;width:115px;font:18.2px/20px var(--pix);hyphens:auto;overflow-wrap:normal;word-break:normal";

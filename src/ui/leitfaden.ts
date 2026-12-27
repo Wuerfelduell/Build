@@ -1,6 +1,7 @@
 // Leitfaden box (top left, under the HUD): the goal, the next step, tonight's fog. Plus the welcome page on the very
 // first start and the help page (H). Rules come from src/game/leitfaden.ts; this only draws them.
-import { fristZeile, naechsterSchritt, nachtVorschau } from "../game/leitfaden.ts";
+import { fristZeile, naechsterSchritt, nachtVorschau, type Schritt } from "../game/leitfaden.ts";
+import { nebenschritt } from "../game/nebenschritt.ts";
 import { day, wetterMorgen } from "../game/run.ts";
 import { MOON_LABEL, WEATHER_LABEL } from "../magic/index.ts";
 import { moonOf } from "../game/clock.ts";
@@ -10,7 +11,7 @@ import type { RunState } from "../game/run.ts";
 import { MEISTER_SCHRITTE, meisterErledigt, meisterFertig, naechsterMeisterschritt } from "../game/meisterschritte.ts";
 import { istNeu, nachtWichtig } from "../game/einfuehrung.ts";
 import { button, h } from "./dom.ts";
-import { tastenText } from "../koop/partner.ts";
+import { HAELFTE, partner, tastenText } from "../koop/partner.ts";
 import type { Game } from "./app.ts";
 import { laufZeilen } from "./neue-welt.ts";
 
@@ -69,7 +70,7 @@ export class Leitfaden {
     const s = this.g.s;
     // Co-op: whoever stayed at home gets the next step at home, not the way to the other one's destination
     const lage = s.journey && this.g.aufPfad?.() === false ? { ...s, journey: null } : s;
-    const step = naechsterSchritt(lage, this.g.c, this.g.where), nacht = nachtWichtig(s) && !lage.journey; // out on a path only the path matters
+    const step = this.schritt(lage), nacht = nachtWichtig(s) && !lage.journey; // out on a path only the path matters
     this.g.schrittOrt = step.ort;
     const v = nachtVorschau(s);
     const sign = v.delta > 0 ? `+${v.delta}` : String(v.delta);
@@ -95,6 +96,13 @@ export class Leitfaden {
       this.schritte() ?? "",
       day(s) <= 2 ? h("p", "lf-keys dim small", "H Hilfe · G Leitfaden · T Zeit schneller") : "",
     );
+  }
+  /** Co-op, both at home: green has the next step, red something useful beside it instead of the same thing twice. */
+  private schritt(lage: RunState): Schritt {
+    const g = this.g, gruen = HAELFTE === 2 ? partner() : null;
+    if (!gruen || lage.journey || lage.lost || gruen.szene()?.mode === "pfad") return naechsterSchritt(lage, g.c, g.where);
+    const erster = naechsterSchritt({ ...lage, journey: null }, g.c, gruen.g.where);
+    return nebenschritt(lage, g.c, erster) ?? erster;
   }
   /** One line for the first steps or the milestones after them: how many are done, and the one to try next. A click shows them all. */
   private schritte(): HTMLElement | null {
