@@ -15,6 +15,11 @@ Alles hier hilft nur. Kein Ring, kein Anliegen und keine Laterne braucht es, und
 
 Fünf Plätze nebeneinander. Über Nacht: +1 für jeden Nachbarn, den der Ton mag, −1 für jeden, den er meidet. Ab 2 Punkten ist ein Fläschchen **gereift**, ab 6 **edel**. Jede Stufe gibt eine Stärke mehr (höchstens 5) und mehr Münzen beim Krämer. Gereifter Brennstoff brennt länger. Fläschchen ohne Zeichen sind gute Nachbarn, also ist auch ein misslungenes Gebräu etwas wert.
 
+Was zum Regal führt und wohin es geht:
+
+- **Garten:** Je Nebelblüte, die eine Pflanze gegeben hat, startet jedes Fläschchen aus ihr mit einem Punkt mehr (`blueteReife`, höchstens `blueteReifeMax`). Nach der zweiten Blüte ist es also schon beim Abfüllen gereift.
+- **Anliegen:** Wer ein gereiftes Fläschchen bekommt, legt die gleichen Münzen dazu wie der Krämer (`reifMuenzen`) und vertraut dir mehr (`reifVertrauen`).
+
 ## Mischkelch (Meisterstücke ab Ring 1, Vereinen ab Ring 2)
 
 Das zweite Fläschchen kommt in das erste. Mag der Ton des ersten den des zweiten, entsteht ein **Zweiklang** mit beiden Wirkungen. Ist er ihm egal, passiert nichts. Meidet er ihn, verdirbt das zweite und das erste ist wieder jung. Ein Zweiklang hilft bei Anliegen, Nebelzungen, Bannzeichen, Begegnungen, Entscheidungen und Gerüchten im Dorf mit beiden Wirkungen. Im Kampf und in der Laterne zählt nur die erste.

@@ -3,6 +3,7 @@
 // Hidden means "not pointed at yet": every key and every rule works from the first minute, nothing is locked.
 import { BALANCE } from "./balance.ts";
 import { raetsel } from "./entdeckung.ts";
+import { gehoert } from "./gehoert.ts";
 import { geschichteOf } from "./geschichte.ts";
 import { day, type RunState } from "./run.ts";
 import { zaehlerOf } from "./statistik.ts";
@@ -33,7 +34,7 @@ export type NotizSeite = "befunde" | "uebersicht" | "theorien" | "kodex";
 export function notizSeiten(s: RunState): ReadonlySet<NotizSeite> {
   const da = new Set<NotizSeite>(["befunde", "uebersicht"]);
   const angefangen = s.theories.length > 0 || s.codex.length > 0;
-  if (!istNeu(s) || angefangen || s.facts.length >= BALANCE.einstieg.theorienAb || raetsel(s).length > 0) da.add("theorien");
+  if (!istNeu(s) || angefangen || s.facts.length >= BALANCE.einstieg.theorienAb || raetsel(s).length > 0 || gehoert(s).length > 0) da.add("theorien");
   if (!istNeu(s) || angefangen) da.add("kodex");
   return da;
 }
