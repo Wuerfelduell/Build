@@ -8,7 +8,7 @@ import { loadContent } from "../src/dorf/load.ts";
 import { AUSBAU, kaufeAusbau, priceOf, rang } from "../src/game/ausbau.ts";
 import * as K from "../src/game/garten.ts";
 import { werte } from "../src/game/handgriffe.ts";
-import { generateCheckedWorld, solveRing } from "../src/magic/solver/identify.ts";
+import { generateCheckedWorld, solveOuterRings } from "../src/magic/solver/identify.ts";
 import { brew, vesselById, VESSELS } from "../src/magic/index.ts";
 import { experimentSpace } from "../src/magic/engine/space.ts";
 import { lampCandidates } from "../src/magic/generate/fog.ts";
@@ -39,7 +39,7 @@ const seed = process.argv[2] ?? "BOT-1";
 const maxDays = Number(process.argv[3] ?? 40);
 let cw = generateCheckedWorld(seed);
 let world = cw.world;
-for (let r = 1; r < 4; r++) world = solveRing(world, r).world; // what the background worker does
+world = solveOuterRings(world).at(-1)?.world ?? world; // what the background worker does
 const s = R.newRun(seed, content, { world });
 // LAUF=regenzeit,garten and STUFE=1..6: the run's circumstances and Prüfung (docs/LAEUFE.md)
 if (process.env.LAUF || process.env.STUFE) beginne(s, content, { umstaende: (process.env.LAUF ?? "").split(",").filter(Boolean), stufe: Number(process.env.STUFE ?? 0) });

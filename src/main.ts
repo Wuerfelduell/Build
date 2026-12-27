@@ -150,10 +150,13 @@ async function boot() {
     worker = null;
     if ((g.s.world.meta.checked ?? 0) >= 3 || g.s.world.version !== GENERATOR_VERSION) return;
     worker = new Worker(new URL("./magic/worker.ts", import.meta.url), { type: "module" });
-    const seed = g.s.seed;
+    const seed = g.s.seed, seen = g.s.ring;
+    const salze = (w: RunState["world"], ring: number) => (w.meta.salts ?? []).slice(0, ring + 1).join();
     worker.onmessage = (e: MessageEvent<{ world: RunState["world"]; ring: number; ok: boolean; reasons: string[] }>) => {
       if (g.s.seed !== seed) return;
-      // Earlier rings are identical, so the run keeps every fact; only the unseen rings are replaced
+      // The keeper stepped into a ring that was still being changed: that ring stays, look again from there
+      if (g.s.ring > seen && salze(e.data.world, g.s.ring) !== salze(g.s.world, g.s.ring)) { checkOuterRings(); return; }
+      // Rings up to the keeper's are identical, so the run keeps every fact; only the unseen rings are replaced
       g.s.world = e.data.world;
       g.save();
       if (!e.data.ok) console.warn(`Ring ${e.data.ring} ohne bestandene Prüfung`, e.data.reasons);
@@ -162,7 +165,7 @@ async function boot() {
     };
     // A worker that dies (memory, a blocked script) would leave the next ring closed for good: try again later
     worker.onerror = (e) => { console.warn("Ringprüfung abgebrochen", e.message); setTimeout(() => { if (g.s.seed === seed) checkOuterRings(); }, 60_000); };
-    worker.postMessage({ world: g.s.world });
+    worker.postMessage({ world: g.s.world, seen });
   };
   checkOuterRings();
   const baseNewRun = g.newRun;

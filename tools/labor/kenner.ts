@@ -27,7 +27,7 @@ let auslassen: () => boolean;
 export const loadContent = () => inhalt;
 export const newRun = () => stand;
 export const generateCheckedWorld = () => ({ world: stand.world });
-export const solveRing = generateCheckedWorld;
+export const solveOuterRings = () => [{ world: stand.world }];
 export const gather = (s: RunState, id: string) => auslassen() ? 0 : sammeln(s, id);
 
 // Die CLI würfelt denselben Versuchsraum bei jeder Flasche erneut aus.

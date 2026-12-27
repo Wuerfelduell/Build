@@ -3,7 +3,7 @@
 // every effect reachable, fights winnable with brewable potions, requests solvable per ring.
 //   npm run loesbar -- [seeds=5] [offset=0]
 import { loadContent } from "../src/dorf/load.ts";
-import { generateCheckedWorld, solveRing } from "../src/magic/solver/identify.ts";
+import { generateCheckedWorld, solveOuterRings } from "../src/magic/solver/identify.ts";
 import { lampCandidates } from "../src/magic/generate/fog.ts";
 import { lampHolds } from "../src/magic/engine/lamp.ts";
 import { vesselById } from "../src/magic/grammar/vessels.ts";
@@ -21,10 +21,13 @@ let allOk = true;
 for (let i = off; i < off + n; i++) {
   const seed = `LOESBAR-${i}`;
   const t0 = Date.now();
-  let cw = generateCheckedWorld(seed);
+  const first = generateCheckedWorld(seed), checked = [first, ...solveOuterRings(first.world)];
+  let cw = first;
   const rows: string[] = [];
   for (let r = 0; r < 4; r++) {
-    if (r > 0) cw = solveRing(cw.world, r);
+    const next = checked[r];
+    if (!next) { allOk = false; rows.push(`  Ring ${r}: FEHLER: geht nie auf`); continue; }
+    cw = next;
     const w = cw.world;
     const front = w.fog.fronts[r]!;
     const fuels = lampCandidates(w, r).filter((e) => lampHolds(w, r, e, front));

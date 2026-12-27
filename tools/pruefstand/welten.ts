@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { GENERATOR_VERSION } from "../../src/magic/grammar/invariants.ts";
 import { MATERIAL_POOL } from "../../src/magic/grammar/materials.ts";
-import { generateCheckedWorld, solveRing, type CheckedWorld } from "../../src/magic/solver/identify.ts";
+import { generateCheckedWorld, solveOuterRings, type CheckedWorld } from "../../src/magic/solver/identify.ts";
 
 // Auch lokale Änderungen am Solver dürfen keine alten Beweise wiederverwenden.
 const magic = new URL("../../src/magic/", import.meta.url);
@@ -23,8 +23,7 @@ export function welten(seed: string): CheckedWorld[] {
   } catch (e) {
     if (!(e instanceof SyntaxError) && (e as NodeJS.ErrnoException).code !== "ENOENT") throw e;
   }
-  const rings = [generateCheckedWorld(seed)];
-  for (let r = 1; r <= 3; r++) rings.push(solveRing(rings[r - 1]!.world, r));
+  const first = generateCheckedWorld(seed), rings = [first, ...solveOuterRings(first.world)];
   const tmp = new URL(randomUUID() + ".tmp", dir);
   writeFileSync(tmp, JSON.stringify(rings));
   renameSync(tmp, file);

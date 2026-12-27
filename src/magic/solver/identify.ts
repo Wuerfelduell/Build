@@ -359,17 +359,17 @@ const removedOf = (w: World) => ((w.meta as { removed?: readonly string[] }).rem
  * Checks one ring and rerolls only that ring (salt k) until it passes; earlier rings stay exactly as they are.
  * `world` must already be checked up to ring-1 (or be any world for ring 0).
  */
-export function solveRing(world: World, ring: number, maxAttempts = TUNING.rerolls, opts: GenOptions = {}): CheckedWorld {
+export function solveRing(world: World, ring: number, maxAttempts: number = TUNING.rerolls, opts: GenOptions = {}): CheckedWorld {
   return solve(world, ring, maxAttempts, worldRoller(world.seed, opts));
 }
 
-function solve(world: World, ring: number, maxAttempts: number, roll: ReturnType<typeof worldRoller>): CheckedWorld {
+function solve(world: World, ring: number, maxAttempts: number, roll: ReturnType<typeof worldRoller>, from = 0): CheckedWorld {
   const salts = [...(world.meta.salts ?? [])].slice(0, ring);
   const removedBefore = removedOf(world);
   let last: CheckedWorld | null = null;
   // Everything must be solvable: when the normal rerolls are used up, keep rolling (a reserve of twice as many). Outer
   // rings pass rarely enough that 40 tries can miss (LOESBAR-2 ring 3: about 1 in 12 passes).
-  for (let k = 0; k < maxAttempts * 3; k++) {
+  for (let k = from; k < from + maxAttempts * 3; k++) {
     let raw: World;
     try { raw = roll([...salts, k]); } catch { continue; }
     raw = { ...raw, laws: raw.laws.filter((l) => !(l.ring < ring && removedBefore.includes(l.id))) };
@@ -385,6 +385,52 @@ function solve(world: World, ring: number, maxAttempts: number, roll: ReturnType
   return { ...last, world: { ...last.world, meta: { ...last.world.meta, checked: ring - 1 } } };
 }
 
+/** How often ring 2 may be rolled again when ring 3 finds no passing variant behind it. */
+const STEPS_BACK = 8;
+/** Tries for a ring whose earlier rings the keeper already knows, so that they must stay. */
+const LAST_RESERVE = 400;
+
+/**
+ * Checks every ring that is not checked yet, up to `until`. In about 1 of 30 worlds the second ring leaves no lamp for the
+ * third, whatever is rolled there, and the last ring would stay closed for good. Then ring 2 is rolled again too. So a
+ * ring is final, and `onRing` hears of it, only when nothing behind it can change it any more: ring 2 comes together
+ * with ring 3. `seen` is the ring the keeper stands in: rings up to there never change.
+ */
+export function solveOuterRings(world: World, opts: { readonly until?: number; readonly seen?: number; readonly maxAttempts?: number; readonly roll?: ReturnType<typeof worldRoller>; readonly onRing?: (cw: CheckedWorld, ring: number) => void } = {}): CheckedWorld[] {
+  const until = opts.until ?? 3, seen = opts.seen ?? 0, max = opts.maxAttempts ?? TUNING.rerolls;
+  const roll = opts.roll ?? worldRoller(world.seed, {}), out: CheckedWorld[] = [];
+  let held: CheckedWorld | null = null;
+  const done = (cw: CheckedWorld, ring: number) => { out.push(cw); opts.onRing?.(cw, ring); };
+  for (let r = (world.meta.checked ?? 0) + 1; r <= until; r++) {
+    const before = world;
+    let cw = solve(before, r, max, roll);
+    if (r === 3 && !cw.report.ok) {
+      if (seen < 2) {
+        let second = before;
+        for (let k = 0; k < STEPS_BACK && !cw.report.ok; k++) {
+          const again = solve(withoutRing(second, 2, roll), 2, max, roll, (second.meta.salts?.[2] ?? 0) + 1);
+          if (!again.report.ok) break;
+          second = again.world;
+          cw = solve(second, 3, max, roll);
+          if (cw.report.ok) held = again;
+        }
+      } else cw = solve(before, r, LAST_RESERVE, roll, max * 3);
+    }
+    if (held) { done(held, 2); held = null; }
+    if (r === 2 && until >= 3 && cw.report.ok) held = cw;
+    else done(cw, r);
+    world = cw.world;
+    if (!cw.report.ok) break;
+  }
+  return out;
+}
+
+/** The world as it was before this ring: the laws the solver took out of it are forgotten, or they would silence new ones. */
+function withoutRing(world: World, ring: number, roll: ReturnType<typeof worldRoller>): World {
+  const earlier = new Set(roll(world.meta.salts ?? []).laws.filter((l) => l.ring < ring).map((l) => l.id));
+  return { ...world, meta: { ...world.meta, removed: removedOf(world).filter((id) => earlier.has(id)) } } as World;
+}
+
 /** Ring 0 only (fast enough for the start of a run). Rings 1-3 follow with solveRing, e.g. in a worker. */
 export function generateCheckedWorld(seed: string | number, opts: GenOptions = {}, maxAttempts = TUNING.rerolls): CheckedWorld {
   const roll = worldRoller(String(seed), opts);
@@ -398,10 +444,6 @@ export function generateSolvableWorld(seed: string | number, opts: GenOptions = 
   const reports = [cw.report];
   onRing?.(0);
   const rings = opts.rings ?? 4;
-  for (let r = 1; r < rings; r++) {
-    cw = solve(cw.world, r, maxAttempts, roll);
-    reports.push(cw.report);
-    onRing?.(r);
-  }
+  for (cw of solveOuterRings(cw.world, { until: rings - 1, maxAttempts, roll, onRing: (_, r) => onRing?.(r) })) reports.push(cw.report);
   return { ...cw, reports, ok: reports.every((x) => x.ok) };
 }
