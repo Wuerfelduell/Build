@@ -6,7 +6,7 @@
 /* the wax seal wears a drawn cross; a letter x this small ran together with its shadow */
 .close-button::before {content:"";width:calc(var(--u) * 7);height:calc(var(--u) * 7);background:#f6dcc4;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v1h-2zM5 0h2v1h-2zM1 1h2v1h-2zM4 1h2v1h-2zM2 2h3v1h-3zM3 3h1v1h-1zM2 4h3v1h-3zM1 5h2v1h-2zM4 5h2v1h-2zM0 6h2v1h-2zM5 6h2v1h-2z'/%3E%3C/svg%3E") center / 100% 100% no-repeat}
-.close-button {display:grid;place-items:center}
+.close-button {display:grid;place-items:center;background:#a3281e padding-box!important}
 
 /* the open book on a big screen: its tabs stand along the top edge with their names, so the page needs no second title */
 @media (min-width:800px) and (min-height:501px) {
