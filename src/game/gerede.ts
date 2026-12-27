@@ -8,12 +8,13 @@
 //
 // Nothing here gates a request, a lamp or a ring, and fear never takes a number below 1 or costs a house or a person.
 import TEXTE from "../../content/dorf/gerede.json" with { type: "json" };
-import type { Effect } from "../dorf/vocab.ts";
+import type { Domain, Effect } from "../dorf/vocab.ts";
 import { stream } from "../magic/index.ts";
 import type { GameContent, Villager } from "./content.ts";
 import { istNeu } from "./einfuehrung.ts";
 import { ruht } from "./folgen.ts";
-import { GEREDE_WERTE as W, THEMEN, istBrauch, redeStufe, stufe, type Stufe, type ThemaId } from "./gerede-werte.ts";
+import { GEREDE_WERTE as W, THEMA_VON, THEMEN, istBrauch, redeStufe, stufe, type Stufe, type ThemaId } from "./gerede-werte.ts";
+import { umstaendeOf } from "./umstand.ts";
 import type { Antwort } from "./gespraech.ts";
 import { day, log, villagerOf, type Potion, type RunState } from "./run.ts";
 import { zaehle, zaehlerOf } from "./statistik.ts";
@@ -22,7 +23,7 @@ export type Art = "treu" | "laut" | "leise" | "dreht";
 export type Anlass = keyof typeof TEXTE.anlass;
 type ThemaText = { name: string; angst: string[]; mut: string[]; wirkt: Record<string, string>; brauch: { name: string; text: string }; beweis: Effect[]; gezeigt: string };
 
-/** What one person holds: strength (below 0: fear), until which day, from whom ("du": the keeper; missing: it began here). */
+/** What one person holds: strength (below 0: fear), until which day, from whom ("du": the keeper's word, "tat": what the keeper did; missing: it began here). */
 export type Glaube = { w: number; bis: number; von?: string };
 /** One telling: what the teller believed, and what arrived. */
 export type Wort = { readonly tag: number; readonly von: string; readonly an: string; readonly rein: number; readonly raus: number; gesehen?: boolean };
@@ -40,6 +41,8 @@ export type Runde = {
   /** Asked about it, or seen: the keeper knows where it began. */
   quelleBekannt?: boolean;
 };
+/** Something the keeper did, or left undone: who saw it best, and what it says about a subject. */
+export type Tat = { readonly tag: number; readonly anlass: Anlass; readonly t: ThemaId; readonly seite: 1 | -1; readonly wer?: string };
 export type GeredeStand = {
   /** Next day on which something new can start. */
   ab: number;
@@ -50,6 +53,8 @@ export type GeredeStand = {
   /** Subjects the keeper has heard of, and whose way of telling they know. */
   bekannt: ThemaId[]; arten: string[];
   wort: { tag: number; n: number };
+  /** Deeds nobody talks about yet (tat): a morning may pick one up. */
+  taten?: Tat[];
   /** Counters of the last morning, to see what happened since. */
   vorher: Record<string, number>;
   /** The introduction was given. */
@@ -137,9 +142,8 @@ export type Nachtlage = { readonly knall: number; readonly gerufen: number; read
 type Grund = { anlass: Anlass; t: ThemaId; seite: 1 | -1; wer?: string };
 
 function gruende(s: RunState, n: Nachtlage): Grund[] {
-  const g = stand(s), z = zaehlerOf(s), out: Grund[] = [];
+  const g = stand(s), d = day(s), z = zaehlerOf(s), out: Grund[] = [];
   const mehr = (k: string, jetzt: number) => { const alt = g.vorher[k] ?? 0; g.vorher[k] = jetzt; return jetzt > alt; };
-  const letzter = (st: string) => { const r = [...s.requests].reverse().find((x) => x.status === st); return r && da(s, r.villager) ? r.villager : undefined; };
   if (n.knall) out.push({ anlass: "knall", t: "flaschen", seite: -1 }, { anlass: "knall", t: "meister", seite: -1 });
   if (n.gerufen) out.push({ anlass: "gerufen", t: "glocke", seite: -1 });
   if (n.fort) out.push({ anlass: "fort", t: "zuviel", seite: -1 });
@@ -148,14 +152,43 @@ function gruende(s: RunState, n: Nachtlage): Grund[] {
   if (n.flackerten) out.push({ anlass: "geflackert", t: "laternen", seite: -1 });
   else if (n.hielten) out.push({ anlass: "gehalten", t: "laternen", seite: 1 });
   if ((s as { nebel?: { zungen?: { ort: string }[] } }).nebel?.zungen?.some((x) => x.ort === "brunnen")) out.push({ anlass: "zunge", t: "brunnen", seite: -1 });
-  if (mehr("failed", z.failedDeliveries ?? 0)) { const wer = s.villagers.find((v) => v.id === [...s.requests].reverse().find((x) => x.status === "open")?.villager && !v.lost)?.id; out.push({ anlass: "nichts-geholfen", t: "flaschen", seite: -1, ...(wer ? { wer } : {}) }); }
-  if (mehr("done", s.requests.filter((r) => r.status === "done").length)) { const wer = letzter("done"); out.push({ anlass: "geholfen", t: "flaschen", seite: 1, ...(wer ? { wer } : {}) }); }
   if (mehr("won", z.fightsWon ?? 0)) out.push({ anlass: "sieg", t: "pfade", seite: 1 });
   if (mehr("fled", (z.fightsFled ?? 0) + (z.fightsLost ?? 0))) out.push({ anlass: "flucht", t: "pfade", seite: -1 });
   if (mehr("ernte", z.ernten ?? 0)) out.push({ anlass: "ernte", t: "beete", seite: 1 }, { anlass: "ernte", t: "beete", seite: -1 });
   if (mehr("verkauft", z.verkauft ?? 0)) out.push({ anlass: "verkauft", t: "kraemer", seite: -1 });
   if (mehr("geweckt", z.geweckt ?? 0)) out.push({ anlass: "geweckt", t: "glocke", seite: 1 });
+  // A run's circumstances are the first thing people talk about (umstand.ts)
+  if (!g.bekannt.length) for (const u of umstaendeOf(s)) out.push({ anlass: "umstand", ...u.gerede });
+  // Deeds of the last days, the one who saw it first of all
+  g.taten = (g.taten ?? []).filter((x) => d - x.tag <= W.tatTage);
+  for (const x of g.taten) out.push({ anlass: x.anlass, t: x.t, seite: x.seite, ...(x.wer && da(s, x.wer) ? { wer: x.wer } : {}) });
   return out;
+}
+
+/** The subject a request belongs to: helping somebody with the well makes them talk about the well. */
+export const themaVon = (domain: Domain): ThemaId => THEMA_VON[domain] ?? "flaschen";
+
+/**
+ * The keeper did something people see (or let somebody down). If the village already talks about that subject, whoever it
+ * concerns thinks differently at once, as after a word of weight W.tat; else a coming morning may start to talk about it.
+ * Costs none of the day's words. Returns a line on what they think now, or null.
+ */
+export function tat(s: RunState, c: GameContent | null, anlass: Anlass, t: ThemaId, seite: 1 | -1, wer?: string): string | null {
+  if (!W.an || s.lost || istNeu(s)) return null;
+  const g = stand(s), r = g.runden[t];
+  if (!r) { (g.taten ??= []).push({ tag: day(s), anlass, t, seite, ...(wer ? { wer } : {}) }); return null; }
+  // Without a witness: somebody who thinks the opposite, else anybody
+  const wach = s.villagers.filter((v) => !v.lost && !ruht(s, v.id)), gegner = wach.filter((v) => Math.sign(r.glaube[v.id]?.w ?? 0) === -seite);
+  const id = wer ?? (wach.length ? stream(s.seed, `tat-${t}-${s.nextId}-${Math.floor(s.time)}`).pick(gegner.length ? gegner : wach).id : undefined);
+  if (!id || !da(s, id)) return null;
+  const alt = r.glaube[id]?.w ?? 0, nun = Math.max(-3, Math.min(3, alt + seite * W.tat));
+  if (nun === alt) return null;
+  if (seite > 0) r.frisch = day(s);
+  setze(s, r, id, nun, "tat");
+  if (nun) r.gewusst.push(id);
+  if (!Object.keys(r.glaube).length) delete g.runden[t];
+  const name = c ? vorname(c, id) : null;
+  return !name ? null : nun ? `(${name} glaubt jetzt: „${satz(t, nun)}“)` : `(${name} glaubt nicht mehr, was man sich über „${T[t].name}“ erzählt.)`;
 }
 
 /** After the night (run.ts): old talk dies down, customs settle, something new may begin. Lines for the morning report. */
@@ -193,6 +226,7 @@ export function geredeMorgen(s: RunState, c: GameContent, n: Nachtlage): string[
   if (!wach.length) return out;
   const wer = grund.wer ?? rng.pick(nah.length ? nah : wach).id;
   beginne(s, grund.t, grund.anlass, wer, grund.seite * W.start);
+  g.taten = (g.taten ?? []).filter((x) => x.t !== grund.t);
   g.ab = d + W.pause;
   sagen(`Im Dorf geht etwas um: „${satz(grund.t, grund.seite * W.start)}“`, grund.seite < 0 ? "fog" : "voice");
   if (!g.erklaert) {
@@ -267,6 +301,7 @@ export function woher(s: RunState, c: GameContent, id: string, t: ThemaId): Antw
   r.gewusst = [...new Set([...r.gewusst, id])];
   const zeilen = [`„${satz(t, x.w)}“`];
   if (x.von === "du") zeilen.push(`„${TEXTE.anlass.du}“`);
+  else if (x.von === "tat") zeilen.push(`„${TEXTE.anlass.tat}“`);
   else if (!x.von) {
     r.quelleBekannt = true;
     zeilen.push(`„${TEXTE.anlass[r.anlass]}“`, `(Hier hat es angefangen: bei ${name}.)`);
