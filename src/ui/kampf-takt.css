@@ -20,3 +20,14 @@
 .fight-result .beute li::before {content:"◆ ";color:var(--accent)}
 .potion-action.gefahr {border-color:#e0705f;box-shadow:inset 0 0 0 1px #e0705f55}
 .potion-action.gefahr strong::after {content:" · kommt zurück";color:#e0705f;font-weight:normal}
+
+/* What went wrong stays in sight: the stopped bar keeps its mark, a blow pressed too early its dashed ring, and the button that can't help steps back. */
+.kampf .timing-result {animation-duration:.15s;margin:8px 0 12px;padding:0;font-size:1.3rem;line-height:1.2}
+.kampf .timing-result.miss {color:#8a2318}
+.qte.steht .mark {width:calc(var(--u) * 2);background:#fff;box-shadow:0 0 0 var(--u) #000}
+.qte.steht.miss .mark {background:#ff9a86}
+.qte.steht.perfect .perfect,.qte.steht.meister .meister {animation:sitzt .26s ease-out}
+@keyframes sitzt {0% {filter:brightness(2.2)} 100% {filter:none}}
+.timing-button.gedrueckt {opacity:.55}
+.ring-wrap.attempted .ring:not(.ring-ziel) {opacity:.55!important}
+.defense-button.geht-nicht {opacity:.4;text-decoration:line-through}
