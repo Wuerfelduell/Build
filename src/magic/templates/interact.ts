@@ -1,7 +1,7 @@
 // INTERACT templates (MAGIC.md 6.3): laws that relate axes to each other on the summed essence.
 import type { Params } from "../types.ts";
 import type { Template } from "./types.ts";
-import { hasTag, awake, axisName, num, pairsOf, pole, sgn, str, tagName } from "./util.ts";
+import { hasTag, awake, axisName, num, pairsOf, pole, seiten, sgn, str, tagMit } from "./util.ts";
 
 const THRESHOLD_SIGNS = ["es beginnt zu leuchten", "ein Ton steigt auf und bricht ab", "der Rand beschlägt", "ein Ring bildet sich an der Oberfläche", "es riecht plötzlich nach Gewitter", ""];
 
@@ -24,8 +24,7 @@ export const threshold: Template = {
     return true;
   },
   describe(p, w) {
-    const t = num(p, "delta") > 0 ? `kommt ${num(p, "delta")} ${pole(w, num(p, "target"), 1)} hinzu` : `kommt ${-num(p, "delta")} ${pole(w, num(p, "target"), -1)} hinzu`;
-    return `Ab ${num(p, "value")} ${pole(w, num(p, "axis"), num(p, "sign"))} ${t}${str(p, "signText") ? `, und ${str(p, "signText")}` : ""}.`;
+    return `Viel ${pole(w, num(p, "axis"), num(p, "sign"))} bringt ${pole(w, num(p, "target"), num(p, "delta"), "wen")} mit sich${str(p, "signText") ? `, und ${str(p, "signText")}` : ""}.`;
   },
   paramSpace(w, ring) {
     const ax = awake(w, ring);
@@ -36,7 +35,7 @@ export const threshold: Template = {
     const a = pole(w, num(p, "axis"), d === "inverted" ? -num(p, "sign") : num(p, "sign"));
     const b = pole(w, num(p, "target"), num(p, "delta"));
     if (d === "partial") return `Wo viel ${a} ist, kommt ${b} dazu, sagt man.`;
-    if (d === "superstition") return `Wenn du ${a} bis zum Rand treibst, wird ${b} daraus. Aber nur, wenn du dabei nicht sprichst.`;
+    if (d === "superstition") return `Treibst du es bis zum Rand, wird aus ${pole(w, num(p, "axis"), num(p, "sign"), "wem")} etwas anderes: ${b}. Aber nur, wenn du dabei nicht sprichst.`;
     return `Mein Vater sagte: Ist erst genug ${a} im Topf, wächst ${b} von allein.`;
   },
 };
@@ -57,7 +56,7 @@ export const opposition: Template = {
   paramSpace: (w, ring) => pairsOf(awake(w, ring)).map(([a, b]) => ({ a, b })),
   subject: (p) => `pair:${p.a}:${p.b}`,
   rumour(p, w, _rng, d) {
-    const a = pole(w, num(p, "a"), 1), b = pole(w, num(p, "b"), 1);
+    const a = pole(w, num(p, "a"), 1), b = pole(w, num(p, "b"), 1, "wer");
     if (d === "inverted") return `${a} und ${b} mögen sich. Gib sie zusammen, dann wird es mehr.`;
     if (d === "superstition") return `${a} und ${b} fressen einander, aber nur unter Zeugen.`;
     return `${a} und ${b} vertragen sich nicht, das weiß jedes Kind.`;
@@ -75,7 +74,10 @@ export const resonance: Template = {
     s.essence[b] = vb + sgn(vb);
     return true;
   },
-  describe: (p, w) => `${axisName(w, num(p, "a"))} und ${axisName(w, num(p, "b"))} schaukeln einander auf: zeigen beide in dieselbe Richtung, wächst jedes um eins.`,
+  describe(p, w) {
+    const [x, y] = seiten(w, num(p, "a"), num(p, "b"), 1, "wer");
+    return `${axisName(w, num(p, "a"))} und ${axisName(w, num(p, "b"))} schaukeln einander auf: ${x![0]} und ${x![1]} machen einander stärker, ${y![0]} und ${y![1]} auch.`;
+  },
   paramSpace: (w, ring) => pairsOf(awake(w, ring)).map(([a, b]) => ({ a, b })),
   subject: (p) => `pair:${p.a}:${p.b}`,
 };
@@ -115,7 +117,7 @@ export const transmutation: Template = {
     s.essence[a] = 0;
     return true;
   },
-  describe: (p, w) => `In Gegenwart von ${tagName(str(p, "tag"))} wird ${axisName(w, num(p, "a"))} ganz zu ${axisName(w, num(p, "b"))}.`,
+  describe: (p, w) => `Mit ${tagMit(str(p, "tag"))} im Gefäß wird ${axisName(w, num(p, "a"))} ganz zu ${axisName(w, num(p, "b"))}: ${seiten(w, num(p, "a"), num(p, "b"), 1).map(([x, y]) => `${x} zu ${y}`).join(", ")}.`,
   paramSpace: (w, ring) => awake(w, ring).flatMap((a) => awake(w, ring).filter((b) => b !== a).flatMap((b) => ["salt", "metal", "ash", "bone", "liquid", "organic"].map((tag) => ({ a, b, tag })))),
   subject: (p) => `pair:${Math.min(num(p, "a"), num(p, "b"))}:${Math.max(num(p, "a"), num(p, "b"))}`,
 };
@@ -129,7 +131,7 @@ export const mirror: Template = {
     s.essence[a] = -s.essence[a]!;
     return true;
   },
-  describe: (p, w) => `Bei ${axisName(w, num(p, "axis"))} gibt es kein ${pole(w, num(p, "axis"), -1)}, nur Stärke: alles wird zu ${pole(w, num(p, "axis"), 1)}.`,
+  describe: (p, w) => `${axisName(w, num(p, "axis"))} kennt nur noch eine Richtung: ${pole(w, num(p, "axis"), -1)} schlägt um in ${pole(w, num(p, "axis"), 1, "wen")}.`,
   paramSpace: (w, ring) => awake(w, ring).map((axis) => ({ axis })),
   subject: (p) => `mirror:${p.axis}`,
 };

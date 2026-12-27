@@ -2,7 +2,7 @@
 import { PROCESSES_BY_RING } from "../grammar/invariants.ts";
 import { LAW_TAGS } from "../grammar/tags.ts";
 import type { Template } from "./types.ts";
-import { materialOf, awake, axisName, cap, num, processName, str, tagName, tagsUpTo } from "./util.ts";
+import { materialOf, awake, axisName, cap, num, processName, seiten, str, tagName, tagsUpTo } from "./util.ts";
 
 const procs = (ring: number) => (PROCESSES_BY_RING[Math.min(ring, PROCESSES_BY_RING.length - 1)] ?? []).filter((p) => p !== "none");
 
@@ -41,7 +41,7 @@ export const processShift: Template = {
     });
     return fired;
   },
-  describe: (p, w) => `${cap(processName(str(p, "process")))} wird ${axisName(w, num(p, "from"))} zu ${axisName(w, num(p, "to"))}.`,
+  describe: (p, w) => `${cap(processName(str(p, "process")))} wird ${axisName(w, num(p, "from"))} zu ${axisName(w, num(p, "to"))}: ${seiten(w, num(p, "from"), num(p, "to"), 1).map(([x, y]) => `${x} zu ${y}`).join(", ")}.`,
   paramSpace: (w, ring) => procs(ring).flatMap((process) => awake(w, ring).flatMap((from) => awake(w, ring).filter((to) => to !== from).map((to) => ({ process, from, to })))),
   subject: (p) => `process:${p.process}`,
 };
@@ -58,7 +58,7 @@ export const processAmplify: Template = {
     });
     return fired;
   },
-  describe: (p) => `${cap(processName(str(p, "process")))} wirkt alles mit ${tagName(str(p, "tag"))} doppelt.`,
+  describe: (p) => `${cap(processName(str(p, "process")))} wirkt alles mit dem Merkmal ${tagName(str(p, "tag"))} doppelt.`,
   paramSpace: (w, ring) => procs(ring).flatMap((process) => tagsUpTo(w, ring, LAW_TAGS).map((tag) => ({ process, tag }))),
   subject: (p) => `process:${p.process}`,
 };

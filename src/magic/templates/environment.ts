@@ -1,8 +1,8 @@
 // ENVIRONMENT templates (MAGIC.md 6.4): vessel, heat, time, weather, moon act on the essence.
-import { PHASES, WEATHERS, MOONS, HEAT_LABEL, MOON_LABEL, WEATHER_LABEL, type Heat, type Moon, type Weather } from "../grammar/invariants.ts";
+import { PHASES, WEATHERS, MOONS, HEAT_AUF, MOON_LABEL, WEATHER_LABEL, type Heat, type Moon, type Weather } from "../grammar/invariants.ts";
 import type { Template } from "./types.ts";
 import { imGefaess } from "../grammar/vessels.ts";
-import { awake, axisName, list, num, phaseName, pole, str, trunc, vesselName, vesselsUpTo } from "./util.ts";
+import { awake, axisName, cap, list, num, pole, str, trunc, vesselName, vesselsUpTo, wann } from "./util.ts";
 
 /** Time gate: an axis (or a whole law) only acts in some phases. Law gates are resolved by the engine. */
 export const timeGate: Template = {
@@ -21,9 +21,9 @@ export const timeGate: Template = {
     return true;
   },
   describe(p, w) {
-    const when = list(p, "phases").map(phaseName).join(" oder ");
-    if (str(p, "target") === "law") return `Das Gesetz „${p.law}“ wirkt nur bei ${when}.`;
-    return `${axisName(w, num(p, "axis"))} wirkt nur bei ${when}; sonst verfliegt es.`;
+    const when = list(p, "phases").map(wann).join(" oder ");
+    if (str(p, "target") === "law") return `Das Gesetz „${p.law}“ wirkt nur ${when}.`;
+    return `${axisName(w, num(p, "axis"))} wirkt nur ${when}; sonst verfliegt es.`;
   },
   paramSpace(w, ring) {
     const out = awake(w, ring).flatMap((axis) => PHASES.map((ph) => ({ target: "axis", law: "", axis, phases: [ph] })));
@@ -33,7 +33,7 @@ export const timeGate: Template = {
     return out;
   },
   subject: (p) => (p.target === "law" ? `gate:law:${p.law}` : `time:${p.axis}`),
-  rumour: (p, w, _r, d) => (p.target === "law" ? "Manches gilt nur zu seiner Stunde." : d === "shifted" ? `${pole(w, num(p, "axis"), 1)} schläft am Tag, heißt es.` : `${pole(w, num(p, "axis"), 1)} ist nur bei ${list(p, "phases").map(phaseName).join(" oder ")} wach.`),
+  rumour: (p, w, _r, d) => (p.target === "law" ? "Manches gilt nur zu seiner Stunde." : d === "shifted" ? `${pole(w, num(p, "axis"), 1)} schläft am Tag, heißt es.` : `${pole(w, num(p, "axis"), 1)} ist nur ${list(p, "phases").map(wann).join(" oder ")} wach.`),
 };
 
 export const timeShift: Template = {
@@ -44,10 +44,10 @@ export const timeShift: Template = {
     s.essence[num(p, "axis")]! += num(p, "delta");
     return true;
   },
-  describe: (p, w) => `Bei ${phaseName(str(p, "phase"))} kommt ${Math.abs(num(p, "delta"))} ${pole(w, num(p, "axis"), num(p, "delta"))} hinzu.`,
+  describe: (p, w) => `${cap(wann(str(p, "phase")))} kommt ${pole(w, num(p, "axis"), num(p, "delta"))} hinzu.`,
   paramSpace: (w, ring) => PHASES.flatMap((phase) => awake(w, ring).flatMap((axis) => [1, -1, 2, -2].map((delta) => ({ phase, axis, delta })))),
   subject: (p) => `time:${p.axis}`,
-  rumour: (p, w) => `Bei ${phaseName(str(p, "phase"))} kriecht ${pole(w, num(p, "axis"), num(p, "delta"))} in alles hinein.`,
+  rumour: (p, w) => `${cap(wann(str(p, "phase")))} kriecht ${pole(w, num(p, "axis"), num(p, "delta"))} in alles hinein.`,
 };
 
 export const vesselMute: Template = {
@@ -96,10 +96,10 @@ export const heatLaw: Template = {
     return true;
   },
   describe(p, w) {
-    const h = HEAT_LABEL[str(p, "heat") as Heat];
+    const h = HEAT_AUF[str(p, "heat") as Heat];
     const a = num(p, "axis");
     const m = str(p, "mode");
-    return m === "invert" ? `Auf ${h} kehrt sich ${axisName(w, a)} um.` : `Auf ${h} kommt 1 ${pole(w, a, m === "plus" ? 1 : -1)} hinzu.`;
+    return m === "invert" ? `Auf ${h} kehrt sich ${axisName(w, a)} um.` : `Auf ${h} kommt ${pole(w, a, m === "plus" ? 1 : -1)} hinzu.`;
   },
   paramSpace: (w, ring) => ["low", "high"].flatMap((heat) => awake(w, ring).flatMap((axis) => HEAT_MODES.map((mode) => ({ heat, axis, mode })))),
   subject: (p) => `heat:${p.heat}`,
@@ -113,7 +113,7 @@ export const weatherLaw: Template = {
     s.essence[num(p, "axis")]! += num(p, "delta");
     return true;
   },
-  describe: (p, w) => `Bei ${WEATHER_LABEL[str(p, "weather") as Weather]} kommt ${Math.abs(num(p, "delta"))} ${pole(w, num(p, "axis"), num(p, "delta"))} hinzu.`,
+  describe: (p, w) => `Bei ${WEATHER_LABEL[str(p, "weather") as Weather]} kommt ${pole(w, num(p, "axis"), num(p, "delta"))} hinzu.`,
   paramSpace: (w, ring) => WEATHERS.filter((x) => x !== "clear").flatMap((weather) => awake(w, ring).flatMap((axis) => [1, -1, 2, -2].map((delta) => ({ weather, axis, delta })))),
   subject: (p) => `weather:${p.weather}`,
 };

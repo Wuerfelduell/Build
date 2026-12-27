@@ -8,6 +8,9 @@ export const PHASES = ["dawn", "day", "dusk", "night"] as const;
 export type Phase = (typeof PHASES)[number];
 export const PHASE_LABEL: Record<Phase, string> = { dawn: "Morgengrauen", day: "Tag", dusk: "Abenddämmerung", night: "Nacht" };
 
+/** The hour in a sentence. */
+export const PHASE_WANN: Record<Phase, string> = { dawn: "im Morgengrauen", day: "am Tag", dusk: "in der Abenddämmerung", night: "in der Nacht" };
+
 export const PROCESSES = ["none", "grind", "burn", "steep", "distil", "freeze", "bury", "moonlight"] as const;
 export type Process = (typeof PROCESSES)[number];
 export const PROCESS_LABEL: Record<Process, string> = { none: "roh", grind: "gemahlen", burn: "verbrannt", steep: "eingeweicht", distil: "destilliert", freeze: "gefroren", bury: "vergraben", moonlight: "mondbeschienen" };
@@ -17,6 +20,9 @@ export const PROCESSES_BY_RING: readonly (readonly Process[])[] = [["none"], ["n
 export const HEATS = ["none", "low", "high"] as const;
 export type Heat = (typeof HEATS)[number];
 export const HEAT_LABEL: Record<Heat, string> = { none: "kalt", low: "kleine Flamme", high: "große Flamme" };
+
+/** The flame in a sentence, after "auf". */
+export const HEAT_AUF: Record<Heat, string> = { none: "kalter Asche", low: "kleiner Flamme", high: "großer Flamme" };
 
 export const WEATHERS = ["clear", "rain", "storm", "frost", "mist"] as const;
 export type Weather = (typeof WEATHERS)[number];

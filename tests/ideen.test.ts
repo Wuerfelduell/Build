@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { loadContent } from "../src/dorf/load.ts";
 import { addTheory, doBrew, newRun, phase, theoryStatus } from "../src/game/run.ts";
-import { ideasFrom } from "../src/game/knowledge.ts";
-import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
+import { theoryKey } from "../src/game/knowledge.ts";
+import { ideasFrom } from "../src/game/vermuten.ts";
+import { generateCheckedWorld, generateSolvableWorld } from "../src/magic/solver/identify.ts";
+import { vergleichNennt } from "../tools/gesetze.ts";
 
 const content = loadContent();
 
@@ -25,12 +27,26 @@ describe("theory ideas from a comparison", () => {
           if (!ideas.length) continue;
           for (const t of ideas) { expect(["gate", "shift"]).toContain(t.kind); s.theories.length = 0; const th = addTheory(s, t); expect(theoryStatus(s, th).status).not.toBe("widerlegt"); }
           s.theories.length = 0; for (const t of ideas) addTheory(s, t);
-          expect(ideasFrom(a.fact, b.fact, s.theories)).toEqual([]);
+          const nochmal = ideasFrom(a.fact, b.fact, s.theories).map(theoryKey);
+          for (const t of ideas) expect(nochmal).not.toContain(theoryKey(t));
           s.theories.length = 0;
           checked++;
         } else expect(ideas).toEqual([]);
       }
     }
     expect(checked).toBeGreaterThan(0);
+  });
+
+  it("finds a comparison that names the law, for nearly every law of a world", () => {
+    const { world } = generateSolvableWorld("IDEE-6");
+    // Before a finding rules anything out. In the notebook the refuted guesses drop out and make room for more
+    const mit = world.laws.filter((l) => vergleichNennt(world, l));
+    expect(mit.length / world.laws.length).toBeGreaterThan(0.75);
+  }, 30_000);
+
+  it("takes the two sides of a pair for the same guess", () => {
+    expect(theoryKey({ kind: "opposition", a: "SOUND", b: "GLOW" })).toBe(theoryKey({ kind: "opposition", a: "GLOW", b: "SOUND" }));
+    expect(theoryKey({ kind: "gesetz", form: "tabu", slots: { t1: "salt", t2: "ash" } })).toBe(theoryKey({ kind: "gesetz", form: "tabu", slots: { t1: "ash", t2: "salt" } }));
+    expect(theoryKey({ kind: "gesetz", form: "verschiebung", slots: { process: "burn", a: "SOUND", b: "GLOW" } })).not.toBe(theoryKey({ kind: "gesetz", form: "verschiebung", slots: { process: "burn", a: "GLOW", b: "SOUND" } }));
   });
 });

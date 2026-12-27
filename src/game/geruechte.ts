@@ -5,7 +5,7 @@
 // in the codex, the Leute book shows whether that person had told it right: you learn whom to believe.
 // Hints are optional help: nothing here is needed to solve anything.
 import {
-  MOON_LABEL, PHASE_LABEL, PROCESS_LABEL, TAG_LABEL, VESSELS, WEATHER_LABEL, describeLaw, stream,
+  MOON_LABEL, PHASE_LABEL, PHASE_WANN, PROCESS_LABEL, TAG_LABEL, TAG_MIT, TAG_WORT, VESSELS, WEATHER_LABEL, describeLaw, sinnWort, stream,
   type Law, type World,
 } from "../magic/index.ts";
 import { imGefaess } from "../magic/grammar/vessels.ts";
@@ -65,34 +65,44 @@ const FRAMES = [
   "Schreib's dir auf, wenn du willst:",
 ];
 
-function shift(text: string, law: Law, world: World, rnd: () => number): string | null {
-  const t = trigger(law);
-  if (!t || !text.includes(t.label)) return null;
-  const others = Object.entries(LABELS[t.kind]).filter(([k]) => k !== t.value && (t.kind !== "vessel" || world.vessels.includes(k)));
-  if (!others.length) return null;
-  const [, label] = others[Math.floor(rnd() * others.length)]!;
-  // A vessel takes its article along: "Im Eisentopf" becomes "In der Steinschale"
-  const satz = t.kind === "vessel" ? text.split(imGefaess(t.label)).join(imGefaess(label)) : text;
-  return satz.split(t.label).join(label);
+const gross = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+/** Every way a trigger can stand in a law's sentence ("in der Nacht", "Flüssigem"), in the same order for every value. */
+function wortlaute(kind: Kind, value: string): string[] {
+  if (kind === "phase") { const w = PHASE_WANN[value as keyof typeof PHASE_WANN]; return [w, gross(w)]; }
+  if (kind === "vessel") return [imGefaess(LABELS.vessel[value]!), LABELS.vessel[value]!];
+  if (kind === "tag") { const t = value as keyof typeof TAG_WORT; return [TAG_MIT[t], TAG_WORT[t], TAG_LABEL[t]]; }
+  return [LABELS[kind][value]!, gross(LABELS[kind][value]!)];
 }
 
-const LOESCHEN = "löschen einander: das Schwächere verschwindet, das Stärkere verliert genauso viel";
-const SCHAUKELN = "schaukeln einander auf: zeigen beide in dieselbe Richtung, wächst jedes um eins";
+function shift(text: string, law: Law, world: World, rnd: () => number): string | null {
+  const t = trigger(law);
+  if (!t) return null;
+  const alt = wortlaute(t.kind, t.value), i = alt.findIndex((w) => text.includes(w));
+  if (i < 0) return null;
+  const others = Object.keys(LABELS[t.kind]).filter((k) => k !== t.value && (t.kind !== "vessel" || world.vessels.includes(k)));
+  if (!others.length) return null;
+  return text.split(alt[i]!).join(wortlaute(t.kind, others[Math.floor(rnd() * others.length)]!)[i]!);
+}
+
+const LOESCHEN = "löschen einander: das Schwächere verschwindet, das Stärkere verliert genauso viel.";
+const SCHAUKELN = "schaukeln einander auf: Wo beide sind, wird jedes stärker.";
 
 function invert(text: string, law: Law, world: World): string | null {
-  const axis = law.params.axis;
-  if (typeof axis === "number") {
-    const [neg, pos] = world.axes[axis]?.poles ?? [];
-    if (neg && pos && text.includes(neg) !== text.includes(pos)) return text.includes(pos) ? text.split(pos).join(neg) : text.split(neg).join(pos);
+  const ch = typeof law.params.axis === "number" ? world.axes[law.params.axis]?.channel : null;
+  if (ch) for (const fall of ["wer", "wen", "wem"] as const) {
+    const neg = sinnWort(ch, -1, fall), pos = sinnWort(ch, 1, fall);
+    if (text.includes(neg) !== text.includes(pos)) return text.includes(pos) ? text.split(pos).join(neg) : text.split(neg).join(pos);
   }
-  const swaps: [string, string][] = [[LOESCHEN, SCHAUKELN], [SCHAUKELN, LOESCHEN], ["verdoppelt sich", "schweigt"], ["verstummt", "verdoppelt sich"], ["doppelt", "halb"], ["niemals zusammen", "immer zusammen"]];
+  if (text.includes("löschen einander:")) return text.replace(/löschen einander:.*$/, SCHAUKELN);
+  if (text.includes("schaukeln einander auf:")) return text.replace(/schaukeln einander auf:.*$/, LOESCHEN);
+  const swaps: [string, string][] = [["verdoppelt sich", "schweigt"], ["verstummt", "verdoppelt sich"], ["doppelt", "halb"], ["niemals zusammen", "immer zusammen"]];
   for (const [a, b] of swaps) if (text.includes(a)) return text.replace(a, b);
   return null;
 }
 
 function partial(text: string, law: Law): string {
   const t = trigger(law);
-  if (t) return `${t.kind === "vessel" ? imGefaess(t.label) : t.kind === "process" ? `Wenn's ${t.label} ist` : `Bei ${t.label}`}, da ist was anders. Was genau, hat er nie gesagt.`;
+  if (t) return `${t.kind === "vessel" ? imGefaess(t.label) : t.kind === "phase" ? gross(PHASE_WANN[t.value as keyof typeof PHASE_WANN]) : t.kind === "process" ? `Wenn's ${t.label} ist` : t.kind === "tag" ? `Mit ${TAG_MIT[t.value as keyof typeof TAG_MIT]}` : `Bei ${t.label}`}, da ist was anders. Was genau, hat er nie gesagt.`;
   const cut = text.split(/[:.]/)[0]!;
   return `${cut} … Weiter hab ich nicht zugehört.`;
 }

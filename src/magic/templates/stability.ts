@@ -2,7 +2,7 @@
 import { LAW_TAGS } from "../grammar/tags.ts";
 import { PHASES } from "../grammar/invariants.ts";
 import type { Template } from "./types.ts";
-import { hasTag, awake, axisName, num, pairsOf, phaseName, pole, str, tagName, tagsUpTo } from "./util.ts";
+import { hasTag, awake, axisName, cap, num, pairsOf, pole, seiten, str, tagName, tagWort, tagsUpTo, wann } from "./util.ts";
 
 export const taboo: Template = {
   id: "taboo", stage: "stability", name: "Tabu", difficulty: 2, minRing: 1,
@@ -17,7 +17,7 @@ export const taboo: Template = {
     else s.forcedBackfire = `${tagName(str(p, "a"))} und ${tagName(str(p, "b"))}: niemals. Ein Fluch liegt auf der Werkstatt.`;
     return true;
   },
-  describe: (p) => `${tagName(str(p, "a"))} und ${tagName(str(p, "b"))}: niemals zusammen.`,
+  describe: (p) => `${tagWort(str(p, "a"))} und ${tagWort(str(p, "b"))}: niemals zusammen.`,
   paramSpace(w, ring) {
     const tags = tagsUpTo(w, ring, LAW_TAGS);
     return tags.flatMap((a, i) => tags.slice(i + 1).map((b) => ({ a, b })));
@@ -34,7 +34,7 @@ export const volatilePair: Template = {
     s.volatility += 3;
     return true;
   },
-  describe: (p, w) => `${axisName(w, num(p, "a"))} und ${axisName(w, num(p, "b"))} gegeneinander, beide ab ${num(p, "value")}: das zerreißt fast jedes Gefäß.`,
+  describe: (p, w) => `${axisName(w, num(p, "a"))} und ${axisName(w, num(p, "b"))} zerreißen fast jedes Gefäß, wenn sie gegeneinander ziehen: ${seiten(w, num(p, "a"), num(p, "b"), -1).map(([x, y]) => `${x} mit ${y}`).join(", ")}.`,
   paramSpace: (w, ring) => pairsOf(awake(w, ring)).flatMap(([a, b]) => [2, 3].map((value) => ({ a, b, value }))),
   subject: (p) => `pair:${p.a}:${p.b}`,
 };
@@ -48,7 +48,7 @@ export const fogCall: Template = {
     s.signs.push("draußen bewegt sich der Nebel");
     return true;
   },
-  describe: (p, w) => `${num(p, "value")} ${pole(w, num(p, "axis"), num(p, "sign"))} bei ${phaseName(str(p, "phase"))} ruft den Nebel.`,
+  describe: (p, w) => `${cap(wann(str(p, "phase")))} ruft viel ${pole(w, num(p, "axis"), num(p, "sign"))} den Nebel.`,
   paramSpace: (w, ring) => awake(w, ring).flatMap((axis) => [1, -1].flatMap((sign) => [3, 4].flatMap((value) => ["dusk", "night"].map((phase) => ({ axis, sign, value, phase }))))),
   subject: (p) => `fogcall:${p.axis}`,
 };

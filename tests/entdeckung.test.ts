@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { loadContent } from "../src/dorf/load.ts";
 import { abweichungen, erwarte, raetsel, schreibeGesetz } from "../src/game/entdeckung.ts";
-import { ideasFrom, theorieFuer, type Fact } from "../src/game/knowledge.ts";
+import { theorieFuer, type Fact } from "../src/game/knowledge.ts";
+import { ideasFrom } from "../src/game/vermuten.ts";
 import { addTheory, conditions, newRun, theoryStatus } from "../src/game/run.ts";
 import { generateCheckedWorld, generateSolvableWorld } from "../src/magic/solver/identify.ts";
 import { braueFrei, pruefeGesetze } from "../tools/gesetze.ts";
@@ -69,7 +70,7 @@ describe("discovery", () => {
       const brau = (o: object) => { const b = braueFrei(s, { ...plain, steps: [{ material: m.id, dose: 1, process: "none" }], phase: "day", ...o }); return b.result.ok ? b.result.fact : null; };
       const a = brau({})!;
       for (const b of [brau({ heat: "low" }), brau({ heat: "high" }), ...(["grind", "burn", "steep"] as const).map((process) => brau({ steps: [{ material: m.id, dose: 1, process }] }))]) {
-        for (const t of ideasFrom(a, b!, [], (x) => theoryStatus(s, { ...x, id: -1 } as never).status !== "widerlegt", () => m.tags)) {
+        for (const t of ideasFrom(a, b!, [], (x) => theoryStatus(s, { ...x, id: -1 } as never).status !== "widerlegt", { merkmale: () => m.tags })) {
           expect(theoryStatus(s, { ...t, id: -1 } as never).status).not.toBe("widerlegt");
           if (wahr.has(JSON.stringify(t))) treffer++;
         }
