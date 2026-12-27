@@ -98,7 +98,8 @@ export function bossAt(s: RunState): number | null {
  * After a fight: spent potions are gone; a loss sends you home and the fog rises. A win leaves spoils, a clean win
  * (no wound taken) one more (BEUTE.cleanBonus). Returns the spoils as lines for the result screen.
  */
-export function afterFight(s: RunState, f: Fight): string[] {
+/** `unterwegs`: co-op, the other keeper is still out there, so the journey goes on without this one. */
+export function afterFight(s: RunState, f: Fight, unterwegs = false): string[] {
   let lines: string[] = [];
   s.potions = s.potions.filter((p) => !f.spent.includes(p.id));
   zaehle(s, "potionsUsed", f.spent.length);
@@ -120,7 +121,7 @@ export function afterFight(s: RunState, f: Fight): string[] {
   }
   if (f.outcome === "lost") {
     s.fog = Math.max(s.fog, Math.min(BALANCE.fogLossLevel, s.fog + KAMPF.fogOnDefeat));
-    s.journey = null;
+    if (!unterwegs) s.journey = null;
     log(s, "Jemand findet dich am Tor, nass bis auf die Knochen. Du weißt nicht, wie du zurückgekommen bist. Der Nebel ist näher.", "danger");
   }
   return lines;
