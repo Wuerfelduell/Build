@@ -152,7 +152,7 @@ export function startWorld(el: HTMLElement, g: Game, app: App): WorldView {
         const bossRing = s.journey && !s.requests.find((r) => r.id === s.journey!.requestId)?.journeyDone ? bossAt(s) : null;
         const wesen = bossRing !== null && !fighting ? spawnBoss(s.world, bossRing, conditions(s), { leben: wesenLeben(s), kompass: nebelOf(s).grenze === "kompass" }) : null;
         if (wesen) {
-if (partner()?.amBoss()) {
+          if (partner()?.amBoss()) {
             // The other keeper is fighting it: step in beside them
             const r = partner()!.bossRunde();
             if (r && !r.dabei[0]!.outcome && r.dabei.length < 2 && !r.neu) dazukommen(r);
@@ -294,7 +294,7 @@ if (partner()?.amBoss()) {
     g.save();
     ersterKampf(g, () => kaempfe(c, after, lohn));
   };
-  const ICH = HAELFTE === 2 ? "Rot" : "Grün";
+  const ICH = HAELFTE === 2 ? "Rot" : "Grün", DU = HAELFTE === 2 ? "Grün" : "Rot";
   const gaben = () => ({ leben: lebenMax(g.s) - KAMPF.keeperHp, sammlung: gabe(g.s, "sammlung") + mut, stock: gabe(g.s, "stock"), flucht: gabe(g.s, "flucht") > 0 });
   /** Co-op: the other keeper stands before the boss already. What the win brings (the page, the arrival) comes to them. */
   const dazukommen = (r: Runde) => {
@@ -309,6 +309,8 @@ if (partner()?.amBoss()) {
     if (HAELFTE && boss) runde = neueRunde(f, ICH);
     fuehre(f, runde, after, lohn);
   };
+  /** Co-op: the other keeper is still out on the path and not in this fight, so losing it does not end the journey. */
+  const draussen = (r: Runde | null) => (r?.dabei.length ?? 0) < 2 && partner()?.szene()?.mode === "pfad";
   /** Opens the fight window and books what comes of it. In a fight for two, both windows do this for their own keeper. */
   const fuehre = (f: Fight, r: Runde | null, after: (done: Fight) => void, lohn?: () => string[]) => {
     const s = g.s, fuehrt = !r || r.dabei[0] === f;
@@ -327,7 +329,7 @@ if (partner()?.amBoss()) {
       booked = true;
       if (merkt) delete s.kampf;
       nachschub = null;
-      const zeilen = r ? (r.ertrag ??= afterFight(s, vereint(r))) : [...afterFight(s, done), ...(done.outcome === "won" ? lohn?.() ?? [] : [])];
+      const zeilen = r ? (r.ertrag ??= afterFight(s, vereint(r), draussen(r))) : [...afterFight(s, done, draussen(null)), ...(done.outcome === "won" ? lohn?.() ?? [] : [])];
       if (done.outcome === "won" && fuehrt) blatt = kampfBlatt(s);
       keeperHp = Math.max(1, done.keeper.hp);
       zeigeLeben();
@@ -340,7 +342,16 @@ if (partner()?.amBoss()) {
       book(done);
       after(done);
       if (done.outcome === "won" && fuehrt) blattGefunden(g, blatt, "Wo das Wesen stand, liegt ein Blatt im Matsch, als hätte es das bei sich getragen.");
-      if (done.outcome === "lost") { aufbruch(); zumTor(); }
+      if (done.outcome === "lost") {
+        aufbruch();
+        zumTor();
+        g.leben = undefined;
+        g.where = "dorf";
+        if (s.journey && draussen(null)) {
+          g.toast(`${DU} ist noch draußen. Durchs Tor kannst du nachkommen.`, "info");
+          partner()!.g.toast(`${ICH} ist gefallen und liegt am Tor. Der Weg gehört jetzt dir allein.`, "danger");
+        } else if (s.journey) endJourney(s); // both fell, each in a fight of their own
+      }
       app.renderHud();
       app.render();
       g.save();

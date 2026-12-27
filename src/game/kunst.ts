@@ -15,9 +15,11 @@ import KUNST_JSON from "../../content/kunst/kunst.json" with { type: "json" };
 import { CHANNEL_LABEL, EFFECTS, POTENCY_LABEL, brew, stream, type EffectId, type Heat, type Step, type World } from "../magic/index.ts";
 import { BALANCE } from "./balance.ts";
 import { SECONDS_PER_MINUTE } from "./clock.ts";
+import { bluetenVon } from "./garten.ts";
 import { schluessel, type Recipe } from "./rezepte.ts";
 import { FORM_NAME, advance, day, klingendeToene, log, ringOutcomes, type Potion, type PotionForm, type RunState } from "./run.ts";
 import { zaehle } from "./statistik.ts";
+import { tat } from "./gerede.ts";
 
 const K = BALANCE.kunst;
 export const KUNST_TEXT = KUNST_JSON;
@@ -143,6 +145,10 @@ export function mitReife(p: Potion, punkte: number): Potion {
   const stark = (n: number) => Math.max(n, Math.min(K.staerkeMax, n + plus));
   return { ...p, reife, basis, potency: p.effect ? stark(basis) : 0, ...(p.zweit ? { zweit: { ...p.zweit, potency: stark(p.zweit.basis) } } : {}) };
 }
+
+/** A plant that has bloomed in the fog gives riper bottles (from ring 1 on): points the new bottle starts with. */
+export const bluetenReife = (s: RunState, steps: readonly Pick<Step, "material">[]): number =>
+  s.ring < 1 ? 0 : Math.min(K.blueteReifeMax, K.blueteReife * Math.max(0, ...steps.map((x) => bluetenVon(s, x.material))));
 
 export const regalPlaetze = (s: RunState): number => K.plaetze + (kunstKann(s, "stimmen") ? K.regalPlus : 0);
 /** The shelf, always as long as it is now. */
@@ -364,6 +370,7 @@ export function legeEin(s: RunState, id: StueckId, platz: number, potionId: numb
   s.coins += muenzen;
   s.fog = Math.max(0, s.fog - nebel);
   zaehle(s, "meisterstuecke");
+  tat(s, null, "stueck", "meister", 1);
   s.achievements.push("meisterstueck");
   log(s, `Meisterstück: ${name}. ${KUNST_TEXT.stuecke[id].fertig} ${def.hilft} (+${muenzen} Münzen, Nebel −${nebel})`, "win");
   return { ok: true, fertig: true, text: `Meisterstück: ${name}! ${def.hilft}${gelernt}` };

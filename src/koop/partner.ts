@@ -40,7 +40,11 @@ export type Schale = {
   fokusWeg(): void;
   /** The village event put off for today (ereignis.ts). */
   vertagt?: { id: string; tag: number } | null;
+  /** The choice on the page before a new world, while it is open (neue-welt.ts). */
+  weltwahl?: Weltwahl | null;
 };
+/** `seiten`: draws each half's page again. */
+export type Weltwahl = { gewaehlt: string[]; stufe: number; readonly seiten: Set<() => void> };
 
 const param = typeof location === "undefined" ? null : new URLSearchParams(location.search).get("haelfte");
 export const schale = (): Schale | null => (typeof window === "undefined" ? null : (window.parent as unknown as { koopSchale?: Schale }).koopSchale ?? null);

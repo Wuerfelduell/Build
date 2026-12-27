@@ -21,6 +21,7 @@ Wer Chromium schon installiert hat, kann den Installationsschritt auslassen und 
 | Start und Migration | `npm run browser -- start.pw.ts` |
 | Kontaktbogen mit allen vier Größen | `npm run browser -- bildschirme` |
 | Hochformat | `npm run browser -- --grep 'B · 390×844'` |
+| Zu zweit (geteiltes Bild) | `npm run browser -- koop` |
 | Dorf und Nebel mit Neuladen | `npm run browser -- dorf nebel` |
 | Bildrate und Speicher | `npm run browser -- tempo` |
 | Beide langen Zufallsläufe | `npm run browser -- affe` |

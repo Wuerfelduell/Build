@@ -13,8 +13,8 @@ import { HANDGRIFFE, gesamt, kann, ladeWerk, leeresWerk, nachtragen, speichereWe
 import { lebenMax } from "../src/game/wege.ts";
 import { advance, conditions, day, harvest, newRun, phase, plant, wetterAm, type RunState } from "../src/game/run.ts";
 import { MATERIAL_POOL } from "../src/magic/grammar/materials.ts";
-import { SOLID, WEITERE_BEETE, findPath, makeLetzthof, makeWerkstatt, tileAt, T } from "../src/world/karte.ts";
-import { bühneDorf, bühneWerkstatt } from "../src/world/kunst-wahl.ts";
+import { versperrt, SOLID, WEITERE_BEETE, findPath, makeLetzthof, makeWerkstatt, tileAt, T } from "../src/world/karte.ts";
+import { bühneDorf, hindernisse, bühneWerkstatt } from "../src/world/kunst-wahl.ts";
 
 const content = loadContent();
 const { world } = JSON.parse(readFileSync(new URL("./fixtures/spielstand-v4.json", import.meta.url), "utf8")) as RunState;
@@ -200,6 +200,10 @@ describe("Ausbau", () => {
         expect([T.dach, T.mauer, T.tuer] as number[]).not.toContain(tileAt(klein, klein.center.x + o.dx + dx, klein.center.y + o.dy + dy));
       }
       for (const sp of k.spots.filter((x) => x.kind === "beet" || x.kind === "station" || x.kind === "haus")) expect(findPath(k, k.start, sp, (t) => !SOLID.has(t)).length, `${seed} ${sp.label}`).toBeGreaterThan(0);
+      // Also round the beds, bushes and barrels, which the keeper cannot walk through
+      const steht = hindernisse(k, bühneDorf(k, seed, alle, 4).props);
+      for (const sp of k.spots) expect(findPath(k, k.start, sp, (t, x, y) => !versperrt(t) && !steht.has(y * k.w + x)).length, `${seed} ${sp.label}`).toBeGreaterThan(0);
+      expect(steht.size).toBeGreaterThan(5);
       expect(bühneDorf(k, seed, alle, 4).props.length).toBeGreaterThan(bühneDorf(klein, seed).props.length);
     }
     const w = makeWerkstatt(alle, true);

@@ -101,6 +101,8 @@
   .zuege>button {min-height:44px}
   .kampf .fight-stage h4 {margin:var(--u) 0}
   .kampf .fight-stage:has(.ring-wrap) :is(h3,.ansage-tags) {display:none}
+  .fight-stage {position:relative}
+  .fight-stage .schlag-pips {position:absolute;right:calc(var(--u) * 6);top:calc(var(--u) * 6);margin:0;z-index:4}
   .fight-stage .ring-wrap {height:66px;margin:0}
   .fight-stage .ring-label {font-size:1rem;text-align:left}
   .fight-stage .defense-result {font-size:1rem;min-height:1.2em}

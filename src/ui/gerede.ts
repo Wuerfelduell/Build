@@ -8,6 +8,7 @@ import {
   type GeredeKarte,
 } from "../game/gerede.ts";
 import type { Antwort } from "../game/gespraech.ts";
+import { ortZumGerede, stattName } from "../game/staetten.ts";
 import { phase, villagerOf, type RunState } from "../game/run.ts";
 import { EFFECTS } from "../magic/index.ts";
 import { button, card, empty, field, h, row, select } from "./dom.ts";
@@ -92,10 +93,10 @@ function wer(v: View, k: GeredeKarte): HTMLElement {
   const { s, c } = v.g, r = k.runde!, def = person ? villagerOf(c, person) : undefined;
   if (!def || !person || s.villagers.find((x) => x.id === person)?.lost) return h("p", "small dim", "Tipp jemanden an. Geh an den Leuten vorbei, um zu sehen, was sie glauben, und schau in der Dämmerung zu, wohin die Worte fliegen.");
   const name = def.name.split(" ")[0]!, w = r.gewusst.includes(person) ? r.glaube[person] : undefined, art = artBekannt(s, c, person), heute = vorhersage(v, k.t).find((x) => x.von === person);
-  const von = w?.von && w.von !== "du" && r.worte.some((x) => x.gesehen && x.von === w.von && x.an === person) ? villagerOf(c, w.von)?.name.split(" ")[0] : null;
+  const von = w?.von && w.von !== "du" && w.von !== "tat" && r.worte.some((x) => x.gesehen && x.von === w.von && x.an === person) ? villagerOf(c, w.von)?.name.split(" ")[0] : null;
   return card(h("strong", "", def.name),
     w ? h("p", "small", motte(w.w), ` „${satz(k.t, w.w)}“`) : h("p", "small dim", `Was ${name} davon hält, hast du noch nicht gesehen.`),
-    w?.von === "du" ? h("p", "small dim", "Von dir.") : von ? h("p", "small dim", `Von ${von}.`) : w && r.quelleBekannt && r.quelle === person ? h("p", "small dim", "Hier hat es angefangen.") : w && !w.von ? null : w ? h("p", "small dim", "Von wem, weißt du nicht. Frag nach.") : null,
+    w?.von === "du" ? h("p", "small dim", "Von dir.") : w?.von === "tat" ? h("p", "small dim", "Hat gesehen, was du getan hast.") : von ? h("p", "small dim", `Von ${von}.`) : w && r.quelleBekannt && r.quelle === person ? h("p", "small dim", "Hier hat es angefangen.") : w && !w.von ? null : w ? h("p", "small dim", "Von wem, weißt du nicht. Frag nach.") : null,
     h("p", "small art-erzaehlt", art ? `Beim Weitererzählen: ${artName(art)}.` : `Wie ${name} Dinge weitererzählt, weißt du noch nicht.`),
     heute ? h("p", "small", `Heute Abend: erzählt es ${villagerOf(c, heute.an)?.name.split(" ")[0]}${heute.raus === null ? "." : `, und zwar so: „${satz(k.t, heute.raus)}“`}`) : null);
 }
@@ -110,6 +111,7 @@ export function geredeSeite(v: View): HTMLElement {
     b.setAttribute("aria-pressed", String(x === k));
     return b;
   }));
+  const ort = k.runde ? ortZumGerede(s, k.t) : null;
   const T = themaText(k.t), n = k.runde ? Object.keys(k.runde.glaube).length : 0, alle = s.villagers.filter((x) => !x.lost).length;
   return h("div", "gerede", wahl, card(
     h("h3", "", k.name),
@@ -118,8 +120,9 @@ export function geredeSeite(v: View): HTMLElement {
     k.runde ? h("p", "small dim", `${n} von ${alle} Leuten reden davon, seit ${k.tage ? `${k.tage} ${k.tage === 1 ? "Tag" : "Tagen"}` : "heute"}.`) : null,
     k.wirkt ? h("p", "small " + (k.stufe < 0 ? "danger" : "hilft"), k.wirkt) : k.brauch ? null : h("p", "small dim", "Noch glauben es zu wenige. Es hat keine Folgen."),
     k.brauch ? h("p", "small brauch", `✦ Brauch: ${T.brauch.name}. ${T.brauch.text}`) : k.stufe === 2 ? h("p", "small hilft", `Alle glauben daran. Hält es noch ${W.brauchNaechte - k.reif === 1 ? "eine Nacht" : `${W.brauchNaechte - k.reif} Nächte`}, wird ein Brauch daraus, der bleibt.`) : null),
+  ort ? h("p", "small hilft", ort.bekannt ? `Etwas davon kommt aus dem Nebel. ${stattName(ort.id)} ist noch nicht in Ordnung. Bringst du es zu Ende, macht das hier Mut.` : `Etwas davon kommt aus dem Nebel. Solange davon geredet wird, führt ein Wegweiser am Weg am ehesten dorthin, und auf dem Brett steht ein Name.`) : null,
   k.runde ? netz(v, k) : null, k.runde ? wer(v, k) : null,
-  h("p", "small dim", `Jeder erzählt es abends einem weiter: dem Vertrautesten, der es noch nicht so sieht. Angst und Mut heben sich auf. Nach ${W.haelt} Tagen ist jedes Gerede vergessen.`));
+  h("p", "small dim", `Jeder erzählt es abends einem weiter: dem Vertrautesten, der es noch nicht so sieht. Angst und Mut heben sich auf. Auch was du tust, zählt: Wem du beim Brunnen hilfst, der redet anders über den Brunnen. Nach ${W.haelt} Tagen ist jedes Gerede vergessen.`));
 }
 
 /** The part of a talk about what goes round: what they believe, where it is from, and the keeper's own word. */
