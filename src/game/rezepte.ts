@@ -39,11 +39,27 @@ export function noteRecipe(s: RunState, potionId: number, name?: string): { ok: 
   const old = s.recipes.find((r) => schluessel(r.steps, r.vessel, r.heat) === k);
   if (old) return { ok: false, text: `Steht schon im Rezeptbuch: ${old.name}.`, recipe: old };
   const recipe: Recipe = {
-    id: s.nextId++, name: name?.trim() || `Rezept ${s.recipes.length + 1}`, steps: p.exp.steps.map((st) => ({ ...st })), vessel: p.exp.vessel, heat: p.exp.heat,
+    id: s.nextId++, name: name?.trim() || rezeptName(s, p.exp.steps), steps: p.exp.steps.map((st) => ({ ...st })), vessel: p.exp.vessel, heat: p.exp.heat,
     made: { ...p.exp.cond }, effect: p.effect, potency: p.basis ?? p.potency, form: p.form, sign: p.sign, day: p.day, gebraut: 1,
   };
   s.recipes.push(recipe);
   return { ok: true, text: `Ins Rezeptbuch geschrieben: ${recipe.name}.`, recipe };
+}
+
+/** The recipe a brew already stands in, if any. */
+export function imBuch(s: RunState, e: { steps: readonly Step[]; vessel: string; heat: Heat }): Recipe | undefined {
+  const k = schluessel(e.steps, e.vessel, e.heat);
+  return s.recipes.find((r) => schluessel(r.steps, r.vessel, r.heat) === k);
+}
+
+/** A first name one can tell apart in a list: what is in it, numbered if the book has the same mix already. */
+function rezeptName(s: RunState, steps: readonly Step[]): string {
+  const zutaten = [...new Set(steps.map((st) => matName(s, st.material)))];
+  const name = (zutaten.length > 1 ? `${zutaten.slice(0, -1).join(", ")} und ${zutaten.at(-1)}` : zutaten[0] ?? "Rezept").slice(0, 36);
+  if (!s.recipes.some((r) => r.name === name)) return name;
+  let n = 2;
+  while (s.recipes.some((r) => r.name === `${name} ${n}`)) n++;
+  return `${name} ${n}`;
 }
 
 export function renameRecipe(s: RunState, id: number, name: string): boolean {
