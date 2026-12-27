@@ -15,6 +15,9 @@ export const T = {
 export type TileId = (typeof T)[keyof typeof T];
 export const SOLID = new Set<number>([T.mauer, T.dach, T.brunnen, T.zaun, T.baum, T.kapelle, T.stein, T.werkbank, T.wasser, T.feuer, T.regal, T.messtisch, T.geraet, T.kessel]);
 
+/** Nobody walks here: the solid tiles, and the raised beds with what grows in them (the map itself still counts beds as open ground). */
+export const versperrt = (t: number) => SOLID.has(t) || t === T.beet;
+
 export type Spot = {
   readonly kind: "werkstatt" | "beet" | "brunnen" | "kraemer" | "haus" | "laterne" | "kapelle" | "tor" | "ziel" | "fund" | "merkmal" | "station" | "ausgang" | "begegnung" | "moebel" | "abzweig" | "ding";
   /** For kind "ding": which thing of a place in the fog (src/game/staetten.ts). */
@@ -262,9 +265,9 @@ export function fogDist(k: Karte, x: number, y: number): number {
 /**
  * Tiles the village fog never swallows: a lane from the square to every lamp post and to the gate, and a little
  * clearing around each. Without them, from fog level 5 on no lamp post could be reached (and the gate even sooner),
- * so the one thing that pushes the fog back would be out of reach.
+ * so the one thing that pushes the fog back would be out of reach. `rand` 0: only the line down the middle of each lane.
  */
-export function freieWege(k: Karte): Set<number> {
+export function freieWege(k: Karte, rand = 1): Set<number> {
   const keep = new Set<number>();
   const mark = (x: number, y: number, r: number) => {
     for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
@@ -272,10 +275,10 @@ export function freieWege(k: Karte): Set<number> {
       if (nx >= 0 && ny >= 0 && nx < k.w && ny < k.h) keep.add(ny * k.w + nx);
     }
   };
-  const passable = (t: number) => !SOLID.has(t);
+  const passable = (t: number) => !versperrt(t);
   for (const sp of k.spots.filter((x) => x.kind === "laterne" || x.kind === "tor")) {
-    for (const t of findPath(k, k.start, sp, passable)) mark(t.x, t.y, 1);
-    mark(sp.x, sp.y, 2);
+    for (const t of findPath(k, k.start, sp, passable)) mark(t.x, t.y, rand);
+    mark(sp.x, sp.y, 2 * rand);
   }
   return keep;
 }
