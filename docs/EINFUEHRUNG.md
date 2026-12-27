@@ -9,3 +9,8 @@ Wer das Spiel zum ersten Mal öffnet, bekommt eins nach dem anderen gezeigt. Ver
 - **Erster Kampf:** ein einfaches Wesen ohne Spielart mit weniger Leben (`KAMPF.ersterKampf`).
 - **Test:** `tests/einfuehrung.test.ts` tut nur, was der Leitfaden sagt.
 - **Ausprobieren:** in einem privaten Fenster öffnen, oder `?neuling&neu` an die Adresse hängen (`neu` ersetzt den Spielstand).
+
+## Über den ganzen Lauf
+
+- **Leitfaden:** Erst die Front, dann was heute fällig ist, ab der Dämmerung umgekehrt. Drückt nichts, gehört der Tag dem Dorf und dem Garten (`frei()` in `leitfaden.ts`) und der Abend dem Notizbuch. So steht derselbe Hinweis nicht tagelang da. Fristen von heute stehen immer in einer eigenen Zeile. Erste Schritte und Meisterschritte zeigen nur den nächsten, ein Klick zeigt alle.
+- **Morgenbericht** (`src/ui/morgenbericht.ts`): Jeder Satz wird jeden Morgen gelesen. Oben steht nur, was heute zählt. Was nichts ändert, kommt unter „Einzelheiten der Nacht“. Neue Meldungen der Nacht zuerst dort einsortieren.

@@ -231,7 +231,7 @@ export function geredeMorgen(s: RunState, c: GameContent, n: Nachtlage): string[
   sagen(`Im Dorf geht etwas um: „${satz(grund.t, grund.seite * W.start)}“`, grund.seite < 0 ? "fog" : "voice");
   if (!g.erklaert) {
     g.erklaert = true;
-    out.push("(Wer es glaubt, um den kreist eine Motte: grau für Angst, hell für Mut. In der Dämmerung fliegen die Worte von einem zum andern. Glauben es genug, verändert es das Dorf. Du kannst mitreden: im Gespräch und im Buch Leute (L), Seite „Gerede“.)");
+    out.push("(Wer es glaubt, um den kreist eine Motte: grau für Angst, hell für Mut. Du kannst mitreden, im Gespräch und im Buch Leute.)");
   }
   return out;
 }

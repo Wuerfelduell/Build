@@ -9,7 +9,7 @@ import { zaehlerOf } from "./statistik.ts";
 import { rang } from "./ausbau.ts";
 import { bodenStufe } from "./garten.ts";
 
-export type MeisterSchritt = { readonly id: string; readonly text: string; readonly done: (s: RunState) => boolean };
+export type MeisterSchritt = { readonly id: string; readonly text: string; readonly done: (s: RunState) => boolean; /** From which ring on it can be done at all (0 if missing). */ readonly abRing?: number };
 
 /** Most nights hold this many lamps at once only when the keeper has really learnt the front. */
 const heldInOneNight = (s: RunState): number => {
@@ -28,17 +28,22 @@ export const MEISTER_SCHRITTE: readonly MeisterSchritt[] = [
   { id: "ausbau", text: "Die Werkstatt ausbauen (Krämer)", done: (s) => (s.ausbau ?? []).length > 0 },
   { id: "bestellung", text: "Dem Krämer eine Bestellung bringen", done: (s) => (zaehlerOf(s).bestellungen ?? 0) > 0 },
   { id: "erde", text: "Ein Beet zu lockerer Erde bringen", done: (s) => s.beds.some((b) => bodenStufe(b) > 0) },
-  { id: "bluete", text: "Eine Nebelblüte pflücken", done: (s) => (zaehlerOf(s).blueten ?? 0) > 0 },
-  { id: "waechter", text: "Einen Wächter am Ziel besiegen", done: (s) => (s.bossesBeaten ?? []).length > 0 },
-  { id: "gereift", text: "Ein Fläschchen im Reiferegal reifen lassen", done: (s) => (zaehlerOf(s).gereift ?? 0) > 0 },
+  { id: "bluete", text: "Eine Nebelblüte pflücken", abRing: 1, done: (s) => (zaehlerOf(s).blueten ?? 0) > 0 },
+  { id: "waechter", text: "Einen Wächter am Ziel besiegen", abRing: 1, done: (s) => (s.bossesBeaten ?? []).length > 0 },
+  { id: "gereift", text: "Ein Fläschchen im Reiferegal reifen lassen", abRing: 1, done: (s) => (zaehlerOf(s).gereift ?? 0) > 0 },
   { id: "drei", text: "Drei Laternen halten in einer Nacht", done: (s) => heldInOneNight(s) >= 3 },
   { id: "ringgesetze", text: "Alle Gesetze eines Rings im Kodex haben", done: (s) => [0, 1, 2, 3].some((r) => ringVerstanden(s, r)) },
-  { id: "rang2", text: "Aus dem Erbe eine gute Werkstatt machen", done: (s) => rang(s) >= 2 },
-  { id: "meisterstueck", text: "Ein Meisterstück vollenden (Mischkelch)", done: (s) => (zaehlerOf(s).meisterstuecke ?? 0) > 0 },
-  { id: "ring3", text: "Ring 3 öffnen", done: (s) => s.ring >= 3 },
-  { id: "kompass", text: "Den Nebelkompass finden", done: (s) => nebelOf(s).grenze === "kompass" },
+  { id: "rang2", text: "Aus dem Erbe eine gute Werkstatt machen", abRing: 1, done: (s) => rang(s) >= 2 },
+  { id: "meisterstueck", text: "Ein Meisterstück vollenden (Mischkelch)", abRing: 2, done: (s) => (zaehlerOf(s).meisterstuecke ?? 0) > 0 },
+  { id: "ring3", text: "Ring 3 öffnen", abRing: 2, done: (s) => s.ring >= 3 },
+  { id: "kompass", text: "Den Nebelkompass finden", abRing: 3, done: (s) => nebelOf(s).grenze === "kompass" },
 ];
 
+/** The milestone to try next: the first open one that can be done in this ring. */
+export const naechsterMeisterschritt = (s: RunState): MeisterSchritt | null => {
+  const offen = MEISTER_SCHRITTE.filter((st) => !meisterErledigt(s).includes(st.id));
+  return offen.find((st) => (st.abRing ?? 0) <= s.ring) ?? offen[0] ?? null;
+};
 export const meisterErledigt = (s: RunState): readonly string[] => s.meisterSchritte ?? [];
 export const meisterFertig = (s: RunState) => MEISTER_SCHRITTE.every((st) => meisterErledigt(s).includes(st.id));
 

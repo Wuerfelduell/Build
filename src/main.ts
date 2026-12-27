@@ -169,11 +169,17 @@ async function boot() {
   g.newRun = async () => { await baseNewRun(); checkOuterRings(); };
 
   // General Knowledge: each achievement may add one page to the Lehrbuch, kept across runs.
+  // In the first days one word about it a day: the pages come several at once, and the book keeps them all.
+  let lehreTag = 0;
+  const lehre = (text: string) => {
+    if (!istNeu(g.s)) melde(`Lehrbuch: ${text}`, "win");
+    else if (lehreTag !== day(g.s)) { lehreTag = day(g.s); melde("Du hast etwas gelernt, das in jeder Welt gilt. Es steht im Lehrbuch und bleibt dir für immer.", "win"); }
+  };
   const harvestAchievements = () => {
     while (g.s.achievements.length) {
       const a = g.s.achievements.shift()!;
       const e = award(g.known, a);
-      if (e) { g.known = [...g.known, e.id]; saveKnown(g.known); melde(istNeu(g.s) ? "Du hast etwas gelernt, das in jeder Welt gilt. Es steht im Lehrbuch und bleibt dir für immer." : `Lehrbuch: ${e.text}`, "win"); }
+      if (e) { g.known = [...g.known, e.id]; saveKnown(g.known); lehre(e.text); }
     }
   };
 

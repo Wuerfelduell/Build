@@ -1,0 +1,17 @@
+/* The morning report (morgenbericht.ts): the dream beside its woodcut, people with their faces, details folded away. */
+.morgen .traum-zeile {display:flex;align-items:center;gap:calc(var(--u) * 5)}
+.morgen .traum-zeile blockquote.traum {flex:1;min-width:0;margin:0}
+.morgen .traum-zeile>:not(blockquote) {flex:none;margin:0}
+@media (max-width:799px) {.morgen .traum-zeile {flex-direction:column;align-items:stretch;gap:calc(var(--u) * 2)}}
+.morgen .traum-kopf {display:block}
+.morgen .morgen-person {display:flex;align-items:flex-start;gap:calc(var(--u) * 4);margin:calc(var(--u) * 3) 0}
+.morgen .morgen-person .bildnis-rahmen {flex:none}
+.morgen .morgen-person p {flex:1;min-width:0;margin:0}
+.morgen .morgen-mehr {margin:calc(var(--u) * 4) 0;font-size:.9em}
+.morgen .morgen-mehr summary {cursor:pointer;color:var(--tinte-blass)}
+/* The guide's own additions: today's deadlines, and one line for the list of steps */
+.lf-frist {color:var(--tinte-rot)}
+.lf-alle.lf-alle {min-height:0;padding:0;border:0;border-image:none;background:none;box-shadow:none;color:var(--tinte-blass);font:inherit;text-align:left;text-decoration:underline;cursor:pointer}
+.schritte-liste {list-style:none;margin:0;padding:0}
+.schritte-liste li {margin:calc(var(--u) * 2) 0}
+.schritte-liste .done {color:var(--tinte-gruen)}

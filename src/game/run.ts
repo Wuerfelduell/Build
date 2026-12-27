@@ -996,6 +996,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     return r;
   };
   let ringOpened: number | null = null;
+  const warDa = new Set(s.villagers.map((v) => v.id)), warGefragt = new Set(s.requests);
   const overdue = s.requests.filter((r) => r.status === "open" && r.deadline !== null && r.deadline < d);
   for (const r of overdue) {
     r.status = "expired";
@@ -1061,6 +1062,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   const bericht = (): NachtBericht => ({
     day: d, fogBefore, fogAfter: s.fog, teile, lampsHeld: working, lampsFlickered: s.lampNights.filter((n) => n.day === d - 1 && !n.held).length,
     burnedOut, lost: lostNames, ringOpened, expired: overdue.length, neue, ankunft, bitten, garten, zungen, verpasst, grenze, zettel,
+    vorn: (({ da }) => ({ flackerten: da.filter((n) => !n.held).length, aus: da.filter((n) => n.burnedOut).length }))({ da: s.lampNights.filter((n) => n.day === d - 1 && n.ring === target) }),
     front: { ring: target, held: front, need: lampenNoetig(target, s), nights: nebel.ringNaechte ?? 0 },
   });
   s.nacht = bericht();
@@ -1137,7 +1139,14 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   const vorEreignis = s.fog, ereignisse = c ? ereignisMorgen(s, c) : [];
   if (s.fog !== vorEreignis) teile.push({ text: "Was du im Dorf entschieden hast", n: s.fog - vorEreignis });
   const gerede = c ? geredeMorgen(s, c, { knall: backfiresBefore, gerufen: callsBefore, hielten: working, flackerten: s.lampNights.filter((n) => n.day === d - 1 && !n.held).length, fort: lostNames.length, neu: neue.length, ring: ringOpened !== null }) : [];
-  s.nacht = { ...bericht(), ereignisse, gerede, kunst };
+  // Everybody once, with what they said: somebody new who asks at once greets with the request
+  const wort = (id: string) => /„(.*)“$/.exec(ankunft.find((x) => x.includes(`: ${c && villagerOf(c, id)?.name},`)) ?? "")?.[1];
+  const angekommen = s.villagers.filter((v) => !warDa.has(v.id)).map((v) => v.id), bittende = s.requests.filter((r) => !warGefragt.has(r));
+  const leute = [
+    ...bittende.map((r) => ({ id: r.villager, neu: angekommen.includes(r.villager), bitte: r.lines[0] ?? r.symptom })),
+    ...angekommen.filter((id) => !bittende.some((r) => r.villager === id)).map((id) => { const gruss = wort(id); return { id, neu: true, ...(gruss ? { gruss } : {}) }; }),
+  ];
+  s.nacht = { ...bericht(), ereignisse, gerede, kunst, leute };
   log(s, `Tag ${d}. ${({ clear: "Klarer Himmel.", rain: "Es regnet.", mist: "Dunst liegt über den Feldern.", frost: "Frost auf den Fenstern.", storm: "Sturm." } as const)[s.weather]}`, "info");
 }
 

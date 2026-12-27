@@ -14,10 +14,9 @@ const RING_NAME = ["Die Lichtung", "Der Moorrand", "Die versunkenen Höfe", "Das
 export function blattGefunden(g: Game, p: Seite | null, wo: string) {
   if (!p) return;
   const n = geschichteOf(g.s).seiten.length;
-  g.toast(`Ein Blatt des alten Meisters: „${p.titel}“ (${n} von ${SEITEN.length}, M)`, "win");
   g.save();
-  // Never on top of a fight or another page: the note is enough then, the page waits in the book
-  if (document.querySelector(".kampf,.seite,.lost,.titel")) return;
+  // Never on top of a fight or another page: then a note must do, the page waits in the book
+  if (document.querySelector(".kampf,.seite,.lost,.titel")) { g.toast(`Ein Blatt des alten Meisters: „${p.titel}“ (${n} von ${SEITEN.length}, M)`, "win"); return; }
   seite(g, p.titel, [h("p", "blatt-wo small", wo), holzschnitt(p.id, "gross"), h("blockquote", "blatt-text", seiteText(g.s, p)), h("p", "dim small", `${n} von ${SEITEN.length} Blättern. Alle liegen im Buch der Blätter (M).`)], "blatt-fund", "Einlegen");
 }
 
