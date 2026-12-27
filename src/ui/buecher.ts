@@ -12,6 +12,7 @@ import { ausbauTeil, bestellungKarte, handgriffeTeil, samenBild } from "./garten
 import { laternenBlatt } from "../game/geschichte.ts";
 import { blattGefunden } from "./geschichte.ts";
 import { lohnAnliegen } from "../game/folgen.ts";
+import { themaText, themaVon } from "../game/gerede.ts";
 import { nachschub, nachschubRest, buyNachschub, INSTRUMENT_FOR, rewardText, wetterMorgen, conditions, sellPotions, sellPrice, seedsForSale, seedPrice, buySeed, askMore, askState, buyInstrument, buyVessel, vesselKauf, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
 import { istNeu, nebensachen } from "../game/einfuehrung.ts";
 import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
@@ -52,6 +53,9 @@ export class Books {
         const list=names.length>1?names.slice(0,-1).join(", ")+" oder "+names.at(-1):names[0];
         node.append(h("p","small hilft","Helfen könnte: "+list+(need.minPotency>=2?" (mindestens "+POTENCY_LABEL[need.minPotency]+")":"")+"."));
         const rq=requestOf(c,ar); if(rq) node.append(h("p","small dim lohn","Lohn: "+rewardText(lohnAnliegen(s,ar,rq))+"."));
+        // The village talks about just this: helping turns what they say (gerede.ts)
+        const rede=req&&!istNeu(s)?s.gerede?.runden[themaVon(req.domain)]:undefined;
+        if(rede&&req)node.append(h("p","small dim","Im Dorf redet man gerade darüber („"+themaText(themaVon(req.domain)).name+"“). Hilfst du, redet "+(person?.name.split(" ")[0]??"jemand")+" mit mehr Mut davon. Lässt du es liegen, mit mehr Angst."));
       }
       if(active){
         const fits=(flasche:Potion)=>{const p=(need&&seiteMit(flasche,need.anyOf,need.minPotency))??flasche;return !p.effect||!s.knownEffects.includes(p.effect)||!need?"":need.anyOf.includes(p.effect as never)&&p.potency>=need.minPotency?"✓ ":"✗ ";};

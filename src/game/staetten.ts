@@ -9,6 +9,8 @@ import { describeLaw, stream } from "../magic/index.ts";
 import type { GameContent } from "./content.ts";
 import { day, log, villagerOf, type RunState } from "./run.ts";
 import { zaehle } from "./statistik.ts";
+import { tat } from "./gerede.ts";
+import type { ThemaId } from "./gerede-werte.ts";
 import { STAETTEN } from "./wege-werte.ts";
 import { beuteNehmen, preisText, wegKey, wegOf, zahlen, type Folge, type Preis } from "./wege.ts";
 
@@ -16,6 +18,9 @@ export const STATT_IDS = ["wachhaus", "bleiche", "glashaus", "beinhaus", "naeher
 export type StattId = (typeof STATT_IDS)[number];
 export const STATT_TEXT = TEXT;
 export const stattName = (id: StattId): string => TEXT.orte[id].name;
+
+/** What the village says differently once a place is put right (gerede.ts). */
+export const STATT_THEMA: Record<StattId, ThemaId> = { wachhaus: "laternen", bleiche: "zuviel", glashaus: "beete", beinhaus: "brunnen", naeherin: "pfade", zollhaus: "kraemer", laeuthaus: "glocke", kammer: "meister" };
 
 export type Saat = "zutat" | "muenzen" | "haar";
 export type Wiegung = { readonly l: readonly number[]; readonly r: readonly number[]; /** Which side is lighter: -1 left, 1 right, 0 neither. */ readonly e: -1 | 0 | 1; readonly weg: string };
@@ -234,6 +239,7 @@ function nebelWeg(s: RunState, n: number): string[] {
 function fertig(s: RunState, id: StattId, f: Omit<Folge, "text">): string[] {
   stattOf(s, id).geloest = day(s);
   zaehle(s, "placesSolved");
+  tat(s, null, "ort", STATT_THEMA[id], 1);
   return beuteNehmen(s, { text: "", ...f }, `statt-${id}`);
 }
 const nichts = (text: string): Moeglich => ({ text, preis: "", geht: true, tun: () => antwort("") });

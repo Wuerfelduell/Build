@@ -18,6 +18,7 @@ import { SECONDS_PER_MINUTE } from "./clock.ts";
 import { schluessel, type Recipe } from "./rezepte.ts";
 import { FORM_NAME, advance, day, klingendeToene, log, ringOutcomes, type Potion, type PotionForm, type RunState } from "./run.ts";
 import { zaehle } from "./statistik.ts";
+import { tat } from "./gerede.ts";
 
 const K = BALANCE.kunst;
 export const KUNST_TEXT = KUNST_JSON;
@@ -364,6 +365,7 @@ export function legeEin(s: RunState, id: StueckId, platz: number, potionId: numb
   s.coins += muenzen;
   s.fog = Math.max(0, s.fog - nebel);
   zaehle(s, "meisterstuecke");
+  tat(s, null, "stueck", "meister", 1);
   s.achievements.push("meisterstueck");
   log(s, `Meisterstück: ${name}. ${KUNST_TEXT.stuecke[id].fertig} ${def.hilft} (+${muenzen} Münzen, Nebel −${nebel})`, "win");
   return { ok: true, fertig: true, text: `Meisterstück: ${name}! ${def.hilft}${gelernt}` };

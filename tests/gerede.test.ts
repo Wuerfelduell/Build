@@ -5,10 +5,11 @@ import { BALANCE } from "../src/game/balance.ts";
 import { sourceRefillOf } from "../src/game/ausbau.ts";
 import {
   abend, artVon, geredeAbend, geredeKarten, geredeMorgen, geredeSehen, glaubt, sagen, themaText, vertraute, weiter, woher, worteUebrig, wortGesehen,
-  type Nachtlage, type Runde,
+  tat, type Nachtlage, type Runde,
 } from "../src/game/gerede.ts";
 import { GEREDE_WERTE, THEMEN, istBrauch, redeNebel, redeStufe, redet, stufe, type ThemaId } from "../src/game/gerede-werte.ts";
-import { advance, newRun, resolveNight, sellPrice, type Potion, type RunState } from "../src/game/run.ts";
+import { beginne } from "../src/game/lauf.ts";
+import { advance, deliver, newRun, resolveNight, sellPrice, type Potion, type RunState } from "../src/game/run.ts";
 import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
 
 const c = loadContent();
@@ -174,6 +175,53 @@ describe("Der Meister redet mit", () => {
     expect(redet(s, "pfade", "leben")).toBeGreaterThan(0);
     s.gerede!.brauch.push("laternen");
     expect([3, 4, 5, 6].map((d) => redeNebel(s, d))).toEqual([-1, 0, 0, -1]);
+  });
+});
+
+describe("Taten reden mit", () => {
+  it("helping somebody turns what they say about the subject behind their trouble, and costs no word", () => {
+    const s = neu(), r = c.requests.find((x) => x.domain === "water" && !x.journey && !x.constraints.length)!, v = s.villagers[0]!;
+    alle(s, "brunnen", -2, [v.id, s.villagers[1]!.id]);
+    s.requests = [{ id: 77, request: r.id, villager: v.id, symptom: "", day: 4, deadline: null, status: "open", lines: [] }];
+    s.potions = [{ ...flasche(r.needs.anyOf[0]!), potency: 5, form: r.needs.form?.[0] ?? "tincture" }];
+    const d = deliver(s, c, 77, 900);
+    expect(d.ok).toBe(true);
+    expect(d.zeilen!.at(-1)).toContain("Brunnen");
+    expect(glaubt(s, "brunnen", v.id)).toBe(0);
+    expect(worteUebrig(s)).toBe(GEREDE_WERTE.worteProTag);
+  });
+  it("a deed nobody talks about yet starts the talk one of the next mornings, with the one who saw it", () => {
+    const s = neu(), v = s.villagers[2]!;
+    expect(tat(s, c, "geholfen", "kraemer", 1, v.id)).toBeNull();
+    s.time += 600;
+    geredeMorgen(s, c, STILL);
+    expect(s.gerede!.runden.kraemer).toMatchObject({ anlass: "geholfen", quelle: v.id });
+    expect(s.gerede!.taten).toEqual([]);
+    // Too old: nobody remembers
+    const t = neu();
+    tat(t, c, "geholfen", "kraemer", 1, v.id);
+    t.time += 600 * (GEREDE_WERTE.tatTage + 1);
+    geredeMorgen(t, c, STILL);
+    expect(t.gerede!.runden.kraemer?.anlass).not.toBe("geholfen");
+  });
+  it("who is let down speaks with fear, and says it was seen, not heard", () => {
+    const s = neu(), v = s.villagers[0]!;
+    alle(s, "glocke", 1, [v.id]);
+    tat(s, c, "versaeumt", "glocke", -1, v.id);
+    expect(glaubt(s, "glocke", v.id)).toBe(-1);
+    expect(woher(s, c, v.id, "glocke").zeilen.join()).not.toContain("Jemand");
+  });
+  it("a run with circumstances begins with what they are about", () => {
+    const s = neu("UMSTAND");
+    beginne(s, c, { umstaende: ["regenzeit"], stufe: 0 });
+    geredeMorgen(s, c, STILL);
+    expect(s.gerede!.bekannt).toEqual(["brunnen"]);
+  });
+  it("switched off, a deed leaves nothing behind", () => {
+    const s = neu();
+    W.an = false;
+    tat(s, c, "ort", "pfade", 1);
+    expect(s.gerede).toBeUndefined();
   });
 });
 
