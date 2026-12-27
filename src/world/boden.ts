@@ -22,7 +22,7 @@ const rgb = (hex: string) => { const n = parseInt(hex, 16); return (0xff000000 |
 const P = {
   k: rgb("060907"), n: rgb("0c120e"), d: rgb("18241c"), l: rgb("24352a"), lm: rgb("2c432f"), m: rgb("34503a"), mM: rgb("41653f"), M: rgb("4f7a45"), g: rgb("79c785"),
   f: rgb("3c4a44"), F: rgb("8aa89b"), w: rgb("d6e3d4"), wF: rgb("b6c9c0"), e: rgb("2b2119"), eb: rgb("3a2e23"), b: rgb("4d4231"), bB: rgb("5b4830"), B: rgb("6a4b2c"), o: rgb("8a6a40"),
-  s: rgb("3e3b37"), sS: rgb("55514c"), S: rgb("6b665e"), T: rgb("9b958a"), h: rgb("c9b79a"), H: rgb("8f7a62"), c: rgb("13252b"), cC: rgb("27474f"), C: rgb("3f6f7a"), v: rgb("4a3d56"), vn: rgb("2c2734"), V: rgb("8c7a9c"), r: rgb("4a2420"), R: rgb("a8483a"),
+  s: rgb("3e3b37"), sS: rgb("55514c"), S: rgb("6b665e"), T: rgb("9b958a"), h: rgb("c9b79a"), H: rgb("8f7a62"), c: rgb("13252b"), cC: rgb("27474f"), cp: rgb("1d343a"), cs: rgb("52706f"), C: rgb("3f6f7a"), v: rgb("4a3d56"), vn: rgb("2c2734"), V: rgb("8c7a9c"), r: rgb("4a2420"), R: rgb("a8483a"),
 } as const;
 type Farbe = number;
 
@@ -167,7 +167,7 @@ function dorf(k: Karte, opt: BodenOpt, r: Rechteck, px: Uint32Array) {
       if (nass && w > 0.62) {
         // Puddles in the hollows, with a light upper rim
         const pf = rauschen(x, y * 1.7, 22, s + 8);
-        if (pf > 0.74) c = rauschen(x, (y - 1) * 1.7, 22, s + 8) <= 0.74 ? P.e : pf > 0.8 && hash(x >> 2, y, s + 9) < 0.1 ? P.C : pf > 0.79 ? P.cC : P.c;
+        if (pf > 0.74) c = rauschen(x, (y - 1) * 1.7, 22, s + 8) <= 0.74 ? P.e : pf > 0.8 && hash(x >> 2, y, s + 9) < 0.06 ? P.cs : pf > 0.785 ? P.cp : P.c;
       }
       if (frost) {
         const sn = schnee(x, y);

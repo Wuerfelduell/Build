@@ -21,6 +21,8 @@ import { beginne } from "../src/game/lauf.ts";
 import { NACHSCHUB, besonders } from "../src/game/umstand.ts";
 import { geredeTag, kunstAbend, kunstMorgen, kunstTag } from "./spaet-bot.ts";
 import { besucheOrt, zufallFuerOrte } from "./labor/sicht-spaet.ts";
+import { laufend } from "../src/game/gerede.ts";
+import { redeStufe } from "../src/game/gerede-werte.ts";
 
 const content = loadContent();
 /** GARTEN=1: also waters, composts, waits for fog blossoms, delivers orders and buys every upgrade. */
@@ -57,6 +59,8 @@ const affordable = (e: any) => {
 const prepare = (e: any) => { for (const st of e.steps) if (st.process !== "none") { const short = st.dose - have(s, st.material, st.process); if (short > 0) processMaterial(s, st.material, st.process, short); } };
 const rawOnly = (e: any) => e.steps.every((st: any) => st.process === "none");
 const stats = { brews: 0, lamps: 0, delivered: 0, failedFind: 0, noFuel: 0, journeys: 0, tongues: 0, ringDays: [] as number[], vesselsBought: [] as string[] };
+/** Talk: subjects per day that weigh on the village, lift it or do nothing yet, and what they began with. */
+const rede = { angst: 0, mut: 0, still: 0 }, redeAnlass = new Map<string, string>();
 const wanted = new Map<string, number>();
 function lampFor(target: number) {
   const front = frontFor(s, target);
@@ -195,9 +199,10 @@ while (R.day(s) <= maxDays && !s.lost && !nebelOf(s).erinnert) {
   // to next dawn
   const d0 = R.day(s); let g = 0;
   while (R.day(s) === d0 && g++ < 1000) { R.advance(s, 10, content); if (GARTEN && g % 6 === 0) s.beds.forEach((b, i) => { const m = b.material; if (m && K.knospe(s, m) === "offen" && R.harvest(s, i)) { note(`Nebelblüte ${m}`); R.plant(s, i, m); } }); }
+  for (const { t, r } of laufend(s)) { const n = redeStufe(s, t); rede[n < 0 ? "angst" : n > 0 ? "mut" : "still"]++; const k = `${t}:${r.seit}`; if (!redeAnlass.has(k)) redeAnlass.set(k, r.anlass); }
   if (s.ring !== lastRing) { stats.ringDays.push(R.day(s)); note(`Ring ${s.ring} offen`); lastRing = s.ring; }
 }
 note(nebelOf(s).erinnert ? "GEWONNEN" : s.lost ? "VERLOREN" : "Zeit um");
 console.log(out.filter((l) => !l.includes("kein Brennstoff") || true).slice(-40).join("\n"));
 if (GARTEN) console.log(JSON.stringify({ ...werte(s), rang: rang(s), ausbau: s.ausbau?.length, boden: s.beds.map((b) => b.boden ?? 0), erde: K.gartenOf(s).erde }));
-console.log(JSON.stringify({ seed, ergebnis: nebelOf(s).erinnert ? "Sieg" : s.lost ? "Verlust" : "Zeit", tag: R.day(s), nebel: nebelTage, ...stats, stuecke: s.kunst?.stuecke.filter((x) => x.fertig !== undefined).map((x) => `${x.id}@${x.fertig}`), expired: s.requests.filter((r) => r.status === "expired").length, failed: s.requests.filter((r) => r.status === "failed").length, housesLost: s.housesLost, coins: s.coins, vessels: s.vessels, grenze: nebelOf(s).grenze }));
+console.log(JSON.stringify({ seed, ergebnis: nebelOf(s).erinnert ? "Sieg" : s.lost ? "Verlust" : "Zeit", tag: R.day(s), nebel: nebelTage, ...stats, stuecke: s.kunst?.stuecke.filter((x) => x.fertig !== undefined).map((x) => `${x.id}@${x.fertig}`), expired: s.requests.filter((r) => r.status === "expired").length, failed: s.requests.filter((r) => r.status === "failed").length, housesLost: s.housesLost, coins: s.coins, vessels: s.vessels, grenze: nebelOf(s).grenze, gerede: { ...rede, brauch: s.gerede?.brauch ?? [], anlass: [...redeAnlass].map(([k, a]) => `${k.split(":")[0]}/${a}`) } }));

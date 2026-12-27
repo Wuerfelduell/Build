@@ -21,12 +21,12 @@ import { NACHSCHUB, besonders, maxOffenOf, mitGrenze, nebelMehr, plus, wetterLis
 import { STATIONEN } from "./stationen.ts";
 import { brewMinutesOf, deadlineExtra, gatherMinutesOf, hatAusbau, lampNightsExtra, probeMinutesOf, sellExtra, sourceMaxOf, sourceRefillOf, stelleAuf } from "./ausbau.ts";
 import { ernte, gartenMorgen, gesaet } from "./garten.ts";
-import { grundton, kunstKann, kunstNacht, mitReife, nutzeFreieProbe, reifeStufe, rezeptZu, seiteMit, uebe, uebung } from "./kunst.ts";
+import { bluetenReife, grundton, kunstKann, kunstNacht, mitReife, nutzeFreieProbe, REIFE_NAME, reifeStufe, rezeptZu, seiteMit, uebe, uebung } from "./kunst.ts";
 import { kann, type HandgriffId } from "./handgriffe.ts";
 import { lerneAusFehlschlag, meisterRezept, meistersErbe, ringZettel, zettelErgaenzen, type NachtBericht, type Zettel } from "./einstieg.ts";
 import { folgen, folgenNacht, lohnVon, ruht } from "./folgen.ts";
-import { geredeAbend, geredeMorgen } from "./gerede.ts";
-import { mitGerede, redeNebel } from "./gerede-werte.ts";
+import { geredeAbend, geredeMorgen, tat, themaVon } from "./gerede.ts";
+import { mitGerede, redeNebel, redeStufe } from "./gerede-werte.ts";
 import { heimkehr, kehrtZurueck, verschwinden } from "./fort.ts";
 import { blockiert, brewableNow, grenzeNacht, grenzeRuft, naechteNoetig, nebelOf, lampHoldsTonight, lampStaerke, lampenNoetig, lampenRing, nebelNacht, nebelRuhig, ringOeffnet } from "./nebel.ts";
 
@@ -165,6 +165,8 @@ export type RunState = {
   /** Places behind the signposts and what the keeper did there (staetten.ts), and the laws they told. */
   staetten?: Partial<Record<import("./staetten.ts").StattId, import("./staetten.ts").StattStand>>;
   stattWahrheit?: string[];
+  /** Laws somebody handed over in full, with where from (gehoert.ts). */
+  gesagt?: { law: string; von: string }[];
   /** The keeper's life out on the journey and the Sammlung waiting for the next fight, so a reload does not heal. */
   unterwegs?: { leben: number; mut: number; /** The place the keeper is in right now. */ statt?: import("./staetten.ts").StattId };
   /** A fight that has begun: after a reload the same one starts again instead of being escaped. */
@@ -358,7 +360,8 @@ export function doBrew(s: RunState, input: { steps: Step[]; vessel: string; heat
       day: day(s),
       ton: grundton(s.world, outcome.essence, fact.ring ?? s.ring),
     };
-    if (geuebt >= 3) potion = mitReife(potion, BALANCE.kunst.uebungReife);
+    const reife = (geuebt >= 3 ? BALANCE.kunst.uebungReife : 0) + bluetenReife(s, input.steps);
+    if (reife) potion = mitReife(potion, reife);
     s.potions.push(potion);
     uebe(s, rezept, 1);
   }
@@ -525,6 +528,7 @@ export function offerRequest(s: RunState, c: GameContent, zuerst?: (r: Request) 
     const theirs = s.requests.filter((x) => x.villager === v.id);
     return rng.next() + theirs.filter((x) => x.status === "open").length * mix.askerOpen + Math.min(4, theirs.length) * mix.askerBefore
       + (r.domain === lastDomain ? mix.sameDomain : 0) + (s.ring > 0 && r.ring === s.ring ? mix.newestRing : 0)
+      + (redeStufe(s, themaVon(r.domain)) < 0 || (s.gerede?.runden[themaVon(r.domain)]?.glaube[v.id]?.w ?? 0) < 0 ? mix.angst : 0)
       + (r.after?.length ? mix.chain : 0) + (v.ring > 0 && !theirs.length ? mix.newcomer : 0);
   };
   /** Best mix first: other people, other troubles, the newest ring, chains that go on. */
@@ -738,9 +742,19 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
     const pay = r.reward.kind === "coin" ? `${lohn} ${lohn === 1 ? "Münze" : "Münzen"}` : r.reward.kind === "goods" ? "einen Korb mit Zutaten" : r.reward.kind === "clarity" ? "ein Versprechen" : "einen Gefallen";
     applyReward(s, { ...r, reward: { ...r.reward, amount: lohn } });
     lines.push(speak(s, c, v, "pay", { Preis: pay }) ?? `Du bekommst ${pay}.`);
+    // Whoever is helped with a ripe bottle notices
+    const st = reifeStufe(flasche), mehr = BALANCE.kunst.reifMuenzen[st] ?? 0;
+    if (st) {
+      s.coins += mehr;
+      vs.trust = Math.min(100, vs.trust + (BALANCE.kunst.reifVertrauen[st] ?? 0));
+      lines.push(`(Weil es ${REIFE_NAME[st]} war: ${mehr} ${mehr === 1 ? "Münze" : "Münzen"} dazu und mehr Vertrauen.)`);
+    }
     s.achievements.push(`quest:${r.domain}`);
     revealSecrets(s, c, r);
     log(s, `${v.name}: ${lines.join(" ")}`, "win");
+    // Helping with the well makes them speak well of the well (gerede.ts)
+    const nun = tat(s, c, "geholfen", themaVon(r.domain), 1, v.id);
+    if (nun) lines.push(nun);
   } else {
     vs.trust = Math.max(-100, vs.trust + BALANCE.trustFail);
     vs.patience--;
@@ -749,6 +763,8 @@ export function deliver(s: RunState, c: GameContent, requestId: number, potionId
     lines.push(`(${cap(res.why)}.)`);
     log(s, `${v.name}: ${lines.join(" ")}`, "danger");
     if (res.why === "wirkt nicht") { const learnt = lerneAusFehlschlag(s, p.effect, p.sign, r.needs.anyOf as readonly EffectId[]); if (learnt) lines.push(learnt); }
+    const nun = tat(s, c, "nichts-geholfen", "flaschen", -1, v.id);
+    if (nun) lines.push(nun);
   }
   ar.lines.push(...lines);
   return { ok: res.ok, text: lines.join(" "), zeilen: lines.map((x) => (erzaehlt.has(x) || /^[(„]/.test(x) ? x : `„${x}“`)) };
@@ -996,7 +1012,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
     const vs = s.villagers.find((v) => v.id === r.villager);
     if (vs) { vs.trust = Math.max(-100, vs.trust + BALANCE.trustOverdue); vs.patience--; }
     const req = c?.requests.find((x) => x.id === r.request);
-    if (req) { log(s, req.ifIgnored.text, "danger"); verpasst.push(req.ifIgnored.text); if (c) { lostNames.push(...verschwinden(s, c, req)); verpasst.push(...folgen(s, c, req)); } }
+    if (req) { log(s, req.ifIgnored.text, "danger"); verpasst.push(req.ifIgnored.text); if (c) { lostNames.push(...verschwinden(s, c, req)); verpasst.push(...folgen(s, c, req)); tat(s, c, "versaeumt", themaVon(req.domain), -1, r.villager); } }
   }
   // Every lamp is tested against the front of the ring it was lit for; all working ones push the fog back,
   // but only those on the current front count toward opening the next ring (or holding the border)

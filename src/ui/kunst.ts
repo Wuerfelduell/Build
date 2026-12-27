@@ -43,7 +43,7 @@ export function reifeSeite(v: View): HTMLElement {
   });
   for (const b of plaetze.flatMap((x) => [...x.querySelectorAll<HTMLButtonElement>("button[title]")])) b.setAttribute("aria-label", b.title);
   return h("section", "stores kunst-seite", heading("Reiferegal"),
-    h("p", "dim", "Jedes Fläschchen hat einen Grundton: den Sinn, der am lautesten aus ihm spricht. Über Nacht reift es neben einem Ton, den es mag, und leidet neben einem, den es meidet. Auch Fläschchen ohne Zeichen sind Nachbarn."),
+    h("p", "dim", "Jedes Fläschchen hat einen Grundton: den Sinn, der am lautesten aus ihm spricht. Über Nacht reift es neben einem Ton, den es mag, und leidet neben einem, den es meidet. Auch Fläschchen ohne Zeichen sind Nachbarn. Gereift wirkt es stärker, brennt länger in der Laterne, und wer es bekommt, zahlt mehr und traut dir mehr."),
     h("ol", "reife-reihe", ...plaetze),
     h("h3", "", "Dazustellen"),
     s.potions.length ? h("div", "saat-wahl", ...s.potions.map((p) => {

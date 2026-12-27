@@ -226,8 +226,11 @@ export class App {
     this.panel.dataset.tab=tab;
     for(const b of this.hotbar.querySelectorAll<HTMLButtonElement>(".slot"))b.classList.toggle("on",!this.station&&b.dataset.tab===tab);
     this.render();
-    if(switched){this.body.scrollTop=0;this.nav.querySelector<HTMLButtonElement>('[data-tab="'+tab+'"]')?.focus({preventScroll:true});}
+    if(switched&&this.station){this.body.scrollTop=0;this.hauptknopf()?.focus({preventScroll:true});}
+    else if(switched){this.body.scrollTop=0;this.nav.querySelector<HTMLButtonElement>('[data-tab="'+tab+'"]')?.focus({preventScroll:true});}
   }
+  /** At a station the main action (the red seal) has the focus: E opens the place, Enter does what one came for. */
+  private hauptknopf(){return this.station?.id==="haus"?null:[...this.body.querySelectorAll<HTMLButtonElement>("button.primary:enabled")].find(b=>b.offsetParent)??null;}
   /** A station in the world was used (docs/STATIONEN.md). The HTML UI still maps it to a tab; UI-2 gives each its own screen. */
   openStation(id:StationId, at:{x:number;y:number;index?:number}){
     this.station={id,index:at.index,x:at.x,y:at.y};
@@ -322,7 +325,7 @@ export class App {
       const next=Array.from(this.body.querySelectorAll<HTMLElement>("[data-control]")).find(el=>el.dataset.control===oldFocus);
       if(next&&!(next instanceof HTMLButtonElement&&next.disabled)&&!(next instanceof HTMLSelectElement&&next.disabled)){
         next.focus({preventScroll:true});if(next instanceof HTMLTextAreaElement&&selection)next.setSelectionRange(...selection);
-      }else this.nav.querySelector<HTMLButtonElement>(".on")?.focus({preventScroll:true});
+      }else (this.station?this.hauptknopf():this.nav.querySelector<HTMLButtonElement>(".on"))?.focus({preventScroll:true});
     }
   }
 }

@@ -7,6 +7,7 @@ import { beginne, zielStand } from "../game/lauf.ts";
 import type { RunState } from "../game/run.ts";
 import { PRUEFUNGEN, UMSTAENDE, passenZusammen, stufeOf, umstaendeOf, umstand, type Umstand } from "../game/umstand.ts";
 import type { Game } from "./app.ts";
+import { HAELFTE, schale, type Weltwahl } from "../koop/partner.ts";
 import { button, card, h, meter } from "./dom.ts";
 import { art } from "./icons.ts";
 
@@ -34,20 +35,26 @@ export function weltWahl(g: Game, danach: () => void): void {
   if (offeneSeite) { if (!offen) offeneSeite(); return; }
   if (!offen || document.querySelector(".titel,.seite,.lost,.kampf")) return;
   const s = g.s, c = ladeChronik(), max = pruefungOffen(c), zwei = zweiOffen(c);
-  let gewaehlt: string[] = [], stufe = 0;
+  // Co-op: both look at one and the same choice, so nobody begins over the other one's head
+  const wahl: Weltwahl = (HAELFTE && schale()!.weltwahl) || { gewaehlt: [], stufe: 0, seiten: new Set() };
+  if (HAELFTE) schale()!.weltwahl = wahl;
+  const allen = (fokus: string) => { zeige(fokus); for (const f of wahl.seiten) if (f !== male) f(); };
+  const male = () => zeige();
+  wahl.seiten.add(male);
   g.halte++;
   const root = h("div", "seite neue-welt"), page = h("section", "seite-page");
   root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", "Eine neue Welt");
-  const zu = () => { root.remove(); window.removeEventListener("keydown", keys, true); g.halte--; offeneSeite = null; };
+  const zu = () => { root.remove(); window.removeEventListener("keydown", keys, true); g.halte--; offeneSeite = null; wahl.seiten.delete(male); if (HAELFTE) schale()!.weltwahl = null; };
   offeneSeite = zu;
   const waehle = (id: string) => {
-    if (gewaehlt.includes(id)) gewaehlt = gewaehlt.filter((x) => x !== id);
-    else gewaehlt = zwei ? [...gewaehlt.filter((x) => passenZusammen(x, id)), id].slice(-2) : [id];
-    zeige(`umstand-${id}`);
+    const { gewaehlt } = wahl;
+    if (gewaehlt.includes(id)) wahl.gewaehlt = gewaehlt.filter((x) => x !== id);
+    else wahl.gewaehlt = zwei ? [...gewaehlt.filter((x) => passenZusammen(x, id)), id].slice(-2) : [id];
+    allen(`umstand-${id}`);
   };
   const los = () => {
     if (s.lauf?.offen) {
-      beginne(s, g.c, { umstaende: gewaehlt, stufe });
+      beginne(s, g.c, { umstaende: wahl.gewaehlt, stufe: wahl.stufe });
       s.lichtfarbe = c.farbe;
       g.save();
     }
@@ -61,8 +68,8 @@ export function weltWahl(g: Game, danach: () => void): void {
     if (n >= 1 && angebot[n - 1]) { e.preventDefault(); e.stopImmediatePropagation(); waehle(angebot[n - 1]!.id); }
   }
   window.addEventListener("keydown", keys, true);
-  function zeige(fokus: string) {
-    const top = page.scrollTop;
+  function zeige(fokus?: string) {
+    const top = page.scrollTop, { gewaehlt, stufe } = wahl;
     const karten = angebot.map((u, i) => {
       const an = gewaehlt.includes(u.id), b = button("", () => waehle(u.id), { cls: `umstand${an ? " on" : ""}`, key: `umstand-${u.id}` });
       b.setAttribute("aria-pressed", String(an));
@@ -73,7 +80,7 @@ export function weltWahl(g: Game, danach: () => void): void {
     const stufen = max > 0 ? [
       h("h3", "", "Prüfung"),
       h("div", "pruefung-wahl", ...Array.from({ length: max + 1 }, (_, i) => {
-        const b = button(i === 0 ? "Ohne" : String(i), () => { stufe = i; zeige(`pruefung-${i}`); }, { cls: i === stufe ? "on" : "", key: `pruefung-${i}` });
+        const b = button(i === 0 ? "Ohne" : String(i), () => { wahl.stufe = i; allen(`pruefung-${i}`); }, { cls: i === stufe ? "on" : "", key: `pruefung-${i}` });
         b.setAttribute("aria-pressed", String(i === stufe));
         b.setAttribute("aria-label", i === 0 ? "Ohne Prüfung" : `Prüfung ${i}: ${PRUEFUNGEN[i - 1]!.name}`);
         if (i && !c.siegel.includes(`stufe:${i}`)) b.classList.add("neu");
@@ -89,7 +96,7 @@ export function weltWahl(g: Game, danach: () => void): void {
       h("p", "small dim siegel-stand", siegelZeile(c)),
       button(gewaehlt.length || stufe ? `Beginnen: ${[...gewaehlt.map((id) => umstand(id)!.name), ...(stufe ? [`Prüfung ${stufe}`] : [])].join(" · ")}` : "Beginnen, wie immer", los, { cls: "primary", key: "beginnen" }));
     page.scrollTop = top;
-    page.querySelector<HTMLElement>(`[data-control="${fokus}"]`)?.focus({ preventScroll: true });
+    if (fokus) page.querySelector<HTMLElement>(`[data-control="${fokus}"]`)?.focus({ preventScroll: true });
   }
   root.append(page);
   document.body.append(root);
