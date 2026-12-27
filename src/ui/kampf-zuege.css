@@ -97,7 +97,7 @@
   .fight-stage .qte {margin:10px 0 8px}
   .combatant.foe .creature-sign .kampf-bild,.combatant.foe.boss .creature-sign .kampf-bild {width:calc(var(--u) * 48);height:calc(var(--u) * 48)}
   .zuege {grid-template-columns:repeat(4,minmax(0,1fr))}
-  .zuege>button .small,.zuege kbd,.defense-button kbd,.potion-action .potion-taste {display:none!important}
+  .zuege>button .small:not(.hinweis),.zuege kbd,.defense-button kbd,.potion-action .potion-taste {display:none!important}
   .zuege>button {min-height:44px}
   .kampf .fight-stage h4 {margin:var(--u) 0}
   .kampf .fight-stage:has(.ring-wrap) :is(h3,.ansage-tags) {display:none}

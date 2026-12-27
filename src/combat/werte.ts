@@ -23,6 +23,8 @@ export const KAMPF = {
   heavyLead: 1100,
   /** Pause after the announcement before the first ring (ms): the first two rounds, and later when you know it. */
   telegraph: [900, 600] as const,
+  /** A change of form is shown this long before the fight goes on (ms); any press goes on at once. */
+  wandelPause: 1900,
   /** Presses earlier than this before an impact don't count yet (Nebelakten EARLY_LIMIT). */
   earlyLimit: 450,
   /** A press within this many ms after a blow landed unanswered was meant for it ("Zu spät") and does not spoil the next one. */

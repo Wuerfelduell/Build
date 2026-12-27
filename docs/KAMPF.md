@@ -70,6 +70,15 @@ Jede Art hat genau eine eigene Regel (`eigen` in `wesen.ts`, Text in `EIGEN_TEXT
 
 **Keine Wiederholung:** Kruste und Schwinden kommen nie zweimal hintereinander, wenn das Wesen etwas anderes kann; dreimal dasselbe ist selten (`WIEDERHOLUNG`).
 
+## Lesbarkeit und Treffergefühl (2026-12-27)
+
+- **Ansage:** je Schlag eine Raute mit Schaden und Art, darunter kurze Warnungen (auch „deine Treffer wirken nur halb“ und „nichts trifft es jetzt, nur Rauch“). Während es zuschlägt, steht dort „Jetzt“ statt „Als Nächstes“.
+- **Auf dem Knopf steht, was dafür oder dagegen spricht** (`zugHinweis` in `fight.ts`): Kruste, geht hindurch, zweimal gleich, Echos davor, Blöße. Was der Hüter nicht lesen kann (Taub, Gesichtsloser), verrät auch der Knopf nicht.
+- **Über den Figuren** steht, was gewirkt hat und was nicht (`Zeichen` mit `gut` und `du`): „Prallt ab“, „Nur halb“, „Blöße!“, „Gegenschlag!“, „Fluch: Klamm“.
+- **Neue Gestalt:** Der Kampf hält kurz an (`wandelPause`, jeder Druck geht weiter) und sagt, was der Wandel bedeutet (`lage.wandel`). Zu zweit entfällt die Pause.
+- **Bewegung:** Der Stock ist schon unterwegs, während der Balken steht; das Wesen holt über die ganze Zeit des Rings aus und stößt beim Einschlag zu. Handys vibrieren kurz bei Wunden und Paraden.
+- **Ergebnis:** zählt auf, wie die Schläge abgewehrt oder verfehlt wurden, und nennt nach einer Niederlage die Regel des Wesens.
+
 ## Zwei weitere Züge und das Wanken
 
 - **Voller Schwung** (Taste 2, `KAMPF.schwung`): kostet 3 Sammlung, macht 6/8/11 Schaden, bricht Krusten, lässt das Wesen wanken. Die Marke läuft schneller. Damit hat Sammlung auch ohne Fläschchen einen Zweck.
