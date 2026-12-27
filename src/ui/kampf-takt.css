@@ -45,3 +45,4 @@
 .kampf button.primary .hinweis,.kampf button.primary .small {color:#f6dcc4}
 .kampf button.primary .hinweis {color:#ffe08a}
 .potion-action .hinweis {grid-column:2}
+.kampf .fight-result .regel-rat {max-width:46ch;margin:0}

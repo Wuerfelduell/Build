@@ -146,6 +146,8 @@ export type Lage = {
   tasche: readonly number[];
   /** Its last two moves, so it doesn't repeat itself. */
   zuege: Behaviour[];
+  /** The last change of form as the fight window tells it: what it looked like, and what it means. */
+  wandel?: { readonly text: string; readonly folge: string };
   /** Two keepers: this one is pulling the other up this round. */
   hilft?: boolean;
 };
@@ -720,10 +722,13 @@ function enterPhase(f: Fight, i: number) {
   f.lage.offen = false;
   f.lage.zahl = 0;
   if (eigenOf(c) === "pegel" || eigenOf(c) === "grab") f.lage.zahl = alt;
-  sagAllen(f, fill(def.text || "{Name} verändert sich.", c), "danger");
+  const text = fill(def.text || "{Name} verändert sich.", c);
+  sagAllen(f, text, "danger");
+  const folge = (t: string) => { for (const x of f.mit ? [f, f.mit] : [f]) x.lage.wandel = { text, folge: t }; };
   let shift = def.shift;
+  folge("");
   if (shift === "none") return;
-  if (c.status.anchor) { sagAllen(f, `${cap(c.name)} zerrt an sich selbst, aber es bleibt, was es war.`, "you"); return; }
+  if (c.status.anchor) { folge("Dein Trank hält es fest: Es bleibt, was es war."); sagAllen(f, `${cap(c.name)} zerrt an sich selbst, aber es bleibt, was es war.`, "you"); return; }
   if (shift === "mimic") {
     if (f.keeper.K.some((v) => v !== 0)) { c.C = c.C.map((v, a) => Math.max(-9, Math.min(9, v + (f.keeper.K[a] ?? 0)))); }
     else shift = "grow";
@@ -733,6 +738,7 @@ function enterPhase(f: Fight, i: number) {
     if (free.length) { const a = f.rng.pick(free); c.C[a] = f.rng.pick([1, -1]) * (KAMPF.wakeBase + f.ring); }
     else shift = "grow";
   }
+  folge(shift === "flip" ? "Die stärkste Seite hat sich umgekehrt: Was ihr eben schadete, nährt sie jetzt." : shift === "wake" ? `Etwas Neues ist in ${wem(c.name)} erwacht.` : shift === "mimic" ? `${cap(c.name)} hat angenommen, was du getrunken hast.` : `Alles an ${wem(c.name)} ist stärker geworden.`);
   if (shift === "flip") { const a = strongestAxis(c.C); if (a >= 0) c.C[a] = -c.C[a]!; }
   if (shift === "grow") c.C = c.C.map((v) => (v ? Math.sign(v) * Math.min(9, Math.abs(v) + 1) : 0));
   sagAllen(f, `${cap(tells(f.world, f.ring, c.C).join(", "))}.`, "info");
@@ -1142,8 +1148,9 @@ export function enemyResolve(f: Fight, a: Attack, d: Defense): void {
   // Keeper defence (18.5): neutral K takes the hit ×1; shared sign absorbs; opposed sign doubles.
   const voll = a.axis < 0 || a.axis === w.fog.axis ? a.dmg : Math.max(0, net);
   const taken = f.lage.gewappnet && voll > 0 ? Math.max(1, Math.floor(voll * KAMPF.wappnen.wunde)) : voll; // as in blowPreview
+  const vorher = k.hp;
   k.hp = Math.max(0, Math.min(k.hpMax, k.hp - taken));
-  f.stats.taken += Math.max(0, taken);
+  f.stats.taken += Math.max(0, vorher - k.hp);
   if (taken > 0) f.turn.hit = true;
   if (a.kind !== "echo") f.turn.zuletzt = taken > 0;
   const heavy = a.kind === "heavy" ? " mit aller Kraft" : "";
@@ -1262,7 +1269,7 @@ export function endRound(f: Fight): void {
   }
   for (const x of stehen) {
     const k = x.keeper;
-    if (k.hp > 0 && k.curses.faeule) { k.hp = Math.max(0, k.hp - KAMPF.faeuleDmg); x.stats.taken += KAMPF.faeuleDmg; say(x, `Die Fäule frisst an dir (${KAMPF.faeuleDmg}).`, "foe"); if (k.hp <= 0) { faellt(x); if (f.outcome) return; } }
+    if (k.hp > 0 && k.curses.faeule) { k.hp = Math.max(0, k.hp - KAMPF.faeuleDmg); x.stats.taken += KAMPF.faeuleDmg; say(x, `Die Fäule frisst an dir (${KAMPF.faeuleDmg}).`, "foe"); x.zeichen.push({ art: "eigen", text: "Fäule", du: true }); if (k.hp <= 0) { faellt(x); if (f.outcome) return; } }
     for (const key of Object.keys(k.curses) as Curse[]) if (k.curses[key] && --k.curses[key]! <= 0) { delete k.curses[key]; say(x, `${CURSE_TEXT[key].name} lässt nach.`); }
     if (k.guard) k.guard--;
   }

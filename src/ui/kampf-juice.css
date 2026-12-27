@@ -1,6 +1,6 @@
 /* Hit feedback in the fight (kampf.ts): jolts, flashes and floating numbers. Looks only. */
 .kampf {animation: kampf-auf .45s ease-out}
-.kampf .kbox {animation: kbox-auf .4s cubic-bezier(.2,1.4,.4,1)}
+.kbox.geht-auf {animation: kbox-auf .4s cubic-bezier(.2,1.4,.4,1)}
 @keyframes kampf-auf {from {opacity:0; backdrop-filter:blur(6px)} to {opacity:1}}
 @keyframes kbox-auf {from {transform:scale(.92); opacity:0} to {transform:none; opacity:1}}
 
@@ -26,10 +26,9 @@
   60% {transform:translate(-4px,2px)}
   80% {transform:translate(2px,-1px)}
 }
-.kbox.genau {animation: genau .45s ease-out}
-@keyframes genau {0% {filter:brightness(1.35) drop-shadow(0 0 14px #d9c56a)} 100% {filter:none}}
 .kampf::after {content:""; position:fixed; inset:0; pointer-events:none; opacity:0; background:radial-gradient(ellipse, transparent 40%, rgba(150,20,20,.65))}
 .kampf.rot::after {animation: rot .6s ease-out}
+.kampf.gold::after {animation: rot .45s ease-out; background:radial-gradient(ellipse, transparent 45%, rgba(230,190,90,.5))}
 @keyframes rot {0% {opacity:1} 100% {opacity:0}}
 
 .kampf-zahl {position:fixed; z-index:40; pointer-events:none; transform:translate(-50%,0); font-weight:bold; font-size:1.5rem;
@@ -44,7 +43,7 @@
   100% {opacity:0; transform:translate(-50%,-46px)}
 }
 @media (prefers-reduced-motion: reduce) {
-  .kampf,.kampf .kbox,.kbox.wackeln,.kampf-bild.zuck {animation:none}
+  .kampf,.kbox.geht-auf,.kbox.wackeln,.kampf-bild.zuck {animation:none}
 }
 
 /* The creature breathes while it lurks; bosses loom a little larger */
@@ -59,11 +58,37 @@
 .kampf .kbox {position: relative; z-index: 1}
 @media (prefers-reduced-motion: reduce) {.creature-sign .kampf-bild, .kampf::before {animation: none}}
 
-/* The creature lunges when it attacks (heavy blows wind up first) */
-.kampf-bild.ansturm {animation: ansturm .45s ease-in-out}
-.kampf-bild.ansturm-schwer {animation: ansturm-schwer .8s ease-in-out}
-@keyframes ansturm {0%,100% {transform:none} 40% {transform:translateX(14px) scale(1.12)} 60% {transform:translateX(10px) scale(1.08)}}
-@keyframes ansturm-schwer {0%,100% {transform:none; filter:none} 35% {transform:translateX(-8px) scale(.94); filter:brightness(.7)} 60% {transform:translateX(18px) scale(1.2); filter:brightness(1.2) drop-shadow(0 0 6px #e0705f)}}
+/* The creature leans back while its ring closes and lunges at you when the blow lands; you lunge with the stick.
+   --hin: which way the other one stands (phones upright: you stand below it). */
+.kampf {--hin-x:-1;--hin-y:0}
+.creature-sign .kampf-bild.kampf-bild.holt-aus.holt-aus {animation:holt-aus var(--dauer,600ms) ease-out both}
+.creature-sign .kampf-bild.kampf-bild.holt-weit-aus.holt-weit-aus {animation:holt-weit-aus var(--dauer,1100ms) ease-out both}
+.creature-sign .kampf-bild.kampf-bild.stoesst.stoesst {animation:stoesst .24s ease-out}
+.keeper-sign .kampf-bild.stoesst {animation:stoesst-du .36s ease-out}
+.creature-sign .kampf-bild.kampf-bild.tritt-vor.tritt-vor {animation:tritt-vor .9s ease-out}
+@keyframes holt-aus {to {transform:translate(calc(var(--hin-x) * -9px),calc(var(--hin-y) * -6px)) scale(.97)}}
+@keyframes holt-weit-aus {to {transform:translate(calc(var(--hin-x) * -16px),calc(var(--hin-y) * -10px)) scale(1.08);filter:brightness(1.25) drop-shadow(0 0 8px #e0b05f)}}
+@keyframes stoesst {0% {transform:translate(calc(var(--hin-x) * -9px),calc(var(--hin-y) * -6px))} 30% {transform:translate(calc(var(--hin-x) * 34px),calc(var(--hin-y) * 22px)) scale(1.1)} 100% {transform:none}}
+@keyframes stoesst-du {0% {transform:translateX(-4px)} 60% {transform:translate(calc(var(--hin-x) * -26px),calc(var(--hin-y) * -16px))} 100% {transform:none}}
+@keyframes tritt-vor {0% {opacity:0;filter:blur(6px) brightness(.4);transform:scale(.9)} 100% {opacity:1;filter:none;transform:none}}
+@media (max-width:799px) {.kampf {--hin-x:-.3;--hin-y:1}}
+/* What a wound took stays on the bar for a moment */
+.kampf .meter {position:relative}
+.meter .spur {position:absolute;top:0;bottom:0;background:#fff1c8;animation:spur .75s .12s ease-in both;transform-origin:0 50%}
+@keyframes spur {0%,35% {transform:scaleX(1);opacity:1} 100% {transform:scaleX(0);opacity:.7}}
+.concentration span.neu {animation:sammlung .4s cubic-bezier(.2,1.8,.4,1)}
+.concentration span.weg {animation:sammlung-weg .5s ease-out}
+@keyframes sammlung {0% {transform:scale(.2);filter:brightness(2.5)} 60% {transform:scale(1.35)} 100% {transform:none;filter:none}}
+@keyframes sammlung-weg {0% {background:#e0705f;transform:scale(1.2)} 100% {transform:none}}
+/* A boss gives its name, once */
+.boss-name {position:fixed;left:0;right:0;top:0;height:52vh;display:grid;place-items:center;background:linear-gradient(transparent,rgba(5,8,6,.94) 22%,rgba(5,8,6,.94) 78%,transparent);z-index:39;pointer-events:none;font:700 clamp(1.8rem,7vw,4rem)/1.1 var(--pix);color:#f0d8a0;text-shadow:0 4px 0 #000,0 0 30px #000;animation:boss-name 1.7s ease-out forwards}
+@keyframes boss-name {0% {opacity:0;letter-spacing:.35em;filter:blur(5px)} 25%,65% {opacity:1;letter-spacing:.04em;filter:none} 100% {opacity:0}}
+@media (prefers-reduced-motion: reduce) {.boss-name {display:none}}
+/* A new form: read it, then the fight goes on */
+.wandel-blatt {display:grid;align-content:center;justify-items:center;gap:8px;text-align:center;min-height:min(100%,150px);cursor:pointer;animation:pop .3s ease-out}
+.wandel-blatt p {margin:0;max-width:44ch}
+.wandel-blatt .wandel-text {font-size:1.15em}
+.kampf .wandel-blatt .wandel-folge {color:var(--tinte-rot);font-weight:700}
 /* Results pop */
 .timing-result, .defense-result {animation: pop .35s cubic-bezier(.2,1.6,.4,1)}
 .timing-result.perfect {color:#d9c56a; text-shadow:0 0 14px rgba(217,197,106,.6); letter-spacing:.08em}
@@ -86,7 +111,7 @@
 @keyframes ende {from {opacity:0; letter-spacing:.4em; filter:blur(4px)} to {opacity:1; letter-spacing:normal; filter:none}}
 @keyframes ende-dunkel {from {opacity:0; transform:scale(1.2)} to {opacity:1; transform:none}}
 @media (prefers-reduced-motion: reduce) {
-  .kampf-bild.ansturm, .kampf-bild.ansturm-schwer, .ring-core, .kampf .intent.danger, .combatant.you.schwach, .fight-result h2, .timing-result, .defense-result {animation:none}
+  .creature-sign .kampf-bild.kampf-bild.holt-aus.holt-aus, .creature-sign .kampf-bild.kampf-bild.holt-weit-aus.holt-weit-aus, .creature-sign .kampf-bild.kampf-bild.stoesst.stoesst, .creature-sign .kampf-bild.kampf-bild.tritt-vor.tritt-vor, .keeper-sign .kampf-bild.stoesst, .meter .spur, .concentration span, .boss-name, .wandel-blatt, .ring-core, .kampf .intent.danger, .combatant.you.schwach, .fight-result h2, .timing-result, .defense-result {animation:none}
 }
 
 /* Timing bar: a lit groove, a glowing mark with a short trail, the bright middle breathing */
