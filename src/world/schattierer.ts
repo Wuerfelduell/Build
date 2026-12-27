@@ -63,6 +63,9 @@ void main() {
     float m = max(z.r, max(z.g, z.b));
     float s = floor(m * uStufen + .5 + (bayer(p) - .47) * .7) / uStufen;
     c = uGrund + z * (s / max(m, .001));
+    // Where lights pile up they level off instead of burning white walls and snow out (.5 = as drawn, 1. = twice as bright)
+    float h = max(c.r, max(c.g, c.b));
+    if (h > .5) c *= (.5 + .2 * (1. - exp((.5 - h) / .2))) / h;
   }
   gl_FragColor = vec4(c, 1.);
 }`;

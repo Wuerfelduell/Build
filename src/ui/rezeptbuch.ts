@@ -4,10 +4,10 @@ import { maxBatchOf } from "../game/ausbau.ts";
 import { BALANCE } from "../game/balance.ts";
 import { FORM_NAME, matName, type RunState } from "../game/run.ts";
 import { batchBlocker, brewBatch, missingFor, processForRecipe, stationFor, conditionChanges, forgetRecipe, recipeNeeds, renameRecipe, type Recipe } from "../game/rezepte.ts";
-import { button, card, empty, h, heading, row, select } from "./dom.ts";
+import { button, card, empty, h, heading, knopfwahl, row } from "./dom.ts";
 import { uebungZeile } from "./kunst.ts";
 import { mitGratis } from "../game/kunst.ts";
-import { icon } from "./icons.ts";
+import { art, icon } from "./icons.ts";
 import type { View } from "./views.ts";
 
 const stepText = (s: RunState, st: Step) => `${st.dose}× ${matName(s, st.material)}${st.process === "none" ? "" : `, ${PROCESS_LABEL[st.process]}`}`;
@@ -41,10 +41,18 @@ export function kettleScreen(v: View) {
   const s = v.g.s;
   if (!s.recipes.some((r) => r.id === kettle.recipe)) kettle.recipe = s.recipes[0]?.id ?? 0;
   const r = s.recipes.find((x) => x.id === kettle.recipe);
-  const intro = h("p", "dim", `Der Kessel braut ein Rezept aus dem Buch in bis zu ${maxBatchOf(s)} Portionen auf einmal. Alle Portionen werden gleich. Geht es schief, ist der ganze Ansatz verdorben.`);
+  const intro = h("p", "dim", `Braut ein Rezept bis zu ${maxBatchOf(s)}-mal auf einmal. Alle Portionen werden gleich, auch wenn es schiefgeht.`);
   if (!r) return h("section", "stores", heading("Braukessel"), intro, empty("Das Rezeptbuch ist leer. Schreib an der Werkbank ein gelungenes Gebräu auf."));
-  const pick = select("Rezept", "kettle-recipe", s.recipes.map((x) => [String(x.id), x.name]), String(r.id), (val) => { kettle.recipe = Number(val); v.refresh(); });
-  const portions = select("Portionen", "kettle-n", Array.from({ length: maxBatchOf(s) }, (_, i) => [String(i + 1), `${i + 1} ${i ? "Portionen" : "Portion"}`]), String(kettle.n), (val) => { kettle.n = Number(val); v.refresh(); });
+  kettle.n = Math.min(kettle.n, maxBatchOf(s));
+  // Every recipe at once, each saying whether its ingredients are there for the chosen number
+  const pick = h("div", "saat-wahl", ...s.recipes.map((x) => {
+    const da = !batchBlocker(s, x, kettle.n);
+    const b = button("", () => { kettle.recipe = x.id; v.refresh(); }, { cls: "saat" + (x === r ? " an" : ""), key: "kettle-recipe-" + x.id });
+    b.append(art("ves:" + x.vessel, "flask"), h("strong", "", x.name), h("span", "small dim", recipeResult(s, x)), h("span", "small " + (da ? "success" : "dim"), da ? "✓ alles da" : "es fehlt etwas"));
+    b.setAttribute("aria-pressed", String(x === r));
+    return b;
+  }));
+  const portions = knopfwahl("Portionen", "kettle-n", Array.from({ length: maxBatchOf(s) }, (_, i) => [String(i + 1), String(i + 1)]), String(kettle.n), (val) => { kettle.n = Number(val); v.refresh(); });
   const needs = recipeNeeds(s, r, kettle.n);
   const changes = conditionChanges(s, r);
   const why = batchBlocker(s, r, kettle.n);
@@ -52,18 +60,19 @@ export function kettleScreen(v: View) {
     const res = brewBatch(s, r.id, kettle.n);
     if (!res.ok) { v.changed(res.error, "danger"); return; }
     if (res.outcome.backfire) v.changed(`Der Kessel kocht über: ${res.outcome.backfire.text} Der ganze Ansatz ist verdorben.`, "danger");
-    else v.changed(`${res.potions} ${res.potions === 1 ? "Fläschchen" : "Fläschchen"} abgefüllt: ${res.potion?.name ?? ""}.`, "win");
+    else v.changed(`${res.potions} Fläschchen abgefüllt: ${res.potion?.name ?? ""}.`, "win");
   }, { cls: "primary", disabled: !!why || v.g.where !== "werkstatt", key: "kettle-go" });
   go.prepend(icon("flask"));
   return h("section", "stores", heading("Braukessel"), intro,
-    row(pick, portions),
-    recipeCard(v, r),
-    h("h3", "", "Dafür brauchst du"),
-    h("ul", "needs", ...needs.map((x) => h("li", x.have < x.need ? "danger" : "", `${x.name}: ${x.need} (da: ${x.have})${x.have < x.need && x.process !== "none" ? ` · an der Station ${stationFor(x.process)?.name ?? "?"}` : ""}`))),
+    pick,
+    h("h3", "", r.name),
+    h("p", "small dim", recipeHow(s, r)), uebungZeile(s, r),
+    h("div", "row portionen", h("span", "", "Portionen"), portions, go),
+    why ? h("p", "danger", why) : null,
+    h("ul", "needs", ...needs.map((x) => h("li", x.have < x.need ? "danger" : "", `${x.name}: ${x.need} (da: ${x.have})${x.have < x.need && x.process !== "none" ? ` · verarbeiten: ${stationFor(x.process)?.name ?? "?"}` : ""}`))),
     changes.length ? h("p", "notice", "Anders als beim ersten Mal: " + changes.join(" · ") + ". Es kann anders ausgehen.") : null,
     mitGratis(s, r, kettle.n) ? h("p", "success small", `Diesen Ansatz kannst du sicher: ${mitGratis(s, r, kettle.n)} Fläschchen gratis dazu.`) : null,
-    why ? h("p", "danger", why) : null,
-    row(go));
+  );
 }
 
 /** At a processing station: recipes that still lack something made here, with one button each (for the kettle's portion count). */
