@@ -11,6 +11,8 @@ Alles hier hilft nur. Kein Teil davon ist nötig, um zu gewinnen, und nichts dav
 
 ## Ausbau (`src/game/ausbau.ts`)
 
+Am Lehrlingspult hilft jeden Morgen reihum jemand Bestimmtes aus dem Dorf, der Bericht nennt den Namen, und das Vertrauen wächst um `lehrlingVertrauen`.
+
 19 Stücke am Krämerstand, jedes sieht man danach in der Werkstatt oder im Dorf. Mit 3, 7, 12 und 17 Stücken steigt der Rang der Werkstatt, und der Nebel weicht je eine Stufe. Was alle sehen können, macht dem Dorf Mut (`AUSBAU_THEMA`, `docs/GEREDE.md`); am Stand steht dabei, worüber gerade geredet wird. Neue Stücke bekommen einen eigenen freien Platz in `karte.ts`; nichts, was schon steht, rückt.
 
 ## Handgriffe (`src/game/handgriffe.ts`)

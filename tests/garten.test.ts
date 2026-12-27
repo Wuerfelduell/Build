@@ -11,7 +11,7 @@ import {
 } from "../src/game/garten.ts";
 import { HANDGRIFFE, gesamt, kann, ladeWerk, leeresWerk, nachtragen, speichereWerk, zielVon, type HandgriffId } from "../src/game/handgriffe.ts";
 import { lebenMax } from "../src/game/wege.ts";
-import { advance, conditions, day, harvest, newRun, phase, plant, wetterAm, type RunState } from "../src/game/run.ts";
+import { advance, conditions, day, harvest, newRun, phase, plant, wetterAm, type RunState, villagerOf } from "../src/game/run.ts";
 import { MATERIAL_POOL } from "../src/magic/grammar/materials.ts";
 import { SOLID, WEITERE_BEETE, findPath, makeLetzthof, makeWerkstatt, tileAt, T } from "../src/world/karte.ts";
 import { bühneDorf, bühneWerkstatt } from "../src/world/kunst-wahl.ts";
@@ -229,7 +229,10 @@ describe("Ausbau", () => {
     s.ausbau = ["lehrling"]; s.weather = "clear"; s.stock[m] = 3;
     plant(s, 0, m);
     expect(lehrlingAufgabe(s)).toBe("giessen");
-    gartenMorgen(s);
+    // Whoever's turn it is gets named and trusts the keeper a little more
+    const wer = s.villagers[day(s) % s.villagers.length]!, vertrauen = wer.trust;
+    expect(gartenMorgen(s, content)[0]).toContain(villagerOf(content, wer.id)!.name.split(" ")[0]);
+    expect(wer.trust).toBe(vertrauen + G.lehrlingVertrauen);
     expect(s.beds[0]!.guss).toBe(1);
     gartenOf(s).lehrling = "ernten";
     reifes(s, 1);

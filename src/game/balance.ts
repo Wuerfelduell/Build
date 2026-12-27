@@ -82,6 +82,8 @@ export const BALANCE = {
     bestellung: { abTag: 3, frist: 5, pause: 1, menge: 3, mehrAlle: 2, mehrMax: 4, pflanzenGewicht: 3, preis: { common: 2, uncommon: 3, rare: 4 } as Record<"common" | "uncommon" | "rare", number> },
     /** Apprentices: how many ingredients they bring from the sources each morning. */
     lehrlingSammelt: 4,
+    /** And how much more whoever helped trusts the keeper afterwards. */
+    lehrlingVertrauen: 1,
   },
   /** Handgriffe (handgriffe.ts): the lasting part of the General Knowledge. Goals are counted over all runs; then what each one gives. */
   handgriffe: {

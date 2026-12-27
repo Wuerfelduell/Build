@@ -31,7 +31,7 @@ export const AUSBAU: readonly AusbauDef[] = [
   { id: "sanduhr", name: "Große Sanduhr", text: "Mahlen, Einweichen und alles andere Verarbeiten dauert nur halb so lang.", ort: "werkstatt", fromRing: 1, bild: "werk:moebel_sanduhr" },
   { id: "bett", name: "Ein richtiges Bett", text: `Ausgeruht geht es sich anders: draußen ${A.bettLeben} Leben mehr. Abends kannst du hier bis zum Morgen schlafen.`, ort: "werkstatt", fromRing: 1, bild: "werk:moebel_bett" },
   { id: "staender", name: "Laternenständer", text: "Eine Laterne, die flackert, verbraucht beim ersten Mal keine Nacht. Der Ständer zeigt, wie viele brennen.", ort: "werkstatt", fromRing: 1, bild: "werk:laternenstaender_stufe-5" },
-  { id: "lehrling", name: "Lehrlingspult", text: "Reihum hilft jemand aus dem Dorf: gießen, ernten oder sammeln. Du bestimmst am Pult.", ort: "werkstatt", fromRing: 1, bild: "werk:lehrlingspult_arbeitet_01" },
+  { id: "lehrling", name: "Lehrlingspult", text: "Reihum hilft jemand aus dem Dorf: gießen, ernten oder sammeln. Du bestimmst am Pult, und wer hilft, vertraut dir danach mehr.", ort: "werkstatt", fromRing: 1, bild: "werk:lehrlingspult_arbeitet_01" },
   { id: "werkbank3", name: "Aufsatz mit Fächern", text: `Alles in Griffweite. Jedes Gebräu dauert noch einmal ${A.werkbankMinuten} Minuten weniger.`, ort: "werkstatt", fromRing: 2, nach: "werkbank2", bild: "werk:werkbank_stufe-3" },
   { id: "korb", name: "Weidenkorb", text: "Am Brunnen geht das Sammeln doppelt so schnell.", ort: "dorf", fromRing: 0, bild: "werk:moebel_korb" },
   { id: "bank", name: "Bank vor der Tür", text: "Wer sitzen darf, redet mehr: Gespräche bringen etwas mehr Vertrauen.", ort: "dorf", fromRing: 0, bild: "dorf:bank" },
