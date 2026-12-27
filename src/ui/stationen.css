@@ -34,3 +34,23 @@
 
 /* The kettle */
 .portionen {align-items:center}
+
+/* Things in a list: one line each, two or three beside each other where there is room */
+.ding-liste {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(var(--t) * 150)),1fr));gap:0 calc(var(--u) * 8)}
+.ding {display:flex;align-items:center;gap:calc(var(--u) * 3);min-width:0;padding:calc(var(--u) * 1.5) 0;border-bottom:var(--u) dotted rgba(60,40,15,.3)}
+#panel .ding .icon,#panel .ding .icon.pix {width:calc(var(--u) * 20);height:calc(var(--u) * 20);--size:calc(var(--u) * 20);padding:0;border:0;background:none;flex:none}
+.ding-text {flex:1 1 0;min-width:0;line-height:1.2;hyphens:auto;overflow-wrap:break-word}
+.ding-text>* {display:block}
+#panel .ding-text strong {font-weight:600;font-size:calc(var(--t) * 6.5)}
+.ding-knoepfe {display:flex;gap:calc(var(--u) * 1);flex:none}
+#panel .ding-knoepfe button {margin:0}
+.fertig-zeile {display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u) * 2) calc(var(--u) * 6);margin-top:calc(var(--u) * 3)}
+.fertig {display:inline-flex;align-items:center;gap:calc(var(--u) * 2)}
+#panel .fertig .icon,#panel .fertig .icon.pix {width:calc(var(--u) * 16);height:calc(var(--u) * 16);--size:calc(var(--u) * 16);padding:0;border:0;background:none}
+.sammel-kopf {align-items:center;margin-bottom:calc(var(--u) * 3)}
+.bestellung p {margin:calc(var(--u) * 1) 0 0}
+/* A thing to tap: picture on the left, its words under each other */
+#panel button.saat {display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;gap:0 calc(var(--u) * 3);line-height:1.2}
+#panel button.saat>* {grid-column:2;min-width:0;hyphens:auto;overflow-wrap:break-word}
+#panel button.saat>.icon:first-child {grid-column:1;grid-row:1/span 4;align-self:center}
+@media (max-width:799px) {#panel.at-station .fenster-titel {font-size:calc(var(--t) * 9)}}

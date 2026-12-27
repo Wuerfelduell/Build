@@ -12,9 +12,9 @@ import { ausbauTeil, bestellungKarte, handgriffeTeil, samenBild } from "./garten
 import { laternenBlatt } from "../game/geschichte.ts";
 import { blattGefunden } from "./geschichte.ts";
 import { lohnAnliegen } from "../game/folgen.ts";
-import { nachschub, nachschubRest, buyNachschub, INSTRUMENT_FOR, rewardText, wetterMorgen, conditions, sellPotions, sellPrice, seedsForSale, seedPrice, buySeed, askMore, askState, buyInstrument, buyVessel, vesselKauf, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
+import { nachschub, nachschubRest, buyNachschub, INSTRUMENT_FOR, rewardText, wetterMorgen, conditions, phase, sellPotions, sellPrice, seedsForSale, seedPrice, buySeed, askMore, askState, buyInstrument, buyVessel, vesselKauf, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
 import { istNeu, nebensachen } from "../game/einfuehrung.ts";
-import { button, card, details, empty, field, h, heading, row, select } from "./dom.ts";
+import { button, card, details, ding, empty, field, h, heading, row, select } from "./dom.ts";
 import { bildnis } from "./gesicht.ts";
 import { ereignisKarte, ereignisSeite } from "./ereignis.ts";
 import { icon, art, letzthofKey } from "./icons.ts";
@@ -24,9 +24,15 @@ import { hilftSicher } from "../game/leitfaden.ts";
 import { reifeStufe, seiteMit } from "../game/kunst.ts";
 import { NACHSCHUB, plus } from "../game/umstand.ts";
 import { chronikTeil } from "./neue-welt.ts";
-import { bannErkannt, frontFor, kompassText, lampGrund, lampenNoetig, lampenRing, naechteNoetig, nebelOf, ringNaechte, ringName } from "../game/nebel.ts";
+import { bannErkannt, blockiert, frontFor, kompassText, lampGrund, lampenNoetig, lampenRing, naechteNoetig, nebelOf, ringNaechte, ringName } from "../game/nebel.ts";
 import { NEBEL } from "../game/nebel-werte.ts";
 import { channels, potionLabel, potionOptions, potionReading, vesselOptions, type View } from "./views.ts";
+
+/** Buying: the price stands on the button; too poor, and it says how much is missing. */
+function kaufKnopf(s:View["g"]["s"],price:number,action:()=>void,o:{key:string;kredit?:boolean;zu?:boolean}){
+  const fehlt=price-s.coins;
+  return button(o.kredit?"Anschreiben":fehlt>0?`${price} · fehlen ${fehlt}`:`Kaufen · ${price}`,action,{disabled:!!o.zu||fehlt>0&&!o.kredit,key:o.key});
+}
 
 export class Books {
   private choices = new Map<string,string>();
@@ -94,39 +100,50 @@ export class Books {
   }
   /** Well and wayside: gathering, only there. */
   gather(v:View) {
-    const s=v.g.s;
-    const sources=Object.entries(s.sources).map(([m,n])=>card(h("div","item-head",art("mat:"+m,"flask"),h("strong","",matName(s,m)),h("span","dim small",n+" bereit")),button("Sammeln",()=>{const count=gather(s,m);v.changed(count?`${count}× ${matName(s,m)} gesammelt.`:"Hier ist nichts mehr.");},{disabled:!n,key:"gather-"+m})));
+    const s=v.g.s, nebelDa=!!blockiert(s,"brunnen");
+    // One tap on a thing gathers it; what is empty today stands at the end
+    const sources=Object.entries(s.sources).sort((a,b)=>Number(b[1]>0)-Number(a[1]>0)).map(([m,n])=>{
+      const b=button("",()=>{const count=gather(s,m);v.changed(count?`${count}× ${matName(s,m)} gesammelt.`:"Hier ist nichts mehr.");},{disabled:!n||nebelDa,cls:"saat",key:"gather-"+m});
+      b.append(art("mat:"+m,"flask"),h("strong","",matName(s,m)),h("span","dim small",n?n+" bereit":"heute leer"));
+      return b;
+    });
     const n=nebelOrtTeile(v,"brunnen");
-    const ready=Object.entries(s.sources).filter(([,k])=>k>0);
+    const ready=Object.entries(s.sources).filter(([,k])=>k>0),minuten=Math.max(1,Math.round(gatherMinutesOf(s)));
     const all=ready.length>1?button(`Alles sammeln (${ready.length} Sorten, etwa ${Math.max(1,Math.round(ready.length*gatherMinutesOf(s)/60))} Std.)`,()=>{
       const got=ready.map(([m])=>[m,gather(s,m)] as const).filter(([,k])=>k>0);
       v.changed(got.length?"Gesammelt: "+got.map(([m,k])=>`${k}× ${matName(s,m)}`).join(", ")+".":"Hier ist nichts mehr.");
     },{cls:"primary",key:"gather-all"}):null;
-    return h("section","stores",heading("Brunnen und Wegrand"),n.oben,all,sources.length?h("div","item-grid",...sources):empty("Hier wächst gerade nichts."),n.unten);
+    const kopf=ready.length&&!nebelDa?h("div","row sammel-kopf",all,h("span","small dim",`Oder tipp an, was du brauchst: je Sorte etwa ${minuten} Minuten.`)):null;
+    return h("section","stores",heading("Brunnen und Wegrand"),n.oben,kopf,sources.length?h("div","saat-wahl",...sources):empty("Hier wächst gerade nichts."),n.unten);
   }
   /** The shopkeeper's stall: buying, only there. */
   shop(v:View) {
-    const s=v.g.s;
-    const buy=(name:string,description:string,price:number,owned:boolean,action:()=>void,key:string,pic?:Element,kredit=false)=>card(h("div","item-head",pic??null,h("strong","",name),h("span","dim",owned?"✓ Gekauft":price+" Münzen")),h("p","small dim",description),!owned?button(kredit?`Anschreiben lassen (${price-s.coins} Schulden)`:"Kaufen",action,{disabled:s.coins<price&&!kredit,key}):null);
-    const instruments=channels(s).map(ch=>buy(INSTRUMENT_FOR[ch].name,"Zeigt "+CHANNEL_LABEL[ch]+" genau.",INSTRUMENT_FOR[ch].price,s.instruments.includes(ch),()=>{if(buyInstrument(s,ch))v.changed("Neues Instrument: "+INSTRUMENT_FOR[ch].name+". Es steht jetzt auf dem Messtisch.","win");},"instrument-"+ch,art("ins:"+ch,"eye")));
-    const vessels=VESSELS.filter(x=>x.ring<=s.ring&&s.world.vessels.includes(x.id)).map(x=>buy(x.name,"Gefäß für die Werkbank",x.price,s.vessels.includes(x.id),()=>{if(buyVessel(s,x.id))v.changed("Neues Gefäß: "+x.name+"."+(s.coins<0?` Der Krämer schreibt ${-s.coins} an. Was du verdienst, geht zuerst dorthin.`:""),"win");},"buy-"+x.id,art("ves:"+x.id,"flask"),vesselKauf(s,x.id)==="kredit"));
-    const seeds=seedsForSale(s).map(m=>{const pr=seedPrice(s,m.id);return card(h("div","item-head",samenBild(m.id),h("strong","",m.name),h("span","dim",pr+" Münzen")),h("p","small dim",`Hast du: ${s.stock[m.id]??0}. Säen im Garten.`),button("Ein Korn kaufen",()=>{if(buySeed(s,m.id))v.changed(`Saatgut: ${m.name}. Säen kannst du im Garten.`,"info");},{disabled:s.coins<pr,key:"seed-"+m.id}));});
-    const rest=nachschubRest(s),theke=nachschub(s).map(m=>{const pr=NACHSCHUB.preis[m.rarity];return card(h("div","item-head",art("mat:"+m.id,"flask"),h("strong","",m.name),h("span","dim",pr+" Münzen")),h("p","small dim",`Hast du: ${s.stock[m.id]??0}.`),button("Kaufen",()=>{if(buyNachschub(s,m.id))v.changed(`Gekauft: ${m.name}.`,"info");},{disabled:s.coins<pr||rest<1,key:"theke-"+m.id}));});
+    const s=v.g.s, nebelDa=!!blockiert(s,"kraemer");
+    const buy=(name:string,description:string,price:number,action:()=>void,key:string,pic:Element,kredit=false,zu=false)=>ding(pic,name,description+(kredit?` Der Krämer schreibt ${price-Math.max(0,s.coins)} an.`:""),kaufKnopf(s,price,action,{key,kredit,zu:zu||nebelDa}));
+    const instruments=channels(s).filter(ch=>!s.instruments.includes(ch)).map(ch=>buy(INSTRUMENT_FOR[ch].name,"Zeigt "+CHANNEL_LABEL[ch]+" genau.",INSTRUMENT_FOR[ch].price,()=>{if(buyInstrument(s,ch))v.changed("Neues Instrument: "+INSTRUMENT_FOR[ch].name+". Es steht jetzt auf dem Messtisch.","win");},"instrument-"+ch,art("ins:"+ch,"eye")));
+    const vessels=VESSELS.filter(x=>x.ring<=s.ring&&s.world.vessels.includes(x.id)&&!s.vessels.includes(x.id)).map(x=>buy(x.name,"Für die Werkbank.",x.price,()=>{if(buyVessel(s,x.id))v.changed("Neues Gefäß: "+x.name+"."+(s.coins<0?` Der Krämer schreibt ${-s.coins} an. Was du verdienst, geht zuerst dorthin.`:""),"win");},"buy-"+x.id,art("ves:"+x.id,"flask"),vesselKauf(s,x.id)==="kredit"));
+    const seeds=seedsForSale(s).map(m=>buy(m.name,`Du hast ${s.stock[m.id]??0}.`,seedPrice(s,m.id),()=>{if(buySeed(s,m.id))v.changed(`Ein Korn ${m.name} gekauft. Säen kannst du es im Garten.`,"info");},"seed-"+m.id,samenBild(m.id)));
+    const rest=nachschubRest(s),theke=nachschub(s).map(m=>buy(m.name,`Du hast ${s.stock[m.id]??0}.`,NACHSCHUB.preis[m.rarity],()=>{if(buyNachschub(s,m.id))v.changed(`Gekauft: ${m.name}.`,"info");},"theke-"+m.id,art("mat:"+m.id,"flask"),false,rest<1));
+    // What is bought once and for all is no ware any more: one line instead of a card each
+    const schon=(namen:string[])=>namen.length?h("p","small dim","Hast du schon: "+namen.join(", ")+"."):null;
     const n=nebelOrtTeile(v,"kraemer");
     // Selling: the Krämer takes bottles off the shelf. Träge ones (no sign) first, all of them in one go.
     const plain=s.potions.filter(p=>!p.sign);
     const sell=(ids:number[],what:string)=>{const coins=sellPotions(s,ids);v.changed(coins?`${what} verkauft: +${coins} ${coins===1?"Münze":"Münzen"}.`:"Der Krämer winkt ab.",coins?"info":"danger");};
     const sales=s.potions.length?h("div","",
-      plain.length?row(button(`Alle ohne Zeichen verkaufen (${plain.length}× · +${plain.reduce((n,p)=>n+sellPrice(p,s),0)})`,()=>sell(plain.map(p=>p.id),plain.length===1?"Ein Fläschchen":plain.length+" Fläschchen"),{key:"sell-plain"})):null,
-      h("details","sell-list",h("summary","small","Einzeln verkaufen ("+s.potions.length+")"),
-        h("div","item-grid",...s.potions.map(p=>card(h("div","item-head",art("ves:"+p.exp.vessel,"flask"),h("strong","",p.name),h("span","dim small",p.sign?"„"+p.sign+"“":"ohne Zeichen")),button(`Verkaufen · +${sellPrice(p,s)}`,()=>sell([p.id],p.name),{cls:"quiet small",key:"sell-"+p.id}))))))
+      plain.length?row(button(`Alle ohne Zeichen verkaufen (${plain.length}× · +${plain.reduce((n,p)=>n+sellPrice(p,s),0)})`,()=>sell(plain.map(p=>p.id),plain.length===1?"Ein Fläschchen":plain.length+" Fläschchen"),{key:"sell-plain",disabled:nebelDa})):null,
+      h("div","ding-liste",...s.potions.map(p=>ding(art("ves:"+p.exp.vessel,"flask"),p.name,potionReading(s,p),button(`+${sellPrice(p,s)} Münzen`,()=>sell([p.id],p.name),{key:"sell-"+p.id,title:p.name+" verkaufen",disabled:nebelDa})))))
       :empty("Du trägst keine Fläschchen, die du verkaufen könntest.");
     const offen=this.choices.get("laden")??"waren", bauen=AUSBAU.filter(a=>!hatAusbau(s,a.id)&&angeboten(s,a)&&s.coins>=priceOf(a.id,s)).length;
     const reiter=h("nav","subtabs laden-reiter",...([["waren","Waren"],["ausbau","Ausbau"+(bauen?` (${bauen})`:"")],["verkaufen","Verkaufen"]] as const).map(([id,name])=>{const x=button(name,()=>{this.choices.set("laden",id);v.refresh();},{key:"laden-"+id});if(id===offen)x.classList.add("on");x.setAttribute("aria-pressed",String(id===offen));return x;}));
-    const kopf=[heading("Krämerstand · "+s.coins+" Münzen"),n.oben,reiter];
+    const kopf=[heading("Krämer · "+s.coins+(s.coins===1?" Münze":" Münzen")),n.oben,reiter];
     if(offen==="ausbau")return h("section","stores",...kopf,...ausbauTeil(v),n.unten);
     if(offen==="verkaufen")return h("section","stores",...kopf,h("h3","","Fläschchen verkaufen"),sales,n.unten);
-    return h("section","stores",...kopf,bestellungKarte(v),h("h3","","Instrumente"),h("div","item-grid",...instruments),h("h3","","Gefäße"),h("div","item-grid",...vessels),h("h3","","Saatgut"),seeds.length?h("div","item-grid",...seeds):empty("Noch kein Saatgut."),...(theke.length?[h("h3","","Unter der Theke"),h("p","small dim",`Was sonst am Brunnen und am Wegrand liegt. Heute gibt er dir noch ${rest} von ${NACHSCHUB.proTag}.`),h("div","item-grid",...theke)]:[]),n.unten);
+    return h("section","stores",...kopf,bestellungKarte(v),
+      h("h3","","Saatgut"),seeds.length?h("div","ding-liste",...seeds):empty("Noch kein Saatgut."),
+      h("h3","","Instrumente"),instruments.length?h("div","ding-liste",...instruments):null,schon(s.instruments.map(ch=>INSTRUMENT_FOR[ch].name)),
+      h("h3","","Gefäße"),vessels.length?h("div","ding-liste",...vessels):null,schon(s.vessels.map(id=>VESSELS.find(x=>x.id===id)?.name??id)),
+      ...(theke.length?[h("h3","","Unter der Theke"),h("p","small dim",rest>0?`Was sonst am Brunnen und am Wegrand liegt. Heute gibt er dir noch ${rest} von ${NACHSCHUB.proTag}.`:"Mehr gibt er dir heute nicht. Komm morgen wieder."),h("div","ding-liste",...theke)]:[]),n.unten);
   }
   /** A processing station: turn raw ingredients into processed ones (verarbeiten.ts). Only at that station. */
   processing(v:View, id:StationId) {
@@ -136,13 +153,17 @@ export class Books {
     const raw=Object.entries(s.stock).filter(([,n])=>n>0).sort((a,b)=>Number(braucht(b[0]))-Number(braucht(a[0])));
     const done=Object.entries(s.processed).filter(([k,n])=>n>0&&unkey(k).process===proc);
     const run=(m:string,n:number)=>{const r=processMaterial(s,m,proc,n);v.changed(r.text,r.ok?"info":"danger");};
-    const cards=raw.map(([m,n])=>card(h("div","item-head",art("mat:"+m,"flask"),h("strong","",matName(s,m)),h("span","dim small",n+" roh")),braucht(m)?h("p","small hilft","Das will der Zettel an der Werkbank."):null,
-      row(button("1×",()=>run(m,1),{disabled:n<1,cls:braucht(m)?"primary":"",key:"proc1-"+m}),button("3×",()=>run(m,3),{disabled:n<3,key:"proc3-"+m}))));
-    const pending=proc==="bury"?s.pending.map(p=>h("span","chip",art("mat:"+p.material,"flask"),`${p.n}× ${matName(s,p.material)} (morgen früh)`)):[];
-    return h("section","stores",heading(st.name),h("p","dim",st.hint[0]!.toUpperCase()+st.hint.slice(1)+". Das Ergebnis kommt ins Inventar, die Werkbank nimmt es als eigenen Schritt."),
-      h("h3","","Fertig ("+PROCESS_LABEL[proc]+")"),done.length||pending.length?h("div","stock-list",...done.map(([k,n])=>h("span","chip",art("mat:"+unkey(k).material,"flask"),matName(s,unkey(k).material)+" ×"+n)),...pending):empty("Noch nichts."),
+    // Buried things rest until dawn, moonlight only shines at night: say so before the first click
+    const zu=proc==="moonlight"&&phase(s)!=="night";
+    const cards=raw.map(([m,n])=>ding(art("mat:"+m,"flask"),matName(s,m),braucht(m)?h("span","small hilft",`${n} da. Das will der Zettel an der Werkbank.`):`${n} da`,
+      button("1×",()=>run(m,1),{disabled:zu||n<1,cls:braucht(m)?"primary":"",key:"proc1-"+m}),button("3×",()=>run(m,3),{disabled:zu||n<3,key:"proc3-"+m})));
+    const pending=proc==="bury"?s.pending.map(p=>h("span","fertig",art("mat:"+p.material,"flask"),`${p.n}× ${matName(s,p.material)} (morgen früh)`)):[];
+    const was:Record<string,string>={grind:"Mahlt",burn:"Verbrennt",steep:"Weicht ein",distil:"Destilliert",freeze:"Gefriert",bury:"Vergräbt",moonlight:"Legt ins Mondlicht"};
+    return h("section","stores",heading(st.name),
+      zu?h("p","notice","Mondlicht gibt es nur nachts. Komm nach der Dämmerung wieder."):h("p","dim",`${was[proc]}, was du antippst${proc==="bury"?". Morgen früh ist es fertig":""}. An der Werkbank liegt es dann als eigene Zutat.`),
+      done.length||pending.length?h("div","fertig-zeile",h("span","small dim",`Schon ${PROCESS_LABEL[proc]}:`),...done.map(([k,n])=>h("span","fertig",art("mat:"+unkey(k).material,"flask"),matName(s,unkey(k).material)+" ×"+n)),...pending):null,
       forRecipes(v,proc),
-      h("h3","","Roh im Vorrat"),cards.length?h("div","item-grid",...cards):empty("Keine rohen Zutaten."));
+      h("h3","","Zutaten"),cards.length?h("div","ding-liste",...cards):empty("Du hast keine rohen Zutaten."));
   }
   /** Measuring table: the instruments you own and what they show. */
   measure(v:View) {

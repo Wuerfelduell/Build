@@ -515,11 +515,10 @@ export function dorf(p: Page) {
       await expect(dialog(p)).toContainText("Morgen von Tag " + tag);
       await weiter(p, "Weiter");
     },
-    kaufen: (name: string) => karte(name).getByRole("button", { name: "Ein Korn kaufen" }).click(),
+    kaufen: (name: string) => karte(name).getByRole("button", { name: /^Kaufen/ }).click(),
     async verkaufen() {
       await taste("Verkaufen").click();
-      await fenster.getByText(/^Einzeln verkaufen/).click();
-      await taste(/^Verkaufen ·/).click();
+      await fenster.getByRole("button", { name: /verkaufen$/ }).first().click();
       await expect(fenster.getByText(/^Du trägst keine Fläschchen/)).toBeVisible();
     },
     mahlen: (name: string) => karte(name).getByRole("button", { name: "1×", exact: true }).click(),

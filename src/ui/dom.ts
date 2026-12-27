@@ -48,6 +48,9 @@ export function field(label: string, el: HTMLElement) { return h("label", "field
 export const heading = (title: string, note?: string) => h("header", "section-head", h("h2", "", title), note ? h("p", "dim", note) : null);
 export const empty = (text: string) => h("p", "empty", text);
 export const card = (...children: Child[]) => h("article", "card", ...children);
+/** One thing on one line: its picture, its name with a word below, and what can be done with it on the right. */
+export const ding = (bild: Element, name: string, wort: string | HTMLElement, ...knoepfe: Child[]) =>
+  h("article", "ding", bild, h("div", "ding-text", h("strong", "", name), typeof wort === "string" ? h("span", "small dim", wort) : wort), h("div", "ding-knoepfe", ...knoepfe));
 export const row = (...children: Child[]) => h("div", "row", ...children);
 export function details(title: string, children: Node[]) {
   return h("details", "archive", h("summary", "", title), ...children);

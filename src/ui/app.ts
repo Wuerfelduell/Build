@@ -230,7 +230,7 @@ export class App {
     else if(switched){this.body.scrollTop=0;this.nav.querySelector<HTMLButtonElement>('[data-tab="'+tab+'"]')?.focus({preventScroll:true});}
   }
   /** At a station the main action (the red seal) has the focus: E opens the place, Enter does what one came for. */
-  private hauptknopf(){return this.station?.id==="haus"?null:[...this.body.querySelectorAll<HTMLButtonElement>("button.primary:enabled")].find(b=>b.offsetParent)??null;}
+  private hauptknopf(){return this.station?.id==="haus"||matchMedia("(pointer:coarse)").matches?null:[...this.body.querySelectorAll<HTMLButtonElement>("button.primary:enabled")].find(b=>b.offsetParent)??null;}
   /** A station in the world was used (docs/STATIONEN.md). The HTML UI still maps it to a tab; UI-2 gives each its own screen. */
   openStation(id:StationId, at:{x:number;y:number;index?:number}){
     this.station={id,index:at.index,x:at.x,y:at.y};

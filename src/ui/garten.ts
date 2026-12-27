@@ -11,7 +11,7 @@ import { HANDGRIFFE, gesamt, ladeWerk, zielVon } from "../game/handgriffe.ts";
 import { blockiert } from "../game/nebel.ts";
 import { day, matName, plant, type Bed, type RunState } from "../game/run.ts";
 import { bluetenBild } from "../world/bluete.ts";
-import { button, card, empty, h, heading, meter, row } from "./dom.ts";
+import { button, card, ding, empty, h, heading, meter, row } from "./dom.ts";
 import { art, letzthofKey } from "./icons.ts";
 import { nebelOrtTeile } from "./nebel-ort.ts";
 import type { View } from "./views.ts";
@@ -107,10 +107,10 @@ export function kompostSeite(v: View): HTMLElement {
   const da = s.world.materials.filter((m) => (s.stock[m.id] ?? 0) > 0);
   const wirf = (id: string, n: number) => { if (kompostiere(s, id, n)) v.changed(`${n}× ${matName(s, id)} auf den Haufen geworfen.`, "info"); };
   return h("section", "stores", heading("Komposthaufen"),
-    card(h("p", "", g.erde ? `${g.erde} Eimer dunkle Erde stehen bereit. Einarbeiten kannst du sie am Beet.` : "Noch keine dunkle Erde fertig."),
-      h("p", "small dim", `Auf dem Haufen: ${g.haufen}. Aus je ${je} Dingen wird über Nacht ein Eimer Erde.`)),
-    h("h3", "", "Hinaufwerfen"), da.length ? h("div", "item-grid", ...da.map((m) => { const n = s.stock[m.id]!; return card(h("div", "item-head", art("mat:" + m.id, "flask"), h("strong", "", m.name), h("span", "dim small", `×${n}`)),
-      row(button("1×", () => wirf(m.id, 1), { key: "k1-" + m.id }), button(`${je}×`, () => wirf(m.id, je), { disabled: n < je, key: "k2-" + m.id }), button("Bis auf 3", () => wirf(m.id, n - 3), { disabled: n <= 3, key: "k3-" + m.id }))); })) : empty("Du hast nichts übrig."));
+    h("p", "", g.erde ? `${g.erde} Eimer dunkle Erde stehen bereit. Einarbeiten kannst du sie am Beet.` : "Noch keine dunkle Erde fertig."),
+    h("p", "small dim", `Auf dem Haufen: ${g.haufen}. Aus je ${je} Dingen wird über Nacht ein Eimer Erde.`),
+    h("h3", "", "Hinaufwerfen"), da.length ? h("div", "ding-liste", ...da.map((m) => { const n = s.stock[m.id]!, k = Math.min(n, je); return ding(art("mat:" + m.id, "flask"), m.name, `${n} da`,
+      button(`${k}×`, () => wirf(m.id, k), { key: "k1-" + m.id }), button("bis auf 3", () => wirf(m.id, n - 3), { disabled: n <= 3, key: "k3-" + m.id, title: "Alles hinauf, drei bleiben dir" })); })) : empty("Du hast nichts übrig."));
 }
 
 // ---------- Fog blossoms ----------
@@ -147,9 +147,8 @@ export function bestellungKarte(v: View): HTMLElement | null {
   const s = v.g.s, b = gartenOf(s).bestellung;
   if (!b) return null;
   const habe = s.stock[b.material] ?? 0, left = b.bis - day(s);
-  const node = card(h("div", "item-head", art("mat:" + b.material, "sprout"), h("strong", "", `${b.n}× ${matName(s, b.material)}`), h("span", "dim", `${b.lohn} Münzen`)),
-    h("p", "erzaehlt", b.text), meter(Math.min(habe, b.n), b.n, "erde", `${habe} von ${b.n}`),
-    h("p", "small dim", `Du hast ${habe}. ${left > 0 ? `Noch ${left} ${left === 1 ? "Tag" : "Tage"}.` : "Heute ist der letzte Tag."} Wer nicht liefert, verliert nichts.`),
+  const node = ding(art("mat:" + b.material, "sprout"), `${b.n}× ${matName(s, b.material)} für ${b.lohn} Münzen`,
+    h("div", "", h("p", "erzaehlt", b.text), h("p", "small dim", `Du hast ${habe} von ${b.n}. ${left > 0 ? `Noch ${left} ${left === 1 ? "Tag" : "Tage"}.` : "Heute ist der letzte Tag."} Wer nicht liefert, verliert nichts.`)),
     button("Liefern", () => { const r = liefereBestellung(s); if (r) v.changed(`Der Krämer zählt nach und nickt: +${r.lohn} Münzen.`, "win"); }, { disabled: habe < b.n || !!blockiert(s, "kraemer"), cls: "primary", key: "bestellung" }));
   node.classList.add("bestellung");
   return h("div", "", h("h3", "", "Bestellung"), node);
