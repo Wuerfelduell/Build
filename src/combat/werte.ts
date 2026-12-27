@@ -4,7 +4,9 @@
 /** ± milliseconds around the impact for a parry (narrow) and a dodge (wide). From Nebelakten. */
 export const WINDOW = { parry: 80, dodge: 140 };
 /** Attack timing bar: duration in ms, perfect and good half-widths as a share of the bar. From Nebelakten. */
-export const QTE = { dur: 950, perfect: 0.045, good: 0.13, centerMin: 0.55, centerSpan: 0.3, meister: 0.2 };
+export const QTE = { dur: 950, perfect: 0.045, good: 0.13, centerMin: 0.55, centerSpan: 0.3, meister: 0.2,
+  /** Presses in this first share of the bar are ignored (the key that opened it, struck twice); ms the stopped bar stays in view. */
+  erst: 0.15, halt: 260 };
 /** Meistertreffer (Nebelakten MEISTER_WINDOW): a tiny red core in the middle of the gold, QTE.meister of its width. */
 export const GRADE_MULT = { meister: 1.6, perfect: 1.3, good: 1, miss: 0.4 } as const;
 export type Grade = keyof typeof GRADE_MULT;
@@ -23,6 +25,12 @@ export const KAMPF = {
   telegraph: [900, 600] as const,
   /** Presses earlier than this before an impact don't count yet (Nebelakten EARLY_LIMIT). */
   earlyLimit: 450,
+  /** A press within this many ms after a blow landed unanswered was meant for it ("Zu spät") and does not spoil the next one. */
+  nachDruck: 220,
+  /** Two presses closer together than this are one (ms). */
+  prellen: 90,
+  /** Outside the window by less than this counts as "knapp" in what the fight tells you (ms). */
+  knapp: 60,
   /** Bosses in their last form sometimes add one more blow to an ordinary attack (Nebelakten FOLLOWUP_CHANCE). */
   followupChance: 0.3,
   /** Every blow of a round parried: a full counter-strike (Nebelakten RIPOSTE_MULT). */

@@ -4,6 +4,7 @@
 // the plain game, so a run without Umstand and Prüfung plays exactly as BALANCE and NEBEL say.
 import type { Weather } from "../magic/index.ts";
 import { BALANCE } from "./balance.ts";
+import type { ThemaId } from "./gerede-werte.ts";
 import type { RunState } from "./run.ts";
 
 /** What an Umstand or a Prüfung can change. Everything adds up; what is missing counts 0. */
@@ -33,6 +34,7 @@ export type ZielArt = "ernten" | "laternen" | "blueten" | "anliegen" | "gesetze"
 export type Umstand = {
   readonly id: string; readonly name: string; readonly text: string; readonly gut: string; readonly schwer: string; readonly bild: string;
   readonly wirkung: Wirkung; /** Weather is drawn from this list instead of the usual one. */ readonly wetter?: readonly Weather[];
+  /** What the village begins to talk about first (gerede.ts). */ readonly gerede: { readonly t: ThemaId; readonly seite: 1 | -1 };
   readonly ziel: { readonly art: ZielArt; readonly n: number; readonly was: string; /** Only until this day. */ readonly bis?: number };
   /** Not together with these. */ readonly nichtMit?: readonly string[];
 };
@@ -40,40 +42,40 @@ export type Umstand = {
 export const UMSTAENDE: readonly Umstand[] = [
   { id: "regenzeit", name: "Regenzeit", bild: "wetter:rain", text: "Es regnet seit Wochen. Die Dächer haben aufgehört, sich zu wehren.",
     gut: "Der Regen gießt für dich, jede Ernte bringt 1 mehr.", schwer: "Klare Tage sind selten: Was nur bei gutem Wetter gilt, siehst du kaum.",
-    wetter: ["rain", "rain", "rain", "rain", "storm", "storm", "mist", "clear"], wirkung: { ernte: 1 }, ziel: { art: "ernten", n: 12, was: "Ernten" }, nichtMit: ["frostjahr"] },
+    wetter: ["rain", "rain", "rain", "rain", "storm", "storm", "mist", "clear"], wirkung: { ernte: 1 }, gerede: { t: "brunnen", seite: -1 }, ziel: { art: "ernten", n: 12, was: "Ernten" }, nichtMit: ["frostjahr"] },
   { id: "frostjahr", name: "Das lange Frostjahr", bild: "wetter:frost", text: "Der Winter ist gekommen und hat sich hingesetzt.",
     gut: "In der Kälte brennt jede Laterne eine Nacht länger.", schwer: "Im Garten braucht alles einen Tag mehr.",
-    wetter: ["frost", "frost", "frost", "frost", "frost", "clear", "storm", "mist"], wirkung: { laternenNaechte: 1, wachstum: 1 }, ziel: { art: "laternen", n: 16, was: "Laternen angezündet" }, nichtMit: ["regenzeit"] },
+    wetter: ["frost", "frost", "frost", "frost", "frost", "clear", "storm", "mist"], wirkung: { laternenNaechte: 1, wachstum: 1 }, gerede: { t: "laternen", seite: 1 }, ziel: { art: "laternen", n: 16, was: "Laternen angezündet" }, nichtMit: ["regenzeit"] },
   { id: "garten", name: "Das überwucherte Dorf", bild: "ui:garten", text: "Niemand hat die Beete gepflegt. Die Beete haben sich selbst gepflegt.",
     gut: "Alle sechs Beete sind von Anfang an da, dazu 2 mehr von jeder Saat.", schwer: "Am Brunnen wächst jeden Morgen nur halb so viel nach.",
-    wirkung: { beete: 3, saat: 2, quelleNach: -1, quelleMax: -2 }, ziel: { art: "blueten", n: 4, was: "Nebelblüten" } },
+    wirkung: { beete: 3, saat: 2, quelleNach: -1, quelleMax: -2 }, gerede: { t: "beete", seite: -1 }, ziel: { art: "blueten", n: 4, was: "Nebelblüten" } },
   { id: "tueren", name: "Viele Türen", bild: "ui:anliegen", text: "Es hat sich herumgesprochen, dass in der Werkstatt wieder Licht brennt.",
     gut: "Jeden Morgen klopft jemand mehr, bis zu sechs Anliegen warten zugleich.", schwer: "Wer viel fragt, zahlt wenig: ein Viertel weniger Münzen.",
-    wirkung: { anliegenProTag: 1, maxOffen: 2, anliegenStart: 1, lohn: -0.25 }, ziel: { art: "anliegen", n: 18, was: "Anliegen gelöst" }, nichtMit: ["stille"] },
+    wirkung: { anliegenProTag: 1, maxOffen: 2, anliegenStart: 1, lohn: -0.25 }, gerede: { t: "flaschen", seite: 1 }, ziel: { art: "anliegen", n: 18, was: "Anliegen gelöst" }, nichtMit: ["stille"] },
   { id: "stille", name: "Niemand klopft", bild: "book:notizbuch", text: "Die Leute sehen das Licht und gehen schneller.",
     gut: "Zeit zum Denken: Jedes Gesetz im Kodex bringt 6 Münzen mehr und drängt den Nebel eine Stufe weiter.", schwer: "Nur jeden zweiten Morgen kommt ein Anliegen, höchstens zwei zugleich.",
-    wirkung: { anliegenPause: 1, maxOffen: -2, gesetzMuenzen: 6, gesetzNebel: 1 }, ziel: { art: "gesetze", n: 6, was: "Gesetze im Kodex" }, nichtMit: ["tueren"] },
+    wirkung: { anliegenPause: 1, maxOffen: -2, gesetzMuenzen: 6, gesetzNebel: 1 }, gerede: { t: "meister", seite: -1 }, ziel: { art: "gesetze", n: 6, was: "Gesetze im Kodex" }, nichtMit: ["tueren"] },
   { id: "unruhe", name: "Unruhiger Nebel", bild: "nebel:dense", text: "Er schläft nicht mehr. Er steht am Zaun und probiert die Latten.",
     gut: "Jede vertriebene Nebelzunge bringt 5 Münzen und drängt den Nebel eine Stufe zurück.", schwer: "Fast jede Nacht legt sich eine Zunge auf einen Ort im Dorf.",
-    wirkung: { zungen: 0.6, zungeNebel: 1, zungeMuenzen: 5 }, ziel: { art: "zungen", n: 5, was: "Nebelzungen vertrieben" } },
+    wirkung: { zungen: 0.6, zungeNebel: 1, zungeMuenzen: 5 }, gerede: { t: "laternen", seite: -1 }, ziel: { art: "zungen", n: 5, was: "Nebelzungen vertrieben" } },
   { id: "kontor", name: "Das Kontor", bild: "coin:beutel", text: "Der Krämer hat einen Abnehmer gefunden. Er sagt nicht, wen.",
     gut: "Der Krämer zahlt für jedes Fläschchen 2 Münzen mehr, Saat kostet eine weniger.", schwer: "Die Leute sind arm: Anliegen bringen nur halb so viele Münzen.",
-    wirkung: { verkauf: 2, saatPreis: -1, lohn: -0.5 }, ziel: { art: "verkauft", n: 20, was: "Fläschchen verkauft" } },
+    wirkung: { verkauf: 2, saatPreis: -1, lohn: -0.5 }, gerede: { t: "kraemer", seite: 1 }, ziel: { art: "verkauft", n: 20, was: "Fläschchen verkauft" } },
   { id: "belagerung", name: "Belagerung", bild: "nebel:crushing", text: "Du kommst spät. Das äußerste Haus ist schon leer.",
     gut: "Die Laterne des Meisters brennt 2 Nächte länger, und im Kasten liegen 15 Münzen.", schwer: "Der Nebel steht am ersten Tag schon 2 Stufen näher.",
-    wirkung: { nebelStart: 2, meisterNaechte: 2, muenzen: 15 }, ziel: { art: "klar", n: 1, was: "Nebel auf 0 gedrängt, spätestens an Tag 7", bis: 7 } },
+    wirkung: { nebelStart: 2, meisterNaechte: 2, muenzen: 15 }, gerede: { t: "zuviel", seite: -1 }, ziel: { art: "klar", n: 1, was: "Nebel auf 0 gedrängt, spätestens an Tag 7", bis: 7 } },
   { id: "haende", name: "Fliegende Hände", bild: "item:zunder", text: "Du hast schlecht geschlafen und bist sehr, sehr wach.",
     gut: "Brauen dauert nur halb so lang.", schwer: "Was schnell gebraut ist, brennt schnell: Jede Laterne hält eine Nacht weniger.",
-    wirkung: { brauMinuten: -10, laternenNaechte: -1 }, ziel: { art: "gebraue", n: 50, was: "Gebräue und Proben" } },
+    wirkung: { brauMinuten: -10, laternenNaechte: -1 }, gerede: { t: "glocke", seite: -1 }, ziel: { art: "gebraue", n: 50, was: "Gebräue und Proben" } },
   { id: "wanderjahr", name: "Wanderjahr", bild: "item:karte", text: "Im Schuppen des Meisters stehen fünf Paar Stiefel. Alle durchgelaufen.",
     gut: "Anliegen mit einem Weg kommen zuerst, draußen hast du 6 Leben mehr und hebst am ersten Fund 2 mehr auf.", schwer: "Das Regal daheim ist halb leer.",
-    wirkung: { pfadZuerst: 1, leben: 6, funde: 2, vorrat: -3 }, ziel: { art: "wege", n: 6, was: "Wege gegangen" } },
+    wirkung: { pfadZuerst: 1, leben: 6, funde: 2, vorrat: -3 }, gerede: { t: "pfade", seite: 1 }, ziel: { art: "wege", n: 6, was: "Wege gegangen" } },
   { id: "bekannt", name: "Alle kennen dich", bild: "stimmung:hope", text: "Sie nennen dich beim Namen. Du warst noch nie hier.",
     gut: "Alle vertrauen dir von Anfang an deutlich mehr (+25).", schwer: "Der Nebel kennt dich auch: Er steht eine Stufe näher, und dein Beutel ist leer.",
-    wirkung: { vertrauen: 25, nebelStart: 1, muenzen: -6 }, ziel: { art: "geheimnisse", n: 6, was: "Geheimnisse erfahren" } },
+    wirkung: { vertrauen: 25, nebelStart: 1, muenzen: -6 }, gerede: { t: "zuviel", seite: -1 }, ziel: { art: "geheimnisse", n: 6, was: "Geheimnisse erfahren" } },
   { id: "auge", name: "Das geerbte Auge", bild: "ins:COLOUR", text: "Der Meister hat dir seine Geräte gelassen. Seine Vorräte hat er mitgenommen.",
     gut: "Zwei Instrumente liegen vom ersten Tag an bereit.", schwer: "Von jeder ersten Zutat sind nur noch 2 Löffel da.",
-    wirkung: { instrumente: 2, vorrat: -4 }, ziel: { art: "vorhersagen", n: 4, was: "Gebräue richtig vorhergesehen" } },
+    wirkung: { instrumente: 2, vorrat: -4 }, gerede: { t: "meister", seite: 1 }, ziel: { art: "vorhersagen", n: 4, was: "Gebräue richtig vorhergesehen" } },
 ];
 
 /** One rule each; a Prüfung has its own and those of all before it. The next one opens when one is won. */

@@ -48,6 +48,26 @@ erste Stufe Mut.
 - **Lenken:** Zwei Worte am Tag. Mut oder Angst machen wiegt nach Vertrauen 1 bis 3. Ein bekanntes Fläschchen, das zum
   Thema passt, beweist es und wiegt 3. Es ist danach weg. Wer verdreht erzählt, dem macht man besser Angst.
 
+## Was du tust, redet mit
+
+Das Gerede hängt an allem anderen im Spiel (`tat` in `gerede.ts`). Eine Tat kostet kein Wort:
+
+| Tat | Thema |
+|---|---|
+| Anliegen gelöst (Mut) oder verstrichen (Angst) | das Thema hinter der Not (`THEMA_VON`): Wasser → Brunnen, Feld → Beete, Handel → Krämer, Nebel → Laternen, Besuch und Haus → Einer zu viel, Geist → Glocke, Tote → Meister, sonst → Flaschen |
+| Falsch geliefert | Flaschen, Angst |
+| Nebelzunge vertrieben | der Ort, an dem sie lag |
+| Nebelblüte, Bestellung, Meisterstück | Beete, Krämer, alter Meister |
+| Ort im Nebel gelöst | je Ort eines (`STATT_THEMA`) |
+
+- Redet das Dorf schon darüber, denkt die betroffene Person sofort um `tat` Stufen anders. Sonst kann eine Tat der
+  letzten `tatTage` Tage am Morgen ein neues Gerede beginnen, und es beginnt bei ihr.
+- Umgekehrt bringen Leute eher Anliegen zu dem, wovor das Dorf oder sie selbst Angst haben (`requestMix.angst`).
+  Das Anliegen sagt dann, dass man damit das Gerede dreht.
+- Ein Lauf mit einem Umstand beginnt mit dem Gerede, das zu ihm passt (`gerede` in `umstand.ts`).
+- `GARTEN=1 npm run lauf -- SEED` zeigt am Ende, was umging und womit es begann. 8 Welten, vorher und jetzt: Tage mit
+  Angst 45 → 35, mit Mut 74 → 99, Siege 8 → 8, Siegtag im Schnitt 13,5 → 14.
+
 ## Lösbar
 
 - Angst senkt keine Zahl unter 1, kostet nie ein Haus und nie den Lauf. Das Gerede allein wirft kein Haus um.

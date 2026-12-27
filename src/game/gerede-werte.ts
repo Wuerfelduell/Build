@@ -1,5 +1,6 @@
 // All numbers of the village talk (gerede.ts) in one place, and what talk does to the rest of the game. A leaf: it
 // imports no rules, so every rule file can ask it without a circle.
+import type { Domain } from "../dorf/vocab.ts";
 import type { RunState } from "./run.ts";
 
 export const GEREDE_WERTE = {
@@ -23,6 +24,9 @@ export const GEREDE_WERTE = {
   worteProTag: 2, gewichtAb: [0, 25, 50],
   /** Mornings in a row with full courage until it becomes a custom that stays for this world. */
   brauchNaechte: 3,
+  /** What the keeper does (help, neglect, a tongue driven off, a place solved) turns the one it concerns by this much, and
+   *  for how many days a deed nobody talks about yet can still start some talk. */
+  tat: 2, tatTage: 2,
   /** Tiles from which the keeper sees what somebody believes, and a word flying from one to the other. */
   sicht: 6, sichtWort: 9,
   /** Effects: [full fear, fear, nothing, courage, full courage]. */
@@ -40,6 +44,10 @@ export const GEREDE_WERTE = {
 
 export const THEMEN = ["brunnen", "laternen", "flaschen", "kraemer", "beete", "glocke", "zuviel", "pfade", "meister"] as const;
 export type ThemaId = (typeof THEMEN)[number];
+/** The subject behind the trouble a request is about (all others: the bottles). */
+export const THEMA_VON: Partial<Record<Domain, ThemaId>> = {
+  water: "brunnen", field: "beete", trade: "kraemer", fog: "laternen", visitor: "zuviel", house: "zuviel", mind: "glocke", dead: "meister",
+};
 /** -2 full fear, -1 fear, 0, 1 courage, 2 full courage. */
 export type Stufe = -2 | -1 | 0 | 1 | 2;
 
