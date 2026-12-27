@@ -94,31 +94,31 @@
       "to": "bewohner:agnes-ruoff",
       "kind": "complicity",
       "strength": 3,
-      "note": "Agnes nimmt auf der Schwelle genau eine Handbreit Abstand von der Laterne. Die anderen langen alle gleich hin. Für Agnes rückt das Mädchen zur Seite."
+      "note": "Alle langen gleich nach der Laterne. Agnes nicht. Eine Handbreit Abstand, jedes Mal. Für sie rück ich zur Seite."
     },
     {
       "to": "bewohner:ambros-zehnder",
       "kind": "owes",
       "strength": 2,
-      "note": "Der Mesner lässt sie im Glockenstuhl schlafen und fragt nichts. Er hört nachts mit ihr zusammen nach dem Brunnen."
+      "note": "Der Mesner lässt mich im Glockenstuhl schlafen. Fragt nichts. Nachts horchen wir beide nach dem Brunnen."
     },
     {
       "to": "bewohner:kaspar-imhof",
       "kind": "loyalty",
       "strength": 1,
-      "note": "Kaspar dreht den Käfer auf der Schwelle jedes Mal um. Beim dritten Mal bleibt er gleich sitzen und baut ihm aus zwei Halmen einen Zaun."
+      "note": "Kaspar dreht den Käfer auf der Schwelle jedes Mal um. Beim dritten Mal hat er ihm einen Zaun gebaut. Aus zwei Halmen."
     },
     {
       "to": "bewohner:leonhard-eisele",
       "kind": "loyalty",
       "strength": 2,
-      "note": "Leonhard klopft erst gegen den Pfahl und dann gegen sein Ohr. Zeigt Mechthild mit dem Finger auf die lockere Stelle, trifft er sie auf Anhieb."
+      "note": "Leonhard klopft an den Pfahl, dann an sein Ohr. Ich zeig auf die lockere Stelle. Er trifft sie beim ersten Schlag."
     },
     {
       "to": "bewohner:gerlinde-haas",
       "kind": "loyalty",
       "strength": 1,
-      "note": "Gerlinde zählt die hellen Fenster. Das kleine neben der Backstube übersieht sie leicht. Ein Winken von oben, dann zählt sie noch mal."
+      "note": "Gerlinde zählt die hellen Fenster. Das kleine neben der Backstube vergisst sie. Ich wink von oben, dann zählt sie noch mal."
     },
     {
       "to": "bewohner:hedwig-saumer",

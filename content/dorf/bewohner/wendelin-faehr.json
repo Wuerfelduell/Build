@@ -101,31 +101,31 @@
       "to": "bewohner:gerlinde-haas",
       "kind": "owes",
       "strength": 3,
-      "note": "Sie schweigt über die Krüge, er schuldet ihr dafür jeden Winter ein Fass Lampenöl."
+      "note": "Sie schweigt über meine Krüge. Kostet jeden Winter ein Fass Lampenöl."
     },
     {
       "to": "bewohner:kaspar-imhof",
       "kind": "loyalty",
       "strength": 2,
-      "note": "Der Junge bringt ihm Ziegenmilch und fragt nie nach der hinteren Bank."
+      "note": "Der Junge bringt mir Ziegenmilch. Nach der hinteren Bank fragt er nie."
     },
     {
       "to": "bewohner:ambros-zehnder",
       "kind": "feud",
       "strength": 3,
-      "note": "Der Mesner will ihm das Grab verweigern. Wendelin hat gelacht. Er hat nicht vor, in ein Grab zu gehen, sondern ans andere Ufer."
+      "note": "Zehnder will mir das Grab verweigern. Ein Grab! Ich will ans andere Ufer."
     },
     {
       "to": "bewohner:ottilie-brandauer",
       "kind": "owes",
       "strength": 3,
-      "note": "Brandauer wiegt erst das volle Fass. Dann lässt sie ihn das leere heimtragen. Die Schuld wiegt immer gleich viel."
+      "note": "Brandauer wiegt das volle Fass. Ich trag das leere heim. Die Schuld wiegt gleich viel."
     },
     {
       "to": "bewohner:hieronymus-strobl",
       "kind": "owes",
       "strength": 2,
-      "note": "Strobl will am Brunnen kein Fährgeld zahlen. Er hält nur eine Zeile zu. Wendelin kennt den Kahn am Rand der Seite."
+      "note": "Strobl will am Brunnen kein Fährgeld zahlen. Auf seinem Blatt hält er eine Zeile zu. Den Kahn am Rand kenn ich."
     },
     {
       "to": "bewohner:walburga-imhof",
@@ -137,13 +137,13 @@
       "to": "bewohner:jost-imhof",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Der Holzfäller bringt ihn sicher heim. Mit Worten, vom Brunnen aus. Für den Rückweg nimmt Wendelin kein Geld."
+      "note": "Der Holzfäller bringt mich sicher heim. Mit Worten, vom Brunnen aus. Für den Rückweg nehm ich nichts."
     },
     {
       "to": "bewohner:leonhard-eisele",
       "kind": "owed",
       "strength": 2,
-      "note": "Eisele hält ihm den Hammer noch immer hin. Der Keil sitzt fest. Den versprochenen Nagel sieht der Alte nirgends."
+      "note": "Eisele hält mir noch immer den Hammer hin. Der Keil sitzt. Wo bleibt mein Nagel?"
     },
     {
       "to": "bewohner:veit-reiter",

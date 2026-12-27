@@ -163,8 +163,8 @@ export function morgenBericht(g: Game, b: NachtBericht) {
     if (amBrunnen.length) neu.push(h("li", "", kurz ? `Am Brunnen ${amBrunnen.length === 1 ? "liegt eine neue Zutat" : `liegen ${amBrunnen.length} neue Zutaten`}.` : `Neu am Brunnen: ${amBrunnen.join(", ")}.`));
     if (saat.length && !kurz) neu.push(h("li", "", `Neue Saat für den Garten: ${saat.join(", ")}.`));
     const gefaesse = s.world.vessels.map((id) => vesselById(id)).filter((v) => v.ring === r).map((v) => v.name), geschenk = BALANCE.ringGiftCoins[r] ?? 0;
-    if (kurz && geschenk) neu.push(h("li", "", `Die Leute schenken dir ${geschenk} Münzen für neues Werkzeug vom Krämer.`));
-    else if (gefaesse.length || geschenk) neu.push(h("li", "", `${geschenk ? `Die Leute legen ${geschenk} Münzen zusammen, damit du dir neues Werkzeug kaufen kannst.` : ""}${gefaesse.length ? ` Beim Krämer neu: ${gefaesse.join(", ")}.` : ""}`.trim()));
+    if (kurz && geschenk) neu.push(h("li", "", `Die Leute schenken dir ${geschenk} Münzen für neues Werkzeug von der Krämerin.`));
+    else if (gefaesse.length || geschenk) neu.push(h("li", "", `${geschenk ? `Die Leute legen ${geschenk} Münzen zusammen, damit du dir neues Werkzeug kaufen kannst.` : ""}${gefaesse.length ? ` Bei der Krämerin neu: ${gefaesse.join(", ")}.` : ""}`.trim()));
     const stations = STATIONEN.filter((st) => st.fromRing === r);
     if (stations.length) neu.push(h("li", "", kurz ? "In der Werkstatt sind neue Geräte frei." : `In der Werkstatt ist das Tuch herunter: ${stations.map((st) => st.name).join(", ")}.`));
     const woke = s.world.axes.filter((a) => !a.hidden && a.wakesAtRing === r).length;
@@ -232,8 +232,8 @@ export function hilfe(g: Game) {
     "Zeit: Umschalt+Leertaste Pause · T Zeit schneller (1×, 2×, 4×) · Z ab der Dämmerung bis zum Morgen warten. Ein Tag dauert 10 Minuten.",
     "Brauen: an der Werkbank Zutaten anklicken (Reihenfolge zählt), Gefäß wählen, Brauen. Nur ein Fläschchen mit Zeichen wirkt. Was einmal gelang, legst du im Notizbuch (Befund markieren) wieder auf die Werkbank.",
     "Notizbuch: Unter Übersicht stehen alle Zeichen und Zutaten. Markierst du zwei Befunde, die sich nur in Tageszeit oder Gefäß unterscheiden, schlägt der Vergleich Theorien vor.",
-    "Vorrat: Am Brunnen sammelst du alles auf einmal. Der Krämer kauft Fläschchen, die du nicht brauchst, und verkauft Saatgut für jede Pflanze, die du schon kennst.",
-    "Krämer: Gefäße, Instrumente, Saatgut und der Ausbau der Werkstatt (mehr Vorrat am Brunnen, Laternen, die länger brennen, ein größerer Kessel).",
+    "Vorrat: Am Brunnen sammelst du alles auf einmal. Die Krämerin kauft Fläschchen, die du nicht brauchst, und verkauft Saatgut für jede Pflanze, die du schon kennst.",
+    "Krämerin: Gefäße, Instrumente, Saatgut und der Ausbau der Werkstatt (mehr Vorrat am Brunnen, Laternen, die länger brennen, ein größerer Kessel).",
     "Laternenpfahl (E am Rand): oben steht, woraus die Nebelfront ist, darunter für jedes Fläschchen, ob es heute Nacht hält und ob es morgen bei anderem Wetter flackert.",
     "Draußen: Ein Anliegen mit Weg schickt dich durchs Tor. Bleib auf den Steinen, daneben wartet ein Kampf. Im Kampf wirfst du Fläschchen, Leertaste weicht aus, F pariert. Fliehen klappt spätestens beim zweiten Versuch.",
     "Zeichen lernen: Gib ein Fläschchen mit Zeichen einer Person, deren Leiden passen könnte. Wirkt es, weißt du, was das Zeichen bedeutet.",

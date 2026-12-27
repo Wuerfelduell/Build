@@ -100,61 +100,61 @@
       "to": "bewohner:wendelin-faehr",
       "kind": "owed",
       "strength": 3,
-      "note": "Er schuldet ihr Lampenöl und ihr Schweigen über seine Krüge."
+      "note": "Der Wendelin schuldet mir Lampenöl, Schätzchen. Und dafür, dass ich über seine Krüge den Mund halt, schuldet er mir noch eins."
     },
     {
       "to": "bewohner:agnes-ruoff",
       "kind": "feud",
       "strength": 4,
-      "note": "Die Hebamme hat am ersten Abend aus dem Brunnen getrunken und gesagt: „Das hat jemand gemacht.“"
+      "note": "Die Hebamme trinkt am ersten Abend aus dem Brunnen und sagt mir ins Gesicht: „Das hat jemand gemacht.“ Willst du auch was trinken? Bier hab ich."
     },
     {
       "to": "bewohner:ottilie-brandauer",
       "kind": "complicity",
       "strength": 2,
-      "note": "Kauft bei der Krämerin Hopfen und Flaschen und hat ihr nie erzählt, wem der grüne Wagen gehörte. Sie hält das für ihr Geheimnis."
+      "note": "Hopfen und Flaschen kauf ich bei der Ottilie. Wem der grüne Wagen gehört hat, das hab ich ihr nie erzählt. Das weiß nur ich, Schätzchen, und dabei bleibt's."
     },
     {
       "to": "bewohner:hieronymus-strobl",
       "kind": "feud",
       "strength": 3,
-      "note": "Der Schreiber bestellt das Frühstück auf einem Zettel, den er unter der Kammertür durchschiebt. Seit Gerlinde ihm einmal die Rechnung auf die Rückseite gesetzt hat, schneidet er ihn haargenau um jedes Wort aus."
+      "note": "Der Schreiber schiebt mir sein Frühstück auf einem Zettel unter der Tür durch. Einmal hab ich die Rechnung hinten draufgeschrieben. Seither schneidet er mir jedes Wort einzeln aus."
     },
     {
       "to": "bewohner:ambros-zehnder",
       "kind": "feud",
       "strength": 2,
-      "note": "Ambros ruft die letzte Stunde immer früher aus. Seit Gerlinde mit dem Löffel dagegenhält, schaffen die Gäste wenigstens noch den Rest im Krug."
+      "note": "Der Ambros ruft die letzte Stunde jeden Abend früher aus. Drum halt ich mit dem Löffel dagegen, Schätzchen, sonst bleibt der Rest im Krug, und wer zahlt mir den?"
     },
     {
       "to": "bewohner:jost-imhof",
       "kind": "owes",
       "strength": 2,
-      "note": "Jost hat die Bank am Ofen geflickt. Zum Lohn will er jeden Tag genau auf dem Brett essen, auf dem die Kerbe von seinem Löffel ist. Das spart ihr einen Teller."
+      "note": "Der Jost hat mir die Bank am Ofen geflickt. Als Lohn will er jeden Tag genau auf dem Brett essen, auf dem die Kerbe von seinem Löffel ist. Das spart mir einen Teller."
     },
     {
       "to": "bewohner:kunigunde-pfister",
       "kind": "complicity",
       "strength": 3,
-      "note": "Kunigunde bringt die schiefen Laibe durch die Küche und geht vorn mit einem vollen Napf hinaus. An der Schanktür schimpft sie jedes Mal laut über den Preis. Gut macht sie das."
+      "note": "Die Kunigunde bringt mir die schiefen Laibe hinten durch die Küche und geht vorn mit einem vollen Napf hinaus. An der Tür schimpft sie dann laut über meine Preise. Gut macht sie das."
     },
     {
       "to": "bewohner:leonhard-eisele",
       "kind": "loyalty",
       "strength": 1,
-      "note": "Leonhard trinkt aus dem einzigen Krug ohne Henkel. Seit er weiß, wie oft Gerlinde ihn schon wegwerfen wollte, behauptet er, die Hand passe in keinen anderen."
+      "note": "Der Leonhard trinkt aus dem Krug ohne Henkel. Seit er weiß, wie oft ich den schon wegwerfen wollt, sagt er, seine Hand passt in keinen andern."
     },
     {
       "to": "bewohner:walburga-imhof",
       "kind": "complicity",
       "strength": 4,
-      "note": "Walburga stellt sich abends vor die eigene Tür und ruft dreimal nach dem Buben. Beim dritten Ruf bringt Gerlinde die ganze Schänke zum Schweigen, bis die Antwort kommt."
+      "note": "Die Walburga ruft abends dreimal nach dem Buben. Beim dritten Mal stopf ich der ganzen Schänke das Maul, bis die Antwort kommt. Da zahlt auch keiner, Schätzchen."
     },
     {
       "to": "bewohner:mechthild-raitz",
       "kind": "loyalty",
       "strength": 2,
-      "note": "Mechthild winkt hoch oben am Kapellenfenster mit dem Ärmel, wenn unten an der Schanktür ein Strich fehlt. Das Mädel hat bessere Augen als die ganze Zechstube zusammen."
+      "note": "Die Mechthild winkt mir vom Kapellenfenster, wenn an meiner Tür ein Strich zu wenig steht. Das Mädel hat bessere Augen als die ganze Zechstube."
     },
     {
       "to": "bewohner:elsbeth-reiter",

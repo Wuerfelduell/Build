@@ -97,55 +97,55 @@
       "to": "bewohner:wendelin-faehr",
       "kind": "feud",
       "strength": 4,
-      "note": "Der Fährmann bückt sich früh zwischen den Gräbern. Hinterher klimpert es in seiner Tasche. Als der Mesner ihm das Grab verwehrt hat, hat der Kerl gelacht."
+      "note": "Der Fährmann bückt sich früh zwischen meinen Gräbern, und hinterher klimpert es in seiner Tasche! Ein Grab kriegt der von mir nicht. Gelacht hat er, als ich's ihm gesagt hab!"
     },
     {
       "to": "bewohner:ottilie-brandauer",
       "kind": "owes",
       "strength": 2,
-      "note": "Sie hat gesehen, wie er unter dem Altarstein kniete. Sie sagt nichts, und er trägt ihr die Säcke."
+      "note": "Die Brandauer hat mich unter dem Altarstein knien sehen. Sie sagt nichts, und ich trag ihr die Säcke. Ordnung muss sein."
     },
     {
       "to": "bewohner:leonhard-eisele",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Der Schmied schlägt die Nägel für die Särge, ohne zu fragen, für wen. Das ist Ordnung."
+      "note": "Der Schmied schlägt mir die Nägel für die Särge und fragt nicht, für wen. Das ist Ordnung!"
     },
     {
       "to": "bewohner:gerlinde-haas",
       "kind": "feud",
       "strength": 2,
-      "note": "Beim letzten Ruf schlägt die Wirtin mit dem Schanklöffel ans Fass und ruft lauter als er. Seit wann hat die Schänke das Recht, den Tag zu verlängern?"
+      "note": "Beim letzten Ruf schlägt mir die Haas mit dem Schanklöffel ans Fass und ruft lauter als ich! Seit wann darf eine Schänke den Tag verlängern?"
     },
     {
       "to": "bewohner:kaspar-imhof",
       "kind": "complicity",
       "strength": 1,
-      "note": "Der Hirtenbub zeigt ihm aus der letzten Bank an den Fingern, wie viele Strophen noch kommen. Nur bei langen Liedern zieht er einen Finger ein."
+      "note": "Der Hirtenbub zeigt mir aus der letzten Bank an den Fingern, wie viele Strophen noch kommen. Bei den langen Liedern zieht er einen Finger ein. Ich seh das!"
     },
     {
       "to": "bewohner:kunigunde-pfister",
       "kind": "owes",
       "strength": 3,
-      "note": "Die Bäckerin schneidet ihm die harte Rinde ab und steckt sie obenauf. So sieht auf dem Heimweg keiner, wie wenig Zähne dem Mesner geblieben sind."
+      "note": "Die Bäckerin schneidet mir die harte Rinde ab und legt sie obenauf. So sieht auf dem Heimweg keiner, wie wenig Zähne mir geblieben sind. Das bleibt unter uns!"
     },
     {
       "to": "bewohner:walburga-imhof",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Die Bäuerin zupft beim Jäten die Schürze übers Knie, sobald er am Zaun die Toten aufzählt. Nur sie merkt, wenn einer fehlt."
+      "note": "Wenn ich am Ackerzaun die Toten aufzähl, zieht die Bäuerin die Schürze übers Knie. Sie ist die Einzige, die merkt, wenn einer fehlt."
     },
     {
       "to": "bewohner:mechthild-raitz",
       "kind": "owed",
       "strength": 2,
-      "note": "Das Mädchen zieht vor der Leiter die Schuhe aus und stellt sie oben wieder ordentlich nebeneinander. Auch in der finstersten Nacht findet es die dritte Sprosse, die lose ist."
+      "note": "Das Mädchen zieht vor meiner Leiter die Schuhe aus und stellt sie oben wieder ordentlich hin. Die dritte Sprosse ist lose. Die findet es auch im Finstern."
     },
     {
       "to": "bewohner:hieronymus-strobl",
       "kind": "feud",
       "strength": 2,
-      "note": "Der Schreiber setzt hinter jedes „Hier ruht“ auf seiner Liste ein Fragezeichen. Ambros hat ihn mit der Liste vom Friedhof gejagt."
+      "note": "Der Schreiber setzt hinter jedes „Hier ruht“ ein Fragezeichen! Ich hab ihn samt seiner Liste vom Friedhof gejagt."
     },
     {
       "to": "bewohner:hedwig-saumer",

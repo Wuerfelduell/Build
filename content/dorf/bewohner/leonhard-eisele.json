@@ -97,49 +97,49 @@
       "to": "bewohner:ambros-zehnder",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Macht die Sargnägel für den Mesner, ohne zu fragen, für wen. Der Mesner hat gehört, wie es klopfte, und nichts gesagt."
+      "note": "Dem Zehnder mach ich die Sargnägel! Ich frag nicht, für wen. Er hat gehört, wie es geklopft hat. Von innen. Gesagt hat er nichts!"
     },
     {
       "to": "bewohner:walburga-imhof",
       "kind": "feud",
       "strength": 3,
-      "note": "Sie hat ihm verboten, Kaspar ein Messer zu geben. Er hält das für Aberglauben, und Aberglaube kostet hier Leben."
+      "note": "Die Walburga verbietet mir, dem Jungen ein Messer zu geben! Aberglauben ist das! Und Aberglauben kostet hier Leute!"
     },
     {
       "to": "bewohner:kaspar-imhof",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Der Junge sitzt manchmal stundenlang in der Schmiede und sieht zu. Es ist das Einzige, was den Schmied ruhig macht."
+      "note": "Der Kaspar sitzt mir stundenlang an der Esse und schaut. Da geht mein Hammer ruhig. Sonst geht er nie ruhig!"
     },
     {
       "to": "bewohner:gerlinde-haas",
       "kind": "loyalty",
       "strength": 1,
-      "note": "Die Wirtin stellt ihm den Krug ohne Henkel hin, mit der glatten Stelle gegen den steifen Finger. Kein Wort darüber. So gehört sich das."
+      "note": "Die Haas stellt mir den Krug ohne Henkel hin! Die glatte Stelle gegen den steifen Finger. Kein Wort darüber. So gehört sich das!"
     },
     {
       "to": "bewohner:jost-imhof",
       "kind": "complicity",
       "strength": 3,
-      "note": "Der Holzfäller zieht die alten Nägel so krumm aus den Brettern, dass sie am Zangengriff hängen bleiben. Einmal hat der Schmied einen gerade geklopft. Da hat Jost ihn wieder umgebogen."
+      "note": "Der Jost zieht mir die Nägel so krumm aus den Brettern, dass sie am Zangengriff hängen bleiben! Einen hab ich geradegeklopft. Er hat ihn wieder umgebogen!"
     },
     {
       "to": "bewohner:kunigunde-pfister",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Die Bäckerin ruft wegen des Riegels nach ihm. Der geht federleicht. Er prüft ihn trotzdem jedes Mal von beiden Seiten, bis sie sich wieder an den Ofen traut."
+      "note": "Die Bäckerin holt mich wegen dem Riegel. Der geht wie geschmiert! Ich prüf ihn trotzdem jedes Mal von beiden Seiten. Dann traut sie sich wieder an den Ofen."
     },
     {
       "to": "bewohner:wendelin-faehr",
       "kind": "owes",
       "strength": 2,
-      "note": "Der Fährmann hat ihm den losen Hammerkopf auf dem Stiel verkeilt. Hält seit neun Wintern. Für den Keil will der Alte einen Nagel, der im Kahn kein Loch macht."
+      "note": "Der Fährmann hat mir den Hammerkopf verkeilt! Hält seit neun Wintern! Dafür will er einen Nagel, der im Kahn kein Loch macht. Einen WAS?"
     },
     {
       "to": "bewohner:mechthild-raitz",
       "kind": "loyalty",
       "strength": 2,
-      "note": "Das Mädel wackelt früh an jedem Laternenpfahl. Bei einem lockeren schlägt es mit dem Handballen genau da an, wo der Schmied die Klammer setzen würde."
+      "note": "Das Mädel rüttelt früh an jedem Laternenpfahl! Und wo einer locker ist, haut sie genau dahin, wo ich die Klammer setz!"
     },
     {
       "to": "bewohner:elsbeth-reiter",

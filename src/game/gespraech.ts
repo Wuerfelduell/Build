@@ -21,7 +21,7 @@ import { blattGeben, blattVon, lesbar, seiteText } from "./geschichte.ts";
 import type { GameContent, Villager } from "./content.ts";
 import { day, log, matName, phase, speak, type RunState, type VillagerState } from "./run.ts";
 
-type Texte = { thema: string; beichte: string; abwehr: string; erzaehlt: Record<string, string>; abschluss?: string };
+type Texte = { thema: string; beichte: string; abwehr: string; erzaehlt: Record<string, string>; abschluss?: string; blatt?: string };
 const texteOf = (id: string): Texte | undefined => (TEXTE as unknown as Record<string, Texte>)[id];
 
 /** What the keeper knows about one person (s.leute[villagerId]). */
@@ -42,8 +42,11 @@ export type LeuteStand = {
   ganz?: boolean;
   /** Hints about the magic this person gave (geruechte.ts). */
   hinweise?: Hinweis[];
-  /** Sample lines said (index), so "Wie geht's" does not repeat. */
+  /** Sample lines said (indices), so "Wie geht's" does not repeat; `saetze`: how many from the first on (older saves). */
+  gesagt?: number[];
   saetze?: number;
+  /** Day the keeper woke them at the fog edge. */
+  geweckt?: number;
 };
 
 export const G = BALANCE.leute;
@@ -95,6 +98,8 @@ function weissVon(s: RunState, c: GameContent, v: Villager) {
 function bande(s: RunState, c: GameContent, v: Villager) {
   return [...v.bonds].filter((b) => { const o = vsOf(s, b.to); return o && !o.lost && c.villagers.some((x) => x.id === b.to); }).sort((a, b) => a.strength - b.strength);
 }
+/** What they say about someone (content `bonds[].note`, in their own words). */
+const ueber = (name: string, note: string) => `Über ${name}: „${note.replaceAll("„", "‚").replaceAll("“", "‘")}“`;
 const bandAb = (strength: number) => G.tratschAb[Math.max(0, Math.min(G.tratschAb.length - 1, strength - 1))]!;
 
 /** A routine step that gives something away right now (and the keeper has not seen it yet / not learned it). */
@@ -124,7 +129,7 @@ export function gruss(s: RunState, c: GameContent, villagerId: string): string |
 }
 
 const ORT: Record<string, string> = {
-  haus: "irgendwo im Haus", werkstatt: "vor deiner Werkstatt", brunnen: "am Brunnen", kapelle: "bei der Kapelle", kraemer: "beim Krämer",
+  haus: "irgendwo im Haus", werkstatt: "vor deiner Werkstatt", brunnen: "am Brunnen", kapelle: "bei der Kapelle", kraemer: "bei der Krämerin",
   schaenke: "in der Schänke", beet: "bei den Beeten", tor: "am Tor", rand: "draußen am Nebelrand", schmiede: "in der Schmiede",
   backstube: "in der Backstube", friedhof: "auf dem Friedhof", unterwegs: "irgendwo unterwegs",
 };
@@ -182,7 +187,7 @@ export function themen(s: RunState, c: GameContent, villagerId: string): Thema[]
     t.push({ id: `folge:${f.secret}`, label: f.label, offen: ok, ...(ok ? {} : { warum: `Darüber redet ${first(v.name)} erst ${braucht(G.folgeAb)}.` }) });
   }
   // After the great reveal (Fäden: urteil): you can call Ambros by the name on the court's copy, once
-  if (v.id === "bewohner:ambros-zehnder" && (s.faeden ?? []).includes("urteil") && !(st.gehoert ?? []).includes("taufname")) {
+  if (v.id === AMBROS && (s.faeden ?? []).includes("urteil") && !(st.gehoert ?? []).includes("taufname")) {
     t.push({ id: "taufname", label: "Ambros bei seinem Taufnamen nennen", offen: true });
   }
   const tx = texteOf(v.id);
@@ -194,6 +199,43 @@ export function themen(s: RunState, c: GameContent, villagerId: string): Thema[]
     }
   }
   return t;
+}
+
+type Lage = "wunde" | "bau" | "heim" | "geweckt" | "geholfen" | "misslungen" | "gewartet";
+const LAGE = (TEXTE as unknown as { _befinden: Record<Lage, string[]> })._befinden;
+
+/** Spoken text in quotes; what is in brackets is only seen. */
+const rede = (t: string) => (t.startsWith("(") ? t : `„${t}“`);
+
+/** What has just happened to this person, as their answer to "Wie geht's dir?": each once, a wound as long as it lasts. */
+function lage(s: RunState, v: Villager, vs: VillagerState): string | null {
+  const st = stand(s, v.id), d = day(s), gerade = (tag: number | undefined) => tag !== undefined && d - tag <= 1;
+  const letzte = s.requests.filter((r) => r.villager === v.id).sort((a, b) => (b.ende ?? b.daneben ?? 0) - (a.ende ?? a.daneben ?? 0))[0];
+  const alle: [Lage, string | null][] = [
+    ["wunde", vs.wunde ? `${d}` : null],
+    ["heim", gerade(vs.heim) ? `${vs.heim}` : null],
+    ["bau", vs.bau ? `${vs.bau.stufe}` : null],
+    ["geweckt", gerade(st.geweckt) ? `${st.geweckt}` : null],
+    ["geholfen", letzte?.status === "done" && gerade(letzte.ende) ? `${letzte.id}` : null],
+    ["gewartet", letzte?.status === "expired" && gerade(letzte.ende) ? `${letzte.id}` : null],
+    ["misslungen", letzte?.status === "open" && gerade(letzte.daneben) ? `${letzte.id}` : null],
+  ];
+  const x = alle.find(([k, was]) => was !== null && !(st.gehoert ?? []).includes(`lage:${k}:${was}`));
+  if (!x) return null;
+  (st.gehoert ??= []).push(`lage:${x[0]}:${x[1]}`);
+  return stream(s.seed, `lage-${v.id}-${x[0]}-${x[1]}`).pick(LAGE[x[0]]);
+}
+
+/** Can they say this line now: nobody in it who is gone or not here yet, rain only when it rains, no noon before noon. */
+function passtJetzt(s: RunState, c: GameContent, v: Villager, line: string): boolean {
+  const woerter = new Set(line.split(/[^\p{L}]+/u));
+  if (c.villagers.some((o) => o.id !== v.id && o.name.split(" ").some((n) => woerter.has(n) || woerter.has(`${n}s`)) && (vsOf(s, o.id)?.lost ?? true)
+    // Families share a name: someone else of that name is here
+    && !c.villagers.some((p) => p.id !== o.id && !(vsOf(s, p.id)?.lost ?? true) && !woerter.has(first(o.name)) && p.name.split(" ").at(-1) === o.name.split(" ").at(-1)))) return false;
+  const nass = s.weather === "rain" || s.weather === "storm";
+  if (!nass && /^Regen\b|^Der Regen kommt|länger regnet|Vom Dach tropft/.test(line)) return false;
+  if (phase(s) === "dawn" && /bis Mittag|\bAbend war's/.test(line)) return false;
+  return phase(s) === "dusk" || phase(s) === "night" || !/\bAbend war's|ruhige Nacht/.test(line);
 }
 
 /** First talk after a ring opened: the village notices the fog drew back. */
@@ -231,7 +273,7 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
   if (themaId === "befinden") {
     const z: string[] = [];
     const nacht = phase(s) === "night";
-    const lost = s.villagers.find((x) => x.lost);
+    const lost = s.villagers.find((x) => x.lost), jetzt = lage(s, v, vs);
     // Someone they were bound to was taken by the fog: they no longer remember who (fog = das Vergessene)
     const weg = v.bonds.find((b) => vsOf(s, b.to)?.lost && !(st.gehoert ?? []).includes(`vergessen:${b.to}`));
     const ringNeu = s.ring > 0 && !(st.gehoert ?? []).includes(`ring:${s.ring}`);
@@ -239,21 +281,22 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
       (st.gehoert ??= []).push(`vergessen:${weg.to}`);
       const o = c.villagers.find((x) => x.id === weg.to);
       z.push(`Du fragst nach ${o?.name ?? "jemandem"}. „Wer soll das sein?“ ${name} sieht dich an, ehrlich ratlos. ${weg.kind === "family" || weg.kind === "love" ? "Auf dem Tisch stehen zwei Becher. Einer ist unbenutzt." : "Für einen Augenblick hast du den Namen selbst nicht mehr gewusst."}`);
-    } else if (ringNeu && !nacht) {
+    } else if (jetzt) z.push(rede(jetzt));
+    else if (ringNeu && !nacht) {
       (st.gehoert ??= []).push(`ring:${s.ring}`);
       z.push(`„${RING_SAETZE[(s.ring - 1) % RING_SAETZE.length]}“`);
     } else if (nacht) z.push(`„${speak(s, c, v, "fog_fear", {}) ?? "Nicht so laut. Er hört zu."}“`);
-    else if (z.length) { /* said above */ }
-    else if (lost && rng.chance(0.35)) z.push(`„Hat da drüben nicht mal wer gewohnt? Im Haus am Rand. Ich weiß nicht mehr, wer.“ ${name} sieht an dir vorbei.`);
+    else if (lost && rng.chance(0.35)) z.push(rede(rng.pick(ZURUFE.vergessen)));
     else {
       const lines = v.voice.sampleLines;
-      const i = (st.saetze ?? 0);
+      const neu = lines.findIndex((l, i) => i >= (st.saetze ?? 0) && !(st.gesagt ?? []).includes(i) && passtJetzt(s, c, v, l));
+      const alt = lines.filter((l) => passtJetzt(s, c, v, l));
       // Their own lines first; once all are said, the text bank's greeting by trust, and every third day an old line again
-      if (i < lines.length) { z.push(`„${lines[i]}“`); st.saetze = i + 1; }
-      else { const g = day(s) % 3 ? gruss(s, c, v.id) : null; z.push(`„${g ?? lines[day(s) % lines.length] ?? "Geht schon."}“`); }
+      if (neu >= 0) { z.push(`„${lines[neu]}“`); (st.gesagt ??= []).push(neu); }
+      else { const g = day(s) % 3 ? gruss(s, c, v.id) : null; z.push(`„${g ?? alt[day(s) % Math.max(1, alt.length)] ?? "Geht schon."}“`); }
     }
     // Something you notice about them, once: their quirk
-    const q = v.quirks[(st.saetze ?? 0) % Math.max(1, v.quirks.length)];
+    const q = v.quirks[((st.saetze ?? 0) + (st.gesagt?.length ?? 0)) % Math.max(1, v.quirks.length)];
     if (q && !(st.gehoert ?? []).includes(`quirk:${q.text}`)) { (st.gehoert ??= []).push(`quirk:${q.text}`); z.push(`(Dir fällt auf: ${q.text})`); }
     addTrust(vs, mitGerede(s, G.redenPlus + talkTrustExtra(s), "zuviel", "vertrauen"), G.redenBis);
     return { zeilen: z, kind: "voice" };
@@ -266,7 +309,9 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
     for (const { owner, secret } of weissVon(s, c, v)) {
       const key = `ahnung:${owner.id}#${secret.id}`;
       if (vs.trust >= G.wissenAb) {
-        z.push(`${name} senkt die Stimme: „Über ${first(owner.name)}. Aber von mir hast du das nicht.“`);
+        z.push(vsOf(s, owner.id)?.lost
+          ? `${name} senkt die Stimme: „Da hat einmal wer gewohnt. Den Namen krieg ich nicht mehr zusammen. Aber das hier weiß ich noch.“`
+          : `${name} senkt die Stimme: „Über ${first(owner.name)}. Aber von mir hast du das nicht.“`);
         const text = lerneGeheimnis(s, c, owner.id, secret.id);
         if (text) z.push(text);
         addTrust(vs, 2);
@@ -274,7 +319,7 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
       }
       if (!heard.includes(key)) {
         heard.push(key);
-        z.push(`${name} sieht zu ${first(owner.name)}s Haus hinüber und schweigt zu lange. Da ist etwas, das ${name} weiß. (Erzählt ${braucht(G.wissenAb)}.)`);
+        z.push(`${name} sieht ${vsOf(s, owner.id)?.lost ? "zu der Lücke hinüber, wo ein Haus stand," : `zum Haus von ${first(owner.name)} hinüber`} und schweigt zu lange. Da ist etwas, das ${name} weiß. (Erzählt ${braucht(G.wissenAb)}.)`);
         log(s, `${v.name} weiß etwas über ${owner.name}. Noch sagt ${name} es dir nicht.`, "voice");
         break;
       }
@@ -283,9 +328,7 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
     if (next && vs.trust >= bandAb(next.strength)) {
       heard.push(`bond:${next.to}`);
       const o = c.villagers.find((x) => x.id === next.to)!;
-      // In their own words when the voice bank has a fitting line (gossip: {Person}, {Geruecht})
-      const g = speak(s, c, v, "gossip", { Person: first(o.name), Geruecht: next.note });
-      z.push(g ? `„${g}“` : `Über ${o.name}: ${next.note}`);
+      z.push(ueber(o.name, next.note));
       addTrust(vs, 1, G.redenBis);
     } else if (next) {
       z.push(`„Über ${first(c.villagers.find((x) => x.id === next.to)!.name)}? Nicht mit dir. Noch nicht.“ (Erzählt ${braucht(bandAb(next.strength))}.)`);
@@ -340,7 +383,7 @@ export function reden(s: RunState, c: GameContent, villagerId: string, themaId: 
   if (themaId === "blatt") {
     const p = blattGeben(s, v.id);
     if (!p) return { zeilen: [`„Nein. Da ist nichts mehr.“`], kind: "voice" };
-    return { zeilen: [`${name} holt ein gefaltetes Blatt hervor, die Schrift eng und nach links geneigt. „Das hat er bei mir liegen lassen. Ich wollt's nicht wegwerfen.“`, `Blatt des Meisters: „${p.titel}“`, seiteText(s, p), "(Es liegt jetzt in deinen Blättern, M.)"], kind: "win" };
+    return { zeilen: [texteOf(v.id)?.blatt ?? `${name} holt ein gefaltetes Blatt hervor, die Schrift eng und nach links geneigt. „Das lag bei mir herum. Ich wollt's nicht wegwerfen.“`, `Blatt des Meisters: „${p.titel}“`, seiteText(s, p), "(Es liegt jetzt in deinen Blättern, M.)"], kind: "win" };
   }
 
   if (themaId.startsWith("folge:")) {
@@ -557,7 +600,7 @@ export function chronik(s: RunState, c: GameContent): ChronikEintrag[] {
     const lie = v.standingLie;
     const gehoert = (st.gehoert ?? []).filter((h) => h.startsWith("bond:")).map((h) => {
       const to = h.slice(5), b = v.bonds.find((x) => x.to === to), o = c.villagers.find((x) => x.id === to);
-      return b && o ? `Über ${o.name}: ${b.note}` : "";
+      return b && o ? ueber(o.name, b.note) : "";
     }).filter(Boolean);
     const ahnungen = (st.gehoert ?? []).filter((h) => h.startsWith("ahnung:")).flatMap((h) => {
       const [owner, sec] = h.slice(7).split("#");
@@ -606,12 +649,13 @@ export function geheimnisWege(c: GameContent): { villager: string; secret: strin
 /** What people say in passing once the great reveal is known (the fog is a sentence, and sentences can be lifted). */
 const NACH_URTEIL = [
   "Ein Urteil, sagen sie. Dann hat's auch einer unterschrieben.",
-  "Der Mesner ruft keine Stunden mehr. Es ist so still ohne ihn.",
   "Wenn man's aufheben kann, warum hat's keiner getan?",
   "Ich hab heut Nacht von einem Gericht geträumt. Ich saß auf der Anklagebank. Du auch.",
   "Man sagt, du kannst lesen, was der Meister wollte. Stimmt das?",
   "(sieht zur Kapelle hinüber und spuckt nicht aus, wie sonst)",
 ];
+
+const AMBROS = "bewohner:ambros-zehnder";
 
 type Zurufe = { kalt: string[]; lau: string[]; warm: string[]; nacht: string[]; vergessen: string[] };
 const ZURUFE = (TEXTE as unknown as { _zurufe: Zurufe })._zurufe;
@@ -633,9 +677,11 @@ export function zuruf(s: RunState, c: GameContent, villagerId: string, rnd: () =
   if (vs.trust < 0 && rnd() < 0.4) { const l = speak(s, c, v, "complain", {}); if (l) return l; }
   // What goes round in the village, as this person believes it
   if (rnd() < 0.55) { const l = geredeZuruf(s, villagerId, rnd); if (l) return l; }
-  if ((s.faeden ?? []).includes("urteil") && rnd() < 0.25) return pick(NACH_URTEIL);
+  if ((s.faeden ?? []).includes("urteil") && rnd() < 0.25) return pick(NACH_URTEIL.filter((x) => villagerId !== AMBROS || !x.startsWith("(")));
+  // Ambros has told everything (his closing scene): from then on he calls no hours
+  if (villagerId !== AMBROS && s.leute?.[AMBROS]?.ganz && !vsOf(s, AMBROS)?.lost && rnd() < 0.1) return "Der Mesner ruft keine Stunden mehr. Es ist so still ohne ihn.";
   if (s.villagers.some((x) => x.lost) && rnd() < 0.2) return pick(ZURUFE.vergessen);
-  if (rnd() < 0.3) return pick(v.voice.sampleLines);
+  if (rnd() < 0.3) return pick(v.voice.sampleLines.filter((l) => passtJetzt(s, c, v, l)));
   return pick(vs.trust < 0 ? ZURUFE.kalt : vs.trust < G.stufen[1]! ? ZURUFE.lau : ZURUFE.warm);
 }
 
@@ -699,7 +745,7 @@ export function besuch(s: RunState, c: GameContent): string | null {
       const heard = (st.gehoert ??= []);
       const b = bande(s, c, v).find((x) => !heard.includes(`bond:${x.to}`) && vs.trust >= bandAb(x.strength));
       const o = b && c.villagers.find((x) => x.id === b.to);
-      if (b && o) { heard.push(`bond:${b.to}`); text = `Es klopft. ${name} schaut kurz herein, nur um zu reden. Über ${o.name}: ${b.note}`; }
+      if (b && o) { heard.push(`bond:${b.to}`); text = `Es klopft. ${name} schaut kurz herein, nur um zu reden. ${ueber(o.name, b.note)}`; }
       else text = `Es klopft. ${name} stellt dir etwas Warmes zu essen vor die Tür und geht, bevor du aufmachst.`;
     }
   }
@@ -791,7 +837,7 @@ function planeZeichen(s: RunState): { text: string; phase: Phase } | undefined {
 
 // ---------- Der Ruf: the forgotten calls a sleeper to the fog edge ----------
 
-type RufTexte = { beginn: string[]; wecken: string[]; vergessen: string[] };
+type RufTexte = { beginn: string[]; wecken: string[]; vergessen: string[]; fremd: string[] };
 const RUF = (TEXTE as unknown as { _ruf: RufTexte })._ruf;
 /** Lines of one person (gespraeche.json <villager>.ruf) when there are some, else the shared ones. */
 const rufVon = (id: string, k: "wecken" | "vergessen"): string[] => {
@@ -819,8 +865,10 @@ export function nachtRuf(s: RunState, c: GameContent): string | null {
     delete s.ruf;
     const vs = vsOf(s, r.villager), v = c.villagers.find((x) => x.id === r.villager);
     if (!vs || !v || vs.lost) return null;
+    // Whoever hardly trusted the keeper has no shared habits to forget
+    const saetze = vs.trust < G.stufen[0]! ? RUF.fremd : rufVon(v.id, "vergessen");
     vs.trust = Math.max(-100, vs.trust - G.rufMinus);
-    const text = mitName(stream(s.seed, `ruf-vergessen-${r.tag}`).pick(rufVon(v.id, "vergessen")), first(v.name)) + ` (Vertrauen −${G.rufMinus})`;
+    const text = mitName(stream(s.seed, `ruf-vergessen-${r.tag}`).pick(saetze), first(v.name)) + ` (Vertrauen −${G.rufMinus})`;
     log(s, text, "danger");
     return text;
   }
@@ -843,6 +891,7 @@ export function nachtRuf(s: RunState, c: GameContent): string | null {
 /** Waking the called sleeper (topic "wecken"). */
 function wecken(s: RunState, v: Villager, vs: VillagerState): Antwort {
   delete s.ruf;
+  stand(s, v.id).geweckt = day(s);
   addTrust(vs, G.rufPlus);
   s.achievements.push("geweckt");
   zaehle(s, "geweckt");

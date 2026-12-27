@@ -20,7 +20,7 @@ import { zaehle, zaehlerOf } from "./statistik.ts";
 
 export type Art = "treu" | "laut" | "leise" | "dreht";
 export type Anlass = keyof typeof TEXTE.anlass;
-type ThemaText = { name: string; angst: string[]; mut: string[]; wirkt: Record<string, string>; brauch: { name: string; text: string }; beweis: Effect[]; gezeigt: string };
+type ThemaText = { name: string; angst: string[]; mut: string[]; wirkt: Record<string, string>; brauch: { name: string; text: string }; beweis: Effect[]; gezeigt: string; /** The person it is about says it from their side. */ selbst?: Record<string, { angst: string[]; mut: string[] }> };
 
 /** What one person holds: strength (below 0: fear), until which day, from whom ("du": the keeper; missing: it began here). */
 export type Glaube = { w: number; bis: number; von?: string };
@@ -60,7 +60,11 @@ const T = TEXTE.themen as unknown as Record<ThemaId, ThemaText>;
 const vorname = (c: GameContent, id: string) => villagerOf(c, id)?.name.split(" ")[0] ?? "Jemand";
 const mit = (text: string, name: string) => text.replaceAll("{Name}", name);
 export const themaText = (t: ThemaId): ThemaText => T[t];
-export const satz = (t: ThemaId, w: number): string => (w < 0 ? T[t].angst : T[t].mut)[Math.min(3, Math.max(1, Math.abs(w))) - 1]!;
+/** The sentence for how much someone believes it; `wer`: who says it (the one it is about says it differently, `selbst`). */
+export const satz = (t: ThemaId, w: number, wer?: string): string => {
+  const x = (wer && T[t].selbst?.[wer]) || T[t];
+  return (w < 0 ? x.angst : x.mut)[Math.min(3, Math.max(1, Math.abs(w))) - 1]!;
+};
 export const wirktText = (s: RunState, t: ThemaId): string => {
   const n = redeStufe(s, t);
   return n === 0 || (istBrauch(s, t) && n < 0) ? "" : T[t].wirkt[String(n)]!;
@@ -265,7 +269,7 @@ export function woher(s: RunState, c: GameContent, id: string, t: ThemaId): Antw
   const r = s.gerede?.runden[t], x = r?.glaube[id], name = vorname(c, id);
   if (!r || !x) return { zeilen: [`${name} redet nicht mehr davon.`], kind: "info" };
   r.gewusst = [...new Set([...r.gewusst, id])];
-  const zeilen = [`„${satz(t, x.w)}“`];
+  const zeilen = [`„${satz(t, x.w, id)}“`];
   if (x.von === "du") zeilen.push(`„${TEXTE.anlass.du}“`);
   else if (!x.von) {
     r.quelleBekannt = true;
@@ -273,7 +277,7 @@ export function woher(s: RunState, c: GameContent, id: string, t: ThemaId): Antw
   } else {
     const w = [...r.worte].reverse().find((y) => y.an === id && y.von === x.von);
     zeilen.push(`„Hab ich von ${vorname(c, x.von)}.“`);
-    if (w) { w.gesehen = true; if (w.raus !== x.w) zeilen.push(`(${vorname(c, x.von)} hat gesagt: „${satz(t, w.raus)}“)`); }
+    if (w) { w.gesehen = true; if (w.raus !== x.w) zeilen.push(`(${vorname(c, x.von)} hat gesagt: „${satz(t, w.raus, x.von)}“)`); }
   }
   zeilen.push(...lerneArten(s, c, r).map((z) => `(${z})`));
   return { zeilen, kind: "voice" };
@@ -307,7 +311,7 @@ export function sagen(s: RunState, c: GameContent, id: string, t: ThemaId, seite
   }
   const rng = stream(s.seed, `gerede-wort-${day(s)}-${g.wort.n}-${id}`);
   zeilen.push(mit(rng.pick(nun === 0 ? TEXTE.hoert.ruhe : nun < 0 ? TEXTE.hoert.angst : TEXTE.hoert.mut), name));
-  if (nun) zeilen.push(`(${name} glaubt jetzt: „${satz(t, nun)}“)`);
+  if (nun) zeilen.push(`(${name} glaubt jetzt: „${satz(t, nun, id)}“)`);
   log(s, `Du hast mit ${name} über „${T[t].name}“ geredet.`, "info");
   return { zeilen, kind: nun < 0 ? "danger" : "win" };
 }
@@ -342,5 +346,5 @@ export function geredeKarten(s: RunState): GeredeKarte[] {
 export function geredeZuruf(s: RunState, id: string, rnd: () => number): string | null {
   const hat = laufend(s).filter(({ r }) => r.glaube[id]);
   const x = hat[Math.floor(rnd() * hat.length)];
-  return x ? satz(x.t, x.r.glaube[id]!.w) : null;
+  return x ? satz(x.t, x.r.glaube[id]!.w, id) : null;
 }

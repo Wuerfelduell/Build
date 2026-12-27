@@ -94,49 +94,49 @@
       "to": "bewohner:walburga-imhof",
       "kind": "family",
       "strength": 3,
-      "note": "Seine Frau, sagt sie jeden Morgen. Er glaubt ihr. Er merkt, dass sie nachts wach ist."
+      "note": "Meine Frau, sagt sie. Jeden Morgen. Ich glaub ihr. Nachts … nachts ist sie wach."
     },
     {
       "to": "bewohner:kaspar-imhof",
       "kind": "family",
       "strength": 2,
-      "note": "Der Junge sieht ihn an wie einen Fremden, der gute Wege kennt. Das ist ehrlicher als alles andere hier."
+      "note": "Der Junge schaut mich an wie einen, der gute Wege kennt. Wie einen Fremden. Das ist … ehrlich."
     },
     {
       "to": "bewohner:agnes-ruoff",
       "kind": "complicity",
       "strength": 3,
-      "note": "Die Hebamme war auch draußen und ist auch wiedergekommen. Sie reden nicht darüber. Sie nicken sich zu."
+      "note": "Die war auch draußen. Und ist wiedergekommen. Wir reden da nicht … Wir nicken."
     },
     {
       "to": "bewohner:gerlinde-haas",
       "kind": "owed",
       "strength": 1,
-      "note": "Die Wirtin stellt ihm den Napf immer auf dieselbe Kerbe in der Bank. Steht er dort, weiß Jost auch ohne die Frau, wo er hingehört."
+      "note": "Die Wirtin stellt mir den Napf auf die Kerbe. Immer dieselbe … Bank. Wenn er da steht, weiß ich, wo ich hingehör."
     },
     {
       "to": "bewohner:kunigunde-pfister",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Die Bäckerin zieht aus seinem Bündel jedes Brett mit Strichen am Türpfostenende. Sie stellt sie im Hof nebeneinander, die kleinsten Striche nach unten. Da sieht er wieder, wie hoch der Junge war."
+      "note": "Die Bäckerin zieht mir die Bretter mit den Strichen heraus. Vom Türpfosten. Die kleinsten Striche stellt sie nach unten. Da seh ich, wie hoch der … Junge war."
     },
     {
       "to": "bewohner:leonhard-eisele",
       "kind": "complicity",
       "strength": 3,
-      "note": "Der Schmied legt die Zange links auf den Hauklotz. Seit Jost ihm die krummen Nägel in den Griff hängt, findet er die Zange auch im Dunkeln."
+      "note": "Der Schmied legt die Zange links hin. Links auf den Klotz. Ich häng ihm die krummen Nägel dran. Dann findet er sie im Dunkeln."
     },
     {
       "to": "bewohner:ottilie-brandauer",
       "kind": "owes",
       "strength": 2,
-      "note": "Die Frau mit der Waage zeichnet ihm eine kleine Axt neben die Schuld. Das Zeichen kennt er am andern Morgen noch. Von seinem Namen kann er das nicht sagen."
+      "note": "Die mit der Waage malt mir eine kleine Axt neben die Schuld. Die Axt kenn ich am Morgen noch. Den Namen daneben … nicht immer."
     },
     {
       "to": "bewohner:wendelin-faehr",
       "kind": "loyalty",
       "strength": 5,
-      "note": "Der Alte am Brunnen lässt sich den Heimweg beschreiben. Dann sagt er ihn verkehrt herum auf, bis zum Tor zurück. Jost hört erst auf zu zittern, wenn der Alte wieder am Tor ist."
+      "note": "Dem Alten am Brunnen sag ich den Heimweg. Dann sagt er ihn mir rückwärts, bis zum Tor. Wenn er wieder am Tor ist, hören die Hände auf zu … Ja."
     },
     {
       "to": "bewohner:elsbeth-reiter",

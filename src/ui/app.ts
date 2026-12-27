@@ -280,7 +280,7 @@ export class App {
     if(leben)leben.title=`Dein Leben auf diesem Weg: ${l!.jetzt} von ${l!.max}`;
     this.nebel.classList.toggle("hoch",s.fog>=max-3);
     this.nebel.replaceChildren(h("div","nebel-kopf",h("span","hud-label","Nebel"),h("strong","",f+" / "+max)),marks,h("div","nebel-fuss",leben??h("span","",nebelOf(s).grenze==="kompass"?"An der Grenze":"Ring "+s.ring)));
-    const coins=h("span","hud-pill hud-muenzen",art("ui:coin","log"),h("strong","",s.coins));coins.title=s.coins<0?"Schulden beim Krämer":"Münzen";coins.classList.toggle("schuld",s.coins<0);
+    const coins=h("span","hud-pill hud-muenzen",art("ui:coin","log"),h("strong","",s.coins));coins.title=s.coins<0?"Schulden bei der Krämerin":"Münzen";coins.classList.toggle("schuld",s.coins<0);
     const ort=h("span","hud-pill hud-ort",art(this.weg?"nebel:dense":this.g.where==="werkstatt"?"ui:werkbank":this.g.where==="garten"?"ui:garten":"ui:dorf","eye"),h("span","",location));ort.title="Ort";
     this.rechts.replaceChildren(coins,ort);
     this.pauseButton.replaceChildren(h("span","hud-knopf-zeichen",this.g.paused?"▶":"❚❚"));

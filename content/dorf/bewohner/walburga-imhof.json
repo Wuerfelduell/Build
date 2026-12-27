@@ -96,55 +96,55 @@
       "to": "bewohner:kaspar-imhof",
       "kind": "family",
       "strength": 5,
-      "note": "Ihr Sohn. Sie würde für ihn in den Nebel gehen, und genau davor hat sie Angst."
+      "note": "Mein Sohn. Für den geh ich in den Nebel. Genau davor hab ich Angst. Schluss."
     },
     {
       "to": "bewohner:jost-imhof",
       "kind": "family",
       "strength": 3,
-      "note": "Jost legt seinen Löffel nach dem Essen quer über den Teller. Walburga wartet das kleine Klappern ab, ehe sie sich nach dem Geschirr bückt."
+      "note": "Jost legt nach dem Essen den Löffel quer über den Teller. Auf das Klappern wart ich. Dann räum ich ab."
     },
     {
       "to": "bewohner:leonhard-eisele",
       "kind": "feud",
       "strength": 3,
-      "note": "Der Schmied will dem Jungen ein Messer machen. Sie hat ihm die Tür vor der Nase zugeschlagen, zweimal."
+      "note": "Der Schmied will dem Buben ein Messer machen. Zweimal hab ich ihm die Tür vor der Nase zugeschlagen. Ich kann's auch dreimal."
     },
     {
       "to": "bewohner:agnes-ruoff",
       "kind": "owes",
       "strength": 3,
-      "note": "Die Hebamme hat Jost untersucht und hinterher nur gesagt: „Sauber.“ Walburga hat seitdem nicht gefragt, was das heißt."
+      "note": "Die Hebamme hat Jost angeschaut und „sauber“ gesagt. Sonst nichts. Ich hab nicht gefragt, was das heißt."
     },
     {
       "to": "bewohner:kunigunde-pfister",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Kunigunde schneidet den Laib für sie schon in der Backstube entzwei. Seit der Sache am Grenzstein steckt sie Walburga noch ein Tuch zu. Ein frisches, jeden Morgen."
+      "note": "Kunigunde schneidet mir den Laib schon in der Backstube durch. Und steckt mir ein Tuch dazu. Jeden Morgen ein frisches. Sie weiß schon, warum."
     },
     {
       "to": "bewohner:ambros-zehnder",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Ambros geht beim Aufsagen der Toten am Ackerzaun auf und ab. Wenn sie mit der Hacke auf einen Stein schlägt, fängt er vorn an. Einmal hat es bis zum Mittag gedauert."
+      "note": "Der Ambros sagt mir am Ackerzaun die Toten auf. Schlag ich mit der Hacke auf einen Stein, fängt er vorn an. Einmal ging das bis Mittag."
     },
     {
       "to": "bewohner:gerlinde-haas",
       "kind": "complicity",
       "strength": 3,
-      "note": "Gerlinde kann mit einem Blick die ganze Schänke still kriegen. Wenn beim dritten Ruf der Lärm abreißt, hört Walburga den Buben sogar mit vollem Mund antworten."
+      "note": "Die Gerlinde kriegt mit einem Blick die ganze Schänke still. Beim dritten Ruf hör ich den Buben dann sogar mit vollem Mund."
     },
     {
       "to": "bewohner:ottilie-brandauer",
       "kind": "complicity",
       "strength": 4,
-      "note": "Ottilie hat die eine krumme Rübe viermal gewogen. Jedes Mal wollte sie den Namen dazu hören. Bezahlt hat sie die Rübe freilich nur einmal."
+      "note": "Die eine krumme Rübe hat die Ottilie viermal gewogen. Jedes Mal wollt sie den Namen dazu. Bezahlt hat sie einmal."
     },
     {
       "to": "bewohner:wendelin-faehr",
       "kind": "loyalty",
       "strength": 1,
-      "note": "Wendelin schneidet die morschen Enden von seinen alten Tauen ab, ehe er sie an den Stall hängt. Saubere Enden kann der Bub selber flechten. Dafür darf der Alte die erste Milch haben."
+      "note": "Der Wendelin schneidet die morschen Enden von den Tauen, eh er sie an den Stall hängt. Dafür kriegt er die erste Milch. Der Bub flicht den Rest."
     },
     {
       "to": "bewohner:elsbeth-reiter",

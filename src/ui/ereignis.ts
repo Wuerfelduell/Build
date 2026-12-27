@@ -12,7 +12,7 @@ import { bildnis, grundAusdruck, type Ausdruck } from "./gesicht.ts";
 import { potionLabel } from "./views.ts";
 
 const ORT: Record<string, string> = {
-  haus: "In einem der Häuser", werkstatt: "Vor der Werkstatt", brunnen: "Am Brunnen", kapelle: "In der Kapelle", kraemer: "Beim Krämer", schaenke: "In der Schänke",
+  haus: "In einem der Häuser", werkstatt: "Vor der Werkstatt", brunnen: "Am Brunnen", kapelle: "In der Kapelle", kraemer: "Bei der Krämerin", schaenke: "In der Schänke",
   beet: "Bei den Beeten", tor: "Am Tor", rand: "Am Rand, bei den Laternen", schmiede: "In der Schmiede", backstube: "In der Backstube", friedhof: "Auf dem Friedhof",
 };
 const ZEIT: Record<string, string> = { dawn: "im Morgengrauen", day: "am Tag", dusk: "in der Dämmerung", night: "in der Nacht" };

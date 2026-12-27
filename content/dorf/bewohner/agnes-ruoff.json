@@ -95,37 +95,37 @@
       "to": "bewohner:gerlinde-haas",
       "kind": "feud",
       "strength": 4,
-      "note": "Weiß, dass jemand das Wasser verdorben hat, und sieht die Wirtin dabei zu lange an."
+      "note": "Das Wasser hier hat jemand verdorben. Wenn ich das sage, wischt die Wirtin eine Stelle, die schon trocken ist."
     },
     {
       "to": "bewohner:kaspar-imhof",
       "kind": "owed",
       "strength": 2,
-      "note": "Hat dem Jungen den Arm gerichtet. Will nichts dafür, sagt sie."
+      "note": "Dem Jungen hab ich den Arm gerichtet. Er fragt jedes Mal, was es kostet. Es kostet nichts. Er glaubt mir das nicht."
     },
     {
       "to": "bewohner:walburga-imhof",
       "kind": "owed",
       "strength": 2,
-      "note": "Hat Jost untersucht. Hat gesagt: „Sauber.“ Hat nicht gesagt, wessen Puls sie da gefühlt hat."
+      "note": "Den Jost hab ich ihr untersucht. Sauber, hab ich gesagt. Wessen Puls das war, hab ich nicht gesagt. Gefragt hat sie nicht."
     },
     {
       "to": "bewohner:kunigunde-pfister",
       "kind": "loyalty",
       "strength": 1,
-      "note": "Die Bäckerin hält morgens schon das Handgelenk hin. Erst wenn Agnes loslässt, riecht sie an deren Fingern. Eine saubere Reihenfolge."
+      "note": "Die Bäckerin hält mir morgens schon das Handgelenk hin. Erst wenn ich loslasse, riecht sie an meinen Fingern. Eine saubere Reihenfolge."
     },
     {
       "to": "bewohner:jost-imhof",
       "kind": "complicity",
       "strength": 2,
-      "note": "Beim Nicken am Tor geht der Blick des Holzfällers jedes Mal knapp an Agnes vorbei. Sie hat sich einmal umgedreht. Einmal genügt."
+      "note": "Am Tor nicken wir uns zu. Sein Blick geht dabei knapp an mir vorbei. Ich hab mich einmal umgedreht. Einmal genügt."
     },
     {
       "to": "bewohner:mechthild-raitz",
       "kind": "complicity",
       "strength": 2,
-      "note": "Das Mädchen setzt sich auf der Werkstattschwelle so weit nach links, dass rechts noch einer Platz hat. Für beide langt der Platz, für die Laterne auch."
+      "note": "Das Mädchen sitzt auf der Werkstattschwelle immer ganz links. Rechts bleibt Platz für mich und die Laterne. Geredet wird nicht."
     },
     {
       "to": "bewohner:elsbeth-reiter",

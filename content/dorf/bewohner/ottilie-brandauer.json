@@ -96,49 +96,49 @@
       "to": "bewohner:gerlinde-haas",
       "kind": "complicity",
       "strength": 4,
-      "note": "Die Wirtin bringt jede leere Flasche gegen Pfand zurück. Nur um die eine vom Herbst feilscht sie nicht. Ottilie zieht ihr das Pfand seitdem bei jedem Einkauf aufs Neue ab."
+      "note": "Jede leere Flasche bringt mir die Wirtin gegen Pfand zurück. Nur um die eine vom Herbst feilscht sie nicht. Das Pfand dafür zieh ich ihr seitdem bei jedem Einkauf ab."
     },
     {
       "to": "bewohner:wendelin-faehr",
       "kind": "owed",
       "strength": 3,
-      "note": "Verkauft ihm das Lampenöl, das er der Wirtin schuldet, auf Pump. Er zahlt mit Münzen, von denen sie nicht wissen will, woher sie sind."
+      "note": "Das Lampenöl, das er der Wirtin schuldet, kauft der Fähr bei mir auf Pump. Er zahlt in alten Münzen. Vom Gewicht her stimmen sie. Woher sie sind, frag ich nicht."
     },
     {
       "to": "bewohner:kunigunde-pfister",
       "kind": "owed",
       "strength": 4,
-      "note": "Die Bäckerin bekommt ihr Mehl nur von ihr und ist mit drei Säcken im Rückstand."
+      "note": "Die Bäckerin steht mit drei Säcken Mehl bei mir. Mehl bekommt sie nur von mir. Ich erinnere sie nicht daran, das macht schon das Gewicht."
     },
     {
       "to": "bewohner:ambros-zehnder",
       "kind": "owed",
       "strength": 2,
-      "note": "Zehnder trägt die Säcke bis in die Kammer und lehnt selbst den Hocker ab. Beim Knien vor dem Altar hält er es länger aus als beim Sitzen unter ihren Augen."
+      "note": "Zehnder trägt mir die Säcke bis in die Kammer und lehnt sogar den Hocker ab. Vor dem Altar kniet er länger, als er unter meinen Augen sitzen kann."
     },
     {
       "to": "bewohner:hieronymus-strobl",
       "kind": "complicity",
       "strength": 3,
-      "note": "Strobl bringt bei Ladenschluss bisweilen zu einem Vornamen zwei Zunamen. Den zweiten lässt sie sich ein zweites Mal vorsagen. Ein Verschreiber hat sie schon einmal einen ganzen Hausrat gekostet."
+      "note": "Strobl bringt mir zu einem Vornamen bisweilen zwei Zunamen. Den zweiten lass ich mir zweimal vorsagen. Ein Verschreiber hat mich schon einmal einen ganzen Hausrat gekostet."
     },
     {
       "to": "bewohner:jost-imhof",
       "kind": "owed",
       "strength": 2,
-      "note": "Der Holzfäller erkennt die kleine Axt neben dem Betrag, selbst wenn er vor seinem eigenen Namen steht wie vor einer fremden Tür. Seitdem zahlt er auf den Heller genau."
+      "note": "Dem Holzfäller mal ich eine kleine Axt neben den Betrag. Seinen eigenen Namen erkennt er nicht jeden Tag, die Axt schon. Er zahlt auf den Heller genau."
     },
     {
       "to": "bewohner:kaspar-imhof",
       "kind": "owed",
       "strength": 1,
-      "note": "Der kleine Imhof hat für sechs Knöpfe schon achtmal gemeckert. Zwei Rufe waren doppelt. Ottilie hat ihm den Bock trotzdem zweimal abgenommen."
+      "note": "Der kleine Imhof hat mir für sechs Knöpfe achtmal gemeckert. Zwei Rufe waren doppelt. Den Bock hab ich ihm trotzdem zweimal angerechnet."
     },
     {
       "to": "bewohner:walburga-imhof",
       "kind": "complicity",
       "strength": 4,
-      "note": "Frau Imhof nennt beim Abliefern der Rüben zu jeder einen Namen. Einmal hat die Krämerin eine schon gewogene noch dreimal auflegen müssen, bis sie den Namen wieder schreiben konnte."
+      "note": "Frau Imhof sagt mir zu jeder Rübe einen Namen. Eine hab ich dreimal nachgewogen, bis ich ihn wieder schreiben konnte. Verrechnet hab ich sie einmal."
     },
     {
       "to": "bewohner:ulrich-karg",

@@ -42,6 +42,32 @@ describe("Gespräche", () => {
     reden(s, content, AMBROS, "befinden");
     expect(v.trust).toBe(BALANCE.leute.redenBis + 5);
   });
+  it("asked how they are, people speak of what has just happened to them, once", () => {
+    const T = (TEXTE as unknown as { _befinden: Record<string, string[]> })._befinden;
+    const s = fresh(), v = s.villagers.find((x) => x.id === AMBROS)!;
+    v.wunde = { bis: 5 };
+    expect(T.wunde).toContain(reden(s, content, AMBROS, "befinden").zeilen[0]!.slice(1, -1));
+    delete v.wunde;
+    s.time += BALANCE.daySeconds;
+    v.heim = 2;
+    expect(T.heim).toContain(reden(s, content, AMBROS, "befinden").zeilen[0]!.slice(1, -1));
+    s.time += BALANCE.daySeconds;
+    expect(Object.values(T).flat()).not.toContain(reden(s, content, AMBROS, "befinden").zeilen[0]!.slice(1, -1));
+  });
+  it("nobody chats about people who are gone or not here yet", () => {
+    const s = fresh(), jost = "bewohner:jost-imhof", walburga = "bewohner:walburga-imhof";
+    s.villagers.find((x) => x.id === jost)!.lost = true;
+    stand(s, walburga).gehoert = [`vergessen:${jost}`];
+    for (let d = 0; d < 20; d++) {
+      const z = reden(s, content, walburga, "befinden").zeilen[0]!;
+      expect(z).not.toMatch(/Jost|Agnes/);
+      s.time += BALANCE.daySeconds;
+    }
+  });
+  it("what people say about each other is in their own words", () => {
+    // Narration ("Hat dem Jungen …", "Er schuldet ihr …") would be put in quotes
+    for (const v of content.villagers) for (const b of v.bonds) expect(b.note, `${v.id} über ${b.to}`).not.toMatch(new RegExp(`^(Hat|Weiß|Kauft|Backt|Macht|Sitzt|Verkauft) |\\b${v.name.split(" ")[0]}\\b`));
+  });
   it("seeing what someone does at the right hour, then asking once they trust you, reveals the secret", () => {
     const s = fresh();
     at(s, 0.6);
