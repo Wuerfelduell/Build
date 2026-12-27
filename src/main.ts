@@ -24,6 +24,7 @@ import "./ui/grimoire.css"; // the grimoire look on top (leather, paper, ink) on
 import "./ui/entdeckung.css"; // expectation, deviations, puzzles, codex by ring
 import "./ui/kampf-zuege.css"; // the fight stage: fixed panels, moves, creature rules
 import "./ui/einfuehrung.css"; // first days: books one by one, the brew bar on phones
+import "./ui/klar.css"; // the last word: fewer frames and lines in the books, HUD and pages
 import "./ui/stationen.css"; // station screens: one-tap options, compact lists
 import "./ui/raster.ts";
 import { besuch, nachtRuf, nachtZeichen, pruefeFaeden, verlustStimme } from "./game/gespraech.ts";

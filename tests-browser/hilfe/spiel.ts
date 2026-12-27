@@ -480,7 +480,7 @@ export function dorf(p: Page) {
     },
     async befund(zutat: string) {
       await buch(p, "Notizbuch");
-      const eintrag = taste(/^Versuch 1 (Vergleichen|✓ Markiert)/);
+      const eintrag = fenster.locator("button[aria-pressed]").filter({ hasText: /Versuch 1(?!\d)/ });
       await expect(eintrag).toContainText(zutat);
       await eintrag.click();
       await expect(eintrag).toHaveAttribute("aria-pressed", "true");
@@ -535,7 +535,7 @@ export function dorf(p: Page) {
     mahlen: (name: string) => karte(name).getByRole("button", { name: "1×", exact: true }).click(),
     async mahlgut() {
       await buch(p, "Inventar");
-      await expect(fenster).toContainText("Glockenseil, gemahlen ×1");
+      await expect(fenster.locator(".chip").filter({ hasText: "Glockenseil, gemahlen" })).toContainText("×1");
     },
     async flaschennamen(namen: string[]) {
       await buch(p, "Inventar");

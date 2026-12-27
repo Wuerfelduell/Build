@@ -22,7 +22,7 @@ import { icon, art, letzthofKey } from "./icons.ts";
 import { forRecipes } from "./rezeptbuch.ts";
 import { nebelOrtTeile } from "./nebel-ort.ts";
 import { hilftSicher } from "../game/leitfaden.ts";
-import { reifeStufe, seiteMit } from "../game/kunst.ts";
+import { seiteMit } from "../game/kunst.ts";
 import { NACHSCHUB, plus } from "../game/umstand.ts";
 import { chronikTeil } from "./neue-welt.ts";
 import { bannErkannt, frontFor, kompassText, lampGrund, lampenNoetig, lampenRing, naechteNoetig, nebelOf, ringNaechte, ringName } from "../game/nebel.ts";
@@ -60,9 +60,9 @@ export class Books {
       if(active){
         const fits=(flasche:Potion)=>{const p=(need&&seiteMit(flasche,need.anyOf,need.minPotency))??flasche;return !p.effect||!s.knownEffects.includes(p.effect)||!need?"":need.anyOf.includes(p.effect as never)&&p.potency>=need.minPotency?"✓ ":"✗ ";};
         const choice=this.selection("delivery-"+ar.id,"Fläschchen für "+(person?.name??"Anliegen"),s.potions.map(p=>[String(p.id),fits(p)+potionLabel(s,p)] as const));
-        const fragen=row((()=>{const st=askState(s,c,ar);return st==="gone"?null:button(st==="refused"?"Morgen wieder fragen":"Nachfragen",()=>{const r=askMore(s,c,ar);v.changed(r.ok?undefined:r.text,r.ok?undefined:"voice");},{disabled:st==="refused",key:"ask-"+ar.id});})(),req?.journey?button(ar.journeyDone?"Weg gegangen":"Aufbrechen "+req.journey.nameTo,()=>{v.close();g.onJourney(ar.id);g.save();},{disabled:!!ar.journeyDone,key:"journey-"+ar.id}):null);
-        const weg=req?.journey&&!ar.journeyDone?h("p","small "+(s.potions.length?"dim":"danger"),s.potions.length?`Im Nebel hast du nur, was du trägst: ${s.potions.length} ${s.potions.length===1?"Fläschchen":"Fläschchen"}. Wer den Pfad verlässt oder am Ziel auf etwas trifft, kämpft damit.`:"Du trägst kein Fläschchen. Im Nebel wärst du fast wehrlos: brau vorher etwas, das sich werfen, trinken oder auftragen lässt."):"";
-        const geben=!s.potions.length?h("p","small dim","Du trägst kein Fläschchen. Brau eins an der Werkbank."):h("div","form-grid",field("Fläschchen",choice),button("Übergeben",()=>{const r=deliver(s,c,ar.id,Number(choice.value));if(antwort&&r.zeilen){antwort(r.zeilen,r.ok);v.changed();}else v.changed(r.text,r.ok?"win":"danger");},{disabled:!s.potions.length,cls:"primary",key:"deliver-"+ar.id}));
+        const fragen=row((()=>{const st=askState(s,c,ar);return st==="gone"?null:button(st==="refused"?"Morgen wieder fragen":"Nachfragen",()=>{const r=askMore(s,c,ar);v.changed(r.ok?undefined:r.text,r.ok?undefined:"voice");},{disabled:st==="refused",key:"ask-"+ar.id});})(),req?.journey&&!ar.journeyDone?button("Aufbrechen "+req.journey.nameTo,()=>{v.close();g.onJourney(ar.id);g.save();},{key:"journey-"+ar.id}):null);
+        const weg=req?.journey&&!ar.journeyDone?h("p","small "+(s.potions.length?"dim":"danger"),s.potions.length?`Du nimmst ${s.potions.length} Fläschchen mit in den Nebel.`:"Ohne Fläschchen bist du im Nebel fast wehrlos. Brau vorher etwas."):"";
+        const geben=!s.potions.length?req?.journey&&!ar.journeyDone?"":h("p","small dim","Du trägst kein Fläschchen."):h("div","geben",choice,button("Übergeben",()=>{const r=deliver(s,c,ar.id,Number(choice.value));if(antwort&&r.zeilen){antwort(r.zeilen,r.ok);v.changed();}else v.changed(r.text,r.ok?"win":"danger");},{disabled:!s.potions.length,cls:"primary",key:"deliver-"+ar.id}));
         // The right bottle at hand: handing it over comes first
         node.append(...(s.potions.some(p=>hilftSicher(s,c,ar,p))?[geben,fragen,weg]:[fragen,weg,geben]));
       }
@@ -74,8 +74,8 @@ export class Books {
     const root=h("section","requests",heading("Anliegen"),focus&&!open.some(r=>r.villager===focus)?h("p","notice",(villagerOf(c,focus)?.name??"Diese Person")+" hat gerade kein Anliegen an dich."):null,ereignisKarte(g,()=>{v.close();ereignisSeite(g);}),...open.map(ar=>requestCard(ar,true)),open.length?null:empty("Gerade bittet dich niemand um etwas. Morgen früh kommt wer."));
     for(const [status,label] of [["done","Erledigt"],["failed","Gescheitert"],["expired","Verfallen"]] as const){
       const list=s.requests.filter(r=>r.status===status).reverse();
-      if(!list.length&&istNeu(s))continue;
-      const archive=details(`${label} (${list.length})`,list.length?list.map(ar=>requestCard(ar,false)):[empty("Noch nichts.")]); archive.dataset.control="archive-"+status;
+      if(!list.length)continue;
+      const archive=details(`${label} (${list.length})`,list.map(ar=>requestCard(ar,false))); archive.dataset.control="archive-"+status;
       root.append(archive);
     }
     return root;
@@ -85,16 +85,18 @@ export class Books {
     const {g}=v,s=g.s;
     const stock=Object.entries(s.stock).filter(([,n])=>n>0);
     const seeds=s.world.materials.filter(m=>m.plant&&(s.stock[m.id]??0)>0);
+    const processed=Object.entries(s.processed).filter(([,n])=>n>0);
+    /** A picture with its count and the name below; a group that is empty does not show. */
+    const ding=(bild:Element,name:string,n?:number)=>h("span","chip",h("span","ding-bild",bild,n===undefined?null:h("span","anzahl","×"+n)),h("span","ding-name",name));
+    const gruppe=(titel:string,dinge:HTMLElement[])=>dinge.length?[h("h3","",titel),h("div","stock-list",...dinge)]:[];
     return h("section","stores",heading("Inventar"),
-      h("p","dim",s.coins+" Münzen"),
-      h("h3","","Zutaten"),stock.length?h("div","stock-list",...stock.map(([m,n])=>h("span","chip",art("mat:"+m,"flask"),matName(s,m)+" ×"+n))):empty("Keine Zutaten dabei."),
-      ...(()=>{const pr=Object.entries(s.processed).filter(([,n])=>n>0);return pr.length?[h("h3","","Verarbeitet"),h("div","stock-list",...pr.map(([k,n])=>{const u=unkey(k);return h("span","chip",art("mat:"+u.material,"flask"),matName(s,u.material)+", "+PROCESS_LABEL[u.process]+" ×"+n);}))]:[];})(),
-      h("h3","","Fläschchen ("+s.potions.length+")"),s.potions.length?h("div","stock-list",...s.potions.map(p=>h("span","chip",icon("flask"),p.name+(reifeStufe(p)||p.zweit?" · "+potionReading(s,p):"")))):empty("Kein Fläschchen abgefüllt."),
-      ...fundstueckListe(g),
-      ...staettenListe(g),
-      h("h3","","Saatgut"),seeds.length?h("div","stock-list",...seeds.map(m=>h("span","chip",samenBild(m.id),m.name))):empty("Kein Saatgut."),
-      h("h3","","Gefäße"),h("div","stock-list",...s.vessels.map(id=>h("span","chip",art("ves:"+id,"flask"),VESSELS.find(x=>x.id===id)?.name??id))),
-      h("h3","","Instrumente"),s.instruments.length?h("div","stock-list",...s.instruments.map(ch=>h("span","chip",art("ins:"+ch,"eye"),INSTRUMENT_FOR[ch].name))):empty("Noch keine Instrumente."));
+      h("h3","","Fläschchen ("+s.potions.length+")"),s.potions.length?h("div","stock-list flaschen",...s.potions.map(p=>{const el=ding(art("ves:"+p.exp.vessel,"flask"),p.name);el.append(h("span","small dim",potionReading(s,p)));return el;})):empty("Noch keins. Fläschchen braust du an der Werkbank."),
+      ...(stock.length?gruppe("Zutaten",stock.map(([m,n])=>ding(art("mat:"+m,"flask"),matName(s,m),n))):[h("h3","","Zutaten"),empty("Keine dabei. Am Brunnen findest du neue.")]),
+      ...gruppe("Verarbeitet",processed.map(([k,n])=>{const u=unkey(k);return ding(art("mat:"+u.material,"flask"),matName(s,u.material)+", "+PROCESS_LABEL[u.process],n);})),
+      ...gruppe("Saatgut",seeds.map(m=>ding(samenBild(m.id),m.name,s.stock[m.id]))),
+      ...gruppe("Gefäße und Instrumente",[...s.vessels.map(id=>ding(art("ves:"+id,"flask"),VESSELS.find(x=>x.id===id)?.name??id)),...s.instruments.map(ch=>ding(art("ins:"+ch,"eye"),INSTRUMENT_FOR[ch].name))]),
+      ...(s.fundstuecke?.length?fundstueckListe(g):[]),
+      ...staettenListe(g));
   }
   /** Well and wayside: gathering, only there. */
   gather(v:View) {
@@ -228,6 +230,11 @@ export class Books {
   log(v:View) {
     const groups=new Map<number,typeof v.g.s.log>();
     for(const e of [...v.g.s.log].reverse()){const list=groups.get(e.day)??[];list.push(e);groups.set(e.day,list);}
-    return h("section","log",heading("Protokoll"),...Array.from(groups,([d,items])=>h("section","log-day",h("h3","","Tag "+d),...items.map(l=>h("div","log-line "+l.kind,h("time","",l.time),h("span","",l.text))))),groups.size?null:empty("Noch nichts geschehen."));
+    // The last two days lie open, the older ones folded: a long run has hundreds of lines
+    return h("section","log",heading("Protokoll"),...Array.from(groups,([d,items])=>{
+      const el=h("details","log-day",h("summary","","Tag "+d),...items.map(l=>h("div","log-line "+l.kind,h("time","",l.time),h("span","",l.text))));
+      if(d>=day(v.g.s)-1)el.open=true;else el.dataset.control="log-"+d;
+      return el;
+    }),groups.size?null:empty("Noch nichts geschehen."));
   }
 }
