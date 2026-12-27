@@ -4,7 +4,7 @@ import { maxBatchOf } from "../game/ausbau.ts";
 import { BALANCE } from "../game/balance.ts";
 import { FORM_NAME, matName, type RunState } from "../game/run.ts";
 import { batchBlocker, brewBatch, missingFor, processForRecipe, stationFor, conditionChanges, forgetRecipe, recipeNeeds, renameRecipe, type Recipe } from "../game/rezepte.ts";
-import { button, card, empty, h, heading, knopfwahl, row } from "./dom.ts";
+import { button, ding, empty, h, heading, knopfwahl } from "./dom.ts";
 import { uebungZeile } from "./kunst.ts";
 import { mitGratis } from "../game/kunst.ts";
 import { art, icon } from "./icons.ts";
@@ -16,22 +16,35 @@ export const recipeResult = (s: RunState, r: Recipe) =>
   `${FORM_NAME[r.form] ?? r.form} · ${r.effect && s.knownEffects.includes(r.effect) ? `${EFFECTS[r.effect].name} · ${POTENCY_LABEL[r.potency]}` : r.sign ?? "träge"}`;
 const recipeHow = (s: RunState, r: Recipe) => `${r.steps.map((st) => stepText(s, st)).join(" → ")} · ${vesselById(r.vessel).name} · ${HEAT_LABEL[r.heat]}`;
 
-function recipeCard(v: View, r: Recipe, ...actions: (HTMLElement | null)[]) {
+/** The recipe whose deletion was asked for once: the second tap strikes it. */
+let streichen: number | null = null;
+
+/** Recipes one can lay out with one tap, above the ingredients: brewing something known starts here. */
+export function rezeptLeiste(v: View, layOut: (r: Recipe) => void): HTMLElement | null {
   const s = v.g.s;
-  const name = h("input", "recipe-name");
-  name.value = r.name; name.maxLength = 40; name.dataset.control = "recipe-name-" + r.id; name.setAttribute("aria-label", "Name des Rezepts");
-  name.addEventListener("change", () => { if (renameRecipe(s, r.id, name.value)) v.changed(); });
-  return card(h("div", "item-head", icon("book"), name), h("p", "small", recipeResult(s, r)), h("p", "small dim", recipeHow(s, r)), uebungZeile(s, r), row(...actions));
+  if (!s.recipes.length) return null;
+  return h("div", "rezept-leiste", h("span", "small dim", "Rezept auflegen:"), ...s.recipes.map((r) =>
+    button(r.name, () => layOut(r), { cls: "small", key: "recipe-lay-" + r.id, title: `${recipeResult(s, r)} · ${recipeHow(s, r)}` })));
 }
 
-/** The recipe list at the bench: lay a recipe out on the bench (steps, vessel and flame) or strike it. */
-export function recipeBook(v: View, layOut: (r: Recipe) => void) {
+/** The recipe book at the bench: what each recipe is, its name to change, and how to strike it. */
+export function recipeBook(v: View) {
   const s = v.g.s;
-  const list = s.recipes.map((r) => recipeCard(v, r,
-    button("Auflegen", () => layOut(r), { key: "recipe-lay-" + r.id, title: "Schritte, Gefäß und Flamme auf die Werkbank legen" }),
-    button("Streichen", () => { if (forgetRecipe(s, r.id)) v.changed("Rezept gestrichen."); }, { key: "recipe-rm-" + r.id })));
+  const list = s.recipes.map((r) => {
+    const name = h("input", "recipe-name");
+    name.type = "text"; name.value = r.name; name.maxLength = 40; name.dataset.control = "recipe-name-" + r.id; name.setAttribute("aria-label", "Name des Rezepts");
+    name.addEventListener("change", () => { if (renameRecipe(s, r.id, name.value)) v.changed(); });
+    const sicher = streichen === r.id;
+    return h("article", "ding", art("ves:" + r.vessel, "book"),
+      h("div", "ding-text", name, h("span", "small", recipeResult(s, r)), h("span", "small dim", recipeHow(s, r)), uebungZeile(s, r)),
+      h("div", "ding-knoepfe", button(sicher ? "Wirklich?" : "Streichen", () => {
+        if (!sicher) { streichen = r.id; v.refresh(); return; }
+        streichen = null;
+        if (forgetRecipe(s, r.id)) v.changed(`Rezept gestrichen: ${r.name}.`);
+      }, { key: "recipe-rm-" + r.id })));
+  });
   return h("div", "recipe-book", h("h3", "", `Rezeptbuch (${s.recipes.length})`),
-    list.length ? h("div", "item-grid", ...list) : empty("Noch keine Rezepte. Ein gelungenes Fläschchen kannst du nach dem Brauen ins Buch schreiben."));
+    list.length ? h("div", "ding-liste", ...list) : empty("Noch keine Rezepte. Ein gelungenes Fläschchen kannst du nach dem Brauen ins Buch schreiben."));
 }
 
 const kettle = { recipe: 0, n: 2 };
@@ -80,8 +93,7 @@ export function forRecipes(v: View, process: Exclude<Process, "none">) {
   const s = v.g.s, n = kettle.n;
   const rows = s.recipes.map((r) => ({ r, miss: missingFor(s, r, n, process) })).filter((x) => x.miss.length);
   if (!rows.length) return null;
-  return h("div", "for-recipes", h("h3", "", `Für Rezepte (${n} ${n === 1 ? "Portion" : "Portionen"}, wie am Kessel eingestellt)`),
-    h("div", "item-grid", ...rows.map(({ r, miss }) => card(h("strong", "", r.name),
-      h("p", "small dim", "fehlt: " + miss.map((m) => `${m.missing}× ${matName(s, m.material)}`).join(", ")),
-      row(button("Dafür verarbeiten", () => { const res = processForRecipe(s, r.id, n, process); v.changed(res.text, res.ok ? "info" : "danger"); }, { key: "for-recipe-" + r.id }))))));
+  return h("div", "for-recipes", h("h3", "", `Für deine Rezepte · ${n} ${n === 1 ? "Portion" : "Portionen"} im Kessel`),
+    h("div", "ding-liste", ...rows.map(({ r, miss }) => ding(art("ves:" + r.vessel, "book"), r.name, "fehlt: " + miss.map((m) => `${m.missing}× ${matName(s, m.material)}`).join(", "),
+      button("Verarbeiten", () => { const res = processForRecipe(s, r.id, n, process); v.changed(res.text, res.ok ? "info" : "danger"); }, { key: "for-recipe-" + r.id })))));
 }

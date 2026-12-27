@@ -3,7 +3,7 @@
 import { handgriffeEnde } from "./garten.ts";
 import { chronikEnde } from "./neue-welt.ts";
 import { holzschnitt } from "./holzschnitt.ts";
-import { T, bannen, epilog, ortName, ortStatus, vertreiben, weiterspielen, type OrtId } from "../game/nebel.ts";
+import { T, bannen, epilog, ortStatus, vertreiben, weiterspielen, type OrtId } from "../game/nebel.ts";
 import type { Game } from "./app.ts";
 import { statistik } from "../game/statistik.ts";
 import { SEITEN, geschichteOf, waehleEnde } from "../game/geschichte.ts";
@@ -25,7 +25,7 @@ export function nebelOrt(v: View, ort: OrtId): HTMLElement | null {
   if (st.zunge) {
     const z = st.zunge;
     return card(
-      h("div", "item-head", h("strong", "danger", `Nebel auf ${ortName(ort)}`)),
+      h("div", "item-head", h("strong", "danger", "Hier liegt Nebel")),
       h("p", "", st.hinweis),
       h("p", "dim small", `Solange er hier liegt, geht nichts, und jede Nacht kommt er näher. Womit vertreiben? Stärke mindestens ${z.potency}.`),
       s.potions.length ? h("div", "ding-liste", ...stapel(s.potions).map(({ p, n }) => ding(art("ves:" + p.exp.vessel, "flask"), p.name + mehrfach(n), potionReading(s, p),

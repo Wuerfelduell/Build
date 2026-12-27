@@ -7,7 +7,7 @@ import {
 } from "../game/kunst.ts";
 import type { Recipe } from "../game/rezepte.ts";
 import { day, type Potion, type RunState } from "../game/run.ts";
-import { button, card, ding, empty, field, h, heading, mehrfach, meter, row, select } from "./dom.ts";
+import { button, card, ding, empty, h, heading, mehrfach, meter, row } from "./dom.ts";
 import { art, icon } from "./icons.ts";
 import { potionLabel, potionReading, stapel, type View } from "./views.ts";
 import "./kunst.css";
@@ -66,12 +66,15 @@ export function reifeSeite(v: View): HTMLElement {
 /** What the keeper has worked out about each tone; only what is certain is written down. */
 function toeneBuch(s: RunState) {
   const alle = hoerbar(s), gesehen = kunstOf(s).gesehen;
+  // Tones nobody has seen beside another one: one line, not a card each that says nothing
+  const fremd = alle.filter((t) => !gesehen.some((b) => b.ton === t) && moeglich(s, t).length > 1);
   return h("div", "", h("h3", "", "Was du über die Töne weißt"),
-    h("div", "toene", ...alle.map((t) => {
+    fremd.length ? h("p", "small dim", `Noch nie neben einem anderen Ton gesehen: ${fremd.map((t) => tonName(s, t)).join(", ")}.`) : null,
+    h("div", "toene", ...alle.filter((t) => !fremd.includes(t)).map((t) => {
       const m = moeglich(s, t), mag = [...new Set(m.map((n) => n.mag))], meidet = [...new Set(m.flatMap((n) => n.meidet ?? []))];
       const n = gesehen.filter((b) => b.ton === t).length, andere = kreisVon(s, t).length;
       const zeile = (wort: string, xs: number[]) => h("p", "small", h("span", "dim", wort + " "), xs.length === 1 ? h("strong", "", tonName(s, xs[0]!)) : xs.length < andere ? xs.map((x) => tonName(s, x)).join(" oder ") : "noch offen");
-      const el = card(h("strong", "ton", tonName(s, t)), zeile("mag", mag), zeile("meidet", meidet), h("p", "small dim", m.length === 1 ? "Verstanden." : n ? `${n} ${n === 1 ? "Beobachtung" : "Beobachtungen"}` : "Noch nie neben einem anderen Ton gesehen."));
+      const el = card(h("strong", "ton", tonName(s, t)), zeile("mag", mag), zeile("meidet", meidet), h("p", "small dim", m.length === 1 ? "Verstanden." : `${n} ${n === 1 ? "Beobachtung" : "Beobachtungen"}`));
       if (m.length === 1) el.classList.add("focus");
       return el;
     })));
@@ -136,16 +139,27 @@ function vereinen(v: View): (HTMLElement | null)[] {
   const kopf = h("p", "dim", "Gieß das zweite Fläschchen in das erste. Mag der Grundton des ersten den des zweiten, trägt es danach beide Zeichen. Meidet er ihn, verdirbt das zweite. Im Kampf und in der Laterne zählt weiter nur das erste Zeichen.");
   if (s.ring < BALANCE.kunst.mischenAbRing) return [kopf, h("p", "notice", mischHindernis(s, undefined, undefined))];
   if (mit.length < 2) return [kopf, wahl.text ? h("p", "notice", wahl.text) : null, empty("Dafür brauchst du zwei Fläschchen mit verschiedenen Zeichen.")];
-  const opts = mit.map((p) => [String(p.id), `${potionLabel(s, p)} · ${tonName(s, tonVon(s, p))}`] as const);
-  const a = select("Erstes Fläschchen", "kelch-a", opts, wahl.a, (x) => { wahl.a = x; v.refresh(); }), b = select("Zweites Fläschchen", "kelch-b", opts, wahl.b, (x) => { wahl.b = x; v.refresh(); });
-  if (a.value === b.value && wahl.b !== b.value) b.selectedIndex = 1;
-  wahl.a = a.value; wahl.b = b.value;
-  const pa = mit.find((p) => String(p.id) === a.value), pb = mit.find((p) => String(p.id) === b.value), nein = mischHindernis(s, pa, pb);
+  // One shelf of bottles: the first tap is the one poured into, the second the one that goes in, a tap on a chosen one takes it back
+  const da = (id: string) => mit.find((p) => String(p.id) === id);
+  if (!da(wahl.a)) { wahl.a = da(wahl.b) ? wahl.b : ""; wahl.b = ""; }
+  if (!da(wahl.b)) wahl.b = "";
+  const pa = da(wahl.a), pb = da(wahl.b), nein = pa && pb ? mischHindernis(s, pa, pb) : null;
+  const flaschen = h("div", "saat-wahl", ...mit.map((p) => {
+    const id = String(p.id), platz = id === wahl.a ? 1 : id === wahl.b ? 2 : 0;
+    const b = button("", () => {
+      if (platz === 1) { wahl.a = wahl.b; wahl.b = ""; } else if (platz === 2) wahl.b = ""; else if (!wahl.a) wahl.a = id; else wahl.b = id;
+      wahl.text = "";
+      v.refresh();
+    }, { cls: "saat" + (platz ? " an" : ""), key: "kelch-flasche-" + id });
+    b.append(flaschenBild(p), h("strong", "", p.name), h("span", "small", tonName(s, tonVon(s, p))), h("span", "small dim", potionReading(s, p)), ...(platz ? [h("span", "small", platz === 1 ? "✓ das bleibt" : "✓ kommt hinein")] : []));
+    b.setAttribute("aria-pressed", String(!!platz));
+    return b;
+  }));
   const w = nein || !pa || !pb ? null : wissen(s, tonVon(s, pa), tonVon(s, pb));
-  const satz = nein ?? (w === null ? "Wie sich diese beiden Töne vertragen, weißt du noch nicht. Das Reiferegal zeigt es, ohne dass etwas verdirbt." : w > 0 ? "Das wird ein Zweiklang." : w < 0 ? "Das zweite Fläschchen wird verderben." : "Diese beiden sind einander gleichgültig. Nichts wird geschehen.");
-  const go = button("Vereinen", () => { const r = mische(s, Number(a.value), Number(b.value)); wahl.text = r.text; wahl.a = wahl.b = ""; v.changed(r.text, r.ok ? "win" : r.art === "verdorben" ? "danger" : "info"); }, { cls: "primary", disabled: !!nein, key: "kelch-go" });
+  const satz = !pa ? "Tipp das Fläschchen an, das bleiben soll." : !pb ? "Und jetzt das, das hineingegossen wird." : nein ?? (w === null ? "Wie sich diese beiden Töne vertragen, weißt du noch nicht. Das Reiferegal zeigt es, ohne dass etwas verdirbt." : w > 0 ? "Das wird ein Zweiklang." : w < 0 ? "Das zweite Fläschchen wird verderben." : "Diese beiden sind einander gleichgültig. Nichts wird geschehen.");
+  const go = button("Vereinen", () => { const r = mische(s, Number(wahl.a), Number(wahl.b)); wahl.text = r.text; wahl.a = wahl.b = ""; v.changed(r.text, r.ok ? "win" : r.art === "verdorben" ? "danger" : "info"); }, { cls: "primary", disabled: !pa || !pb || !!nein, key: "kelch-go" });
   go.prepend(icon("flask"));
-  return [kopf, wahl.text ? h("p", "notice", wahl.text) : null, h("div", "form-grid", field("Das erste", a), field("Das zweite, hineingegossen", b)), h("p", w !== null && w > 0 ? "success" : nein || (w !== null && w < 0) ? "danger" : "dim", satz), row(go)];
+  return [kopf, wahl.text ? h("p", "notice", wahl.text) : null, flaschen, h("p", w !== null && w > 0 ? "success" : nein || (w !== null && w < 0) ? "danger" : "dim", satz), row(go)];
 }
 
 // ---------- Practised recipes ----------

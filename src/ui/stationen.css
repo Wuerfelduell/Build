@@ -73,3 +73,15 @@
   .reife-platz:not(.leer)>* {grid-column:1}
   .reife-platz:not(.leer)>.row {grid-column:2;grid-row:1/span 6;margin:0}
 }
+/* Lamp posts: the goal on one strip */
+.lampen-ziel {display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u) * 3) calc(var(--u) * 8)}
+.lampen-ziel>div:last-child {flex:1 1 calc(var(--t) * 120);min-width:0}
+#panel .lampen-ziel p {margin:0 0 calc(var(--u) * 1)}
+.lampen-ziel .lamp-progress {margin:0;flex:none}
+#panel .front {margin:0}
+/* Recipes: a strip above the ingredients, the book below */
+.rezept-leiste {display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u) * 1) calc(var(--u) * 2);margin-bottom:calc(var(--u) * 3)}
+#panel .rezept-leiste button {margin:0}
+.bench-links {min-width:0;align-self:start}
+@container (min-width:700px) {.bench-controls>.bench-links {grid-column:1}}
+#panel .recipe-name {width:100%;box-sizing:border-box;padding:0;font-weight:600;background:none;border-radius:0;border-bottom:var(--u) dashed rgba(60,40,15,.35)}
