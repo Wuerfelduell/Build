@@ -14,7 +14,7 @@ import { blattGefunden } from "./geschichte.ts";
 import { lohnAnliegen } from "../game/folgen.ts";
 import { nachschub, nachschubRest, buyNachschub, INSTRUMENT_FOR, rewardText, wetterMorgen, conditions, phase, sellPotions, sellPrice, seedsForSale, seedPrice, buySeed, askMore, askState, buyInstrument, buyVessel, vesselKauf, day, deliver, gather, harvest, lampTest, lightLamp, matName, plant, requestOf, villagerOf, type ActiveRequest, type Potion } from "../game/run.ts";
 import { istNeu, nebensachen } from "../game/einfuehrung.ts";
-import { button, card, details, ding, empty, field, h, heading, row, select } from "./dom.ts";
+import { button, card, details, ding, empty, kaufKnopf, mehrfach, field, h, heading, row, select } from "./dom.ts";
 import { bildnis } from "./gesicht.ts";
 import { ereignisKarte, ereignisSeite } from "./ereignis.ts";
 import { icon, art, letzthofKey } from "./icons.ts";
@@ -26,13 +26,7 @@ import { NACHSCHUB, plus } from "../game/umstand.ts";
 import { chronikTeil } from "./neue-welt.ts";
 import { bannErkannt, blockiert, frontFor, kompassText, lampGrund, lampenNoetig, lampenRing, naechteNoetig, nebelOf, ringNaechte, ringName } from "../game/nebel.ts";
 import { NEBEL } from "../game/nebel-werte.ts";
-import { channels, potionLabel, potionOptions, potionReading, vesselOptions, type View } from "./views.ts";
-
-/** Buying: the price stands on the button; too poor, and it says how much is missing. */
-function kaufKnopf(s:View["g"]["s"],price:number,action:()=>void,o:{key:string;kredit?:boolean;zu?:boolean}){
-  const fehlt=price-s.coins;
-  return button(o.kredit?"Anschreiben":fehlt>0?`${price} · fehlen ${fehlt}`:`Kaufen · ${price}`,action,{disabled:!!o.zu||fehlt>0&&!o.kredit,key:o.key});
-}
+import { channels, potionLabel, potionOptions, potionReading, stapel, vesselOptions, type View } from "./views.ts";
 
 export class Books {
   private choices = new Map<string,string>();
@@ -119,7 +113,7 @@ export class Books {
   /** The shopkeeper's stall: buying, only there. */
   shop(v:View) {
     const s=v.g.s, nebelDa=!!blockiert(s,"kraemer");
-    const buy=(name:string,description:string,price:number,action:()=>void,key:string,pic:Element,kredit=false,zu=false)=>ding(pic,name,description+(kredit?` Der Krämer schreibt ${price-Math.max(0,s.coins)} an.`:""),kaufKnopf(s,price,action,{key,kredit,zu:zu||nebelDa}));
+    const buy=(name:string,description:string,price:number,action:()=>void,key:string,pic:Element,kredit=false,zu=false)=>ding(pic,name,description+(kredit?` Der Krämer schreibt ${price-Math.max(0,s.coins)} an.`:""),kaufKnopf(s.coins,price,action,{key,kredit,zu:zu||nebelDa}));
     const instruments=channels(s).filter(ch=>!s.instruments.includes(ch)).map(ch=>buy(INSTRUMENT_FOR[ch].name,"Zeigt "+CHANNEL_LABEL[ch]+" genau.",INSTRUMENT_FOR[ch].price,()=>{if(buyInstrument(s,ch))v.changed("Neues Instrument: "+INSTRUMENT_FOR[ch].name+". Es steht jetzt auf dem Messtisch.","win");},"instrument-"+ch,art("ins:"+ch,"eye")));
     const vessels=VESSELS.filter(x=>x.ring<=s.ring&&s.world.vessels.includes(x.id)&&!s.vessels.includes(x.id)).map(x=>buy(x.name,"Für die Werkbank.",x.price,()=>{if(buyVessel(s,x.id))v.changed("Neues Gefäß: "+x.name+"."+(s.coins<0?` Der Krämer schreibt ${-s.coins} an. Was du verdienst, geht zuerst dorthin.`:""),"win");},"buy-"+x.id,art("ves:"+x.id,"flask"),vesselKauf(s,x.id)==="kredit"));
     const seeds=seedsForSale(s).map(m=>buy(m.name,`Du hast ${s.stock[m.id]??0}.`,seedPrice(s,m.id),()=>{if(buySeed(s,m.id))v.changed(`Ein Korn ${m.name} gekauft. Säen kannst du es im Garten.`,"info");},"seed-"+m.id,samenBild(m.id)));
@@ -132,13 +126,13 @@ export class Books {
     const sell=(ids:number[],what:string)=>{const coins=sellPotions(s,ids);v.changed(coins?`${what} verkauft: +${coins} ${coins===1?"Münze":"Münzen"}.`:"Der Krämer winkt ab.",coins?"info":"danger");};
     const sales=s.potions.length?h("div","",
       plain.length?row(button(`Alle ohne Zeichen verkaufen (${plain.length}× · +${plain.reduce((n,p)=>n+sellPrice(p,s),0)})`,()=>sell(plain.map(p=>p.id),plain.length===1?"Ein Fläschchen":plain.length+" Fläschchen"),{key:"sell-plain",disabled:nebelDa})):null,
-      h("div","ding-liste",...s.potions.map(p=>ding(art("ves:"+p.exp.vessel,"flask"),p.name,potionReading(s,p),button(`+${sellPrice(p,s)} Münzen`,()=>sell([p.id],p.name),{key:"sell-"+p.id,title:p.name+" verkaufen",disabled:nebelDa})))))
+      h("div","ding-liste",...stapel(s.potions).map(({p,n})=>ding(art("ves:"+p.exp.vessel,"flask"),p.name+mehrfach(n),potionReading(s,p),button(`+${sellPrice(p,s)} Münzen`,()=>sell([p.id],p.name),{key:"sell-"+p.id,title:p.name+" verkaufen",aria:`${p.name} für ${sellPrice(p,s)} verkaufen`,disabled:nebelDa})))))
       :empty("Du trägst keine Fläschchen, die du verkaufen könntest.");
     const offen=this.choices.get("laden")??"waren", bauen=AUSBAU.filter(a=>!hatAusbau(s,a.id)&&angeboten(s,a)&&s.coins>=priceOf(a.id,s)).length;
     const reiter=h("nav","subtabs laden-reiter",...([["waren","Waren"],["ausbau","Ausbau"+(bauen?` (${bauen})`:"")],["verkaufen","Verkaufen"]] as const).map(([id,name])=>{const x=button(name,()=>{this.choices.set("laden",id);v.refresh();},{key:"laden-"+id});if(id===offen)x.classList.add("on");x.setAttribute("aria-pressed",String(id===offen));return x;}));
     const kopf=[heading("Krämer · "+s.coins+(s.coins===1?" Münze":" Münzen")),n.oben,reiter];
-    if(offen==="ausbau")return h("section","stores",...kopf,...ausbauTeil(v),n.unten);
-    if(offen==="verkaufen")return h("section","stores",...kopf,h("h3","","Fläschchen verkaufen"),sales,n.unten);
+    if(offen==="ausbau")return h("section","stores",...kopf,...ausbauTeil(v));
+    if(offen==="verkaufen")return h("section","stores",...kopf,h("h3","","Fläschchen verkaufen"),sales);
     return h("section","stores",...kopf,bestellungKarte(v),
       h("h3","","Saatgut"),seeds.length?h("div","ding-liste",...seeds):empty("Noch kein Saatgut."),
       h("h3","","Instrumente"),instruments.length?h("div","ding-liste",...instruments):null,schon(s.instruments.map(ch=>INSTRUMENT_FOR[ch].name)),
@@ -168,8 +162,8 @@ export class Books {
   /** Measuring table: the instruments you own and what they show. */
   measure(v:View) {
     const s=v.g.s;
-    const list=s.instruments.map(ch=>card(h("div","item-head",art("ins:"+ch,"eye"),h("strong","",INSTRUMENT_FOR[ch].name)),h("p","small dim","Zeigt "+CHANNEL_LABEL[ch]+" als genaue Zahl. Wirkt bei jedem Gebräu an der Werkbank.")));
-    return h("section","stores",heading("Messtisch"),list.length?h("div","item-grid",...list):empty("Der Tisch ist leer. Instrumente gibt es beim Krämer."));
+    const list=s.instruments.map(ch=>ding(art("ins:"+ch,"eye"),INSTRUMENT_FOR[ch].name,`Zeigt ${CHANNEL_LABEL[ch]} als genaue Zahl.`));
+    return h("section","stores",heading("Messtisch"),h("p","dim",list.length?"Was hier steht, misst bei jedem Gebräu an der Werkbank von selbst mit.":"Der Tisch ist leer. Instrumente gibt es beim Krämer. Danach steht bei jedem Befund eine genaue Zahl."),list.length?h("div","ding-liste",...list):null);
   }
   lamps(v:View) {
     const s=v.g.s;
@@ -193,7 +187,8 @@ export class Books {
     }));
     progress.setAttribute("role","img");
     progress.setAttribute("aria-label",`${lamps.length} entzündet, ${working} hielten letzte Nacht. Ziel: ${count}`);
-    const lampCard=(l:typeof s.lamps[number])=>card(h("div","item-head",icon("lantern"),h("strong","","Laterne im "+VESSELS.find(x=>x.id===l.frame)?.name+"-Gestell")),h("p","",l.fuel.name+" · "+potionReading(s,l.fuel)),h("p","dim",`Ring ${l.ring} · noch ${l.nightsLeft} ${l.nightsLeft===1?"Nacht":"Nächte"}`),h("p",l.lastNight===true?"success":l.lastNight===false?"danger":"dim","Letzte Nacht: "+(l.lastNight===null?"noch nicht erprobt":l.lastNight?"hielt":"flackerte")));
+    const lampCard=(l:typeof s.lamps[number])=>ding(icon("lantern"),`${l.fuel.name} im ${VESSELS.find(x=>x.id===l.frame)?.name}-Gestell`,
+      h("div","small",h("span","dim",`${potionReading(s,l.fuel)} · noch ${l.nightsLeft} ${l.nightsLeft===1?"Nacht":"Nächte"} · `),h("span",l.lastNight===true?"success":l.lastNight===false?"danger":"dim",l.lastNight===null?"brennt heute zum ersten Mal":l.lastNight?"hielt letzte Nacht":"flackerte letzte Nacht")));
     const naechte=target<4?naechteNoetig(target):1,folge=naechte>1?`, ${naechte} Nächte in Folge (bisher ${ringNaechte(s)}),`:"";
     const grenzNaechte=target>=4?h("p","small "+(nebelOf(s).grenzeNaechte?"success":"dim"),`Nächte in Folge gehalten: ${nebelOf(s).grenzeNaechte} von ${NEBEL.grenzeNaechte}`):null;
     const wahl=this.lampChoices(v,target);
@@ -201,10 +196,10 @@ export class Books {
       // What the keeper came for stands on top: which bottle holds tonight
       s.potions.length?wahl:null,
       card(progress,h("p","",target>=4?`${count} Laternen an der Grenze, ${NEBEL.grenzeNaechte} Nächte in Folge: dann gibt der Nebel zurück, was er genommen hat.`:target===3?`${count} Laternen hier${folge} zeigen den Weg zur Nebelgrenze.`:`${count} Laternen${folge} öffnen den nächsten Ring.`),h("p","small dim",`${lamps.length} ${lamps.length===1?"brennt":"brennen"} · ${working} ${working===1?"hielt":"hielten"} letzte Nacht. Sie müssen in derselben Nacht halten.`),grenzNaechte),
-      h("h3","","Brennende Laternen"),...s.lamps.filter(l=>l.ring===target).map(lampCard),
-      s.lamps.some(l=>l.ring!==target)?details(`Laternen früherer Ringe (${s.lamps.filter(l=>l.ring!==target).length}) · ${plus(s,"halbHinten")>0?"zählen gegen den Nebel nur halb und öffnen nichts mehr":"drücken den Nebel zurück, öffnen aber nichts mehr"}`,s.lamps.filter(l=>l.ring!==target).map(lampCard)):null,
+      h("h3","","Brennende Laternen"),h("div","ding-liste",...s.lamps.filter(l=>l.ring===target).map(lampCard)),
+      s.lamps.some(l=>l.ring!==target)?details(`Laternen früherer Ringe (${s.lamps.filter(l=>l.ring!==target).length}) · ${plus(s,"halbHinten")>0?"zählen gegen den Nebel nur halb und öffnen nichts mehr":"drücken den Nebel zurück, öffnen aber nichts mehr"}`,[h("div","ding-liste",...s.lamps.filter(l=>l.ring!==target).map(lampCard))]):null,
       s.lamps.some(l=>l.ring===target)?null:empty("An dieser Front brennt keine Laterne."),
-      ...(()=>{const out=s.lampNights.filter(n=>n.burnedOut).slice(-5).reverse();return out.length?[h("h3","","Heruntergebrannt"),...out.map(n=>card(h("div","item-head",icon("lantern"),h("strong","",`${n.fuelName} im ${VESSELS.find(x=>x.id===n.frame)?.name??n.frame}-Gestell`)),h("p",n.held?"success":"danger",`Letzte Nacht (Tag ${n.day}): ${n.held?"hielt":"flackerte"}, dann erloschen.`)))]:[];})(),s.potions.length?null:wahl,nebelOrtTeile(v,"laterne").unten);
+      ...(()=>{const out=s.lampNights.filter(n=>n.burnedOut).slice(-5).reverse();return out.length?[h("h3","","Heruntergebrannt"),h("div","ding-liste",...out.map(n=>ding(icon("lantern"),`${n.fuelName} im ${VESSELS.find(x=>x.id===n.frame)?.name??n.frame}-Gestell`,h("span","small "+(n.held?"success":"danger"),`Letzte Nacht (Tag ${n.day}): ${n.held?"hielt":"flackerte"}, dann erloschen.`))))]:[];})(),s.potions.length?null:wahl,nebelOrtTeile(v,"laterne").unten);
   }
   /** Every potion at once, with what the lamp would make of it tonight: the post is the keeper's test bench for wards. */
   private lampChoices(v:View,target:number){
@@ -212,7 +207,7 @@ export class Books {
     if(!s.potions.length)return card(h("h3","","Laterne anzünden"),empty("Du brauchst Brennstoff: ein Fläschchen von der Werkbank. Hier siehst du dann für jedes, ob es hält."));
     // Each potion in the best frame the keeper owns (holds > a ward that falls short > backfires > no ward)
     const rate=(p:typeof s.potions[number],frame:string)=>{const why=lampTest(s,p,frame)?null:lampGrund(s,target,p,frame,cond);return {p,frame,why,rank:why===null?0:why.startsWith("Das ist kein Bann")?3:why.startsWith("In diesem Gestell")?2:1};};
-    const rated=s.potions.map(p=>s.vessels.map(f=>rate(p,f)).sort((a,b)=>a.rank-b.rank||(a.frame===p.exp.vessel?-1:b.frame===p.exp.vessel?1:0))[0]!).sort((a,b)=>a.rank-b.rank||a.p.id-b.p.id);
+    const rated=stapel(s.potions).map(({p,n})=>({n,...s.vessels.map(f=>rate(p,f)).sort((a,b)=>a.rank-b.rank||(a.frame===p.exp.vessel?-1:b.frame===p.exp.vessel?1:0))[0]!})).sort((a,b)=>a.rank-b.rank||a.p.id-b.p.id);
     // A lamp names a ward for what it is: from now on the bench and the books show its sign as "Bannen"
     const learnt=bannErkannt(s,rated.filter(r=>r.rank<=1).map(r=>r.p));
     if(learnt)queueMicrotask(()=>v.changed(learnt,"win"));
@@ -226,21 +221,38 @@ export class Books {
       const morgenText=[morgen!==cond.weather?(WEATHER_LABEL[morgen]==="klar"?"klarer Himmel":WEATHER_LABEL[morgen]):"",mond!==cond.moon?MOON_LABEL[mond].replace("zunehmend","zunehmender Mond").replace("abnehmend","abnehmender Mond"):""].filter(Boolean).join(" und ");
       return (all.length?`Bei ${all.join(", ")} hielte sie nicht.`:"Hält bei jedem Wetter und Mond.")+(kipptMorgen?` Morgen kommt ${morgenText}: Dann flackert sie.`:"");
     };
-    const rows=rated.map(({p,frame,why,rank})=>h("li","lamp-fuel "+(rank===0?"holds":rank===1?"almost":"no"),
-      h("div","lamp-fuel-text",h("strong","",p.name),h("span","dim small"," · "+potionReading(s,p)),h("p",rank===0?"success":rank===1?"notice":"dim small",rank===0?`✦ Hält heute Nacht (im ${frameName(frame)}-Gestell). ${weak(p,frame)}`:why!),rank===0?null:(()=>{const z=zettelHinweis(s,p.exp);return z?h("p","small zettel-hinweis",z):null;})()),
-      button(rank===0?"Anzünden":"Trotzdem",()=>{const r=lightLamp(s,p.id,frame);v.changed(r.text,r.ok?"win":"fog");if(nebensachen(s))blattGefunden(v.g,laternenBlatt(s),"In den Pfahl geklemmt, wo der Draht der Laterne sitzt, steckt ein gefaltetes Blatt.");},{cls:rank===0?"primary":"",key:"light-"+p.id,title:`Im ${frameName(frame)}-Gestell anzünden`})));
-    const holds=rated.filter(r=>r.rank===0).length;
+    const zeile=({p,n,frame,why,rank}:typeof rated[number])=>h("li","lamp-fuel "+(rank===0?"holds":rank===1?"almost":"no"),
+      h("div","lamp-fuel-text",h("strong","",p.name+mehrfach(n)),h("span","dim small"," · "+potionReading(s,p)),h("p",rank===0?"success":rank===1?"notice":"dim small",rank===0?`✦ Hält heute Nacht (im ${frameName(frame)}-Gestell). ${weak(p,frame)}`:why!),rank===0?null:(()=>{const z=zettelHinweis(s,p.exp);return z?h("p","small zettel-hinweis",z):null;})()),
+      button(rank===0?"Anzünden":"Trotzdem anzünden",()=>{const r=lightLamp(s,p.id,frame);v.changed(r.text,r.ok?"win":"fog");if(nebensachen(s))blattGefunden(v.g,laternenBlatt(s),"In den Pfahl geklemmt, wo der Draht der Laterne sitzt, steckt ein gefaltetes Blatt.");},{cls:rank===0?"primary":"",key:"light-"+p.id,title:`Im ${frameName(frame)}-Gestell anzünden`}));
+    // What is no ward at all stays out of the way: a list to open, not a wall to scroll past
+    const gut=rated.filter(r=>r.rank<=1),rest=rated.filter(r=>r.rank>1),zahl=rest.reduce((k,r)=>k+r.n,0);
+    const weitere=rest.length>2?details(`${zahl} Fläschchen taugen heute nicht für eine Laterne`,[h("ul","lamp-fuels",...rest.map(zeile))]):null;
+    if(weitere)weitere.dataset.control="lampen-rest";
+    const holds=rated.filter(r=>r.rank===0).reduce((k,r)=>k+r.n,0);
     return card(h("h3","","Laterne anzünden"),
       h("p","small "+(holds?"success":"dim"),holds?`${holds===1?"Dieses Fläschchen hält":holds+" Fläschchen halten"} den Nebel heute Nacht.`:"Noch hält keins. Ein Bann muss sich gegen die Beschreibung des Nebels oben stemmen."),
-      h("ul","lamp-fuels",...rows));
+      gut.length||!weitere?h("ul","lamp-fuels",...(weitere?gut:rated).map(zeile)):null,weitere);
   }
+  /** The new world is asked for twice, on the page itself. */
+  aufgeben=false;
   textbook(v:View) {
     const {g}=v;
     const names:Record<string,string>={quest:"Anliegen",lamp:"Laterne",codex:"Kodex",ring:"Ring",fight:"Kampf",journey:"Weg",garten:"Garten",bluete:"Nebelblüte",ausbau:"Ausbau",geheimnis:"Leute",vertrauen:"Leute",beichte:"Leute",geschichte:"Leute",boss:"Wächter"};
-    return h("section","textbook",heading("Lehrbuch","Was in jeder Welt gilt. Es bleibt, wenn alles andere vergessen ist."),h("p","dim",`${GK_POOL.filter(x=>g.known.includes(x.id)).length} von ${GK_POOL.length} Seiten beschrieben`),...(istNeu(g.s)?[]:chronikTeil(g,()=>v.changed())),...handgriffeTeil(),h("h3","","Seiten"),h("div","lehr-pages",...GK_POOL.map((e,i)=>{
-      const known=g.known.includes(e.id);
-      return h("article","lehr-page "+(known?"written":"locked"),h("span","small dim",`Seite ${i+1}`),known?h("p","",e.text):h("div","locked-message",icon("lock"),h("span","","Verschlossene Seite"),h("span","small dim",[...new Set(e.from.map(x=>names[x.split(":")[0]!]??"") )].join(" · "))));
-    })),h("p","dim small","Saat: "+g.s.seed),button("Neue Welt",()=>{if(confirm("Diese Welt aufgeben und eine neue beginnen? Das Lehrbuch bleibt.")){v.close();g.newRun();}},{key:"newrun"}));
+    const da=GK_POOL.filter(e=>g.known.includes(e.id)),zu=GK_POOL.filter(e=>!g.known.includes(e.id)),neuling=istNeu(g.s);
+    const wahl=this.choices.get("lehrbuch")??"seiten",offen=neuling&&wahl==="chronik"?"seiten":wahl;
+    const seiten:[string,string][]=[["seiten",`Seiten (${da.length})`],["handgriffe","Handgriffe"],...(neuling?[]:[["chronik","Chronik"] as [string,string]])];
+    const reiter=h("nav","subtabs laden-reiter",...seiten.map(([id,name])=>{const x=button(name,()=>{this.choices.set("lehrbuch",id);this.aufgeben=false;v.refresh();},{key:"lehrbuch-"+id});if(id===offen)x.classList.add("on");x.setAttribute("aria-pressed",String(id===offen));return x;}));
+    // Where the closed pages come from, said once instead of one empty page each
+    const quellen=[...new Set(zu.flatMap(e=>e.from.map(x=>names[x.split(":")[0]!]??"")))].filter(Boolean);
+    const inhalt=offen==="handgriffe"?handgriffeTeil():offen==="chronik"?chronikTeil(g,()=>v.changed()):[
+      h("p","dim","Was in jeder Welt gilt. Es bleibt, wenn alles andere vergessen ist."),
+      da.length?h("div","lehr-zeilen",...da.map(e=>h("article","lehr-zeile",h("span","small dim",`Seite ${GK_POOL.indexOf(e)+1}`),h("p","",e.text)))):empty("Noch steht nichts darin."),
+      zu.length?h("p","small dim",`${zu.length} Seiten sind noch verschlossen. Neue gibt es für: ${quellen.join(", ")}.`):h("p","success","Alle Seiten sind beschrieben."),
+    ];
+    const ende=this.aufgeben
+      ?h("div","notice",h("p","","Diese Welt aufgeben und eine neue beginnen? Das Lehrbuch bleibt, alles andere ist fort."),row(button("Welt aufgeben",()=>{this.aufgeben=false;v.close();g.newRun();},{key:"newrun-ja"}),button("Hierbleiben",()=>{this.aufgeben=false;v.refresh();},{key:"newrun-nein"})))
+      :row(button("Neue Welt …",()=>{this.aufgeben=true;v.refresh();document.querySelector('[data-control="newrun-ja"]')?.scrollIntoView({block:"nearest"});},{cls:"quiet small",key:"newrun"}),h("span","small dim","Diese Welt: "+g.s.seed));
+    return h("section","textbook",heading("Lehrbuch"),reiter,...inhalt,h("div","lehrbuch-ende",ende));
   }
   log(v:View) {
     const groups=new Map<number,typeof v.g.s.log>();

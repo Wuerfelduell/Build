@@ -233,7 +233,7 @@ export class App {
   private hauptknopf(){return this.station?.id==="haus"||matchMedia("(pointer:coarse)").matches?null:[...this.body.querySelectorAll<HTMLButtonElement>("button.primary:enabled")].find(b=>b.offsetParent)??null;}
   /** A station in the world was used (docs/STATIONEN.md). The HTML UI still maps it to a tab; UI-2 gives each its own screen. */
   openStation(id:StationId, at:{x:number;y:number;index?:number}){
-    this.station={id,index:at.index,x:at.x,y:at.y};
+    this.station={id,index:at.index,x:at.x,y:at.y};this.books.aufgeben=false;
     this.show(STATION_SCREEN[id]);
   }
   /** Called every frame with the keeper's tile: walking away from the station closes its screen. */

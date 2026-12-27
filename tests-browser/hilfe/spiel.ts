@@ -499,7 +499,7 @@ export function dorf(p: Page) {
     },
     async ernten() {
       await expect(fenster.getByText("Reif", { exact: true })).toBeVisible();
-      await taste(/^Ernten/).click();
+      await taste(/^Ernten (\(|und die)/).click();
       await expect(fenster.getByRole("heading", { name: "Säen" })).toBeVisible();
     },
     async anzuenden() {

@@ -7,9 +7,9 @@ import {
 } from "../game/kunst.ts";
 import type { Recipe } from "../game/rezepte.ts";
 import { day, type Potion, type RunState } from "../game/run.ts";
-import { button, card, empty, field, h, heading, meter, row, select } from "./dom.ts";
+import { button, card, ding, empty, field, h, heading, mehrfach, meter, row, select } from "./dom.ts";
 import { art, icon } from "./icons.ts";
-import { potionLabel, potionReading, type View } from "./views.ts";
+import { potionLabel, potionReading, stapel, type View } from "./views.ts";
 import "./kunst.css";
 
 const zahl = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
@@ -23,11 +23,19 @@ function reifeZeile(p: Potion): HTMLElement {
 
 // ---------- Reiferegal ----------
 
+/** The empty place the keeper picked for the next bottle (null: the first one). */
+let regalZiel: number | null = null;
+
 export function reifeSeite(v: View): HTMLElement {
-  const s = v.g.s, r = regal(s), letzte = kunstOf(s).letzte, frei = r.includes(null);
+  const s = v.g.s, r = regal(s), ziel = regalZiel !== null && r[regalZiel] === null ? regalZiel : r.indexOf(null), letzte = kunstOf(s).letzte, frei = r.includes(null);
   const plaetze = r.map((p, i) => {
     const war = letzte?.tag === day(s) ? letzte.summen[i] : null;
-    if (!p) return h("li", "reife-platz leer", h("span", "dim small", `Platz ${i + 1}`), h("span", "dim", "leer"));
+    if (!p) {
+      // An empty place is a button: the next bottle goes there
+      const b = button(i === ziel ? "Hierhin" : "leer", () => { regalZiel = i; v.refresh(); }, { cls: i === ziel ? "an" : "", key: `reife-platz-${i}`, title: `Platz ${i + 1}: das nächste Fläschchen hierher` });
+      b.setAttribute("aria-pressed", String(i === ziel));
+      return h("li", "reife-platz leer" + (i === ziel ? " ziel" : ""), b);
+    }
     const w = vorhersage(s, i);
     return h("li", "reife-platz" + (w === null ? "" : w > 0 ? " gut" : w < 0 ? " schlecht" : ""),
       h("div", "item-head", flaschenBild(p), h("strong", "", p.name)),
@@ -43,11 +51,11 @@ export function reifeSeite(v: View): HTMLElement {
   });
   for (const b of plaetze.flatMap((x) => [...x.querySelectorAll<HTMLButtonElement>("button[title]")])) b.setAttribute("aria-label", b.title);
   return h("section", "stores kunst-seite", heading("Reiferegal"),
-    h("p", "dim", "Jedes Fläschchen hat einen Grundton: den Sinn, der am lautesten aus ihm spricht. Über Nacht reift es neben einem Ton, den es mag, und leidet neben einem, den es meidet. Auch Fläschchen ohne Zeichen sind Nachbarn."),
+    h("p", "dim", "Über Nacht reift ein Fläschchen neben einem Ton, den es mag, und leidet neben einem, den es meidet. Probier Nachbarn aus, auch solche ohne Zeichen."),
     h("ol", "reife-reihe", ...plaetze),
-    h("h3", "", "Dazustellen"),
+    h("h3", "", frei ? `Auf Platz ${ziel + 1} stellen` : "Dazustellen"),
     s.potions.length ? h("div", "saat-wahl", ...s.potions.map((p) => {
-      const b = button("", () => { if (stelleInsRegal(s, p.id)) v.changed(); }, { disabled: !frei, cls: "saat", key: "reife-hin-" + p.id });
+      const b = button("", () => { if (stelleInsRegal(s, p.id, ziel)) { regalZiel = null; v.changed(); } }, { disabled: !frei, cls: "saat", key: "reife-hin-" + p.id });
       b.append(flaschenBild(p), h("strong", "", p.name), h("span", "small", tonName(s, tonVon(s, p))), h("span", "small dim", potionReading(s, p)));
       return b;
     })) : empty("Du trägst kein Fläschchen bei dir."),
@@ -71,7 +79,7 @@ function toeneBuch(s: RunState) {
 
 // ---------- Mischkelch ----------
 
-const wahl = { seite: "stuecke" as "stuecke" | "vereinen", a: "", b: "", platz: new Map<string, string>(), text: "" };
+const wahl = { seite: "stuecke" as "stuecke" | "vereinen", a: "", b: "", text: "" };
 
 export function kelchSeite(v: View): HTMLElement {
   const s = v.g.s;
@@ -87,7 +95,7 @@ export function kelchSeite(v: View): HTMLElement {
 function stuecke(v: View): (HTMLElement | null)[] {
   const s = v.g.s, alle = [...pruefeStuecke(s)].sort((a, b) => Number(a.fertig !== undefined) - Number(b.fertig !== undefined));
   const rest = Math.min(3, s.ring + 1);
-  return [h("p", "dim", "Dinge, die der alte Meister nie fertig bekommen hat. Sie eilen nicht. Was darin sitzt, bleibt darin."),
+  return [h("p", "dim", "Dinge, die der alte Meister nie fertig bekommen hat. Sie eilen nicht. Was passt, bleibt darin. Was nicht passt, behältst du."),
     h("div", "stueck-liste", ...alle.map((st) => stueckKarte(v, st))),
     s.ring < 3 ? h("p", "small dim", `Hinter Ring ${rest} liegen weitere.`) : null];
 }
@@ -108,11 +116,17 @@ function stueckKarte(v: View, st: StueckStand): HTMLElement {
   st.plaetze.forEach((x, i) => {
     const key = `${st.id}-${i}`;
     if (x.voll) { el.append(h("p", "stueck-platz voll success", `✓ ${forderungText(s, x.will)} · ${x.voll}`)); return; }
-    // Bottles that surely fit first, then the ones that might
-    const liste = s.potions.map((p) => ({ p, m: passtHinweis(s, x.will, p) })).filter(({ m }) => m !== "✗ ").sort((a, b) => Number(b.m === "✓ ") - Number(a.m === "✓ "));
-    const sel = select(`Fläschchen für: ${forderungText(s, x.will)}`, "stueck-" + key, liste.map(({ p, m }) => [String(p.id), m + potionLabel(s, p)] as const), wahl.platz.get(key) ?? "", (val) => wahl.platz.set(key, val));
+    // Bottles that surely fit stand there with their button. The ones whose sign is still unknown are tried in one go: a
+    // bottle that does not fit is never lost.
+    const mit = stapel(s.potions).map((y) => ({ ...y, m: passtHinweis(s, x.will, y.p) })), sicher = mit.filter(({ m }) => m === "✓ "), offen = mit.filter(({ m }) => m === "? ");
+    const lege = (ps: readonly Potion[]) => {
+      for (const p of ps) { const r = legeEin(s, st.id, i, p.id); if (r.ok) { v.changed(r.text, r.fertig ? "win" : "info"); return; } }
+      v.changed(ps.length === 1 ? "Es passt nicht. Das Fläschchen behältst du." : "Keins davon passt. Du behältst sie alle.", "info");
+    };
     el.append(h("div", "stueck-platz", h("p", "", h("strong", "", forderungText(s, x.will))),
-      liste.length ? row(sel, button("Einlegen", () => { const r = legeEin(s, st.id, i, Number(sel.value)); v.changed(r.text, r.fertig ? "win" : r.ok ? "info" : "danger"); }, { cls: "primary", key: "einlegen-" + key })) : h("p", "small dim", "Nichts, was du trägst, passt.")));
+      ...sicher.map(({ p, n }) => ding(flaschenBild(p), p.name + mehrfach(n), potionReading(s, p), button("Einlegen", () => lege([p]), { cls: "primary", key: `einlegen-${key}-${p.id}` }))),
+      offen.length ? button(offen.length === 1 ? `${offen[0]!.p.name} probieren` : `${offen.length} unbekannte Fläschchen probieren`, () => lege(offen.map(({ p }) => p)), { key: "probieren-" + key }) : null,
+      sicher.length || offen.length ? null : h("p", "small dim", "Nichts, was du trägst, passt.")));
   });
   return el;
 }
