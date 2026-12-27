@@ -51,7 +51,7 @@ export function reifeSeite(v: View): HTMLElement {
   });
   for (const b of plaetze.flatMap((x) => [...x.querySelectorAll<HTMLButtonElement>("button[title]")])) b.setAttribute("aria-label", b.title);
   return h("section", "stores kunst-seite", heading("Reiferegal"),
-    h("p", "dim", "Über Nacht reift ein Fläschchen neben einem Ton, den es mag, und leidet neben einem, den es meidet. Probier Nachbarn aus, auch solche ohne Zeichen."),
+    h("p", "dim", "Über Nacht reift ein Fläschchen neben einem Ton, den es mag, und leidet neben einem, den es meidet. Auch Fläschchen ohne Zeichen sind Nachbarn. Gereift wirkt es stärker, brennt länger, und wer es bekommt, zahlt mehr und traut dir mehr."),
     h("ol", "reife-reihe", ...plaetze),
     h("h3", "", frei ? `Auf Platz ${ziel + 1} stellen` : "Dazustellen"),
     s.potions.length ? h("div", "saat-wahl", ...s.potions.map((p) => {

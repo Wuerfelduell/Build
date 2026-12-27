@@ -4,6 +4,8 @@
     "text": "Ein Pfosten mit mehr Brettern, als es Orte geben kann. Der Nebel kennt keine Entfernungen. Er führt dich dahin, woran du denkst, aber auf jedem Weg nur einmal.",
     "neu": "Dem Brett ohne Namen folgen",
     "neuHinweis": "ein Ort, den du nicht kennst",
+    "gerede": "Dem Brett folgen, auf dem steht: {Ort}",
+    "geredeHinweis": "davon redet das Dorf, ohne es zu wissen",
     "bleiben": "Auf dem Weg bleiben",
     "geblieben": "Du lässt den Pfosten stehen. Hinter dir knarrt ein Brett, als hätte es sich nach dir umgedreht."
   },

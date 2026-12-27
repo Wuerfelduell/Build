@@ -123,12 +123,12 @@ export function waageSeite(g: Game, bild: HTMLCanvasElement | null, folgt: (x: A
   male();
 }
 
-/** Known places in the inventory: what waits there, and the laws they told that are not proven yet. */
+/** Known places in the inventory: what waits there, and where the laws they told are kept. */
 export function staettenListe(g: Game): HTMLElement[] {
   const s = g.s, da = bekannteStaetten(s), wahr = wahrheiten(s);
   if (!da.length) return [];
   return [h("h3", "", `Orte im Nebel (${da.length} von ${STATT_IDS.length})`),
     h("p", "small dim", `An jedem Weg steht ein Wegweiser. Einmal je Weg führt er dich an einen dieser Orte.${geloest(s, "kammer") || STATT_IDS.filter((id) => geloest(s, id)).length >= STAETTEN.kammerAb ? "" : " Ein Brett ist noch zugenagelt."}`),
     h("div", "item-grid", ...da.map((id) => h("article", "card", h("strong", "", stattName(id)), h("p", `small${geloest(s, id) ? " success" : ""}`, lage(s, id)[0]!.toUpperCase() + lage(s, id).slice(1) + ".")))),
-    ...(wahr.length ? [h("h3", "", "Im Nebel gehört"), h("p", "small dim", "Was dort gesagt wird, ist wahr. In den Kodex kommt es erst, wenn du es selbst zeigst."), h("ul", "statt-liste", ...wahr.map((t) => h("li", "", t)))] : [])];
+    ...(wahr ? [h("p", "small dim", `${wahr === 1 ? "Ein Gesetz hast" : `${wahr} Gesetze hast`} du dort gehört und noch nicht bewiesen. ${wahr === 1 ? "Es steht" : "Sie stehen"} im Notizbuch bei den Theorien.`)] : [])];
 }

@@ -62,6 +62,8 @@ Das Gerede hängt an allem anderen im Spiel (`tat` in `gerede.ts`). Eine Tat kos
 
 - Redet das Dorf schon darüber, denkt die betroffene Person sofort um `tat` Stufen anders. Sonst kann eine Tat der
   letzten `tatTage` Tage am Morgen ein neues Gerede beginnen, und es beginnt bei ihr.
+- Gehört ein noch ungelöster Ort im Nebel zum Thema, sagt es die Seite im Leutebuch (`ortZumGerede`), und der nächste
+  Wegweiser trägt dessen Namen. Wer ihn löst, macht damit Mut.
 - Umgekehrt bringen Leute eher Anliegen zu dem, wovor das Dorf oder sie selbst Angst haben (`requestMix.angst`).
   Das Anliegen sagt dann, dass man damit das Gerede dreht.
 - Ein Lauf mit einem Umstand beginnt mit dem Gerede, das zu ihm passt (`gerede` in `umstand.ts`).

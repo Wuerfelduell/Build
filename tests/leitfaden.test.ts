@@ -3,6 +3,7 @@ import { loadContent } from "../src/dorf/load.ts";
 import { newRun, doBrew, advance, resolveNight } from "../src/game/run.ts";
 import { generateCheckedWorld } from "../src/magic/solver/identify.ts";
 import { naechsterSchritt, nachtVorschau } from "../src/game/leitfaden.ts";
+import { nebenschritt } from "../src/game/nebenschritt.ts";
 import { BALANCE } from "../src/game/balance.ts";
 
 const content = loadContent();
@@ -51,5 +52,20 @@ describe("village fog keeps lanes open", () => {
         expect(findPath(k, k.start, sp, ok).length, `${seed} ${sp.label}`).toBeGreaterThan(0);
       }
     }
+  });
+  it("co-op: gives the second keeper another place than the first, all through the first day", () => {
+    const s = newRun("TEST-1", content, { world });
+    const ids = new Set<string>();
+    for (let i = 0; i < 12 && !s.lost; i++) {
+      const erster = naechsterSchritt(s, content, "dorf"), zweiter = nebenschritt(s, content, erster);
+      if (zweiter) { ids.add(zweiter.id); expect(zweiter.ort).not.toEqual(erster.ort); }
+      if (zweiter?.id === "neben-gabe" && "person" in zweiter.ort!) (s.leute ??= {})[zweiter.ort.person] = { gaben: [25, 50, 75], tag: 0 };
+      if (zweiter?.id === "neben-saat") s.beds.forEach((b) => { b.material ??= world.materials.find((m) => m.plant)!.id; b.nass = 1; });
+      if (zweiter?.id === "neben-sammeln") for (const k in s.sources) { s.stock[k] = 9; s.sources[k] = 0; }
+      if (zweiter?.id === "neben-reden" && "person" in zweiter.ort!) (s.leute ??= {})[zweiter.ort.person] = { tag: 1 };
+      if (zweiter?.id === "neben-fragen") s.requests.find((r) => "person" in zweiter.ort! && r.villager === zweiter.ort.person)!.told = 9;
+    }
+    expect([...ids]).toContain("neben-saat");
+    expect([...ids].join()).toMatch(/reden|fragen/);
   });
 });
