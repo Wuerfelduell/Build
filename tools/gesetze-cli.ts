@@ -4,7 +4,7 @@
 //   npm run gesetze -- [worlds=6] [prefix=GESETZ-]
 import { loadContent } from "../src/dorf/load.ts";
 import { generateSolvableWorld } from "../src/magic/solver/identify.ts";
-import { pruefeGesetze } from "./gesetze.ts";
+import { pruefeGesetze, vergleichNennt } from "./gesetze.ts";
 
 const n = Number(process.argv[2] ?? 6), prefix = process.argv[3] ?? "GESETZ-";
 const content = loadContent();
@@ -14,6 +14,9 @@ for (let i = 0; i < n; i++) {
   if (!cw.ok) { console.log(`${seed}: Welt nicht bestanden, übersprungen`); continue; }
   const r = pruefeGesetze(cw.world, content);
   gesetze += r.gesetze; schlecht += r.offen.length + r.unerklaert.length; meist = Math.max(meist, r.meisteVersuche);
+  // Not a fault (the builder can state every law), but worth knowing: random comparisons did not bring these up
+  const stumm = cw.world.laws.filter((l) => !vergleichNennt(cw.world, l));
+  if (stumm.length) console.log(`${seed}: kein Vergleich nennt ${stumm.map((l) => l.template).join(", ")}`);
   console.log(`${seed}: ${r.gesetze} Gesetze, höchstens ${r.meisteVersuche} Prüfversuche${[...r.offen, ...r.unerklaert].map((x) => `\n  ! ${x}`).join("")}`);
 }
 console.log(`${gesetze} Gesetze in ${n} Welten, ${schlecht} Probleme, höchstens ${meist} Prüfversuche für eins.`);

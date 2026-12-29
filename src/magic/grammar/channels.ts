@@ -12,6 +12,19 @@ export const CHANNEL_LABEL: Readonly<Record<Channel, string>> = {
   COLOUR: "Farbe", GLOW: "Licht", SOUND: "Klang", SMELL: "Geruch", HEAT: "Wärme", TEXTURE: "Beschaffenheit", MOTION: "Bewegung", SHADOW: "Schatten",
 };
 
+/** One side of a sense as a noun, for sentences about laws: [negative, positive]. */
+const SINN_WORT: Readonly<Record<Channel, readonly [string, string]>> = {
+  COLOUR: ["blau* Farbe", "rot* Farbe"], GLOW: ["kalt* Licht", "warm* Licht"], SOUND: ["tief* Klang", "hoh* Klang"], SMELL: ["beißend* Geruch", "süß* Geruch"],
+  HEAT: ["Kälte", "Hitze"], TEXTURE: ["Körnigkeit", "Glätte"], MOTION: ["Sinken", "Steigen"], SHADOW: ["kurz* Schatten", "lang* Schatten"],
+};
+/** Adjective endings without an article, by case. */
+const ENDUNG: Partial<Record<Channel, Readonly<Record<Fall, string>>>> = {
+  COLOUR: { wer: "e", wen: "e", wem: "er" }, GLOW: { wer: "es", wen: "es", wem: "em" }, SOUND: { wer: "er", wen: "en", wem: "em" }, SMELL: { wer: "er", wen: "en", wem: "em" }, SHADOW: { wer: "er", wen: "en", wem: "em" },
+};
+/** The noun's case, by the question it answers: "hoher Klang" (wer), "hohen Klang" (wen), "hohem Klang" (wem). */
+export type Fall = "wer" | "wen" | "wem";
+export const sinnWort = (c: Channel, sign: number, fall: Fall = "wer"): string => SINN_WORT[c][sign > 0 ? 1 : 0].replace("*", ENDUNG[c]?.[fall] ?? "");
+
 /** German phrases per channel: [negative sign, positive sign] x [faint, strong]. */
 export const CHANNEL_WORDS: Readonly<Record<Channel, { readonly neg: readonly [string, string]; readonly pos: readonly [string, string]; readonly negWord: string; readonly posWord: string }>> = {
   COLOUR: { neg: ["ein bläulicher Stich", "tief schieferblau"], pos: ["ein rötlicher Stich", "tief rostrot"], negWord: "blau", posWord: "rot" },

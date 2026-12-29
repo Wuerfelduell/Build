@@ -39,7 +39,7 @@ export const doseCeiling: Template = {
     });
     return fired;
   },
-  describe: (p) => `Mehr als ${num(p, "max") === 1 ? "einen Löffel" : `${num(p, "max")} Löffel`} von allem mit ${tagName(str(p, "tag"))} nützt nichts.`,
+  describe: (p) => `Bei Zutaten mit dem Merkmal ${tagName(str(p, "tag"))} nützt mehr als ${num(p, "max") === 1 ? "ein Löffel" : "zwei Löffel"} nichts.`,
   paramSpace: (w, ring) => tagsUpTo(w, ring, LAW_TAGS).flatMap((tag) => [1, 2].map((max) => ({ tag, max }))),
   subject: (p) => `dose:${p.tag}`,
 };
@@ -55,7 +55,7 @@ export const crowding: Template = {
     s.parts[weakest] = s.parts[weakest]!.map(() => 0);
     return true;
   },
-  describe: (p) => `Bei mehr als ${num(p, "n")} Zutaten schweigt die schwächste.`,
+  describe: (p) => `Bei mehr als ${num(p, "n") === 2 ? "zwei" : "drei"} Zutaten schweigt die schwächste.`,
   paramSpace: () => [{ n: 2 }, { n: 3 }],
   subject: () => "crowding",
 };

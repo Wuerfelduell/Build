@@ -6,15 +6,17 @@
 // is wrong wherever an unknown law acts, and that deviation is the clue. Writing the right law into the codex makes
 // the expectation right and the deviations explain themselves.
 import {
-  CHANNEL_LABEL, CHANNEL_WORDS, HEAT_LABEL, MOON_LABEL, PHASES, PHASE_LABEL, PROCESSES_BY_RING, PROCESS_LABEL, TAG_LABEL, TUNING, WEATHER_LABEL,
+  CHANNEL_LABEL, CHANNEL_WORDS, HEAT_LABEL, MOON_LABEL, PHASES, PHASE_LABEL, PHASE_WANN, PROCESSES_BY_RING, PROCESS_LABEL, TAG_LABEL, TUNING, WEATHER_LABEL,
   binOf, observe, stream, obsKey, vesselById, type Channel, type Experiment, type Heat, type Law, type Material, type Observation, type Process, type Reading, type Step, type World,
 } from "../magic/index.ts";
-import { HIDDEN_TAGS } from "../magic/grammar/tags.ts";
+import { HIDDEN_TAGS, LAW_TAGS } from "../magic/grammar/tags.ts";
+import { imGefaess } from "../magic/grammar/vessels.ts";
 import { BALANCE } from "./balance.ts";
 import { prepareBrewer } from "../magic/engine/brew.ts";
 import { MASKS } from "../magic/grammar/channels.ts";
 import { gesetzform } from "./gesetzformen.ts";
-import { factRing, offeneWelten, type Fact, type Theory, type TheoryStatus } from "./knowledge.ts";
+import { factRing, offeneWelten, type Fact, type Theory, type TheoryIdea, type TheoryStatus, type Widerspruch } from "./knowledge.ts";
+import { ideasFrom, unterschied, type Kenntnis } from "./vermuten.ts";
 import { conditions, doBrew, log, theoryStatus, writeCodex, type BrewResult, type RunState } from "./run.ts";
 import { lawCoinsOf } from "./ausbau.ts";
 import { zaehle } from "./statistik.ts";
@@ -82,7 +84,7 @@ function pruefer(world: World, m: Probestoff, f: Fact, ring: number): (vec: read
   };
 }
 
-type Eintrag = { key: string; m: Modell; abw: Map<number, readonly Abweichung[]>; je: Map<string, { n: number; cand: readonly (readonly number[])[] }> };
+type Eintrag = { key: string; m: Modell; abw: Map<number, readonly Abweichung[]>; spiel: Map<number, readonly Channel[]>; je: Map<string, { n: number; cand: readonly (readonly number[])[] }> };
 const modelle = new WeakMap<readonly Fact[], Eintrag & { basis: string }>();
 
 function modellOf(s: RunState) {
@@ -117,7 +119,7 @@ function modellOf(s: RunState) {
     stoffe.set(id, cand);
     stand.set(id, { n: fs.length, cand });
   }
-  const neu = { key, basis, je: stand, m: { world, stoffe, offen }, abw: new Map<number, readonly Abweichung[]>() };
+  const neu = { key, basis, je: stand, m: { world, stoffe, offen }, abw: new Map<number, readonly Abweichung[]>(), spiel: new Map<number, readonly Channel[]>() };
   modelle.set(s.facts, neu);
   return neu;
 }
@@ -227,16 +229,31 @@ function vergleiche(e: Erwartung, f: Fact): Abweichung[] {
 export function abweichungen(s: RunState, f: Fact): readonly Abweichung[] {
   const c = modellOf(s);
   let a = c.abw.get(f.id);
-  if (!a) c.abw.set(f.id, a = vergleiche(erwarte(s, f.exp, Math.min(s.ring, factRing(s.world, f)), f.opts.instruments), f));
+  if (!a) {
+    const e = erwarte(s, f.exp, Math.min(s.ring, factRing(s.world, f)), f.opts.instruments);
+    c.abw.set(f.id, a = vergleiche(e, f));
+    c.spiel.set(f.id, e.sinne.filter((x) => x.moeglich?.length && x.moeglich.every((r) => r.bin > 0)).map((x) => x.channel));
+  }
   return a;
+}
+/** Senses that something in this brew stirs, whether or not they showed in the end. */
+export function sinneImSpiel(s: RunState, f: Fact): readonly Channel[] {
+  abweichungen(s, f);
+  return modellOf(s).spiel.get(f.id) ?? [];
 }
 
 export type Raetsel = {
   readonly key: string;
   readonly titel: string;
   readonly facts: readonly number[];
-  /** What all of these findings share and most others do not (from two findings on). */
+  /** What these findings share and others do not, the most telling first. */
   readonly gemeinsam: readonly string[];
+  /** Nothing joins all of them, but this joins some: probably more than one cause. */
+  readonly teil: { readonly was: string; readonly facts: readonly number[] } | null;
+  /** An hour or vessel in which this sense always behaved, while everywhere else it did not. */
+  readonly nie: string | null;
+  /** The first thing they share never went without the deviation so far. */
+  readonly immer: boolean;
 };
 
 const ART_TEXT: Record<AbweichungsArt, string> = {
@@ -254,8 +271,13 @@ function umstaende(s: RunState, f: Fact): string[] {
     if (m) { out.push(m.name); for (const t of m.tags) if (!HIDDEN_TAGS.includes(t)) out.push(`Merkmal ${TAG_LABEL[t]}`); }
   }
   if (e.steps.length > 2) out.push("mehr als zwei Zutaten");
+  const stark = f.obs.readings.filter((r) => lesbar(r) && r.bin === 2);
+  for (const r of stark) out.push(sinnStark(r.channel, r.sign));
+  for (const c of sinneImSpiel(s, f)) out.push(sinnDabei(c));
   return [...new Set(out)];
 }
+const sinnDabei = (c: Channel) => `${CHANNEL_LABEL[c]} spielt mit`;
+const sinnStark = (c: Channel, sign: number) => `${CHANNEL_LABEL[c]} stark ${sign > 0 ? CHANNEL_WORDS[c].posWord : CHANNEL_WORDS[c].negWord}`;
 
 /** The open puzzles: deviations no codex law explains yet, gathered by sense and kind, biggest first. */
 export function raetsel(s: RunState): Raetsel[] {
@@ -270,14 +292,125 @@ export function raetsel(s: RunState): Raetsel[] {
   const um = new Map(s.facts.map((f) => [f.id, umstaende(s, f)]));
   const anteil = new Map<string, number>();
   for (const l of um.values()) for (const u of l) anteil.set(u, (anteil.get(u) ?? 0) + 1);
-  return [...g].map(([key, { a, facts }]) => {
-    const ids = [...facts], erste = um.get(ids[0]!)!;
-    const alle = ids.length < 2 ? [] : erste.filter((u) => ids.every((i) => um.get(i)!.includes(u)) && anteil.get(u)! < s.facts.length * 0.8);
-    // A shared ingredient already says its traits
-    const eigen = new Set(s.world.materials.filter((m) => alle.includes(m.name)).flatMap((m) => m.tags.map((t) => `Merkmal ${TAG_LABEL[t]}`)));
-    const gemeinsam = alle.filter((u) => !eigen.has(u));
-    return { key, titel: a.channel ? `${CHANNEL_LABEL[a.channel]} ${ART_TEXT[a.art]}` : ART_TEXT[a.art], facts: ids, gemeinsam };
-  }).sort((x, y) => y.facts.length - x.facts.length);
+  /** What the findings share. A circumstance that is just as common elsewhere says nothing; one that never went well says most. */
+  const verbindet = (ids: readonly number[], c: Channel | null) => {
+    const grund = ids.length / s.facts.length;
+    const zahl = new Map<string, number>();
+    for (const i of ids) for (const u of um.get(i)!) zahl.set(u, (zahl.get(u) ?? 0) + 1);
+    return [...zahl].filter(([u]) => !(c && (u === sinnDabei(c) || u.startsWith(`${CHANNEL_LABEL[c]} stark`))))
+      .map(([u, n]) => ({ u, n, quote: n / anteil.get(u)! }))
+      .filter((x) => x.n >= 2 && x.quote >= Math.min(1, grund * 1.5) && anteil.get(x.u)! < s.facts.length * 0.8)
+      .sort((x, y) => y.n - x.n || y.quote - x.quote);
+  };
+  /** Where the sense takes part and never went wrong. Says most when the puzzle has no circumstance of its own ("only by day"). */
+  const niemals = (ids: readonly number[], c: Channel): string | null => {
+    const dabei = s.facts.filter((f) => sinneImSpiel(s, f).includes(c)), odd = new Set(ids);
+    const orte: [string, (f: Fact) => boolean][] = [...PHASES.map((p): [string, (f: Fact) => boolean] => [PHASE_WANN[p], (f) => f.exp.cond.phase === p]),
+      ...s.vessels.map((v): [string, (f: Fact) => boolean] => [imGefaess(vesselById(v).name), (f) => f.exp.vessel === v])];
+    for (const [name, hier] of orte) {
+      const da = dabei.filter(hier), sonst = dabei.filter((f) => !hier(f));
+      if (da.length >= 2 && sonst.length >= 2 && da.every((f) => !odd.has(f.id)) && sonst.every((f) => odd.has(f.id))) return name;
+    }
+    return null;
+  };
+  const mach = (key: string, titel: string, ids: readonly number[], c: Channel | null): Raetsel => {
+    const v = ids.length < 2 ? [] : verbindet(ids, c), alle = v.filter((x) => x.n === ids.length);
+    // A shared ingredient already says its traits, a strong sense that it plays a part
+    const namen = new Set(alle.map((x) => x.u));
+    const eigen = new Set([
+      ...s.world.materials.filter((m) => namen.has(m.name)).flatMap((m) => m.tags.map((t) => `Merkmal ${TAG_LABEL[t]}`)),
+      ...s.world.axes.flatMap((a) => (a.channel && [1, -1].some((z) => namen.has(sinnStark(a.channel!, z))) ? [sinnDabei(a.channel)] : [])),
+    ]);
+    const gemeinsam = alle.filter((x) => !eigen.has(x.u)).slice(0, 3);
+    const best = gemeinsam.length ? undefined : v.filter((x) => x.n < ids.length).sort((x, y) => y.n * y.quote - x.n * x.quote)[0];
+    return {
+      key, titel, facts: ids, gemeinsam: gemeinsam.map((x) => x.u),
+      teil: best ? { was: best.u, facts: ids.filter((i) => um.get(i)!.includes(best.u)) } : null,
+      nie: c && ids.length > 1 ? niemals(ids, c) : null,
+      immer: gemeinsam[0]?.quote === 1,
+    };
+  };
+  const out: Raetsel[] = [], fertig = new Set<string>();
+  // One cause can make a sense vanish here and appear there: if one circumstance never went without a deviation of
+  // this sense, it is one puzzle
+  for (const c of new Set([...g.values()].map((x) => x.a.channel))) {
+    if (!c) continue;
+    const teile = [...g].filter(([, x]) => x.a.channel === c), ids = [...new Set(teile.flatMap(([, x]) => [...x.facts]))];
+    if (teile.length < 2) continue;
+    const r = mach(`${c}:`, `${CHANNEL_LABEL[c]} ist nicht, wie es sein müsste`, ids, c);
+    if (r.immer) { out.push(r); for (const [k] of teile) fertig.add(k); }
+  }
+  for (const [key, { a, facts }] of g) if (!fertig.has(key)) out.push(mach(key, a.channel ? `${CHANNEL_LABEL[a.channel]} ${ART_TEXT[a.art]}` : ART_TEXT[a.art], [...facts], a.channel));
+  return out.sort((x, y) => y.facts.length - x.facts.length);
+}
+
+/**
+ * Two findings that show a puzzle side by side: one with the deviation and one without, alike but for one thing.
+ * A pair that suggests something comes before one that does not.
+ */
+export function vergleichspaar(s: RunState, r: Raetsel): readonly [Fact, Fact] | null {
+  const c = r.key.split(":")[0] || null;
+  const betroffen = (f: Fact) => abweichungen(s, f).some((a) => a.channel === c);
+  const mit = s.facts.filter((f) => r.facts.includes(f.id)).sort((x, y) => x.exp.steps.length - y.exp.steps.length || y.id - x.id);
+  let erstes: readonly [Fact, Fact] | null = null, proben = 0;
+  for (const f of mit) for (const g of s.facts) {
+    if (g === f || betroffen(g) || !unterschied(g, f)) continue;
+    erstes ??= [g, f];
+    if (vermutungen(s, g, f).length) return [g, f];
+    if (++proben >= 12) return erstes;
+  }
+  return erstes;
+}
+
+/** No such pair yet: the brew that would make one. The simplest finding of the puzzle with one thing taken away. */
+export function gegenprobe(s: RunState, r: Raetsel): Experiment | null {
+  const mit = s.facts.filter((f) => r.facts.includes(f.id)).sort((x, y) => x.exp.steps.length - y.exp.steps.length);
+  for (const f of mit) {
+    const e: Experiment = { ...f.exp, cond: { ...conditions(s), phase: f.exp.cond.phase } };
+    const wege: Experiment[] = [
+      ...(e.heat !== "none" ? [{ ...e, heat: "none" as const }] : []),
+      ...e.steps.flatMap((st, i) => (st.process === "none" ? [] : [{ ...e, steps: e.steps.map((x, j) => (j === i ? { ...x, process: "none" as const } : x)) }])),
+      ...(e.steps.length > 1 ? e.steps.map((_, i) => ({ ...e, steps: e.steps.filter((_, j) => j !== i) })) : []),
+      ...PHASES.filter((p) => p !== e.cond.phase).map((phase) => ({ ...e, cond: { ...e.cond, phase } })),
+      ...s.vessels.filter((v) => v !== e.vessel).map((vessel) => ({ ...e, vessel })),
+    ];
+    const da = (x: Experiment) => x.steps.every((st) => have(s, st.material, st.process) >= st.dose);
+    const neu = wege.find((x) => da(x) && !wieVorher(s, x));
+    if (neu) return neu;
+  }
+  return null;
+}
+
+/** Why a finding refutes a theory, in one sentence. */
+export const grundText = (g: Widerspruch): string =>
+  g.channel === null ? g.text : `Dann wäre dort bei ${CHANNEL_LABEL[g.channel]}: ${leseWort(g.soll)}. Gesehen hast du: ${leseWort(g.ist)}.`;
+
+// ---------- Comparing two findings ----------
+
+const STUNDENGESETZE = ["opposition", "threshold", "resonance"];
+/** Codex laws a time of day could switch on and off. */
+export const stundengesetze = (s: RunState): Law[] => s.world.laws.filter((l) => s.codex.includes(l.id) && STUNDENGESETZE.includes(l.template));
+
+/** What an ingredient showed raw and alone, from the brew most like this one (same hour, vessel, flame). */
+export function einzeln(s: RunState, id: string, wie: Fact): Fact | undefined {
+  let best: Fact | undefined, nah = -1;
+  for (const f of s.facts) {
+    if (!allein(f) || f.exp.steps[0]!.material !== id || f.exp.steps[0]!.process !== "none") continue;
+    const n = Number(f.exp.cond.phase === wie.exp.cond.phase) + Number(f.exp.vessel === wie.exp.vessel) + Number(f.exp.heat === wie.exp.heat);
+    if (n >= nah) { best = f; nah = n; }
+  }
+  return best;
+}
+
+/** Guesses two findings suggest that differ in one thing. Refuted ones are left out. */
+export function vermutungen(s: RunState, a: Fact, b: Fact): TheoryIdea[] {
+  const kanal = (x: unknown) => s.world.axes[x as number]?.channel;
+  const wissen: Kenntnis = {
+    merkmale: (id) => (s.world.materials.find((m) => m.id === id)?.tags ?? []).filter((t) => LAW_TAGS.includes(t) && !HIDDEN_TAGS.includes(t)),
+    allein: (id) => einzeln(s, id, a)?.obs.readings,
+    stundengesetze: stundengesetze(s).map((l) => ({ id: l.id, sinne: [l.params.axis, l.params.a, l.params.b, l.params.target].map(kanal).filter((c): c is Channel => !!c) })),
+  };
+  return ideasFrom(a, b, s.theories, (t) => theoryStatus(s, { ...t, id: -1 } as Theory).status !== "widerlegt", wissen);
 }
 
 // ---------- Brewing with eyes open ----------
@@ -427,6 +560,13 @@ export function pruefversuch(s: RunState, t: Theory, budget = 60_000): Pruefvers
     return null;
   };
   const weit = { phasen, gefaesse: zuerst(th.vessel, gefaesse), heats: zuerst(th.heat, heats), mix: eng.mix };
-  return suche(eng, false) ?? suche(eng, true) ?? best ?? suche(weit, false) ?? best
+  const eng1 = suche(eng, false) ?? suche(eng, true) ?? best;
+  if (eng1) return eng1;
+  // Nothing at this hour: some senses only answer at theirs, so the wide search gets its own patience
+  rest = budget;
+  const weit1 = suche(weit, false) ?? best;
+  if (weit1) return weit1;
+  rest = budget;
+  return suche(weit, true) ?? best
     ?? suche({ phasen: phasen.slice(0, 1), gefaesse: gefaesse.slice(0, 3), heats, mix: mische(zutaten(procs.filter((p) => p !== "none")), roh) }, false) ?? best;
 }

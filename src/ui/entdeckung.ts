@@ -1,6 +1,7 @@
 // Pieces the bench and the notebook share for discovery (src/game/entdeckung.ts): sense marks, the expectation strip,
 // deviations, and writing a law into the codex.
 import { CHANNEL_LABEL, HEAT_LABEL, PHASE_LABEL, PROCESS_LABEL, vesselById, type Channel, type Experiment, type Reading } from "../magic/index.ts";
+import { ahnungen, nieProbiert } from "../game/ahnung.ts";
 import { BALANCE } from "../game/balance.ts";
 import { leseWort, schreibeGesetz, type Abweichung, type Erwartung } from "../game/entdeckung.ts";
 import { describeTheory, type Theory, type TheoryIdea } from "../game/knowledge.ts";
@@ -43,6 +44,21 @@ export function erwartungsLeiste(s: RunState, e: Erwartung, vessel: string): HTM
 }
 
 export const abweichungsListe = (xs: readonly Abweichung[]) => h("ul", "abweichungen", ...xs.map((a) => h("li", "", a.text)));
+
+/** What no brew has tried yet, in one paragraph. Nothing to show when everything was. */
+export function nieProbiertText(s: RunState): HTMLElement | null {
+  const { umstaende, paare } = nieProbiert(s), kurz = paare.slice(0, 3).map(([a, b]) => `${CHANNEL_LABEL[a]} und ${CHANNEL_LABEL[b]}`);
+  if (!s.facts.length || (!umstaende.length && !kurz.length)) return null;
+  return h("div", "nie-probiert", h("h3", "", "Noch nie probiert"),
+    umstaende.length ? h("p", "small", `Gebraut hast du noch nie: ${umstaende.join(", ")}.`) : null,
+    kurz.length ? h("p", "small", `Noch nie zusammen im Gefäß: ${kurz.join("; ")}${paare.length > 3 ? " und andere" : ""}.`) : null);
+}
+
+/** Hunches about the laws a ring still hides. */
+export function ahnungsListe(s: RunState, ring: number): HTMLElement | null {
+  const xs = ahnungen(s, ring);
+  return xs.length ? h("ul", "ahnungen", ...xs.map((x) => h("li", "small", `Eine Ahnung: ${x}`))) : null;
+}
 
 /** Writes a proven theory into the codex and says what that explains. */
 export function insKodex(s: RunState, t: Theory): { ok: boolean; text: string } {

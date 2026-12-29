@@ -1,18 +1,19 @@
 import { zeichenNicht } from "../game/einstieg.ts";
 import { anomalie, kompassText, kompassWert } from "../game/nebel.ts";
-import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, HEAT_LABEL, MOON_LABEL, PHASE_LABEL, PROCESSES_BY_RING, PROCESS_LABEL, TAG_LABEL, WEATHER_LABEL, describeObservation, vesselById, type Channel, type Phase, type Reading } from "../magic/index.ts";
-import { HIDDEN_TAGS, LAW_TAGS } from "../magic/grammar/tags.ts";
-import { angepinnt, ideasFrom, type Fact, type Theory, type TheoryIdea } from "../game/knowledge.ts";
-import { abweichungen, gesetzeImRing, pruefversuch, raetsel, type Pruefversuch } from "../game/entdeckung.ts";
+import { CHANNEL_LABEL, CHANNEL_WORDS, EFFECTS, HEAT_LABEL, MOON_LABEL, PHASE_LABEL, PHASE_WANN, PROCESSES_BY_RING, PROCESS_LABEL, TAG_LABEL, TAG_MIT, TAG_WORT, WEATHER_LABEL, describeObservation, vesselById, type Channel, type Phase, type Reading } from "../magic/index.ts";
+import { LAW_TAGS } from "../magic/grammar/tags.ts";
+import { angepinnt, type Fact, type Theory, type TheoryIdea } from "../game/knowledge.ts";
+import { abweichungen, einzeln, gegenprobe, gesetzeImRing, grundText, pruefversuch, raetsel, stundengesetze as stundenGesetze, vergleichspaar, vermutungen, type Pruefversuch, type Raetsel } from "../game/entdeckung.ts";
+import { GESETZFORMEN, ausgefuellt, gesetzText, gesetzZitat, gesetzform, seitenText, werteText, type Luecke } from "../game/gesetzformen.ts";
+import { abweichungsListe, ahnungsListe, insKodex, nieProbiertText, sinnBild, theorieText, versuchText } from "./entdeckung.ts";
+import { unterschied } from "../game/vermuten.ts";
 import { gehoert } from "../game/gehoert.ts";
-import { GESETZFORMEN, ausgefuellt, gesetzText, gesetzZitat, gesetzform, type Luecke } from "../game/gesetzformen.ts";
-import { abweichungsListe, insKodex, sinnBild, theorieText, versuchText } from "./entdeckung.ts";
 import { addTheory, matName, theoryStatus, type RunState, type TheoryInput, removeTheory } from "../game/run.ts";
 import { istNeu, notizSeiten, type NotizSeite } from "../game/einfuehrung.ts";
 import { button, card, empty, field, h, heading, row, select, type Option } from "./dom.ts";
 import { channelOptions, vesselOptions, type View } from "./views.ts";
 
-const phases: Option[] = Object.entries(PHASE_LABEL);
+const phases: Option[] = Object.entries(PHASE_LABEL), wann: Option[] = Object.entries(PHASE_WANN);
 const stepText = (s: RunState, f: Fact) => f.exp.steps.map(st => `${st.dose}× ${matName(s,st.material)} (${PROCESS_LABEL[st.process]})`).join(" → ");
 const readingText = (r?: Reading) => !r ? "nicht erfasst" : r.masked ? "überdeckt" : r.exact !== undefined ? String(r.exact) : r.bin === 0 ? "still" : `${r.bin === 1 ? "schwach" : "stark"} ${r.sign > 0 ? CHANNEL_WORDS[r.channel].posWord : CHANNEL_WORDS[r.channel].negWord}`;
 const sinne = (rs: readonly Reading[]) => { const laut = rs.filter(r => !r.masked && r.sign !== 0 && r.bin !== 0); return laut.length ? h("span", "sinne", ...laut.map(sinnBild)) : null; };
@@ -59,14 +60,26 @@ export class Notebook {
     const comparison=this.compare(s,v);
     return h("section","notebook",heading("Notizbuch"),tabs,comparison?h("section","notebook-comparison "+(this.page==="befunde"?"current":""),comparison):null,pages);
   }
+  /** One puzzle: what is odd, what the findings share, and the next step (two findings side by side, or the brew that is missing for it). */
+  private raetselZeile(v: View, r: Raetsel) {
+    const s = v.g.s, nr = (id: number) => s.facts.findIndex((f) => f.id === id) + 1, viele = r.facts.length > 1;
+    const paar = vergleichspaar(s, r), probe = paar ? null : gegenprobe(s, r);
+    return h("li", "", h("strong", "", r.titel), h("span", "small dim", ` · ${r.facts.length} ${viele ? "Befunde" : "Befund"}`),
+      r.gemeinsam.length ? h("p", "small", `Gemeinsam ist ihnen: ${r.gemeinsam.map((g, i) => (i === 0 && r.immer ? `${g} (bisher jedes Mal)` : g)).join(", ")}`)
+        : r.nie ? null : r.teil ? h("p", "small", `Nicht alle haben dasselbe gemeinsam, vielleicht steckt mehr als eine Ursache dahinter. Aber bei Versuch ${r.teil.facts.map(nr).join(", ")}: ${r.teil.was}.`)
+        : h("p", "small dim", viele ? "Nichts Auffälliges verbindet sie. Vielleicht steckt mehr als eine Ursache dahinter." : "Ein einzelner Befund. Wiederhol ihn und ändere dabei nur eine Sache."),
+      r.nie ? h("p", "small", `${r.nie.charAt(0).toUpperCase() + r.nie.slice(1)} ist das noch nie passiert, sonst jedes Mal.`) : null,
+      probe ? h("p", "small", `Zum Vergleich fehlt noch: ${versuchText(s, probe)}`) : null,
+      row(paar ? button(`Versuch ${nr(paar[0].id)} und ${nr(paar[1].id)} vergleichen`, () => { this.selected = [paar[0].id, paar[1].id]; this.page = "befunde"; v.refresh(); document.querySelector("#panel .notebook-comparison")?.scrollIntoView({ block: "start" }); }, { cls: "small", key: "paar-" + r.key, title: "Diese beiden unterscheiden sich in nur einer Sache." })
+          : probe && this.onPlan ? button("Auf die Werkbank legen", () => this.onPlan!(probe), { cls: "small", key: "gegenprobe-" + r.key }) : null,
+        button("Befunde zeigen", () => { this.nur = { titel: r.titel, ids: r.facts }; this.page = "befunde"; v.refresh(); }, { cls: "quiet small", key: "raetsel-" + r.key })));
+  }
   /** What the keeper has seen so far, gathered: every sign and what it means, every ingredient and how it behaved alone.
    * Only bookkeeping of the facts (nothing the keeper has not observed), so the deduction stays theirs. */
   private overview(v: View) {
     const s = v.g.s, offen = raetsel(s);
     const raetselTeil = !offen.length && istNeu(s) ? [] : [h("h3", "", offen.length ? `Rätsel (${offen.length})` : "Rätsel"),
-      offen.length ? h("ul", "overview-list raetsel", ...offen.slice(0, 6).map((r) => h("li", "", h("strong", "", r.titel), h("span", "small dim", ` · ${r.facts.length} ${r.facts.length === 1 ? "Befund" : "Befunde"}`),
-        r.gemeinsam.length ? h("p", "small", `Gemeinsam ist ihnen: ${r.gemeinsam.join(", ")}`) : h("p", "small dim", r.facts.length > 1 ? "Nichts Auffälliges verbindet sie. Vielleicht steckt mehr als eine Ursache dahinter." : "Ein einzelner Befund. Wiederhol ihn und ändere dabei nur eine Sache."),
-        button("Befunde zeigen", () => { this.nur = { titel: r.titel, ids: r.facts }; this.page = "befunde"; v.refresh(); }, { cls: "quiet small", key: "raetsel-" + r.key }))))
+      offen.length ? h("ul", "overview-list raetsel", ...offen.slice(0, 6).map((r) => this.raetselZeile(v, r)))
         : empty(s.facts.length ? "Alles bisher Gesehene passt zu dem, was du weißt." : "Noch nichts gesehen, also auch nichts Rätselhaftes.")];
     const signs = new Map<string, number>();
     for (const f of s.facts) if (f.obs.effectSign) signs.set(f.obs.effectSign, (signs.get(f.obs.effectSign) ?? 0) + 1);
@@ -83,7 +96,7 @@ export class Notebook {
       return h("li", "", h("strong", "", matName(s, id)), h("span", "small dim", ` · in ${tries.length} ${tries.length === 1 ? "Versuch" : "Versuchen"}`),
         h("p", alone ? "" : "dim small", alone ? `Allein (${alone.exp.steps[0]!.dose} Löffel, ${PHASE_LABEL[alone.exp.cond.phase]}): ${describeObservation(alone.obs)}` : "Noch nie allein gebraut."));
     });
-    return h("div", "overview", ...raetselTeil,
+    return h("div", "overview", ...raetselTeil, istNeu(s) ? null : nieProbiertText(s),
       h("h3", "", "Zeichen"), signRows.length ? h("ul", "overview-list", ...signRows) : empty("Noch kein Gebräu trug ein Zeichen."),
       h("h3", "", "Zutaten"), matRows.length ? h("ul", "overview-list", ...matRows) : null,
       nieGebraut.length ? h("p", "small dim", `Noch nie gebraut: ${nieGebraut.map((id) => matName(s, id)).join(", ")}. Eine Zutat allein zeigt am klarsten, was sie mitbringt.`) : matRows.length ? null : empty("Noch keine Zutaten."));
@@ -138,17 +151,27 @@ export class Notebook {
     const chs = new Set([...a.obs.readings,...b.obs.readings].map(r=>r.channel));
     for (const ch of chs) entries.push([CHANNEL_LABEL[ch], readingText(a.obs.readings.find(r=>r.channel===ch)),readingText(b.obs.readings.find(r=>r.channel===ch))]);
     entries.push(["Weitere Zeichen",a.obs.signs.join(" · ")||"–",b.obs.signs.join(" · ")||"–"],["Warnung",a.obs.warning??"–",b.obs.warning??"–"],["Rückschlag",a.obs.backfire??"–",b.obs.backfire??"–"]);
-    const table=h("table","comparison",h("caption","","Vergleich"),h("thead","",h("tr","",h("th","","Merkmal"),h("th","","Versuch "+(s.facts.indexOf(a)+1)),h("th","","Versuch "+(s.facts.indexOf(b)+1)))));
-    table.append(h("tbody","",...entries.map(([label,left,right])=>{
+    const nr = (f: Fact) => s.facts.indexOf(f) + 1;
+    const zeile = ([label,left,right]: [string,string,string]) => {
       const ch=[...chs].find(c=>CHANNEL_LABEL[c]===label), ra=ch&&a.obs.readings.find(r=>r.channel===ch), rb=ch&&b.obs.readings.find(r=>r.channel===ch);
       const cell=(text:string,r?:Reading|"")=>h("td","",r&&!r.masked&&r.sign!==0&&r.bin!==0?sinnBild(r):null,text);
       return h("tr",left!==right?"different":"",h("th","",label),cell(left,ra),cell(right,rb));
-    })));
-    const ideas = v ? ideasFrom(a, b, s.theories, (t) => theoryStatus(s, { ...t, id: -1 } as Theory).status !== "widerlegt",
-      (id) => (s.world.materials.find((m) => m.id === id)?.tags ?? []).filter((t) => LAW_TAGS.includes(t) && !HIDDEN_TAGS.includes(t))) : [];
+    };
+    // What differs first, then what it could mean. The rest is alike and only a tap away
+    const anders = entries.filter(([label,l,r]) => l !== r || label === "Zutaten"), gleich = entries.filter((e) => !anders.includes(e));
+    const table=h("table","comparison",h("caption","","Vergleich"),h("thead","",h("tr","",h("th","","Merkmal"),h("th","","Versuch "+nr(a)),h("th","","Versuch "+nr(b)))),h("tbody","",...anders.map(zeile)));
+    const rest=h("details","compare-gleich",h("summary","small",`Sonst alles gleich (${gleich.length})`),h("table","comparison",h("tbody","",...gleich.map(zeile))));
+    const nurEins = unterschied(a, b);
+    // The third piece of such a comparison: what the added ingredient does by itself
+    const mehr = nurEins === "extra" ? [...a.exp.steps, ...b.exp.steps].find((st) => a.exp.steps.some((x) => x.material === st.material) !== b.exp.steps.some((x) => x.material === st.material)) : undefined;
+    const lone = mehr && einzeln(s, mehr.material, a);
+    const ideas = v ? vermutungen(s, a, b) : [];
     const ideaBox = ideas.length ? h("div","compare-ideas",h("p","small","Nur eins ist anders. Daraus ließe sich vermuten:"),
-      ...ideas.map(t=>button(theorieText(s,t),()=>{addTheory(s,t);this.page="theorien";v!.changed("Als Theorie angepinnt. Unter Theorien siehst du, ob die Befunde sie stützen.","info");},{cls:"quiet small",key:"idea-"+JSON.stringify(t)}))) : null;
-    return h("div","compare-wrap",table,h("p","small dim","Gold hinterlegt: unterschiedlich."),ideaBox);
+      ...ideas.map(t=>button(theorieText(s,t),()=>{addTheory(s,t);this.page="theorien";v!.changed("Als Theorie angepinnt. Unter Theorien siehst du, ob die Befunde sie stützen.","info");},{cls:"quiet small",key:"idea-"+JSON.stringify(t)})))
+      : h("p","small dim", nurEins ? "Nur eins ist anders, und nichts daran überrascht." : "Mehr als eins ist anders. Woran der Unterschied liegt, lässt sich so nicht sagen.");
+    return h("div","compare-wrap",table,
+      mehr ? h("p","small",lone ? `${matName(s,mehr.material)} allein: ${describeObservation(lone.obs)}` : `${matName(s,mehr.material)} hast du noch nie allein gebraut. Erst dann weißt du, was davon kommt.`) : null,
+      ideaBox, rest);
   }
 
   private theories(v: View) {
@@ -160,7 +183,7 @@ export class Notebook {
       const offen = t.kind !== "note" && (r.status === "ungeprüft" || r.status === "gestützt");
       const probe = this.proben.get(t.id), p = probe && probe.facts === s.facts.length ? probe : null;
       return card(h("span","stamp status-"+r.status, r.status),h("p","theory-text "+(r.status==="widerlegt"?"struck":""),theorieText(s,t)),
-        r.killer !== undefined ? h("p","danger small","Widerlegt durch Versuch "+(s.facts.findIndex(f=>f.id===r.killer)+1)) : null,
+        r.killer !== undefined ? h("p","danger small",`Widerlegt durch Versuch ${s.facts.findIndex(f=>f.id===r.killer)+1}. ${r.grund ? grundText(r.grund) : ""}`) : null,
         r.lawId && s.codex.includes(r.lawId) ? h("p","success small","Steht im Kodex.") : r.note ? h("p","dim small",r.note) : null,
         offen && p ? h("div","pruefversuch", p.p ? h("p","",versuchText(s,p.p.exp)) : h("p","dim","Mit dem, was du gerade hast, lässt sich das nicht entscheiden. Ein anderes Gefäß, eine neue Zutat oder ein anderes Wetter könnte helfen."),
           p.p?.riskant ? h("p","danger small","Vorsicht: Stimmt die Theorie, könnte das Gefäß platzen.") : null,
@@ -181,7 +204,7 @@ export class Notebook {
   private builder(v: View) {
     const s=v.g.s, d=this.draft;
     // Laws a time of day can switch on and off (only those the keeper has in the codex)
-    const stundengesetze: Option[] = s.world.laws.filter(l=>s.codex.includes(l.id)&&["opposition","threshold","resonance"].includes(l.template)).map(l=>[l.id,gesetzZitat(s.world,l.id)]);
+    const stundengesetze: Option[] = stundenGesetze(s).map(l=>[l.id,gesetzZitat(s.world,l.id)]);
     const kinds: Option[] = [
       ["prop","Eine Zutat hat eine Eigenschaft"],["opposition","Zwei Sinne löschen sich"],["gate","Ein Sinn wirkt nur zu einer Tageszeit"],
       ["shift","Bei einer Tageszeit kommt etwas hinzu"],["threshold","Viel von einem Sinn verändert einen anderen"],
@@ -203,43 +226,43 @@ export class Notebook {
       if(zero) opts.push(["0","keine Wirkung"]);
       return pick(key,"Richtung",opts);
     };
-    const ph=()=>pick("phase","Tageszeit",phases);
+    const ph=()=>pick("phase","Tageszeit",wann);
     const sentence=h("div","sentence");
     const form = gesetzform(d.kind ?? "");
+    const slots=()=>Object.fromEntries(Object.keys(form!.luecken).map(k=>[k,d[`${form!.id}-${k}`]??""]));
     /** One blank of a law form as a picker. Blanks keep their own draft slot per form and key. */
     const luecke=(key:string,l:Luecke)=>{
       const k=`${form!.id}-${key}`;
       switch(l.art){
         case "sinn": return pick(k,l.label,chs);
         case "richtung": return sign(k,`${form!.id}-${l.von}`);
-        case "stunde": return pick(k,l.label,phases);
+        case "stunde": return pick(k,l.label,wann);
         case "wetter": return pick(k,l.label,Object.entries(WEATHER_LABEL).filter(([w])=>w!=="clear"));
         case "mond": return pick(k,l.label,Object.entries(MOON_LABEL));
         case "gefaess": return pick(k,l.label,vesselOptions(s));
         case "zubereitung": return pick(k,l.label,PROCESSES_BY_RING[Math.min(s.ring,PROCESSES_BY_RING.length-1)]!.filter(p=>p!=="none").map(p=>[p,PROCESS_LABEL[p]]));
-        case "merkmal": return pick(k,l.label,LAW_TAGS.map(t=>[t,TAG_LABEL[t]]));
+        case "merkmal": { const wort=form!.id==="umwandlung"?TAG_MIT:form!.id==="hemmer"||form!.id==="tabu"?TAG_WORT:TAG_LABEL; return pick(k,l.label,LAW_TAGS.map(t=>[t,wort[t]])); }
         case "flamme": return pick(k,l.label,[["low","der kleinen Flamme"],["high","der großen Flamme"]]);
         case "gesetz": return pick(k,l.label,stundengesetze);
-        default: return pick(k,l.label,l.werte??[]);
+        default: return pick(k,l.label,werteText(form!,key,slots()));
       }
     };
     if(form) sentence.append(...form.satz.map(x=>x.startsWith("@")?luecke(x.slice(1),form.luecken[x.slice(1)]!):x));
     else switch(d.kind) {
       case "prop": sentence.append(pick("material","Zutat",mats)," macht ",ch()," ",sign("sign","channel",true),"."); break;
       case "opposition": sentence.append(ch()," und ",ch2()," löschen einander aus."); break;
-      case "gate": sentence.append("Nur bei ",ph()," wirkt ",ch(),"."); break;
-      case "shift": sentence.append("Bei ",ph()," kommt ",ch()," ",sign("sign","channel")," hinzu.");break;
+      case "gate": sentence.append("Nur ",ph()," wirkt ",ch(),"."); break;
+      case "shift": sentence.append(ph()," kommt ",ch()," ",sign("sign","channel")," hinzu.");break;
       case "threshold": sentence.append("Viel ",ch()," ",sign("sign","channel")," bringt ",ch2()," ",sign("sign2","channel2")," mit sich.");break;
       case "vessel": sentence.append("Im Gefäß ",pick("vessel","Gefäß",vesselOptions(s))," wird ",ch()," ",pick("mode","Veränderung",[["stronger","stärker"],["silent","still"]]),".");break;
-      case "catalyst": sentence.append("Ein wenig ",pick("tag","Merkmal",LAW_TAGS.map(t=>[t,TAG_LABEL[t]]))," verdoppelt ",ch(),".");break;
+      case "catalyst": sentence.append("Schon ein wenig ",pick("tag","Merkmal",LAW_TAGS.map(t=>[t,TAG_WORT[t]]))," verdoppelt ",ch(),".");break;
       case "note": {const input=h("textarea");input.value=d.text??"";input.rows=3;input.placeholder="Was ist dir aufgefallen?";input.setAttribute("aria-label","Freie Notiz");input.dataset.control="th-text";input.addEventListener("input",()=>{d.text=input.value;});sentence.append(input);break;}
     }
     const pin=()=>{
       const c=d.channel as Channel,b=d.channel2 as Channel,sign=Number(d.sign) as -1|0|1;
       let t: TheoryInput | null=null;
       if(form){
-        const slots=Object.fromEntries(Object.keys(form.luecken).map(k=>[k,d[`${form.id}-${k}`]??""]));
-        if(ausgefuellt(form,slots))t={kind:"gesetz",form:form.id,slots};
+        if(ausgefuellt(form,slots()))t={kind:"gesetz",form:form.id,slots:slots()};
       } else switch(d.kind){
         case "prop": if (d.material && c) t={kind:"prop",material:d.material,channel:c,sign};break;
         case "opposition":if(c&&b&&c!==b)t={kind:"opposition",a:c,b};break;
@@ -254,7 +277,7 @@ export class Notebook {
       if(t.kind!=="note"&&angepinnt(s.theories,t as TheoryIdea)){v.notify("Diese Theorie steht schon da.","info");return;}
       addTheory(s,t); d.text="";v.changed();
     };
-    return h("div","theory-builder",h("h4","","Neue Theorie"),field("Satzbau",pick("kind","Satzbau",kinds)),sentence,button("Anpinnen",pin,{cls:"primary",key:"pin"}));
+    return h("div","theory-builder",h("h4","","Neue Theorie"),field("Satzbau",pick("kind","Satzbau",kinds)),sentence,form&&seitenText(form,slots())?h("p","small dim",seitenText(form,slots())!):null,button("Anpinnen",pin,{cls:"primary",key:"pin"}));
   }
   private codex(s: RunState) {
     const ringe = [0,1,2,3].filter(r => r <= s.ring && gesetzeImRing(s,r).length);
@@ -266,7 +289,7 @@ export class Notebook {
         const da = gesetzeImRing(s,r), hab = gesetze.filter(l=>l.ring===r);
         const marken = h("span","gesetz-marken",...da.map((_,i)=>h("i",i<hab.length?"voll":"")));
         return h("section","kodex-ring"+(hab.length===da.length?" ganz":""),h("h4","",`Ring ${r}: ${hab.length} von ${da.length} Gesetzen`),marken,
-          ...hab.map(l=>h("article","law",h("span","stamp status-bewiesen","Bewiesen"),h("p","",gesetzText(l,s.world)))));
+          ...hab.map(l=>h("article","law",h("span","stamp status-bewiesen","Bewiesen"),h("p","",gesetzText(l,s.world)))), ahnungsListe(s,r));
       }),
       achsen.size ? h("h4","","Die Namen dahinter") : null,
       achsen.size ? h("ul","overview-list",...[...achsen].map(i=>s.world.axes[i]!).filter(a=>a.channel).map(a=>h("li","",h("strong","",a.poles[1]),` ist ${CHANNEL_WORDS[a.channel!].posWord}, `,h("strong","",a.poles[0]),` ist ${CHANNEL_WORDS[a.channel!].negWord} `,h("span","small dim",`(${CHANNEL_LABEL[a.channel!]})`)))) : null,

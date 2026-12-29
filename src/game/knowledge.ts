@@ -1,7 +1,8 @@
 // The notebook's reasoning (MAGIC.md 10): facts are logged observations, theories are law-shaped guesses with a
 // computed status. A theory is a predicate on worlds; its status comes from which nearby worlds (the truth and
 // single changes of it) are still consistent with every fact the keeper has logged.
-import { CHANNEL_WORDS, TAG_LABEL, brew, observe, obsKey, templateOf, vesselById, type Channel, type EffectId, type Experiment, type Law, type Observation, type Phase, type World } from "../magic/index.ts";
+import { PHASE_WANN, TAG_WORT, brew, observe, obsKey, sinnWort, templateOf, vesselById, type Channel, type EffectId, type Experiment, type Law, type Observation, type Phase, type Reading, type World } from "../magic/index.ts";
+import { imGefaess } from "../magic/grammar/vessels.ts";
 import { formFuer, formSatz, gesetzform, type Slots } from "./gesetzformen.ts";
 
 export type FactOptions = { readonly instruments: readonly Channel[]; readonly known: readonly EffectId[] };
@@ -30,10 +31,13 @@ export type Theory =
   | { readonly id: number; readonly kind: "note"; readonly text: string };
 
 export type TheoryStatus = "ungeprüft" | "gestützt" | "widerlegt" | "bewiesen";
+/** Where a finding and a refuted theory part: a sense, or the whole brew (channel null). */
+export type Widerspruch = { readonly channel: Channel; readonly soll: Reading; readonly ist: Reading } | { readonly channel: null; readonly text: string };
 export type TheoryResult = {
   readonly status: TheoryStatus;
-  /** Fact that killed it (widerlegt). */
+  /** Fact that killed it (widerlegt), and what that brew would have looked like if the theory were true. */
   readonly killer?: number;
+  readonly grund?: Widerspruch;
   /** A true law this theory states (bewiesen + lawId -> may go into the codex). */
   readonly lawId?: string;
   readonly note?: string;
@@ -59,9 +63,21 @@ export function factRing(world: World, f: Fact): number {
   return r;
 }
 
-function keyIn(world: World, f: Fact, ring: number): string {
-  const o = brew(world, f.exp, { ring });
-  return obsKey(observe(world, f.exp, o, { ring, instruments: f.opts.instruments, knownEffects: new Set(f.opts.known) }));
+const obsIn = (world: World, f: Fact, ring: number): Observation =>
+  observe(world, f.exp, brew(world, f.exp, { ring }), { ring, instruments: f.opts.instruments, knownEffects: new Set(f.opts.known) });
+const keyIn = (world: World, f: Fact, ring: number): string => obsKey(obsIn(world, f, ring));
+
+/** What speaks against a world in which the theory holds: the clearest thing this finding shows differently. */
+function widerspruch(world: World, f: Fact, ring: number): Widerspruch {
+  const o = obsIn(world, f, ring);
+  if (!!o.backfire !== !!f.obs.backfire) return { channel: null, text: o.backfire ? "Dann wäre das Gefäß geplatzt. Es hat gehalten." : "Dann hätte das Gefäß gehalten. Es ist geplatzt." };
+  const anders = f.obs.readings.flatMap((ist) => {
+    const soll = o.readings.find((r) => r.channel === ist.channel);
+    return !soll || soll.masked || ist.masked || (soll.bin === ist.bin && soll.sign === ist.sign && soll.exact === ist.exact) ? [] : [{ channel: ist.channel, soll, ist, weit: Math.abs(soll.bin * soll.sign - ist.bin * ist.sign) }];
+  }).sort((a, b) => b.weit - a.weit)[0];
+  if (anders) return { channel: anders.channel, soll: anders.soll, ist: anders.ist };
+  if (o.effectSign !== f.obs.effectSign) return { channel: null, text: o.effectSign ? `Dann hieße es dort: ${o.effectSign}.` : "Dann trüge es dort kein Zeichen." };
+  return { channel: null, text: "Dann sähe es dort in einer Kleinigkeit anders aus." };
 }
 
 /** Does this world agree with this fact, as it stood in the ring the fact comes from? */
@@ -74,6 +90,8 @@ const subjectOf = (l: Pick<Law, "template" | "params">) => templateOf(l).subject
 function withLaw(world: World, law: Law): World {
   const s = subjectOf(law);
   const old = world.laws.find((l) => subjectOf(l) === s);
+  // The sign a brew gives as it passes a line says that something happens there, not what: a guess about it may claim it
+  if (old?.template === "threshold" && law.template === "threshold") law = { ...law, params: { ...law.params, signText: old.params.signText! } };
   return { ...world, laws: old ? world.laws.filter((l) => l === old || subjectOf(l) !== s).map((l) => (l === old ? { ...law, priority: old.priority } : l)) : [...world.laws, law] };
 }
 const newLaw = (template: string, params: Law["params"], ring: number): Law => ({ id: `T-${template}`, template, stage: templateOf({ template, params } as Law).stage, priority: 50, params, ring, school: "" });
@@ -141,7 +159,9 @@ function frame(t: Theory, truth: World, ring: number): Frame | null {
     case "threshold": {
       const axis = axisOf(truth, t.channel), target = axisOf(truth, t.target);
       if (axis === target) return null;
-      const list = [3, 4].flatMap((value) => [1, 2].map((d) => ({ axis, sign: t.sign, value, target, delta: d * t.tsign, signText: "" })));
+      // The same line could bring something else instead: only when that is ruled out too, the theory is proven
+      const ziele = truth.axes.filter((x) => x.channel && !x.hidden && x.wakesAtRing <= ring && x.index !== axis).map((x) => x.index);
+      const list = ziele.flatMap((ziel) => [3, 4].flatMap((value) => [1, -1, 2, -2].map((delta) => ({ axis, sign: t.sign, value, target: ziel, delta, signText: "" }))));
       return variants((p) => p as Law["params"], list, "threshold", (l) => l.template === "threshold" && l.params.axis === axis && l.params.sign === t.sign && l.params.target === target && sgn(l.params.delta as number) === t.tsign);
     }
     case "vessel": {
@@ -156,10 +176,20 @@ function frame(t: Theory, truth: World, ring: number): Frame | null {
   }
 }
 
-type Stand = { world: World; ring: number; fr: Frame; p: World[]; notP: World[]; n: number; killer?: number };
+type Stand = { world: World; ring: number; fr: Frame; p: World[]; notP: World[]; n: number; killer?: number; grund?: Widerspruch };
 /** Per fact list and theory: the nearby worlds still standing, so each new fact is checked only once. */
 const staende = new WeakMap<readonly Fact[], Map<string, Stand>>();
-const theoryKey = (t: object) => JSON.stringify(Object.entries(t).filter(([k]) => k !== "id").sort(([a], [b]) => (a < b ? -1 : 1)), (_, v) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v));
+/** Laws that name two things in no order: "Klang und Licht" is the same guess as "Licht und Klang". */
+const PAARE: Readonly<Record<string, readonly [string, string]>> = { resonanz: ["a", "b"], unruhe: ["a", "b"], tabu: ["t1", "t2"] };
+export function theoryKey(t: object): string {
+  const x = { ...t } as Record<string, unknown>;
+  delete x.id;
+  const ordne = (o: Record<string, unknown>, [a, b]: readonly [string, string]) => (String(o[a]) > String(o[b]) ? { ...o, [a]: o[b], [b]: o[a] } : o);
+  const paar = x.kind === "gesetz" ? PAARE[String(x.form)] : undefined;
+  if (paar) x.slots = ordne(x.slots as Record<string, unknown>, paar);
+  const y = x.kind === "opposition" ? ordne(x, ["a", "b"]) : x;
+  return JSON.stringify(Object.entries(y).sort(([a], [b]) => (a < b ? -1 : 1)), (_, v) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v));
+}
 
 function standOf(t: Theory, world: World, facts: readonly Fact[], ring: number): Stand | null {
   let map = staende.get(facts);
@@ -174,9 +204,10 @@ function standOf(t: Theory, world: World, facts: readonly Fact[], ring: number):
   }
   for (; st.n < facts.length; st.n++) {
     const f = facts[st.n]!, r = Math.min(factRing(world, f), ring);
-    const first = st.fr.worldsP[0];
-    if (st.killer === undefined && first && st.p.includes(first) && !agrees(first, f, r)) st.killer = f.id;
-    st.p = st.p.filter((w) => agrees(w, f, r));
+    const p = st.p.filter((w) => agrees(w, f, r));
+    // The finding that rules out the last way the theory could still hold is the one that kills it
+    if (!p.length && st.p.length) { st.killer = f.id; st.grund = widerspruch(st.p[0]!, f, r); }
+    st.p = p;
     st.notP = st.notP.filter((w) => agrees(w, f, r));
   }
   return st;
@@ -186,7 +217,7 @@ function standOf(t: Theory, world: World, facts: readonly Fact[], ring: number):
 export function evaluateTheory(t: Theory, world: World, facts: readonly Fact[], ring: number): TheoryResult {
   const st = standOf(t, world, facts, ring);
   if (!st) return { status: "ungeprüft", note: "Notiz" };
-  if (st.p.length === 0) return { status: "widerlegt", ...(st.killer !== undefined ? { killer: st.killer } : {}) };
+  if (st.p.length === 0) return { status: "widerlegt", ...(st.killer !== undefined ? { killer: st.killer } : {}), ...(st.grund ? { grund: st.grund } : {}) };
   const hit = st.fr.P({ ...world, laws: world.laws.filter((l) => l.ring <= ring) });
   const lawId = typeof hit === "object" ? hit.id : undefined;
   if (st.notP.length === 0) return { status: "bewiesen", ...(lawId ? { lawId } : { note: t.kind === "prop" ? "Eigenschaft gesichert" : "wahr, aber kein Grundgesetz – es folgt aus anderem" }) };
@@ -201,108 +232,18 @@ export function offeneWelten(t: Theory, world: World, facts: readonly Fact[], ri
 }
 
 export function describeTheory(t: Theory, world: World, label: (ch: Channel) => string, matName: (id: string) => string): string {
-  const phase = (p: Phase) => ({ dawn: "Morgengrauen", day: "Tag", dusk: "Abenddämmerung", night: "Nacht" })[p];
-  const sign = (s: number, ch: Channel) => `${label(ch)} (${s > 0 ? CHANNEL_WORDS[ch].posWord : CHANNEL_WORDS[ch].negWord})`;
+  const gross = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
   switch (t.kind) {
     case "note": return t.text;
-    case "prop": return `${matName(t.material)} hat ${t.sign === 0 ? `kein ${label(t.channel)}` : sign(t.sign, t.channel)}.`;
+    case "prop": return t.sign === 0 ? `${matName(t.material)} rührt nicht an: ${label(t.channel)}.` : `In ${matName(t.material)} steckt ${sinnWort(t.channel, t.sign)}.`;
     case "opposition": return `${label(t.a)} und ${label(t.b)} löschen einander aus.`;
-    case "gate": return `Nur bei ${phase(t.phase)} wirkt ${label(t.channel)}.`;
-    case "shift": return `Bei ${phase(t.phase)} kommt ${sign(t.sign, t.channel)} hinzu.`;
-    case "threshold": return `Viel ${sign(t.sign, t.channel)} bringt ${sign(t.tsign, t.target)} mit sich.`;
-    case "vessel": return `${vesselById(t.vessel)?.name ?? t.vessel}: ${label(t.channel)} wird darin ${t.mode === "stronger" ? "stärker" : "still"}.`;
+    case "gate": return `Nur ${PHASE_WANN[t.phase]} wirkt ${label(t.channel)}.`;
+    case "shift": return `${gross(PHASE_WANN[t.phase])} kommt ${sinnWort(t.channel, t.sign)} hinzu.`;
+    case "threshold": return `Viel ${sinnWort(t.channel, t.sign)} bringt ${sinnWort(t.target, t.tsign, "wen")} mit sich.`;
+    case "vessel": return `${imGefaess(vesselById(t.vessel).name)} wird ${label(t.channel)} ${t.mode === "stronger" ? "stärker" : "still"}.`;
     case "gesetz": { const f = gesetzform(t.form); return f ? formSatz(f, t.slots, world) : "?"; }
-    case "catalyst": return `Ein wenig ${TAG_LABEL[t.tag as keyof typeof TAG_LABEL] ?? t.tag} verdoppelt ${label(t.channel)}.`;
+    case "catalyst": return `Schon ein wenig ${TAG_WORT[t.tag as keyof typeof TAG_WORT] ?? t.tag} verdoppelt ${label(t.channel)}.`;
   }
-}
-
-const sameSteps = (a: Fact, b: Fact, k: (st: Experiment["steps"][number]) => unknown) =>
-  a.exp.steps.length === b.exp.steps.length && a.exp.steps.every((st, i) => JSON.stringify(k(st)) === JSON.stringify(k(b.exp.steps[i]!)));
-const stepKey = (st: Experiment["steps"][number]) => `${st.material}|${st.dose}|${st.process}`;
-
-/** The one thing two brews differ in, or null (nothing, or more than one thing: then nothing can be concluded). */
-export function unterschied(a: Fact, b: Fact): "phase" | "vessel" | "heat" | "process" | "order" | "extra" | "weather" | "moon" | null {
-  if (a.exp.probe !== b.exp.probe) return null;
-  const d: NonNullable<ReturnType<typeof unterschied>>[] = [];
-  if (a.exp.cond.phase !== b.exp.cond.phase) d.push("phase");
-  if (a.exp.vessel !== b.exp.vessel) d.push("vessel");
-  if (a.exp.heat !== b.exp.heat) d.push("heat");
-  if (!sameSteps(a, b, stepKey)) {
-    const [s, l] = a.exp.steps.length <= b.exp.steps.length ? [a, b] : [b, a];
-    const rest = l.exp.steps.map(stepKey);
-    const all = s.exp.steps.map(stepKey).every((k) => { const i = rest.indexOf(k); if (i >= 0) rest.splice(i, 1); return i >= 0; });
-    if (sameSteps(a, b, (st) => [st.material, st.dose])) d.push("process");
-    else if (all && !rest.length) d.push("order");
-    else if (all && rest.length === 1) d.push("extra");
-    else return null;
-  }
-  // The sky moves by itself: it only counts when nothing else was changed
-  if (!d.length) {
-    if (a.exp.cond.weather !== b.exp.cond.weather) d.push("weather");
-    if (a.exp.cond.moon !== b.exp.cond.moon) d.push("moon");
-  }
-  return d.length === 1 ? d[0]! : null;
-}
-
-/** Theories a careful keeper could draw from two brews that differ in one thing only. Built from the two observations
- * alone, never from the world's laws, so they can be wrong; the notebook tests them like any other guess. Leaves out
- * what is already pinned and what keep() rejects (the notebook drops guesses the facts already refute).
- * tagsOf: the visible traits of an ingredient that laws can hang on. */
-export function ideasFrom(a: Fact, b: Fact, pinned: readonly Theory[], keep: (t: TheoryIdea) => boolean = () => true, tagsOf: (material: string) => readonly string[] = () => []): TheoryIdea[] {
-  if (a.obs.backfire || b.obs.backfire) return [];
-  const d = unterschied(a, b);
-  if (!d) return [];
-  const out: TheoryIdea[] = [];
-  const form = (f: string, slots: Slots) => out.push({ kind: "gesetz", form: f, slots });
-  const pairs = b.obs.readings.flatMap((rb) => { const ra = a.obs.readings.find((r) => r.channel === rb.channel); return !ra || ra.masked || rb.masked ? [] : [[ra, rb] as const]; });
-  const changed = pairs.filter(([ra, rb]) => ra.bin !== rb.bin || ra.sign !== rb.sign || ra.exact !== rb.exact);
-  const signed = (r: Observation["readings"][number]) => r.exact ?? r.bin * r.sign;
-  if (d === "process") {
-    const i = a.exp.steps.findIndex((st, k) => st.process !== b.exp.steps[k]!.process);
-    // From the plain brew to the processed one
-    const back = b.exp.steps[i]!.process === "none", st = (back ? a : b).exp.steps[i]!;
-    if ((back ? b : a).exp.steps[i]!.process !== "none") return [];
-    const ch = changed.map(([x, y]) => (back ? [y, x] as const : [x, y] as const));
-    for (const [vor, nach] of ch) if (vor.sign !== 0 && nach.sign === -vor.sign) form("umkehr", { process: st.process, a: vor.channel });
-    for (const [vor, nach] of ch) if (vor.bin > 0 && nach.bin === 0) for (const [v2, n2] of ch) if (v2.channel !== vor.channel && n2.bin > 0) form("verschiebung", { process: st.process, a: vor.channel, b: v2.channel });
-    if (ch.length && ch.every(([vor, nach]) => vor.sign === nach.sign && nach.bin >= vor.bin)) for (const tag of tagsOf(st.material)) form("staerkung", { process: st.process, tag });
-  } else if (d === "order") {
-    for (const [ra] of changed) form("letztes", { a: ra.channel });
-    if (!changed.length && a.obs.effectSign !== b.obs.effectSign) form("erstes", {});
-  } else if (d === "extra") {
-    const [s, l] = a.exp.steps.length < b.exp.steps.length ? [a, b] : [b, a];
-    const rest = l.exp.steps.map(stepKey);
-    for (const k of s.exp.steps.map(stepKey)) rest.splice(rest.indexOf(k), 1);
-    const more = l.exp.steps.find((st) => stepKey(st) === rest[0])!;
-    for (const [ra] of changed) {
-      const vor = s.obs.readings.find((r) => r.channel === ra.channel)!, nach = l.obs.readings.find((r) => r.channel === ra.channel)!;
-      if (vor.bin > 0 && nach.bin === 0) for (const tag of tagsOf(more.material)) form("hemmer", { tag, a: vor.channel });
-      else if (vor.sign === nach.sign && nach.bin > vor.bin) for (const tag of tagsOf(more.material)) out.push({ kind: "catalyst", tag, channel: vor.channel });
-    }
-  } else for (const [ra, rb] of changed) {
-    // hi: the brew where the sense shows more
-    const [lo, hi, fl, fh] = Math.abs(signed(rb)) > Math.abs(signed(ra)) ? [ra, rb, a, b] : [rb, ra, b, a];
-    const ch = hi.channel;
-    if (d === "phase") {
-      if (lo.bin === 0) out.push({ kind: "gate", channel: ch, phase: fh.exp.cond.phase });
-      else if (hi.sign !== 0) out.push({ kind: "shift", channel: ch, phase: fh.exp.cond.phase, sign: hi.sign > 0 ? 1 : -1 });
-    } else if (d === "vessel") {
-      out.push({ kind: "vessel", channel: ch, vessel: fh.exp.vessel, mode: "stronger" });
-      if (lo.bin === 0) out.push({ kind: "vessel", channel: ch, vessel: fl.exp.vessel, mode: "silent" });
-    } else if (d === "heat") {
-      const [ohne, mit, f] = a.exp.heat === "none" ? [ra, rb, b] : [rb, ra, a];
-      if ((a.exp.heat === "none") === (b.exp.heat === "none")) continue;
-      form("flamme", { heat: f.exp.heat, a: ch, art: ohne.sign !== 0 && mit.sign === -ohne.sign ? "invert" : signed(mit) > signed(ohne) ? "plus" : "minus" });
-    } else if (d === "weather") {
-      const [ohne, mit, f] = b.exp.cond.weather === "clear" ? [rb, ra, a] : [ra, rb, b];
-      form("wetter", { weather: f.exp.cond.weather, a: ch, sign: signed(mit) > signed(ohne) ? "1" : "-1" });
-    } else if (d === "moon") {
-      form("mond", { moon: fh.exp.cond.moon, a: ch, art: "double" });
-      if (lo.bin === 0) form("mond", { moon: fl.exp.cond.moon, a: ch, art: "silence" });
-    }
-  }
-  const have = new Set(pinned.map(theoryKey));
-  return out.filter((t) => !have.has(theoryKey(t)) && keep(t)).slice(0, 4);
 }
 
 /** Is this very theory already pinned? */

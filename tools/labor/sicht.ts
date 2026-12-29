@@ -4,7 +4,6 @@ import { wesenLeben } from "../../src/game/umstand.ts";
 import type { GameContent } from "../../src/game/content.ts";
 import type { Heat, Process, Step } from "../../src/magic/types.ts";
 import { TUNING } from "../../src/magic/grammar/invariants.ts";
-import { HIDDEN_TAGS, LAW_TAGS } from "../../src/magic/grammar/tags.ts";
 import { VESSELS } from "../../src/magic/grammar/vessels.ts";
 import { stream } from "../../src/magic/rng.ts";
 import { KAMPF, QTE } from "../../src/combat/werte.ts";
@@ -14,8 +13,7 @@ import { dayFraction, moonOf, SECONDS_PER_MINUTE } from "../../src/game/clock.ts
 import { pruefeSchritte, zeichenNicht, zettelAktiv } from "../../src/game/einstieg.ts";
 import { pruefeMeister } from "../../src/game/meisterschritte.ts";
 import { nachtVorschau } from "../../src/game/leitfaden.ts";
-import { ideasFrom } from "../../src/game/knowledge.ts";
-import { schreibeGesetz } from "../../src/game/entdeckung.ts";
+import { schreibeGesetz, vermutungen } from "../../src/game/entdeckung.ts";
 import { bannErkannt, bannen, blockiert, frontFor, kompassWert, lampGrund, lampenNoetig, lampenRing, merkmaleFuer, merkmalSehen, nebelOf,
   vertreiben, zungenHinweis } from "../../src/game/nebel.ts";
 import { AUSBAU, hatAusbau, kaufeAusbau, priceOf } from "../../src/game/ausbau.ts";
@@ -265,8 +263,7 @@ export function sicht(s: R.RunState, c: GameContent) {
     vergleichen(a: number, b: number) {
       const x = s.facts.find(f => f.id === a), y = s.facts.find(f => f.id === b);
       if (!x || !y) return;
-      const ideen = ideasFrom(x, y, s.theories, t => R.theoryStatus(s, { ...t, id: -1 }).status !== "widerlegt",
-        id => (s.world.materials.find(m => m.id === id)?.tags ?? []).filter(t => LAW_TAGS.includes(t) && !HIDDEN_TAGS.includes(t)));
+      const ideen = vermutungen(s, x, y);
       for (const i of ideen) R.addTheory(s, i);
       return ideen.length;
     },
