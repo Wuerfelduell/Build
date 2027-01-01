@@ -1132,7 +1132,7 @@ export function resolveNight(s: RunState, c: GameContent | null): void {
   }
   s.weather = wetterAm(s, d);
   const vorGarten = s.fog;
-  garten.push(...gartenMorgen(s));
+  garten.push(...gartenMorgen(s, c));
   const kunst = kunstNacht(s);
   if (s.fog !== vorGarten) teile.push({ text: "Nebelblüten am Trockengestell", n: s.fog - vorGarten });
   if (c) mitschreiben(ankunft, () => { heimkehr(s, c); folgenNacht(s, c); });

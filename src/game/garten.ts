@@ -8,12 +8,14 @@ import GARTEN_JSON from "../../content/garten/garten.json" with { type: "json" }
 import { stream, type Moon, type Phase, type Weather } from "../magic/index.ts";
 import { hatAusbau } from "./ausbau.ts";
 import { BALANCE } from "./balance.ts";
+import type { GameContent } from "./content.ts";
+import { ruht } from "./folgen.ts";
 import { SECONDS_PER_MINUTE, moonOf } from "./clock.ts";
 import { tat } from "./gerede.ts";
 import { redet } from "./gerede-werte.ts";
 import { kann } from "./handgriffe.ts";
 import { blockiert } from "./nebel.ts";
-import { advance, day, log, matName, phase, plant, type Bed, type RunState } from "./run.ts";
+import { advance, day, log, matName, phase, plant, villagerOf, type Bed, type RunState } from "./run.ts";
 import { zaehle, zaehlerOf } from "./statistik.ts";
 import { plus, reifTage } from "./umstand.ts";
 
@@ -23,7 +25,7 @@ const G = BALANCE.garten;
 export type LehrlingAufgabe = "giessen" | "ernten" | "sammeln" | "frei";
 export type Bestellung = { readonly nr: number; readonly material: string; readonly n: number; readonly bis: number; readonly lohn: number; readonly text: string };
 export type GartenStand = {
-  /** Compost: things on the heap, and portions of dark earth ready to be dug in. */
+  /** Compost: things on the heap, and portions of dark earth no bed has taken yet. */
   haufen: number; erde: number;
   /** Harvests per plant, and the days its fog blossoms were picked (first, second, third). */
   geerntet: Record<string, number>; blueten: Record<string, number[]>;
@@ -110,20 +112,25 @@ export function gesaet(s: RunState, b: Bed): void {
 
 // ---------- Compost ----------
 
-/** Throw raw ingredients on the heap (ausbau "kompost"). They turn into earth overnight. */
+/** Throw raw ingredients on the heap (ausbau "kompost"). They turn into earth overnight, and the earth goes straight into the beds. */
 export function kompostiere(s: RunState, material: string, n: number): boolean {
   if (!hatAusbau(s, "kompost") || n < 1 || (s.stock[material] ?? 0) < n) return false;
   s.stock[material]! -= n;
   gartenOf(s).haufen += n;
   return true;
 }
-/** Dig one portion of dark earth into a bed. */
-export function erdeEinarbeiten(s: RunState, i: number): boolean {
-  const g = gartenOf(s), b = s.beds[i];
-  if (!b || g.erde < 1 || bodenFehlt(b) === null || blockiert(s, `beet:${i}`)) return false;
-  g.erde--;
-  b.boden = (b.boden ?? 0) + 1;
-  return true;
+/** Spreads the dark earth: each portion goes to the bed that is closest to better soil. Returns how many were used and how many beds got better. */
+function verteileErde(s: RunState, g: GartenStand): { n: number; besser: number } {
+  let n = 0, besser = 0;
+  while (g.erde > 0) {
+    const naechstes = s.beds.flatMap((b, i) => { const fehlt = bodenFehlt(b); return fehlt === null || blockiert(s, `beet:${i}`) ? [] : [{ b, fehlt }]; }).sort((x, y) => x.fehlt - y.fehlt)[0];
+    if (!naechstes) break;
+    const { b, fehlt } = naechstes;
+    if (fehlt === 1) besser++;
+    b.boden = (b.boden ?? 0) + 1;
+    g.erde--; n++;
+  }
+  return { n, besser };
 }
 
 // ---------- Fog blossoms ----------
@@ -212,19 +219,22 @@ function neueBestellung(s: RunState, g: GartenStand, letzte: string | null): Bes
 // ---------- Dawn ----------
 
 /** The garden's morning, after the sources refilled and the day's weather is known. Returns what the morning report says. */
-export function gartenMorgen(s: RunState): string[] {
+export function gartenMorgen(s: RunState, c: GameContent | null = null): string[] {
   const g = gartenOf(s), out: string[] = [], d = day(s);
   if (g.haufen >= G.kompostJeErde) {
     const n = Math.floor(g.haufen / G.kompostJeErde);
     g.haufen -= n * G.kompostJeErde; g.erde += n;
-    out.push(`Der Komposthaufen dampft: ${n} Eimer dunkle Erde für die Beete.`);
   }
+  const erde = g.erde > 0 ? verteileErde(s, g) : null;
+  if (erde?.n) out.push(`Der Komposthaufen dampft: ${erde.n} Eimer dunkle Erde liegen schon in den Beeten.${erde.besser ? ` ${erde.besser === 1 ? "Ein Beet hat" : `${erde.besser} Beete haben`} jetzt bessere Erde.` : ""}`);
   if (s.weather === "rain" || s.weather === "storm") {
     const n = s.beds.filter((b) => b.material && !reif(s, b)).length;
     s.beds.forEach((b, i) => { if (b.material && !reif(s, b)) wasser(s, i); });
     if (n) out.push("Der Regen gießt heute für dich.");
   }
-  out.push(...lehrling(s, g));
+  const helfer = helferAm(s, d), getan = lehrling(s, g, (helfer && c && villagerOf(c, helfer.id)?.name.split(" ")[0]) || "Jemand aus dem Dorf");
+  if (helfer && getan) helfer.trust = Math.min(100, helfer.trust + G.lehrlingVertrauen);
+  if (getan) out.push(getan);
   // Who believes in these beds waters them (gerede.ts)
   const hilfe = durstig(s).slice(0, redet(s, "beete", "beete"));
   for (const i of hilfe) wasser(s, i);
@@ -252,13 +262,19 @@ export const LEHRLING: readonly { readonly id: LehrlingAufgabe; readonly name: s
 ];
 export const lehrlingAufgabe = (s: RunState): LehrlingAufgabe => gartenOf(s).lehrling ?? "giessen";
 
-function lehrling(s: RunState, g: GartenStand): string[] {
-  if (!hatAusbau(s, "lehrling")) return [];
+/** Whose turn it is at the apprentice's desk: everybody who is there and well, one after the other. */
+function helferAm(s: RunState, d: number) {
+  const da = s.villagers.filter((v) => !v.lost && !ruht(s, v.id));
+  return da.length ? da[d % da.length]! : null;
+}
+/** Does the day's job and says who did what, or null when there was nothing to do. */
+function lehrling(s: RunState, g: GartenStand, wer: string): string | null {
+  if (!hatAusbau(s, "lehrling")) return null;
   const was = g.lehrling ?? "giessen";
   if (was === "giessen") {
     const d = durstig(s);
     for (const i of d) wasser(s, i);
-    return d.length ? [`Die Lehrlinge haben ${d.length === 1 ? "ein Beet" : `${d.length} Beete`} gegossen.`] : [];
+    return d.length ? `${wer} war früh da und hat ${d.length === 1 ? "ein Beet" : `${d.length} Beete`} gegossen.` : null;
   }
   if (was === "ernten") {
     const korb: string[] = [];
@@ -268,7 +284,7 @@ function lehrling(s: RunState, g: GartenStand): string[] {
       korb.push(`${e.n}× ${matName(s, e.material)}`);
       plant(s, i, e.material);
     });
-    return korb.length ? [`Die Lehrlinge haben geerntet und neu gesät: ${korb.join(", ")}.`] : [];
+    return korb.length ? `${wer} hat geerntet und neu gesät: ${korb.join(", ")}.` : null;
   }
   if (was === "sammeln" && !blockiert(s, "brunnen")) {
     const korb: string[] = [];
@@ -280,7 +296,7 @@ function lehrling(s: RunState, g: GartenStand): string[] {
       s.sources[k] = n - x; s.stock[k] = (s.stock[k] ?? 0) + x; frei -= x;
       korb.push(`${x}× ${matName(s, k)}`);
     }
-    return korb.length ? [`Die Lehrlinge haben gesammelt: ${korb.join(", ")}.`] : [];
+    return korb.length ? `${wer} hat für dich gesammelt: ${korb.join(", ")}.` : null;
   }
-  return [];
+  return null;
 }

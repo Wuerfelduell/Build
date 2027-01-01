@@ -4,7 +4,8 @@
 import { BALANCE } from "./balance.ts";
 import { kunstKann } from "./kunst.ts";
 import { kann } from "./handgriffe.ts";
-import { mitGerede, redet } from "./gerede-werte.ts";
+import { mitGerede, redet, type ThemaId } from "./gerede-werte.ts";
+import { tat } from "./gerede.ts";
 import { log, type RunState } from "./run.ts";
 import { zaehle } from "./statistik.ts";
 import { GRENZEN, mitGrenze, plus } from "./umstand.ts";
@@ -30,12 +31,15 @@ export const AUSBAU: readonly AusbauDef[] = [
   { id: "sanduhr", name: "Große Sanduhr", text: "Mahlen, Einweichen und alles andere Verarbeiten dauert nur halb so lang.", ort: "werkstatt", fromRing: 1, bild: "werk:moebel_sanduhr" },
   { id: "bett", name: "Ein richtiges Bett", text: `Ausgeruht geht es sich anders: draußen ${A.bettLeben} Leben mehr. Abends kannst du hier bis zum Morgen schlafen.`, ort: "werkstatt", fromRing: 1, bild: "werk:moebel_bett" },
   { id: "staender", name: "Laternenständer", text: "Eine Laterne, die flackert, verbraucht beim ersten Mal keine Nacht. Der Ständer zeigt, wie viele brennen.", ort: "werkstatt", fromRing: 1, bild: "werk:laternenstaender_stufe-5" },
-  { id: "lehrling", name: "Lehrlingspult", text: "Reihum hilft jemand aus dem Dorf: gießen, ernten oder sammeln. Du bestimmst am Pult.", ort: "werkstatt", fromRing: 1, bild: "werk:lehrlingspult_arbeitet_01" },
+  { id: "lehrling", name: "Lehrlingspult", text: "Reihum hilft jemand aus dem Dorf: gießen, ernten oder sammeln. Du bestimmst am Pult, und wer hilft, vertraut dir danach mehr.", ort: "werkstatt", fromRing: 1, bild: "werk:lehrlingspult_arbeitet_01" },
   { id: "werkbank3", name: "Aufsatz mit Fächern", text: `Alles in Griffweite. Jedes Gebräu dauert noch einmal ${A.werkbankMinuten} Minuten weniger.`, ort: "werkstatt", fromRing: 2, nach: "werkbank2", bild: "werk:werkbank_stufe-3" },
   { id: "korb", name: "Weidenkorb", text: "Am Brunnen geht das Sammeln doppelt so schnell.", ort: "dorf", fromRing: 0, bild: "werk:moebel_korb" },
   { id: "bank", name: "Bank vor der Tür", text: "Wer sitzen darf, redet mehr: Gespräche bringen etwas mehr Vertrauen.", ort: "dorf", fromRing: 0, bild: "dorf:bank" },
   { id: "winde", name: "Brunnenwinde", text: "Am Brunnen liegt jeden Morgen mehr bereit.", ort: "dorf", fromRing: 0, bild: "dorf:eimer" },
 ];
+
+/** What everybody can see being built, and what the village says about it (gerede.ts). */
+export const AUSBAU_THEMA: Partial<Record<AusbauId, ThemaId>> = { winde: "brunnen", beet4: "beete", beet5: "beete", beet6: "beete", staender: "laternen", bank: "zuviel" };
 
 /** The price today; the Handgriff "Augenmaß" makes everything a little cheaper. */
 export const priceOf = (id: AusbauId, s?: RunState): number => (s && kann(s, "augenmass") ? Math.max(1, Math.round(A.price[id] * (1 - BALANCE.handgriffe.rabattProzent / 100))) : A.price[id]);
@@ -58,6 +62,8 @@ export function kaufeAusbau(s: RunState, id: AusbauId): boolean {
   const vor = rang(s);
   stelleAuf(s, id);
   zaehle(s, "ausbauten");
+  const thema = AUSBAU_THEMA[id];
+  if (thema) tat(s, null, "gebaut", thema, 1);
   s.achievements.push("ausbau");
   const nun = rang(s);
   if (nun > vor) {

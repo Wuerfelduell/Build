@@ -26,7 +26,7 @@ const content = loadContent();
 /** GARTEN=1: also waters, composts, waits for fog blossoms, delivers orders and buys every upgrade. */
 const GARTEN = !!process.env.GARTEN;
 function garten() {
-  s.beds.forEach((_, i) => { K.giesse(s, i); while (K.erdeEinarbeiten(s, i)); });
+  s.beds.forEach((_, i) => { K.giesse(s, i); });
   for (const [k, n] of Object.entries(s.stock)) if (n > 14) K.kompostiere(s, k, n - 14);
   const b = K.liefereBestellung(s);
   if (b) note(`Bestellung ${b.n}× ${b.material} +${b.lohn}`);

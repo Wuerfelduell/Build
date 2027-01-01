@@ -57,6 +57,7 @@ Das Gerede hängt an allem anderen im Spiel (`tat` in `gerede.ts`). Eine Tat kos
 | Anliegen gelöst (Mut) oder verstrichen (Angst) | das Thema hinter der Not (`THEMA_VON`): Wasser → Brunnen, Feld → Beete, Handel → Krämer, Nebel → Laternen, Besuch und Haus → Einer zu viel, Geist → Glocke, Tote → Meister, sonst → Flaschen |
 | Falsch geliefert | Flaschen, Angst |
 | Nebelzunge vertrieben | der Ort, an dem sie lag |
+| Ausbau, den alle sehen | je Stück eines (`AUSBAU_THEMA`): Winde → Brunnen, neue Beete → Beete, Ständer → Laternen, Bank → Einer zu viel |
 | Nebelblüte, Bestellung, Meisterstück | Beete, Krämer, alter Meister |
 | Ort im Nebel gelöst | je Ort eines (`STATT_THEMA`) |
 
